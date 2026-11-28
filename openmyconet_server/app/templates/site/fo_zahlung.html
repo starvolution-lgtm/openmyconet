@@ -1,0 +1,100 @@
+{#- Zahlung (/foerderer/zahlung/<schluessel>) und Danke (/foerderer/danke) für Sporists, Etappe 4 (28.11.2026).
+    zustand: erste | verlaengerung | danke | wartet | danke_allgemein | ungueltig (aus der Route).
+    Bankverbindung aus der .env (omn/sporist.py bankdaten), ohne sie nur PayPal. -#}
+{% extends 'site/kombi_base.html' %}
+{% from 'site/_fo_rahmen.html' import schritte, fehlerliste, css %}
+{%- set T = seitentexte('formulare') -%}
+{% block title %}{{ T('titel_zahlung') }} – OpenMycoNet{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block extra_css %}{{ css() }}{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf fo-kopf">
+    <p class="marke"><a href="/mitmachen#sporist">{{ T('marke_sporist') }}</a></p>
+    {% if zustand == 'ungueltig' %}
+    <h1 id="titel">{{ T('zahl_ungueltig_h1') }}</h1>
+    {% elif zustand == 'verlaengerung' %}
+    <h1 id="titel">{{ T('zahl_verl_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('zahl_verl_lead' if e.aktiv else 'zahl_verl_lead_abgelaufen')|platz(firma=e.firma, bis=e.bis) }}</p></div>
+    {% elif zustand in ('danke', 'danke_allgemein') %}
+    <h1 id="titel">{{ T('zahl_danke_h1') }}</h1>
+    {% if zustand == 'danke' %}<div class="u-lead"><p>{{ T('zahl_danke_lead')|platz(firma=e.firma, bis=e.bis) }}</p></div>{% endif %}
+    {% elif zustand == 'wartet' %}
+    <h1 id="titel">{{ T('zahl_wartet_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('zahl_wartet_lead') }}</p></div>
+    {% else %}
+    <h1 id="titel">{{ T('titel_zahlung') }}</h1>
+    <div class="u-lead"><p>{{ T('zahl_erste_lead')|platz(firma=e.firma) }}</p></div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="fo-rahmen">
+  {% if zustand == 'ungueltig' %}
+  <div class="fo-text">
+    <p>{{ T('zahl_ungueltig_text') }}</p>
+    <p class="wh-verweise"><a href="/sporist-werden">{{ T('sporist_werden') }}</a></p>
+  </div>
+
+  {% elif zustand == 'danke' %}
+  {{ schritte(T, 4) }}
+  <div class="fo-text">
+    {% if e.rechnung %}
+    <p>{{ T('zahl_rechnung_text') }}</p>
+    <p class="fo-aktion"><a class="mm-knopf" href="{{ url_for('foerderer.rechnung') }}">{{ T('zahl_rechnung_knopf') }}</a></p>
+    {% endif %}
+    <p>{{ T('zahl_erinnerung') }}</p>
+    <p class="wh-verweise"><a href="/sporist-werden#sporists">{{ T('unsere_sporists') }}</a></p>
+  </div>
+
+  {% elif zustand == 'danke_allgemein' %}
+  <div class="fo-text">
+    <p>{{ T('zahl_danke_allgemein') }}</p>
+    <p class="wh-verweise"><a href="/sporist-werden#sporists">{{ T('unsere_sporists') }}</a></p>
+  </div>
+
+  {% elif zustand == 'wartet' %}
+  {{ schritte(T, 3) }}
+  <div class="fo-text">
+    <p>{{ T('zahl_wartet_text')|platz(firma=e.firma) }}</p>
+    <p class="fo-hinweis">{{ T('zahl_neu_laden')|platz(sekunden=('<span id="fo-countdown">30</span>'|safe)) }}</p>
+  </div>
+
+  {% else %}
+  {{ schritte(T, 3) }}
+  {{ fehlerliste(fehler) }}
+  <div class="fo-wege">
+    <section class="fo-weg" aria-labelledby="fo-paypal">
+      <h2 id="fo-paypal">{{ T('zahl_per_paypal') }}</h2>
+      <form method="post">
+        {% if zustand == 'verlaengerung' %}
+        <label class="mm-feld"><span>{{ T('zahl_betrag_feld') }} <i>({{ T('zahl_betrag_feld_hinweis')|replace('{min}', min_betrag|string) }})</i></span><input type="number" name="betrag" min="{{ min_betrag }}" step="1" value="{{ e.betrag_zahl }}" required></label>
+        {% else %}
+        <p class="fo-summe">{{ e.betrag }}</p>
+        {% endif %}
+        <button type="submit" class="mm-knopf">{{ T('zahl_paypal_knopf') }}</button>
+      </form>
+      <p class="fo-hinweis">{{ T('zahl_paypal_hinweis_verl') if zustand == 'verlaengerung' else T('zahl_paypal_hinweis') }}</p>
+    </section>
+    {% if bank %}
+    <section class="fo-weg" aria-labelledby="fo-bank">
+      <h2 id="fo-bank">{{ T('zahl_per_bank') }}</h2>
+      <dl class="fo-angaben">
+        <div><dt>{{ T('zahl_kontoinhaber') }}</dt><dd>{{ bank.inhaber }}</dd></div>
+        <div><dt>IBAN</dt><dd class="fo-mono">{{ bank.iban }}</dd></div>
+        {% if bank.bic %}<div><dt>BIC</dt><dd class="fo-mono">{{ bank.bic }}</dd></div>{% endif %}
+        {% if bank.bank %}<div><dt>{{ T('zahl_bank') }}</dt><dd>{{ bank.bank }}</dd></div>{% endif %}
+        <div><dt>{{ T('zahl_betrag') }}</dt><dd>{% if zustand == 'verlaengerung' %}{{ T('zahl_betrag_gewaehlt') }}{% else %}{{ e.betrag }}{% endif %}</dd></div>
+        <div><dt>{{ T('zahl_zweck') }}</dt><dd class="fo-mono">{{ zweck }}</dd></div>
+      </dl>
+      <p class="fo-hinweis">{{ T('zahl_bank_hinweis_verl') if zustand == 'verlaengerung' else T('zahl_bank_hinweis') }}</p>
+    </section>
+    {% endif %}
+  </div>
+  {% if zustand != 'verlaengerung' %}<p class="fo-hinweis fo-frist">{{ T('zahl_frist') }}</p>{% endif %}
+  {% endif %}
+</div>
+</div>
+{% endblock %}

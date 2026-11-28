@@ -1,182 +1,147 @@
+/* Chat („Wissensvermittler“) im Kombi-Stil – Entwurf 1 (28.11.2026, lokale Vorschau).
+   Ersetzt beim Einbau app/static/biocomm-chat.css. Alle IDs/Klassen wie bisher (biocomm-chat.js unverändert).
+   Gestaltungssprache: Rahmen/Kopf waldgrün, Lesefläche Papier, eckig, ruhige Schatten, kein Leuchten.
+   Schriften: Playfair Display (Titel), Lora (Text), JetBrains Mono (kleine Kennzeichnungen). */
+
+#omn-fab, #omn-widget, #omn-faq-fab, #omn-faq-overlay {
+  --cw-wald:#0b2c20; --cw-wald-tief:#08231a; --cw-papier:#f5f0e4; --cw-papier-tief:#ece4d1;
+  --cw-linie-d:#3a6c56; --cw-linie-p:#d6cbb2; --cw-text-d:#e8f0e7; --cw-leise-d:#b9cfbd;
+  --cw-text-p:#2a2822; --cw-leise-p:#6b6453; --cw-stark-p:#1b2a21;
+  --cw-gold:#d9a63c; --cw-gold-hell:#f0c870; --cw-gold-p:#9a6a12; --cw-link-p:#2b6a45;
+}
+
+/* ---------- schwebender Knopf ---------- */
 #omn-fab {
-  position: fixed; bottom: 220px; right: 16px; z-index: 9999;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: #013020; border: 1.5px solid #0a7050;
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(110,232,126,0.12), 0 2px 8px rgba(0,0,0,0.5);
-  display: flex; align-items: center; justify-content: center;
-  transition: box-shadow 0.3s, border-color 0.3s;
-  padding: 0;
+  position: fixed; bottom: 92px; right: 20px; z-index: 9999;
+  width: 52px; height: 52px; border-radius: 50%; padding: 0;
+  background: var(--cw-wald-tief); border: 1px solid rgba(217,166,60,.6);
+  box-shadow: 0 6px 18px rgba(0,0,0,.28);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: border-color .2s, transform .2s;
 }
-#omn-fab:hover {
-  box-shadow: 0 4px 28px rgba(110,232,126,0.25), 0 2px 8px rgba(0,0,0,0.5);
-  border-color: #6ee87e;
-}
-#omn-fab.omn-open-fab {
-  background: #013020;
-  border-color: #6ee87e;
-}
+#omn-fab:hover, #omn-fab:focus-visible { border-color: var(--cw-gold-hell); transform: translateY(-1px); }
+#omn-fab:focus-visible { outline: 2px solid var(--cw-gold-hell); outline-offset: 3px; }
+#omn-fab.omn-open-fab { border-color: var(--cw-gold-hell); }
 #omn-fab-close-icon {
-  display: none;
-  color: #d4a030; font-size: 22px; line-height: 1;
-  font-family: sans-serif; font-weight: 300;
+  display: none; color: var(--cw-gold-hell); font: 300 24px/1 'Lora', Georgia, serif;
 }
 #omn-fab.omn-open-fab #omn-fab-svg-wrap { display: none; }
 #omn-fab.omn-open-fab #omn-fab-close-icon { display: flex; align-items: center; justify-content: center; }
 
+/* ---------- Fenster ---------- */
 #omn-widget {
-  position: fixed; bottom: 286px; right: 16px; z-index: 9998;
-  width: 370px; max-width: calc(100vw - 32px);
-  max-height: calc(100vh - 120px);
-  background: #024530; border-radius: 0px;
-  border: 1px solid #0a6040;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 20px rgba(10,96,64,0.15);
+  position: fixed; bottom: 156px; right: 20px; z-index: 9998;
+  width: 390px; max-width: calc(100vw - 32px); max-height: calc(100vh - 190px);
+  background: var(--cw-papier); border: 1px solid var(--cw-linie-d);
+  box-shadow: 0 18px 48px rgba(0,0,0,.32);
   display: none; flex-direction: column; overflow: hidden;
   font-family: 'Lora', Georgia, serif;
 }
-/* Im geoeffneten Zustand ueber dem FAQ-Overlay (9998), falls doch mal beide
-   Klassen gleichzeitig gesetzt sind. Regulaer schliesst jedes Widget das andere. */
 #omn-widget.omn-open { display: flex; z-index: 10000; }
 
 #omn-widget-header {
-  background: #013020;
-  border-bottom: 1px solid #0a6040;
-  padding: 12px 14px;
+  background: var(--cw-wald); color: var(--cw-text-d);
+  border-bottom: 1px solid var(--cw-linie-d);
+  padding: 12px 14px 12px 12px;
   display: flex; align-items: center; gap: 12px;
 }
-#omn-avatar-wrap {
-  flex-shrink: 0; width: 44px; height: 44px;
-  display: flex; align-items: center; justify-content: center;
-}
-.omn-header-text { flex: 1; }
+#omn-avatar-wrap { flex-shrink: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+#omn-avatar-wrap svg { width: 40px; height: 40px; }
+.omn-header-text { flex: 1; min-width: 0; }
 .omn-htitle {
-  font-size: 14px; font-weight: 600;
-  color: #e8f5e0; letter-spacing: 0.02em;
+  font: 400 1.08rem/1.25 'Playfair Display', Georgia, serif; color: #fff;
 }
 .omn-hsub {
-  font-size: 11px; color: #6ee87e; opacity: 0.9;
-  margin-top: 3px; letter-spacing: 0.05em;
+  margin-top: 5px; font: 500 .7rem/1 'JetBrains Mono', monospace; letter-spacing: .06em;
+  color: var(--cw-leise-d);
 }
 .omn-hstate {
-  font-size: 9px; color: #d4a030; opacity: 0.6;
-  margin-top: 2px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-top: 5px; font: 500 .62rem/1.2 'JetBrains Mono', monospace; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--cw-gold);
 }
 #omn-widget-close {
-  background: none; border: none;
-  color: #d4a030; font-size: 20px; cursor: pointer;
-  line-height: 1; padding: 4px; opacity: 0.6;
-  transition: opacity 0.2s;
+  align-self: flex-start; background: none; border: none; cursor: pointer;
+  color: var(--cw-leise-d); font: 300 22px/1 'Lora', Georgia, serif; padding: 2px 4px;
 }
-#omn-widget-close:hover { opacity: 1; }
+#omn-widget-close:hover, #omn-widget-close:focus-visible { color: #fff; }
 
+/* Sprachauswahl im Kopf */
+.omn-lang-btn { cursor: pointer; padding: 2px 1px; color: var(--cw-leise-d); transition: color .15s; }
+.omn-lang-btn:hover { color: #fff; }
+.omn-lang-btn.omn-lang-active { color: var(--cw-gold-hell); font-weight: 700; }
+
+/* ---------- Gesprächsverlauf (Papier) ---------- */
 #omn-messages {
-  flex: 1; overflow-y: auto; padding: 14px;
-  display: flex; flex-direction: column; gap: 10px;
-  min-height: 120px; max-height: min(320px, calc(100vh - 340px));
-  background: #024530;
+  flex: 1; overflow-y: auto; padding: 16px 16px 12px;
+  display: flex; flex-direction: column; gap: 12px;
+  min-height: 140px; max-height: min(360px, calc(100vh - 360px));
+  background: var(--cw-papier); color: var(--cw-text-p);
 }
-/* Scrollbar */
-#omn-messages::-webkit-scrollbar { width: 4px; }
+#omn-messages::-webkit-scrollbar { width: 6px; }
 #omn-messages::-webkit-scrollbar-track { background: transparent; }
-#omn-messages::-webkit-scrollbar-thumb { background: #0a6040; border-radius: 2px; }
+#omn-messages::-webkit-scrollbar-thumb { background: var(--cw-linie-p); }
 
-.omn-msg { display: flex; flex-direction: column; max-width: 88%; }
+.omn-msg { display: flex; flex-direction: column; max-width: 90%; }
 .omn-msg.omn-user { align-self: flex-end; align-items: flex-end; }
 .omn-msg.omn-bot  { align-self: flex-start; align-items: flex-start; }
 
-.omn-bubble {
-  padding: 9px 13px; border-radius: 0px;
-  font-size: 13px; line-height: 1.55;
-}
-.omn-msg.omn-user .omn-bubble {
-  background: #0a7050; color: #fff;
-  border-bottom-right-radius: 0px;
-}
+.omn-bubble { padding: 8px 12px; font-size: .92rem; line-height: 1.6; border-radius: 0; }
+/* Antwort: wie Fließtext mit feiner Randlinie, keine Sprechblase */
 .omn-msg.omn-bot .omn-bubble {
-  background: rgba(0,0,0,0.28);
-  border: 1px solid #0a6040;
-  color: #e8f5e0;
-  border-bottom-left-radius: 0px;
+  background: transparent; color: var(--cw-text-p);
+  border-left: 2px solid var(--cw-gold-p); padding: 2px 0 2px 12px;
+}
+/* eigene Frage: zurückhaltende Fläche */
+.omn-msg.omn-user .omn-bubble {
+  background: var(--cw-papier-tief); color: var(--cw-stark-p);
+  border: 1px solid var(--cw-linie-p);
 }
 .omn-sources {
-  font-size: 10px; color: #d4a030;
-  margin-top: 4px; opacity: 0.6;
+  margin-top: 6px; padding-left: 14px;
+  font: 500 .68rem/1.4 'JetBrains Mono', monospace; letter-spacing: .02em; color: var(--cw-leise-p);
 }
-.omn-thinking { opacity: 0.4; font-style: italic; color: #d4a030; }
+.omn-thinking { font-style: italic; color: var(--cw-leise-p); }
+.omn-link { color: var(--cw-link-p); text-decoration: underline; text-underline-offset: 2px; }
 
+/* ---------- Eingabe ---------- */
 #omn-input-area {
-  padding: 10px 12px;
-  border-top: 1px solid #0a6040;
-  display: flex; gap: 8px; align-items: flex-end;
-  background: #013020;
+  padding: 10px 12px; display: flex; gap: 8px; align-items: flex-end;
+  background: var(--cw-papier); border-top: 1px solid var(--cw-linie-p);
 }
 #omn-input {
-  flex: 1; border: 1px solid #0a6040; border-radius: 0px;
-  padding: 8px 11px; font-size: 13px; resize: none;
-  font-family: sans-serif; max-height: 60px;
-  background: #024530; color: #e8f5e0;
-  outline: none; transition: border-color 0.2s;
+  flex: 1; resize: none; max-height: 72px; padding: 9px 11px;
+  font: 400 .92rem/1.4 'Lora', Georgia, serif;
+  background: #fffdf7; color: var(--cw-text-p);
+  border: 1px solid var(--cw-linie-p); border-radius: 0; outline: none;
+  transition: border-color .15s;
 }
-#omn-input:focus { border-color: #6ee87e; }
-/* Datenschutzhinweis unter dem Eingabefeld (seit 28.09.2026) -- Kontrast >= 4.5:1 */
-#omn-hinweis {
-  margin: 0; padding: 0 12px 8px;
-  background: #013020; color: #a8c8b0;
-  font-size: 11px; line-height: 1.4; font-family: sans-serif;
-}
-#omn-hinweis a { color: #e0b050; }
-#omn-input::placeholder { color: #5a8a6a; }
+#omn-input::placeholder { color: #8a8170; }
+#omn-input:focus { border-color: var(--cw-link-p); }
 #omn-send {
-  background: #0a7050; color: #fff; border: none;
-  border-radius: 0px; padding: 8px 14px;
-  font-size: 13px; cursor: pointer; white-space: nowrap;
-  transition: background 0.2s;
+  background: var(--cw-wald); color: var(--cw-gold-hell);
+  border: 1px solid var(--cw-wald); border-radius: 0;
+  padding: 9px 14px; cursor: pointer; white-space: nowrap;
+  font: 500 .74rem/1 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase;
+  transition: background .15s;
 }
-#omn-send:hover { background: #3a9e5a; }
-#omn-send:disabled { background: #0a6040; color: #5a8a6a; cursor: default; }
+#omn-send:hover { background: #12402e; }
+#omn-send:disabled { background: var(--cw-papier-tief); border-color: var(--cw-linie-p); color: #8a8170; cursor: default; }
 
-/* Sprachauswahl */
-.omn-lang-btn {
-  cursor: pointer; opacity: 0.7; padding: 2px 1px;
-  transition: opacity 0.2s, color 0.2s;
+/* Datenschutzhinweis (Kontrast ≥ 4.5:1 auf Papier) */
+#omn-hinweis {
+  margin: 0; padding: 0 12px 10px; background: var(--cw-papier);
+  color: var(--cw-leise-p); font: 400 .72rem/1.45 'Lora', Georgia, serif;
 }
-.omn-lang-btn:hover { opacity: 1; }
-.omn-lang-btn.omn-lang-active {
-  opacity: 1; color: #d4a030; font-weight: 700;
-}
+#omn-hinweis a { color: var(--cw-link-p); }
 
 /* Zustandsvarianten — für spätere Aktivierung */
 .omn-state-active #omn-led { fill: #f0b84a; }
-.omn-state-growing #omn-myzel { opacity: 0.7; }
+.omn-state-growing #omn-myzel { opacity: .7; }
 
 @media (max-width: 480px) {
-  #omn-widget {
-    left: 8px; right: 8px; width: auto;
-    bottom: 136px;
-    max-height: calc(100vh - 100px);
-    border-radius: 0px;
-  }
-  #omn-fab {
-    bottom: 72px; right: 16px;
-    width: 52px; height: 52px;
-  }
-  #omn-messages {
-    min-height: 80px;
-    max-height: min(200px, calc(100vh - 320px));
-  }
-  #omn-input-area {
-    padding: 8px 10px;
-  }
-  #omn-input {
-    font-size: 16px;
-    height: 40px;
-    max-height: 40px;
-  }
-  #omn-send {
-    padding: 8px 12px;
-    font-size: 13px;
-    height: 40px;
-  }
+  #omn-widget { left: 8px; right: 8px; width: auto; bottom: 136px; max-height: calc(100vh - 150px); }
+  #omn-fab { bottom: 72px; right: 14px; width: 48px; height: 48px; }
+  #omn-messages { min-height: 80px; max-height: min(240px, calc(100vh - 330px)); }
+  #omn-input { font-size: 16px; height: 42px; max-height: 42px; }
+  #omn-send { height: 42px; }
 }
-
-.omn-link { color: #d4a030; text-decoration: underline; }

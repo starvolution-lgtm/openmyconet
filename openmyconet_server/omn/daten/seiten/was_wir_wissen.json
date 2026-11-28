@@ -1,0 +1,1608 @@
+{
+ "_hinweis": "Seite „Was wir wissen – und was nicht“: Textfassung Robby 25.11.2026 (mit Beiler „besiedelt“, Merckx „Beleg“; Deutsch maßgeblich), übersetzt am 25.11.2026 abends. Dazu Beschriftungen der Vorlage, der beiden Zeichnungen, der Fachtabelle und des Bildnachweises. Quellenziffern setzt die Vorlage (vorschau_server.QUELLEN_WWW). Beim Einbau als www_<schluessel> in translations.json. Fukasawa 2024: „Agarplatte“ statt „Nährbodenplatte“ (Robby 25.11. abends). Olsson & Hansson: Fachtabelle ohne Geschwindigkeit, Abstand laut Buffi (Robby 25.11. abends). Bildnachweise direkt unter den Bildern (25.11. abends).",
+ "texte": {
+  "titel": {
+   "de": "Was wir wissen – und was nicht",
+   "en": "What we know – and what we don’t",
+   "nl": "Wat we weten – en wat niet",
+   "fr": "Ce que nous savons – et ce que nous ignorons",
+   "es": "Lo que sabemos y lo que no"
+  },
+  "marke": {
+   "de": "Verstehen · Erkenntnisweg, Schritt 2",
+   "en": "Understand · Path of discovery, step 2",
+   "nl": "Begrijpen · Kennispad, stap 2",
+   "fr": "Comprendre · Chemin de connaissance, étape 2",
+   "es": "Entender · Camino del conocimiento, paso 2"
+  },
+  "lead1": {
+   "de": "Pilznetzwerke haben in den vergangenen Jahren viel Aufmerksamkeit bekommen. Bücher, Filme und Vorträge erzählen von Wäldern, deren Bäume unterirdisch miteinander verbunden sind, und von Pilzen, in denen sich elektrische Signale messen lassen.",
+   "en": "Fungal networks have received a lot of attention in recent years. Books, films and talks tell of forests whose trees are connected underground, and of fungi in which electrical signals can be measured.",
+   "nl": "Schimmelnetwerken hebben de afgelopen jaren veel aandacht gekregen. Boeken, films en lezingen vertellen over bossen waarvan de bomen ondergronds met elkaar verbonden zijn, en over schimmels waarin elektrische signalen te meten zijn.",
+   "fr": "Les réseaux fongiques ont suscité beaucoup d’attention ces dernières années. Livres, films et conférences racontent des forêts dont les arbres sont reliés sous terre, et des champignons dans lesquels on peut mesurer des signaux électriques.",
+   "es": "Las redes de hongos han recibido mucha atención en los últimos años. Libros, películas y charlas hablan de bosques cuyos árboles están conectados bajo tierra y de hongos en los que se pueden medir señales eléctricas."
+  },
+  "lead2": {
+   "de": "Hinter diesen Erzählungen stehen wissenschaftliche Untersuchungen, deren Ergebnisse zum Teil wirklich erstaunlich sind. Doch wie viel wissen wir tatsächlich über diese Vorgänge? Was wurde bereits nachgewiesen und was ist bislang eine mögliche Erklärung?",
+   "en": "Behind these stories lie scientific studies, some of whose results are truly astonishing. But how much do we actually know about these processes? What has already been demonstrated, and what is so far only a possible explanation?",
+   "nl": "Achter deze verhalen staan wetenschappelijke onderzoeken met deels werkelijk verbazingwekkende resultaten. Maar hoeveel weten we eigenlijk over deze processen? Wat is al aangetoond en wat is voorlopig een mogelijke verklaring?",
+   "fr": "Derrière ces récits se trouvent des études scientifiques dont certains résultats sont vraiment étonnants. Mais que savons-nous réellement de ces processus ? Qu’est-ce qui a déjà été démontré, et qu’est-ce qui n’est pour l’instant qu’une explication possible ?",
+   "es": "Detrás de estos relatos hay estudios científicos con resultados en parte realmente asombrosos. Pero ¿cuánto sabemos de verdad sobre estos procesos? ¿Qué se ha demostrado ya y qué es por ahora una explicación posible?"
+  },
+  "lead3": {
+   "de": "Schauen wir uns einige dieser Untersuchungen etwas genauer an.",
+   "en": "Let’s take a closer look at some of these studies.",
+   "nl": "Laten we enkele van deze onderzoeken wat nauwkeuriger bekijken.",
+   "fr": "Examinons de plus près quelques-unes de ces études.",
+   "es": "Veamos algunos de estos estudios con más detalle."
+  },
+  "einladung": {
+   "de": "Gerade dort, an den offenen Stellen, beginnt unsere eigene Neugier.",
+   "en": "It is precisely there, at the open questions, that our own curiosity begins.",
+   "nl": "Juist daar, bij de open vragen, begint onze eigen nieuwsgierigheid.",
+   "fr": "C’est précisément là, dans les zones encore ouvertes, que commence notre propre curiosité.",
+   "es": "Justo ahí, en las preguntas abiertas, empieza nuestra propia curiosidad."
+  },
+  "bildnachweis": {
+   "de": "Naturaufnahme · Weiße Pilzfäden (Myzel) in zersetzter Laubstreu auf einem Waldboden · Foto: PerytonMango, CC BY-SA 4.0, Wikimedia Commons, ins WebP-Format umgewandelt, nicht beschnitten",
+   "en": "Nature photograph · White fungal threads (mycelium) in decomposing leaf litter on a forest floor · Photo: PerytonMango, CC BY-SA 4.0, Wikimedia Commons, converted to WebP, not cropped",
+   "nl": "Natuuropname · Witte schimmeldraden (mycelium) in verterend bladstrooisel op een bosbodem · Foto: PerytonMango, CC BY-SA 4.0, Wikimedia Commons, omgezet naar WebP, niet bijgesneden",
+   "fr": "Photographie nature · Filaments fongiques blancs (mycélium) dans une litière de feuilles en décomposition sur le sol d’une forêt · Photo : PerytonMango, CC BY-SA 4.0, Wikimedia Commons, converti au format WebP, non recadré",
+   "es": "Fotografía de naturaleza · Filamentos fúngicos blancos (micelio) en hojarasca en descomposición sobre el suelo de un bosque · Foto: PerytonMango, CC BY-SA 4.0, Wikimedia Commons, convertido a WebP, sin recortar"
+  },
+  "auf_dieser_seite": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "inhalt_quellen": {
+   "de": "Quellen und Fachangaben",
+   "en": "Sources and technical details",
+   "nl": "Bronnen en vakinformatie",
+   "fr": "Sources et précisions techniques",
+   "es": "Fuentes y datos técnicos"
+  },
+  "blick_marke": {
+   "de": "Auf einen Blick",
+   "en": "At a glance",
+   "nl": "In één oogopslag",
+   "fr": "En un coup d’œil",
+   "es": "De un vistazo"
+  },
+  "blick_titel": {
+   "de": "Zwei Themen, drei Fragen",
+   "en": "Two topics, three questions",
+   "nl": "Twee onderwerpen, drie vragen",
+   "fr": "Deux thèmes, trois questions",
+   "es": "Dos temas, tres preguntas"
+  },
+  "blick_1": {
+   "de": "Diese Seite behandelt zwei Themen, die oft miteinander in Verbindung gebracht werden, wissenschaftlich aber zunächst getrennt betrachtet werden müssen: Verbindungen zwischen Pflanzen über Pilzgeflechte und die elektrische Aktivität von Pilzen.",
+   "en": "This page deals with two topics that are often linked but scientifically must first be considered separately: connections between plants via fungal networks, and the electrical activity of fungi.",
+   "nl": "Deze pagina behandelt twee onderwerpen die vaak met elkaar in verband worden gebracht, maar wetenschappelijk eerst afzonderlijk moeten worden bekeken: verbindingen tussen planten via schimmelnetwerken en de elektrische activiteit van schimmels.",
+   "fr": "Cette page traite de deux thèmes souvent associés, mais qui doivent d’abord être considérés séparément sur le plan scientifique : les connexions entre plantes par l’intermédiaire de réseaux fongiques et l’activité électrique des champignons.",
+   "es": "Esta página trata dos temas que a menudo se relacionan entre sí, pero que desde el punto de vista científico deben examinarse primero por separado: las conexiones entre plantas a través de redes fúngicas y la actividad eléctrica de los hongos."
+  },
+  "spalte_wissen": {
+   "de": "Was wir bereits wissen",
+   "en": "What we already know",
+   "nl": "Wat we al weten",
+   "fr": "Ce que nous savons déjà",
+   "es": "Lo que ya sabemos"
+  },
+  "spalte_diskutiert": {
+   "de": "Was noch diskutiert wird",
+   "en": "What is still being debated",
+   "nl": "Waarover nog wordt gediscussieerd",
+   "fr": "Ce qui est encore débattu",
+   "es": "Lo que aún se debate"
+  },
+  "spalte_herausfinden": {
+   "de": "Was wir herausfinden möchten",
+   "en": "What we want to find out",
+   "nl": "Wat we willen ontdekken",
+   "fr": "Ce que nous voulons découvrir",
+   "es": "Lo que queremos averiguar"
+  },
+  "zeile_verbindungen": {
+   "de": "Verbindungen zwischen Pflanzen",
+   "en": "Connections between plants",
+   "nl": "Verbindingen tussen planten",
+   "fr": "Connexions entre plantes",
+   "es": "Conexiones entre plantas"
+  },
+  "zeile_elektrisch": {
+   "de": "Elektrische Aktivität",
+   "en": "Electrical activity",
+   "nl": "Elektrische activiteit",
+   "fr": "Activité électrique",
+   "es": "Actividad eléctrica"
+  },
+  "tab_v_wissen": {
+   "de": "Ein Pilz kann die Wurzeln mehrerer Pflanzen zugleich besiedeln und diese dadurch miteinander verbinden.",
+   "en": "A fungus can colonise the roots of several plants at once and thereby connect them.",
+   "nl": "Een schimmel kan de wortels van meerdere planten tegelijk koloniseren en ze daardoor met elkaar verbinden.",
+   "fr": "Un champignon peut coloniser simultanément les racines de plusieurs plantes et les relier ainsi entre elles.",
+   "es": "Un hongo puede colonizar a la vez las raíces de varias plantas y conectarlas así entre sí."
+  },
+  "tab_v_diskutiert": {
+   "de": "Wie verbreitet solche Verbindungen im Wald sind und was Pflanzen tatsächlich über sie austauschen.",
+   "en": "How widespread such connections are in forests and what plants actually exchange through them.",
+   "nl": "Hoe wijdverbreid zulke verbindingen in het bos zijn en wat planten er werkelijk via uitwisselen.",
+   "fr": "À quel point ces connexions sont répandues en forêt et ce que les plantes échangent réellement par leur intermédiaire.",
+   "es": "Hasta qué punto están extendidas estas conexiones en los bosques y qué intercambian realmente las plantas a través de ellas."
+  },
+  "tab_v_herausfinden": {
+   "de": "Ob sich zwischen benachbarten Messstellen zeitliche Zusammenhänge in der elektrischen Aktivität zeigen.",
+   "en": "Whether temporal relationships in electrical activity appear between neighbouring measuring points.",
+   "nl": "Of er tussen naburige meetpunten samenhangen in de tijd in de elektrische activiteit zichtbaar worden.",
+   "fr": "Si des liens temporels apparaissent dans l’activité électrique entre des points de mesure voisins.",
+   "es": "Si aparecen relaciones temporales en la actividad eléctrica entre puntos de medición vecinos."
+  },
+  "tab_e_wissen": {
+   "de": "In Pilzgeflechten lässt sich elektrische Aktivität messen, die sich bei Reizen verändern kann.",
+   "en": "Electrical activity can be measured in fungal networks, and it can change in response to stimuli.",
+   "nl": "In schimmelnetwerken is elektrische activiteit te meten die bij prikkels kan veranderen.",
+   "fr": "On peut mesurer dans les réseaux fongiques une activité électrique qui peut varier en réponse à des stimuli.",
+   "es": "En las redes fúngicas se puede medir una actividad eléctrica que puede cambiar ante estímulos."
+  },
+  "tab_e_diskutiert": {
+   "de": "Welche biologischen Vorgänge dahinterstehen und was die Muster bedeuten.",
+   "en": "Which biological processes lie behind it and what the patterns mean.",
+   "nl": "Welke biologische processen erachter zitten en wat de patronen betekenen.",
+   "fr": "Quels processus biologiques se cachent derrière et ce que signifient les motifs.",
+   "es": "Qué procesos biológicos hay detrás y qué significan los patrones."
+  },
+  "tab_e_herausfinden": {
+   "de": "Wie sich diese Aktivität unter natürlichen Bedingungen verändert: über lange Zeit, bei wechselndem Wetter, an vielen Orten.",
+   "en": "How this activity changes under natural conditions: over long periods, in changing weather, at many locations.",
+   "nl": "Hoe deze activiteit onder natuurlijke omstandigheden verandert: over lange tijd, bij wisselend weer, op veel plaatsen.",
+   "fr": "Comment cette activité évolue dans des conditions naturelles : sur de longues périodes, par temps changeant, en de nombreux endroits.",
+   "es": "Cómo cambia esta actividad en condiciones naturales: a lo largo del tiempo, con tiempo cambiante, en muchos lugares."
+  },
+  "blick_merksatz": {
+   "de": "Wichtig für alles, was folgt: Eine elektrische Messung allein kann weder zeigen, dass zwei Pflanzen über einen Pilz verbunden sind, noch, dass zwischen ihnen Informationen ausgetauscht werden. Dafür braucht es weitere Untersuchungsmethoden. Was Messungen leisten können und was nicht, erklären wir weiter unten.",
+   "en": "Important for everything that follows: an electrical measurement alone can show neither that two plants are connected via a fungus nor that information is exchanged between them. That requires further methods of investigation. We explain below what measurements can and cannot do.",
+   "nl": "Belangrijk voor alles wat volgt: een elektrische meting alleen kan niet aantonen dat twee planten via een schimmel verbonden zijn, en ook niet dat er tussen hen informatie wordt uitgewisseld. Daarvoor zijn aanvullende onderzoeksmethoden nodig. Wat metingen wel en niet kunnen, leggen we verderop uit.",
+   "fr": "Important pour tout ce qui suit : une mesure électrique ne peut à elle seule montrer ni que deux plantes sont reliées par un champignon, ni que des informations sont échangées entre elles. Pour cela, d’autres méthodes d’investigation sont nécessaires. Nous expliquons plus bas ce que les mesures peuvent apporter et ce qu’elles ne peuvent pas.",
+   "es": "Importante para todo lo que sigue: una medición eléctrica por sí sola no puede demostrar ni que dos plantas estén conectadas a través de un hongo ni que entre ellas se intercambie información. Para ello hacen falta otros métodos de investigación. Más abajo explicamos lo que pueden y no pueden aportar las mediciones."
+  },
+  "erkenntnis_marke": {
+   "de": "Einordnen",
+   "en": "Putting things in context",
+   "nl": "Plaatsen",
+   "fr": "Mettre en perspective",
+   "es": "Situar"
+  },
+  "erkenntnis_titel": {
+   "de": "Wie aus Beobachtungen Erkenntnisse werden",
+   "en": "How observations become knowledge",
+   "nl": "Hoe waarnemingen inzichten worden",
+   "fr": "Comment les observations deviennent des connaissances",
+   "es": "Cómo las observaciones se convierten en conocimiento"
+  },
+  "erkenntnis_1": {
+   "de": "Wie sicher eine Aussage ist, lässt sich selten an einer einzigen Studie festmachen. Vier Fragen helfen uns beim Einordnen, und vielleicht helfen sie auch dir, wenn du anderswo über Pilze liest.",
+   "en": "How certain a statement is can rarely be judged from a single study. Four questions help us to put things in context, and perhaps they will help you too when you read about fungi elsewhere.",
+   "nl": "Hoe zeker een uitspraak is, valt zelden af te leiden uit één enkele studie. Vier vragen helpen ons bij het plaatsen ervan, en misschien helpen ze jou ook als je elders over schimmels leest.",
+   "fr": "Le degré de certitude d’une affirmation se juge rarement à partir d’une seule étude. Quatre questions nous aident à faire le point, et peut-être t’aideront-elles aussi lorsque tu liras ailleurs des choses sur les champignons.",
+   "es": "Lo segura que es una afirmación rara vez puede determinarse a partir de un solo estudio. Cuatro preguntas nos ayudan a situarla, y quizá también te ayuden a ti cuando leas sobre hongos en otros sitios."
+  },
+  "frage1_titel": {
+   "de": "Gemessen oder gedeutet?",
+   "en": "Measured or interpreted?",
+   "nl": "Gemeten of geïnterpreteerd?",
+   "fr": "Mesuré ou interprété ?",
+   "es": "¿Medido o interpretado?"
+  },
+  "frage1_text": {
+   "de": "Eine Beobachtung („Die Spannung ändert sich, wenn es regnet“) ist etwas anderes als ihre Erklärung („Der Pilz reagiert auf den Regen“). Beides ist wichtig, doch eine Beobachtung allein bestätigt noch nicht ihre Erklärung.",
+   "en": "An observation (“The voltage changes when it rains”) is something different from its explanation (“The fungus reacts to the rain”). Both are important, but an observation alone does not confirm its explanation.",
+   "nl": "Een waarneming („De spanning verandert als het regent”) is iets anders dan de verklaring ervan („De schimmel reageert op de regen”). Beide zijn belangrijk, maar een waarneming alleen bevestigt nog niet de verklaring.",
+   "fr": "Une observation (« La tension change quand il pleut ») n’est pas la même chose que son explication (« Le champignon réagit à la pluie »). Les deux sont importantes, mais une observation à elle seule ne confirme pas son explication.",
+   "es": "Una observación («La tensión cambia cuando llueve») es algo distinto de su explicación («El hongo reacciona a la lluvia»). Ambas son importantes, pero una observación por sí sola no confirma su explicación."
+  },
+  "frage2_titel": {
+   "de": "Einmal gezeigt oder mehrfach bestätigt?",
+   "en": "Shown once or confirmed repeatedly?",
+   "nl": "Eén keer aangetoond of meermaals bevestigd?",
+   "fr": "Montré une fois ou confirmé à plusieurs reprises ?",
+   "es": "¿Mostrado una vez o confirmado varias veces?"
+  },
+  "frage2_text": {
+   "de": "Ein Befund wird belastbarer, wenn andere Forschungsgruppen ihn mit eigenen Versuchen bestätigen können. Das bedeutet nicht, dass neue Ergebnisse weniger wertvoll sind. Ihre unabhängige Bestätigung braucht jedoch Zeit.",
+   "en": "A finding becomes more robust when other research groups can confirm it with their own experiments. This does not mean that new results are less valuable. Their independent confirmation, however, takes time.",
+   "nl": "Een bevinding wordt betrouwbaarder als andere onderzoeksgroepen haar met eigen experimenten kunnen bevestigen. Dat betekent niet dat nieuwe resultaten minder waardevol zijn. Hun onafhankelijke bevestiging kost echter tijd.",
+   "fr": "Un résultat devient plus solide lorsque d’autres équipes de recherche peuvent le confirmer par leurs propres expériences. Cela ne signifie pas que les résultats récents aient moins de valeur. Leur confirmation indépendante demande cependant du temps.",
+   "es": "Un hallazgo se vuelve más sólido cuando otros grupos de investigación pueden confirmarlo con sus propios experimentos. Eso no significa que los resultados nuevos valgan menos. Sin embargo, su confirmación independiente lleva tiempo."
+  },
+  "frage3_titel": {
+   "de": "Im Labor oder im Freiland?",
+   "en": "In the laboratory or in the field?",
+   "nl": "In het laboratorium of in het veld?",
+   "fr": "En laboratoire ou sur le terrain ?",
+   "es": "¿En el laboratorio o en el campo?"
+  },
+  "frage3_text": {
+   "de": "Im Labor lassen sich Bedingungen kontrollieren und einzelne Einflüsse gezielt prüfen. Im Freiland zeigt sich, was unter natürlichen Bedingungen geschieht, doch dort wirken viele Einflüsse gleichzeitig. Beide Ansätze haben ihre Stärken. Sie beantworten unterschiedliche Fragen und ergänzen sich.",
+   "en": "In the laboratory, conditions can be controlled and individual influences tested specifically. In the field, we see what happens under natural conditions, but many influences act at the same time. Both approaches have their strengths. They answer different questions and complement each other.",
+   "nl": "In het laboratorium kunnen omstandigheden worden gecontroleerd en afzonderlijke invloeden gericht worden getest. In het veld blijkt wat er onder natuurlijke omstandigheden gebeurt, maar daar werken veel invloeden tegelijk. Beide benaderingen hebben hun sterke kanten. Ze beantwoorden verschillende vragen en vullen elkaar aan.",
+   "fr": "En laboratoire, on peut contrôler les conditions et tester de manière ciblée des influences isolées. Sur le terrain, on voit ce qui se passe dans des conditions naturelles, mais de nombreuses influences agissent en même temps. Les deux approches ont leurs points forts. Elles répondent à des questions différentes et se complètent.",
+   "es": "En el laboratorio se pueden controlar las condiciones y examinar de forma específica influencias concretas. En el campo se ve lo que ocurre en condiciones naturales, pero allí actúan muchas influencias a la vez. Ambos enfoques tienen sus puntos fuertes. Responden a preguntas distintas y se complementan."
+  },
+  "frage4_titel": {
+   "de": "Begutachtet oder vorab veröffentlicht?",
+   "en": "Peer-reviewed or published in advance?",
+   "nl": "Beoordeeld of vooraf gepubliceerd?",
+   "fr": "Évalué par des pairs ou publié en avance ?",
+   "es": "¿Revisado por pares o publicado por adelantado?"
+  },
+  "frage4_text": {
+   "de": "In begutachteten Fachzeitschriften haben unabhängige Fachleute eine Arbeit vor der Veröffentlichung geprüft. Das ist eine wichtige Qualitätskontrolle, aber keine Garantie für Richtigkeit. Vorabveröffentlichungen (Preprints) machen Ergebnisse schneller zugänglich, sind aber noch nicht auf diese Weise geprüft. Wir kennzeichnen sie deshalb.",
+   "en": "In peer-reviewed journals, independent experts have checked a work before publication. This is an important quality control, but no guarantee of correctness. Preprints make results available more quickly but have not yet been checked in this way. That is why we label them.",
+   "nl": "In tijdschriften met peerreview hebben onafhankelijke vakmensen een publicatie vóór verschijning beoordeeld. Dat is een belangrijke kwaliteitscontrole, maar geen garantie voor juistheid. Voorpublicaties (preprints) maken resultaten sneller toegankelijk, maar zijn nog niet op deze manier beoordeeld. Daarom markeren we ze.",
+   "fr": "Dans les revues à comité de lecture, des spécialistes indépendants ont examiné un travail avant sa publication. C’est un contrôle de qualité important, mais pas une garantie d’exactitude. Les prépublications (preprints) rendent les résultats accessibles plus rapidement, mais n’ont pas encore été examinées de cette façon. C’est pourquoi nous les signalons.",
+   "es": "En las revistas con revisión por pares, especialistas independientes han examinado un trabajo antes de su publicación. Es un control de calidad importante, pero no una garantía de que sea correcto. Los preprints hacen que los resultados estén disponibles antes, pero aún no han sido revisados de este modo. Por eso los señalamos."
+  },
+  "erkenntnis_moment": {
+   "de": "Auch diese Seite ist eine Momentaufnahme. Die Forschung geht weiter, und wir werden den Text anpassen, wenn sich der Kenntnisstand ändert.",
+   "en": "This page, too, is a snapshot. Research continues, and we will update the text when the state of knowledge changes.",
+   "nl": "Ook deze pagina is een momentopname. Het onderzoek gaat verder, en we passen de tekst aan als de stand van kennis verandert.",
+   "fr": "Cette page n’est elle aussi qu’un instantané. La recherche continue, et nous adapterons le texte lorsque l’état des connaissances évoluera.",
+   "es": "También esta página es una instantánea. La investigación continúa y adaptaremos el texto cuando cambie el estado del conocimiento."
+  },
+  "stand": {
+   "de": "Stand: {datum}",
+   "en": "Last updated: {datum}",
+   "nl": "Stand: {datum}",
+   "fr": "Mise à jour : {datum}",
+   "es": "Actualizado: {datum}"
+  },
+  "teil_a": {
+   "de": "Teil A",
+   "en": "Part A",
+   "nl": "Deel A",
+   "fr": "Partie A",
+   "es": "Parte A"
+  },
+  "teil_a_name": {
+   "de": "Verbindungen zwischen Pflanzen",
+   "en": "Connections between plants",
+   "nl": "Verbindingen tussen planten",
+   "fr": "Connexions entre plantes",
+   "es": "Conexiones entre plantas"
+  },
+  "www_marke": {
+   "de": "Netzwerke im Wald",
+   "en": "Networks in the forest",
+   "nl": "Netwerken in het bos",
+   "fr": "Réseaux en forêt",
+   "es": "Redes en el bosque"
+  },
+  "www_titel": {
+   "de": "Das „Wood Wide Web“",
+   "en": "The “Wood Wide Web”",
+   "nl": "Het „Wood Wide Web”",
+   "fr": "Le « Wood Wide Web »",
+   "es": "La «Wood Wide Web»"
+  },
+  "www_1": {
+   "de": "Kaum eine Vorstellung aus der Bodenforschung hat so viele Menschen fasziniert wie die vom „Wood Wide Web“: Bäume, die über Pilzgeflechte miteinander verbunden sind, Nährstoffe teilen und vielleicht sogar ihren Nachwuchs versorgen.",
+   "en": "Hardly any idea from soil research has fascinated as many people as that of the “Wood Wide Web”: trees connected via fungal networks, sharing nutrients and perhaps even caring for their offspring.",
+   "nl": "Nauwelijks een idee uit het bodemonderzoek heeft zoveel mensen gefascineerd als dat van het „Wood Wide Web”: bomen die via schimmelnetwerken met elkaar verbonden zijn, voedingsstoffen delen en misschien zelfs voor hun nakomelingen zorgen.",
+   "fr": "Peu d’idées issues de la recherche sur les sols ont fasciné autant de monde que celle du « Wood Wide Web » : des arbres reliés par des réseaux fongiques, qui partagent des nutriments et prennent peut-être même soin de leur descendance.",
+   "es": "Pocas ideas de la investigación del suelo han fascinado a tanta gente como la de la «Wood Wide Web»: árboles conectados a través de redes de hongos que comparten nutrientes y quizá incluso cuidan de su descendencia."
+  },
+  "www_2": {
+   "de": "Diese Vorstellung geht maßgeblich auf die Arbeiten der kanadischen Forstwissenschaftlerin Suzanne Simard zurück{q} und hat den Blick vieler Menschen auf den Waldboden verändert. Der Begriff selbst stand im August 1997 auf dem Titelblatt der Fachzeitschrift <i>Nature</i>, in der damals eine ihrer Arbeiten erschien.{q}",
+   "en": "This idea goes back largely to the work of the Canadian forest scientist Suzanne Simard{q} and has changed how many people see the forest floor. The term itself appeared on the cover of the journal <i>Nature</i> in August 1997, in the issue that carried one of her papers.{q}",
+   "nl": "Dit idee gaat grotendeels terug op het werk van de Canadese bosbouwwetenschapper Suzanne Simard{q} en heeft de blik van veel mensen op de bosbodem veranderd. De term zelf stond in augustus 1997 op de omslag van het vakblad <i>Nature</i>, waarin toen een van haar artikelen verscheen.{q}",
+   "fr": "Cette idée remonte pour une large part aux travaux de la chercheuse forestière canadienne Suzanne Simard{q} et a changé le regard de beaucoup de gens sur le sol forestier. Le terme lui-même figurait en août 1997 sur la couverture de la revue <i>Nature</i>, dans le numéro où paraissait l’un de ses articles.{q}",
+   "es": "Esta idea se remonta en gran medida a los trabajos de la científica forestal canadiense Suzanne Simard{q} y ha cambiado la forma en que mucha gente ve el suelo del bosque. El propio término apareció en agosto de 1997 en la portada de la revista <i>Nature</i>, en el número que publicaba uno de sus trabajos.{q}"
+  },
+  "www_wissen_1": {
+   "de": "Mykorrhizapilze leben in Partnerschaft mit Pflanzen. Ein einzelner Pilz kann dabei die Wurzeln mehrerer Pflanzen besiedeln, auch wenn diese unterschiedlichen Arten angehören. Wie das funktioniert, erklären wir auf der Seite „Leben im Boden“.",
+   "en": "Mycorrhizal fungi live in partnership with plants. A single fungus can colonise the roots of several plants, even if they belong to different species. We explain how this works on the page “Life in the soil”.",
+   "nl": "Mycorrhizaschimmels leven in partnerschap met planten. Eén enkele schimmel kan daarbij de wortels van meerdere planten koloniseren, ook als die tot verschillende soorten behoren. Hoe dat werkt, leggen we uit op de pagina „Leven in de bodem”.",
+   "fr": "Les champignons mycorhiziens vivent en partenariat avec les plantes. Un seul champignon peut coloniser les racines de plusieurs plantes, même si elles appartiennent à des espèces différentes. Nous expliquons comment cela fonctionne sur la page « La vie dans le sol ».",
+   "es": "Los hongos micorrícicos viven asociados a las plantas. Un solo hongo puede colonizar las raíces de varias plantas, aunque pertenezcan a especies distintas. Explicamos cómo funciona en la página «Vida en el suelo»."
+  },
+  "www_wissen_2": {
+   "de": "Dass solche Verbindungen im Wald tatsächlich vorkommen, haben Forschende mit Erbgutanalysen gezeigt. In einem alten Douglasienwald untersuchten Beiler, Simard und Kollegen eine Fläche von 30 mal 30 Metern. Mithilfe genetischer Untersuchungen ermittelten sie, welche Bäume von denselben Pilzindividuen besiedelt waren. Einzelne Pilzindividuen besiedelten bis zu 19 Bäume.",
+   "en": "Researchers have used DNA analyses to show that such connections really occur in forests. In an old Douglas-fir forest, Beiler, Simard and colleagues studied an area of 30 by 30 metres. Using genetic analyses, they determined which trees were colonised by the same fungal individuals. Individual fungi colonised up to 19 trees.",
+   "nl": "Dat zulke verbindingen in het bos werkelijk voorkomen, hebben onderzoekers met DNA-analyses aangetoond. In een oud douglassparrenbos onderzochten Beiler, Simard en collega’s een oppervlak van 30 bij 30 meter. Met genetisch onderzoek stelden ze vast welke bomen door dezelfde schimmelindividuen gekoloniseerd waren. Afzonderlijke schimmelindividuen koloniseerden tot 19 bomen.",
+   "fr": "Des chercheurs ont montré par des analyses génétiques que de telles connexions existent réellement en forêt. Dans une vieille forêt de douglas, Beiler, Simard et leurs collègues ont étudié une surface de 30 mètres sur 30. Grâce à des analyses génétiques, ils ont déterminé quels arbres étaient colonisés par les mêmes individus fongiques. Certains individus colonisaient jusqu’à 19 arbres.",
+   "es": "Mediante análisis genéticos, los investigadores han demostrado que estas conexiones existen realmente en los bosques. En un viejo bosque de abetos de Douglas, Beiler, Simard y sus colegas estudiaron una superficie de 30 por 30 metros. Con ayuda de análisis genéticos determinaron qué árboles estaban colonizados por los mismos individuos fúngicos. Algunos individuos colonizaban hasta 19 árboles."
+  },
+  "www_disk_1": {
+   "de": "Noch faszinierender als die Frage, ob solche Verbindungen bestehen, ist die Frage, welche Folgen sich daraus ergeben.",
+   "en": "Even more fascinating than the question of whether such connections exist is the question of what follows from them.",
+   "nl": "Nog fascinerender dan de vraag óf zulke verbindingen bestaan, is de vraag welke gevolgen ze hebben.",
+   "fr": "Plus fascinante encore que la question de savoir si de telles connexions existent est celle de leurs conséquences.",
+   "es": "Aún más fascinante que la pregunta de si existen estas conexiones es la de qué consecuencias tienen."
+  },
+  "www_disk_2": {
+   "de": "1997 berichteten Simard und Kollegen in der Fachzeitschrift Nature von einem Freilandversuch in Kanada. Mit markiertem Kohlenstoff verfolgten sie, wie Kohlenstoff zwischen jungen Papierbirken und Douglasien übertragen wurde. Die Übertragung erfolgte in beide Richtungen, wobei die Douglasien unterm Strich Kohlenstoff hinzugewannen.",
+   "en": "In 1997, Simard and colleagues reported in the journal Nature on a field experiment in Canada. Using labelled carbon, they traced how carbon was transferred between young paper birches and Douglas firs. The transfer went in both directions, with the Douglas firs gaining carbon overall.",
+   "nl": "In 1997 berichtten Simard en collega’s in het vakblad Nature over een veldproef in Canada. Met gemerkte koolstof volgden ze hoe koolstof werd overgedragen tussen jonge papierberken en douglassparren. De overdracht verliep in beide richtingen, waarbij de douglassparren per saldo koolstof wonnen.",
+   "fr": "En 1997, Simard et ses collègues ont rendu compte dans la revue Nature d’une expérience de terrain au Canada. À l’aide de carbone marqué, ils ont suivi le transfert de carbone entre de jeunes bouleaux à papier et des douglas. Le transfert se faisait dans les deux sens, les douglas gagnant au total du carbone.",
+   "es": "En 1997, Simard y sus colegas publicaron en la revista Nature un experimento de campo realizado en Canadá. Con carbono marcado siguieron cómo se transfería el carbono entre abedules de papel jóvenes y abetos de Douglas. La transferencia se produjo en ambas direcciones y, en conjunto, los abetos de Douglas ganaron carbono."
+  },
+  "www_disk_3": {
+   "de": "Experimente unter kontrollierten Bedingungen deuteten später darauf hin, dass Pflanzen über gemeinsame Pilzgeflechte auch auf Bedrohungen ihrer Nachbarn reagieren können. Gesunde Tomatenpflanzen zeigten verstärkte Abwehrreaktionen, wenn sie über Pilzgeflechte mit von einem Krankheitserreger befallenen Pflanzen verbunden waren.{q} Bohnenpflanzen veränderten die Zusammensetzung der Duftstoffe, die sie abgaben, wenn sie mit von Blattläusen befallenen Nachbarpflanzen verbunden waren, aber nur dann.{q}",
+   "en": "Experiments under controlled conditions later suggested that plants can also respond to threats to their neighbours via shared fungal networks. Healthy tomato plants showed stronger defence responses when they were connected via fungal networks to plants infected with a pathogen.{q} Bean plants changed the composition of the scents they released when they were connected to neighbouring plants infested with aphids – but only then.{q}",
+   "nl": "Experimenten onder gecontroleerde omstandigheden wezen er later op dat planten via gemeenschappelijke schimmelnetwerken ook kunnen reageren op bedreigingen van hun buren. Gezonde tomatenplanten vertoonden sterkere afweerreacties als ze via schimmelnetwerken verbonden waren met planten die door een ziekteverwekker waren aangetast.{q} Bonenplanten veranderden de samenstelling van de geurstoffen die ze afgaven als ze verbonden waren met door bladluizen aangetaste buurplanten – maar alleen dan.{q}",
+   "fr": "Des expériences en conditions contrôlées ont ensuite suggéré que les plantes peuvent aussi réagir, via des réseaux fongiques communs, aux menaces qui pèsent sur leurs voisines. Des plants de tomate sains présentaient des réactions de défense renforcées lorsqu’ils étaient reliés par des réseaux fongiques à des plants infectés par un agent pathogène.{q} Des plants de fève modifiaient la composition des substances odorantes qu’ils émettaient lorsqu’ils étaient reliés à des voisins infestés par des pucerons – mais seulement dans ce cas.{q}",
+   "es": "Experimentos en condiciones controladas sugirieron más tarde que las plantas también pueden reaccionar, a través de redes fúngicas comunes, a las amenazas que sufren sus vecinas. Plantas de tomate sanas mostraron reacciones de defensa más intensas cuando estaban conectadas mediante redes fúngicas con plantas infectadas por un patógeno.{q} Plantas de haba cambiaron la composición de las sustancias aromáticas que emitían cuando estaban conectadas con plantas vecinas infestadas de pulgones, pero solo entonces.{q}"
+  },
+  "www_disk_4": {
+   "de": "Eine Übersichtsarbeit fasste 2015 solche Hinweise zusammen.{q} Die Frage, wie solche Signale über Pilznetzwerke weitergegeben werden könnten, beschäftigt zunehmend die Forschung.{q}",
+   "en": "A 2015 review summarised such indications.{q} The question of how such signals might be passed on via fungal networks is increasingly occupying researchers.{q}",
+   "nl": "Een overzichtsartikel vatte zulke aanwijzingen in 2015 samen.{q} De vraag hoe zulke signalen via schimmelnetwerken zouden kunnen worden doorgegeven, houdt onderzoekers steeds meer bezig.{q}",
+   "fr": "Une synthèse publiée en 2015 a rassemblé ces indices.{q} La question de savoir comment de tels signaux pourraient être transmis par les réseaux fongiques occupe de plus en plus la recherche.{q}",
+   "es": "Una revisión de 2015 recopiló estos indicios.{q} La cuestión de cómo podrían transmitirse estas señales a través de redes fúngicas ocupa cada vez más a la investigación.{q}"
+  },
+  "kritik_marke": {
+   "de": "Die Kritik",
+   "en": "The criticism",
+   "nl": "De kritiek",
+   "fr": "La critique",
+   "es": "La crítica"
+  },
+  "kritik_1": {
+   "de": "Diese Arbeiten haben eine lebhafte Diskussion ausgelöst. 2023 prüften Justine Karst und Kollegen drei verbreitete Aussagen über Pilznetzwerke im Wald.",
+   "en": "This work sparked a lively debate. In 2023, Justine Karst and colleagues examined three common claims about fungal networks in forests.",
+   "nl": "Dit werk heeft een levendige discussie op gang gebracht. In 2023 onderzochten Justine Karst en collega’s drie veelgehoorde uitspraken over schimmelnetwerken in het bos.",
+   "fr": "Ces travaux ont suscité un débat animé. En 2023, Justine Karst et ses collègues ont examiné trois affirmations répandues sur les réseaux fongiques en forêt.",
+   "es": "Estos trabajos desencadenaron un vivo debate. En 2023, Justine Karst y sus colegas examinaron tres afirmaciones extendidas sobre las redes fúngicas en los bosques."
+  },
+  "kritik_2": {
+   "de": "Ihr Ergebnis: Dass solche Netzwerke im Wald weit verbreitet sind und dass Jungbäume über sie mit Ressourcen versorgt werden und deshalb besser wachsen, ist nach ihrer Auswertung nicht ausreichend belegt. Für die Aussage, alte Bäume schickten ihrem Nachwuchs gezielt Nährstoffe und Warnsignale, fanden sie keine begutachteten Belege. Zugleich stellten sie fest, dass Studien mit positiven Ergebnissen häufiger zitiert werden.",
+   "en": "Their conclusion: according to their analysis, there is insufficient evidence that such networks are widespread in forests and that young trees are supplied with resources through them and therefore grow better. For the claim that old trees deliberately send nutrients and warning signals to their offspring, they found no peer-reviewed evidence. They also found that studies with positive results are cited more often.",
+   "nl": "Hun conclusie: dat zulke netwerken in het bos wijdverbreid zijn en dat jonge bomen er via deze netwerken hulpbronnen door krijgen en daardoor beter groeien, is volgens hun analyse onvoldoende onderbouwd. Voor de bewering dat oude bomen hun nakomelingen gericht voedingsstoffen en waarschuwingssignalen sturen, vonden ze geen beoordeeld bewijs. Tegelijk stelden ze vast dat studies met positieve resultaten vaker worden geciteerd.",
+   "fr": "Leur conclusion : selon leur analyse, il n’est pas suffisamment établi que de tels réseaux sont très répandus en forêt ni que les jeunes arbres reçoivent par leur intermédiaire des ressources qui les font mieux pousser. Pour l’affirmation selon laquelle les vieux arbres enverraient délibérément des nutriments et des signaux d’alerte à leur descendance, ils n’ont trouvé aucune preuve évaluée par des pairs. Ils ont aussi constaté que les études aux résultats positifs sont plus souvent citées.",
+   "es": "Su conclusión: según su análisis, no está suficientemente demostrado que estas redes estén muy extendidas en los bosques ni que los árboles jóvenes reciban a través de ellas recursos que les hagan crecer mejor. Para la afirmación de que los árboles viejos envían deliberadamente nutrientes y señales de alarma a su descendencia no encontraron pruebas revisadas por pares. Además, constataron que los estudios con resultados positivos se citan con más frecuencia."
+  },
+  "kritik_3": {
+   "de": "Eine weitere Übersichtsarbeit kam im selben Jahr zu dem Schluss, dass ein nennenswerter Nettotransport von Kohlenstoff über solche Netzwerke, von dem die Empfänger profitieren, bisher nicht nachgewiesen ist.",
+   "en": "Another review in the same year concluded that a significant net transfer of carbon via such networks, from which the recipients benefit, has not yet been demonstrated.",
+   "nl": "Een ander overzichtsartikel kwam in hetzelfde jaar tot de conclusie dat een noemenswaardig nettotransport van koolstof via zulke netwerken, waarvan de ontvangers profiteren, tot nu toe niet is aangetoond.",
+   "fr": "Une autre synthèse a conclu la même année qu’un transfert net notable de carbone par ces réseaux, dont les receveurs tireraient profit, n’a pas encore été démontré.",
+   "es": "Otra revisión del mismo año concluyó que hasta ahora no se ha demostrado un transporte neto apreciable de carbono a través de estas redes del que se beneficien los receptores."
+  },
+  "erwiderung_marke": {
+   "de": "Die Erwiderung",
+   "en": "The reply",
+   "nl": "Het weerwoord",
+   "fr": "La réponse",
+   "es": "La réplica"
+  },
+  "erwiderung_1": {
+   "de": "Simard und Kollegen antworteten darauf in einem Meinungsbeitrag. Aus ihrer Sicht zeigen zahlreiche Untersuchungen mit unterschiedlichen Methoden, dass solche Netzwerke vorkommen und dass Stoffe zwischen Bäumen auf mehreren Wegen gleichzeitig transportiert werden: über Pilze, über Wurzeln und über den Boden. Ihrer Ansicht nach wurden Labor- und Gewächshausversuche bei der Kritik nicht ausreichend berücksichtigt.",
+   "en": "Simard and colleagues responded in an opinion article. In their view, numerous studies using different methods show that such networks occur and that substances are transported between trees along several pathways at once: via fungi, via roots and via the soil. In their opinion, the criticism did not take sufficient account of laboratory and greenhouse experiments.",
+   "nl": "Simard en collega’s reageerden daarop in een opiniestuk. Volgens hen tonen talrijke onderzoeken met verschillende methoden aan dat zulke netwerken voorkomen en dat stoffen tussen bomen langs meerdere wegen tegelijk worden getransporteerd: via schimmels, via wortels en via de bodem. Volgens hen werd in de kritiek onvoldoende rekening gehouden met laboratorium- en kasproeven.",
+   "fr": "Simard et ses collègues y ont répondu dans un article d’opinion. Selon eux, de nombreuses études menées avec des méthodes différentes montrent que ces réseaux existent et que des substances circulent entre les arbres par plusieurs voies à la fois : par les champignons, par les racines et par le sol. À leur avis, la critique n’a pas suffisamment pris en compte les expériences en laboratoire et en serre.",
+   "es": "Simard y sus colegas respondieron en un artículo de opinión. En su opinión, numerosos estudios con métodos diferentes muestran que estas redes existen y que las sustancias se transportan entre árboles por varias vías a la vez: a través de los hongos, de las raíces y del suelo. Según ellos, la crítica no tuvo suficientemente en cuenta los experimentos de laboratorio y de invernadero."
+  },
+  "erwiderung_2": {
+   "de": "Eine weitere Perspektive bieten Pflanzen, die einen Teil oder sogar ihren gesamten Kohlenstoffbedarf über ihre Pilzpartner decken. Vincent Merckx und Kollegen sehen in diesen mykoheterotrophen Pflanzen einen natürlichen Beleg dafür, dass Kohlenstoff über gemeinsame Pilzpartner von einer Pflanze zur anderen gelangen kann.{q} Dass Bäume ihren Nachwuchs auf diesem Weg gezielt versorgen, folgt daraus allerdings nicht.",
+   "en": "Another perspective is offered by plants that cover part or even all of their carbon needs through their fungal partners. Vincent Merckx and colleagues see these mycoheterotrophic plants as natural evidence that carbon can pass from one plant to another via shared fungal partners.{q} It does not follow from this, however, that trees deliberately supply their offspring in this way.",
+   "nl": "Een ander perspectief bieden planten die een deel of zelfs hun hele koolstofbehoefte via hun schimmelpartners dekken. Vincent Merckx en collega’s zien in deze mycoheterotrofe planten een natuurlijk bewijs dat koolstof via gemeenschappelijke schimmelpartners van de ene plant naar de andere kan gaan.{q} Dat bomen hun nakomelingen op deze manier gericht voeden, volgt daar echter niet uit.",
+   "fr": "Une autre perspective est offerte par des plantes qui couvrent une partie, voire la totalité, de leurs besoins en carbone grâce à leurs partenaires fongiques. Vincent Merckx et ses collègues voient dans ces plantes mycohétérotrophes une preuve naturelle que le carbone peut passer d’une plante à l’autre par des partenaires fongiques communs.{q} Il n’en découle toutefois pas que les arbres nourrissent délibérément leur descendance de cette façon.",
+   "es": "Otra perspectiva la ofrecen las plantas que cubren parte o incluso la totalidad de sus necesidades de carbono a través de sus socios fúngicos. Vincent Merckx y sus colegas ven en estas plantas micoheterótrofas una prueba natural de que el carbono puede pasar de una planta a otra a través de socios fúngicos comunes.{q} Sin embargo, de ello no se deduce que los árboles abastezcan deliberadamente a su descendencia por esta vía."
+  },
+  "www_disk_5": {
+   "de": "Wichtig ist, was diese Kritik sagt und was nicht: Sie bestreitet nicht, dass Pilze Pflanzen verbinden können. Sie fragt vielmehr, inwieweit die vorliegenden Daten die weitergehenden Deutungen stützen.",
+   "en": "It is important to note what this criticism says and what it does not: it does not dispute that fungi can connect plants. Rather, it asks to what extent the available data support the further-reaching interpretations.",
+   "nl": "Belangrijk is wat deze kritiek wel en niet zegt: ze ontkent niet dat schimmels planten kunnen verbinden. Ze vraagt veeleer in hoeverre de beschikbare gegevens de verdergaande interpretaties ondersteunen.",
+   "fr": "Il importe de voir ce que dit cette critique et ce qu’elle ne dit pas : elle ne conteste pas que les champignons puissent relier des plantes. Elle se demande plutôt dans quelle mesure les données disponibles étayent les interprétations plus poussées.",
+   "es": "Es importante ver lo que dice esta crítica y lo que no: no niega que los hongos puedan conectar plantas. Se pregunta más bien hasta qué punto los datos disponibles respaldan las interpretaciones de mayor alcance."
+  },
+  "www_disk_6": {
+   "de": "Ein Teil dieser offenen Fragen ergibt sich aus den Schwierigkeiten bei der Untersuchung solcher Netzwerke. Ob ein Stoff tatsächlich durch den Pilz übertragen wurde und nicht auf anderem Wege durch den Boden, ist im Freiland nur schwer nachzuweisen. Eine systematische Auswertung von 2025 zeigt, dass nur sehr wenige Studien die strengsten Kriterien für einen solchen Nachweis erfüllen und dass vor allem Freilanddaten fehlen.",
+   "en": "Some of these open questions arise from the difficulty of studying such networks. Whether a substance was really transferred through the fungus and not by another route through the soil is hard to prove in the field. A 2025 systematic analysis shows that very few studies meet the strictest criteria for such proof and that field data in particular are lacking.",
+   "nl": "Een deel van deze open vragen komt voort uit de moeilijkheden bij het onderzoeken van zulke netwerken. Of een stof werkelijk via de schimmel is overgedragen en niet langs een andere weg door de bodem, is in het veld maar moeilijk aan te tonen. Een systematische analyse uit 2025 laat zien dat maar heel weinig studies aan de strengste criteria voor zo’n bewijs voldoen en dat vooral veldgegevens ontbreken.",
+   "fr": "Une partie de ces questions ouvertes tient aux difficultés d’étude de tels réseaux. Il est difficile de prouver sur le terrain qu’une substance a réellement été transférée par le champignon et non par une autre voie, à travers le sol. Une analyse systématique de 2025 montre que très peu d’études remplissent les critères les plus stricts d’une telle preuve et que ce sont surtout les données de terrain qui manquent.",
+   "es": "Parte de estas preguntas abiertas se debe a las dificultades para estudiar estas redes. En el campo es difícil demostrar que una sustancia se transfirió realmente a través del hongo y no por otra vía a través del suelo. Un análisis sistemático de 2025 muestra que muy pocos estudios cumplen los criterios más estrictos para tal demostración y que faltan sobre todo datos de campo."
+  },
+  "www_kern": {
+   "de": "Vielleicht werden wir manche dieser Zusammenhänge eines Tages ganz anders verstehen als heute. Gerade deshalb lohnt es sich, die Forschung auf diesem Gebiet weiterzuverfolgen.",
+   "en": "Perhaps one day we will understand some of these relationships quite differently from today. That is exactly why it is worth continuing to follow research in this field.",
+   "nl": "Misschien zullen we sommige van deze verbanden ooit heel anders begrijpen dan nu. Juist daarom loont het de moeite om het onderzoek op dit gebied te blijven volgen.",
+   "fr": "Peut-être comprendrons-nous un jour certains de ces liens tout autrement qu’aujourd’hui. C’est justement pour cela qu’il vaut la peine de continuer à suivre la recherche dans ce domaine.",
+   "es": "Quizá algún día entendamos algunas de estas relaciones de forma muy distinta a la actual. Precisamente por eso merece la pena seguir de cerca la investigación en este campo."
+  },
+  "www_herausfinden": {
+   "de": "Ob Stoffe über Pilzgeflechte von Baum zu Baum transportiert werden, können wir mit unseren Messungen nicht klären. Wir können aber untersuchen, ob zwischen benachbarten Messstellen im Boden zeitliche Zusammenhänge in der elektrischen Aktivität erkennbar sind. Auch das Ausbleiben solcher Zusammenhänge wäre für uns ein wichtiges Ergebnis.",
+   "en": "Whether substances are transported from tree to tree via fungal networks is something our measurements cannot settle. But we can investigate whether temporal relationships in electrical activity can be seen between neighbouring measuring points in the soil. The absence of such relationships would also be an important result for us.",
+   "nl": "Of stoffen via schimmelnetwerken van boom naar boom worden getransporteerd, kunnen we met onze metingen niet ophelderen. We kunnen wel onderzoeken of er tussen naburige meetpunten in de bodem samenhangen in de tijd in de elektrische activiteit herkenbaar zijn. Ook het ontbreken van zulke samenhangen zou voor ons een belangrijk resultaat zijn.",
+   "fr": "Nos mesures ne permettent pas d’établir si des substances circulent d’arbre en arbre par les réseaux fongiques. Mais nous pouvons examiner si des liens temporels apparaissent dans l’activité électrique entre des points de mesure voisins dans le sol. L’absence de tels liens serait elle aussi un résultat important pour nous.",
+   "es": "Con nuestras mediciones no podemos aclarar si las sustancias se transportan de árbol en árbol a través de redes fúngicas. Pero sí podemos estudiar si se aprecian relaciones temporales en la actividad eléctrica entre puntos de medición vecinos en el suelo. También la ausencia de tales relaciones sería para nosotros un resultado importante."
+  },
+  "forschungsfragen_link": {
+   "de": "Unsere Forschungsfragen: Was wir herausfinden möchten",
+   "en": "Our research questions: What we want to find out",
+   "nl": "Onze onderzoeksvragen: Wat we willen ontdekken",
+   "fr": "Nos questions de recherche : ce que nous voulons découvrir",
+   "es": "Nuestras preguntas de investigación: lo que queremos averiguar"
+  },
+  "teil_b": {
+   "de": "Teil B",
+   "en": "Part B",
+   "nl": "Deel B",
+   "fr": "Partie B",
+   "es": "Parte B"
+  },
+  "teil_b_name": {
+   "de": "Elektrische Aktivität von Pilzen",
+   "en": "Electrical activity of fungi",
+   "nl": "Elektrische activiteit van schimmels",
+   "fr": "Activité électrique des champignons",
+   "es": "Actividad eléctrica de los hongos"
+  },
+  "strom_marke": {
+   "de": "Grundlagen",
+   "en": "Basics",
+   "nl": "Basis",
+   "fr": "Notions de base",
+   "es": "Fundamentos"
+  },
+  "strom_titel": {
+   "de": "Strom im Pilz?",
+   "en": "Electricity in fungi?",
+   "nl": "Stroom in de schimmel?",
+   "fr": "De l’électricité dans les champignons ?",
+   "es": "¿Electricidad en los hongos?"
+  },
+  "strom_1": {
+   "de": "Elektrische Vorgänge kennen wir aus unserem eigenen Körper: Unsere Nerven leiten elektrische Impulse, und unser Herzschlag wird durch elektrische Erregung gesteuert. Pilze haben weder Nerven noch ein Herz. Und doch spielen auch bei ihnen elektrische Vorgänge eine Rolle.",
+   "en": "We know electrical processes from our own bodies: our nerves conduct electrical impulses, and our heartbeat is controlled by electrical excitation. Fungi have neither nerves nor a heart. And yet electrical processes play a role in them too.",
+   "nl": "Elektrische processen kennen we uit ons eigen lichaam: onze zenuwen geleiden elektrische impulsen, en onze hartslag wordt door elektrische prikkeling gestuurd. Schimmels hebben geen zenuwen en geen hart. En toch spelen ook bij hen elektrische processen een rol.",
+   "fr": "Nous connaissons les phénomènes électriques par notre propre corps : nos nerfs conduisent des impulsions électriques et notre rythme cardiaque est commandé par une excitation électrique. Les champignons n’ont ni nerfs ni cœur. Et pourtant, des phénomènes électriques jouent aussi un rôle chez eux.",
+   "es": "Conocemos los procesos eléctricos por nuestro propio cuerpo: nuestros nervios conducen impulsos eléctricos y nuestro latido está regulado por una excitación eléctrica. Los hongos no tienen ni nervios ni corazón. Y, sin embargo, también en ellos desempeñan un papel los procesos eléctricos."
+  },
+  "strom_2": {
+   "de": "Um zu verstehen, was dabei gemessen wird, lohnt es sich, drei Dinge auseinanderzuhalten.",
+   "en": "To understand what is being measured, it helps to keep three things apart.",
+   "nl": "Om te begrijpen wat er daarbij wordt gemeten, is het zinvol drie dingen uit elkaar te houden.",
+   "fr": "Pour comprendre ce que l’on mesure, il est utile de distinguer trois choses.",
+   "es": "Para entender qué se mide, conviene distinguir tres cosas."
+  },
+  "ebene1_titel": {
+   "de": "Die Spannung an der Zellmembran",
+   "en": "The voltage across the cell membrane",
+   "nl": "De spanning over het celmembraan",
+   "fr": "La tension de part et d’autre de la membrane cellulaire",
+   "es": "La tensión en la membrana celular"
+  },
+  "ebene1_text": {
+   "de": "Jede lebende Zelle, auch jede Pilzzelle, ist von einer dünnen Membran umgeben. Auf beiden Seiten dieser Membran sind geladene Teilchen, sogenannte Ionen, unterschiedlich verteilt. Dadurch entsteht zwischen dem Inneren der Zelle und ihrer Umgebung eine elektrische Spannung, das Membranpotenzial. Ändert sich die Verteilung der Ionen, etwa weil sich Ionenkanäle öffnen, verändert sich auch die Spannung.",
+   "en": "Every living cell, including every fungal cell, is surrounded by a thin membrane. Charged particles, known as ions, are distributed unevenly on the two sides of this membrane. This creates an electrical voltage between the inside of the cell and its surroundings: the membrane potential. If the distribution of ions changes, for example because ion channels open, the voltage changes too.",
+   "nl": "Elke levende cel, ook elke schimmelcel, is omgeven door een dun membraan. Aan beide kanten van dit membraan zijn geladen deeltjes, zogenaamde ionen, ongelijk verdeeld. Daardoor ontstaat tussen het inwendige van de cel en haar omgeving een elektrische spanning, de membraanpotentiaal. Verandert de verdeling van de ionen, bijvoorbeeld doordat ionkanalen opengaan, dan verandert ook de spanning.",
+   "fr": "Toute cellule vivante, y compris chaque cellule de champignon, est entourée d’une fine membrane. De part et d’autre de cette membrane, des particules chargées, les ions, sont réparties de façon inégale. Il en résulte une tension électrique entre l’intérieur de la cellule et son environnement : le potentiel de membrane. Si la répartition des ions change, par exemple parce que des canaux ioniques s’ouvrent, la tension change aussi.",
+   "es": "Toda célula viva, también toda célula de un hongo, está rodeada por una fina membrana. A ambos lados de esta membrana, unas partículas con carga, los llamados iones, están repartidas de forma desigual. Así se genera una tensión eléctrica entre el interior de la célula y su entorno: el potencial de membrana. Si cambia la distribución de los iones, por ejemplo porque se abren canales iónicos, también cambia la tensión."
+  },
+  "ebene2_titel": {
+   "de": "Elektrische Vorgänge im Myzel",
+   "en": "Electrical processes in the mycelium",
+   "nl": "Elektrische processen in het mycelium",
+   "fr": "Phénomènes électriques dans le mycélium",
+   "es": "Procesos eléctricos en el micelio"
+  },
+  "ebene2_1": {
+   "de": "Ein Pilzgeflecht besteht aus unzähligen Hyphen, die oft miteinander verbunden sind. Die Zellmembran umschließt die Pilzfäden als durchgehende Hülle.",
+   "en": "A fungal network consists of countless hyphae, which are often connected to one another. The cell membrane encloses the fungal threads as a continuous envelope.",
+   "nl": "Een schimmelnetwerk bestaat uit talloze hyfen, die vaak met elkaar verbonden zijn. Het celmembraan omsluit de schimmeldraden als een doorlopend omhulsel.",
+   "fr": "Un réseau fongique se compose d’innombrables hyphes, souvent reliées entre elles. La membrane cellulaire entoure les filaments fongiques comme une enveloppe continue.",
+   "es": "Una red fúngica está formada por innumerables hifas, que a menudo están conectadas entre sí. La membrana celular envuelve los filamentos fúngicos como una envoltura continua."
+  },
+  "ebene2_2": {
+   "de": "An wachsenden Hyphenspitzen wurden elektrische Ströme gemessen. Bei den untersuchten nicht wachsenden Hyphen ließen sich solche Ströme dagegen nicht feststellen.",
+   "en": "Electrical currents have been measured at growing hyphal tips. In the non-growing hyphae studied, by contrast, no such currents could be detected.",
+   "nl": "Aan groeiende hyfetoppen zijn elektrische stromen gemeten. Bij de onderzochte niet-groeiende hyfen werden zulke stromen daarentegen niet vastgesteld.",
+   "fr": "Des courants électriques ont été mesurés aux extrémités des hyphes en croissance. Chez les hyphes étudiées qui ne croissaient pas, en revanche, aucun courant de ce type n’a été détecté.",
+   "es": "En las puntas de hifas en crecimiento se han medido corrientes eléctricas. En cambio, en las hifas estudiadas que no crecían no se detectaron tales corrientes."
+  },
+  "ebene2_3": {
+   "de": "Im Geflecht entstehen elektrische Ströme und Spannungsunterschiede, die sich mit dem Wachstum, der Nährstoffversorgung und den Umweltbedingungen verändern können.",
+   "en": "Electrical currents and voltage differences arise in the network and can change with growth, nutrient supply and environmental conditions.",
+   "nl": "In het netwerk ontstaan elektrische stromen en spanningsverschillen die kunnen veranderen met de groei, de voedingstoestand en de omgevingsomstandigheden.",
+   "fr": "Dans le réseau apparaissent des courants électriques et des différences de tension qui peuvent varier avec la croissance, l’apport en nutriments et les conditions du milieu.",
+   "es": "En la red se generan corrientes eléctricas y diferencias de tensión que pueden variar con el crecimiento, el aporte de nutrientes y las condiciones ambientales."
+  },
+  "ebene3_titel": {
+   "de": "Was die Elektrode erfasst",
+   "en": "What the electrode records",
+   "nl": "Wat de elektrode registreert",
+   "fr": "Ce que l’électrode enregistre",
+   "es": "Lo que registra el electrodo"
+  },
+  "ebene3_1": {
+   "de": "Bei den meisten hier vorgestellten Untersuchungen steckt keine Elektrode in einer einzelnen Pilzzelle. Stattdessen werden Elektroden beispielsweise im Boden, in anderen Wachstumssubstraten oder in Fruchtkörpern platziert.",
+   "en": "In most of the studies presented here, no electrode sits inside an individual fungal cell. Instead, electrodes are placed, for example, in the soil, in other growth substrates or in fruiting bodies.",
+   "nl": "Bij de meeste hier besproken onderzoeken zit er geen elektrode in een afzonderlijke schimmelcel. In plaats daarvan worden elektroden bijvoorbeeld in de bodem, in andere groeisubstraten of in vruchtlichamen geplaatst.",
+   "fr": "Dans la plupart des études présentées ici, aucune électrode n’est placée à l’intérieur d’une cellule fongique isolée. Les électrodes sont plutôt placées, par exemple, dans le sol, dans d’autres substrats de croissance ou dans des sporophores.",
+   "es": "En la mayoría de los estudios presentados aquí no hay ningún electrodo dentro de una célula fúngica concreta. En su lugar, los electrodos se colocan, por ejemplo, en el suelo, en otros sustratos de cultivo o en cuerpos fructíferos."
+  },
+  "ebene3_2": {
+   "de": "Gemessen wird der Spannungsunterschied zwischen zwei solchen Punkten, häufig im Bereich von Tausendsteln eines Volts.",
+   "en": "What is measured is the voltage difference between two such points, often in the range of thousandths of a volt.",
+   "nl": "Gemeten wordt het spanningsverschil tussen twee zulke punten, vaak in de orde van duizendsten van een volt.",
+   "fr": "On mesure la différence de tension entre deux de ces points, souvent de l’ordre de quelques millièmes de volt.",
+   "es": "Lo que se mide es la diferencia de tensión entre dos de esos puntos, a menudo del orden de milésimas de voltio."
+  },
+  "ebene3_3": {
+   "de": "In dieser Messung können sich elektrische Vorgänge vieler Hyphen widerspiegeln. Gleichzeitig können Feuchtigkeit, Temperatur, chemische Vorgänge im Boden, die Elektroden selbst und elektrische Störungen aus der Umgebung das Messergebnis beeinflussen.",
+   "en": "This measurement can reflect electrical processes in many hyphae. At the same time, moisture, temperature, chemical processes in the soil, the electrodes themselves and electrical interference from the surroundings can affect the result.",
+   "nl": "In deze meting kunnen elektrische processen van veel hyfen weerspiegeld worden. Tegelijk kunnen vocht, temperatuur, chemische processen in de bodem, de elektroden zelf en elektrische storingen uit de omgeving het meetresultaat beïnvloeden.",
+   "fr": "Cette mesure peut refléter les phénomènes électriques de nombreuses hyphes. En même temps, l’humidité, la température, les processus chimiques du sol, les électrodes elles-mêmes et les perturbations électriques environnantes peuvent influencer le résultat.",
+   "es": "En esta medición pueden reflejarse procesos eléctricos de muchas hifas. Al mismo tiempo, la humedad, la temperatura, los procesos químicos del suelo, los propios electrodos y las interferencias eléctricas del entorno pueden influir en el resultado."
+  },
+  "spikes": {
+   "de": "Wenn in solchen Aufzeichnungen vorübergehende Ausschläge auftreten, spricht man von Spikes. Manche erinnern in ihrer Form an die Impulse von Nervenzellen. Das ist ein Vergleich der Kurvenform, keine Aussage darüber, dass sie dieselbe Aufgabe erfüllen.",
+   "en": "When temporary deflections appear in such recordings, they are called spikes. Some resemble the impulses of nerve cells in shape. This is a comparison of the waveform, not a statement that they serve the same function.",
+   "nl": "Als er in zulke registraties tijdelijke uitschieters optreden, spreekt men van spikes. Sommige doen qua vorm denken aan de impulsen van zenuwcellen. Dat is een vergelijking van de curvevorm, geen uitspraak dat ze dezelfde functie hebben.",
+   "fr": "Lorsque des pics temporaires apparaissent dans ces enregistrements, on parle de « spikes ». Certains rappellent par leur forme les impulsions des cellules nerveuses. C’est une comparaison de la forme de la courbe, pas une affirmation selon laquelle ils rempliraient la même fonction.",
+   "es": "Cuando en estos registros aparecen picos pasajeros, se habla de «spikes». Algunos recuerdan por su forma a los impulsos de las neuronas. Es una comparación de la forma de la curva, no una afirmación de que cumplan la misma función."
+  },
+  "schema_ebenen_unterschrift": {
+   "de": "Drei Ebenen, schematisch und nicht maßstäblich.",
+   "en": "Three levels, schematic and not to scale.",
+   "nl": "Drie niveaus, schematisch en niet op schaal.",
+   "fr": "Trois niveaux, schématiques et pas à l’échelle.",
+   "es": "Tres niveles, esquemáticos y no a escala."
+  },
+  "bewiesen_marke": {
+   "de": "Elektrische Aktivität",
+   "en": "Electrical activity",
+   "nl": "Elektrische activiteit",
+   "fr": "Activité électrique",
+   "es": "Actividad eléctrica"
+  },
+  "e_wissen_1": {
+   "de": "Elektrische Aktivität in Pilzgeflechten ist keine neue Entdeckung. Schon in den 1970er-Jahren wurden mit feinen Glaselektroden spontane Spannungsschwankungen in Pilzfäden gemessen, die an Aktionspotenziale erinnern.",
+   "en": "Electrical activity in fungal networks is not a new discovery. As early as the 1970s, fine glass electrodes were used to measure spontaneous voltage fluctuations in fungal threads that resemble action potentials.",
+   "nl": "Elektrische activiteit in schimmelnetwerken is geen nieuwe ontdekking. Al in de jaren 1970 werden met fijne glaselektroden spontane spanningsschommelingen in schimmeldraden gemeten die aan actiepotentialen doen denken.",
+   "fr": "L’activité électrique des réseaux fongiques n’est pas une découverte récente. Dès les années 1970, on a mesuré à l’aide de fines électrodes en verre des variations de tension spontanées dans des filaments fongiques, qui rappellent des potentiels d’action.",
+   "es": "La actividad eléctrica en las redes fúngicas no es un descubrimiento nuevo. Ya en los años setenta se midieron con finos electrodos de vidrio fluctuaciones espontáneas de tensión en filamentos fúngicos que recuerdan a potenciales de acción."
+  },
+  "e_wissen_2": {
+   "de": "Mitte der 1990er-Jahre beschrieben Olsson und Hansson aktionspotenzialähnliche Aktivität in Pilzmyzel, die sich bei Reizen veränderte.{q} Seither haben verschiedene Forschungsgruppen bei unterschiedlichen Pilzarten elektrische Aktivität aufgezeichnet. Eine Übersichtsarbeit von 2025 fasst den Kenntnisstand zusammen und beschreibt zugleich, wie schwierig solche Messungen sind.{q}",
+   "en": "In the mid-1990s, Olsson and Hansson described action-potential-like activity in fungal mycelium that changed in response to stimuli.{q} Since then, various research groups have recorded electrical activity in different fungal species. A 2025 review summarises the state of knowledge and also describes how difficult such measurements are.{q}",
+   "nl": "Halverwege de jaren 1990 beschreven Olsson en Hansson actiepotentiaalachtige activiteit in schimmelmycelium die bij prikkels veranderde.{q} Sindsdien hebben verschillende onderzoeksgroepen bij uiteenlopende schimmelsoorten elektrische activiteit geregistreerd. Een overzichtsartikel uit 2025 vat de stand van kennis samen en beschrijft tegelijk hoe moeilijk zulke metingen zijn.{q}",
+   "fr": "Au milieu des années 1990, Olsson et Hansson ont décrit dans le mycélium une activité semblable à des potentiels d’action, qui variait en réponse à des stimuli.{q} Depuis, plusieurs équipes ont enregistré une activité électrique chez différentes espèces de champignons. Une synthèse de 2025 fait le point sur l’état des connaissances et décrit en même temps la difficulté de telles mesures.{q}",
+   "es": "A mediados de los noventa, Olsson y Hansson describieron en el micelio de hongos una actividad similar a potenciales de acción que cambiaba ante estímulos.{q} Desde entonces, varios grupos de investigación han registrado actividad eléctrica en distintas especies de hongos. Una revisión de 2025 resume el estado del conocimiento y describe a la vez lo difíciles que son estas mediciones.{q}"
+  },
+  "e_wissen_3": {
+   "de": "Neuere Untersuchungen widmen sich deshalb auch der Frage, wie sich solche elektrischen Vorgänge zuverlässig messen lassen.",
+   "en": "More recent studies therefore also address the question of how such electrical processes can be measured reliably.",
+   "nl": "Nieuwere onderzoeken richten zich daarom ook op de vraag hoe zulke elektrische processen betrouwbaar te meten zijn.",
+   "fr": "Des études plus récentes s’intéressent donc aussi à la manière de mesurer ces phénomènes électriques de façon fiable.",
+   "es": "Por eso, estudios más recientes se ocupan también de cómo medir de forma fiable estos procesos eléctricos."
+  },
+  "e_wissen_4": {
+   "de": "Eine Forschungsgruppe um Matteo Buffi entwickelte 2025 einen Messaufbau mit Elektrodenpaaren auf einer Leiterplatte und einem Abschirmkäfig gegen elektrische Störungen. Im Labor ließ die Forschungsgruppe einen verbreiteten Bodenpilz, Fusarium oxysporum, über die Elektroden wachsen und verglich die Messwerte mit denen eines Kontrollaufbaus ohne Pilz.",
+   "en": "In 2025, a research group led by Matteo Buffi developed a measurement setup with pairs of electrodes on a circuit board and a shielding cage against electrical interference. In the laboratory, the group let a common soil fungus, Fusarium oxysporum, grow over the electrodes and compared the readings with those of a control setup without fungus.",
+   "nl": "Een onderzoeksgroep rond Matteo Buffi ontwikkelde in 2025 een meetopstelling met elektrodeparen op een printplaat en een afschermkooi tegen elektrische storingen. In het laboratorium liet de groep een veelvoorkomende bodemschimmel, Fusarium oxysporum, over de elektroden groeien en vergeleek de meetwaarden met die van een controleopstelling zonder schimmel.",
+   "fr": "En 2025, une équipe dirigée par Matteo Buffi a mis au point un dispositif de mesure avec des paires d’électrodes sur un circuit imprimé et une cage de blindage contre les perturbations électriques. En laboratoire, l’équipe a laissé un champignon du sol répandu, Fusarium oxysporum, pousser sur les électrodes et a comparé les mesures à celles d’un dispositif témoin sans champignon.",
+   "es": "En 2025, un grupo de investigación dirigido por Matteo Buffi desarrolló un montaje de medición con pares de electrodos en una placa de circuito y una jaula de blindaje frente a interferencias eléctricas. En el laboratorio, el grupo dejó crecer un hongo común del suelo, Fusarium oxysporum, sobre los electrodos y comparó los valores medidos con los de un montaje de control sin hongo."
+  },
+  "e_wissen_5": {
+   "de": "Die gemessene Aktivität hing mit dem Wachstum zusammen und veränderte sich bei der Behandlung mit einem Hemmstoff. Die Autoren werten das als Hinweis auf einen biologischen Ursprung der Signale und betonen zugleich, dass ein einheitliches, reproduzierbares Messverfahren bislang fehlt.",
+   "en": "The measured activity was linked to growth and changed when treated with an inhibitor. The authors see this as an indication of a biological origin of the signals, while stressing that a standardised, reproducible measurement method is still lacking.",
+   "nl": "De gemeten activiteit hing samen met de groei en veranderde bij behandeling met een remmende stof. De auteurs zien dat als aanwijzing voor een biologische oorsprong van de signalen en benadrukken tegelijk dat een uniforme, reproduceerbare meetmethode nog ontbreekt.",
+   "fr": "L’activité mesurée était liée à la croissance et changeait lors d’un traitement avec un inhibiteur. Les auteurs y voient un indice d’une origine biologique des signaux, tout en soulignant qu’il manque encore une méthode de mesure uniforme et reproductible.",
+   "es": "La actividad medida estaba relacionada con el crecimiento y cambiaba al tratarla con un inhibidor. Los autores lo interpretan como un indicio de un origen biológico de las señales y subrayan al mismo tiempo que aún falta un método de medición uniforme y reproducible."
+  },
+  "e_wissen_6": {
+   "de": "Auch über lange Zeiträume wurde gemessen. Yu Fukasawa und Kollegen zeichneten im Labor mehr als 100 Tage lang die elektrische Aktivität eines holzzersetzenden Pilzes auf, der auf einer Agarplatte ein Holzstück besiedelte.",
+   "en": "Measurements have also been made over long periods. In the laboratory, Yu Fukasawa and colleagues recorded for more than 100 days the electrical activity of a wood-decaying fungus that colonised a piece of wood on an agar plate.",
+   "nl": "Er is ook over lange perioden gemeten. Yu Fukasawa en collega’s registreerden in het laboratorium meer dan 100 dagen lang de elektrische activiteit van een houtafbrekende schimmel die op een agarplaat een stuk hout koloniseerde.",
+   "fr": "Des mesures ont aussi été faites sur de longues périodes. En laboratoire, Yu Fukasawa et ses collègues ont enregistré pendant plus de 100 jours l’activité électrique d’un champignon lignivore qui colonisait un morceau de bois sur une boîte de gélose.",
+   "es": "También se ha medido durante periodos largos. En el laboratorio, Yu Fukasawa y sus colegas registraron durante más de 100 días la actividad eléctrica de un hongo descomponedor de madera que colonizaba un trozo de madera sobre una placa de agar."
+  },
+  "e_wissen_7": {
+   "de": "Anfangs deuteten die Messungen darauf hin, dass sich die elektrische Aktivität vom Holzstück aus in das übrige Geflecht ausbreitete. Später traten langsame Schwingungen mit einer Dauer von etwa einer Woche pro Zyklus auf. Nach Angaben der Autoren war dies die längste bis dahin bei Pilzen beobachtete Schwingungsperiode.",
+   "en": "At first, the measurements suggested that electrical activity spread from the piece of wood into the rest of the network. Later, slow oscillations appeared with a period of about one week per cycle. According to the authors, this was the longest oscillation period observed in fungi up to that time.",
+   "nl": "Aanvankelijk wezen de metingen erop dat de elektrische activiteit zich vanuit het stuk hout over de rest van het netwerk verspreidde. Later traden langzame schommelingen op met een duur van ongeveer een week per cyclus. Volgens de auteurs was dat de langste tot dan toe bij schimmels waargenomen periode.",
+   "fr": "Au début, les mesures suggéraient que l’activité électrique se propageait du morceau de bois au reste du réseau. Plus tard sont apparues de lentes oscillations d’une durée d’environ une semaine par cycle. Selon les auteurs, c’était la plus longue période d’oscillation observée jusque-là chez des champignons.",
+   "es": "Al principio, las mediciones indicaban que la actividad eléctrica se propagaba desde el trozo de madera al resto de la red. Más tarde aparecieron oscilaciones lentas con una duración de alrededor de una semana por ciclo. Según los autores, era el periodo de oscilación más largo observado hasta entonces en hongos."
+  },
+  "freiland_marke": {
+   "de": "Im Freiland",
+   "en": "In the field",
+   "nl": "In het veld",
+   "fr": "Sur le terrain",
+   "es": "En el campo"
+  },
+  "freiland_1": {
+   "de": "Und es gibt Messungen im Freiland. Dieselbe Arbeitsgruppe hat in japanischen Wäldern elektrische Spannungen an Fruchtkörpern von Mykorrhizapilzen gemessen. 2023 untersuchten die Forschenden sechs wild gewachsene Fruchtkörper des Zweifarbigen Lacktrichterlings (Laccaria bicolor) nach einem Regenereignis. Die Autoren bezeichnen ihre Ergebnisse selbst als vorläufig.",
+   "en": "And there are measurements in the field. The same research group has measured electrical voltages on fruiting bodies of mycorrhizal fungi in Japanese forests. In 2023, the researchers studied six wild fruiting bodies of the bicoloured deceiver (Laccaria bicolor) after a rainfall event. The authors themselves describe their results as preliminary.",
+   "nl": "En er zijn metingen in het veld. Dezelfde werkgroep heeft in Japanse bossen elektrische spanningen gemeten aan vruchtlichamen van mycorrhizaschimmels. In 2023 onderzochten de onderzoekers zes in het wild gegroeide vruchtlichamen van de tweekleurige fopzwam (Laccaria bicolor) na een regenbui. De auteurs noemen hun resultaten zelf voorlopig.",
+   "fr": "Et il existe des mesures sur le terrain. Le même groupe a mesuré des tensions électriques sur des sporophores de champignons mycorhiziens dans des forêts japonaises. En 2023, les chercheurs ont étudié six sporophores sauvages du laccaire bicolore (Laccaria bicolor) après un épisode de pluie. Les auteurs qualifient eux-mêmes leurs résultats de préliminaires.",
+   "es": "Y hay mediciones en el campo. El mismo grupo ha medido tensiones eléctricas en cuerpos fructíferos de hongos micorrícicos en bosques japoneses. En 2023, los investigadores estudiaron seis cuerpos fructíferos silvestres de Laccaria bicolor tras un episodio de lluvia. Los propios autores califican sus resultados de preliminares."
+  },
+  "freiland_2": {
+   "de": "In einer späteren Untersuchung regten sie auf einer Versuchsfläche im Eichenwald mit Harnstoff gezielt die Fruchtkörperbildung bestimmter Pilze an und maßen anschließend dreieinhalb Tage lang die elektrische Aktivität an 37 Fruchtkörpern zweier Arten. Während der Messungen untersuchten sie auch die Reaktionen auf die Zugabe von Leitungswasser oder Urin.",
+   "en": "In a later study, they used urea on a test plot in an oak forest to deliberately stimulate fruiting of certain fungi and then measured the electrical activity of 37 fruiting bodies of two species for three and a half days. During the measurements, they also examined the responses to the addition of tap water or urine.",
+   "nl": "In een later onderzoek stimuleerden ze op een proefvlak in een eikenbos met ureum gericht de vorming van vruchtlichamen van bepaalde schimmels en maten daarna drieënhalve dag lang de elektrische activiteit aan 37 vruchtlichamen van twee soorten. Tijdens de metingen onderzochten ze ook de reacties op het toevoegen van leidingwater of urine.",
+   "fr": "Dans une étude ultérieure, ils ont stimulé de manière ciblée, avec de l’urée, la fructification de certains champignons sur une parcelle d’essai en chênaie, puis ont mesuré pendant trois jours et demi l’activité électrique de 37 sporophores de deux espèces. Pendant les mesures, ils ont aussi étudié les réactions à l’ajout d’eau du robinet ou d’urine.",
+   "es": "En un estudio posterior estimularon de forma dirigida con urea la fructificación de determinados hongos en una parcela experimental de un robledal y midieron después durante tres días y medio la actividad eléctrica de 37 cuerpos fructíferos de dos especies. Durante las mediciones estudiaron también las reacciones al añadir agua del grifo u orina."
+  },
+  "freiland_3": {
+   "de": "Bei diesen Freilanduntersuchungen wurde über vergleichsweise kurze Zeiträume an den Fruchtkörpern gemessen, nicht am Myzel im Boden. Gerade weil sie zeigen, dass solche Messungen auch außerhalb des Labors möglich sind, machen sie neugierig auf mehr.",
+   "en": "In these field studies, measurements were made over comparatively short periods on the fruiting bodies, not on the mycelium in the soil. Precisely because they show that such measurements are possible outside the laboratory too, they make us curious for more.",
+   "nl": "Bij deze veldonderzoeken werd over relatief korte perioden aan de vruchtlichamen gemeten, niet aan het mycelium in de bodem. Juist omdat ze laten zien dat zulke metingen ook buiten het laboratorium mogelijk zijn, maken ze nieuwsgierig naar meer.",
+   "fr": "Dans ces études de terrain, les mesures ont porté sur des périodes relativement courtes et sur les sporophores, non sur le mycélium du sol. C’est précisément parce qu’elles montrent que de telles mesures sont possibles hors du laboratoire qu’elles donnent envie d’en savoir plus.",
+   "es": "En estos estudios de campo se midió durante periodos relativamente cortos y en los cuerpos fructíferos, no en el micelio del suelo. Precisamente porque muestran que estas mediciones también son posibles fuera del laboratorio, despiertan la curiosidad por saber más."
+  },
+  "disk_marke": {
+   "de": "Elektrische Aktivität",
+   "en": "Electrical activity",
+   "nl": "Elektrische activiteit",
+   "fr": "Activité électrique",
+   "es": "Actividad eléctrica"
+  },
+  "f_bio_titel": {
+   "de": "Welche Signale haben einen biologischen Ursprung?",
+   "en": "Which signals have a biological origin?",
+   "nl": "Welke signalen hebben een biologische oorsprong?",
+   "fr": "Quels signaux ont une origine biologique ?",
+   "es": "¿Qué señales tienen un origen biológico?"
+  },
+  "f_bio_1": {
+   "de": "Weil eine Elektrode im Boden auch Einflüssen ausgesetzt ist, die nichts mit der Aktivität des Pilzes zu tun haben, ist dies die erste und vielleicht wichtigste Frage.",
+   "en": "Because an electrode in the soil is also exposed to influences that have nothing to do with the activity of the fungus, this is the first and perhaps most important question.",
+   "nl": "Omdat een elektrode in de bodem ook blootstaat aan invloeden die niets met de activiteit van de schimmel te maken hebben, is dit de eerste en misschien belangrijkste vraag.",
+   "fr": "Comme une électrode placée dans le sol est aussi soumise à des influences qui n’ont rien à voir avec l’activité du champignon, c’est la première et peut-être la plus importante des questions.",
+   "es": "Como un electrodo en el suelo también está expuesto a influencias que no tienen nada que ver con la actividad del hongo, esta es la primera y quizá la más importante de las preguntas."
+  },
+  "f_bio_2": {
+   "de": "Die Antwort hängt stark vom Messaufbau ab. Kontrollmessungen ohne lebendes Myzel, die Abschirmung gegen elektrische Störungen und Versuche mit Hemmstoffen können dabei helfen, biologische Einflüsse von anderen Ursachen zu unterscheiden. Genau daran wird in der Forschung derzeit gearbeitet.",
+   "en": "The answer depends heavily on the measurement setup. Control measurements without living mycelium, shielding against electrical interference and experiments with inhibitors can help to distinguish biological influences from other causes. This is exactly what researchers are currently working on.",
+   "nl": "Het antwoord hangt sterk af van de meetopstelling. Controlemetingen zonder levend mycelium, afscherming tegen elektrische storingen en proeven met remmende stoffen kunnen helpen om biologische invloeden van andere oorzaken te onderscheiden. Precies daaraan wordt in het onderzoek momenteel gewerkt.",
+   "fr": "La réponse dépend fortement du dispositif de mesure. Des mesures témoins sans mycélium vivant, un blindage contre les perturbations électriques et des essais avec des inhibiteurs peuvent aider à distinguer les influences biologiques d’autres causes. C’est précisément ce sur quoi la recherche travaille actuellement.",
+   "es": "La respuesta depende mucho del montaje de medición. Las mediciones de control sin micelio vivo, el blindaje frente a interferencias eléctricas y los ensayos con inhibidores pueden ayudar a distinguir las influencias biológicas de otras causas. Precisamente en eso trabaja actualmente la investigación."
+  },
+  "f_ausbreitung_titel": {
+   "de": "Breiten sich Signale aus?",
+   "en": "Do signals spread?",
+   "nl": "Verspreiden signalen zich?",
+   "fr": "Les signaux se propagent-ils ?",
+   "es": "¿Se propagan las señales?"
+  },
+  "f_ausbreitung_1": {
+   "de": "Mehrere Studien berichten von elektrischen Veränderungen, die an unterschiedlichen Stellen eines Pilzgeflechts zeitlich versetzt beobachtet wurden.",
+   "en": "Several studies report electrical changes that were observed with a time lag at different points in a fungal network.",
+   "nl": "Meerdere studies berichten over elektrische veranderingen die op verschillende plaatsen in een schimmelnetwerk met een tijdsverschil werden waargenomen.",
+   "fr": "Plusieurs études font état de variations électriques observées avec un décalage dans le temps à différents endroits d’un réseau fongique.",
+   "es": "Varios estudios informan de cambios eléctricos observados con desfase temporal en distintos puntos de una red fúngica."
+  },
+  "f_ausbreitung_2": {
+   "de": "Für die Ausbreitung werden unterschiedliche Werte genannt, die mit unterschiedlichen Verfahren gewonnen wurden. Das muss kein Widerspruch sein: Untersucht wurden unterschiedliche Pilzarten und Wachstumssubstrate. Auch die Mess- und Auswertungsverfahren unterschieden sich.",
+   "en": "Different values are reported for this propagation, obtained with different methods. That need not be a contradiction: different fungal species and growth substrates were studied, and the measurement and analysis methods differed too.",
+   "nl": "Voor de verspreiding worden verschillende waarden genoemd, die met verschillende methoden zijn verkregen. Dat hoeft geen tegenspraak te zijn: er werden verschillende schimmelsoorten en groeisubstraten onderzocht. Ook de meet- en analysemethoden verschilden.",
+   "fr": "Différentes valeurs sont avancées pour cette propagation, obtenues par des méthodes différentes. Ce n’est pas forcément contradictoire : les espèces de champignons et les substrats étudiés étaient différents, tout comme les méthodes de mesure et d’analyse.",
+   "es": "Para esta propagación se indican valores distintos, obtenidos con métodos diferentes. No tiene por qué ser una contradicción: se estudiaron distintas especies de hongos y sustratos de cultivo, y también los métodos de medición y análisis eran diferentes."
+  },
+  "f_ausbreitung_3": {
+   "de": "Welche Vorgänge diesen zeitlichen Verzögerungen zugrunde liegen, ist noch nicht ausreichend geklärt.",
+   "en": "Which processes underlie these time lags has not yet been sufficiently clarified.",
+   "nl": "Welke processen aan deze vertragingen ten grondslag liggen, is nog niet voldoende opgehelderd.",
+   "fr": "Les processus à l’origine de ces décalages temporels ne sont pas encore suffisamment élucidés.",
+   "es": "Aún no está suficientemente aclarado qué procesos subyacen a estos retrasos temporales."
+  },
+  "fach_link": {
+   "de": "Zahlen und Versuchsbedingungen",
+   "en": "Figures and experimental conditions",
+   "nl": "Cijfers en proefomstandigheden",
+   "fr": "Chiffres et conditions expérimentales",
+   "es": "Cifras y condiciones experimentales"
+  },
+  "f_muster_titel": {
+   "de": "Was bedeuten die Muster?",
+   "en": "What do the patterns mean?",
+   "nl": "Wat betekenen de patronen?",
+   "fr": "Que signifient les motifs ?",
+   "es": "¿Qué significan los patrones?"
+  },
+  "f_muster_1": {
+   "de": "Besonders viele Experimente zur elektrischen Aktivität von Pilzen stammen von Andrew Adamatzky und seinem Labor an der University of the West of England in Bristol.",
+   "en": "A particularly large number of experiments on the electrical activity of fungi come from Andrew Adamatzky and his laboratory at the University of the West of England in Bristol.",
+   "nl": "Bijzonder veel experimenten over de elektrische activiteit van schimmels zijn afkomstig van Andrew Adamatzky en zijn laboratorium aan de University of the West of England in Bristol.",
+   "fr": "Un nombre particulièrement élevé d’expériences sur l’activité électrique des champignons provient d’Andrew Adamatzky et de son laboratoire à l’University of the West of England, à Bristol.",
+   "es": "Un número especialmente elevado de experimentos sobre la actividad eléctrica de los hongos procede de Andrew Adamatzky y su laboratorio en la University of the West of England, en Bristol."
+  },
+  "f_muster_2": {
+   "de": "Seine Forschungsgruppe hat bei zahlreichen Pilzarten elektrische Spike-Muster aufgezeichnet und systematisch ausgewertet. Dabei untersuchte sie unter anderem, wie Myzel auf unterschiedliche elektrische Reize und Frequenzen reagiert{q} und ob sich seine elektrischen Eigenschaften für einfache Logikschaltungen nutzen lassen.{q}",
+   "en": "His research group has recorded and systematically analysed electrical spike patterns in numerous fungal species. Among other things, it studied how mycelium responds to different electrical stimuli and frequencies{q} and whether its electrical properties can be used for simple logic circuits.{q}",
+   "nl": "Zijn onderzoeksgroep heeft bij talrijke schimmelsoorten elektrische spikepatronen geregistreerd en systematisch geanalyseerd. Daarbij onderzocht de groep onder meer hoe mycelium reageert op verschillende elektrische prikkels en frequenties{q} en of de elektrische eigenschappen ervan bruikbaar zijn voor eenvoudige logische schakelingen.{q}",
+   "fr": "Son équipe a enregistré et analysé systématiquement des motifs de « spikes » électriques chez de nombreuses espèces de champignons. Elle a notamment étudié comment le mycélium réagit à différents stimuli électriques et à différentes fréquences{q}, et si ses propriétés électriques peuvent servir à réaliser des circuits logiques simples.{q}",
+   "es": "Su grupo de investigación ha registrado y analizado sistemáticamente patrones de «spikes» eléctricos en numerosas especies de hongos. Entre otras cosas, estudió cómo reacciona el micelio a distintos estímulos eléctricos y frecuencias{q} y si sus propiedades eléctricas pueden aprovecharse para circuitos lógicos sencillos.{q}"
+  },
+  "f_muster_3": {
+   "de": "In einer Analyse von 2022 ging Adamatzky von der Annahme aus, dass Pilze ihre Spikes zur Weitergabe von Informationen nutzen. Unter dieser Annahme fasste er Spike-Folgen zu „Wörtern“ zusammen und stellte fest, dass deren Längen ähnlich verteilt sind wie Wortlängen in menschlichen Sprachen.",
+   "en": "In a 2022 analysis, Adamatzky started from the assumption that fungi use their spikes to pass on information. On this assumption, he grouped spike sequences into “words” and found that their lengths are distributed similarly to word lengths in human languages.",
+   "nl": "In een analyse uit 2022 ging Adamatzky uit van de aanname dat schimmels hun spikes gebruiken om informatie door te geven. Onder deze aanname groepeerde hij reeksen spikes tot „woorden” en stelde vast dat de lengtes daarvan vergelijkbaar verdeeld zijn als woordlengtes in menselijke talen.",
+   "fr": "Dans une analyse de 2022, Adamatzky est parti de l’hypothèse que les champignons utilisent leurs « spikes » pour transmettre des informations. Sous cette hypothèse, il a regroupé des séquences de « spikes » en « mots » et constaté que leurs longueurs se répartissent de façon semblable à celle des mots dans les langues humaines.",
+   "es": "En un análisis de 2022, Adamatzky partió de la suposición de que los hongos utilizan sus «spikes» para transmitir información. Con esa suposición agrupó secuencias de «spikes» en «palabras» y constató que sus longitudes se distribuyen de forma parecida a las longitudes de las palabras en las lenguas humanas."
+  },
+  "f_muster_4": {
+   "de": "Michael Blatt und Kollegen, darunter ein Sprachwissenschaftler, halten diese Deutung in einem Kommentar für verfrüht und nicht ausreichend belegt. Ein erheblicher Teil der gemessenen Spannungsschwankungen stamme ihrer Einschätzung nach wahrscheinlich nicht vom Pilz, sondern sei auf Störungen und Messartefakte zurückzuführen. Zudem zeigten die Muster keine Ähnlichkeit mit den Eigenschaften menschlicher Sprache.",
+   "en": "In a commentary, Michael Blatt and colleagues, including a linguist, consider this interpretation premature and insufficiently supported. In their assessment, a considerable proportion of the measured voltage fluctuations probably does not come from the fungus but is due to interference and measurement artefacts. Moreover, the patterns show no resemblance to the properties of human language.",
+   "nl": "Michael Blatt en collega’s, onder wie een taalkundige, vinden deze interpretatie in een commentaar voorbarig en onvoldoende onderbouwd. Een aanzienlijk deel van de gemeten spanningsschommelingen komt volgens hen waarschijnlijk niet van de schimmel, maar is toe te schrijven aan storingen en meetartefacten. Bovendien zouden de patronen geen gelijkenis vertonen met de eigenschappen van menselijke taal.",
+   "fr": "Dans un commentaire, Michael Blatt et ses collègues, parmi lesquels un linguiste, jugent cette interprétation prématurée et insuffisamment étayée. Selon eux, une part importante des variations de tension mesurées ne proviendrait probablement pas du champignon, mais de perturbations et d’artefacts de mesure. De plus, les motifs ne présenteraient aucune ressemblance avec les propriétés du langage humain.",
+   "es": "En un comentario, Michael Blatt y sus colegas, entre ellos un lingüista, consideran esta interpretación prematura e insuficientemente fundamentada. Según su valoración, una parte considerable de las fluctuaciones de tensión medidas probablemente no procede del hongo, sino de interferencias y artefactos de medición. Además, los patrones no mostrarían ninguna similitud con las propiedades del lenguaje humano."
+  },
+  "f_muster_5": {
+   "de": "Adamatzky untersucht die aufgezeichneten Muster auch mithilfe informationstheoretischer Verfahren. Dabei betrachtet er unter anderem ihre Entropie und Komplexität. Ein Schwerpunkt seiner Forschung liegt auf unkonventionellen Rechenverfahren und Elektronik mit lebendem Myzel.",
+   "en": "Adamatzky also examines the recorded patterns using information-theoretic methods, looking among other things at their entropy and complexity. One focus of his research is unconventional computing and electronics with living mycelium.",
+   "nl": "Adamatzky onderzoekt de geregistreerde patronen ook met informatietheoretische methoden. Daarbij kijkt hij onder meer naar hun entropie en complexiteit. Een zwaartepunt van zijn onderzoek ligt bij onconventionele rekenmethoden en elektronica met levend mycelium.",
+   "fr": "Adamatzky étudie aussi les motifs enregistrés à l’aide de méthodes issues de la théorie de l’information, en s’intéressant notamment à leur entropie et à leur complexité. Ses recherches portent en particulier sur le calcul non conventionnel et l’électronique à base de mycélium vivant.",
+   "es": "Adamatzky estudia también los patrones registrados mediante métodos de la teoría de la información, y examina, entre otras cosas, su entropía y su complejidad. Uno de los ejes de su investigación es la computación no convencional y la electrónica con micelio vivo."
+  },
+  "unterscheidung_beobachtung": {
+   "de": "Beobachtung",
+   "en": "Observation",
+   "nl": "Waarneming",
+   "fr": "Observation",
+   "es": "Observación"
+  },
+  "unterscheidung_beobachtung_text": {
+   "de": "aufgezeichnete Spike-Muster",
+   "en": "recorded spike patterns",
+   "nl": "geregistreerde spikepatronen",
+   "fr": "motifs de « spikes » enregistrés",
+   "es": "patrones de «spikes» registrados"
+  },
+  "unterscheidung_deutung": {
+   "de": "Deutung",
+   "en": "Interpretation",
+   "nl": "Interpretatie",
+   "fr": "Interprétation",
+   "es": "Interpretación"
+  },
+  "unterscheidung_deutung_text": {
+   "de": "biologische Sprache, Informationsverarbeitung: muss geprüft werden",
+   "en": "biological language, information processing: needs to be tested",
+   "nl": "biologische taal, informatieverwerking: moet worden getoetst",
+   "fr": "langage biologique, traitement de l’information : à vérifier",
+   "es": "lenguaje biológico, procesamiento de información: debe comprobarse"
+  },
+  "f_muster_6": {
+   "de": "Diese Arbeiten haben das Forschungsfeld belebt und viele neue Fragen aufgeworfen. Auch hier ist die Unterscheidung zwischen Beobachtung und Deutung wichtig. Die aufgezeichneten Spike-Muster sind Beobachtungen. Die Annahme, dass sie einer biologischen Sprache oder Informationsverarbeitung entsprechen, ist eine Deutung, die geprüft werden muss.",
+   "en": "This work has invigorated the field and raised many new questions. Here too, the distinction between observation and interpretation is important. The recorded spike patterns are observations. The assumption that they correspond to a biological language or to information processing is an interpretation that needs to be tested.",
+   "nl": "Dit werk heeft het onderzoeksveld nieuw leven ingeblazen en veel nieuwe vragen opgeroepen. Ook hier is het onderscheid tussen waarneming en interpretatie belangrijk. De geregistreerde spikepatronen zijn waarnemingen. De aanname dat ze overeenkomen met een biologische taal of informatieverwerking, is een interpretatie die getoetst moet worden.",
+   "fr": "Ces travaux ont dynamisé le domaine de recherche et soulevé de nombreuses questions nouvelles. Ici aussi, la distinction entre observation et interprétation est importante. Les motifs de « spikes » enregistrés sont des observations. L’hypothèse selon laquelle ils correspondraient à un langage biologique ou à un traitement de l’information est une interprétation qui doit être vérifiée.",
+   "es": "Estos trabajos han dinamizado el campo de investigación y han planteado muchas preguntas nuevas. También aquí es importante distinguir entre observación e interpretación. Los patrones de «spikes» registrados son observaciones. La suposición de que corresponden a un lenguaje biológico o a un procesamiento de información es una interpretación que debe comprobarse."
+  },
+  "f_muster_7": {
+   "de": "Wie differenziert solche Ergebnisse betrachtet werden müssen, zeigt eine Untersuchung zur elektrischen Signalübertragung in myzelhaltigen Verbundwerkstoffen. Eingespeiste Frequenzen ließen sich in den Ausgangssignalen wiedererkennen. Während die mittlere Signalstärke zwischen wiederholten Versuchen nicht reproduzierbar war, erwies sich die Varianz zwischen den untersuchten Gruppen als sehr konsistent.",
+   "en": "A study of electrical signal transmission in mycelium-containing composites shows how carefully such results need to be considered. Input frequencies could be recognised in the output signals. While the mean signal strength was not reproducible between repeated experiments, the variance between the groups studied proved very consistent.",
+   "nl": "Hoe genuanceerd zulke resultaten moeten worden bekeken, laat een onderzoek naar elektrische signaaloverdracht in myceliumhoudende composietmaterialen zien. Ingevoerde frequenties waren in de uitgangssignalen terug te zien. Terwijl de gemiddelde signaalsterkte tussen herhaalde proeven niet reproduceerbaar was, bleek de variantie tussen de onderzochte groepen zeer consistent.",
+   "fr": "Une étude sur la transmission de signaux électriques dans des matériaux composites contenant du mycélium montre avec quelle nuance il faut considérer de tels résultats. Les fréquences injectées pouvaient être reconnues dans les signaux de sortie. Alors que l’intensité moyenne du signal n’était pas reproductible d’un essai à l’autre, la variance entre les groupes étudiés s’est révélée très constante.",
+   "es": "Un estudio sobre la transmisión de señales eléctricas en materiales compuestos con micelio muestra con qué matices deben valorarse estos resultados. Las frecuencias introducidas podían reconocerse en las señales de salida. Mientras que la intensidad media de la señal no era reproducible entre ensayos repetidos, la varianza entre los grupos estudiados resultó muy constante."
+  },
+  "f_muster_8": {
+   "de": "Unabhängige Bestätigungen durch weitere Arbeitsgruppen stehen für viele dieser Deutungen noch aus.",
+   "en": "For many of these interpretations, independent confirmation by other research groups is still pending.",
+   "nl": "Voor veel van deze interpretaties ontbreekt nog een onafhankelijke bevestiging door andere onderzoeksgroepen.",
+   "fr": "Pour bon nombre de ces interprétations, une confirmation indépendante par d’autres équipes fait encore défaut.",
+   "es": "Para muchas de estas interpretaciones aún falta una confirmación independiente por parte de otros grupos de investigación."
+  },
+  "f_reize_titel": {
+   "de": "Wie reagieren Pilze auf Reize?",
+   "en": "How do fungi respond to stimuli?",
+   "nl": "Hoe reageren schimmels op prikkels?",
+   "fr": "Comment les champignons réagissent-ils aux stimuli ?",
+   "es": "¿Cómo reaccionan los hongos a los estímulos?"
+  },
+  "f_reize_1": {
+   "de": "Dass sich die elektrische Aktivität von Pilzen bei Reizen verändern kann, ist mehrfach beschrieben worden.",
+   "en": "It has been described several times that the electrical activity of fungi can change in response to stimuli.",
+   "nl": "Dat de elektrische activiteit van schimmels bij prikkels kan veranderen, is meermaals beschreven.",
+   "fr": "Il a été décrit à plusieurs reprises que l’activité électrique des champignons peut changer en réponse à des stimuli.",
+   "es": "Se ha descrito en varias ocasiones que la actividad eléctrica de los hongos puede cambiar ante estímulos."
+  },
+  "f_reize_2": {
+   "de": "Eine Vorabveröffentlichung berichtet zum Beispiel, dass der Spaltblättling im Labor auf Licht mit einer veränderten Spike-Häufigkeit reagierte.",
+   "en": "A preprint reports, for example, that the split-gill fungus responded to light in the laboratory with a change in spike frequency.",
+   "nl": "Een voorpublicatie meldt bijvoorbeeld dat het waaiertje in het laboratorium op licht reageerde met een veranderde spikefrequentie.",
+   "fr": "Une prépublication rapporte par exemple que le schizophylle a réagi en laboratoire à la lumière par une modification de la fréquence des « spikes ».",
+   "es": "Un preprint informa, por ejemplo, de que el hongo Schizophyllum commune reaccionó a la luz en el laboratorio con un cambio en la frecuencia de «spikes»."
+  },
+  "f_reize_3": {
+   "de": "Wie solche Reaktionen unter natürlichen Bedingungen aussehen, wo Licht, Wasser und Temperatur ständig schwanken, ist weitgehend offen.",
+   "en": "What such responses look like under natural conditions, where light, water and temperature fluctuate constantly, is largely an open question.",
+   "nl": "Hoe zulke reacties eruitzien onder natuurlijke omstandigheden, waar licht, water en temperatuur voortdurend schommelen, is grotendeels onduidelijk.",
+   "fr": "À quoi ressemblent de telles réactions dans des conditions naturelles, où la lumière, l’eau et la température varient sans cesse, reste largement ouvert.",
+   "es": "Cómo son estas reacciones en condiciones naturales, donde la luz, el agua y la temperatura fluctúan constantemente, es en gran medida una cuestión abierta."
+  },
+  "f_technik_titel": {
+   "de": "Was zeigt die Technik?",
+   "en": "What does technology show?",
+   "nl": "Wat laat de techniek zien?",
+   "fr": "Que montre la technique ?",
+   "es": "¿Qué muestra la técnica?"
+  },
+  "f_technik_1": {
+   "de": "Forschende haben elektrische Signale von Pilzen bereits zur Steuerung von Robotern genutzt.{q} Eine noch nicht begutachtete Vorabveröffentlichung beschreibt zudem den Einsatz lebenden Myzels als Sensor.{q}",
+   "en": "Researchers have already used electrical signals from fungi to control robots.{q} A preprint that has not yet been peer-reviewed also describes the use of living mycelium as a sensor.{q}",
+   "nl": "Onderzoekers hebben elektrische signalen van schimmels al gebruikt om robots aan te sturen.{q} Een nog niet beoordeelde voorpublicatie beschrijft bovendien het gebruik van levend mycelium als sensor.{q}",
+   "fr": "Des chercheurs ont déjà utilisé des signaux électriques de champignons pour commander des robots.{q} Une prépublication pas encore évaluée par des pairs décrit en outre l’utilisation de mycélium vivant comme capteur.{q}",
+   "es": "Los investigadores ya han utilizado señales eléctricas de hongos para controlar robots.{q} Un preprint aún no revisado por pares describe además el uso de micelio vivo como sensor.{q}"
+  },
+  "f_technik_2": {
+   "de": "Diese Arbeiten zeigen, dass sich die unter den jeweiligen Versuchsbedingungen erfassten elektrischen Signale auch technisch nutzen lassen. Welche Bedeutung diese Aktivität für den Pilz selbst hat, ist damit jedoch noch nicht geklärt.",
+   "en": "This work shows that the electrical signals recorded under the respective experimental conditions can also be used technically. However, this does not yet clarify what this activity means for the fungus itself.",
+   "nl": "Dit werk laat zien dat de onder de betreffende proefomstandigheden geregistreerde elektrische signalen ook technisch bruikbaar zijn. Welke betekenis deze activiteit voor de schimmel zelf heeft, is daarmee echter nog niet opgehelderd.",
+   "fr": "Ces travaux montrent que les signaux électriques enregistrés dans les conditions expérimentales respectives peuvent aussi être exploités techniquement. Mais cela ne dit pas encore quelle signification cette activité a pour le champignon lui-même.",
+   "es": "Estos trabajos muestran que las señales eléctricas registradas en las respectivas condiciones experimentales también pueden aprovecharse técnicamente. Sin embargo, con ello aún no se aclara qué significado tiene esta actividad para el propio hongo."
+  },
+  "bruecke_titel": {
+   "de": "Und die Verbindung zum „Wood Wide Web“?",
+   "en": "And the link to the “Wood Wide Web”?",
+   "nl": "En het verband met het „Wood Wide Web”?",
+   "fr": "Et le lien avec le « Wood Wide Web » ?",
+   "es": "¿Y la relación con la «Wood Wide Web»?"
+  },
+  "bruecke_1": {
+   "de": "Hier treffen sich die beiden Themen dieser Seite.",
+   "en": "This is where the two topics of this page meet.",
+   "nl": "Hier komen de twee onderwerpen van deze pagina samen.",
+   "fr": "C’est ici que se rejoignent les deux thèmes de cette page.",
+   "es": "Aquí se encuentran los dos temas de esta página."
+  },
+  "bruecke_2": {
+   "de": "Erste experimentelle Untersuchungen liefern Hinweise darauf, dass Pilzgeflechte an der elektrischen Signalübertragung zwischen Pflanzen beteiligt sein könnten.",
+   "en": "Initial experimental studies provide indications that fungal networks could be involved in electrical signal transmission between plants.",
+   "nl": "Eerste experimentele onderzoeken leveren aanwijzingen dat schimmelnetwerken betrokken zouden kunnen zijn bij elektrische signaaloverdracht tussen planten.",
+   "fr": "De premières études expérimentales fournissent des indices selon lesquels les réseaux fongiques pourraient participer à la transmission de signaux électriques entre plantes.",
+   "es": "Los primeros estudios experimentales aportan indicios de que las redes fúngicas podrían participar en la transmisión de señales eléctricas entre plantas."
+  },
+  "versuch_marke": {
+   "de": "Der Versuch",
+   "en": "The experiment",
+   "nl": "De proef",
+   "fr": "L’expérience",
+   "es": "El experimento"
+  },
+  "versuch_1": {
+   "de": "Matthew Thomas und Robin Cooper setzten 2022 im Labor zwei Pflanzen auf getrennte Nährbodenstücke. Pilzfäden, die über einen Luftspalt gewachsen waren, sollten die einzige Verbindung zwischen ihnen bilden.",
+   "en": "In 2022, Matthew Thomas and Robin Cooper placed two plants on separate pieces of growth medium in the laboratory. Fungal threads that had grown across an air gap were intended to form the only connection between them.",
+   "nl": "Matthew Thomas en Robin Cooper zetten in 2022 in het laboratorium twee planten op gescheiden stukken voedingsbodem. Schimmeldraden die over een luchtspleet waren gegroeid, moesten de enige verbinding tussen hen vormen.",
+   "fr": "En 2022, Matthew Thomas et Robin Cooper ont placé en laboratoire deux plantes sur des morceaux de milieu de culture séparés. Des filaments fongiques ayant poussé au-dessus d’un espace vide devaient constituer la seule connexion entre elles.",
+   "es": "En 2022, Matthew Thomas y Robin Cooper colocaron en el laboratorio dos plantas sobre trozos separados de medio de cultivo. Unos filamentos fúngicos que habían crecido sobre un espacio de aire debían constituir la única conexión entre ellas."
+  },
+  "versuch_2": {
+   "de": "Wurde ein Blatt der einen Pflanze verletzt, ließ sich in der anderen eine elektrische Veränderung messen. Nach dem Durchtrennen der Pilzbrücke blieb diese Veränderung bei den meisten Versuchen aus.",
+   "en": "When a leaf of one plant was injured, an electrical change could be measured in the other. After the fungal bridge was cut, this change did not occur in most trials.",
+   "nl": "Als een blad van de ene plant werd beschadigd, was in de andere een elektrische verandering te meten. Na het doorsnijden van de schimmelbrug bleef deze verandering bij de meeste proeven uit.",
+   "fr": "Lorsqu’une feuille de l’une des plantes était blessée, on pouvait mesurer une variation électrique dans l’autre. Après la section du pont fongique, cette variation n’apparaissait plus dans la plupart des essais.",
+   "es": "Cuando se dañaba una hoja de una planta, se podía medir un cambio eléctrico en la otra. Tras cortar el puente fúngico, este cambio no se producía en la mayoría de los ensayos."
+  },
+  "offen_marke": {
+   "de": "Was offen bleibt",
+   "en": "What remains open",
+   "nl": "Wat open blijft",
+   "fr": "Ce qui reste ouvert",
+   "es": "Lo que queda abierto"
+  },
+  "offen_1": {
+   "de": "Die Autoren benennen selbst, was dabei offen bleibt: Welche Pilzarten die Brücken bildeten, wurde nicht bestimmt, und eine Verunreinigung ließ sich nicht ausschließen. Ein angefeuchteter Faden über dem Spalt leitete die Signale ebenfalls weiter.",
+   "en": "The authors themselves state what remains open: which fungal species formed the bridges was not determined, and contamination could not be ruled out. A moistened thread across the gap also conducted the signals.",
+   "nl": "De auteurs benoemen zelf wat daarbij open blijft: welke schimmelsoorten de bruggen vormden, werd niet bepaald, en verontreiniging kon niet worden uitgesloten. Een bevochtigde draad over de spleet geleidde de signalen eveneens.",
+   "fr": "Les auteurs indiquent eux-mêmes ce qui reste ouvert : les espèces de champignons formant les ponts n’ont pas été identifiées, et une contamination n’a pas pu être exclue. Un fil humidifié tendu au-dessus de l’espace transmettait lui aussi les signaux.",
+   "es": "Los propios autores señalan lo que queda abierto: no se determinó qué especies de hongos formaban los puentes y no pudo descartarse una contaminación. Un hilo humedecido colocado sobre el espacio también transmitía las señales."
+  },
+  "offen_2": {
+   "de": "Ob die Pilzfäden aktiv an der Signalübertragung beteiligt waren oder lediglich als elektrische Leiter dienten, blieb offen. Auch mögliche biologische Reaktionen der empfangenden Pflanze wurden nicht untersucht.",
+   "en": "Whether the fungal threads were actively involved in signal transmission or merely served as electrical conductors remained open. Possible biological responses of the receiving plant were not examined either.",
+   "nl": "Of de schimmeldraden actief betrokken waren bij de signaaloverdracht of alleen als elektrische geleider dienden, bleef open. Ook mogelijke biologische reacties van de ontvangende plant werden niet onderzocht.",
+   "fr": "La question de savoir si les filaments fongiques participaient activement à la transmission du signal ou servaient seulement de conducteurs électriques est restée ouverte. Les éventuelles réactions biologiques de la plante réceptrice n’ont pas non plus été étudiées.",
+   "es": "Quedó abierto si los filamentos fúngicos participaban activamente en la transmisión de la señal o solo actuaban como conductores eléctricos. Tampoco se estudiaron las posibles reacciones biológicas de la planta receptora."
+  },
+  "offen_3": {
+   "de": "In einem Kommentar würdigten Michael Blatt und Kollegen 2023 den einfallsreichen Versuchsaufbau. Sie wiesen aber darauf hin, dass solche Spannungen auch rein physikalisch entstehen können, etwa an den Grenzflächen zwischen Nährboden und Elektrode, und über leitfähige Verbindungen weitergeleitet werden. Ein biologischer Ursprung der Signale sei damit nicht belegt.",
+   "en": "In a 2023 commentary, Michael Blatt and colleagues acknowledged the ingenious experimental setup. However, they pointed out that such voltages can also arise purely physically, for example at the interfaces between growth medium and electrode, and be passed on through conductive connections. A biological origin of the signals is therefore not established.",
+   "nl": "In een commentaar uit 2023 erkenden Michael Blatt en collega’s de vindingrijke proefopzet. Ze wezen er echter op dat zulke spanningen ook puur fysisch kunnen ontstaan, bijvoorbeeld aan de grensvlakken tussen voedingsbodem en elektrode, en via geleidende verbindingen worden doorgegeven. Een biologische oorsprong van de signalen zou daarmee niet aangetoond zijn.",
+   "fr": "Dans un commentaire de 2023, Michael Blatt et ses collègues ont salué l’ingéniosité du dispositif expérimental. Ils ont toutefois souligné que de telles tensions peuvent aussi apparaître de manière purement physique, par exemple aux interfaces entre le milieu de culture et l’électrode, et être transmises par des liaisons conductrices. Une origine biologique des signaux n’en serait donc pas démontrée.",
+   "es": "En un comentario de 2023, Michael Blatt y sus colegas reconocieron el ingenioso montaje experimental. Sin embargo, señalaron que estas tensiones también pueden surgir de forma puramente física, por ejemplo en las interfaces entre el medio de cultivo y el electrodo, y transmitirse a través de conexiones conductoras. Por tanto, no quedaría demostrado un origen biológico de las señales."
+  },
+  "bruecke_schluss": {
+   "de": "Ob und in welcher Weise solche Vorgänge unter natürlichen Bedingungen stattfinden und welche biologische Bedeutung sie haben, ist noch nicht ausreichend geklärt.",
+   "en": "Whether and in what way such processes take place under natural conditions, and what biological significance they have, has not yet been sufficiently clarified.",
+   "nl": "Of en op welke manier zulke processen onder natuurlijke omstandigheden plaatsvinden en welke biologische betekenis ze hebben, is nog niet voldoende opgehelderd.",
+   "fr": "Si et comment de tels processus se produisent dans des conditions naturelles, et quelle est leur signification biologique, n’est pas encore suffisamment élucidé.",
+   "es": "Aún no está suficientemente aclarado si estos procesos se producen en condiciones naturales, de qué manera y qué significado biológico tienen."
+  },
+  "messung_marke": {
+   "de": "Denkbeispiel",
+   "en": "Thought experiment",
+   "nl": "Gedachte-experiment",
+   "fr": "Exemple de réflexion",
+   "es": "Ejemplo para pensar"
+  },
+  "messung_titel": {
+   "de": "Was uns eine Messung verrät – und was nicht",
+   "en": "What a measurement tells us – and what it doesn’t",
+   "nl": "Wat een meting ons vertelt – en wat niet",
+   "fr": "Ce que nous apprend une mesure – et ce qu’elle ne dit pas",
+   "es": "Lo que nos dice una medición y lo que no"
+  },
+  "messung_1": {
+   "de": "Angenommen, an zwei Stellen im Waldboden stecken Elektroden, und nach einem Regenschauer steigt an beiden Messstellen die Spannung an, an der zweiten etwas später als an der ersten.",
+   "en": "Suppose there are electrodes at two places in the forest floor, and after a shower the voltage rises at both measuring points, at the second slightly later than at the first.",
+   "nl": "Stel dat er op twee plekken in de bosbodem elektroden zitten, en dat na een regenbui de spanning op beide meetpunten stijgt, op het tweede iets later dan op het eerste.",
+   "fr": "Supposons que des électrodes soient placées à deux endroits du sol forestier et qu’après une averse la tension augmente aux deux points de mesure, au second un peu plus tard qu’au premier.",
+   "es": "Supongamos que hay electrodos en dos puntos del suelo del bosque y que, tras un chaparrón, la tensión aumenta en ambos puntos de medición, en el segundo algo más tarde que en el primero."
+  },
+  "messung_2": {
+   "de": "Die Messung verrät uns, dass sich etwas verändert hat, wann und wie stark. Sie zeigt uns auch, dass die Veränderungen an den beiden Stellen zeitlich aufeinanderfolgen.",
+   "en": "The measurement tells us that something has changed, when, and by how much. It also shows us that the changes at the two points follow one another in time.",
+   "nl": "De meting vertelt ons dat er iets is veranderd, wanneer en hoe sterk. Ze laat ons ook zien dat de veranderingen op de twee plekken in de tijd op elkaar volgen.",
+   "fr": "La mesure nous apprend que quelque chose a changé, quand et dans quelle mesure. Elle nous montre aussi que les changements aux deux endroits se succèdent dans le temps.",
+   "es": "La medición nos dice que algo ha cambiado, cuándo y con qué intensidad. También nos muestra que los cambios en los dos puntos se suceden en el tiempo."
+  },
+  "messung_3": {
+   "de": "Sie verrät uns aber nicht von selbst, warum.",
+   "en": "But it does not, by itself, tell us why.",
+   "nl": "Maar ze vertelt ons niet uit zichzelf waarom.",
+   "fr": "Mais elle ne nous dit pas d’elle-même pourquoi.",
+   "es": "Pero no nos dice por sí sola por qué."
+  },
+  "messung_4": {
+   "de": "Vielleicht hat der Pilz auf das Wasser reagiert. Vielleicht hat das Wasser die Leitfähigkeit des Bodens verändert, und die zweite Stelle wurde einfach später nass. Vielleicht spielen auch beide Vorgänge eine Rolle.",
+   "en": "Perhaps the fungus reacted to the water. Perhaps the water changed the conductivity of the soil, and the second spot simply got wet later. Perhaps both processes play a role.",
+   "nl": "Misschien reageerde de schimmel op het water. Misschien veranderde het water de geleidbaarheid van de bodem en werd de tweede plek gewoon later nat. Misschien spelen ook beide processen een rol.",
+   "fr": "Peut-être le champignon a-t-il réagi à l’eau. Peut-être l’eau a-t-elle modifié la conductivité du sol, et le second endroit a-t-il simplement été mouillé plus tard. Peut-être les deux phénomènes jouent-ils un rôle.",
+   "es": "Quizá el hongo reaccionó al agua. Quizá el agua cambió la conductividad del suelo y el segundo punto simplemente se mojó más tarde. Quizá intervengan ambos procesos."
+  },
+  "messung_5": {
+   "de": "Dass die zweite Messstelle später eine Veränderung zeigt, bedeutet noch nicht, dass etwas von der ersten zur zweiten gewandert ist.",
+   "en": "The fact that the second measuring point shows a change later does not mean that something travelled from the first to the second.",
+   "nl": "Dat het tweede meetpunt later een verandering laat zien, betekent nog niet dat er iets van het eerste naar het tweede is gegaan.",
+   "fr": "Que le second point de mesure présente un changement plus tard ne signifie pas pour autant que quelque chose a voyagé du premier au second.",
+   "es": "Que el segundo punto de medición muestre un cambio más tarde no significa que algo haya viajado del primero al segundo."
+  },
+  "messung_6": {
+   "de": "Um diese Möglichkeiten voneinander zu unterscheiden, brauchen wir Kontrollmessungen unter möglichst vergleichbaren Bedingungen, beispielsweise in Substraten ohne lebendes Myzel. Hinzu kommen Messungen der Bodenfeuchte und der Temperatur sowie Wiederholungen an anderen Tagen und Orten.",
+   "en": "To distinguish between these possibilities, we need control measurements under conditions that are as comparable as possible, for example in substrates without living mycelium. In addition, we need measurements of soil moisture and temperature, and repetitions on other days and at other places.",
+   "nl": "Om deze mogelijkheden van elkaar te onderscheiden, hebben we controlemetingen nodig onder zo vergelijkbaar mogelijke omstandigheden, bijvoorbeeld in substraten zonder levend mycelium. Daarbij komen metingen van bodemvocht en temperatuur en herhalingen op andere dagen en plaatsen.",
+   "fr": "Pour distinguer ces possibilités, nous avons besoin de mesures témoins dans des conditions aussi comparables que possible, par exemple dans des substrats sans mycélium vivant. S’y ajoutent des mesures de l’humidité du sol et de la température, ainsi que des répétitions à d’autres jours et en d’autres lieux.",
+   "es": "Para distinguir estas posibilidades necesitamos mediciones de control en condiciones lo más comparables posible, por ejemplo en sustratos sin micelio vivo. A ello se suman mediciones de la humedad del suelo y de la temperatura, así como repeticiones en otros días y lugares."
+  },
+  "messung_7": {
+   "de": "Erst wenn sich eine mögliche Erklärung auch in solchen Untersuchungen bewährt, haben wir guten Grund, ihr mehr Vertrauen zu schenken.",
+   "en": "Only when a possible explanation also holds up in such studies do we have good reason to place more trust in it.",
+   "nl": "Pas als een mogelijke verklaring ook in zulke onderzoeken standhoudt, hebben we goede reden om er meer vertrouwen in te stellen.",
+   "fr": "Ce n’est que lorsqu’une explication possible résiste aussi à de telles études que nous avons de bonnes raisons de lui accorder davantage de confiance.",
+   "es": "Solo cuando una posible explicación se confirma también en estos estudios tenemos buenas razones para confiar más en ella."
+  },
+  "messung_8": {
+   "de": "Und manchmal bleibt am Ende die Antwort: Wir wissen es noch nicht.",
+   "en": "And sometimes the answer in the end is: we don’t know yet.",
+   "nl": "En soms blijft aan het eind het antwoord: we weten het nog niet.",
+   "fr": "Et parfois, la réponse reste au bout du compte : nous ne le savons pas encore.",
+   "es": "Y a veces, al final, la respuesta es: todavía no lo sabemos."
+  },
+  "schema_regen_unterschrift": {
+   "de": "Gedachtes Beispiel, schematisch.",
+   "en": "Imagined example, schematic.",
+   "nl": "Bedacht voorbeeld, schematisch.",
+   "fr": "Exemple imaginé, schématique.",
+   "es": "Ejemplo imaginado, esquemático."
+  },
+  "weg_marke": {
+   "de": "Was wir herausfinden möchten",
+   "en": "What we want to find out",
+   "nl": "Wat we willen ontdekken",
+   "fr": "Ce que nous voulons découvrir",
+   "es": "Lo que queremos averiguar"
+  },
+  "weg_auftakt": {
+   "de": "Hier beginnt unser eigener Weg.",
+   "en": "This is where our own path begins.",
+   "nl": "Hier begint onze eigen weg.",
+   "fr": "C’est ici que commence notre propre chemin.",
+   "es": "Aquí empieza nuestro propio camino."
+  },
+  "weg_1": {
+   "de": "Uns interessiert, wie sich die elektrische Aktivität von Pilzen unter natürlichen Bedingungen verhält: über Wochen und Jahreszeiten, an vielen verschiedenen Orten, im Boden und nicht nur im Labor.",
+   "en": "We are interested in how the electrical activity of fungi behaves under natural conditions: over weeks and seasons, at many different places, in the soil and not only in the laboratory.",
+   "nl": "Ons interesseert hoe de elektrische activiteit van schimmels zich onder natuurlijke omstandigheden gedraagt: over weken en seizoenen, op veel verschillende plaatsen, in de bodem en niet alleen in het laboratorium.",
+   "fr": "Ce qui nous intéresse, c’est le comportement de l’activité électrique des champignons dans des conditions naturelles : au fil des semaines et des saisons, en de nombreux endroits, dans le sol et pas seulement en laboratoire.",
+   "es": "Nos interesa cómo se comporta la actividad eléctrica de los hongos en condiciones naturales: a lo largo de semanas y estaciones, en muchos lugares distintos, en el suelo y no solo en el laboratorio."
+  },
+  "weg_2": {
+   "de": "Bevor wir nach der Bedeutung dieser Signale fragen, wollen wir zunächst einige grundlegende Fragen klären.",
+   "en": "Before we ask what these signals mean, we first want to clarify some fundamental questions.",
+   "nl": "Voordat we vragen naar de betekenis van deze signalen, willen we eerst enkele fundamentele vragen ophelderen.",
+   "fr": "Avant de nous interroger sur la signification de ces signaux, nous voulons d’abord éclaircir quelques questions fondamentales.",
+   "es": "Antes de preguntarnos por el significado de estas señales, queremos aclarar primero algunas cuestiones fundamentales."
+  },
+  "weg_3": {
+   "de": "Welche Anteile der gemessenen Aktivität lassen sich überhaupt biologischen Vorgängen zuordnen? Wie hängt sie mit Feuchtigkeit, Temperatur und anderen Umweltbedingungen zusammen? Und kehren bestimmte Muster an verschiedenen Orten und zu verschiedenen Zeiten wieder?",
+   "en": "Which parts of the measured activity can be attributed to biological processes at all? How is it related to moisture, temperature and other environmental conditions? And do certain patterns recur at different places and at different times?",
+   "nl": "Welke delen van de gemeten activiteit zijn überhaupt aan biologische processen toe te schrijven? Hoe hangt ze samen met vocht, temperatuur en andere omgevingsomstandigheden? En keren bepaalde patronen op verschillende plaatsen en op verschillende tijden terug?",
+   "fr": "Quelles parts de l’activité mesurée peut-on attribuer à des processus biologiques ? Comment est-elle liée à l’humidité, à la température et aux autres conditions du milieu ? Et certains motifs se répètent-ils en différents lieux et à différents moments ?",
+   "es": "¿Qué partes de la actividad medida pueden atribuirse realmente a procesos biológicos? ¿Cómo se relaciona con la humedad, la temperatura y otras condiciones ambientales? ¿Y se repiten ciertos patrones en distintos lugares y en distintos momentos?"
+  },
+  "weg_4": {
+   "de": "Vielleicht finden wir Zusammenhänge. Vielleicht finden wir heraus, dass ein großer Teil der Signale andere Ursachen hat.",
+   "en": "Perhaps we will find relationships. Perhaps we will find that a large part of the signals has other causes.",
+   "nl": "Misschien vinden we samenhangen. Misschien ontdekken we dat een groot deel van de signalen andere oorzaken heeft.",
+   "fr": "Peut-être trouverons-nous des liens. Peut-être découvrirons-nous qu’une grande partie des signaux a d’autres causes.",
+   "es": "Quizá encontremos relaciones. Quizá descubramos que gran parte de las señales tiene otras causas."
+  },
+  "weg_5": {
+   "de": "Beides wäre ein Ergebnis, und beides werden wir veröffentlichen.",
+   "en": "Both would be a result, and we will publish both.",
+   "nl": "Beide zouden een resultaat zijn, en beide zullen we publiceren.",
+   "fr": "Les deux seraient un résultat, et nous publierons l’un comme l’autre.",
+   "es": "Ambas cosas serían un resultado, y publicaremos ambas."
+  },
+  "weiter_titel": {
+   "de": "Unsere Forschungsfragen",
+   "en": "Our research questions",
+   "nl": "Onze onderzoeksvragen",
+   "fr": "Nos questions de recherche",
+   "es": "Nuestras preguntas de investigación"
+  },
+  "weiter_text": {
+   "de": "Weiter auf dem Erkenntnisweg: Was wir herausfinden möchten",
+   "en": "Continue on the path of discovery: What we want to find out",
+   "nl": "Verder op het kennispad: Wat we willen ontdekken",
+   "fr": "Suite du chemin de connaissance : ce que nous voulons découvrir",
+   "es": "Sigue el camino del conocimiento: lo que queremos averiguar"
+  },
+  "zurueck": {
+   "de": "Zurück: Leben im Boden",
+   "en": "Back: Life in the soil",
+   "nl": "Terug: Leven in de bodem",
+   "fr": "Retour : La vie dans le sol",
+   "es": "Volver: Vida en el suelo"
+  },
+  "seitenanfang": {
+   "de": "Zum Seitenanfang",
+   "en": "Back to top",
+   "nl": "Naar boven",
+   "fr": "Haut de page",
+   "es": "Volver arriba"
+  },
+  "quellen_marke": {
+   "de": "Nachweise",
+   "en": "References",
+   "nl": "Verantwoording",
+   "fr": "Références",
+   "es": "Referencias"
+  },
+  "quellen_titel": {
+   "de": "Quellen und Fachangaben",
+   "en": "Sources and technical details",
+   "nl": "Bronnen en vakinformatie",
+   "fr": "Sources et précisions techniques",
+   "es": "Fuentes y datos técnicos"
+  },
+  "quellen_hinweis": {
+   "de": "Die Nummern entsprechen der Reihenfolge, in der die Arbeiten im Text zuerst genannt werden. Mit ↩ geht es zurück zur Textstelle.",
+   "en": "The numbers follow the order in which the works are first mentioned in the text. ↩ takes you back to the passage.",
+   "nl": "De nummers volgen de volgorde waarin de publicaties voor het eerst in de tekst worden genoemd. Met ↩ ga je terug naar de tekstplaats.",
+   "fr": "Les numéros suivent l’ordre dans lequel les travaux sont cités pour la première fois dans le texte. ↩ ramène au passage concerné.",
+   "es": "Los números siguen el orden en que se citan por primera vez los trabajos en el texto. Con ↩ se vuelve al pasaje."
+  },
+  "fach_titel": {
+   "de": "Für Fachleute: Ausbreitungsgeschwindigkeiten und Versuchsbedingungen",
+   "en": "For specialists: propagation speeds and experimental conditions",
+   "nl": "Voor vakmensen: verspreidingssnelheden en proefomstandigheden",
+   "fr": "Pour les spécialistes : vitesses de propagation et conditions expérimentales",
+   "es": "Para especialistas: velocidades de propagación y condiciones experimentales"
+  },
+  "fach_spalte_studie": {
+   "de": "Studie",
+   "en": "Study",
+   "nl": "Studie",
+   "fr": "Étude",
+   "es": "Estudio"
+  },
+  "fach_spalte_wert": {
+   "de": "Angegebener Wert",
+   "en": "Reported value",
+   "nl": "Opgegeven waarde",
+   "fr": "Valeur indiquée",
+   "es": "Valor indicado"
+  },
+  "fach_spalte_wie": {
+   "de": "Wie er zustande kam",
+   "en": "How it was obtained",
+   "nl": "Hoe die tot stand kwam",
+   "fr": "Comment elle a été obtenue",
+   "es": "Cómo se obtuvo"
+  },
+  "fach_olsson_wert": {
+   "de": "keine Geschwindigkeit angegeben",
+   "en": "no speed given",
+   "nl": "geen snelheid opgegeven",
+   "fr": "aucune vitesse indiquée",
+   "es": "no se indica velocidad"
+  },
+  "fach_olsson_wie": {
+   "de": "Reaktion, als das wachsende Geflecht ein 1–2 cm entfernt platziertes Holzstück erreichte; Glasmikroelektrode, Hallimasch (Armillaria bulbosa)",
+   "en": "response when the growing network reached a piece of wood placed 1–2 cm away; glass microelectrode, honey fungus (Armillaria bulbosa)",
+   "nl": "reactie toen het groeiende netwerk een op 1–2 cm afstand geplaatst stuk hout bereikte; glazen micro-elektrode, honingzwam (Armillaria bulbosa)",
+   "fr": "réaction lorsque le réseau en croissance a atteint un morceau de bois placé à 1–2 cm ; microélectrode en verre, armillaire (Armillaria bulbosa)",
+   "es": "reacción cuando la red en crecimiento alcanzó un trozo de madera colocado a 1–2 cm; microelectrodo de vidrio, armilaria (Armillaria bulbosa)"
+  },
+  "fach_adamatzky_wert": {
+   "de": "etwa 0,7 cm/min (etwa 40 cm/h)",
+   "en": "about 0.7 cm/min (about 40 cm/h)",
+   "nl": "ongeveer 0,7 cm/min (ongeveer 40 cm/u)",
+   "fr": "environ 0,7 cm/min (environ 40 cm/h)",
+   "es": "aproximadamente 0,7 cm/min (unos 40 cm/h)"
+  },
+  "fach_adamatzky_wie": {
+   "de": "aus dem Median der Verzögerungen (etwa 180 s) zwischen Kanälen im Abstand von etwa 2 cm; Labor, Holzspan-Substrat besiedelt vom Austernseitling Pleurotus ostreatus, acht Messkanäle in Reihe, etwa 15 Tage",
+   "en": "from the median of the delays (about 180 s) between channels about 2 cm apart; laboratory, wood-chip substrate colonised by the oyster mushroom Pleurotus ostreatus, eight measuring channels in a row, about 15 days",
+   "nl": "uit de mediaan van de vertragingen (ongeveer 180 s) tussen kanalen op ongeveer 2 cm afstand; laboratorium, houtsnippersubstraat gekoloniseerd door de oesterzwam Pleurotus ostreatus, acht meetkanalen op een rij, ongeveer 15 dagen",
+   "fr": "d’après la médiane des délais (environ 180 s) entre des canaux distants d’environ 2 cm ; laboratoire, substrat de copeaux de bois colonisé par le pleurote en huître Pleurotus ostreatus, huit canaux de mesure alignés, environ 15 jours",
+   "es": "a partir de la mediana de los retrasos (unos 180 s) entre canales separados unos 2 cm; laboratorio, sustrato de virutas de madera colonizado por la seta de ostra Pleurotus ostreatus, ocho canales de medición en fila, unos 15 días"
+  },
+  "fach_hinweis": {
+   "de": "Unterschiedliche Werte sind nicht zwangsläufig widersprüchlich: Pilzart, Substrat, Messverfahren und Auswertung unterscheiden sich.",
+   "en": "Different values are not necessarily contradictory: fungal species, substrate, measurement method and analysis differ.",
+   "nl": "Verschillende waarden zijn niet per se tegenstrijdig: schimmelsoort, substraat, meetmethode en analyse verschillen.",
+   "fr": "Des valeurs différentes ne sont pas forcément contradictoires : l’espèce de champignon, le substrat, la méthode de mesure et l’analyse diffèrent.",
+   "es": "Los valores distintos no son necesariamente contradictorios: difieren la especie de hongo, el sustrato, el método de medición y el análisis."
+  },
+  "bildnachweis_ende": {
+   "de": "Bildnachweise stehen jeweils direkt unter den Abbildungen. Alle Quellen des Projekts: Quellen.",
+   "en": "Image credits appear directly below each image. All of the project’s sources: Sources.",
+   "nl": "De fotoverantwoording staat telkens direct onder de afbeeldingen. Alle bronnen van het project: Bronnen.",
+   "fr": "Les crédits figurent directement sous chaque image. Toutes les sources du projet : Sources.",
+   "es": "Los créditos de las imágenes figuran directamente debajo de cada una. Todas las fuentes del proyecto: Fuentes."
+  },
+  "z_ebenen_titel": {
+   "de": "Drei Ebenen elektrischer Vorgänge bei Pilzen",
+   "en": "Three levels of electrical processes in fungi",
+   "nl": "Drie niveaus van elektrische processen bij schimmels",
+   "fr": "Trois niveaux de phénomènes électriques chez les champignons",
+   "es": "Tres niveles de procesos eléctricos en los hongos"
+  },
+  "z_ebenen_beschreibung": {
+   "de": "Links ein Ausschnitt einer Pilzzelle: Ionen sind innen und außen ungleich verteilt, dadurch liegt über der Membran eine Spannung. Mitte: ein Pilzgeflecht mit wachsenden Spitzen, an denen elektrische Ströme gemessen wurden. Rechts: zwei Elektroden im Boden messen eine Spannungsdifferenz; neben Pilzfäden können Feuchte, Temperatur, Bodenchemie, die Elektroden selbst und Störungen von außen den Messwert beeinflussen.",
+   "en": "Left, a section of a fungal cell: ions are distributed unevenly inside and outside, so there is a voltage across the membrane. Centre: a fungal network with growing tips at which electrical currents have been measured. Right: two electrodes in the soil measure a voltage difference; besides fungal threads, moisture, temperature, soil chemistry, the electrodes themselves and external interference can affect the reading.",
+   "nl": "Links een uitsnede van een schimmelcel: ionen zijn binnen en buiten ongelijk verdeeld, waardoor er een spanning over het membraan staat. Midden: een schimmelnetwerk met groeiende toppen, waaraan elektrische stromen zijn gemeten. Rechts: twee elektroden in de bodem meten een spanningsverschil; naast schimmeldraden kunnen vocht, temperatuur, bodemchemie, de elektroden zelf en storingen van buiten de meetwaarde beïnvloeden.",
+   "fr": "À gauche, une portion de cellule fongique : les ions sont répartis inégalement à l’intérieur et à l’extérieur, d’où une tension de part et d’autre de la membrane. Au centre : un réseau fongique dont les extrémités en croissance présentent des courants électriques mesurés. À droite : deux électrodes dans le sol mesurent une différence de tension ; outre les filaments fongiques, l’humidité, la température, la chimie du sol, les électrodes elles-mêmes et des perturbations extérieures peuvent influencer la mesure.",
+   "es": "A la izquierda, un fragmento de una célula fúngica: los iones están repartidos de forma desigual dentro y fuera, por lo que hay una tensión en la membrana. En el centro: una red fúngica con puntas en crecimiento en las que se han medido corrientes eléctricas. A la derecha: dos electrodos en el suelo miden una diferencia de tensión; además de los filamentos fúngicos, la humedad, la temperatura, la química del suelo, los propios electrodos y las interferencias externas pueden influir en el valor medido."
+  },
+  "z_ebenen_1": {
+   "de": "Die Spannung an der Zellmembran",
+   "en": "The voltage across the cell membrane",
+   "nl": "De spanning over het celmembraan",
+   "fr": "La tension de part et d’autre de la membrane cellulaire",
+   "es": "La tensión en la membrana celular"
+  },
+  "z_ebenen_2": {
+   "de": "Elektrische Vorgänge im Myzel",
+   "en": "Electrical processes in the mycelium",
+   "nl": "Elektrische processen in het mycelium",
+   "fr": "Phénomènes électriques dans le mycélium",
+   "es": "Procesos eléctricos en el micelio"
+  },
+  "z_ebenen_3": {
+   "de": "Was die Elektrode erfasst",
+   "en": "What the electrode records",
+   "nl": "Wat de elektrode registreert",
+   "fr": "Ce que l’électrode enregistre",
+   "es": "Lo que registra el electrodo"
+  },
+  "z_innen": {
+   "de": "innen",
+   "en": "inside",
+   "nl": "binnen",
+   "fr": "intérieur",
+   "es": "dentro"
+  },
+  "z_aussen": {
+   "de": "außen",
+   "en": "outside",
+   "nl": "buiten",
+   "fr": "extérieur",
+   "es": "fuera"
+  },
+  "z_zellwand": {
+   "de": "Zellwand und Membran",
+   "en": "Cell wall and membrane",
+   "nl": "Celwand en membraan",
+   "fr": "Paroi et membrane",
+   "es": "Pared celular y membrana"
+  },
+  "z_ionen": {
+   "de": "Ionen ungleich verteilt: Spannung über der Membran",
+   "en": "Ions unevenly distributed: voltage across the membrane",
+   "nl": "Ionen ongelijk verdeeld: spanning over het membraan",
+   "fr": "Ions inégalement répartis : tension de part et d’autre de la membrane",
+   "es": "Iones repartidos de forma desigual: tensión en la membrana"
+  },
+  "z_spitze": {
+   "de": "wachsende Spitze",
+   "en": "growing tip",
+   "nl": "groeiende top",
+   "fr": "extrémité en croissance",
+   "es": "punta en crecimiento"
+  },
+  "z_stroeme": {
+   "de": "An wachsenden Spitzen wurden Ströme gemessen",
+   "en": "Currents have been measured at growing tips",
+   "nl": "Aan groeiende toppen zijn stromen gemeten",
+   "fr": "Des courants ont été mesurés aux extrémités en croissance",
+   "es": "Se han medido corrientes en las puntas en crecimiento"
+  },
+  "z_membran_geflecht": {
+   "de": "durchgehende Membran im Geflecht",
+   "en": "continuous membrane in the network",
+   "nl": "doorlopend membraan in het netwerk",
+   "fr": "membrane continue dans le réseau",
+   "es": "membrana continua en la red"
+  },
+  "z_elektroden": {
+   "de": "Elektroden",
+   "en": "Electrodes",
+   "nl": "Elektroden",
+   "fr": "Électrodes",
+   "es": "Electrodos"
+  },
+  "z_spannungsdifferenz": {
+   "de": "Spannungsdifferenz",
+   "en": "Voltage difference",
+   "nl": "Spanningsverschil",
+   "fr": "Différence de tension",
+   "es": "Diferencia de tensión"
+  },
+  "z_tausendstel": {
+   "de": "(Tausendstel Volt)",
+   "en": "(thousandths of a volt)",
+   "nl": "(duizendsten van een volt)",
+   "fr": "(millièmes de volt)",
+   "es": "(milésimas de voltio)"
+  },
+  "z_pilzfaeden": {
+   "de": "Pilzfäden: möglicher Beitrag",
+   "en": "Fungal threads: possible contribution",
+   "nl": "Schimmeldraden: mogelijke bijdrage",
+   "fr": "Filaments fongiques : contribution possible",
+   "es": "Filamentos fúngicos: posible contribución"
+  },
+  "z_feuchte": {
+   "de": "Feuchte",
+   "en": "Moisture",
+   "nl": "Vocht",
+   "fr": "Humidité",
+   "es": "Humedad"
+  },
+  "z_temperatur": {
+   "de": "Temperatur",
+   "en": "Temperature",
+   "nl": "Temperatuur",
+   "fr": "Température",
+   "es": "Temperatura"
+  },
+  "z_bodenchemie": {
+   "de": "Bodenchemie",
+   "en": "Soil chemistry",
+   "nl": "Bodemchemie",
+   "fr": "Chimie du sol",
+   "es": "Química del suelo"
+  },
+  "z_stoerungen": {
+   "de": "Störungen",
+   "en": "Interference",
+   "nl": "Storingen",
+   "fr": "Perturbations",
+   "es": "Interferencias"
+  },
+  "z_messwert": {
+   "de": "Der Messwert kann aus vielen Quellen stammen",
+   "en": "The reading can come from many sources",
+   "nl": "De meetwaarde kan uit veel bronnen komen",
+   "fr": "La mesure peut provenir de nombreuses sources",
+   "es": "El valor medido puede tener muchos orígenes"
+  },
+  "z_regen_titel": {
+   "de": "Gedachtes Beispiel: zwei Messstellen nach einem Regenschauer",
+   "en": "Imagined example: two measuring points after a shower",
+   "nl": "Bedacht voorbeeld: twee meetpunten na een regenbui",
+   "fr": "Exemple imaginé : deux points de mesure après une averse",
+   "es": "Ejemplo imaginado: dos puntos de medición tras un chaparrón"
+  },
+  "z_regen_beschreibung": {
+   "de": "Links ein Bodenschnitt mit zwei Elektroden A und B. Regen fällt, die Feuchte dringt zuerst bei A in den Boden ein, später bei B. Rechts zwei gedachte Verläufe: Die Spannung steigt bei A und etwas später bei B. Darunter drei mögliche Erklärungen: eine Reaktion des Pilzes, die veränderte Leitfähigkeit des nassen Bodens oder beides.",
+   "en": "Left, a soil section with two electrodes A and B. Rain falls; moisture first penetrates the soil at A, later at B. Right, two imagined curves: the voltage rises at A and slightly later at B. Below, three possible explanations: a response of the fungus, the changed conductivity of the wet soil, or both.",
+   "nl": "Links een bodemdoorsnede met twee elektroden A en B. Er valt regen; het vocht dringt eerst bij A de bodem in, later bij B. Rechts twee bedachte verlopen: de spanning stijgt bij A en iets later bij B. Daaronder drie mogelijke verklaringen: een reactie van de schimmel, de veranderde geleidbaarheid van de natte bodem of beide.",
+   "fr": "À gauche, une coupe de sol avec deux électrodes A et B. La pluie tombe ; l’humidité pénètre d’abord dans le sol en A, puis en B. À droite, deux courbes imaginées : la tension monte en A, puis un peu plus tard en B. En dessous, trois explications possibles : une réaction du champignon, la conductivité modifiée du sol humide, ou les deux.",
+   "es": "A la izquierda, un corte de suelo con dos electrodos, A y B. Llueve; la humedad penetra primero en el suelo en A y después en B. A la derecha, dos curvas imaginadas: la tensión sube en A y algo más tarde en B. Debajo, tres posibles explicaciones: una reacción del hongo, la conductividad modificada del suelo húmedo o ambas."
+  },
+  "z_regen_beobachtung": {
+   "de": "Die Beobachtung",
+   "en": "The observation",
+   "nl": "De waarneming",
+   "fr": "L’observation",
+   "es": "La observación"
+  },
+  "z_regen_feuchte": {
+   "de": "Die Feuchte erreicht A früher als B.",
+   "en": "Moisture reaches A earlier than B.",
+   "nl": "Het vocht bereikt A eerder dan B.",
+   "fr": "L’humidité atteint A avant B.",
+   "es": "La humedad llega a A antes que a B."
+  },
+  "z_regen_b_spaeter": {
+   "de": "B, etwas später",
+   "en": "B, slightly later",
+   "nl": "B, iets later",
+   "fr": "B, un peu plus tard",
+   "es": "B, algo más tarde"
+  },
+  "z_regen_spannung": {
+   "de": "Spannung",
+   "en": "Voltage",
+   "nl": "Spanning",
+   "fr": "Tension",
+   "es": "Tensión"
+  },
+  "z_regen_zeit": {
+   "de": "Zeit",
+   "en": "Time",
+   "nl": "Tijd",
+   "fr": "Temps",
+   "es": "Tiempo"
+  },
+  "z_regen_keine_werte": {
+   "de": "Gedachtes Beispiel, keine Messwerte",
+   "en": "Imagined example, no measured values",
+   "nl": "Bedacht voorbeeld, geen meetwaarden",
+   "fr": "Exemple imaginé, pas de valeurs mesurées",
+   "es": "Ejemplo imaginado, sin valores medidos"
+  },
+  "z_regen_zeigt": {
+   "de": "Was die Messung zeigt",
+   "en": "What the measurement shows",
+   "nl": "Wat de meting laat zien",
+   "fr": "Ce que montre la mesure",
+   "es": "Lo que muestra la medición"
+  },
+  "z_regen_warum": {
+   "de": "Was sie nicht von selbst verrät: warum",
+   "en": "What it does not reveal by itself: why",
+   "nl": "Wat ze niet uit zichzelf vertelt: waarom",
+   "fr": "Ce qu’elle ne révèle pas d’elle-même : pourquoi",
+   "es": "Lo que no revela por sí sola: el porqué"
+  },
+  "z_regen_pilz": {
+   "de": "Hat der Pilz reagiert?",
+   "en": "Did the fungus react?",
+   "nl": "Heeft de schimmel gereageerd?",
+   "fr": "Le champignon a-t-il réagi ?",
+   "es": "¿Reaccionó el hongo?"
+  },
+  "z_regen_boden": {
+   "de": "Leitet nasser Boden anders?",
+   "en": "Does wet soil conduct differently?",
+   "nl": "Geleidt natte bodem anders?",
+   "fr": "Un sol mouillé conduit-il différemment ?",
+   "es": "¿Conduce de otra manera el suelo mojado?"
+  },
+  "z_regen_beides": {
+   "de": "Beides?",
+   "en": "Both?",
+   "nl": "Beide?",
+   "fr": "Les deux ?",
+   "es": "¿Ambas cosas?"
+  },
+  "nachweis_zeichnung": {
+   "de": "Eigene Zeichnung",
+   "en": "Our own drawing",
+   "nl": "Eigen tekening",
+   "fr": "Dessin original",
+   "es": "Dibujo propio"
+  },
+  "v_01": {
+   "de": "Naturaufnahme · Weiße Pilzfäden (Myzel) in zersetzter Laubstreu auf einem Waldboden · Foto: <a href=\"https://commons.wikimedia.org/wiki/User:PerytonMango\">PerytonMango</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.de\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Mycelium_in_forest_floor.jpg\">Wikimedia Commons</a>, ins WebP-Format umgewandelt, nicht beschnitten",
+   "en": "Nature photograph · White fungal threads (mycelium) in decomposing leaf litter on a forest floor · Photo: <a href=\"https://commons.wikimedia.org/wiki/User:PerytonMango\">PerytonMango</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.en\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Mycelium_in_forest_floor.jpg\">Wikimedia Commons</a>, converted to WebP, not cropped",
+   "nl": "Natuuropname · Witte schimmeldraden (mycelium) in verterend bladstrooisel op een bosbodem · Foto: <a href=\"https://commons.wikimedia.org/wiki/User:PerytonMango\">PerytonMango</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.nl\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Mycelium_in_forest_floor.jpg\">Wikimedia Commons</a>, omgezet naar WebP, niet bijgesneden",
+   "fr": "Photographie nature · Filaments fongiques blancs (mycélium) dans une litière de feuilles en décomposition sur le sol d’une forêt · Photo : <a href=\"https://commons.wikimedia.org/wiki/User:PerytonMango\">PerytonMango</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Mycelium_in_forest_floor.jpg\">Wikimedia Commons</a>, converti au format WebP, non recadré",
+   "es": "Fotografía de naturaleza · Filamentos fúngicos blancos (micelio) en hojarasca en descomposición sobre el suelo de un bosque · Foto: <a href=\"https://commons.wikimedia.org/wiki/User:PerytonMango\">PerytonMango</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.es\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Mycelium_in_forest_floor.jpg\">Wikimedia Commons</a>, convertido a WebP, sin recortar"
+  },
+  "v_02": {
+   "de": "<a href=\"#blick\">Zwei Themen, drei Fragen</a>",
+   "en": "<a href=\"#blick\">Two topics, three questions</a>",
+   "nl": "<a href=\"#blick\">Twee onderwerpen, drie vragen</a>",
+   "fr": "<a href=\"#blick\">Deux thèmes, trois questions</a>",
+   "es": "<a href=\"#blick\">Dos temas, tres preguntas</a>"
+  },
+  "v_03": {
+   "de": "<a href=\"#erkenntnis\">Wie aus Beobachtungen Erkenntnisse werden</a>",
+   "en": "<a href=\"#erkenntnis\">How observations become knowledge</a>",
+   "nl": "<a href=\"#erkenntnis\">Hoe waarnemingen inzichten worden</a>",
+   "fr": "<a href=\"#erkenntnis\">Comment les observations deviennent des connaissances</a>",
+   "es": "<a href=\"#erkenntnis\">Cómo las observaciones se convierten en conocimiento</a>"
+  },
+  "v_04": {
+   "de": "<a href=\"#wood-wide-web\">Das „Wood Wide Web“</a>",
+   "en": "<a href=\"#wood-wide-web\">The “Wood Wide Web”</a>",
+   "nl": "<a href=\"#wood-wide-web\">Het „Wood Wide Web”</a>",
+   "fr": "<a href=\"#wood-wide-web\">Le « Wood Wide Web »</a>",
+   "es": "<a href=\"#wood-wide-web\">La «Wood Wide Web»</a>"
+  },
+  "v_05": {
+   "de": "<a href=\"#strom\">Strom im Pilz?</a>",
+   "en": "<a href=\"#strom\">Electricity in fungi?</a>",
+   "nl": "<a href=\"#strom\">Stroom in de schimmel?</a>",
+   "fr": "<a href=\"#strom\">De l’électricité dans les champignons ?</a>",
+   "es": "<a href=\"#strom\">¿Electricidad en los hongos?</a>"
+  },
+  "v_06": {
+   "de": "<a href=\"#wissen\">Was wir bereits wissen</a>",
+   "en": "<a href=\"#wissen\">What we already know</a>",
+   "nl": "<a href=\"#wissen\">Wat we al weten</a>",
+   "fr": "<a href=\"#wissen\">Ce que nous savons déjà</a>",
+   "es": "<a href=\"#wissen\">Lo que ya sabemos</a>"
+  },
+  "v_07": {
+   "de": "<a href=\"#diskutiert\">Was noch diskutiert wird</a>",
+   "en": "<a href=\"#diskutiert\">What is still being debated</a>",
+   "nl": "<a href=\"#diskutiert\">Waarover nog wordt gediscussieerd</a>",
+   "fr": "<a href=\"#diskutiert\">Ce qui est encore débattu</a>",
+   "es": "<a href=\"#diskutiert\">Lo que aún se debate</a>"
+  },
+  "v_08": {
+   "de": "<a href=\"#messung\">Was uns eine Messung verrät</a>",
+   "en": "<a href=\"#messung\">What a measurement tells us</a>",
+   "nl": "<a href=\"#messung\">Wat een meting ons vertelt</a>",
+   "fr": "<a href=\"#messung\">Ce que nous apprend une mesure</a>",
+   "es": "<a href=\"#messung\">Lo que nos dice una medición</a>"
+  },
+  "v_09": {
+   "de": "<a href=\"#unser-weg\">Was wir herausfinden möchten</a>",
+   "en": "<a href=\"#unser-weg\">What we want to find out</a>",
+   "nl": "<a href=\"#unser-weg\">Wat we willen ontdekken</a>",
+   "fr": "<a href=\"#unser-weg\">Ce que nous voulons découvrir</a>",
+   "es": "<a href=\"#unser-weg\">Lo que queremos averiguar</a>"
+  },
+  "v_10": {
+   "de": "<a href=\"#quellen\">Quellen und Fachangaben</a>",
+   "en": "<a href=\"#quellen\">Sources and technical details</a>",
+   "nl": "<a href=\"#quellen\">Bronnen en vakinformatie</a>",
+   "fr": "<a href=\"#quellen\">Sources et précisions techniques</a>",
+   "es": "<a href=\"#quellen\">Fuentes y datos técnicos</a>"
+  },
+  "v_11": {
+   "de": "Wichtig für alles, was folgt: Eine elektrische Messung allein kann weder zeigen, dass zwei Pflanzen über einen Pilz verbunden sind, noch, dass zwischen ihnen Informationen ausgetauscht werden. Dafür braucht es weitere Untersuchungsmethoden. Was Messungen leisten können und was nicht, erklären wir <a href=\"#messung\">weiter unten</a>.",
+   "en": "Important for everything that follows: an electrical measurement alone can show neither that two plants are connected via a fungus nor that information is exchanged between them. That requires further methods of investigation. We explain what measurements can and cannot do <a href=\"#messung\">further below</a>.",
+   "nl": "Belangrijk voor alles wat volgt: een elektrische meting alleen kan niet aantonen dat twee planten via een schimmel verbonden zijn, en ook niet dat er tussen hen informatie wordt uitgewisseld. Daarvoor zijn aanvullende onderzoeksmethoden nodig. Wat metingen wel en niet kunnen, leggen we <a href=\"#messung\">verderop</a> uit.",
+   "fr": "Important pour tout ce qui suit : une mesure électrique ne peut à elle seule montrer ni que deux plantes sont reliées par un champignon, ni que des informations sont échangées entre elles. Pour cela, d’autres méthodes d’investigation sont nécessaires. Nous expliquons <a href=\"#messung\">plus bas</a> ce que les mesures peuvent apporter et ce qu’elles ne peuvent pas.",
+   "es": "Importante para todo lo que sigue: una medición eléctrica por sí sola no puede demostrar ni que dos plantas estén conectadas a través de un hongo ni que entre ellas se intercambie información. Para ello hacen falta otros métodos de investigación. <a href=\"#messung\">Más abajo</a> explicamos lo que pueden y no pueden aportar las mediciones."
+  },
+  "v_12": {
+   "de": "Mykorrhizapilze leben in Partnerschaft mit Pflanzen. Ein einzelner Pilz kann dabei die Wurzeln mehrerer Pflanzen besiedeln, auch wenn diese unterschiedlichen Arten angehören. Wie das funktioniert, erklären wir auf der Seite <a href=\"/leben-im-boden#partnerschaft\">Leben im Boden</a>.",
+   "en": "Mycorrhizal fungi live in partnership with plants. A single fungus can colonise the roots of several plants, even if they belong to different species. We explain how this works on the page <a href=\"/leben-im-boden#partnerschaft\">Life in the soil</a>.",
+   "nl": "Mycorrhizaschimmels leven in partnerschap met planten. Eén enkele schimmel kan daarbij de wortels van meerdere planten koloniseren, ook als die tot verschillende soorten behoren. Hoe dat werkt, leggen we uit op de pagina <a href=\"/leben-im-boden#partnerschaft\">Leven in de bodem</a>.",
+   "fr": "Les champignons mycorhiziens vivent en partenariat avec les plantes. Un seul champignon peut coloniser les racines de plusieurs plantes, même si elles appartiennent à des espèces différentes. Nous expliquons comment cela fonctionne sur la page <a href=\"/leben-im-boden#partnerschaft\">La vie dans le sol</a>.",
+   "es": "Los hongos micorrícicos viven asociados a las plantas. Un solo hongo puede colonizar las raíces de varias plantas, aunque pertenezcan a especies distintas. Explicamos cómo funciona en la página <a href=\"/leben-im-boden#partnerschaft\">Vida en el suelo</a>."
+  },
+  "v_13": {
+   "de": "Noch faszinierender als die Frage, <i>ob</i> solche Verbindungen bestehen, ist die Frage, <i>welche Folgen sich daraus ergeben</i>.",
+   "en": "Even more fascinating than the question of <i>whether</i> such connections exist is the question of <i>what follows from them</i>.",
+   "nl": "Nog fascinerender dan de vraag <i>óf</i> zulke verbindingen bestaan, is de vraag <i>welke gevolgen ze hebben</i>.",
+   "fr": "Plus fascinante encore que la question de savoir <i>si</i> de telles connexions existent est celle de <i>leurs conséquences</i>.",
+   "es": "Aún más fascinante que la pregunta de <i>si</i> existen estas conexiones es la de <i>qué consecuencias tienen</i>."
+  },
+  "v_14": {
+   "de": "1997 berichteten Simard und Kollegen in der Fachzeitschrift <i>Nature</i> von einem Freilandversuch in Kanada. Mit markiertem Kohlenstoff verfolgten sie, wie Kohlenstoff zwischen jungen Papierbirken und Douglasien übertragen wurde. Die Übertragung erfolgte in beide Richtungen, wobei die Douglasien unterm Strich Kohlenstoff hinzugewannen.",
+   "en": "In 1997, Simard and colleagues reported in the journal <i>Nature</i> on a field experiment in Canada. Using labelled carbon, they traced how carbon was transferred between young paper birches and Douglas firs. The transfer went in both directions, with the Douglas firs gaining carbon overall.",
+   "nl": "In 1997 berichtten Simard en collega’s in het vakblad <i>Nature</i> over een veldproef in Canada. Met gemerkte koolstof volgden ze hoe koolstof werd overgedragen tussen jonge papierberken en douglassparren. De overdracht verliep in beide richtingen, waarbij de douglassparren per saldo koolstof wonnen.",
+   "fr": "En 1997, Simard et ses collègues ont rendu compte dans la revue <i>Nature</i> d’une expérience de terrain au Canada. À l’aide de carbone marqué, ils ont suivi le transfert de carbone entre de jeunes bouleaux à papier et des douglas. Le transfert se faisait dans les deux sens, les douglas gagnant au total du carbone.",
+   "es": "En 1997, Simard y sus colegas publicaron en la revista <i>Nature</i> un experimento de campo realizado en Canadá. Con carbono marcado siguieron cómo se transfería el carbono entre abedules de papel jóvenes y abetos de Douglas. La transferencia se produjo en ambas direcciones y, en conjunto, los abetos de Douglas ganaron carbono."
+  },
+  "v_15": {
+   "de": "Elektrische Vorgänge kennen wir aus unserem eigenen Körper: Unsere Nerven leiten elektrische Impulse, und unser Herzschlag wird durch elektrische Erregung gesteuert. Pilze haben weder Nerven noch ein Herz. Und doch spielen auch bei ihnen elektrische Vorgänge eine Rolle. Um zu verstehen, was dabei gemessen wird, lohnt es sich, drei Dinge auseinanderzuhalten.",
+   "en": "We know electrical processes from our own bodies: our nerves conduct electrical impulses, and our heartbeat is controlled by electrical excitation. Fungi have neither nerves nor a heart. And yet electrical processes play a role in them too. To understand what is being measured, it helps to keep three things apart.",
+   "nl": "Elektrische processen kennen we uit ons eigen lichaam: onze zenuwen geleiden elektrische impulsen, en onze hartslag wordt door elektrische prikkeling gestuurd. Schimmels hebben geen zenuwen en geen hart. En toch spelen ook bij hen elektrische processen een rol. Om te begrijpen wat er daarbij wordt gemeten, is het zinvol drie dingen uit elkaar te houden.",
+   "fr": "Nous connaissons les phénomènes électriques par notre propre corps : nos nerfs conduisent des impulsions électriques et notre rythme cardiaque est commandé par une excitation électrique. Les champignons n’ont ni nerfs ni cœur. Et pourtant, des phénomènes électriques jouent aussi un rôle chez eux. Pour comprendre ce que l’on mesure, il est utile de distinguer trois choses.",
+   "es": "Conocemos los procesos eléctricos por nuestro propio cuerpo: nuestros nervios conducen impulsos eléctricos y nuestro latido está regulado por una excitación eléctrica. Los hongos no tienen ni nervios ni corazón. Y, sin embargo, también en ellos desempeñan un papel los procesos eléctricos. Para entender qué se mide, conviene distinguir tres cosas."
+  },
+  "v_16": {
+   "de": "Bei den meisten hier vorgestellten Untersuchungen steckt keine Elektrode <i>in</i> einer einzelnen Pilzzelle. Stattdessen werden Elektroden beispielsweise im Boden, in anderen Wachstumssubstraten oder in Fruchtkörpern platziert. Gemessen wird der Spannungsunterschied zwischen zwei solchen Punkten, häufig im Bereich von Tausendsteln eines Volts. In dieser Messung können sich elektrische Vorgänge vieler Hyphen widerspiegeln. Gleichzeitig können Feuchtigkeit, Temperatur, chemische Vorgänge im Boden, die Elektroden selbst und elektrische Störungen aus der Umgebung das Messergebnis beeinflussen.",
+   "en": "In most of the studies presented here, no electrode sits <i>inside</i> an individual fungal cell. Instead, electrodes are placed, for example, in the soil, in other growth substrates or in fruiting bodies. What is measured is the voltage difference between two such points, often in the range of thousandths of a volt. This measurement can reflect electrical processes in many hyphae. At the same time, moisture, temperature, chemical processes in the soil, the electrodes themselves and electrical interference from the surroundings can affect the result.",
+   "nl": "Bij de meeste hier besproken onderzoeken zit er geen elektrode <i>in</i> een afzonderlijke schimmelcel. In plaats daarvan worden elektroden bijvoorbeeld in de bodem, in andere groeisubstraten of in vruchtlichamen geplaatst. Gemeten wordt het spanningsverschil tussen twee zulke punten, vaak in de orde van duizendsten van een volt. In deze meting kunnen elektrische processen van veel hyfen weerspiegeld worden. Tegelijk kunnen vocht, temperatuur, chemische processen in de bodem, de elektroden zelf en elektrische storingen uit de omgeving het meetresultaat beïnvloeden.",
+   "fr": "Dans la plupart des études présentées ici, aucune électrode n’est placée <i>à l’intérieur</i> d’une cellule fongique isolée. Les électrodes sont plutôt placées, par exemple, dans le sol, dans d’autres substrats de croissance ou dans des sporophores. On mesure la différence de tension entre deux de ces points, souvent de l’ordre de quelques millièmes de volt. Cette mesure peut refléter les phénomènes électriques de nombreuses hyphes. En même temps, l’humidité, la température, les processus chimiques du sol, les électrodes elles-mêmes et les perturbations électriques environnantes peuvent influencer le résultat.",
+   "es": "En la mayoría de los estudios presentados aquí no hay ningún electrodo <i>dentro</i> de una célula fúngica concreta. En su lugar, los electrodos se colocan, por ejemplo, en el suelo, en otros sustratos de cultivo o en cuerpos fructíferos. Lo que se mide es la diferencia de tensión entre dos de esos puntos, a menudo del orden de milésimas de voltio. En esta medición pueden reflejarse procesos eléctricos de muchas hifas. Al mismo tiempo, la humedad, la temperatura, los procesos químicos del suelo, los propios electrodos y las interferencias eléctricas del entorno pueden influir en el resultado."
+  },
+  "v_17": {
+   "de": "Eine Forschungsgruppe um Matteo Buffi entwickelte 2025 einen Messaufbau mit Elektrodenpaaren auf einer Leiterplatte und einem Abschirmkäfig gegen elektrische Störungen. Im Labor ließ die Forschungsgruppe einen verbreiteten Bodenpilz, <i>Fusarium oxysporum</i>, über die Elektroden wachsen und verglich die Messwerte mit denen eines Kontrollaufbaus ohne Pilz.",
+   "en": "In 2025, a research group led by Matteo Buffi developed a measurement setup with pairs of electrodes on a circuit board and a shielding cage against electrical interference. In the laboratory, the group let a common soil fungus, <i>Fusarium oxysporum</i>, grow over the electrodes and compared the readings with those of a control setup without fungus.",
+   "nl": "Een onderzoeksgroep rond Matteo Buffi ontwikkelde in 2025 een meetopstelling met elektrodeparen op een printplaat en een afschermkooi tegen elektrische storingen. In het laboratorium liet de groep een veelvoorkomende bodemschimmel, <i>Fusarium oxysporum</i>, over de elektroden groeien en vergeleek de meetwaarden met die van een controleopstelling zonder schimmel.",
+   "fr": "En 2025, une équipe dirigée par Matteo Buffi a mis au point un dispositif de mesure avec des paires d’électrodes sur un circuit imprimé et une cage de blindage contre les perturbations électriques. En laboratoire, l’équipe a laissé un champignon du sol répandu, <i>Fusarium oxysporum</i>, pousser sur les électrodes et a comparé les mesures à celles d’un dispositif témoin sans champignon.",
+   "es": "En 2025, un grupo de investigación dirigido por Matteo Buffi desarrolló un montaje de medición con pares de electrodos en una placa de circuito y una jaula de blindaje frente a interferencias eléctricas. En el laboratorio, el grupo dejó crecer un hongo común del suelo, <i>Fusarium oxysporum</i>, sobre los electrodos y comparó los valores medidos con los de un montaje de control sin hongo."
+  },
+  "v_18": {
+   "de": "Und es gibt Messungen im Freiland. Dieselbe Arbeitsgruppe hat in japanischen Wäldern elektrische Spannungen an Fruchtkörpern von Mykorrhizapilzen gemessen. 2023 untersuchten die Forschenden sechs wild gewachsene Fruchtkörper des Zweifarbigen Lacktrichterlings (<i>Laccaria bicolor</i>) nach einem Regenereignis. Die Autoren bezeichnen ihre Ergebnisse selbst als vorläufig.",
+   "en": "And there are measurements in the field. The same research group has measured electrical voltages on fruiting bodies of mycorrhizal fungi in Japanese forests. In 2023, the researchers studied six wild fruiting bodies of the bicoloured deceiver (<i>Laccaria bicolor</i>) after a rainfall event. The authors themselves describe their results as preliminary.",
+   "nl": "En er zijn metingen in het veld. Dezelfde werkgroep heeft in Japanse bossen elektrische spanningen gemeten aan vruchtlichamen van mycorrhizaschimmels. In 2023 onderzochten de onderzoekers zes in het wild gegroeide vruchtlichamen van de tweekleurige fopzwam (<i>Laccaria bicolor</i>) na een regenbui. De auteurs noemen hun resultaten zelf voorlopig.",
+   "fr": "Et il existe des mesures sur le terrain. Le même groupe a mesuré des tensions électriques sur des sporophores de champignons mycorhiziens dans des forêts japonaises. En 2023, les chercheurs ont étudié six sporophores sauvages du laccaire bicolore (<i>Laccaria bicolor</i>) après un épisode de pluie. Les auteurs qualifient eux-mêmes leurs résultats de préliminaires.",
+   "es": "Y hay mediciones en el campo. El mismo grupo ha medido tensiones eléctricas en cuerpos fructíferos de hongos micorrícicos en bosques japoneses. En 2023, los investigadores estudiaron seis cuerpos fructíferos silvestres de <i>Laccaria bicolor</i> tras un episodio de lluvia. Los propios autores califican sus resultados de preliminares."
+  },
+  "v_19": {
+   "de": "Die Messung verrät uns, <i>dass</i> sich etwas verändert hat, <i>wann</i> und <i>wie stark</i>. Sie zeigt uns auch, dass die Veränderungen an den beiden Stellen zeitlich aufeinanderfolgen.",
+   "en": "The measurement tells us <i>that</i> something has changed, <i>when</i>, and <i>by how much</i>. It also shows us that the changes at the two points follow one another in time.",
+   "nl": "De meting vertelt ons <i>dat</i> er iets is veranderd, <i>wanneer</i> en <i>hoe sterk</i>. Ze laat ons ook zien dat de veranderingen op de twee plekken in de tijd op elkaar volgen.",
+   "fr": "La mesure nous apprend <i>que</i> quelque chose a changé, <i>quand</i> et <i>dans quelle mesure</i>. Elle nous montre aussi que les changements aux deux endroits se succèdent dans le temps.",
+   "es": "La medición nos dice <i>que</i> algo ha cambiado, <i>cuándo</i> y <i>con qué intensidad</i>. También nos muestra que los cambios en los dos puntos se suceden en el tiempo."
+  },
+  "v_20": {
+   "de": "Sie verrät uns aber nicht von selbst, <i>warum</i>. Vielleicht hat der Pilz auf das Wasser reagiert. Vielleicht hat das Wasser die Leitfähigkeit des Bodens verändert, und die zweite Stelle wurde einfach später nass. Vielleicht spielen auch beide Vorgänge eine Rolle.",
+   "en": "But it does not, by itself, tell us <i>why</i>. Perhaps the fungus reacted to the water. Perhaps the water changed the conductivity of the soil, and the second spot simply got wet later. Perhaps both processes play a role.",
+   "nl": "Maar ze vertelt ons niet uit zichzelf <i>waarom</i>. Misschien reageerde de schimmel op het water. Misschien veranderde het water de geleidbaarheid van de bodem en werd de tweede plek gewoon later nat. Misschien spelen ook beide processen een rol.",
+   "fr": "Mais elle ne nous dit pas d’elle-même <i>pourquoi</i>. Peut-être le champignon a-t-il réagi à l’eau. Peut-être l’eau a-t-elle modifié la conductivité du sol, et le second endroit a-t-il simplement été mouillé plus tard. Peut-être les deux phénomènes jouent-ils un rôle.",
+   "es": "Pero no nos dice por sí sola <i>por qué</i>. Quizá el hongo reaccionó al agua. Quizá el agua cambió la conductividad del suelo y el segundo punto simplemente se mojó más tarde. Quizá intervengan ambos procesos."
+  },
+  "v_21": {
+   "de": "<a href=\"/leben-im-boden\">Zurück: Leben im Boden</a> &nbsp;·&nbsp; <a href=\"#titel\">Zum Seitenanfang</a>",
+   "en": "<a href=\"/leben-im-boden\">Back: Life in the soil</a> &nbsp;·&nbsp; <a href=\"#titel\">Back to top</a>",
+   "nl": "<a href=\"/leben-im-boden\">Terug: Leven in de bodem</a> &nbsp;·&nbsp; <a href=\"#titel\">Naar boven</a>",
+   "fr": "<a href=\"/leben-im-boden\">Retour : La vie dans le sol</a> &nbsp;·&nbsp; <a href=\"#titel\">Haut de page</a>",
+   "es": "<a href=\"/leben-im-boden\">Volver: Vida en el suelo</a> &nbsp;·&nbsp; <a href=\"#titel\">Volver arriba</a>"
+  },
+  "v_22": {
+   "de": "Olsson &amp; Hansson 1995 <a href=\"#q15\">[15]</a>",
+   "en": "Olsson &amp; Hansson 1995 <a href=\"#q15\">[15]</a>",
+   "nl": "Olsson &amp; Hansson 1995 <a href=\"#q15\">[15]</a>",
+   "fr": "Olsson &amp; Hansson 1995 <a href=\"#q15\">[15]</a>",
+   "es": "Olsson &amp; Hansson 1995 <a href=\"#q15\">[15]</a>"
+  },
+  "v_23": {
+   "de": "Reaktion, als das wachsende Geflecht ein 1–2 cm entfernt platziertes Holzstück erreichte; Glasmikroelektrode, Hallimasch (<i>Armillaria bulbosa</i>)",
+   "en": "response when the growing network reached a piece of wood placed 1–2 cm away; glass microelectrode, honey fungus (<i>Armillaria bulbosa</i>)",
+   "nl": "reactie toen het groeiende netwerk een op 1–2 cm afstand geplaatst stuk hout bereikte; glazen micro-elektrode, honingzwam (<i>Armillaria bulbosa</i>)",
+   "fr": "réaction lorsque le réseau en croissance a atteint un morceau de bois placé à 1–2 cm ; microélectrode en verre, armillaire (<i>Armillaria bulbosa</i>)",
+   "es": "reacción cuando la red en crecimiento alcanzó un trozo de madera colocado a 1–2 cm; microelectrodo de vidrio, armilaria (<i>Armillaria bulbosa</i>)"
+  },
+  "v_24": {
+   "de": "Adamatzky 2026 <a href=\"#q20\">[20]</a>",
+   "en": "Adamatzky 2026 <a href=\"#q20\">[20]</a>",
+   "nl": "Adamatzky 2026 <a href=\"#q20\">[20]</a>",
+   "fr": "Adamatzky 2026 <a href=\"#q20\">[20]</a>",
+   "es": "Adamatzky 2026 <a href=\"#q20\">[20]</a>"
+  },
+  "v_25": {
+   "de": "aus dem Median der Verzögerungen (etwa 180 s) zwischen Kanälen im Abstand von etwa 2 cm; Labor, Holzspan-Substrat besiedelt vom Austernseitling <i>Pleurotus ostreatus</i>, acht Messkanäle in Reihe, etwa 15 Tage",
+   "en": "from the median of the delays (about 180 s) between channels about 2 cm apart; laboratory, wood-chip substrate colonised by the oyster mushroom <i>Pleurotus ostreatus</i>, eight measuring channels in a row, about 15 days",
+   "nl": "uit de mediaan van de vertragingen (ongeveer 180 s) tussen kanalen op ongeveer 2 cm afstand; laboratorium, houtsnippersubstraat gekoloniseerd door de oesterzwam <i>Pleurotus ostreatus</i>, acht meetkanalen op een rij, ongeveer 15 dagen",
+   "fr": "d’après la médiane des délais (environ 180 s) entre des canaux distants d’environ 2 cm ; laboratoire, substrat de copeaux de bois colonisé par le pleurote en huître <i>Pleurotus ostreatus</i>, huit canaux de mesure alignés, environ 15 jours",
+   "es": "a partir de la mediana de los retrasos (unos 180 s) entre canales separados unos 2 cm; laboratorio, sustrato de virutas de madera colonizado por la seta de ostra <i>Pleurotus ostreatus</i>, ocho canales de medición en fila, unos 15 días"
+  },
+  "v_26": {
+   "de": "Bildnachweise stehen jeweils direkt unter den Abbildungen. Alle Quellen des Projekts: <a href=\"/quellen\">Quellen</a>.",
+   "en": "Image credits appear directly below each image. All of the project’s sources: <a href=\"/quellen\">Sources</a>.",
+   "nl": "De fotoverantwoording staat telkens direct onder de afbeeldingen. Alle bronnen van het project: <a href=\"/quellen\">Bronnen</a>.",
+   "fr": "Les crédits figurent directement sous chaque image. Toutes les sources du projet : <a href=\"/quellen\">Sources</a>.",
+   "es": "Los créditos de las imágenes figuran directamente debajo de cada una. Todas las fuentes del proyecto: <a href=\"/quellen\">Fuentes</a>."
+  },
+  "v_27": {
+   "de": "Weiße Pilzfäden in zersetzter Laubstreu auf einem Waldboden",
+   "en": "White fungal threads in decomposing leaf litter on a forest floor",
+   "nl": "Witte schimmeldraden in verterend bladstrooisel op een bosbodem",
+   "fr": "Filaments fongiques blancs dans une litière de feuilles en décomposition sur le sol d’une forêt",
+   "es": "Filamentos fúngicos blancos en hojarasca en descomposición sobre el suelo de un bosque"
+  },
+  "v_28": {
+   "de": "Beobachtung und Deutung",
+   "en": "Observation and interpretation",
+   "nl": "Waarneming en interpretatie",
+   "fr": "Observation et interprétation",
+   "es": "Observación e interpretación"
+  }
+ }
+}

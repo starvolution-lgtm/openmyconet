@@ -56,9 +56,9 @@ def test_mycorrhiza_lateinische_schreibweise_matcht_mykorrhiza_chunk():
 
 def test_co2_abkuerzung_wird_zu_kohlenstoff_normalisiert():
     ergebnis = find_chunks('wo finde ich Studien zu Mycorrhiza und CO2', 'de', top_k=5)
-    # Die Kohlenstoff-Studien stehen seit der Umstellung auf das Quellenverzeichnis
-    # (omn/daten/quellen.json) in den Abschnitten quellen-<thema>, nicht mehr in mykorrhiza-grundlagen.
-    assert any('Soudzilovskaia' in c['text'] for c in ergebnis)
+    # Seit der Neuordnung (28.11.2026) beantwortet die Seite „Leben im Boden“ die Kohlenstofffrage
+    # selbst (mit Hawkins et al. 2023 als Beleg); Soudzilovskaia gehört nicht mehr zu ihren Quellen.
+    assert any(c['slug'].startswith('leben-im-boden') and 'kohlenstoff' in c['text'].lower() for c in ergebnis)
 
 
 class _FakeAntwort:
@@ -138,3 +138,33 @@ def test_chat_echtes_sdk_ablehnung_gibt_502(client, monkeypatch):
     _sdk_mit_antwort(monkeypatch, _antwort([], stop_reason='refusal'))
     resp = client.post('/api/chat', json={'message': 'Was ist OpenMycoNet?'})
     assert resp.status_code == 502
+
+
+# --- Neuordnung 11/2026: neue Seiten als Wissensbasis ---------------------------------------
+
+def test_neue_seiten_in_allen_sprachen_und_alte_themen_ersetzt():
+    import json
+    from omn import wissensbasis
+    with open("app/static/translations.json", encoding="utf-8") as f:
+        tr = json.load(f)
+    teile = wissensbasis.chunks(tr)
+    for lang in wissensbasis.SPRACHEN:
+        slugs = {c["slug"].rsplit("-", 1)[0] if c["slug"][-1].isdigit() else c["slug"]
+                 for c in teile if c["lang"] == lang}
+        for seite in ("leben-im-boden", "was-wir-wissen", "wo-wir-stehen", "mitmachen", "sporist-werden",
+                      "ueber-openmyconet", "forschungsfragen", "projektstand"):
+            assert seite in slugs, (lang, seite)
+        neue = {s for s, *_ in wissensbasis.SEITEN}
+        assert not slugs & (wissensbasis.ERSETZT_DURCH_SEITEN - neue), lang
+    # alte Themen mit gleichem Namen (biocomm-hardware …) stammen jetzt aus den neuen Seiten
+    alt_titel = {c["title"] for c in teile if c["slug"] == "biocomm-hardware" and c["lang"] == "de"}
+    assert not alt_titel  # neue Seite ist in Abschnitte geteilt (biocomm-hardware-1 …)
+    # keine offenen Platzhalter, keine überlangen Abschnitte
+    assert not any("{" in c["text"] for c in teile)
+    assert all(len(c["text"]) <= wissensbasis.MAX_CHARS + 2 for c in teile)
+
+
+def test_projektstand_immer_im_kontext_und_satzzeichen_stoeren_nicht():
+    titel = [c["title"] for c in find_chunks("Wer steht hinter OpenMycoNet?", "de")]
+    assert any(t.startswith("Über OpenMycoNet") for t in titel)
+    assert any(t.startswith("Wo wir stehen (") for t in titel)

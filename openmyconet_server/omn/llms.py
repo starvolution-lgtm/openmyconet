@@ -21,8 +21,10 @@ from datetime import datetime, timezone
 from flask import Response
 
 from omn.i18n import _TRANSLATIONS_PATH, TRANSLATIONS
+from omn.projektstand import projektstand
 from omn.rechtstexte import RECHTSTEXTE, abschnitt
-from omn.wissensbasis import abschnitte, clean
+from omn.seitentexte import Seitentexte
+from omn.wissensbasis import aktuelle_abschnitte, clean, seiten_pfad
 
 
 def impressum(lang='de'):
@@ -48,12 +50,14 @@ WEBSITE = 'https://www.openmyconet.de'
 SEITEN_GRUPPEN = [
     ({'de': 'Wissenschaft & Methode', 'en': 'Science & method'}, [
         ('/', {'de': 'Startseite', 'en': 'Home'}, 'meta_desc_index'),
-        ('/mykorrhiza-netzwerke.html', 'myk_page_title', 'myk_meta_desc'),
-        ('/bioelektrizitaet-biocomm.html', 'myk2_page_title', 'myk2_meta_desc'),
-        ('/citizen-science-openmyconet.html', 'myk3_page_title', 'myk3_meta_desc'),
-        ('/wie-wir-arbeiten', 'wwa_page_title', 'wwa_meta_desc'),
-        ('/quellennachweise.html', {'de': 'Quellennachweise & Erkenntnispfad',
-                                    'en': 'References & path of knowledge'}, 'q_subtitle'),
+        # Erkenntnisweg der Website-Neuordnung (Etappe 2, 28.11.2026); Beschreibungen = Einstieg der Seiten
+        ('/leben-im-boden', {'de': 'Leben im Boden', 'en': 'Life in the soil'}, ('leben_im_boden', 'lead2')),
+        ('/was-wir-wissen', {'de': 'Was wir wissen – und was nicht', 'en': 'What we know – and what we don’t'},
+         ('was_wir_wissen', 'blick_merksatz')),
+        ('/was-wir-herausfinden', {'de': 'Was wir herausfinden möchten', 'en': 'What we want to find out'}, None),
+        ('/wie-wir-forschen', {'de': 'Wie wir forschen', 'en': 'How we do research'}, None),
+        ('/wo-wir-stehen', {'de': 'Wo wir stehen', 'en': 'Where we stand'}, None),
+        ('/quellen', {'de': 'Quellen', 'en': 'References'}, ('quellen_seite', 'lead1')),
     ]),
     ({'de': 'BioComm-Plattform', 'en': 'BioComm platform'}, [
         ('/biocomm', 'bc_page_title', 'bc_meta_desc'),
@@ -61,16 +65,18 @@ SEITEN_GRUPPEN = [
         ('/biocomm/software', 'bcs_page_title', 'bcs_meta_desc'),
         ('/biocomm/datenlabor', 'bdl_page_title', 'bdl_meta_desc'),
     ]),
+    # Die Abschnitte /#mitmachen, /#anmelden, /#spenden, /#daten der alten Startseite gibt es seit dem
+    # Einbau der neuen Startseite (Etappe 1, 28.11.2026) nicht mehr; ihre Inhalte stehen ab Etappe 2 auf
+    # /mitmachen. Die neuen Seiten kommen in Etappe 2 hier hinein.
     ({'de': 'Mitmachen & Unterstützen', 'en': 'Participation & support'}, [
-        ('/#mitmachen', {'de': 'Mitmachen: einen Messknoten betreiben',
-                         'en': 'Take part: operate a measurement node'}, 'desc_mitmachen'),
-        ('/#anmelden', 'a_h2', 'a_intro'),
-        ('/#spenden', 'h2_spenden', 'donate_p'),
-        ('/foerderer.html', {'de': 'Förderung & Kooperation', 'en': 'Funding & cooperation'}, None),
+        ('/mitmachen', {'de': 'Mitmachen', 'en': 'Get involved'}, ('mitmachen', 'mm_einstieg_1')),
+        ('/sporist-werden', {'de': 'Sporist werden', 'en': 'Become a Sporist'}, ('mitmachen', 'mm_spo_1')),
+        ('/unsere-sporists', {'de': 'Unsere Sporists', 'en': 'Our Sporists'}, ('unterstuetzer', 'sp_1')),
+        ('/unsere-hyphists', {'de': 'Unsere Hyphists', 'en': 'Our Hyphists'}, ('unterstuetzer', 'hy_1')),
         ('/kontakt', 'kontakt_page_title', 'kontakt_meta_desc'),
+        ('/ueber-openmyconet', {'de': 'Über OpenMycoNet', 'en': 'About OpenMycoNet'}, None),
     ]),
     ({'de': 'Weiteres', 'en': 'More'}, [
-        ('/#daten', 'label_daten', 'desc_daten'),
         ('/datenschutz.html', {'de': 'Datenschutz', 'en': 'Privacy policy'}, None),
         ('/impressum.html', {'de': 'Impressum', 'en': 'Legal notice'}, None),
         ('/medien.html', 'h1_medien', 'desc_medien'),
@@ -81,43 +87,43 @@ SEITEN_GRUPPEN = [
 ]
 SEITEN = [s for _, seiten in SEITEN_GRUPPEN for s in seiten]
 
-# Eckdaten: ({lang: Bezeichnung}, Text-Key). Alles aus den Website-Texten --
-# bewusst KEINE frei formulierten Angaben (z. B. eine Datenlizenz, solange die
-# Website keine nennt).
+# Eckdaten: ({lang: Bezeichnung}, Seitentext-Datei, Keys). Alles aus den freigegebenen Website-Texten
+# (omn/daten/seiten/, seit Etappe 6 der Neuordnung 28.11.2026; vorher alte translations.json-Texte) --
+# bewusst KEINE frei formulierten Angaben. Der Projektstand kommt je Bereich aus omn/daten/projektstand.json.
 ECKDATEN = [
-    ({'de': 'Initiator', 'en': 'Initiator'}, 'about_p1'),
-    ({'de': 'Prinzip', 'en': 'Principle'}, 'about_p2'),
-    ({'de': 'Stand der Hardware', 'en': 'Hardware status'}, 'bch_status_p'),
-    ({'de': 'Stand der Software', 'en': 'Software status'}, 'bcs_page_title'),
-    ({'de': 'Datenlabor', 'en': 'Data Lab'}, 'bdl_page_title'),
-    ({'de': 'Finanzierung', 'en': 'Funding'}, 'donate_p'),
+    ({'de': 'Initiator', 'en': 'Initiator'}, 'ueber_openmyconet', ('uo_ent_1',)),
+    ({'de': 'Organisation', 'en': 'Organisation'}, 'ueber_openmyconet', ('uo_org_form_1',)),
+    ({'de': 'Offene Daten', 'en': 'Open data'}, 'ueber_openmyconet', ('uo_daten_1', 'uo_daten_4')),
+    ({'de': 'Finanzierung', 'en': 'Funding'}, 'ueber_openmyconet', ('uo_fin_1', 'uo_fin_2')),
 ]
 
 # Themengruppe -> Seite, auf der die Texte stehen (fuer die Quellenangabe).
 GRUPPEN_SEITE = {
-    'mykorrhiza-grundlagen': '/mykorrhiza-netzwerke.html',
-    'kritische-einordnung': '/mykorrhiza-netzwerke.html',
-    'elektrische-aktivitaet': '/bioelektrizitaet-biocomm.html',
-    'reize-und-reaktionen': '/quellennachweise.html',
+    'mykorrhiza-grundlagen': '/leben-im-boden',
+    'kritische-einordnung': '/was-wir-wissen',
+    'elektrische-aktivitaet': '/was-wir-wissen',
+    'reize-und-reaktionen': '/was-wir-herausfinden',
     'biocomm-plattform': '/biocomm',
     'biocomm-hardware': '/biocomm/hardware',
     'biocomm-software': '/biocomm/software',
     'biocomm-datenlabor': '/biocomm/datenlabor',
     'biocomm-datenlabor-nutzung': '/biocomm/datenlabor',
-    'rollen-methodik': '/wie-wir-arbeiten',
-    'citizen-science': '/citizen-science-openmyconet.html',
+    'rollen-methodik': '/wie-wir-forschen',
+    'citizen-science': '/mitmachen',
     'datenschutz': '/datenschutz.html',
-    'foerderer-kooperation': '/foerderer.html',
+    'foerderer-kooperation': '/sporist-werden',
     'medien-musik-buch': '/medien.html',
-    'quellen-erkenntnispfad': '/quellennachweise.html',
+    'quellen-erkenntnispfad': '/quellen',
 }
 
 
 def seite_von(slug):
     """Seite zu einem Wissensabschnitt; Quellen-Abschnitte (quellen-<thema>[-n]) aus dem Verzeichnis -> Quellenseite."""
+    if seiten_pfad(slug):
+        return seiten_pfad(slug)
     if slug in GRUPPEN_SEITE:
         return GRUPPEN_SEITE[slug]
-    return '/quellennachweise.html' if slug.startswith('quellen-') else '/'
+    return '/quellen' if slug.startswith('quellen-') else '/'
 # Nur Zusammenfassung anderer Gruppen (fuer den Chatbot praktisch), in der
 # Volltextfassung waere es eine Dublette.
 NICHT_IM_VOLLTEXT = {'entwicklungsstand'}
@@ -131,6 +137,7 @@ TEXTE = {
         'schutzrechte': 'Schutzrechte',
         'lizenz': 'Lizenz der Messdaten',
         'einordnung': 'Einordnung',
+        'projektstand': 'Projektstand',
         'stand': 'Stand dieser Datei',
         'volltext': 'Vollständige Texte',
         'volltext_de': 'Alle Website-Texte auf Deutsch, nach Themen',
@@ -148,6 +155,7 @@ TEXTE = {
         'schutzrechte': 'Intellectual property',
         'lizenz': 'Licence of the measurement data',
         'einordnung': 'Context',
+        'projektstand': 'Project status',
         'stand': 'This file as of',
         'titel_volltext': 'OpenMycoNet — all website texts (English)',
         'hinweis_volltext': ('Generated automatically from the website texts. The linked page is '
@@ -159,6 +167,12 @@ TEXTE = {
 
 def _t(lang, key):
     return TRANSLATIONS.get(lang, {}).get(key) or TRANSLATIONS['de'].get(key)
+
+
+def _kurzbeschreibung(lang):
+    """Ein Satz über das Projekt: Beschreibung der neuen Startseite (freigegeben 26.11.2026)."""
+    from omn.seitentexte import Seitentexte
+    return clean(Seitentexte('startseite', lang)('meta_beschreibung'))
 
 
 def _url(pfad, lang):
@@ -174,7 +188,10 @@ def _seitenliste(lang, ebene):
         for pfad, titel, beschreibung in seiten:
             name = (titel.get(lang) or titel['de']) if isinstance(titel, dict) else clean(_t(lang, titel))
             zeile = f'- [{name}]({_url(pfad, lang)})'
-            if beschreibung:
+            if isinstance(beschreibung, tuple):  # (Seitentextdatei, Key) der neuen Seiten
+                from omn.seitentexte import Seitentexte
+                zeile += f': {clean(Seitentexte(beschreibung[0], lang)(beschreibung[1]))}'
+            elif beschreibung:
                 zeile += f': {clean(_t(lang, beschreibung))}'
             zeilen.append(zeile)
         zeilen.append('')
@@ -185,7 +202,9 @@ def _eckdaten(lang, ebene):
     tx = TEXTE[lang]
     imp = impressum(lang)
     zeilen = [f"{ebene} {tx['eckdaten']}", '']
-    zeilen += [f"- **{name[lang]}:** {clean(_t(lang, key))}" for name, key in ECKDATEN]
+    zeilen += [f"- **{name[lang]}:** {_seitentext(datei, keys, lang)}" for name, datei, keys in ECKDATEN]
+    ps = projektstand(lang)
+    zeilen += [f"- **{tx['projektstand']} – {b['titel']}** ({b['status']}): {clean(b['kurz'])}" for b in ps['bereiche']]
     zeilen += [
         f"- **{tx['anbieter']}:** {imp['anbieter']} ([{tx['impressum']}]({_url('/impressum.html', lang)}))",
         f"- **{tx['kontakt']}:** {imp['mail']}",
@@ -197,9 +216,16 @@ def _eckdaten(lang, ebene):
     return zeilen
 
 
+def _seitentext(datei, keys, lang):
+    T = Seitentexte(datei, lang)
+    return ' '.join(clean(T(k)) for k in keys)
+
+
 def _einordnung(lang, ebene):
     return [f"{ebene} {TEXTE[lang]['einordnung']}", '',
-            f"**{clean(_t(lang, 'bdl_interp_title'))}** {clean(_t(lang, 'bdl_interp_p'))}", '']
+            f"**{_seitentext('biocomm', ('bdl2_wichtig_h',), lang)}** "
+            f"{_seitentext('biocomm', ('bdl2_wichtig_1', 'bdl2_wichtig_2', 'bdl2_wichtig_3', 'bdl2_wichtig_4'), lang)}",
+            '']
 
 
 def llms_txt():
@@ -207,7 +233,7 @@ def llms_txt():
     teile = [
         '# OpenMycoNet',
         '',
-        f"> {clean(_t('de', 'meta_desc_index'))}",
+        f"> {_kurzbeschreibung('de')}",
         '',
         *_eckdaten('de', '##'),
         *_einordnung('de', '##'),
@@ -219,7 +245,7 @@ def llms_txt():
         '',
         '## English',
         '',
-        f"> {clean(_t('en', 'meta_desc_index'))}",
+        f"> {_kurzbeschreibung('en')}",
         '',
         *_eckdaten('en', '###'),
         *_einordnung('en', '###'),
@@ -230,8 +256,13 @@ def llms_txt():
 
 def stand():
     """Datum der Website-Texte (UTC). Auf dem Server = Commit-Zeit des Deploys:
-    `git archive` setzt die Datei-Zeit auf den Commit, rsync -a behaelt sie."""
-    return datetime.fromtimestamp(os.path.getmtime(_TRANSLATIONS_PATH), timezone.utc).date().isoformat()
+    `git archive` setzt die Datei-Zeit auf den Commit, rsync -a behaelt sie.
+    Seit 28.11.2026 die juengste von translations.json und den Textablagen omn/daten/ (Seitentexte,
+    Projektstand, Forschungsfragen) -- die neuen Seiten stehen nicht mehr in translations.json."""
+    daten = os.path.join(os.path.dirname(__file__), 'daten')
+    dateien = [_TRANSLATIONS_PATH] + [os.path.join(ordner, f) for ordner, _, namen in os.walk(daten)
+                                      for f in namen if f.endswith('.json')]
+    return datetime.fromtimestamp(max(map(os.path.getmtime, dateien)), timezone.utc).date().isoformat()
 
 
 def _frontmatter(lang):
@@ -253,8 +284,8 @@ def _frontmatter(lang):
 def llms_full(lang):
     tx = TEXTE[lang]
     teile = [*_frontmatter(lang), f"# {tx['titel_volltext']}", '',
-             f"> {clean(_t(lang, 'meta_desc_index'))}", '', tx['hinweis_volltext'], '']
-    for slug, titel, absaetze in abschnitte(TRANSLATIONS, lang):
+             f"> {_kurzbeschreibung(lang)}", '', tx['hinweis_volltext'], '']
+    for slug, titel, absaetze in aktuelle_abschnitte(TRANSLATIONS, lang):
         if slug in NICHT_IM_VOLLTEXT:
             continue
         teile += [f'## {titel}', '', f"{tx['seite']}: {_url(seite_von(slug), lang)}", '']

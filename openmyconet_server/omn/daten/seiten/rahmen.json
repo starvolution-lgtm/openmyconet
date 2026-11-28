@@ -1,0 +1,285 @@
+{
+ "_hinweis": "Rahmen der neuen Seiten (Kopf, Menü, Fuß) – site/kombi_base.html. Menüaufbau laut Website_Navigation_Startseite_Entwurf (24.11.2026) und Vorschau; Seitennamen wie die Titel der freigegebenen Seiten. Stand 28.11.2026.",
+ "texte": {
+  "zum_inhalt": {
+   "de": "Zum Inhalt springen",
+   "en": "Skip to content",
+   "nl": "Naar de inhoud",
+   "fr": "Aller au contenu",
+   "es": "Saltar al contenido"
+  },
+  "hauptmenue": {
+   "de": "Hauptmenü",
+   "en": "Main menu",
+   "nl": "Hoofdmenu",
+   "fr": "Menu principal",
+   "es": "Menú principal"
+  },
+  "menue": {
+   "de": "Menü",
+   "en": "Menu",
+   "nl": "Menu",
+   "fr": "Menu",
+   "es": "Menú"
+  },
+  "verstehen": {
+   "de": "Verstehen",
+   "en": "Understand",
+   "nl": "Begrijpen",
+   "fr": "Comprendre",
+   "es": "Comprender"
+  },
+  "leben_im_boden": {
+   "de": "Leben im Boden",
+   "en": "Life in the soil",
+   "nl": "Leven in de bodem",
+   "fr": "La vie dans le sol",
+   "es": "Vida en el suelo"
+  },
+  "was_wir_wissen": {
+   "de": "Was wir wissen – und was nicht",
+   "en": "What we know – and what we don’t",
+   "nl": "Wat we weten – en wat niet",
+   "fr": "Ce que nous savons – et ce que nous ignorons",
+   "es": "Lo que sabemos y lo que no"
+  },
+  "quellen": {
+   "de": "Quellen",
+   "en": "References",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "forschung": {
+   "de": "Forschung",
+   "en": "Research",
+   "nl": "Onderzoek",
+   "fr": "Recherche",
+   "es": "Investigación"
+  },
+  "was_wir_herausfinden": {
+   "de": "Was wir herausfinden möchten",
+   "en": "What we want to find out",
+   "nl": "Wat we willen ontdekken",
+   "fr": "Ce que nous voulons découvrir",
+   "es": "Lo que queremos averiguar"
+  },
+  "wie_wir_forschen": {
+   "de": "Wie wir forschen",
+   "en": "How we do research",
+   "nl": "Hoe we onderzoek doen",
+   "fr": "Notre façon de chercher",
+   "es": "Cómo investigamos"
+  },
+  "wo_wir_stehen": {
+   "de": "Wo wir stehen",
+   "en": "Where we stand",
+   "nl": "Waar we staan",
+   "fr": "Où nous en sommes",
+   "es": "Dónde estamos"
+  },
+  "biocomm": {
+   "de": "BioComm",
+   "en": "BioComm",
+   "nl": "BioComm",
+   "fr": "BioComm",
+   "es": "BioComm"
+  },
+  "uebersicht": {
+   "de": "Übersicht",
+   "en": "Overview",
+   "nl": "Overzicht",
+   "fr": "Vue d’ensemble",
+   "es": "Resumen"
+  },
+  "hardware": {
+   "de": "Hardware",
+   "en": "Hardware",
+   "nl": "Hardware",
+   "fr": "Matériel",
+   "es": "Hardware"
+  },
+  "software": {
+   "de": "Software",
+   "en": "Software",
+   "nl": "Software",
+   "fr": "Logiciel",
+   "es": "Software"
+  },
+  "datenlabor": {
+   "de": "Datenlabor",
+   "en": "Data lab",
+   "nl": "Datalab",
+   "fr": "Laboratoire de données",
+   "es": "Laboratorio de datos"
+  },
+  "mitmachen": {
+   "de": "Mitmachen",
+   "en": "Get involved",
+   "nl": "Doe mee",
+   "fr": "Participer",
+   "es": "Participa"
+  },
+  "rollen": {
+   "de": "Mycelist · Hyphist · Sporist",
+   "en": "Mycelist · Hyphist · Sporist",
+   "nl": "Mycelist · Hyphist · Sporist",
+   "fr": "Mycelist · Hyphist · Sporist",
+   "es": "Mycelist · Hyphist · Sporist"
+  },
+  "messstation": {
+   "de": "Eigene Messstation",
+   "en": "Your own measuring station",
+   "nl": "Eigen meetstation",
+   "fr": "Ta propre station de mesure",
+   "es": "Tu propia estación de medición"
+  },
+  "unterstuetzen": {
+   "de": "Unterstützen",
+   "en": "Support",
+   "nl": "Steunen",
+   "fr": "Soutenir",
+   "es": "Apoyar"
+  },
+  "news": {
+   "de": "News",
+   "en": "News",
+   "nl": "Nieuws",
+   "fr": "Actualités",
+   "es": "Noticias"
+  },
+  "ueber_uns": {
+   "de": "Über uns",
+   "en": "About us",
+   "nl": "Over ons",
+   "fr": "À propos",
+   "es": "Sobre nosotros"
+  },
+  "ueber_omn": {
+   "de": "Über OpenMycoNet",
+   "en": "About OpenMycoNet",
+   "nl": "Over OpenMycoNet",
+   "fr": "À propos d’OpenMycoNet",
+   "es": "Sobre OpenMycoNet"
+  },
+  "persoenliche_worte": {
+   "de": "Ein paar persönliche Worte",
+   "en": "A few personal words",
+   "nl": "Een paar persoonlijke woorden",
+   "fr": "Quelques mots personnels",
+   "es": "Unas palabras personales"
+  },
+  "unsere_sporists": {
+   "de": "Unsere Sporists",
+   "en": "Our Sporists",
+   "nl": "Onze Sporists",
+   "fr": "Nos Sporists",
+   "es": "Nuestros Sporists"
+  },
+  "unsere_hyphists": {
+   "de": "Unsere Hyphists",
+   "en": "Our Hyphists",
+   "nl": "Onze Hyphists",
+   "fr": "Nos Hyphists",
+   "es": "Nuestros Hyphists"
+  },
+  "medien": {
+   "de": "Medien",
+   "en": "Media",
+   "nl": "Media",
+   "fr": "Médias",
+   "es": "Medios"
+  },
+  "kontakt": {
+   "de": "Kontakt",
+   "en": "Contact",
+   "nl": "Contact",
+   "fr": "Contact",
+   "es": "Contacto"
+  },
+  "einloggen": {
+   "de": "Einloggen",
+   "en": "Log in",
+   "nl": "Inloggen",
+   "fr": "Connexion",
+   "es": "Acceder"
+  },
+  "fragen": {
+   "de": "Fragen?",
+   "en": "Questions?",
+   "nl": "Vragen?",
+   "fr": "Questions ?",
+   "es": "¿Preguntas?"
+  },
+  "fragen_aria": {
+   "de": "Häufige Fragen und Chat öffnen",
+   "en": "Open frequently asked questions and chat",
+   "nl": "Veelgestelde vragen en chat openen",
+   "fr": "Ouvrir les questions fréquentes et le chat",
+   "es": "Abrir preguntas frecuentes y chat"
+  },
+  "sprache_aria": {
+   "de": "Sprache wählen",
+   "en": "Choose language",
+   "nl": "Taal kiezen",
+   "fr": "Choisir la langue",
+   "es": "Elegir idioma"
+  },
+  "steckbrief": {
+   "de": "Projektsteckbrief (PDF)",
+   "en": "Project profile (PDF)",
+   "nl": "Projectprofiel (PDF)",
+   "fr": "Fiche du projet (PDF)",
+   "es": "Ficha del proyecto (PDF)"
+  },
+  "status": {
+   "de": "Systemstatus",
+   "en": "System status",
+   "nl": "Systeemstatus",
+   "fr": "État du système",
+   "es": "Estado del sistema"
+  },
+  "impressum": {
+   "de": "Impressum",
+   "en": "Legal notice",
+   "nl": "Colofon",
+   "fr": "Mentions légales",
+   "es": "Aviso legal"
+  },
+  "datenschutz": {
+   "de": "Datenschutz",
+   "en": "Privacy",
+   "nl": "Privacy",
+   "fr": "Confidentialité",
+   "es": "Privacidad"
+  },
+  "leitmotiv": {
+   "de": "Listen to the Forest",
+   "en": "Listen to the Forest",
+   "nl": "Listen to the Forest",
+   "fr": "Listen to the Forest",
+   "es": "Listen to the Forest"
+  },
+  "stand": {
+   "de": "Stand: {datum}",
+   "en": "As of: {datum}",
+   "nl": "Stand: {datum}",
+   "fr": "État : {datum}",
+   "es": "Actualizado: {datum}"
+  },
+  "quelle": {
+   "de": "Quelle",
+   "en": "Source",
+   "nl": "Bron",
+   "fr": "Source",
+   "es": "Fuente"
+  },
+  "datenschutzerklaerung": {
+   "de": "Datenschutzerklärung",
+   "en": "privacy policy",
+   "nl": "privacyverklaring",
+   "fr": "politique de confidentialité",
+   "es": "política de privacidad"
+  }
+ }
+}

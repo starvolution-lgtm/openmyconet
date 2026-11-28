@@ -58,7 +58,7 @@
       "th_ereignis": "Ereignis",
       "th_details": "Details",
       "roh_titel": "Rohdaten-Ausschnitt",
-      "roh_erklaerung": "Einzelne Abtastwerte aus den gespeicherten Rohdatenblöcken, beim Abruf mit der Kalibrierung des Messkanals in µV umgerechnet. Die Simulation zeichnet 250 Werte pro Sekunde auf; die Datenarchitektur ist für bis zu 1000 Werte pro Sekunde je Messkanal ausgelegt. Für die realen Messungen sind 250 Werte pro Sekunde vorgesehen. Wähle oben eine Rohdatenstunde oder in der Ereignisliste „Rohdaten ansehen“.",
+      "roh_erklaerung": "Einzelne Abtastwerte aus den gespeicherten Rohdatenblöcken, beim Abruf mit der Kalibrierung des Messkanals in µV umgerechnet. In den exemplarischen Rohdatenabschnitten der Simulation enthält die elektrische Spannung 250 Werte pro Sekunde; das entspricht der für die realen Messungen vorgesehenen Abtastrate. Wähle oben eine Rohdatenstunde oder in der Ereignisliste „Rohdaten ansehen“.",
       "roh_frueher": "10 Sekunden früher",
       "roh_spaeter": "10 Sekunden später",
       "nav_dashboard": "OpenMycoNet Dashboard",
@@ -147,7 +147,7 @@
       "ansicht_je_reihe": " (je Reihe)"
     },
     "kanaele": {
-      "bioelectric_potential": "Bioelektrisches Potential",
+      "bioelectric_potential": "Elektrische Spannung",
       "soil_temperature": "Bodentemperatur",
       "soil_moisture": "Bodenfeuchte",
       "electrical_conductivity": "Elektrische Leitfähigkeit",
@@ -222,7 +222,7 @@
       "th_ereignis": "Event",
       "th_details": "Details",
       "roh_titel": "Raw data excerpt",
-      "roh_erklaerung": "Individual samples from the stored raw data blocks, converted to µV on retrieval using the calibration of the measurement channel. The simulation records 250 values per second; the data architecture is designed for up to 1000 values per second per channel. Real measurements are planned at 250 values per second. Choose a raw data hour above or “View raw data” in the event list.",
+      "roh_erklaerung": "Individual samples from the stored raw data blocks, converted to µV on retrieval using the calibration of the measurement channel. In the simulation’s example raw data sections, the electrical voltage contains 250 values per second; this corresponds to the sampling rate planned for real measurements. Choose a raw data hour above or “View raw data” in the event list.",
       "roh_frueher": "10 seconds earlier",
       "roh_spaeter": "10 seconds later",
       "nav_dashboard": "OpenMycoNet Dashboard",
@@ -311,7 +311,7 @@
       "ansicht_je_reihe": " (per series)"
     },
     "kanaele": {
-      "bioelectric_potential": "Bioelectric potential",
+      "bioelectric_potential": "Electrical voltage",
       "soil_temperature": "Soil temperature",
       "soil_moisture": "Soil moisture",
       "electrical_conductivity": "Electrical conductivity",
@@ -423,7 +423,7 @@
       "th_ereignis": "Gebeurtenis",
       "th_details": "Details",
       "roh_titel": "Fragment ruwe gegevens",
-      "roh_erklaerung": "Afzonderlijke meetpunten uit de opgeslagen blokken met ruwe gegevens, bij het ophalen met de kalibratie van het meetkanaal omgerekend naar µV. De simulatie registreert 250 waarden per seconde; de gegevensarchitectuur is ontworpen voor maximaal 1000 waarden per seconde per meetkanaal. Voor de echte metingen zijn 250 waarden per seconde gepland. Kies hierboven een uur met ruwe gegevens of in de lijst met gebeurtenissen „Ruwe gegevens bekijken”.",
+      "roh_erklaerung": "Afzonderlijke meetpunten uit de opgeslagen blokken met ruwe gegevens, bij het ophalen met de kalibratie van het meetkanaal omgerekend naar µV. In de voorbeeldsecties met ruwe gegevens van de simulatie bevat de elektrische spanning 250 waarden per seconde; dat komt overeen met de voor de echte metingen beoogde bemonsteringsfrequentie. Kies hierboven een uur met ruwe gegevens of in de lijst met gebeurtenissen „Ruwe gegevens bekijken”.",
       "roh_frueher": "10 seconden eerder",
       "roh_spaeter": "10 seconden later",
       "nav_dashboard": "OpenMycoNet-dashboard",
@@ -512,7 +512,7 @@
       "ansicht_je_reihe": " (per reeks)"
     },
     "kanaele": {
-      "bioelectric_potential": "Bio-elektrisch potentiaal",
+      "bioelectric_potential": "Elektrische spanning",
       "soil_temperature": "Bodemtemperatuur",
       "soil_moisture": "Bodemvocht",
       "electrical_conductivity": "Elektrische geleidbaarheid",
@@ -624,7 +624,7 @@
       "th_ereignis": "Événement",
       "th_details": "Détails",
       "roh_titel": "Extrait des données brutes",
-      "roh_erklaerung": "Échantillons individuels issus des blocs de données brutes enregistrés, convertis en µV lors de la lecture à l’aide de l’étalonnage du canal de mesure. La simulation enregistre 250 valeurs par seconde ; l’architecture des données est conçue pour jusqu’à 1000 valeurs par seconde et par canal. Les mesures réelles sont prévues à 250 valeurs par seconde. Choisis ci-dessus une heure de données brutes ou « Voir les données brutes » dans la liste des événements.",
+      "roh_erklaerung": "Échantillons individuels issus des blocs de données brutes enregistrés, convertis en µV lors de la lecture à l’aide de l’étalonnage du canal de mesure. Dans les sections d’exemple de données brutes de la simulation, la tension électrique comporte 250 valeurs par seconde ; cela correspond à la fréquence d’échantillonnage prévue pour les mesures réelles. Choisis ci-dessus une heure de données brutes ou « Voir les données brutes » dans la liste des événements.",
       "roh_frueher": "10 secondes plus tôt",
       "roh_spaeter": "10 secondes plus tard",
       "nav_dashboard": "Tableau de bord OpenMycoNet",
@@ -713,7 +713,7 @@
       "ansicht_je_reihe": " (par série)"
     },
     "kanaele": {
-      "bioelectric_potential": "Potentiel bioélectrique",
+      "bioelectric_potential": "Tension électrique",
       "soil_temperature": "Température du sol",
       "soil_moisture": "Humidité du sol",
       "electrical_conductivity": "Conductivité électrique",
@@ -825,7 +825,7 @@
       "th_ereignis": "Evento",
       "th_details": "Detalles",
       "roh_titel": "Extracto de datos brutos",
-      "roh_erklaerung": "Muestras individuales de los bloques de datos brutos almacenados, convertidas a µV al consultarlas con la calibración del canal de medición. La simulación registra 250 valores por segundo; la arquitectura de datos está diseñada para hasta 1000 valores por segundo y canal. Las mediciones reales están previstas con 250 valores por segundo. Elige arriba una hora con datos brutos o «Ver datos brutos» en la lista de eventos.",
+      "roh_erklaerung": "Muestras individuales de los bloques de datos brutos almacenados, convertidas a µV al consultarlas con la calibración del canal de medición. En los fragmentos de ejemplo de datos brutos de la simulación, la tensión eléctrica contiene 250 valores por segundo; esto corresponde a la frecuencia de muestreo prevista para las mediciones reales. Elige arriba una hora con datos brutos o «Ver datos brutos» en la lista de eventos.",
       "roh_frueher": "10 segundos antes",
       "roh_spaeter": "10 segundos después",
       "nav_dashboard": "Panel de OpenMycoNet",
@@ -914,7 +914,7 @@
       "ansicht_je_reihe": " (por serie)"
     },
     "kanaele": {
-      "bioelectric_potential": "Potencial bioeléctrico",
+      "bioelectric_potential": "Tensión eléctrica",
       "soil_temperature": "Temperatura del suelo",
       "soil_moisture": "Humedad del suelo",
       "electrical_conductivity": "Conductividad eléctrica",

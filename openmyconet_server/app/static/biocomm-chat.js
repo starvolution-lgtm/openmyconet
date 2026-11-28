@@ -33,7 +33,7 @@
   const i18n = {
     de: {
       title:       "OpenMycoNet Wissensvermittler",
-      state:       "Sensor-Netzwerk · Offline-Modus",
+      state:       "Antwortet auf Basis unserer Webseite",
       greeting:    "Hallo! Ich beantworte Fragen zu OpenMycoNet und BioComm — einfach losschreiben.",
       placeholder: "Frage stellen…",
       send:        "Senden",
@@ -44,7 +44,7 @@
     },
     en: {
       title:       "OpenMycoNet Knowledge Guide",
-      state:       "Sensor Network · Offline Mode",
+      state:       "Answers based on our website",
       greeting:    "Hello! I answer questions about OpenMycoNet and BioComm — just start typing.",
       placeholder: "Ask a question…",
       send:        "Send",
@@ -55,7 +55,7 @@
     },
     nl: {
       title:       "OpenMycoNet Kennisassistent",
-      state:       "Sensornetwerk · Offline-modus",
+      state:       "Antwoordt op basis van onze website",
       greeting:    "Hallo! Ik beantwoord vragen over OpenMycoNet en BioComm — begin maar te typen.",
       placeholder: "Stel een vraag…",
       send:        "Versturen",
@@ -66,7 +66,7 @@
     },
     fr: {
       title:       "Guide de connaissances OpenMycoNet",
-      state:       "Réseau de capteurs · Mode hors ligne",
+      state:       "Répond sur la base de notre site web",
       greeting:    "Bonjour ! Je réponds aux questions sur OpenMycoNet et BioComm — écrivez simplement.",
       placeholder: "Poser une question…",
       send:        "Envoyer",
@@ -77,7 +77,7 @@
     },
     es: {
       title:       "Guía de conocimiento OpenMycoNet",
-      state:       "Red de sensores · Modo sin conexión",
+      state:       "Responde a partir de nuestro sitio web",
       greeting:    "¡Hola! Respondo preguntas sobre OpenMycoNet y BioComm — simplemente escribe.",
       placeholder: "Hacer una pregunta…",
       send:        "Enviar",

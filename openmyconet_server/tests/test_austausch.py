@@ -12,7 +12,7 @@ from conftest import eingeloggt
 from omn import kollaboration
 from omn.extensions import db, mail
 from omn.models import Austausch, Aufgabe, Kommentar, Foerderer, KollaborationAnhang, Nutzer
-from omn.site_live import _aktive_foerderer
+from omn import unterstuetzer
 
 # Begriffe, die in nichts auftauchen duerfen, was ein Fachkontakt zu sehen bekommt
 # (Abnahmekriterium 2 + "Fachkontakt" nur intern).
@@ -80,7 +80,7 @@ def test_austausch_erscheint_nicht_bei_foerderern(app):
     """Kern der Tabellen-Entscheidung: ein aktiver Austausch taucht nie in der
     oeffentlichen Foerderer-/Kooperationsliste auf."""
     _austausch(status='aktiv')
-    assert _aktive_foerderer() == []
+    assert unterstuetzer.sporists() == [] and unterstuetzer.hyphists() == []
     assert Foerderer.query.count() == 0
 
 

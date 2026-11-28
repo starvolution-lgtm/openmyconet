@@ -1,56 +1,64 @@
-{% extends "site/base.html" %}
-{# Impressum und Datenschutz (omn/rechtstexte.json, Route in omn/site_live.py). #}
-
+{#- Impressum und Datenschutz (Texte omn/rechtstexte.json, Route in omn/site_live.py).
+    Seit 28.11.2026 (Etappe 5) im Kombi-Stil: Gestaltungsentwurf 1 vom 27.11.2026 (Unterseiten/rechtstext.html im
+    Kontrollzentrum), freigegeben von Robby 27.11.; Text unverändert. Labels Inhalt/Seitenanfang in rechtstexte.json ui.
+    Inhaltsverzeichnis ab 7 Abschnitten, auf schmalen Bildschirmen zugeklappt (kombi-seiten.js). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set lang = current_lang() -%}
 {% block title %}{{ texte.titel }}{% endblock %}
 {% block meta_description %}{{ texte.meta }}{% endblock %}
-
 {% block hreflang %}
-{% set basis = 'https://www.openmyconet.de/' ~ art ~ '.html' %}
+{%- set basis = 'https://www.openmyconet.de/' ~ art ~ '.html' %}
 <link rel="alternate" hreflang="de" href="{{ basis }}">
 {% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="{{ basis }}?lang={{ l }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ basis }}">
-<link id="canonical" rel="canonical" href="{{ basis }}{% if current_lang() != 'de' %}?lang={{ current_lang() }}{% endif %}">
+<link id="canonical" rel="canonical" href="{{ basis }}{% if lang != 'de' %}?lang={{ lang }}{% endif %}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ basis }}">
 <meta property="og:title" content="{{ texte.titel }}">
 <meta property="og:description" content="{{ texte.meta }}">
 {% endblock %}
-
 {% block extra_css %}
-<link rel="stylesheet" href="{{ asset('page-rechtstext.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/rechtstext_seite.css') }}">
 {% endblock %}
-
+{% block body_class %} unterseite seite-rechtstext{% endblock %}
 {% block content %}
-<div class="page-header">
-  <div class="inner">
-    <p class="section-label">{{ ui.label }}</p>
-    <h1>{{ texte.h1 }}</h1>
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf rs-kopf">
+    <p class="marke">{{ ui.label }}</p>
+    <h1 id="titel">{{ texte.h1 }}</h1>
+    <p class="rs-stand">{{ ui.stand }}</p>
     {% if ui.uebersetzung %}
-    <p class="rechtstext-hinweis" lang="{{ current_lang() }}">{{ ui.uebersetzung }}
-      <a href="/{{ art }}.html?lang=de" hreflang="de" lang="de">Deutsche Fassung</a></p>
+    <p class="rs-hinweis">{{ ui.uebersetzung }} <a href="/{{ art }}.html?lang=de" hreflang="de" lang="de">Deutsche Fassung</a></p>
     {% endif %}
   </div>
 </div>
 
-<section class="u-bg-a">
-  <div class="inner article rechtstext">
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="rs-rahmen{% if texte.abschnitte|length > 6 %} rs-mit-inhalt{% endif %}">
+  {% if texte.abschnitte|length > 6 %}
+  <nav class="rs-inhalt" aria-labelledby="rs-inhalt-titel">
+    <details open>
+      <summary id="rs-inhalt-titel">{{ ui.inhalt }}</summary>
+      <ol>
+        {% for a in texte.abschnitte %}<li><a href="#{{ a.id }}">{{ a.h }}</a></li>{% endfor %}
+      </ol>
+    </details>
+  </nav>
+  {% endif %}
+  <article class="rs-text">
     {% for a in texte.abschnitte %}
-    <h2 id="{{ a.id }}">{{ a.h }}</h2>
-    {{ a.html | safe }}
+    <section id="{{ a.id }}" class="rs-abschnitt">
+      <h2>{{ a.h }}</h2>
+      {{ a.html | safe }}
+    </section>
     {% endfor %}
-    <p class="rechtstext-zurueck"><a href="{{ live('') }}">{{ ui.zurueck }}</a></p>
-  </div>
-</section>
-{% endblock %}
-
-{% block scripts %}
-<script nonce="{{ csp_nonce }}">
-// Die Rechtstexte liegen nicht in translations.json -> Sprachwechsel per
-// Neuladen (Cookie + localStorage setzt omnSetLang in base.html vorher).
-function setLang(lang) {
-  var url = new URL(window.location.href);
-  url.searchParams.set('lang', lang);
-  window.location.href = url.toString();
-}
-</script>
+    <p class="rs-fuss"><a href="#titel">{{ ui.seitenanfang }}</a> &nbsp;·&nbsp; <a href="/">{{ ui.zurueck | replace('← ', '') }}</a></p>
+  </article>
+</div>
+</div>
 {% endblock %}

@@ -1,0 +1,127 @@
+{#- sporist_werden.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/mitmachen.json. -#}
+{#- Detailseite „Sporist werden“ – Gestaltungsentwurf 1 (26.11.2026). Text: Fassung Robby 26.11.2026
+    (Mitmachen_Robby_2026-11-26.md). Ablauf „Prüfung vor Zahlung, PayPal oder Überweisung, 12 Monate ab Veröffentlichung,
+    Hinweis vor Ablauf“ ist im Backend noch NICHT umgesetzt (Prüfbericht Abschnitt 2) → vor Freischaltung bauen.
+    Ersetzt beim Einbau /foerderer.html (301). Liste: nur typ='foerderer' (Kooperationen nur mit Einverständnis). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('mitmachen') -%}
+{%- set lang = current_lang() -%}
+{% block title %}Sporist werden – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, ohne Bild) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('sw_marke') }}</p>
+    <h1 id="titel">{{ T('sw_titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('sw_einstieg_1') }}</p>
+      <p class="u-einladung">{{ T('sw_einstieg_2') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_26')|safe }}</li>
+        <li>{{ T('v_27')|safe }}</li>
+        <li>{{ T('v_28')|safe }}</li>
+        <li>{{ T('v_29')|safe }}</li>
+        <li>{{ T('v_30')|safe }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <section class="kapitel u-kapitel" id="leistung">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('sw_leistung_marke') }}</p>
+      <h2>{{ T('sw_leistung_titel') }}</h2>
+      <p>{{ T('sw_leistung_1') }}</p>
+    </div>
+    <ul class="sw-eintrag">
+      <li>{{ T('sw_leistung_name') }}</li>
+      <li>{{ T('sw_leistung_logo') }}</li>
+      <li>{{ T('sw_leistung_text') }}</li>
+      <li>{{ T('sw_leistung_link') }}</li>
+    </ul>
+    <div class="u-text ww-mitte">
+      <p>{{ T('sw_leistung_2') }}</p>
+    </div>
+  </section>
+
+  <section class="kapitel u-kapitel" id="beitrag">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('sw_beitrag_marke') }}</p>
+      <h2>{{ T('sw_beitrag_titel') }}</h2>
+      <p>{{ T('jahresbeitrag_hoehe') }}</p>
+      <p>{{ T('gleichwertig') }}</p>
+      <p>{{ T('sw_beitrag_3') }}</p>
+    </div>
+  </section>
+
+  <section class="kapitel u-kapitel" id="ablauf">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('sw_ablauf_marke') }}</p>
+      <h2>{{ T('sw_ablauf_titel') }}</h2>
+    </div>
+    <ol class="sw-schritte">
+      <li><h3>{{ T('sw_s1_titel') }}</h3><p>{{ T('sw_s1_1') }}</p><p>{{ T('sw_s1_2') }}</p></li>
+      <li><h3>{{ T('sw_s2_titel') }}</h3><p>{{ T('sw_s2_1') }}</p></li>
+      <li><h3>{{ T('sw_s3_titel') }}</h3><p>{{ T('sw_s3_1') }}</p><p>{{ T('sw_s3_2') }}</p></li>
+      <li><h3>{{ T('sw_s4_titel') }}</h3><p>{{ T('sw_s4_1') }}</p><p>{{ T('sw_s4_2') }}</p></li>
+      <li><h3>{{ T('sw_s5_titel') }}</h3><p>{{ T('sw_s5_1') }}</p><p>{{ T('sw_s5_2') }}</p><p>{{ T('sw_s5_3') }}</p></li>
+    </ol>
+  </section>
+
+  <section class="kapitel u-kapitel" id="unabhaengig">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('mm_una_marke') }}</p>
+      <h2>{{ T('sw_una_titel') }}</h2>
+      <p>{{ T('sw_una_1') }}</p>
+    </div>
+    <p class="ww-merksatz">{{ T('sw_una_2') }}</p>
+    <div class="u-text ww-mitte">
+      <p>{{ T('sw_una_3') }}</p>
+      <p class="mm-aktion">{{ T('v_31')|safe }}</p>
+    </div>
+  </section>
+
+  <section class="kapitel u-kapitel" id="sporists">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('v_32') }}</p>
+      <h2>{{ T('sw_liste_titel') }}</h2>
+    </div>
+    {#- Liste seit 28.11.2026 auf eigener Seite /unsere-sporists (Text omn/daten/seiten/unterstuetzer.json) #}
+    {%- set U = seitentexte('unterstuetzer') %}
+    <div class="u-text ww-mitte">
+      <p>{{ U('sw_alle_ansehen') }}</p>
+      <p class="mm-aktion"><a href="/unsere-sporists">{{ U('sp_titel') }} →</a></p>
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Weiter (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <a class="u-weiter-link" href="/mitmachen">
+      <span class="u-weiter-titel">{{ T('sw_zurueck') }}</span>
+      <span class="u-weiter-text">{{ T('sw_zurueck_text') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_33')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

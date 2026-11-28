@@ -1,0 +1,187 @@
+"""Neues Grundgerüst site/kombi_base.html + neue Startseite (Website-Neuordnung, Etappe 1, 28.11.2026)."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from omn import seitentexte
+
+SEITEN = Path(__file__).resolve().parent.parent / "omn" / "daten" / "seiten"
+
+
+@pytest.mark.parametrize("name", ["rahmen", "startseite"])
+def test_textdateien_vollstaendig_deutsch(name):
+    texte = json.loads((SEITEN / f"{name}.json").read_text(encoding="utf-8"))["texte"]
+    assert texte and all(v.get("de", "").strip() for v in texte.values())
+
+
+@pytest.mark.parametrize("name", ["rahmen", "startseite"])
+def test_in_allen_sprachen(name):
+    texte = seitentexte.laden(name)
+    for key, v in texte.items():
+        for lang in seitentexte.SPRACHEN:
+            assert v.get(lang, "").strip(), (key, lang)
+
+
+def test_fehlender_text_faellt_auf():
+    with pytest.raises(KeyError):
+        seitentexte.Seitentexte("rahmen", "de")("gibt_es_nicht")
+
+
+def test_fehlende_uebersetzung_faellt_auf_deutsch(monkeypatch):
+    texte = {"nur_de": {"de": "Nur Deutsch"}}
+    monkeypatch.setattr(seitentexte, "laden", lambda name: texte)
+    assert seitentexte.Seitentexte("x", "nl")("nur_de") == "Nur Deutsch"
+
+
+@pytest.mark.parametrize("lang", ["de", "en", "nl", "fr", "es"])
+def test_startseite_rahmen(client, lang):
+    html = client.get(f"/?lang={lang}").get_data(as_text=True)
+    assert f'<html lang="{lang}"' in html
+    assert 'href="#inhalt"' in html and 'id="inhalt"' in html
+    R = seitentexte.Seitentexte("rahmen", lang)
+    for key in ("verstehen", "forschung", "mitmachen", "ueber_uns", "einloggen", "fragen", "impressum"):
+        assert R(key) in html
+    # Sprachwahl: alle fünf Sprachen als ?lang=-Links
+    assert all(f'href="?lang={l}"' in html for l in ("de", "en", "nl", "fr", "es"))
+    # CSP: keine style-Attribute, Inline-Skripte nur mit Nonce
+    assert not re.search(r"<[^>]+\sstyle=", html)
+    assert all("nonce=" in s for s in re.findall(r"<script(?![^>]*\ssrc=)[^>]*>", html)
+               if "application/ld+json" not in s)
+    # Player, Chat, FAQ und Service Worker sind dabei
+    assert 'id="omn-audio"' in html and "biocomm-chat.js" in html and "biocomm-faq.js" in html
+    assert "serviceWorker" in html and "kombi-rahmen.js" in html
+
+
+def test_startseite_kanonisch_und_hreflang(client):
+    html = client.get("/?lang=fr").get_data(as_text=True)
+    assert '<link rel="canonical" href="https://www.openmyconet.de/?lang=fr">' in html
+    assert 'hreflang="x-default"' in html
+    assert 'content="fr_FR"' in html
+
+
+def test_alte_startseiten_marken_werden_weitergeleitet():
+    js = (Path(__file__).resolve().parent.parent / "app" / "static" / "kombi-rahmen.js").read_text(encoding="utf-8")
+    for alt, neu in (("#anmelden", "/mitmachen#mycelist"), ("#spenden", "/mitmachen#unterstuetzen"),
+                     ("#ueber", "/ueber-openmyconet"), ("#mitmachen", "/mitmachen")):
+        assert f"'{alt}': '{neu}'" in js
+
+
+# --- Etappe 2 (28.11.2026): Inhaltsseiten des Erkenntniswegs ------------------------------------
+
+NEUE_SEITEN = {"/leben-im-boden": "leben_im_boden", "/was-wir-wissen": "was_wir_wissen",
+               "/was-wir-herausfinden": "was_wir_herausfinden", "/wie-wir-forschen": "wie_wir_forschen",
+               "/wo-wir-stehen": "wo_wir_stehen", "/ueber-openmyconet": "ueber_openmyconet", "/quellen": "quellen_seite",
+               # Etappe 3
+               "/biocomm": "biocomm", "/biocomm/hardware": "biocomm", "/biocomm/software": "biocomm",
+               "/biocomm/datenlabor": "biocomm",
+               # Etappe 4
+               "/mitmachen": "mitmachen", "/sporist-werden": "mitmachen", "/foerderer/antrag": "formulare",
+               "/foerderer/kooperation": "formulare",
+               # Unterstützer (28.11.2026)
+               "/unsere-sporists": "unterstuetzer", "/unsere-hyphists": "unterstuetzer",
+               # Etappe 5
+               "/news": "news"}
+
+
+@pytest.mark.parametrize("name", sorted(set(NEUE_SEITEN.values())))
+def test_seitentexte_vollstaendig(name):
+    """Jeder Text in allen fünf Sprachen; HTML-Auszeichnung und {q}-Stellen gleich wie im Deutschen."""
+    tag = re.compile(r"</?([a-z]+)")
+    for key, v in seitentexte.laden(name).items():
+        for lang in seitentexte.SPRACHEN:
+            assert v.get(lang, "").strip(), (name, key, lang)
+            assert sorted(tag.findall(v[lang])) == sorted(tag.findall(v["de"])), (name, key, lang)
+            assert v[lang].count("{q}") == v["de"].count("{q}"), (name, key, lang)
+
+
+@pytest.mark.parametrize("pfad", list(NEUE_SEITEN))
+@pytest.mark.parametrize("lang", ["de", "en", "fr"])
+def test_neue_seiten(client, pfad, lang):
+    r = client.get(f"{pfad}?lang={lang}")
+    assert r.status_code == 200
+    html = r.get_data(as_text=True)
+    assert f'<html lang="{lang}"' in html
+    assert not re.search(r"<[^>]+\sstyle=", html)
+    assert "T(" not in html and "{q}" not in html and "{datum}" not in html
+
+
+@pytest.mark.parametrize("alt,neu", [("/quellennachweise.html", "/quellen"), ("/mykorrhiza-netzwerke.html", "/leben-im-boden"),
+                                     ("/bioelektrizitaet-biocomm.html", "/was-wir-wissen"),
+                                     ("/wie-wir-arbeiten", "/wie-wir-forschen"),
+                                     ("/citizen-science-openmyconet.html", "/mitmachen"), ("/foerderer.html", "/sporist-werden")])
+def test_alte_seiten_leiten_weiter(client, alt, neu):
+    r = client.get(alt + "?lang=en")
+    assert r.status_code == 301 and r.headers["Location"].endswith(neu + "?lang=en")
+
+
+def test_html_texte_werden_als_html_ausgegeben():
+    """Texte mit Auszeichnung (<a>, <b>, &times; …) dürfen in den Vorlagen nicht als Text erscheinen."""
+    from pathlib import Path
+    vorlagen = Path(__file__).resolve().parent.parent / "app" / "templates" / "site"
+    fehler = []
+    for f in sorted(vorlagen.glob("*.html")):
+        src = f.read_text(encoding="utf-8")
+        m = re.search(r"seitentexte\('(\w+)'\)", src)
+        if not m:
+            continue
+        texte = seitentexte.laden(m.group(1))
+        for mm in re.finditer(r"T\('([\w-]+)'\)(\|\w+)?", src):
+            key, filt = mm.group(1), mm.group(2) or ""
+            assert key in texte, (f.name, key)
+            if any("<" in v or "&" in v for v in texte[key].values()) and filt not in ("|safe", "|mitq", "|platz", "|verlinke", "|replace"):
+                fehler.append((f.name, key))
+    assert not fehler
+
+
+# --- Etappe 5 (28.11.2026): Rechtstexte, News, Medien, Kontakt, Vorwort, Status auf dem neuen Grundgerüst
+ETAPPE5_SEITEN = ["/impressum.html", "/datenschutz.html", "/news", "/medien.html", "/kontakt", "/status",
+                  "/ueber-den-initiator"]
+
+
+@pytest.mark.parametrize("pfad", ETAPPE5_SEITEN)
+@pytest.mark.parametrize("lang", ["de", "en", "es"])
+def test_etappe5_seiten_im_neuen_rahmen(client, pfad, lang):
+    r = client.get(f"{pfad}?lang={lang}")
+    assert r.status_code == 200
+    html = r.get_data(as_text=True)
+    assert f'<html lang="{lang}"' in html
+    assert 'class="stil-kombi' in html and 'id="hauptmenue"' in html       # kombi_base, nicht mehr site/base.html
+    assert not re.search(r"<[^>]+\sstyle=", html)
+    assert "function setLang" not in html                                 # Sprachwechsel lädt neu (?lang=)
+
+
+def test_player_hilfsfunktion_im_neuen_rahmen(client):
+    """omnSetDynStyle stand bis 28.11.2026 nur in site/base.html; ohne sie brach der große Player auf /medien.html
+    beim ersten Titel ab (Playlist leer). Jetzt im gemeinsamen Player-Skript, vor ihrer ersten Verwendung."""
+    html = client.get("/medien.html").get_data(as_text=True)
+    assert html.count("window.omnSetDynStyle = ") == 1
+    assert html.index("window.omnSetDynStyle = ") < html.index("omnSetDynStyle('audioBar'")
+    assert client.get("/presse").get_data(as_text=True).count("window.omnSetDynStyle = ") == 1   # altes Grundgerüst
+
+
+# --- Etappe 6 (28.11.2026): keine Platzhalter/Vorschauhinweise auf öffentlichen Seiten (Entscheidungen Robby)
+@pytest.mark.parametrize("pfad", ["/", *NEUE_SEITEN, *ETAPPE5_SEITEN])
+def test_keine_platzhalter(client, pfad):
+    html = client.get(pfad).get_data(as_text=True)
+    for spur in ("ws-platzhalter", 'class="entsteht"', "Ansicht folgt", "dl-platzhalter", "dl-vorschau-hinweis",
+                 "Vorschau:", "Gestaltungsentwurf"):
+        assert spur not in html, (pfad, spur)
+
+
+def test_datenlabor_galerie_erst_mit_bildern(client, monkeypatch):
+    from omn import site_live
+    assert 'class="bs-galerie dl-galerie"' not in client.get("/biocomm/datenlabor").get_data(as_text=True)
+    vorhanden = [{"datei": "datenlabor_vorschau.webp", "breite": 1400, "hoehe": 1064, "text": t}
+                 for t in ("bdl2_gal_1", "bdl2_gal_2", "bdl2_gal_3", "bdl2_sz_f_h")]
+    monkeypatch.setattr(site_live, "DATENLABOR_GALERIE", vorhanden)
+    html = client.get("/biocomm/datenlabor").get_data(as_text=True)
+    assert 'class="bs-galerie dl-galerie"' in html and html.count('class="bs-bild"') == 4
+
+
+def test_steckbrief_links_erst_mit_pdfs(client, monkeypatch):
+    from omn import site_live
+    assert "Projektsteckbrief_DE.pdf" not in client.get("/ueber-openmyconet").get_data(as_text=True)
+    monkeypatch.setattr(site_live, "STECKBRIEF_PDF", ["favicon.ico"])
+    assert 'href="/OpenMycoNet_Projektsteckbrief_DE.pdf"' in client.get("/ueber-openmyconet").get_data(as_text=True)

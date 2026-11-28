@@ -16,5 +16,5 @@ APP=$(cd "$(dirname "$0")/.." && pwd)
 LOCK="/tmp/omn-aufbewahrung-$(echo "$APP" | tr -c 'A-Za-z0-9' _).lock"
 
 flock -n "$LOCK" \
-    bash -c "cd '$APP' && FLASK_APP=wsgi venv/bin/python -m flask aufbewahrung-bereinigen" \
+    bash -c "cd '$APP' && FLASK_APP=wsgi venv/bin/python -m flask aufbewahrung-bereinigen && FLASK_APP=wsgi venv/bin/python -m flask sporist-laufzeit" \
     || exit 0

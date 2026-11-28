@@ -57,6 +57,14 @@ def register_cli(app):
         if erinnert or not still:
             click.echo(f'Austausch: {erinnert} vorbereitete Einladung(en) zur Erinnerung gemeldet')
 
+    @app.cli.command('sporist-laufzeit')
+    def sporist_laufzeit():
+        """Taeglich (deploy/aufbewahrung.sh): Sporist-Erinnerungen 30 Tage vor Ablauf, Ablauf,
+        unbezahlte Annahmen nach 30 Tagen verfallen lassen (omn/sporist.py)."""
+        from omn.sporist import laufzeit_pruefen
+        z = laufzeit_pruefen()
+        click.echo(f"Sporists: {z['erinnert']} erinnert, {z['abgelaufen']} abgelaufen, {z['verfallen']} verfallen.")
+
     @app.cli.command('mcc-erinnerung')
     def mcc_erinnerung():
         """Server-MCC: Mail an Robby, wenn Kontakte faellig sind (Cron morgens, deploy/mcc_erinnerung.sh)."""

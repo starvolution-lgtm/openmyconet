@@ -1,0 +1,359 @@
+{#- was_wir_wissen.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/was_wir_wissen.json. -#}
+{#- Unterseite „Was wir wissen – und was nicht“ – Gestaltungsentwurf 1 (25.11.2026). Texte: Textentwurf 3
+    (redaktioneller Abschluss) mit den drei fachlichen Präzisierungen vom 25.11. Gestaltungssprache Kombi
+    (Waldgrün/Papier), Charakter eines wissenschaftlichen Naturmagazins. Interne Belegtabelle und
+    Arbeitsnotizen stehen NICHT auf dieser Seite (nur in Was_wir_wissen_Textentwurf_3.html). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('was_wir_wissen') -%}
+{%- set lang = current_lang() -%}
+{%- macro q(n) -%}<sup class="q"><a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a></sup>{%- endmacro -%}
+{%- macro qq(a, b) -%}<sup class="q"><a href="#q{{ a }}" title="{{ quellen[a-1].kurz }}">{{ a }}</a>, <a href="#q{{ b }}" title="{{ quellen[b-1].kurz }}">{{ b }}</a></sup>{%- endmacro -%}
+{%- macro qs() -%}<sup class="q">{% for n in varargs %}<a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</sup>{%- endmacro -%}
+{% block title %}Was wir wissen – und was nicht – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <figure class="ww-hero" aria-labelledby="titel">
+    <img class="ww-hero-bild" src="{{ asset('seiten/bilder/myzel_waldboden_perytonmango-1280.webp') }}" width="1280" height="1266" alt="{{ T('v_27') }}" fetchpriority="high">
+  </figure>
+  <p class="bildnachweis hero-nachweis">{{ T('v_01')|safe }}</p>
+  <div class="u-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('lead1') }}</p>
+      <p>{{ T('lead2') }}</p>
+      <p>{{ T('lead3') }}</p>
+      <p class="u-einladung">{{ T('einladung') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_02')|safe }}</li>
+        <li>{{ T('v_03')|safe }}</li>
+        <li>{{ T('v_04')|safe }}</li>
+        <li>{{ T('v_05')|safe }}</li>
+        <li>{{ T('v_06')|safe }}</li>
+        <li>{{ T('v_07')|safe }}</li>
+        <li>{{ T('v_08')|safe }}</li>
+        <li>{{ T('v_09')|safe }}</li>
+      </ol>
+      <p class="ww-inhalt-quellen">{{ T('v_10')|safe }}</p>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel, Teil 0 und A (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- Auf einen Blick -->
+  <section class="kapitel u-kapitel" id="blick">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('blick_marke') }}</p>
+      <h2>{{ T('blick_titel') }}</h2>
+      <p>{{ T('blick_1') }}</p>
+    </div>
+    <div class="ww-blick" role="table" aria-label="{{ T('blick_titel') }}">
+      <div class="ww-blick-kopf" role="row">
+        <span role="columnheader"></span>
+        <span role="columnheader">{{ T('spalte_wissen') }}</span>
+        <span role="columnheader">{{ T('spalte_diskutiert') }}</span>
+        <span role="columnheader">{{ T('spalte_herausfinden') }}</span>
+      </div>
+      <div class="ww-blick-zeile" role="row">
+        <h3 role="rowheader">{{ T('zeile_verbindungen') }}</h3>
+        <p role="cell"><span class="ww-blick-etikett">{{ T('spalte_wissen') }}</span>{{ T('tab_v_wissen') }}</p>
+        <p role="cell"><span class="ww-blick-etikett">{{ T('spalte_diskutiert') }}</span>{{ T('tab_v_diskutiert') }}</p>
+        <p role="cell"><span class="ww-blick-etikett">{{ T('spalte_herausfinden') }}</span>{{ T('tab_v_herausfinden') }}</p>
+      </div>
+      <div class="ww-blick-zeile" role="row">
+        <h3 role="rowheader">{{ T('zeile_elektrisch') }}</h3>
+        <p role="cell"><span class="ww-blick-etikett">{{ T('spalte_wissen') }}</span>{{ T('tab_e_wissen') }}</p>
+        <p role="cell"><span class="ww-blick-etikett">{{ T('spalte_diskutiert') }}</span>{{ T('tab_e_diskutiert') }}</p>
+        <p role="cell"><span class="ww-blick-etikett">{{ T('spalte_herausfinden') }}</span>{{ T('tab_e_herausfinden') }}</p>
+      </div>
+    </div>
+    <p class="ww-merksatz">{{ T('v_11')|safe }}</p>
+  </section>
+
+  <!-- Wie aus Beobachtungen Erkenntnisse werden -->
+  <section class="kapitel u-kapitel" id="erkenntnis">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('erkenntnis_marke') }}</p>
+      <h2>{{ T('erkenntnis_titel') }}</h2>
+      <p>{{ T('erkenntnis_1') }}</p>
+    </div>
+    <ol class="ww-pruefen">
+      <li><h3>{{ T('frage1_titel') }}</h3><p>{{ T('frage1_text') }}</p></li>
+      <li><h3>{{ T('frage2_titel') }}</h3><p>{{ T('frage2_text') }}</p></li>
+      <li><h3>{{ T('frage3_titel') }}</h3><p>{{ T('frage3_text') }}</p></li>
+      <li><h3>{{ T('frage4_titel') }}</h3><p>{{ T('frage4_text') }}</p></li>
+    </ol>
+    <p class="u-text ww-mitte leise">{{ T('erkenntnis_moment') }} <i>{{ seitentexte('rahmen')('stand')|replace('{datum}', projektstand(lang).stand) }}</i></p>
+  </section>
+
+  <!-- Teil A -->
+  <section class="kapitel u-kapitel ww-teil" id="wood-wide-web">
+    <header class="ww-teil-kopf">
+      <p class="ww-teil-marke">{{ T('teil_a') }}</p>
+      <p class="ww-teil-name">{{ T('zeile_verbindungen') }}</p>
+    </header>
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('www_marke') }}</p>
+      <h2>{{ T('www_titel') }}</h2>
+      <p class="initial">{{ T('www_1') }}</p>
+      <p>{{ T('www_2')|mitq(q(1), q(2)) }}</p>
+
+      <h3 class="ww-dreiteil wissen">{{ T('spalte_wissen') }}</h3>
+      <p>{{ T('v_12')|safe }}</p>
+      <p>{{ T('www_wissen_2') }}{{ q(3) }}</p>
+
+      <h3 class="ww-dreiteil diskutiert">{{ T('spalte_diskutiert') }}</h3>
+      <p>{{ T('v_13')|safe }}</p>
+      <p>{{ T('v_14')|safe }}{{ q(1) }}</p>
+      <p>{{ T('www_disk_3')|mitq(q(4), q(5)) }}</p>
+      <p>{{ T('www_disk_4')|mitq(q(6), q(7)) }}</p>
+    </div>
+
+    <div class="ww-debatte">
+      <div class="ww-debatte-seite">
+        <p class="ww-debatte-marke">{{ T('kritik_marke') }}</p>
+        <p>{{ T('kritik_1') }}</p>
+        <p>{{ T('kritik_2') }}{{ q(8) }}</p>
+        <p>{{ T('kritik_3') }}{{ q(9) }}</p>
+      </div>
+      <div class="ww-debatte-seite">
+        <p class="ww-debatte-marke">{{ T('erwiderung_marke') }}</p>
+        <p>{{ T('erwiderung_1') }}{{ q(10) }}</p>
+        <p>{{ T('erwiderung_2')|mitq(q(11)) }}</p>
+      </div>
+    </div>
+
+    <div class="u-text ww-mitte">
+      <p>{{ T('www_disk_5') }}</p>
+      <p>{{ T('www_disk_6') }}{{ q(12) }}</p>
+    </div>
+    <p class="kernsatz u-kernsatz">{{ T('www_kern') }}</p>
+
+    <div class="u-text ww-mitte ww-unsere-frage">
+      <h3 class="ww-dreiteil herausfinden">{{ T('spalte_herausfinden') }}</h3>
+      <p>{{ T('www_herausfinden') }}</p>
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Teil B: Zwischenfläche (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel ww-zwischenflaeche" id="strom">
+  <section class="ww-teil-b">
+    <header class="ww-teil-kopf">
+      <p class="ww-teil-marke">{{ T('teil_b') }}</p>
+      <p class="ww-teil-name">{{ T('teil_b_name') }}</p>
+    </header>
+    <p class="marke">{{ T('strom_marke') }}</p>
+    <h2>{{ T('strom_titel') }}</h2>
+    <p class="ww-teil-b-lead">{{ T('v_15') }}</p>
+  </section>
+</div>
+
+<!-- ===================== Artikel, Teil B (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <section class="kapitel u-kapitel ww-ebenen">
+    <figure class="abbildung illustration u-schema-breit ww-schema">
+      {% include 'site/_schema_drei_ebenen.html' %}
+      <p class="bildnachweis">{{ T('nachweis_zeichnung') }}</p>
+      <figcaption>{{ T('schema_ebenen_unterschrift') }}</figcaption>
+    </figure>
+    <div class="ww-drei">
+      <div>
+        <p class="ww-drei-nr">1</p>
+        <h3>{{ T('ebene1_titel') }}</h3>
+        <p>{{ T('ebene1_text') }}{{ q(13) }}</p>
+      </div>
+      <div>
+        <p class="ww-drei-nr">2</p>
+        <h3>{{ T('ebene2_titel') }}</h3>
+        <p>{{ T('ebene2_1') }} {{ T('ebene2_2') }}{{ q(13) }} {{ T('ebene2_3') }}</p>
+      </div>
+      <div>
+        <p class="ww-drei-nr">3</p>
+        <h3>{{ T('ebene3_titel') }}</h3>
+        <p>{{ T('v_16')|safe }}</p>
+      </div>
+    </div>
+    <p class="kernsatz u-kernsatz ww-kernsatz-klein">{{ T('spikes') }}</p>
+  </section>
+
+  <!-- Was wir bereits wissen -->
+  <section class="kapitel u-kapitel" id="wissen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('zeile_elektrisch') }}</p>
+      <h2>{{ T('spalte_wissen') }}</h2>
+      <p>{{ T('e_wissen_1') }}{{ q(14) }}</p>
+      <p>{{ T('e_wissen_2')|mitq(q(15), q(13)) }}</p>
+      <p>{{ T('e_wissen_3') }}</p>
+      <p>{{ T('v_17')|safe }}</p>
+      <p>{{ T('e_wissen_5') }}{{ q(16) }}</p>
+      <p>{{ T('e_wissen_6') }}</p>
+      <p>{{ T('e_wissen_7') }}{{ q(17) }}</p>
+    </div>
+    <div class="ww-freiland">
+      <p class="ww-freiland-marke">{{ T('freiland_marke') }}</p>
+      <p>{{ T('v_18')|safe }}{{ q(18) }}</p>
+      <p>{{ T('freiland_2') }}{{ q(19) }}</p>
+      <p>{{ T('freiland_3') }}</p>
+    </div>
+  </section>
+
+  <!-- Was noch diskutiert wird -->
+  <section class="kapitel u-kapitel" id="diskutiert">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('zeile_elektrisch') }}</p>
+      <h2>{{ T('spalte_diskutiert') }}</h2>
+    </div>
+    <div class="ww-fragen u-text ww-mitte">
+      <h3>{{ T('f_bio_titel') }}</h3>
+      <p>{{ T('f_bio_1') }}</p>
+      <p>{{ T('f_bio_2') }}</p>
+
+      <h3>{{ T('f_ausbreitung_titel') }}</h3>
+      <p>{{ T('f_ausbreitung_1') }}</p>
+      <p>{{ T('f_ausbreitung_2') }}{{ qq(15, 20) }}</p>
+      <p>{{ T('f_ausbreitung_3') }} <a class="ww-fachhinweis" href="#fach-geschwindigkeit">{{ T('fach_link') }}</a></p>
+
+      <h3>{{ T('f_muster_titel') }}</h3>
+      <p>{{ T('f_muster_1') }}</p>
+      <p>{{ T('f_muster_2')|mitq(q(21), q(22)) }}</p>
+      <p>{{ T('f_muster_3') }}{{ q(23) }}</p>
+      <p>{{ T('f_muster_4') }}{{ q(24) }}</p>
+      <p>{{ T('f_muster_5') }}{{ qs(21, 23, 25) }}</p>
+    </div>
+    <aside class="ww-unterscheidung" aria-label="{{ T('v_28') }}">
+      <div><p class="ww-unterscheidung-marke">{{ T('unterscheidung_beobachtung') }}</p><p>{{ T('unterscheidung_beobachtung_text') }}</p></div>
+      <div><p class="ww-unterscheidung-marke">{{ T('unterscheidung_deutung') }}</p><p>{{ T('unterscheidung_deutung_text') }}</p></div>
+    </aside>
+    <div class="ww-fragen u-text ww-mitte">
+      <p>{{ T('f_muster_6') }}</p>
+      <p>{{ T('f_muster_7') }}{{ q(25) }}</p>
+      <p>{{ T('f_muster_8') }}</p>
+
+      <h3>{{ T('f_reize_titel') }}</h3>
+      <p>{{ T('f_reize_1') }}</p>
+      <p>{{ T('f_reize_2') }}{{ q(26) }}</p>
+      <p>{{ T('f_reize_3') }}</p>
+
+      <h3>{{ T('f_technik_titel') }}</h3>
+      <p>{{ T('f_technik_1')|mitq(q(27), q(28)) }}</p>
+      <p>{{ T('f_technik_2') }}</p>
+    </div>
+
+    <div class="ww-bruecke">
+      <div class="u-text ww-mitte">
+        <h3>{{ T('bruecke_titel') }}</h3>
+        <p>{{ T('bruecke_1') }}</p>
+        <p>{{ T('bruecke_2') }}</p>
+      </div>
+      <div class="ww-bruecke-zwei">
+        <div>
+          <p class="ww-debatte-marke">{{ T('versuch_marke') }}</p>
+          <p>{{ T('versuch_1') }}</p>
+          <p>{{ T('versuch_2') }}{{ q(29) }}</p>
+        </div>
+        <div>
+          <p class="ww-debatte-marke">{{ T('offen_marke') }}</p>
+          <p>{{ T('offen_1') }}{{ q(29) }}</p>
+          <p>{{ T('offen_2') }}</p>
+          <p>{{ T('offen_3') }}{{ q(30) }}</p>
+        </div>
+      </div>
+      <div class="u-text ww-mitte">
+        <p>{{ T('bruecke_schluss') }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Einschub: Was uns eine Messung verrät -->
+  <section class="kapitel u-kapitel ww-einschub" id="messung">
+    <div class="ww-einschub-innen">
+      <p class="marke">{{ T('messung_marke') }}</p>
+      <h2>{{ T('messung_titel') }}</h2>
+      <p>{{ T('messung_1') }}</p>
+      <figure class="abbildung illustration ww-schema ww-schema-regen">
+        {% include 'site/_schema_regen.html' %}
+        <p class="bildnachweis">{{ T('nachweis_zeichnung') }}</p>
+        <figcaption>{{ T('schema_regen_unterschrift') }}</figcaption>
+      </figure>
+      <div class="ww-einschub-zwei">
+        <div>
+          <p>{{ T('v_19')|safe }}</p>
+          <p>{{ T('v_20')|safe }}</p>
+          <p>{{ T('messung_5') }}</p>
+        </div>
+        <div>
+          <p>{{ T('messung_6') }}</p>
+          <p>{{ T('messung_7') }}</p>
+          <p class="ww-einschub-schluss">{{ T('messung_8') }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Unser Weg (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter" id="unser-weg">
+  <section class="u-weiter ww-weg">
+    <p class="marke">{{ T('spalte_herausfinden') }}</p>
+    <h2 class="ww-weg-auftakt">{{ T('weg_auftakt') }}</h2>
+    <p>{{ T('weg_1') }}</p>
+    <p>{{ T('weg_2') }}</p>
+    <p>{{ T('weg_3') }}</p>
+    <p>{{ T('weg_4') }}</p>
+    <p>{{ T('weg_5') }}</p>
+    <a class="u-weiter-link" href="/was-wir-herausfinden">
+      <span class="u-weiter-titel">{{ T('weiter_titel') }}</span>
+      <span class="u-weiter-text">{{ T('weiter_text') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_21')|safe }}</p>
+  </section>
+</div>
+
+<!-- ===================== Quellen und Fachangaben (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel nach-dunkel zone-anhang">
+  <section class="kapitel u-quellen ww-anhang" id="quellen" aria-labelledby="quellen-titel">
+    <p class="marke">{{ T('quellen_marke') }}</p>
+    <h2 id="quellen-titel">{{ T('inhalt_quellen') }}</h2>
+    <p class="leise">{{ T('quellen_hinweis') }} <i>{{ seitentexte('rahmen')('stand')|replace('{datum}', projektstand(lang).stand) }}</i></p>
+
+    <details class="ww-fach" id="fach-geschwindigkeit">
+      <summary>{{ T('fach_titel') }}</summary>
+      <table>
+        <thead><tr><th>{{ T('fach_spalte_studie') }}</th><th>{{ T('fach_spalte_wert') }}</th><th>{{ T('fach_spalte_wie') }}</th></tr></thead>
+        <tbody>
+          <tr><td>{{ T('v_22')|safe }}</td><td>{{ T('fach_olsson_wert') }}</td><td>{{ T('v_23')|safe }}</td></tr>
+          <tr><td>{{ T('v_24')|safe }}</td><td>{{ T('fach_adamatzky_wert') }}</td><td>{{ T('v_25')|safe }}</td></tr>
+        </tbody>
+      </table>
+      <p class="leise">{{ T('fach_hinweis') }}</p>
+    </details>
+
+    <ol class="quellenliste ww-quellenliste">
+      {% for e in quellen %}
+      <li id="q{{ loop.index }}">{{ e.autoren }} ({{ e.jahr }}): {{ e.titel }}. <i>{{ e.quelle }}</i>.{% if e.art %} <span class="ww-art">{{ e.art }}</span>{% endif %} {% if e.doi %}<a href="https://doi.org/{{ e.doi }}">doi.org/{{ e.doi }}</a>{% else %}<a href="{{ e.url }}">{{ e.url | replace('https://', '') }}</a>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    <p class="leise">{{ T('v_26')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,165 @@
+{#- Grundgerüst der neuen Seiten (Website-Neuordnung, Gestaltungssprache „Kombi“ Waldgrün/Papier, 28.11.2026).
+    Steht NEBEN site/base.html: die alten Seiten wandern etappenweise um (Bestandsliste Etappe 1 im Kontrollzentrum).
+    Texte des Rahmens: omn/daten/seiten/rahmen.json. Links bewusst relativ (gleich auf Prod, Staging und lokal).
+    Sprachwahl: Server rendert in g.lang (?lang= → Cookie omn_lang → de); ein Klick auf eine Sprache lädt die
+    Seite mit ?lang= neu und merkt die Wahl im Cookie (dasselbe, das Datenlabor und alte Seiten lesen). -#}
+{%- set R = seitentexte('rahmen') -%}
+{%- set lang = current_lang() -%}
+{%- set seite = current_page|default('') -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title id="page-title">{% block title %}OpenMycoNet{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+<link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+{% if request.host in ('www.openmyconet.de', 'openmyconet.de') %}<link rel="manifest" href="{{ asset('manifest.json') }}">{% endif %}
+<meta name="theme-color" content="#0b2c20">
+{% block robots %}{% if is_preview %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow">{% endif %}{% endblock %}
+<meta name="author" content="Robert Jank">
+<meta id="meta-description" name="description" content="{% block meta_description %}{% endblock %}">
+{% block hreflang %}{% endblock %}
+{% block extra_meta %}{% endblock %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.openmyconet.de/#organization",
+      "name": "OpenMycoNet",
+      "url": "https://www.openmyconet.de/",
+      "logo": "https://www.openmyconet.de/logo-openmyconet.png",
+      "founder": { "@type": "Person", "name": "Robert Jank" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.openmyconet.de/#website",
+      "name": "OpenMycoNet",
+      "url": "https://www.openmyconet.de/",
+      "publisher": { "@id": "https://www.openmyconet.de/#organization" },
+      "inLanguage": ["de", "en", "nl", "fr", "es"]
+    }
+  ]
+}
+</script>
+{#- Schriften ohne Preload: Preloads verschlechterten LCP (Messung 09/2026, Kommentar in site/base.html). #}
+<link href="/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('kombi.css') }}">
+<link rel="stylesheet" href="{{ asset('kombi-rahmen.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body class="stil-kombi{% block body_class %}{% endblock %}">
+
+<a class="zum-inhalt" href="#inhalt">{{ R('zum_inhalt') }}</a>
+
+<header class="kopf">
+  <a class="logo" href="/"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="170" height="53" alt="OpenMycoNet"></a>
+  <button class="menue-knopf" id="menue-knopf" aria-expanded="false" aria-controls="hauptmenue">{{ R('menue') }}</button>
+  <nav class="hauptmenue" id="hauptmenue" aria-label="{{ R('hauptmenue') }}">
+    <ul>
+      {%- macro punkt(url, key, seiten_id) -%}
+      <li><a href="{{ url }}"{% if seite == seiten_id %} aria-current="page"{% endif %}>{{ R(key) }}</a></li>
+      {%- endmacro %}
+      <li class="hat-unter{% if seite in ('leben-im-boden', 'was-wir-wissen', 'quellen') %} aktiv{% endif %}"><a href="/leben-im-boden">{{ R('verstehen') }}</a>
+        <ul>
+          {{ punkt('/leben-im-boden', 'leben_im_boden', 'leben-im-boden') }}
+          {{ punkt('/was-wir-wissen', 'was_wir_wissen', 'was-wir-wissen') }}
+          {{ punkt('/quellen', 'quellen', 'quellen') }}
+        </ul></li>
+      <li class="hat-unter{% if seite in ('was-wir-herausfinden', 'wie-wir-forschen', 'wo-wir-stehen') %} aktiv{% endif %}"><a href="/was-wir-herausfinden">{{ R('forschung') }}</a>
+        <ul>
+          {{ punkt('/was-wir-herausfinden', 'was_wir_herausfinden', 'was-wir-herausfinden') }}
+          {{ punkt('/wie-wir-forschen', 'wie_wir_forschen', 'wie-wir-forschen') }}
+          {{ punkt('/wo-wir-stehen', 'wo_wir_stehen', 'wo-wir-stehen') }}
+        </ul></li>
+      <li class="hat-unter{% if seite in ('biocomm', 'biocomm-hardware', 'biocomm-software', 'biocomm-datenlabor') %} aktiv{% endif %}"><a href="/biocomm">{{ R('biocomm') }}</a>
+        <ul>
+          {{ punkt('/biocomm', 'uebersicht', 'biocomm') }}
+          {{ punkt('/biocomm/hardware', 'hardware', 'biocomm-hardware') }}
+          {{ punkt('/biocomm/software', 'software', 'biocomm-software') }}
+          {{ punkt('/biocomm/datenlabor', 'datenlabor', 'biocomm-datenlabor') }}
+        </ul></li>
+      <li class="hat-unter{% if seite in ('mitmachen', 'sporist-werden') %} aktiv{% endif %}"><a href="/mitmachen">{{ R('mitmachen') }}</a>
+        <ul>
+          {{ punkt('/mitmachen#wege', 'rollen', '') }}
+          {{ punkt('/mitmachen#messstation', 'messstation', '') }}
+          {{ punkt('/mitmachen#unterstuetzen', 'unterstuetzen', '') }}
+        </ul></li>
+      <li{% if seite == 'news' %} class="aktiv"{% endif %}><a href="/news"{% if seite == 'news' %} aria-current="page"{% endif %}>{{ R('news') }}</a></li>
+      <li class="hat-unter{% if seite in ('ueber-openmyconet', 'ueber-den-initiator', 'unsere-sporists', 'unsere-hyphists', 'medien', 'kontakt') %} aktiv{% endif %}"><a href="/ueber-openmyconet">{{ R('ueber_uns') }}</a>
+        <ul>
+          {{ punkt('/ueber-openmyconet', 'ueber_omn', 'ueber-openmyconet') }}
+          {{ punkt('/ueber-den-initiator', 'persoenliche_worte', 'ueber-den-initiator') }}
+          {{ punkt('/unsere-sporists', 'unsere_sporists', 'unsere-sporists') }}
+          {{ punkt('/unsere-hyphists', 'unsere_hyphists', 'unsere-hyphists') }}
+          {{ punkt('/medien.html', 'medien', 'medien') }}
+          {{ punkt('/kontakt', 'kontakt', 'kontakt') }}
+        </ul></li>
+    </ul>
+    <div class="werkzeuge">
+      <a class="einloggen" href="/dashboard/login">{{ R('einloggen') }}</a>
+      <details class="sprachwahl" id="sprachwahl">
+        <summary aria-label="{{ R('sprache_aria') }}">{{ lang|upper }}</summary>
+        <ul>
+          {%- for l in ['de', 'en', 'nl', 'fr', 'es'] %}
+          <li><a href="?lang={{ l }}" hreflang="{{ l }}" lang="{{ l }}" data-lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ SPRACHNAMEN[l] }}</a></li>
+          {%- endfor %}
+        </ul>
+      </details>
+      <button type="button" class="fragen-knopf" id="fragen-knopf" aria-label="{{ R('fragen_aria') }}">{{ R('fragen') }}</button>
+    </div>
+  </nav>
+</header>
+
+{% include 'site/_player_markup.html' %}
+
+<main id="inhalt">
+{% block content %}{% endblock %}
+</main>
+
+{#- Zeile „Gefördert von“ (28.11.2026): 3 zufällige Sporists, nicht auf der Startseite (dort eigener Block),
+    ohne Sporists gar nicht (Robby 28.11.). Ohne Logo steht der Name. #}
+{%- set fuss_sp = zufalls_sporists(3) if seite != 'index' else [] %}
+{%- if fuss_sp %}
+{%- set U = seitentexte('unterstuetzer') %}
+<aside class="gefoerdert" aria-label="{{ U('gefoerdert_von') }}">
+  <div class="gefoerdert-innen">
+    <span class="gefoerdert-titel">{{ U('gefoerdert_von') }}</span>
+    <ul>
+      {%- for f in fuss_sp %}{%- set url = f.website|sichere_url %}
+      <li>{% if url %}<a href="{{ url }}" rel="sponsored noopener">{% endif %}{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="{{ f.firma }}" width="96" height="40" loading="lazy" decoding="async">{% else %}<span>{{ f.firma }}</span>{% endif %}{% if url %}</a>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    <a class="gefoerdert-alle" href="/unsere-sporists">{{ U('alle_sporists') }} →</a>
+  </div>
+</aside>
+{%- endif %}
+
+<footer class="fuss">
+  <div class="fuss-innen">
+    <p class="fuss-leitmotiv">{{ R('leitmotiv') }}</p>
+    <ul>
+      <li><a href="/ueber-openmyconet#steckbrief">{{ R('steckbrief') }}</a></li>
+      <li><a href="/quellen">{{ R('quellen') }}</a></li>
+      <li><a href="/biocomm/datenlabor">{{ R('datenlabor') }}</a></li>
+      <li><a href="/status">{{ R('status') }}</a></li>
+      <li><a href="/kontakt">{{ R('kontakt') }}</a></li>
+      <li><a href="/impressum.html">{{ R('impressum') }}</a></li>
+      <li><a href="/datenschutz.html">{{ R('datenschutz') }}</a></li>
+    </ul>
+    <p class="fuss-zeile">© {{ t('footer_copy') }}</p>
+  </div>
+</footer>
+
+{% include 'site/_player_skript.html' %}
+
+{% block scripts %}{% endblock %}
+
+<script src="{{ asset('biocomm-chat.js') }}" defer></script>
+<script src="{{ asset('biocomm-faq.js') }}" defer></script>
+<script src="{{ asset('kombi-rahmen.js') }}" defer></script>
+<script src="{{ asset('kombi-seiten.js') }}" defer></script>
+</body>
+</html>

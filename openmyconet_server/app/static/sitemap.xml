@@ -5,7 +5,7 @@
   <!-- Startseite (eine URL, alle Sprachen per ?lang= Parameter) -->
   <url>
     <loc>https://www.openmyconet.de/</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/"/>
@@ -14,6 +14,151 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/?lang=fr"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/"/>
+  </url>
+
+  <!-- Website-Neuordnung 11/2026: Erkenntnisweg-Seiten -->
+  <url>
+    <loc>https://www.openmyconet.de/leben-im-boden</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/leben-im-boden"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/leben-im-boden?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/leben-im-boden?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/leben-im-boden?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/leben-im-boden?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/leben-im-boden"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/was-wir-wissen</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/was-wir-wissen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/was-wir-wissen?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/was-wir-wissen?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/was-wir-wissen?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/was-wir-wissen?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/was-wir-wissen"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/quellen</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/quellen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/quellen?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/quellen?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/quellen?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/quellen?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/quellen"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/was-wir-herausfinden</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/was-wir-herausfinden"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/was-wir-herausfinden?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/was-wir-herausfinden?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/was-wir-herausfinden?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/was-wir-herausfinden?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/was-wir-herausfinden"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/wie-wir-forschen</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/wie-wir-forschen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/wie-wir-forschen?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/wie-wir-forschen?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/wie-wir-forschen?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/wie-wir-forschen?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/wie-wir-forschen"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/wo-wir-stehen</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/wo-wir-stehen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/wo-wir-stehen?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/wo-wir-stehen?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/wo-wir-stehen?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/wo-wir-stehen?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/wo-wir-stehen"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/ueber-openmyconet</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/ueber-openmyconet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/ueber-openmyconet?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/ueber-openmyconet?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/ueber-openmyconet?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/ueber-openmyconet?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/ueber-openmyconet"/>
+  </url>
+
+  <!-- Mitmachen (Etappe 4) -->
+  <url>
+    <loc>https://www.openmyconet.de/mitmachen</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/mitmachen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/mitmachen?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/mitmachen?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/mitmachen?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/mitmachen?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/mitmachen"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/sporist-werden</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/sporist-werden"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/sporist-werden?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/sporist-werden?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/sporist-werden?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/sporist-werden?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/sporist-werden"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/unsere-sporists</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/unsere-sporists"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/unsere-sporists?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/unsere-sporists?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/unsere-sporists?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/unsere-sporists?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/unsere-sporists"/>
+  </url>
+
+  <url>
+    <loc>https://www.openmyconet.de/unsere-hyphists</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/unsere-hyphists"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/unsere-hyphists?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/unsere-hyphists?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/unsere-hyphists?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/unsere-hyphists?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/unsere-hyphists"/>
   </url>
 
   <!-- BioComm (Übersicht) -->
@@ -72,75 +217,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/biocomm/datenlabor"/>
   </url>
 
-  <!-- Mykorrhiza-Netzwerke (Pillar Page) -->
-  <url>
-    <loc>https://www.openmyconet.de/mykorrhiza-netzwerke.html</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/mykorrhiza-netzwerke.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/mykorrhiza-netzwerke.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/mykorrhiza-netzwerke.html?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/mykorrhiza-netzwerke.html?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/mykorrhiza-netzwerke.html?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/mykorrhiza-netzwerke.html"/>
-  </url>
 
-  <!-- Bioelektrizität & BioComm (Pillar Page) -->
-  <url>
-    <loc>https://www.openmyconet.de/bioelektrizitaet-biocomm.html</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/bioelektrizitaet-biocomm.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/bioelektrizitaet-biocomm.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/bioelektrizitaet-biocomm.html?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/bioelektrizitaet-biocomm.html?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/bioelektrizitaet-biocomm.html?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/bioelektrizitaet-biocomm.html"/>
-  </url>
 
-  <!-- Citizen Science bei OpenMycoNet (Pillar Page) -->
-  <url>
-    <loc>https://www.openmyconet.de/citizen-science-openmyconet.html</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/citizen-science-openmyconet.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/citizen-science-openmyconet.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/citizen-science-openmyconet.html?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/citizen-science-openmyconet.html?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/citizen-science-openmyconet.html?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/citizen-science-openmyconet.html"/>
-  </url>
 
-  <!-- Wie wir arbeiten -->
-  <url>
-    <loc>https://www.openmyconet.de/wie-wir-arbeiten</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/wie-wir-arbeiten"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/wie-wir-arbeiten?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/wie-wir-arbeiten?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/wie-wir-arbeiten?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/wie-wir-arbeiten?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/wie-wir-arbeiten"/>
-  </url>
 
-  <!-- Fördererseite -->
-  <url>
-    <loc>https://www.openmyconet.de/foerderer.html</loc>
-    <lastmod>2026-06-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/foerderer.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/foerderer.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/foerderer.html?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/foerderer.html?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/foerderer.html?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/foerderer.html"/>
-  </url>
 
   <!-- Medien -->
   <url>
@@ -156,19 +236,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/medien.html"/>
   </url>
 
-  <!-- Leihgeräte -->
-  <url>
-    <loc>https://www.openmyconet.de/leihgeraete.html</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/leihgeraete.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/leihgeraete.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/leihgeraete.html?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/leihgeraete.html?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/leihgeraete.html?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/leihgeraete.html"/>
-  </url>
 
   <!-- Kontakt -->
   <url>
@@ -184,27 +251,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/kontakt"/>
   </url>
 
-  <!-- Quellennachweise -->
-  <url>
-    <loc>https://www.openmyconet.de/quellennachweise.html</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.openmyconet.de/quellennachweise.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.openmyconet.de/quellennachweise.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/quellennachweise.html?lang=nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/quellennachweise.html?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.openmyconet.de/quellennachweise.html?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/quellennachweise.html"/>
-  </url>
 
-  <!-- Presse (aus der Hauptnavigation vorübergehend ausgeblendet, Route bleibt live) -->
-  <url>
-    <loc>https://www.openmyconet.de/presse</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
 
   <!-- News-Übersicht (einzelne Artikel stehen in news-sitemap.xml) -->
   <url>

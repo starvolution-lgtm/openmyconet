@@ -72,9 +72,10 @@ def test_altes_bild_ohne_fassung_und_fehlende_datei(client, app):
     assert 'srcset' not in tag
     assert 'width="1200" height="800"' in tag
 
-    with app.app_context():
-        News.query.filter_by(slug='mit-bild').one().bild_dateiname = 'gibt-es-nicht.webp'
-        db.session.commit()
+    # in der Sitzung des Test-App-Kontexts ändern (die Anfragen teilen ihn; ein eigener Kontext sähe die Seite
+    # sonst erst nach Ablauf der offenen Lesetransaktion -- im Betrieb hat jede Anfrage eine frische Sitzung)
+    News.query.filter_by(slug='mit-bild').one().bild_dateiname = 'gibt-es-nicht.webp'
+    db.session.commit()
     r = client.get('/news')
     assert r.status_code == 200
     assert 'uploads/news/gibt-es-nicht.webp' in r.get_data(as_text=True)
@@ -116,7 +117,7 @@ def test_logo_fassung_und_foerderer_seite(client, app):
         assert b.size == (320, 160) and b.mode == 'RGBA'          # eingepasst, Transparenz bleibt
     assert not logo_fassung_erzeugen(os.path.join(ordner, 'garten.png'))   # schon da
     _foerderer(app, 'garten.png')
-    html = client.get('/foerderer.html').get_data(as_text=True)
+    html = client.get('/sporist-werden').get_data(as_text=True)
     assert 'uploads/foerderer/garten-logo.webp' in html
     assert 'uploads/foerderer/garten.png' not in html
 
@@ -128,7 +129,7 @@ def test_svg_logo_und_logo_ohne_fassung_unveraendert(client, app):
         f.write('<svg xmlns="http://www.w3.org/2000/svg"/>')
     assert not logo_fassung_erzeugen(os.path.join(ordner, 'zeichen.svg'))
     _foerderer(app, 'alt.png')                                     # Datei fehlt ganz
-    html = client.get('/foerderer.html').get_data(as_text=True)
+    html = client.get('/sporist-werden').get_data(as_text=True)
     assert 'uploads/foerderer/alt.png' in html
 
 

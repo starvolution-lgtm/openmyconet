@@ -51,7 +51,7 @@ datenlabor_bp = Blueprint('datenlabor', __name__)
 
 MAX_ROH_S = 30
 KANAELE = {    # quantity_code -> (Anzeigename, Einheit fuer die Anzeige)
-    'bioelectric_potential': ('Bioelektrisches Potential', 'µV'),
+    'bioelectric_potential': ('Elektrische Spannung', 'µV'),
     'soil_temperature': ('Bodentemperatur', '°C'),
     'soil_moisture': ('Bodenfeuchte', '%'),
     'electrical_conductivity': ('Elektrische Leitfähigkeit', 'mS/cm'),

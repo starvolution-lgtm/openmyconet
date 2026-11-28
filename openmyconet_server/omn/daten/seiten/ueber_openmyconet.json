@@ -1,0 +1,1055 @@
+{
+ "_hinweis": "Seite „Über OpenMycoNet“ (uo_): Fassung Robby 27.11.2026 (Deutsch maßgeblich, mit Komma + „Datenbionik“), übersetzt am 27.11.2026. Gebrauchsmuster: Kurzbezeichnungen der Seite übersetzt, amtliche Titel stehen nur im DPMA-Register (Deutsch). Begriffe: utility model / gebruiksmodel / modèle d’utilité / modelo de utilidad; Sporist unverändert; CC BY 4.0 im Original. Wortlaut zu Jan Daubenthaler / GPG-Projekt GmbH: Jan hat Robby freie Hand gegeben (27.11.2026), keine weitere Abstimmung nötig. Beim Einbau als uo_<schluessel> in translations.json.",
+ "texte": {
+  "uo_titel": {
+   "de": "Über OpenMycoNet",
+   "en": "About OpenMycoNet",
+   "nl": "Over OpenMycoNet",
+   "fr": "À propos d’OpenMycoNet",
+   "es": "Sobre OpenMycoNet"
+  },
+  "uo_marke": {
+   "de": "Über uns",
+   "en": "About us",
+   "nl": "Over ons",
+   "fr": "À propos",
+   "es": "Sobre nosotros"
+  },
+  "uo_einstieg_1": {
+   "de": "OpenMycoNet ist ein unabhängiges, bürgerwissenschaftliches Forschungsprojekt zur Untersuchung der elektrischen Aktivität von Pilzgeflechten im Boden.",
+   "en": "OpenMycoNet is an independent citizen-science research project investigating the electrical activity of fungal mycelium in the soil.",
+   "nl": "OpenMycoNet is een onafhankelijk burgerwetenschappelijk onderzoeksproject naar de elektrische activiteit van schimmelnetwerken in de bodem.",
+   "fr": "OpenMycoNet est un projet de recherche indépendant de science participative consacré à l’étude de l’activité électrique des réseaux fongiques dans le sol.",
+   "es": "OpenMycoNet es un proyecto de investigación independiente de ciencia ciudadana que estudia la actividad eléctrica de las redes fúngicas en el suelo."
+  },
+  "uo_einstieg_2": {
+   "de": "Auf dieser Seite beschreiben wir, wer das Projekt trägt und verantwortet, wie es finanziert wird, welche Teile unserer Entwicklungen geschützt sind, was wir offen zugänglich machen wollen und wie wir mit eigenen Interessen umgehen.",
+   "en": "On this page we describe who runs the project and is responsible for it, how it is funded, which parts of our developments are protected, what we want to make openly available and how we deal with our own interests.",
+   "nl": "Op deze pagina beschrijven we wie het project draagt en ervoor verantwoordelijk is, hoe het wordt gefinancierd, welke delen van onze ontwikkelingen beschermd zijn, wat we openlijk toegankelijk willen maken en hoe we omgaan met eigen belangen.",
+   "fr": "Sur cette page, nous décrivons qui porte le projet et en est responsable, comment il est financé, quelles parties de nos développements sont protégées, ce que nous voulons rendre librement accessible et comment nous gérons nos propres intérêts.",
+   "es": "En esta página describimos quién sostiene el proyecto y es responsable de él, cómo se financia, qué partes de nuestros desarrollos están protegidas, qué queremos hacer de libre acceso y cómo tratamos nuestros propios intereses."
+  },
+  "auf_dieser_seite": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "uo_inhalt_unabh": {
+   "de": "Wie wir die Unabhängigkeit sichern wollen",
+   "en": "How we aim to safeguard independence",
+   "nl": "Hoe we de onafhankelijkheid willen waarborgen",
+   "fr": "Comment nous voulons garantir l’indépendance",
+   "es": "Cómo queremos garantizar la independencia"
+  },
+  "uo_inhalt_entst": {
+   "de": "Wie OpenMycoNet entstanden ist",
+   "en": "How OpenMycoNet came about",
+   "nl": "Hoe OpenMycoNet is ontstaan",
+   "fr": "Comment OpenMycoNet est né",
+   "es": "Cómo surgió OpenMycoNet"
+  },
+  "uo_ent_marke": {
+   "de": "Entstehung",
+   "en": "Origins",
+   "nl": "Ontstaan",
+   "fr": "Origines",
+   "es": "Origen"
+  },
+  "uo_ent_titel": {
+   "de": "Wie OpenMycoNet entstanden ist und wer es verantwortet",
+   "en": "How OpenMycoNet came about and who is responsible for it",
+   "nl": "Hoe OpenMycoNet is ontstaan en wie ervoor verantwoordelijk is",
+   "fr": "Comment OpenMycoNet est né et qui en est responsable",
+   "es": "Cómo surgió OpenMycoNet y quién es responsable de él"
+  },
+  "uo_ent_1": {
+   "de": "OpenMycoNet wurde von Robert Jank aus Maintal bei Frankfurt initiiert. Er trägt gegenwärtig die Verantwortung für das Projekt, seine Ausrichtung, die Organisation und die veröffentlichten Inhalte.",
+   "en": "OpenMycoNet was initiated by Robert Jank from Maintal near Frankfurt. He is currently responsible for the project, its direction, its organisation and the content it publishes.",
+   "nl": "OpenMycoNet is geïnitieerd door Robert Jank uit Maintal bij Frankfurt. Hij is op dit moment verantwoordelijk voor het project, de koers, de organisatie en de gepubliceerde inhoud.",
+   "fr": "OpenMycoNet a été initié par Robert Jank, de Maintal près de Francfort. Il est actuellement responsable du projet, de son orientation, de son organisation et des contenus publiés.",
+   "es": "OpenMycoNet fue iniciado por Robert Jank, de Maintal, cerca de Fráncfort. Actualmente es el responsable del proyecto, de su orientación, de su organización y de los contenidos publicados."
+  },
+  "uo_ent_2": {
+   "de": "Sein Beitrag liegt vor allem darin, die technischen und organisatorischen Voraussetzungen für die Forschung zu schaffen.",
+   "en": "His contribution lies above all in creating the technical and organisational conditions for the research.",
+   "nl": "Zijn bijdrage bestaat vooral uit het scheppen van de technische en organisatorische voorwaarden voor het onderzoek.",
+   "fr": "Sa contribution consiste avant tout à créer les conditions techniques et organisationnelles de la recherche.",
+   "es": "Su aportación consiste sobre todo en crear las condiciones técnicas y organizativas para la investigación."
+  },
+  "uo_ent_technisch": {
+   "de": "Technisch",
+   "en": "Technical",
+   "nl": "Technisch",
+   "fr": "Sur le plan technique",
+   "es": "En lo técnico"
+  },
+  "uo_ent_3": {
+   "de": "Dazu gehören die Entwicklung des Messsystems BioComm, der Aufbau der Datenplattform und die Vorbereitung der Verfahren, mit denen wir später messen und auswerten wollen.",
+   "en": "This includes developing the BioComm measuring system, building the data platform and preparing the procedures we intend to use later for measurement and analysis.",
+   "nl": "Daartoe behoren de ontwikkeling van het meetsysteem BioComm, de opbouw van het dataplatform en de voorbereiding van de procedures waarmee we later willen meten en analyseren.",
+   "fr": "Cela comprend le développement du système de mesure BioComm, la construction de la plateforme de données et la préparation des procédures avec lesquelles nous voulons ensuite mesurer et analyser.",
+   "es": "Esto incluye el desarrollo del sistema de medición BioComm, la construcción de la plataforma de datos y la preparación de los procedimientos con los que más adelante queremos medir y analizar."
+  },
+  "uo_ent_organisatorisch": {
+   "de": "Organisatorisch",
+   "en": "Organisational",
+   "nl": "Organisatorisch",
+   "fr": "Sur le plan organisationnel",
+   "es": "En lo organizativo"
+  },
+  "uo_ent_4": {
+   "de": "Ebenso wichtig ist es, Menschen mit unterschiedlichen Kenntnissen und Erfahrungen zusammenzubringen, den Austausch mit Forschenden zu suchen, Fragen der Finanzierung und Organisation zu klären und die Entwicklung des Projekts nachvollziehbar zu dokumentieren.",
+   "en": "Just as important is bringing together people with different knowledge and experience, seeking exchange with researchers, settling questions of funding and organisation, and documenting the project’s development in a traceable way.",
+   "nl": "Even belangrijk is het om mensen met verschillende kennis en ervaring samen te brengen, het gesprek met onderzoekers te zoeken, vragen over financiering en organisatie op te lossen en de ontwikkeling van het project navolgbaar te documenteren.",
+   "fr": "Il est tout aussi important de réunir des personnes aux connaissances et expériences diverses, de rechercher l’échange avec des chercheurs, de régler les questions de financement et d’organisation et de documenter de façon traçable l’évolution du projet.",
+   "es": "Igual de importante es reunir a personas con conocimientos y experiencias distintos, buscar el intercambio con investigadores, resolver cuestiones de financiación y organización, y documentar de forma trazable la evolución del proyecto."
+  },
+  "uo_ent_5": {
+   "de": "Wie es zu OpenMycoNet kam und was ihn dabei antreibt, beschreibt der Initiator selbst.",
+   "en": "The initiator describes in his own words how OpenMycoNet came about and what drives him.",
+   "nl": "Hoe OpenMycoNet tot stand kwam en wat hem drijft, beschrijft de initiatiefnemer zelf.",
+   "fr": "Comment OpenMycoNet a vu le jour et ce qui le motive, l’initiateur le raconte lui-même.",
+   "es": "Cómo surgió OpenMycoNet y qué le impulsa lo describe el propio iniciador."
+  },
+  "uo_persoenlich": {
+   "de": "Ein paar persönliche Worte",
+   "en": "A few personal words",
+   "nl": "Een paar persoonlijke woorden",
+   "fr": "Quelques mots personnels",
+   "es": "Unas palabras personales"
+  },
+  "uo_mit_marke": {
+   "de": "Mitwirkung",
+   "en": "Involvement",
+   "nl": "Betrokkenheid",
+   "fr": "Participation",
+   "es": "Participación"
+  },
+  "uo_mit_titel": {
+   "de": "Wer mitwirkt",
+   "en": "Who is involved",
+   "nl": "Wie er meewerkt",
+   "fr": "Qui participe",
+   "es": "Quién participa"
+  },
+  "uo_mit_1": {
+   "de": "OpenMycoNet lebt von Menschen, die ihr Wissen, ihre Erfahrungen und ihre Zeit einbringen.",
+   "en": "OpenMycoNet thrives on people who contribute their knowledge, experience and time.",
+   "nl": "OpenMycoNet bestaat dankzij mensen die hun kennis, ervaring en tijd inbrengen.",
+   "fr": "OpenMycoNet vit grâce aux personnes qui apportent leurs connaissances, leur expérience et leur temps.",
+   "es": "OpenMycoNet vive gracias a las personas que aportan sus conocimientos, su experiencia y su tiempo."
+  },
+  "uo_mit_2": {
+   "de": "Dazu gehören Fachleute, die sich in unseren wissenschaftlichen Themenräumen austauschen, Kooperationspartner, die ihre Kenntnisse und Möglichkeiten einbringen, Unternehmen, die das Projekt finanziell unterstützen, und Menschen, die sich für unsere Forschung interessieren und daran beteiligen möchten.",
+   "en": "They include experts who exchange ideas in our scientific topic rooms, collaboration partners who contribute their knowledge and resources, companies that support the project financially, and people who are interested in our research and would like to take part.",
+   "nl": "Daartoe behoren vakmensen die van gedachten wisselen in onze wetenschappelijke themaruimtes, samenwerkingspartners die hun kennis en mogelijkheden inbrengen, bedrijven die het project financieel steunen en mensen die geïnteresseerd zijn in ons onderzoek en eraan willen deelnemen.",
+   "fr": "Parmi elles : des spécialistes qui échangent dans nos espaces thématiques scientifiques, des partenaires de collaboration qui apportent leurs connaissances et leurs ressources, des entreprises qui soutiennent financièrement le projet et des personnes qui s’intéressent à notre recherche et souhaitent y participer.",
+   "es": "Entre ellas hay especialistas que intercambian ideas en nuestras salas temáticas científicas, socios de colaboración que aportan sus conocimientos y recursos, empresas que apoyan económicamente el proyecto y personas que se interesan por nuestra investigación y quieren participar en ella."
+  },
+  "uo_mit_3": {
+   "de": "Die unterschiedlichen Formen der Beteiligung ergänzen einander. Nicht jeder muss über wissenschaftliche oder technische Kenntnisse verfügen, um einen wertvollen Beitrag leisten zu können.",
+   "en": "The different forms of involvement complement one another. Not everyone needs scientific or technical knowledge to make a valuable contribution.",
+   "nl": "De verschillende vormen van deelname vullen elkaar aan. Niet iedereen hoeft over wetenschappelijke of technische kennis te beschikken om een waardevolle bijdrage te kunnen leveren.",
+   "fr": "Les différentes formes de participation se complètent. Il n’est pas nécessaire d’avoir des connaissances scientifiques ou techniques pour apporter une contribution précieuse.",
+   "es": "Las distintas formas de participación se complementan. No hace falta tener conocimientos científicos o técnicos para hacer una aportación valiosa."
+  },
+  "uo_mit_4": {
+   "de": "Beteiligte stellen wir namentlich nur mit ihrer Zustimmung vor.",
+   "en": "We only name those involved with their consent.",
+   "nl": "Betrokkenen stellen we alleen met hun toestemming bij naam voor.",
+   "fr": "Nous ne présentons nommément les personnes impliquées qu’avec leur accord.",
+   "es": "Solo presentamos por su nombre a las personas implicadas con su consentimiento."
+  },
+  "uo_mit_verweis": {
+   "de": "Wie du dich beteiligen kannst: Mitmachen",
+   "en": "How you can take part: Get involved",
+   "nl": "Hoe je kunt meedoen: Doe mee",
+   "fr": "Comment participer : Participer",
+   "es": "Cómo puedes participar: Participa"
+  },
+  "uo_ki_marke": {
+   "de": "Arbeitsweise",
+   "en": "How we work",
+   "nl": "Werkwijze",
+   "fr": "Méthode de travail",
+   "es": "Forma de trabajar"
+  },
+  "uo_ki_titel": {
+   "de": "Wie wir mit KI arbeiten",
+   "en": "How we work with AI",
+   "nl": "Hoe we met AI werken",
+   "fr": "Comment nous travaillons avec l’IA",
+   "es": "Cómo trabajamos con IA"
+  },
+  "uo_ki_1": {
+   "de": "Wir verstehen die Zusammenarbeit mit künstlicher Intelligenz als einen zeitgemäßen Umgang mit den uns zur Verfügung stehenden technischen Möglichkeiten. Sie ist ein selbstverständlicher Bestandteil unserer Projektarbeit. Dabei nutzen wir ihre Stärken, berücksichtigen ihre Grenzen und übernehmen selbst die Verantwortung für unsere Entscheidungen und die veröffentlichten Inhalte.",
+   "en": "We see working with artificial intelligence as a contemporary way of using the technical possibilities available to us. It is a natural part of our project work. We make use of its strengths, take its limitations into account and take responsibility ourselves for our decisions and the content we publish.",
+   "nl": "We zien de samenwerking met kunstmatige intelligentie als een eigentijdse omgang met de technische mogelijkheden die ons ter beschikking staan. Ze is een vanzelfsprekend onderdeel van ons projectwerk. Daarbij benutten we haar sterke punten, houden we rekening met haar grenzen en nemen we zelf de verantwoordelijkheid voor onze beslissingen en de gepubliceerde inhoud.",
+   "fr": "Nous concevons la collaboration avec l’intelligence artificielle comme une manière actuelle d’utiliser les possibilités techniques dont nous disposons. Elle fait naturellement partie de notre travail de projet. Nous en exploitons les forces, tenons compte de ses limites et assumons nous-mêmes la responsabilité de nos décisions et des contenus publiés.",
+   "es": "Entendemos la colaboración con la inteligencia artificial como una forma actual de aprovechar las posibilidades técnicas a nuestro alcance. Es una parte natural de nuestro trabajo en el proyecto. Aprovechamos sus puntos fuertes, tenemos en cuenta sus límites y asumimos nosotros mismos la responsabilidad de nuestras decisiones y de los contenidos publicados."
+  },
+  "uo_ki_wofuer": {
+   "de": "Wofür wir KI einsetzen",
+   "en": "What we use AI for",
+   "nl": "Waarvoor we AI inzetten",
+   "fr": "À quoi nous servons-nous de l’IA",
+   "es": "Para qué usamos la IA"
+  },
+  "uo_ki_l1": {
+   "de": "Bei der Entwicklung unserer Messtechnik, beispielsweise zur Ausarbeitung und Überprüfung elektronischer Schaltungen.",
+   "en": "In developing our measurement hardware, for example to design and check electronic circuits.",
+   "nl": "Bij de ontwikkeling van onze meettechniek, bijvoorbeeld voor het uitwerken en controleren van elektronische schakelingen.",
+   "fr": "Pour le développement de notre matériel de mesure, par exemple pour concevoir et vérifier des circuits électroniques.",
+   "es": "En el desarrollo de nuestros equipos de medición, por ejemplo para diseñar y revisar circuitos electrónicos."
+  },
+  "uo_ki_l2": {
+   "de": "Bei der Entwicklung der Software für die Messknoten und die Datenplattform.",
+   "en": "In developing the software for the measurement nodes and the data platform.",
+   "nl": "Bij de ontwikkeling van de software voor de meetknooppunten en het dataplatform.",
+   "fr": "Pour le développement des logiciels des nœuds de mesure et de la plateforme de données.",
+   "es": "En el desarrollo del software para los nodos de medición y la plataforma de datos."
+  },
+  "uo_ki_l3": {
+   "de": "Bei der Ausarbeitung wissenschaftlicher Fragestellungen und methodischer Konzepte.",
+   "en": "In working out scientific questions and methodological concepts.",
+   "nl": "Bij het uitwerken van wetenschappelijke vraagstellingen en methodologische concepten.",
+   "fr": "Pour l’élaboration de questions scientifiques et de concepts méthodologiques.",
+   "es": "En la elaboración de preguntas científicas y conceptos metodológicos."
+  },
+  "uo_ki_l4": {
+   "de": "Bei der Recherche und der Auseinandersetzung mit wissenschaftlichen Veröffentlichungen.",
+   "en": "In research and in engaging with scientific publications.",
+   "nl": "Bij het zoeken naar en bestuderen van wetenschappelijke publicaties.",
+   "fr": "Pour la recherche documentaire et l’étude des publications scientifiques.",
+   "es": "En la búsqueda de información y el estudio de publicaciones científicas."
+  },
+  "uo_ki_l5": {
+   "de": "Bei der Entwicklung, Erprobung und Überprüfung von Datenanalyseverfahren (z. B. Datenbionik).",
+   "en": "In developing, testing and checking data analysis methods (e.g. databionics).",
+   "nl": "Bij de ontwikkeling, beproeving en toetsing van data-analysemethoden (bijv. databionica).",
+   "fr": "Pour le développement, l’essai et la vérification de méthodes d’analyse de données (p. ex. la databionique).",
+   "es": "En el desarrollo, la prueba y la verificación de métodos de análisis de datos (p. ej., databiónica)."
+  },
+  "uo_ki_l6": {
+   "de": "Bei der Aufbereitung und Vermittlung unserer Forschungsarbeit, einschließlich der Texte dieser Webseite.",
+   "en": "In preparing and communicating our research work, including the texts on this website.",
+   "nl": "Bij het toegankelijk maken en uitdragen van ons onderzoekswerk, inclusief de teksten op deze website.",
+   "fr": "Pour la mise en forme et la communication de notre travail de recherche, y compris les textes de ce site.",
+   "es": "En la preparación y divulgación de nuestro trabajo de investigación, incluidos los textos de esta web."
+  },
+  "uo_ki_2": {
+   "de": "Wir nutzen auch unterschiedliche KI-Systeme, um Entwürfe, technische Lösungen und mögliche Schlussfolgerungen aus verschiedenen Perspektiven kritisch betrachten zu lassen. Ihre Einschätzungen vergleichen wir miteinander und gehen erkannten Widersprüchen nach.",
+   "en": "We also use different AI systems to have drafts, technical solutions and possible conclusions examined critically from different perspectives. We compare their assessments and follow up on any contradictions we find.",
+   "nl": "We gebruiken ook verschillende AI-systemen om ontwerpen, technische oplossingen en mogelijke conclusies vanuit verschillende invalshoeken kritisch te laten bekijken. Hun beoordelingen vergelijken we met elkaar, en gevonden tegenstrijdigheden zoeken we uit.",
+   "fr": "Nous utilisons aussi différents systèmes d’IA pour faire examiner de manière critique, sous plusieurs angles, des projets, des solutions techniques et des conclusions possibles. Nous comparons leurs appréciations et examinons les contradictions relevées.",
+   "es": "También utilizamos distintos sistemas de IA para que examinen críticamente, desde diferentes perspectivas, borradores, soluciones técnicas y posibles conclusiones. Comparamos sus valoraciones e investigamos las contradicciones que detectamos."
+  },
+  "uo_ki_3": {
+   "de": "Auch der Chat auf unserer Webseite und die automatische Übersetzung von Beiträgen in den wissenschaftlichen Themenräumen nutzen künstliche Intelligenz. Hierfür verwenden wir ein KI-Modell des Anbieters Anthropic.",
+   "en": "The chat on our website and the automatic translation of posts in the scientific topic rooms also use artificial intelligence. For this we use an AI model from the provider Anthropic.",
+   "nl": "Ook de chat op onze website en de automatische vertaling van bijdragen in de wetenschappelijke themaruimtes maken gebruik van kunstmatige intelligentie. Daarvoor gebruiken we een AI-model van de aanbieder Anthropic.",
+   "fr": "Le chat de notre site et la traduction automatique des contributions dans les espaces thématiques scientifiques utilisent eux aussi l’intelligence artificielle. Nous employons pour cela un modèle d’IA du fournisseur Anthropic.",
+   "es": "También el chat de nuestra web y la traducción automática de las aportaciones en las salas temáticas científicas utilizan inteligencia artificial. Para ello usamos un modelo de IA del proveedor Anthropic."
+  },
+  "uo_ki_4": {
+   "de": "Informationen über die damit verbundene Datenverarbeitung findest du in unserer Datenschutzerklärung.",
+   "en": "You can find information on the related data processing in our privacy policy.",
+   "nl": "Informatie over de bijbehorende gegevensverwerking vind je in onze privacyverklaring.",
+   "fr": "Tu trouveras des informations sur le traitement de données correspondant dans notre politique de confidentialité.",
+   "es": "Encontrarás información sobre el tratamiento de datos correspondiente en nuestra política de privacidad."
+  },
+  "uo_ki_grenzen": {
+   "de": "Wo die Grenzen liegen",
+   "en": "Where the limits lie",
+   "nl": "Waar de grenzen liggen",
+   "fr": "Où se situent les limites",
+   "es": "Dónde están los límites"
+  },
+  "uo_ki_g1": {
+   "de": "Künstliche Intelligenz kann sich irren und dabei durchaus überzeugende Antworten liefern.",
+   "en": "Artificial intelligence can be wrong, and still give quite convincing answers.",
+   "nl": "Kunstmatige intelligentie kan zich vergissen en daarbij toch overtuigende antwoorden geven.",
+   "fr": "L’intelligence artificielle peut se tromper tout en fournissant des réponses tout à fait convaincantes.",
+   "es": "La inteligencia artificial puede equivocarse y, aun así, dar respuestas bastante convincentes."
+  },
+  "uo_ki_g2": {
+   "de": "Deshalb gehören die Überprüfung wissenschaftlicher Quellen, die praktische Erprobung technischer Lösungen und die Überprüfung unserer Analyseverfahren zu unserer Arbeitsweise.",
+   "en": "That is why checking scientific sources, testing technical solutions in practice and verifying our analysis methods are part of how we work.",
+   "nl": "Daarom horen het controleren van wetenschappelijke bronnen, het praktisch beproeven van technische oplossingen en het toetsen van onze analysemethoden bij onze werkwijze.",
+   "fr": "C’est pourquoi la vérification des sources scientifiques, la mise à l’épreuve pratique des solutions techniques et le contrôle de nos méthodes d’analyse font partie de notre façon de travailler.",
+   "es": "Por eso, comprobar las fuentes científicas, probar en la práctica las soluciones técnicas y verificar nuestros métodos de análisis forman parte de nuestra forma de trabajar."
+  },
+  "uo_ki_g3": {
+   "de": "Auch wenn mehrere KI-Systeme zu ähnlichen Einschätzungen gelangen, ersetzt das weder eine wissenschaftliche Überprüfung noch die praktische Erprobung.",
+   "en": "Even when several AI systems reach similar assessments, that replaces neither scientific verification nor practical testing.",
+   "nl": "Ook als meerdere AI-systemen tot vergelijkbare beoordelingen komen, vervangt dat noch een wetenschappelijke toetsing, noch het praktisch beproeven.",
+   "fr": "Même lorsque plusieurs systèmes d’IA aboutissent à des appréciations similaires, cela ne remplace ni une vérification scientifique ni une mise à l’épreuve pratique.",
+   "es": "Aunque varios sistemas de IA lleguen a valoraciones similares, eso no sustituye ni una verificación científica ni la prueba práctica."
+  },
+  "uo_ki_g4": {
+   "de": "Die Verantwortung für unsere Entscheidungen, unsere Untersuchungen und die daraus abgeleiteten Schlussfolgerungen bleibt beim Menschen.",
+   "en": "Responsibility for our decisions, our studies and the conclusions drawn from them remains with people.",
+   "nl": "De verantwoordelijkheid voor onze beslissingen, ons onderzoek en de daaruit getrokken conclusies blijft bij de mens.",
+   "fr": "La responsabilité de nos décisions, de nos études et des conclusions qui en découlent reste du ressort des humains.",
+   "es": "La responsabilidad de nuestras decisiones, nuestras investigaciones y las conclusiones que se derivan de ellas sigue estando en manos de las personas."
+  },
+  "uo_org_marke": {
+   "de": "Organisation",
+   "en": "Organisation",
+   "nl": "Organisatie",
+   "fr": "Organisation",
+   "es": "Organización"
+  },
+  "uo_org_titel": {
+   "de": "Organisation und Finanzierung",
+   "en": "Organisation and funding",
+   "nl": "Organisatie en financiering",
+   "fr": "Organisation et financement",
+   "es": "Organización y financiación"
+  },
+  "uo_heute": {
+   "de": "Heute",
+   "en": "Today",
+   "nl": "Nu",
+   "fr": "Aujourd’hui",
+   "es": "Hoy"
+  },
+  "uo_kuenftig": {
+   "de": "Künftig",
+   "en": "In future",
+   "nl": "In de toekomst",
+   "fr": "À l’avenir",
+   "es": "En el futuro"
+  },
+  "uo_org_form_titel": {
+   "de": "Die gegenwärtige Organisationsform",
+   "en": "The current organisational form",
+   "nl": "De huidige organisatievorm",
+   "fr": "La forme d’organisation actuelle",
+   "es": "La forma organizativa actual"
+  },
+  "uo_org_form_1": {
+   "de": "OpenMycoNet wird derzeit als privat getragenes Forschungsprojekt von Robert Jank verantwortet. Eine eigenständige Gesellschaft wurde bisher nicht gegründet.",
+   "en": "OpenMycoNet is currently run as a privately supported research project for which Robert Jank is responsible. No separate legal entity has been founded so far.",
+   "nl": "OpenMycoNet wordt momenteel als particulier gedragen onderzoeksproject verantwoord door Robert Jank. Een zelfstandige rechtspersoon is tot nu toe niet opgericht.",
+   "fr": "OpenMycoNet est actuellement un projet de recherche porté à titre privé, sous la responsabilité de Robert Jank. Aucune société distincte n’a été créée jusqu’à présent.",
+   "es": "OpenMycoNet es actualmente un proyecto de investigación de carácter privado bajo la responsabilidad de Robert Jank. Hasta ahora no se ha constituido ninguna entidad propia."
+  },
+  "uo_org_form_2": {
+   "de": "Die Angaben zum Verantwortlichen findest du in unserem Impressum.",
+   "en": "Details of the person responsible can be found in our legal notice.",
+   "nl": "De gegevens van de verantwoordelijke vind je in ons colofon.",
+   "fr": "Les informations sur le responsable figurent dans nos mentions légales.",
+   "es": "Encontrarás los datos del responsable en nuestro aviso legal."
+  },
+  "uo_fin_titel": {
+   "de": "Wie das Projekt finanziert wird",
+   "en": "How the project is funded",
+   "nl": "Hoe het project wordt gefinancierd",
+   "fr": "Comment le projet est financé",
+   "es": "Cómo se financia el proyecto"
+  },
+  "uo_fin_1": {
+   "de": "OpenMycoNet erhält bislang keine institutionelle Forschungsförderung.",
+   "en": "OpenMycoNet has so far received no institutional research funding.",
+   "nl": "OpenMycoNet ontvangt tot nu toe geen institutionele onderzoeksfinanciering.",
+   "fr": "OpenMycoNet ne bénéficie jusqu’à présent d’aucun financement institutionnel de la recherche.",
+   "es": "Hasta ahora, OpenMycoNet no recibe financiación institucional para la investigación."
+  },
+  "uo_fin_2": {
+   "de": "Die Entwicklung der Messtechnik, der Betrieb der Datenplattform und die laufende Projektarbeit werden aus eigenen Mitteln, freiwilliger finanzieller Unterstützung und den Jahresbeiträgen fördernder Unternehmen finanziert.",
+   "en": "The development of the measurement hardware, the operation of the data platform and the ongoing project work are funded from our own resources, voluntary financial support and the annual contributions of supporting companies.",
+   "nl": "De ontwikkeling van de meettechniek, het beheer van het dataplatform en het lopende projectwerk worden gefinancierd uit eigen middelen, vrijwillige financiële steun en de jaarlijkse bijdragen van steunende bedrijven.",
+   "fr": "Le développement du matériel de mesure, l’exploitation de la plateforme de données et le travail courant du projet sont financés par des fonds propres, des soutiens financiers volontaires et les contributions annuelles d’entreprises partenaires.",
+   "es": "El desarrollo de los equipos de medición, el funcionamiento de la plataforma de datos y el trabajo continuo del proyecto se financian con recursos propios, apoyo económico voluntario y las aportaciones anuales de empresas que nos apoyan."
+  },
+  "uo_fin_3": {
+   "de": "Hinzu kommt die Zeit, die Menschen unentgeltlich in die Entwicklung des Projekts einbringen.",
+   "en": "On top of this comes the time people contribute free of charge to developing the project.",
+   "nl": "Daar komt de tijd bij die mensen onbetaald in de ontwikkeling van het project steken.",
+   "fr": "S’y ajoute le temps que des personnes consacrent bénévolement au développement du projet.",
+   "es": "A ello se suma el tiempo que muchas personas dedican de forma gratuita al desarrollo del proyecto."
+  },
+  "uo_fin_4": {
+   "de": "Wir streben an, künftig jährlich eine Übersicht über unsere Einnahmen und die Verwendung der finanziellen Mittel zu veröffentlichen.",
+   "en": "In future we aim to publish an annual overview of our income and how the funds are used.",
+   "nl": "We streven ernaar in de toekomst jaarlijks een overzicht te publiceren van onze inkomsten en de besteding van de financiële middelen.",
+   "fr": "Nous prévoyons de publier à l’avenir chaque année un aperçu de nos recettes et de l’utilisation des fonds.",
+   "es": "Aspiramos a publicar en el futuro cada año un resumen de nuestros ingresos y del uso de los fondos."
+  },
+  "uo_ziel_titel": {
+   "de": "Was wir anstreben",
+   "en": "What we are aiming for",
+   "nl": "Wat we nastreven",
+   "fr": "Ce que nous visons",
+   "es": "Lo que perseguimos"
+  },
+  "uo_ziel_1": {
+   "de": "Langfristig möchten wir OpenMycoNet in eine gemeinnützige Organisationsform überführen. Wann dieser Schritt sinnvoll und möglich sein wird, hängt von der weiteren Entwicklung des Projekts ab.",
+   "en": "In the long term we would like to transfer OpenMycoNet to a non-profit organisational form. When this step will make sense and be possible depends on how the project develops.",
+   "nl": "Op lange termijn willen we OpenMycoNet onderbrengen in een organisatievorm zonder winstoogmerk. Wanneer die stap zinvol en mogelijk is, hangt af van de verdere ontwikkeling van het project.",
+   "fr": "À long terme, nous souhaitons transformer OpenMycoNet en une structure d’intérêt général à but non lucratif. Le moment où cette étape sera judicieuse et possible dépend de l’évolution du projet.",
+   "es": "A largo plazo queremos transformar OpenMycoNet en una forma organizativa sin ánimo de lucro. Cuándo será oportuno y posible dar ese paso depende de la evolución del proyecto."
+  },
+  "uo_ziel_2": {
+   "de": "Eine steuerlich abzugsfähige Spendenbescheinigung können wir derzeit nicht ausstellen.",
+   "en": "We are currently unable to issue tax-deductible donation receipts.",
+   "nl": "Een fiscaal aftrekbare giftverklaring kunnen we op dit moment niet afgeven.",
+   "fr": "Nous ne pouvons pas délivrer actuellement de reçu fiscal pour dons.",
+   "es": "Actualmente no podemos emitir certificados de donación deducibles fiscalmente."
+  },
+  "uo_r_marke": {
+   "de": "Rechte",
+   "en": "Rights",
+   "nl": "Rechten",
+   "fr": "Droits",
+   "es": "Derechos"
+  },
+  "uo_r_titel": {
+   "de": "Was geschützt ist und was offen ist",
+   "en": "What is protected and what is open",
+   "nl": "Wat beschermd is en wat open is",
+   "fr": "Ce qui est protégé et ce qui est ouvert",
+   "es": "Qué está protegido y qué es abierto"
+  },
+  "uo_gm_titel": {
+   "de": "Geschützte technische Entwicklungen",
+   "en": "Protected technical developments",
+   "nl": "Beschermde technische ontwikkelingen",
+   "fr": "Développements techniques protégés",
+   "es": "Desarrollos técnicos protegidos"
+  },
+  "uo_gm_1": {
+   "de": "Für zwei technische Entwicklungen sind beim Deutschen Patent- und Markenamt Gebrauchsmuster eingetragen.",
+   "en": "Two technical developments are registered as utility models with the German Patent and Trade Mark Office.",
+   "nl": "Voor twee technische ontwikkelingen zijn bij het Duitse Octrooi- en Merkenbureau gebruiksmodellen ingeschreven.",
+   "fr": "Deux développements techniques sont enregistrés comme modèles d’utilité auprès de l’Office allemand des brevets et des marques.",
+   "es": "Dos desarrollos técnicos están registrados como modelos de utilidad en la Oficina Alemana de Patentes y Marcas."
+  },
+  "uo_gm_art": {
+   "de": "Gebrauchsmuster",
+   "en": "Utility model",
+   "nl": "Gebruiksmodel",
+   "fr": "Modèle d’utilité",
+   "es": "Modelo de utilidad"
+  },
+  "uo_gm1_titel": {
+   "de": "System zur wechselseitigen technischen Interaktion mit biologischen Netzwerken",
+   "en": "System for two-way technical interaction with biological networks",
+   "nl": "Systeem voor wederzijdse technische interactie met biologische netwerken",
+   "fr": "Système d’interaction technique réciproque avec des réseaux biologiques",
+   "es": "Sistema de interacción técnica recíproca con redes biológicas"
+  },
+  "uo_gm1_text": {
+   "de": "Ein System, das mithilfe künstlicher Intelligenz eine wechselseitige Interaktion zwischen technischen Systemen und biologischen Netzwerken mit elektrischer Signalaktivität ermöglichen soll. Zu den vorgesehenen Anwendungsbereichen gehören pilzliche Netzwerke.",
+   "en": "A system intended to use artificial intelligence to enable two-way interaction between technical systems and biological networks with electrical signal activity. The intended areas of application include fungal networks.",
+   "nl": "Een systeem dat met behulp van kunstmatige intelligentie wederzijdse interactie mogelijk moet maken tussen technische systemen en biologische netwerken met elektrische signaalactiviteit. Tot de beoogde toepassingsgebieden behoren schimmelnetwerken.",
+   "fr": "Un système destiné à permettre, à l’aide de l’intelligence artificielle, une interaction réciproque entre des systèmes techniques et des réseaux biologiques présentant une activité de signaux électriques. Les réseaux fongiques font partie des domaines d’application prévus.",
+   "es": "Un sistema concebido para permitir, mediante inteligencia artificial, una interacción recíproca entre sistemas técnicos y redes biológicas con actividad de señales eléctricas. Entre los ámbitos de aplicación previstos figuran las redes fúngicas."
+  },
+  "uo_eintragung": {
+   "de": "Eintragung",
+   "en": "Registered",
+   "nl": "Inschrijving",
+   "fr": "Enregistrement",
+   "es": "Registro"
+  },
+  "uo_aktenzeichen": {
+   "de": "Aktenzeichen",
+   "en": "File number",
+   "nl": "Dossiernummer",
+   "fr": "Numéro de dossier",
+   "es": "Número de expediente"
+  },
+  "uo_gm1_datum": {
+   "de": "18. Juni 2026",
+   "en": "18 June 2026",
+   "nl": "18 juni 2026",
+   "fr": "18 juin 2026",
+   "es": "18 de junio de 2026"
+  },
+  "uo_gm2_titel": {
+   "de": "System zur kombinierten elektrischen und optischen Stimulation",
+   "en": "System for combined electrical and optical stimulation",
+   "nl": "Systeem voor gecombineerde elektrische en optische stimulatie",
+   "fr": "Système de stimulation électrique et optique combinée",
+   "es": "Sistema de estimulación eléctrica y óptica combinada"
+  },
+  "uo_gm2_text": {
+   "de": "Ein System zur gezielten elektrischen und optischen Stimulation biologischer Netzwerke und zur Erfassung ihrer elektrischen Signale.",
+   "en": "A system for the targeted electrical and optical stimulation of biological networks and for recording their electrical signals.",
+   "nl": "Een systeem voor gerichte elektrische en optische stimulatie van biologische netwerken en voor het vastleggen van hun elektrische signalen.",
+   "fr": "Un système de stimulation électrique et optique ciblée de réseaux biologiques et d’enregistrement de leurs signaux électriques.",
+   "es": "Un sistema para la estimulación eléctrica y óptica dirigida de redes biológicas y para el registro de sus señales eléctricas."
+  },
+  "uo_gm2_datum": {
+   "de": "1. September 2026",
+   "en": "1 September 2026",
+   "nl": "1 september 2026",
+   "fr": "1er septembre 2026",
+   "es": "1 de septiembre de 2026"
+  },
+  "uo_gm_2": {
+   "de": "Inhaber beider Gebrauchsmuster sind Jan Daubenthaler und Robert Jank.",
+   "en": "Both utility models are held by Jan Daubenthaler and Robert Jank.",
+   "nl": "Houders van beide gebruiksmodellen zijn Jan Daubenthaler en Robert Jank.",
+   "fr": "Les titulaires des deux modèles d’utilité sont Jan Daubenthaler et Robert Jank.",
+   "es": "Los titulares de ambos modelos de utilidad son Jan Daubenthaler y Robert Jank."
+  },
+  "uo_gm_3": {
+   "de": "Die vollständigen Bezeichnungen und Registerangaben sind im öffentlichen Register des Deutschen Patent- und Markenamts einsehbar.",
+   "en": "The full titles and register details can be viewed in the public register of the German Patent and Trade Mark Office.",
+   "nl": "De volledige benamingen en registergegevens zijn in te zien in het openbare register van het Duitse Octrooi- en Merkenbureau.",
+   "fr": "Les intitulés complets et les données d’enregistrement peuvent être consultés dans le registre public de l’Office allemand des brevets et des marques.",
+   "es": "Los títulos completos y los datos registrales pueden consultarse en el registro público de la Oficina Alemana de Patentes y Marcas."
+  },
+  "uo_gm_4": {
+   "de": "Die Eintragung dieser Gebrauchsmuster ist weder ein Nachweis der technischen Funktionsfähigkeit noch eine wissenschaftliche Bestätigung der damit verbundenen Forschungsansätze.",
+   "en": "The registration of these utility models is neither proof of technical functionality nor scientific confirmation of the related research approaches.",
+   "nl": "De inschrijving van deze gebruiksmodellen is noch een bewijs van technische werking, noch een wetenschappelijke bevestiging van de bijbehorende onderzoeksbenaderingen.",
+   "fr": "L’enregistrement de ces modèles d’utilité ne prouve ni le bon fonctionnement technique ni la validité scientifique des approches de recherche qui y sont liées.",
+   "es": "El registro de estos modelos de utilidad no es ni una prueba de su funcionamiento técnico ni una confirmación científica de los enfoques de investigación asociados."
+  },
+  "uo_meth_titel": {
+   "de": "Wissenschaftliche Methoden",
+   "en": "Scientific methods",
+   "nl": "Wetenschappelijke methoden",
+   "fr": "Méthodes scientifiques",
+   "es": "Métodos científicos"
+  },
+  "uo_meth_1": {
+   "de": "Wie wir messen, unsere Beobachtungen überprüfen und die erhobenen Daten auswerten, beschreiben wir auf unserer Webseite und in unserer wissenschaftlichen Dokumentation.",
+   "en": "We describe how we measure, check our observations and analyse the data we collect on our website and in our scientific documentation.",
+   "nl": "Hoe we meten, onze waarnemingen toetsen en de verzamelde data analyseren, beschrijven we op onze website en in onze wetenschappelijke documentatie.",
+   "fr": "Nous décrivons sur notre site et dans notre documentation scientifique comment nous mesurons, vérifions nos observations et analysons les données recueillies.",
+   "es": "En nuestra web y en nuestra documentación científica describimos cómo medimos, comprobamos nuestras observaciones y analizamos los datos recogidos."
+  },
+  "uo_meth_2": {
+   "de": "Unser Ziel ist es, die angewandten Methoden so zu dokumentieren, dass andere Forschende unser Vorgehen nachvollziehen, kritisch beurteilen und eigene Untersuchungen durchführen können.",
+   "en": "Our aim is to document the methods used in such a way that other researchers can follow our approach, assess it critically and carry out studies of their own.",
+   "nl": "Ons doel is de gebruikte methoden zo te documenteren dat andere onderzoekers onze aanpak kunnen volgen, kritisch kunnen beoordelen en eigen onderzoek kunnen doen.",
+   "fr": "Notre objectif est de documenter les méthodes employées de façon à ce que d’autres chercheurs puissent suivre notre démarche, l’évaluer de manière critique et mener leurs propres études.",
+   "es": "Nuestro objetivo es documentar los métodos empleados de forma que otros investigadores puedan seguir nuestro proceder, valorarlo críticamente y realizar sus propios estudios."
+  },
+  "uo_daten_titel": {
+   "de": "Forschungsdaten",
+   "en": "Research data",
+   "nl": "Onderzoeksdata",
+   "fr": "Données de recherche",
+   "es": "Datos de investigación"
+  },
+  "uo_daten_1": {
+   "de": "Die im Rahmen von OpenMycoNet erhobenen Forschungsdaten sollen offen zugänglich sein.",
+   "en": "The research data collected within OpenMycoNet are to be openly accessible.",
+   "nl": "De binnen OpenMycoNet verzamelde onderzoeksdata moeten openlijk toegankelijk zijn.",
+   "fr": "Les données de recherche recueillies dans le cadre d’OpenMycoNet doivent être librement accessibles.",
+   "es": "Los datos de investigación recogidos en el marco de OpenMycoNet deben ser de libre acceso."
+  },
+  "uo_daten_2": {
+   "de": "Dafür streben wir eine Veröffentlichung unter der Lizenz Creative Commons Attribution 4.0 International (CC BY 4.0) an. Sie ermöglicht die Nutzung und Weiterverarbeitung der entsprechend lizenzierten Daten unter Angabe ihrer Herkunft und unter Einhaltung der weiteren Lizenzbedingungen.",
+   "en": "To this end, we aim to publish them under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). It allows the data licensed in this way to be used and processed further, provided their source is credited and the other licence terms are observed.",
+   "nl": "Daarvoor streven we naar publicatie onder de licentie Creative Commons Attribution 4.0 International (CC BY 4.0). Die maakt het gebruik en de verdere verwerking van de zo gelicentieerde data mogelijk, met vermelding van de herkomst en met inachtneming van de overige licentievoorwaarden.",
+   "fr": "Nous visons pour cela une publication sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Elle permet d’utiliser et de retraiter les données ainsi licenciées, à condition d’en citer la source et de respecter les autres conditions de la licence.",
+   "es": "Para ello aspiramos a publicarlos bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0). Permite usar y reelaborar los datos con esa licencia, indicando su procedencia y cumpliendo las demás condiciones de la licencia."
+  },
+  "uo_daten_3": {
+   "de": "Die genauen Bedingungen der Datenbereitstellung legen wir vor Beginn der Messungen fest.",
+   "en": "We will set the exact terms of data provision before measurements begin.",
+   "nl": "De precieze voorwaarden voor het beschikbaar stellen van de data leggen we vóór het begin van de metingen vast.",
+   "fr": "Nous fixerons les conditions précises de mise à disposition des données avant le début des mesures.",
+   "es": "Fijaremos las condiciones exactas de puesta a disposición de los datos antes de que empiecen las mediciones."
+  },
+  "uo_daten_4": {
+   "de": "Der Schutz unserer technischen Entwicklungen ändert nichts an unserem Ziel, die damit gewonnenen Forschungsdaten offen zugänglich zu machen.",
+   "en": "The protection of our technical developments does not change our aim of making the research data obtained with them openly accessible.",
+   "nl": "De bescherming van onze technische ontwikkelingen verandert niets aan ons doel om de daarmee verkregen onderzoeksdata openlijk toegankelijk te maken.",
+   "fr": "La protection de nos développements techniques ne change rien à notre objectif de rendre librement accessibles les données de recherche obtenues grâce à eux.",
+   "es": "La protección de nuestros desarrollos técnicos no cambia nuestro objetivo de hacer de libre acceso los datos de investigación obtenidos con ellos."
+  },
+  "uo_sw_titel": {
+   "de": "Software und Firmware",
+   "en": "Software and firmware",
+   "nl": "Software en firmware",
+   "fr": "Logiciels et micrologiciels",
+   "es": "Software y firmware"
+  },
+  "uo_sw_1": {
+   "de": "Der Quellcode unserer Datenplattform und der Software für die Messknoten ist öffentlich einsehbar.",
+   "en": "The source code of our data platform and of the software for the measurement nodes is publicly viewable.",
+   "nl": "De broncode van ons dataplatform en van de software voor de meetknooppunten is openbaar in te zien.",
+   "fr": "Le code source de notre plateforme de données et du logiciel des nœuds de mesure est consultable publiquement.",
+   "es": "El código fuente de nuestra plataforma de datos y del software de los nodos de medición puede consultarse públicamente."
+  },
+  "uo_sw_2": {
+   "de": "Eine allgemeine Lizenz, die anderen die freie Nutzung und Weiterentwicklung unseres eigenen Quellcodes gestattet, haben wir bislang nicht festgelegt.",
+   "en": "We have not yet set a general licence that permits others to freely use and further develop our own source code.",
+   "nl": "Een algemene licentie die anderen het vrije gebruik en de verdere ontwikkeling van onze eigen broncode toestaat, hebben we tot nu toe niet vastgelegd.",
+   "fr": "Nous n’avons pas encore défini de licence générale autorisant d’autres personnes à utiliser librement et à développer notre propre code source.",
+   "es": "Hasta ahora no hemos establecido una licencia general que permita a otros usar libremente y seguir desarrollando nuestro propio código fuente."
+  },
+  "uo_sw_3": {
+   "de": "Die öffentliche Einsehbarkeit des Quellcodes ist daher nicht mit einer allgemeinen Freigabe seiner Nutzung gleichzusetzen.",
+   "en": "The fact that the source code can be viewed publicly is therefore not the same as a general permission to use it.",
+   "nl": "Dat de broncode openbaar in te zien is, staat daarom niet gelijk aan een algemene vrijgave van het gebruik ervan.",
+   "fr": "Le fait que le code source soit consultable publiquement n’équivaut donc pas à une autorisation générale de l’utiliser.",
+   "es": "Que el código fuente pueda consultarse públicamente no equivale, por tanto, a una autorización general para usarlo."
+  },
+  "uo_sw_4": {
+   "de": "Die zukünftige Lizenzierung unserer Software und Firmware behandeln wir als eigenständige Aufgabe.",
+   "en": "We are treating the future licensing of our software and firmware as a separate task.",
+   "nl": "De toekomstige licentiëring van onze software en firmware behandelen we als een aparte taak.",
+   "fr": "Nous traitons la future licence de nos logiciels et micrologiciels comme une tâche à part entière.",
+   "es": "Tratamos la futura concesión de licencias de nuestro software y firmware como una tarea independiente."
+  },
+  "uo_int_marke": {
+   "de": "Interessen",
+   "en": "Interests",
+   "nl": "Belangen",
+   "fr": "Intérêts",
+   "es": "Intereses"
+  },
+  "uo_int_titel": {
+   "de": "Welche Interessen es gibt",
+   "en": "What interests exist",
+   "nl": "Welke belangen er zijn",
+   "fr": "Quels intérêts existent",
+   "es": "Qué intereses existen"
+  },
+  "uo_int_1": {
+   "de": "Auch wir haben eigene Interessen. Dazu gehört beispielsweise die Möglichkeit, dass aus unseren technischen Entwicklungen später wirtschaftlich nutzbare Anwendungen entstehen. Diese Interessen legen wir offen. Sie dürfen jedoch nicht darüber entscheiden, welche wissenschaftlichen Ergebnisse wir akzeptieren, wie wir sie bewerten oder ob wir sie veröffentlichen.",
+   "en": "We too have interests of our own. One of them is the possibility that our technical developments may later lead to commercially usable applications. We disclose these interests. However, they must not decide which scientific results we accept, how we assess them or whether we publish them.",
+   "nl": "Ook wij hebben eigen belangen. Daartoe behoort bijvoorbeeld de mogelijkheid dat uit onze technische ontwikkelingen later economisch bruikbare toepassingen voortkomen. Deze belangen maken we openbaar. Ze mogen echter niet bepalen welke wetenschappelijke resultaten we aanvaarden, hoe we ze beoordelen of of we ze publiceren.",
+   "fr": "Nous aussi avons nos propres intérêts. Il s’agit par exemple de la possibilité que nos développements techniques débouchent plus tard sur des applications exploitables commercialement. Nous rendons ces intérêts publics. Ils ne doivent toutefois pas décider des résultats scientifiques que nous acceptons, de la manière dont nous les évaluons ni de leur publication.",
+   "es": "También nosotros tenemos intereses propios. Entre ellos está, por ejemplo, la posibilidad de que de nuestros desarrollos técnicos surjan más adelante aplicaciones aprovechables económicamente. Hacemos públicos estos intereses. Sin embargo, no deben decidir qué resultados científicos aceptamos, cómo los valoramos ni si los publicamos."
+  },
+  "uo_int_konkret": {
+   "de": "Konkret bedeutet das:",
+   "en": "In concrete terms, this means:",
+   "nl": "Concreet betekent dat:",
+   "fr": "Concrètement, cela signifie :",
+   "es": "En concreto, esto significa:"
+  },
+  "uo_int_l1": {
+   "de": "Robert Jank, Initiator und gegenwärtig Verantwortlicher von OpenMycoNet, ist Mitinhaber beider Gebrauchsmuster.",
+   "en": "Robert Jank, initiator of OpenMycoNet and currently the person responsible for it, is a co-holder of both utility models.",
+   "nl": "Robert Jank, initiatiefnemer en momenteel verantwoordelijke van OpenMycoNet, is mede-houder van beide gebruiksmodellen.",
+   "fr": "Robert Jank, initiateur et actuel responsable d’OpenMycoNet, est cotitulaire des deux modèles d’utilité.",
+   "es": "Robert Jank, iniciador y actual responsable de OpenMycoNet, es cotitular de ambos modelos de utilidad."
+  },
+  "uo_int_l2": {
+   "de": "Jan Daubenthaler ist ebenfalls Mitinhaber beider Gebrauchsmuster. Das Unternehmen, an dem er beteiligt ist, die GPG-Projekt GmbH, unterstützt OpenMycoNet als Sporist.",
+   "en": "Jan Daubenthaler is also a co-holder of both utility models. The company in which he holds a stake, GPG-Projekt GmbH, supports OpenMycoNet as a Sporist.",
+   "nl": "Jan Daubenthaler is eveneens mede-houder van beide gebruiksmodellen. Het bedrijf waarin hij een belang heeft, GPG-Projekt GmbH, steunt OpenMycoNet als Sporist.",
+   "fr": "Jan Daubenthaler est également cotitulaire des deux modèles d’utilité. L’entreprise dans laquelle il est associé, GPG-Projekt GmbH, soutient OpenMycoNet en tant que Sporist.",
+   "es": "Jan Daubenthaler es también cotitular de ambos modelos de utilidad. La empresa en la que participa, GPG-Projekt GmbH, apoya a OpenMycoNet como Sporist."
+  },
+  "uo_int_l3": {
+   "de": "Für beide Gebrauchsmuster haben die Inhaber gegenüber dem Deutschen Patent- und Markenamt ein unverbindliches Interesse an der Vergabe von Lizenzen erklärt.",
+   "en": "For both utility models, the holders have declared a non-binding interest in granting licences to the German Patent and Trade Mark Office.",
+   "nl": "Voor beide gebruiksmodellen hebben de houders tegenover het Duitse Octrooi- en Merkenbureau een vrijblijvende interesse in het verlenen van licenties verklaard.",
+   "fr": "Pour les deux modèles d’utilité, les titulaires ont déclaré auprès de l’Office allemand des brevets et des marques un intérêt non contraignant à concéder des licences.",
+   "es": "Para ambos modelos de utilidad, los titulares han declarado ante la Oficina Alemana de Patentes y Marcas un interés no vinculante en conceder licencias."
+  },
+  "uo_int_2": {
+   "de": "Sollte es zu einer wirtschaftlichen Nutzung der geschützten technischen Entwicklungen kommen, streben wir eine klare organisatorische und wirtschaftliche Trennung dieser Tätigkeiten von der wissenschaftlichen Arbeit von OpenMycoNet an.",
+   "en": "Should the protected technical developments be used commercially, we will seek a clear organisational and financial separation of these activities from the scientific work of OpenMycoNet.",
+   "nl": "Mocht het tot economisch gebruik van de beschermde technische ontwikkelingen komen, dan streven we naar een duidelijke organisatorische en financiële scheiding van die activiteiten en het wetenschappelijke werk van OpenMycoNet.",
+   "fr": "Si les développements techniques protégés devaient faire l’objet d’une exploitation commerciale, nous viserions une séparation organisationnelle et financière claire entre ces activités et le travail scientifique d’OpenMycoNet.",
+   "es": "Si se llegara a un aprovechamiento económico de los desarrollos técnicos protegidos, buscaríamos una separación organizativa y económica clara entre esas actividades y el trabajo científico de OpenMycoNet."
+  },
+  "uo_int_3": {
+   "de": "Wirtschaftliche Interessen sind nichts Ungewöhnliches. Wichtig ist jedoch, dass diejenigen, die unsere Arbeit und unsere späteren Forschungsergebnisse beurteilen möchten, diese Interessen kennen.",
+   "en": "Economic interests are nothing unusual. What matters, however, is that those who want to assess our work and our future research results know about these interests.",
+   "nl": "Economische belangen zijn niets ongewoons. Belangrijk is wel dat wie ons werk en onze latere onderzoeksresultaten wil beoordelen, deze belangen kent.",
+   "fr": "Les intérêts économiques n’ont rien d’inhabituel. Il importe toutefois que celles et ceux qui souhaitent évaluer notre travail et nos futurs résultats de recherche en aient connaissance.",
+   "es": "Los intereses económicos no tienen nada de extraño. Lo importante es que quienes quieran valorar nuestro trabajo y nuestros futuros resultados de investigación los conozcan."
+  },
+  "uo_int_4": {
+   "de": "Auch Ergebnisse, die gegen die Eignung unserer eigenen technischen Entwicklungen sprechen, müssen ebenso veröffentlicht werden können wie solche, die deren Eignung bestätigen.",
+   "en": "Results that speak against the suitability of our own technical developments must be just as publishable as those that confirm it.",
+   "nl": "Ook resultaten die tegen de geschiktheid van onze eigen technische ontwikkelingen pleiten, moeten net zo goed gepubliceerd kunnen worden als resultaten die die geschiktheid bevestigen.",
+   "fr": "Les résultats qui remettent en cause la pertinence de nos propres développements techniques doivent pouvoir être publiés au même titre que ceux qui la confirment.",
+   "es": "Los resultados que hablen en contra de la idoneidad de nuestros propios desarrollos técnicos deben poder publicarse igual que los que la confirman."
+  },
+  "uo_u_marke": {
+   "de": "Unabhängigkeit",
+   "en": "Independence",
+   "nl": "Onafhankelijkheid",
+   "fr": "Indépendance",
+   "es": "Independencia"
+  },
+  "uo_u_titel": {
+   "de": "Wie wir die Unabhängigkeit unserer Forschung sichern wollen",
+   "en": "How we aim to safeguard the independence of our research",
+   "nl": "Hoe we de onafhankelijkheid van ons onderzoek willen waarborgen",
+   "fr": "Comment nous voulons garantir l’indépendance de notre recherche",
+   "es": "Cómo queremos garantizar la independencia de nuestra investigación"
+  },
+  "uo_u_1": {
+   "de": "Unabhängigkeit lässt sich nicht allein durch eine Erklärung herstellen. Sie muss sich in unserer Arbeitsweise zeigen.",
+   "en": "Independence cannot be established by a declaration alone. It has to show in the way we work.",
+   "nl": "Onafhankelijkheid ontstaat niet alleen door een verklaring. Ze moet blijken uit onze werkwijze.",
+   "fr": "L’indépendance ne se décrète pas. Elle doit se manifester dans notre façon de travailler.",
+   "es": "La independencia no se consigue solo con una declaración. Tiene que verse en nuestra forma de trabajar."
+  },
+  "uo_u_2": {
+   "de": "Dazu gehören für uns insbesondere folgende Grundsätze.",
+   "en": "For us, this includes in particular the following principles.",
+   "nl": "Daartoe horen voor ons in het bijzonder de volgende uitgangspunten.",
+   "fr": "Cela passe notamment, pour nous, par les principes suivants.",
+   "es": "Para nosotros incluye en particular los siguientes principios."
+  },
+  "uo_u_p1_titel": {
+   "de": "Prüfkriterien vorher festlegen",
+   "en": "Set test criteria in advance",
+   "nl": "Toetscriteria vooraf vastleggen",
+   "fr": "Fixer les critères d’évaluation à l’avance",
+   "es": "Fijar de antemano los criterios de evaluación"
+  },
+  "uo_u_p1_1": {
+   "de": "Bevor wir eine gezielte Untersuchung durchführen, legen wir fest, wie wir die gewonnenen Daten beurteilen wollen und welche Ergebnisse für oder gegen eine mögliche Erklärung sprechen würden.",
+   "en": "Before we carry out a targeted study, we define how we intend to assess the data obtained and which results would speak for or against a possible explanation.",
+   "nl": "Voordat we een gericht onderzoek uitvoeren, leggen we vast hoe we de verkregen data willen beoordelen en welke resultaten voor of tegen een mogelijke verklaring zouden pleiten.",
+   "fr": "Avant de mener une étude ciblée, nous définissons comment nous évaluerons les données obtenues et quels résultats plaideraient pour ou contre une explication possible.",
+   "es": "Antes de realizar un estudio dirigido, establecemos cómo vamos a valorar los datos obtenidos y qué resultados hablarían a favor o en contra de una posible explicación."
+  },
+  "uo_u_p1_2": {
+   "de": "Bei explorativen Untersuchungen unterscheiden wir zwischen der Entdeckung möglicher Zusammenhänge und ihrer anschließenden Überprüfung anhand möglichst unabhängiger Daten.",
+   "en": "In exploratory studies we distinguish between discovering possible relationships and then testing them on data that are as independent as possible.",
+   "nl": "Bij verkennend onderzoek maken we onderscheid tussen het ontdekken van mogelijke verbanden en het daaropvolgende toetsen ervan aan zo onafhankelijk mogelijke data.",
+   "fr": "Dans les études exploratoires, nous distinguons la découverte de relations possibles de leur vérification ultérieure sur des données aussi indépendantes que possible.",
+   "es": "En los estudios exploratorios distinguimos entre el descubrimiento de posibles relaciones y su posterior comprobación con datos lo más independientes posible."
+  },
+  "uo_u_p2_titel": {
+   "de": "Nachvollziehbare Methoden",
+   "en": "Traceable methods",
+   "nl": "Navolgbare methoden",
+   "fr": "Des méthodes traçables",
+   "es": "Métodos trazables"
+  },
+  "uo_u_p2_1": {
+   "de": "Wir dokumentieren unsere Messverfahren, die Bedingungen der Messungen und die Verarbeitung der erhobenen Daten.",
+   "en": "We document our measurement procedures, the conditions of the measurements and how the collected data are processed.",
+   "nl": "We documenteren onze meetprocedures, de omstandigheden van de metingen en de verwerking van de verzamelde data.",
+   "fr": "Nous documentons nos procédures de mesure, les conditions des mesures et le traitement des données recueillies.",
+   "es": "Documentamos nuestros procedimientos de medición, las condiciones de las mediciones y el tratamiento de los datos recogidos."
+  },
+  "uo_u_p2_2": {
+   "de": "Andere sollen nachvollziehen können, wie unsere Ergebnisse entstanden sind.",
+   "en": "Others should be able to follow how our results came about.",
+   "nl": "Anderen moeten kunnen nagaan hoe onze resultaten tot stand zijn gekomen.",
+   "fr": "D’autres doivent pouvoir comprendre comment nos résultats ont été obtenus.",
+   "es": "Otros deben poder entender cómo se obtuvieron nuestros resultados."
+  },
+  "uo_u_p3_titel": {
+   "de": "Offene Forschungsdaten",
+   "en": "Open research data",
+   "nl": "Open onderzoeksdata",
+   "fr": "Des données de recherche ouvertes",
+   "es": "Datos de investigación abiertos"
+  },
+  "uo_u_p3_1": {
+   "de": "Die erhobenen Messdaten sollen zusammen mit den für ihre Einordnung erforderlichen Informationen auch anderen Forschenden für eigene Untersuchungen zur Verfügung stehen.",
+   "en": "The measurement data collected, together with the information needed to interpret them, are to be available to other researchers for their own studies.",
+   "nl": "De verzamelde meetdata moeten, samen met de informatie die nodig is om ze te duiden, ook voor andere onderzoekers beschikbaar zijn voor eigen onderzoek.",
+   "fr": "Les données de mesure recueillies, accompagnées des informations nécessaires à leur interprétation, doivent être mises à la disposition d’autres chercheurs pour leurs propres études.",
+   "es": "Los datos de medición recogidos, junto con la información necesaria para interpretarlos, deben estar a disposición de otros investigadores para sus propios estudios."
+  },
+  "uo_u_p4_titel": {
+   "de": "Auch negative Ergebnisse veröffentlichen",
+   "en": "Publish negative results too",
+   "nl": "Ook negatieve resultaten publiceren",
+   "fr": "Publier aussi les résultats négatifs",
+   "es": "Publicar también los resultados negativos"
+  },
+  "uo_u_p4_1": {
+   "de": "Ergebnisse, die unseren Erwartungen widersprechen, keine belastbaren Zusammenhänge erkennen lassen oder die Grenzen unserer technischen Entwicklungen und Analyseverfahren aufzeigen, gehören ebenso zu unserer Forschungsarbeit wie bestätigende Ergebnisse.",
+   "en": "Results that contradict our expectations, show no robust relationships or reveal the limits of our technical developments and analysis methods are as much a part of our research as confirming results.",
+   "nl": "Resultaten die onze verwachtingen tegenspreken, geen betrouwbare verbanden laten zien of de grenzen van onze technische ontwikkelingen en analysemethoden blootleggen, horen net zo goed bij ons onderzoekswerk als bevestigende resultaten.",
+   "fr": "Les résultats qui contredisent nos attentes, ne révèlent aucune relation solide ou montrent les limites de nos développements techniques et de nos méthodes d’analyse font partie de notre travail de recherche au même titre que les résultats qui confirment nos hypothèses.",
+   "es": "Los resultados que contradicen nuestras expectativas, no muestran relaciones sólidas o ponen de manifiesto los límites de nuestros desarrollos técnicos y métodos de análisis forman parte de nuestro trabajo de investigación tanto como los resultados que confirman."
+  },
+  "uo_u_p4_2": {
+   "de": "Erste Beispiele dafür finden sich bereits in unseren methodischen Vorarbeiten.",
+   "en": "First examples of this can already be found in our methodological groundwork.",
+   "nl": "Eerste voorbeelden daarvan zijn al te vinden in ons methodologisch voorwerk.",
+   "fr": "On en trouve déjà de premiers exemples dans nos travaux méthodologiques préparatoires.",
+   "es": "Ya pueden encontrarse los primeros ejemplos en nuestro trabajo metodológico previo."
+  },
+  "uo_u_p5_titel": {
+   "de": "Unabhängige fachliche Prüfung",
+   "en": "Independent expert review",
+   "nl": "Onafhankelijke deskundige toetsing",
+   "fr": "Un examen indépendant par des spécialistes",
+   "es": "Revisión independiente por especialistas"
+  },
+  "uo_u_p5_1": {
+   "de": "Wir suchen bereits während der Entwicklung des Projekts den Austausch mit Fachleuten.",
+   "en": "We are already seeking exchange with experts while the project is being developed.",
+   "nl": "We zoeken al tijdens de ontwikkeling van het project het gesprek met vakmensen.",
+   "fr": "Nous recherchons dès la phase de développement du projet l’échange avec des spécialistes.",
+   "es": "Ya durante el desarrollo del proyecto buscamos el intercambio con especialistas."
+  },
+  "uo_u_p5_2": {
+   "de": "Darüber hinaus wollen wir unsere Methoden, Messdaten und wissenschaftlichen Schlussfolgerungen auch unabhängigen Fachleuten außerhalb des Projekts zur kritischen Prüfung vorlegen.",
+   "en": "In addition, we intend to submit our methods, measurement data and scientific conclusions to independent experts outside the project for critical review.",
+   "nl": "Daarnaast willen we onze methoden, meetdata en wetenschappelijke conclusies ook aan onafhankelijke deskundigen buiten het project ter kritische toetsing voorleggen.",
+   "fr": "Nous voulons en outre soumettre nos méthodes, nos données de mesure et nos conclusions scientifiques à l’examen critique de spécialistes indépendants extérieurs au projet.",
+   "es": "Además, queremos someter nuestros métodos, datos de medición y conclusiones científicas a la revisión crítica de especialistas independientes ajenos al proyecto."
+  },
+  "stand_marke": {
+   "de": "Wo wir heute stehen",
+   "en": "Where we stand today",
+   "nl": "Waar we vandaag staan",
+   "fr": "Où nous en sommes aujourd’hui",
+   "es": "Dónde estamos hoy"
+  },
+  "uo_u_3": {
+   "de": "Viele dieser Maßnahmen befinden sich noch im Aufbau. Eigene biologische Forschungsergebnisse aus Feldmessungen und deren unabhängige wissenschaftliche Überprüfung stehen bislang aus.",
+   "en": "Many of these measures are still being set up. Biological research results of our own from field measurements, and their independent scientific review, are still pending.",
+   "nl": "Veel van deze maatregelen zijn nog in opbouw. Eigen biologische onderzoeksresultaten uit veldmetingen en de onafhankelijke wetenschappelijke toetsing daarvan ontbreken nog.",
+   "fr": "Nombre de ces mesures sont encore en cours de mise en place. Les résultats biologiques propres issus de mesures de terrain et leur examen scientifique indépendant restent à venir.",
+   "es": "Muchas de estas medidas aún están en construcción. Todavía faltan resultados biológicos propios procedentes de mediciones de campo y su revisión científica independiente."
+  },
+  "uo_u_4": {
+   "de": "Ob wir unseren eigenen Ansprüchen gerecht werden, wird sich an unserer Arbeit zeigen.",
+   "en": "Whether we live up to our own standards will show in our work.",
+   "nl": "Of we aan onze eigen maatstaven voldoen, zal uit ons werk blijken.",
+   "fr": "C’est à notre travail que l’on verra si nous sommes à la hauteur de nos propres exigences.",
+   "es": "Si estamos a la altura de nuestras propias exigencias se verá en nuestro trabajo."
+  },
+  "uo_verweis_forschen": {
+   "de": "Wie wir forschen",
+   "en": "How we do research",
+   "nl": "Hoe we onderzoek doen",
+   "fr": "Notre façon de chercher",
+   "es": "Cómo investigamos"
+  },
+  "uo_verweis_stehen": {
+   "de": "Wo wir stehen",
+   "en": "Where we stand",
+   "nl": "Waar we staan",
+   "fr": "Où nous en sommes",
+   "es": "Dónde estamos"
+  },
+  "uo_sb_marke": {
+   "de": "Auf einen Blick",
+   "en": "At a glance",
+   "nl": "In één oogopslag",
+   "fr": "En bref",
+   "es": "De un vistazo"
+  },
+  "uo_sb_titel": {
+   "de": "OpenMycoNet auf einen Blick",
+   "en": "OpenMycoNet at a glance",
+   "nl": "OpenMycoNet in één oogopslag",
+   "fr": "OpenMycoNet en bref",
+   "es": "OpenMycoNet de un vistazo"
+  },
+  "uo_sb_1": {
+   "de": "Unser Projektsteckbrief fasst die wesentlichen Informationen über OpenMycoNet zusammen: unsere Motivation, die Forschungsfragen, unser methodisches Vorgehen, den aktuellen Entwicklungsstand und die verantwortlichen Ansprechpartner.",
+   "en": "Our project profile summarises the key information about OpenMycoNet: our motivation, the research questions, our methodological approach, the current state of development and the people responsible to contact.",
+   "nl": "Ons projectprofiel vat de belangrijkste informatie over OpenMycoNet samen: onze motivatie, de onderzoeksvragen, onze methodologische aanpak, de huidige stand van de ontwikkeling en de verantwoordelijke contactpersonen.",
+   "fr": "Notre fiche de projet résume les informations essentielles sur OpenMycoNet : notre motivation, les questions de recherche, notre démarche méthodologique, l’état actuel du développement et les interlocuteurs responsables.",
+   "es": "Nuestra ficha del proyecto resume la información esencial sobre OpenMycoNet: nuestra motivación, las preguntas de investigación, nuestro enfoque metodológico, el estado actual del desarrollo y las personas responsables de contacto."
+  },
+  "uo_sb_de": {
+   "de": "Projektsteckbrief – Deutsch (PDF)",
+   "en": "Project profile – German (PDF)",
+   "nl": "Projectprofiel – Duits (PDF)",
+   "fr": "Fiche de projet – allemand (PDF)",
+   "es": "Ficha del proyecto – alemán (PDF)"
+  },
+  "uo_sb_en": {
+   "de": "Projektsteckbrief – Englisch (PDF)",
+   "en": "Project profile – English (PDF)",
+   "nl": "Projectprofiel – Engels (PDF)",
+   "fr": "Fiche de projet – anglais (PDF)",
+   "es": "Ficha del proyecto – inglés (PDF)"
+  },
+  "uo_weiter_titel": {
+   "de": "Mitmachen",
+   "en": "Get involved",
+   "nl": "Doe mee",
+   "fr": "Participer",
+   "es": "Participa"
+  },
+  "uo_weiter_text": {
+   "de": "Wege, dich an OpenMycoNet zu beteiligen",
+   "en": "Ways to take part in OpenMycoNet",
+   "nl": "Manieren om aan OpenMycoNet mee te doen",
+   "fr": "Les façons de participer à OpenMycoNet",
+   "es": "Formas de participar en OpenMycoNet"
+  },
+  "kontakt": {
+   "de": "Kontakt",
+   "en": "Contact",
+   "nl": "Contact",
+   "fr": "Contact",
+   "es": "Contacto"
+  },
+  "medien": {
+   "de": "Medien",
+   "en": "Media",
+   "nl": "Media",
+   "fr": "Médias",
+   "es": "Medios"
+  },
+  "impressum": {
+   "de": "Impressum",
+   "en": "Legal notice",
+   "nl": "Colofon",
+   "fr": "Mentions légales",
+   "es": "Aviso legal"
+  },
+  "datenschutz": {
+   "de": "Datenschutz",
+   "en": "Privacy",
+   "nl": "Privacy",
+   "fr": "Confidentialité",
+   "es": "Privacidad"
+  },
+  "uo_zur_startseite": {
+   "de": "Zurück zur Startseite",
+   "en": "Back to the home page",
+   "nl": "Terug naar de startpagina",
+   "fr": "Retour à l’accueil",
+   "es": "Volver a la página de inicio"
+  },
+  "v_01": {
+   "de": "<a href=\"#entstehung\">Wie OpenMycoNet entstanden ist</a>",
+   "en": "<a href=\"#entstehung\">How OpenMycoNet came about</a>",
+   "nl": "<a href=\"#entstehung\">Hoe OpenMycoNet is ontstaan</a>",
+   "fr": "<a href=\"#entstehung\">Comment OpenMycoNet est né</a>",
+   "es": "<a href=\"#entstehung\">Cómo surgió OpenMycoNet</a>"
+  },
+  "v_02": {
+   "de": "<a href=\"#mitwirken\">Wer mitwirkt</a>",
+   "en": "<a href=\"#mitwirken\">Who is involved</a>",
+   "nl": "<a href=\"#mitwirken\">Wie er meewerkt</a>",
+   "fr": "<a href=\"#mitwirken\">Qui participe</a>",
+   "es": "<a href=\"#mitwirken\">Quién participa</a>"
+  },
+  "v_03": {
+   "de": "<a href=\"#ki\">Wie wir mit KI arbeiten</a>",
+   "en": "<a href=\"#ki\">How we work with AI</a>",
+   "nl": "<a href=\"#ki\">Hoe we met AI werken</a>",
+   "fr": "<a href=\"#ki\">Comment nous travaillons avec l’IA</a>",
+   "es": "<a href=\"#ki\">Cómo trabajamos con IA</a>"
+  },
+  "v_04": {
+   "de": "<a href=\"#organisation\">Organisation und Finanzierung</a>",
+   "en": "<a href=\"#organisation\">Organisation and funding</a>",
+   "nl": "<a href=\"#organisation\">Organisatie en financiering</a>",
+   "fr": "<a href=\"#organisation\">Organisation et financement</a>",
+   "es": "<a href=\"#organisation\">Organización y financiación</a>"
+  },
+  "v_05": {
+   "de": "<a href=\"#rechte\">Was geschützt ist und was offen ist</a>",
+   "en": "<a href=\"#rechte\">What is protected and what is open</a>",
+   "nl": "<a href=\"#rechte\">Wat beschermd is en wat open is</a>",
+   "fr": "<a href=\"#rechte\">Ce qui est protégé et ce qui est ouvert</a>",
+   "es": "<a href=\"#rechte\">Qué está protegido y qué es abierto</a>"
+  },
+  "v_06": {
+   "de": "<a href=\"#interessen\">Welche Interessen es gibt</a>",
+   "en": "<a href=\"#interessen\">What interests exist</a>",
+   "nl": "<a href=\"#interessen\">Welke belangen er zijn</a>",
+   "fr": "<a href=\"#interessen\">Quels intérêts existent</a>",
+   "es": "<a href=\"#interessen\">Qué intereses existen</a>"
+  },
+  "v_07": {
+   "de": "<a href=\"#unabhaengigkeit\">Wie wir die Unabhängigkeit sichern wollen</a>",
+   "en": "<a href=\"#unabhaengigkeit\">How we aim to safeguard independence</a>",
+   "nl": "<a href=\"#unabhaengigkeit\">Hoe we de onafhankelijkheid willen waarborgen</a>",
+   "fr": "<a href=\"#unabhaengigkeit\">Comment nous voulons garantir l’indépendance</a>",
+   "es": "<a href=\"#unabhaengigkeit\">Cómo queremos garantizar la independencia</a>"
+  },
+  "v_08": {
+   "de": "<a href=\"#steckbrief\">OpenMycoNet auf einen Blick</a>",
+   "en": "<a href=\"#steckbrief\">OpenMycoNet at a glance</a>",
+   "nl": "<a href=\"#steckbrief\">OpenMycoNet in één oogopslag</a>",
+   "fr": "<a href=\"#steckbrief\">OpenMycoNet en bref</a>",
+   "es": "<a href=\"#steckbrief\">OpenMycoNet de un vistazo</a>"
+  },
+  "v_09": {
+   "de": "<a href=\"/ueber-den-initiator\">Ein paar persönliche Worte</a>",
+   "en": "<a href=\"/ueber-den-initiator\">A few personal words</a>",
+   "nl": "<a href=\"/ueber-den-initiator\">Een paar persoonlijke woorden</a>",
+   "fr": "<a href=\"/ueber-den-initiator\">Quelques mots personnels</a>",
+   "es": "<a href=\"/ueber-den-initiator\">Unas palabras personales</a>"
+  },
+  "v_10": {
+   "de": "<a href=\"/mitmachen\">Wie du dich beteiligen kannst: Mitmachen</a>",
+   "en": "<a href=\"/mitmachen\">How you can take part: Get involved</a>",
+   "nl": "<a href=\"/mitmachen\">Hoe je kunt meedoen: Doe mee</a>",
+   "fr": "<a href=\"/mitmachen\">Comment participer : Participer</a>",
+   "es": "<a href=\"/mitmachen\">Cómo puedes participar: Participa</a>"
+  },
+  "v_11": {
+   "de": "Informationen über die damit verbundene Datenverarbeitung findest du in unserer <a href=\"/datenschutz.html\">Datenschutzerklärung</a>.",
+   "en": "You can find information on the related data processing in our <a href=\"/datenschutz.html\">privacy policy</a>.",
+   "nl": "Informatie over de bijbehorende gegevensverwerking vind je in onze <a href=\"/datenschutz.html\">privacyverklaring</a>.",
+   "fr": "Tu trouveras des informations sur le traitement de données correspondant dans notre <a href=\"/datenschutz.html\">politique de confidentialité</a>.",
+   "es": "Encontrarás información sobre el tratamiento de datos correspondiente en nuestra <a href=\"/datenschutz.html\">política de privacidad</a>."
+  },
+  "v_12": {
+   "de": "Die Angaben zum Verantwortlichen findest du in unserem <a href=\"/impressum.html\">Impressum</a>.",
+   "en": "Details of the person responsible can be found in our <a href=\"/impressum.html\">legal notice</a>.",
+   "nl": "De gegevens van de verantwoordelijke vind je in ons <a href=\"/impressum.html\">colofon</a>.",
+   "fr": "Les informations sur le responsable figurent dans nos <a href=\"/impressum.html\">mentions légales</a>.",
+   "es": "Encontrarás los datos del responsable en nuestro <a href=\"/impressum.html\">aviso legal</a>."
+  },
+  "v_13": {
+   "de": "Die vollständigen Bezeichnungen und Registerangaben sind im öffentlichen <a href=\"https://register.dpma.de/\">Register des Deutschen Patent- und Markenamts</a> einsehbar.",
+   "en": "The full titles and register details can be viewed in the public <a href=\"https://register.dpma.de/\">register of the German Patent and Trade Mark Office</a>.",
+   "nl": "De volledige benamingen en registergegevens zijn in te zien in het openbare <a href=\"https://register.dpma.de/\">register van het Duitse Octrooi- en Merkenbureau</a>.",
+   "fr": "Les intitulés complets et les données d’enregistrement peuvent être consultés dans le <a href=\"https://register.dpma.de/\">registre public de l’Office allemand des brevets et des marques</a>.",
+   "es": "Los títulos completos y los datos registrales pueden consultarse en el <a href=\"https://register.dpma.de/\">registro público de la Oficina Alemana de Patentes y Marcas</a>."
+  },
+  "v_14": {
+   "de": "<a href=\"/wie-wir-forschen\">Wie wir forschen</a> <a href=\"/wo-wir-stehen\">Wo wir stehen</a>",
+   "en": "<a href=\"/wie-wir-forschen\">How we do research</a> <a href=\"/wo-wir-stehen\">Where we stand</a>",
+   "nl": "<a href=\"/wie-wir-forschen\">Hoe we onderzoek doen</a> <a href=\"/wo-wir-stehen\">Waar we staan</a>",
+   "fr": "<a href=\"/wie-wir-forschen\">Notre façon de chercher</a> <a href=\"/wo-wir-stehen\">Où nous en sommes</a>",
+   "es": "<a href=\"/wie-wir-forschen\">Cómo investigamos</a> <a href=\"/wo-wir-stehen\">Dónde estamos</a>"
+  },
+  "v_15": {
+   "de": "<a href=\"/OpenMycoNet_Projektsteckbrief_DE.pdf\">Projektsteckbrief – Deutsch (PDF)</a> <a href=\"/OpenMycoNet_Projektsteckbrief_EN.pdf\">Projektsteckbrief – Englisch (PDF)</a>",
+   "en": "<a href=\"/OpenMycoNet_Projektsteckbrief_DE.pdf\">Project profile – German (PDF)</a> <a href=\"/OpenMycoNet_Projektsteckbrief_EN.pdf\">Project profile – English (PDF)</a>",
+   "nl": "<a href=\"/OpenMycoNet_Projektsteckbrief_DE.pdf\">Projectprofiel – Duits (PDF)</a> <a href=\"/OpenMycoNet_Projektsteckbrief_EN.pdf\">Projectprofiel – Engels (PDF)</a>",
+   "fr": "<a href=\"/OpenMycoNet_Projektsteckbrief_DE.pdf\">Fiche de projet – allemand (PDF)</a> <a href=\"/OpenMycoNet_Projektsteckbrief_EN.pdf\">Fiche de projet – anglais (PDF)</a>",
+   "es": "<a href=\"/OpenMycoNet_Projektsteckbrief_DE.pdf\">Ficha del proyecto – alemán (PDF)</a> <a href=\"/OpenMycoNet_Projektsteckbrief_EN.pdf\">Ficha del proyecto – inglés (PDF)</a>"
+  },
+  "v_16": {
+   "de": "<a href=\"/kontakt\">Kontakt</a> &nbsp;·&nbsp; <a href=\"/medien.html\">Medien</a> &nbsp;·&nbsp; <a href=\"/impressum.html\">Impressum</a> &nbsp;·&nbsp; <a href=\"/datenschutz.html\">Datenschutz</a> &nbsp;·&nbsp; <a href=\"/\">Zurück zur Startseite</a>",
+   "en": "<a href=\"/kontakt\">Contact</a> &nbsp;·&nbsp; <a href=\"/medien.html\">Media</a> &nbsp;·&nbsp; <a href=\"/impressum.html\">Legal notice</a> &nbsp;·&nbsp; <a href=\"/datenschutz.html\">Privacy</a> &nbsp;·&nbsp; <a href=\"/\">Back to the home page</a>",
+   "nl": "<a href=\"/kontakt\">Contact</a> &nbsp;·&nbsp; <a href=\"/medien.html\">Media</a> &nbsp;·&nbsp; <a href=\"/impressum.html\">Colofon</a> &nbsp;·&nbsp; <a href=\"/datenschutz.html\">Privacy</a> &nbsp;·&nbsp; <a href=\"/\">Terug naar de startpagina</a>",
+   "fr": "<a href=\"/kontakt\">Contact</a> &nbsp;·&nbsp; <a href=\"/medien.html\">Médias</a> &nbsp;·&nbsp; <a href=\"/impressum.html\">Mentions légales</a> &nbsp;·&nbsp; <a href=\"/datenschutz.html\">Confidentialité</a> &nbsp;·&nbsp; <a href=\"/\">Retour à l’accueil</a>",
+   "es": "<a href=\"/kontakt\">Contacto</a> &nbsp;·&nbsp; <a href=\"/medien.html\">Medios</a> &nbsp;·&nbsp; <a href=\"/impressum.html\">Aviso legal</a> &nbsp;·&nbsp; <a href=\"/datenschutz.html\">Privacidad</a> &nbsp;·&nbsp; <a href=\"/\">Volver a la página de inicio</a>"
+  },
+  "v_17": {
+   "de": "methodischen Vorarbeiten",
+   "en": "methodological groundwork",
+   "nl": "methodologisch voorwerk",
+   "fr": "travaux méthodologiques préparatoires",
+   "es": "trabajo metodológico previo"
+  },
+  "v_18": {
+   "de": "Registereintrag im DPMAregister",
+   "en": "Register entry in DPMAregister",
+   "nl": "Registerinschrijving in DPMAregister",
+   "fr": "Inscription au registre DPMAregister",
+   "es": "Inscripción en DPMAregister"
+  },
+  "uo_u_p4_2_html": {
+   "de": "Erste Beispiele dafür finden sich bereits in unseren <a href=\"/wo-wir-stehen#auswertung\">methodischen Vorarbeiten</a>.",
+   "en": "First examples of this can already be found in our <a href=\"/wo-wir-stehen#auswertung\">methodological groundwork</a>.",
+   "nl": "Eerste voorbeelden daarvan zijn al te vinden in ons <a href=\"/wo-wir-stehen#auswertung\">methodologisch voorwerk</a>.",
+   "fr": "On en trouve déjà de premiers exemples dans nos <a href=\"/wo-wir-stehen#auswertung\">travaux méthodologiques préparatoires</a>.",
+   "es": "Ya pueden encontrarse los primeros ejemplos en nuestro <a href=\"/wo-wir-stehen#auswertung\">trabajo metodológico previo</a>."
+  }
+ }
+}

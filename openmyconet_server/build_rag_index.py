@@ -8,7 +8,9 @@ Methodik, Mykorrhiza-Wissensseiten, Quellennachweise, Leihgeraet, Medien ...)
 immer weiter veraltet.
 
 Dieses Skript erzeugt `rag_chunks.json` aus den echten Textquellen:
-  * app/static/translations.json  -- thematisch zu Chunks gebuendelt
+  * omn/daten/seiten/*.json  -- die neuen Seiten (Neuordnung 11/2026), je Seite in Abschnitte geteilt
+  * app/static/translations.json  -- noch gueltige Themen, thematisch gebuendelt
+  * omn/daten/quellen.json, forschungsfragen.json, projektstand.json
   * News-Tabelle (falls DB erreichbar)  -- je Meldung ein eigener Chunk
 
 rag_chatbot.py laedt `rag_chunks.json` beim Import; fehlt die Datei, faellt
@@ -23,7 +25,7 @@ lassen, damit die News mitgezogen werden).
 import json
 import os
 
-from omn.wissensbasis import GROUPS, MAX_CHARS, SPRACHEN as LANGS, chunks, clean
+from omn.wissensbasis import MAX_CHARS, SPRACHEN as LANGS, chunks, clean
 
 BASE = os.path.dirname(__file__)
 TRANSLATIONS_PATH = os.path.join(BASE, "app", "static", "translations.json")
@@ -80,8 +82,8 @@ def build_from_news(start_id):
 def main():
     print("Baue RAG-Wissensbasis ...")
     chunks = build_from_translations()
-    print(f"  {len(chunks)} Chunks aus translations.json "
-          f"({len(GROUPS)} Themen x {len(LANGS)} Sprachen, leere weggelassen)")
+    print(f"  {len(chunks)} Chunks aus den Seitentexten (omn/daten/seiten/), translations.json "
+          f"und dem Quellenverzeichnis ({len(LANGS)} Sprachen)")
 
     news_chunks = build_from_news(chunks[-1]["id"] if chunks else 0)
     if news_chunks:

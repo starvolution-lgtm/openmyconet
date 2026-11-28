@@ -1,0 +1,929 @@
+{
+ "_hinweis": "Seite „Leben im Boden“: Textfassung Robby 25.11.2026 (Deutsch maßgeblich), übersetzt am 25.11.2026 abends. Absätze in Lesereihenfolge; Quellenziffern setzt die Vorlage (vorschau_server.QUELLEN_LIB). Schlüssel werden beim Einbau als lib_<schluessel> in translations.json übernommen. Präzisierungen Lutz (ein Pilz) und Qiu (ein Feldversuch) von Robby am 25.11. abends freigegeben. Bildnachweise getrennt vom Bildtext (Zeile direkt unter dem Bild, 25.11. abends).",
+ "texte": {
+  "titel": {
+   "de": "Leben im Boden",
+   "en": "Life in the soil",
+   "nl": "Leven in de bodem",
+   "fr": "La vie dans le sol",
+   "es": "Vida en el suelo"
+  },
+  "marke": {
+   "de": "Verstehen · Erkenntnisweg, Schritt 1",
+   "en": "Understand · Path of discovery, step 1",
+   "nl": "Begrijpen · Kennispad, stap 1",
+   "fr": "Comprendre · Chemin de connaissance, étape 1",
+   "es": "Entender · Camino del conocimiento, paso 1"
+  },
+  "lead1": {
+   "de": "Wenn wir durch einen Wald gehen oder in unserem Garten arbeiten, nehmen wir meist nur wahr, was über der Erde geschieht. Dabei verbirgt sich unmittelbar unter unseren Füßen eine vielfältige Lebenswelt.",
+   "en": "When we walk through a forest or work in our garden, we usually only notice what happens above ground. Yet right beneath our feet lies a diverse living world.",
+   "nl": "Als we door een bos lopen of in onze tuin werken, zien we meestal alleen wat er boven de grond gebeurt. Toch gaat er vlak onder onze voeten een veelzijdige leefwereld schuil.",
+   "fr": "Lorsque nous marchons en forêt ou travaillons au jardin, nous ne percevons généralement que ce qui se passe au-dessus du sol. Pourtant, juste sous nos pieds, se cache un monde vivant d’une grande diversité.",
+   "es": "Cuando caminamos por un bosque o trabajamos en el jardín, solemos percibir solo lo que ocurre sobre la tierra. Sin embargo, justo bajo nuestros pies se esconde un mundo vivo muy diverso."
+  },
+  "lead2": {
+   "de": "Pilze sind ein wichtiger Teil dieser Welt. Sie zersetzen organisches Material, gehen Partnerschaften mit Pflanzen ein und beeinflussen zahlreiche Vorgänge im Boden.",
+   "en": "Fungi are an important part of this world. They break down organic material, form partnerships with plants and influence many processes in the soil.",
+   "nl": "Schimmels zijn een belangrijk deel van deze wereld. Ze breken organisch materiaal af, gaan partnerschappen aan met planten en beïnvloeden talrijke processen in de bodem.",
+   "fr": "Les champignons sont une part importante de ce monde. Ils décomposent la matière organique, forment des partenariats avec les plantes et influencent de nombreux processus dans le sol.",
+   "es": "Los hongos son una parte importante de este mundo. Descomponen la materia orgánica, establecen asociaciones con las plantas e influyen en numerosos procesos del suelo."
+  },
+  "einladung": {
+   "de": "Schauen wir einmal genauer hin.",
+   "en": "Let’s take a closer look.",
+   "nl": "Laten we eens beter kijken.",
+   "fr": "Regardons de plus près.",
+   "es": "Echemos un vistazo más de cerca."
+  },
+  "bild_hero": {
+   "de": "KI-generierte Illustration",
+   "en": "AI-generated illustration",
+   "nl": "Door AI gegenereerde illustratie",
+   "fr": "Illustration générée par IA",
+   "es": "Ilustración generada por IA"
+  },
+  "auf_dieser_seite": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "pilz_marke": {
+   "de": "Grundlagen",
+   "en": "Basics",
+   "nl": "Basis",
+   "fr": "Notions de base",
+   "es": "Fundamentos"
+  },
+  "pilz_titel": {
+   "de": "Was ein Pilz eigentlich ist",
+   "en": "What a fungus actually is",
+   "nl": "Wat een schimmel eigenlijk is",
+   "fr": "Ce qu’est vraiment un champignon",
+   "es": "Qué es realmente un hongo"
+  },
+  "pilz_1": {
+   "de": "Wenn wir von Pilzen sprechen, denken wir meist an Steinpilze, Pfifferlinge oder Fliegenpilze. Doch was wir im Wald finden, ist nur der Fruchtkörper des Pilzes, vergleichbar mit dem Apfel an einem Baum. Er dient der Bildung und Verbreitung von Sporen. Der größte Teil vieler dieser Pilze lebt verborgen im Boden, im Laub oder im Holz: das Myzel.",
+   "en": "When we talk about fungi, we usually think of ceps, chanterelles or fly agarics. But what we find in the forest is only the fruiting body of the fungus, comparable to the apple on a tree. It serves to produce and disperse spores. The largest part of many of these fungi lives hidden in the soil, in leaf litter or in wood: the mycelium.",
+   "nl": "Als we het over paddenstoelen hebben, denken we meestal aan eekhoorntjesbrood, cantharellen of vliegenzwammen. Maar wat we in het bos vinden, is alleen het vruchtlichaam van de schimmel, te vergelijken met de appel aan een boom. Het dient voor de vorming en verspreiding van sporen. Het grootste deel van veel van deze schimmels leeft verborgen in de bodem, in het strooisel of in hout: het mycelium.",
+   "fr": "Quand nous parlons de champignons, nous pensons généralement aux cèpes, aux girolles ou aux amanites tue-mouches. Mais ce que nous trouvons en forêt n’est que le sporophore du champignon, comparable à la pomme sur un arbre. Il sert à former et à disperser les spores. La plus grande partie de beaucoup de ces champignons vit cachée dans le sol, dans la litière ou dans le bois : le mycélium.",
+   "es": "Cuando hablamos de hongos, solemos pensar en boletos, rebozuelos o amanitas matamoscas. Pero lo que encontramos en el bosque es solo el cuerpo fructífero del hongo, comparable a la manzana de un árbol. Sirve para formar y dispersar esporas. La mayor parte de muchos de estos hongos vive oculta en el suelo, en la hojarasca o en la madera: el micelio."
+  },
+  "pilz_2": {
+   "de": "Das Myzel besteht aus Hyphen, feinen Pilzfäden, die meist nur wenige Tausendstel Millimeter dick und damit deutlich dünner als ein menschliches Haar sind. Hyphen wachsen an ihren Spitzen, verzweigen sich und können miteinander verschmelzen. So entsteht ein Geflecht, das sich ständig verändert. Wo es ausreichend Nahrung und günstige Lebensbedingungen findet, kann es dichter werden, während andere Teile absterben.",
+   "en": "The mycelium consists of hyphae, fine fungal threads that are usually only a few thousandths of a millimetre thick and thus much thinner than a human hair. Hyphae grow at their tips, branch and can fuse with one another. This creates a network that is constantly changing. Where it finds enough food and favourable living conditions, it can become denser, while other parts die off.",
+   "nl": "Het mycelium bestaat uit hyfen, fijne schimmeldraden die meestal maar enkele duizendsten van een millimeter dik zijn en daarmee veel dunner dan een mensenhaar. Hyfen groeien aan hun toppen, vertakken zich en kunnen met elkaar versmelten. Zo ontstaat een netwerk dat voortdurend verandert. Waar het voldoende voedsel en gunstige leefomstandigheden vindt, kan het dichter worden, terwijl andere delen afsterven.",
+   "fr": "Le mycélium est constitué d’hyphes, de fins filaments fongiques qui ne mesurent généralement que quelques millièmes de millimètre d’épaisseur et sont donc bien plus fins qu’un cheveu humain. Les hyphes croissent par leur extrémité, se ramifient et peuvent fusionner entre elles. Il se forme ainsi un réseau en constante évolution. Là où il trouve suffisamment de nourriture et des conditions favorables, il peut se densifier, tandis que d’autres parties dépérissent.",
+   "es": "El micelio está formado por hifas, finos filamentos fúngicos que suelen medir solo unas milésimas de milímetro de grosor y son, por tanto, mucho más finos que un cabello humano. Las hifas crecen por sus extremos, se ramifican y pueden fusionarse entre sí. Así surge una red que cambia constantemente. Donde encuentra suficiente alimento y condiciones favorables, puede volverse más densa, mientras otras partes mueren."
+  },
+  "pilz_3": {
+   "de": "Pilze sind weder Pflanzen noch Tiere, sondern bilden ein eigenes Reich der Lebewesen. Sie betreiben keine Photosynthese, sondern nehmen organische Nährstoffe aus ihrer Umgebung auf. Manche zersetzen totes Holz und Laub, andere leben auf Kosten anderer Organismen, und viele gehen eine Partnerschaft mit Pflanzen ein.",
+   "en": "Fungi are neither plants nor animals but form a kingdom of living things of their own. They do not photosynthesise but take up organic nutrients from their surroundings. Some decompose dead wood and leaves, others live at the expense of other organisms, and many enter into a partnership with plants.",
+   "nl": "Schimmels zijn geen planten en geen dieren, maar vormen een eigen rijk van levende wezens. Ze doen niet aan fotosynthese, maar nemen organische voedingsstoffen op uit hun omgeving. Sommige breken dood hout en bladeren af, andere leven ten koste van andere organismen, en veel gaan een partnerschap aan met planten.",
+   "fr": "Les champignons ne sont ni des plantes ni des animaux : ils forment un règne du vivant à part entière. Ils ne pratiquent pas la photosynthèse, mais absorbent des nutriments organiques dans leur environnement. Certains décomposent le bois mort et les feuilles, d’autres vivent aux dépens d’autres organismes, et beaucoup s’associent à des plantes.",
+   "es": "Los hongos no son ni plantas ni animales, sino que forman un reino propio de seres vivos. No realizan la fotosíntesis, sino que absorben nutrientes orgánicos de su entorno. Algunos descomponen madera muerta y hojas, otros viven a costa de otros organismos y muchos se asocian con plantas."
+  },
+  "bild_myzel": {
+   "de": "Myzel zwischen Laub und Erde.",
+   "en": "Mycelium between leaves and soil.",
+   "nl": "Mycelium tussen bladeren en aarde.",
+   "fr": "Mycélium entre feuilles et terre.",
+   "es": "Micelio entre hojas y tierra."
+  },
+  "partner_marke": {
+   "de": "Mykorrhiza",
+   "en": "Mycorrhiza",
+   "nl": "Mycorrhiza",
+   "fr": "Mycorhize",
+   "es": "Micorriza"
+  },
+  "partner_titel": {
+   "de": "Eine uralte Partnerschaft",
+   "en": "An ancient partnership",
+   "nl": "Een eeuwenoud partnerschap",
+   "fr": "Un partenariat très ancien",
+   "es": "Una asociación antiquísima"
+  },
+  "partner_1": {
+   "de": "Mykorrhiza bedeutet wörtlich „Pilzwurzel“. Gemeint ist eine enge Lebensgemeinschaft zwischen Pilzen und den Wurzeln von Pflanzen.",
+   "en": "Mycorrhiza literally means “fungus root”. It refers to a close partnership between fungi and the roots of plants.",
+   "nl": "Mycorrhiza betekent letterlijk „schimmelwortel”. Bedoeld wordt een nauwe levensgemeenschap tussen schimmels en de wortels van planten.",
+   "fr": "Mycorhize signifie littéralement « racine-champignon ». Il s’agit d’une association étroite entre des champignons et les racines des plantes.",
+   "es": "Micorriza significa literalmente «raíz-hongo». Se refiere a una estrecha asociación entre hongos y las raíces de las plantas."
+  },
+  "partner_2": {
+   "de": "Die Pilzfäden reichen weit über die Wurzeln hinaus. Sie gelangen selbst in feinste Bodenporen, die für Pflanzenwurzeln nicht erreichbar sind, und nehmen dort Wasser und Nährstoffe auf, insbesondere Phosphorverbindungen, aber auch Stickstoffverbindungen. Einen Teil davon geben sie an die Pflanze weiter.",
+   "en": "The fungal threads extend far beyond the roots. They reach even the finest soil pores, which plant roots cannot access, and take up water and nutrients there, especially phosphorus compounds but also nitrogen compounds. They pass some of these on to the plant.",
+   "nl": "De schimmeldraden reiken ver voorbij de wortels. Ze dringen zelfs door in de fijnste bodemporiën, die voor plantenwortels onbereikbaar zijn, en nemen daar water en voedingsstoffen op, vooral fosforverbindingen, maar ook stikstofverbindingen. Een deel daarvan geven ze door aan de plant.",
+   "fr": "Les filaments fongiques s’étendent bien au-delà des racines. Ils pénètrent jusque dans les plus fins pores du sol, inaccessibles aux racines, et y absorbent de l’eau et des nutriments, en particulier des composés phosphorés, mais aussi azotés. Ils en transmettent une partie à la plante.",
+   "es": "Los filamentos fúngicos se extienden mucho más allá de las raíces. Llegan incluso a los poros más finos del suelo, inaccesibles para las raíces, y allí absorben agua y nutrientes, sobre todo compuestos de fósforo, pero también de nitrógeno. Una parte la transfieren a la planta."
+  },
+  "partner_3": {
+   "de": "Im Gegenzug erhalten die Pilze Kohlenstoffverbindungen, welche die Pflanze mithilfe der Photosynthese bildet. Dazu gehören Zucker und bei der arbuskulären Mykorrhiza auch bestimmte Fettsäuren, auf deren Bereitstellung durch die Pflanze diese Pilze angewiesen sind.",
+   "en": "In return, the fungi receive carbon compounds that the plant produces through photosynthesis. These include sugars and, in arbuscular mycorrhiza, also certain fatty acids, which these fungi depend on the plant to provide.",
+   "nl": "In ruil daarvoor krijgen de schimmels koolstofverbindingen die de plant met behulp van fotosynthese aanmaakt. Daartoe behoren suikers en bij de arbusculaire mycorrhiza ook bepaalde vetzuren, waarvoor deze schimmels afhankelijk zijn van de plant.",
+   "fr": "En échange, les champignons reçoivent des composés carbonés que la plante fabrique grâce à la photosynthèse. Il s’agit de sucres et, dans le cas des mycorhizes arbusculaires, aussi de certains acides gras que ces champignons ne peuvent obtenir que de la plante.",
+   "es": "A cambio, los hongos reciben compuestos de carbono que la planta produce mediante la fotosíntesis. Entre ellos hay azúcares y, en la micorriza arbuscular, también determinados ácidos grasos, para los que estos hongos dependen de la planta."
+  },
+  "partner_4": {
+   "de": "Diese Partnerschaft reicht weit in die Entwicklungsgeschichte des Lebens an Land zurück. Fossilien früher Landpflanzen weisen Mykorrhizastrukturen auf, die rund 400 Millionen Jahre alt sind.",
+   "en": "This partnership reaches far back into the evolutionary history of life on land. Fossils of early land plants show mycorrhizal structures that are around 400 million years old.",
+   "nl": "Dit partnerschap gaat ver terug in de evolutiegeschiedenis van het leven op het land. Fossielen van vroege landplanten vertonen mycorrhizastructuren die zo’n 400 miljoen jaar oud zijn.",
+   "fr": "Ce partenariat remonte loin dans l’histoire évolutive de la vie terrestre. Des fossiles de plantes terrestres primitives présentent des structures mycorhiziennes vieilles d’environ 400 millions d’années.",
+   "es": "Esta asociación se remonta muy atrás en la historia evolutiva de la vida en tierra firme. Fósiles de las primeras plantas terrestres muestran estructuras de micorriza de unos 400 millones de años."
+  },
+  "partner_5": {
+   "de": "Heute gehen etwa 70 Prozent aller Gefäßpflanzenarten eine Partnerschaft mit arbuskulären Mykorrhizapilzen ein.{q} Insgesamt bildet die große Mehrheit der Landpflanzen eine der verschiedenen Formen der Mykorrhiza.",
+   "en": "Today, about 70 percent of all vascular plant species form a partnership with arbuscular mycorrhizal fungi.{q} Overall, the great majority of land plants form one of the various types of mycorrhiza.",
+   "nl": "Tegenwoordig gaat ongeveer 70 procent van alle soorten vaatplanten een partnerschap aan met arbusculaire mycorrhizaschimmels.{q} In totaal vormt de grote meerderheid van de landplanten een van de verschillende vormen van mycorrhiza.",
+   "fr": "Aujourd’hui, environ 70 pour cent de toutes les espèces de plantes vasculaires s’associent à des champignons mycorhiziens arbusculaires.{q} Au total, la grande majorité des plantes terrestres forme l’un des différents types de mycorhizes.",
+   "es": "Hoy, alrededor del 70 por ciento de todas las especies de plantas vasculares se asocia con hongos micorrícicos arbusculares.{q} En conjunto, la gran mayoría de las plantas terrestres forma alguno de los distintos tipos de micorriza."
+  },
+  "formen_titel": {
+   "de": "Zwei Arten des Zusammenlebens",
+   "en": "Two ways of living together",
+   "nl": "Twee vormen van samenleven",
+   "fr": "Deux façons de vivre ensemble",
+   "es": "Dos formas de convivencia"
+  },
+  "formen_1": {
+   "de": "Zwei besonders bedeutsame Formen dieser Partnerschaft unterscheiden sich darin, wie eng die Pilzfäden mit den Zellen der Pflanzenwurzel verbunden sind.",
+   "en": "Two particularly important forms of this partnership differ in how closely the fungal threads are connected with the cells of the plant root.",
+   "nl": "Twee bijzonder belangrijke vormen van dit partnerschap verschillen in hoe nauw de schimmeldraden met de cellen van de plantenwortel verbonden zijn.",
+   "fr": "Deux formes particulièrement importantes de ce partenariat se distinguent par l’intimité du lien entre les filaments fongiques et les cellules de la racine.",
+   "es": "Dos formas especialmente importantes de esta asociación se diferencian en lo estrechamente que los filamentos fúngicos están unidos a las células de la raíz."
+  },
+  "am_titel": {
+   "de": "Arbuskuläre Mykorrhiza",
+   "en": "Arbuscular mycorrhiza",
+   "nl": "Arbusculaire mycorrhiza",
+   "fr": "Mycorhize arbusculaire",
+   "es": "Micorriza arbuscular"
+  },
+  "am_1": {
+   "de": "Bei der arbuskulären Mykorrhiza wachsen die Pilzfäden in die Wurzel hinein und bilden in einzelnen Zellen der Wurzelrinde fein verzweigte, bäumchenartige Strukturen, die sogenannten Arbuskel. Der Name leitet sich vom lateinischen Wort arbuscula ab, das „Bäumchen“ bedeutet.",
+   "en": "In arbuscular mycorrhiza, the fungal threads grow into the root and form finely branched, tree-like structures in individual cells of the root cortex, the so-called arbuscules. The name comes from the Latin word arbuscula, meaning “little tree”.",
+   "nl": "Bij de arbusculaire mycorrhiza groeien de schimmeldraden de wortel in en vormen ze in afzonderlijke cellen van de wortelschors fijn vertakte, boompjesachtige structuren, de zogenaamde arbuscules. De naam komt van het Latijnse woord arbuscula, dat „boompje” betekent.",
+   "fr": "Dans la mycorhize arbusculaire, les filaments fongiques pénètrent dans la racine et forment, dans certaines cellules du cortex racinaire, des structures finement ramifiées en forme de petits arbres : les arbuscules. Le nom vient du latin arbuscula, qui signifie « petit arbre ».",
+   "es": "En la micorriza arbuscular, los filamentos fúngicos penetran en la raíz y forman en determinadas células de la corteza radical estructuras finamente ramificadas con forma de arbolito, los llamados arbúsculos. El nombre procede de la palabra latina arbuscula, que significa «arbolito»."
+  },
+  "am_2": {
+   "de": "Obwohl sich diese Strukturen innerhalb der Wurzelzelle befinden, kommen sie nicht unmittelbar mit deren Zellplasma in Berührung. Die Membran der Pflanzenzelle umhüllt das Arbuskel vollständig. Über die dadurch entstehende große Kontaktfläche findet der Stoffaustausch zwischen Pilz und Pflanze statt.",
+   "en": "Although these structures lie inside the root cell, they do not come into direct contact with its cytoplasm. The membrane of the plant cell completely envelops the arbuscule. The exchange of substances between fungus and plant takes place across the large contact surface this creates.",
+   "nl": "Hoewel deze structuren zich binnen de wortelcel bevinden, komen ze niet rechtstreeks in contact met het celplasma. Het membraan van de plantencel omhult de arbuscule volledig. Via het grote contactoppervlak dat zo ontstaat, vindt de uitwisseling van stoffen tussen schimmel en plant plaats.",
+   "fr": "Bien que ces structures se trouvent à l’intérieur de la cellule racinaire, elles n’entrent pas directement en contact avec son cytoplasme. La membrane de la cellule végétale enveloppe entièrement l’arbuscule. Les échanges entre le champignon et la plante se font à travers la grande surface de contact ainsi créée.",
+   "es": "Aunque estas estructuras se encuentran dentro de la célula de la raíz, no entran en contacto directo con su citoplasma. La membrana de la célula vegetal envuelve por completo el arbúsculo. El intercambio de sustancias entre hongo y planta tiene lugar a través de la gran superficie de contacto que así se crea."
+  },
+  "am_3": {
+   "de": "Diese Form der Mykorrhiza ist typisch für die meisten Kräuter und Gräser sowie für viele Nutzpflanzen, beispielsweise Weizen, Mais und Tomaten.",
+   "en": "This form of mycorrhiza is typical of most herbs and grasses and of many crops, for example wheat, maize and tomatoes.",
+   "nl": "Deze vorm van mycorrhiza is typisch voor de meeste kruiden en grassen en voor veel landbouwgewassen, bijvoorbeeld tarwe, maïs en tomaten.",
+   "fr": "Cette forme de mycorhize est typique de la plupart des plantes herbacées et des graminées, ainsi que de nombreuses plantes cultivées, par exemple le blé, le maïs et la tomate.",
+   "es": "Esta forma de micorriza es típica de la mayoría de las hierbas y gramíneas y de muchos cultivos, por ejemplo el trigo, el maíz y el tomate."
+  },
+  "ekto_titel": {
+   "de": "Ektomykorrhiza",
+   "en": "Ectomycorrhiza",
+   "nl": "Ectomycorrhiza",
+   "fr": "Ectomycorhize",
+   "es": "Ectomicorriza"
+  },
+  "ekto_1": {
+   "de": "Bei der Ektomykorrhiza bleiben die Pilzfäden außerhalb der Pflanzenzellen. Sie umgeben die feinen Wurzelspitzen mit einem dichten Mantel und wachsen zwischen die äußeren Zellen der Wurzel hinein.",
+   "en": "In ectomycorrhiza, the fungal threads remain outside the plant cells. They surround the fine root tips with a dense mantle and grow in between the outer cells of the root.",
+   "nl": "Bij de ectomycorrhiza blijven de schimmeldraden buiten de plantencellen. Ze omgeven de fijne worteltoppen met een dichte mantel en groeien tussen de buitenste cellen van de wortel in.",
+   "fr": "Dans l’ectomycorhize, les filaments fongiques restent à l’extérieur des cellules végétales. Ils entourent les fines extrémités des racines d’un manteau dense et s’insinuent entre les cellules externes de la racine.",
+   "es": "En la ectomicorriza, los filamentos fúngicos permanecen fuera de las células vegetales. Rodean las finas puntas de las raíces con un manto denso y crecen entre las células externas de la raíz."
+  },
+  "ekto_2": {
+   "de": "Dieses Geflecht zwischen den Zellen wird als Hartigsches Netz bezeichnet, benannt nach dem Forstbotaniker Theodor Hartig, der es im 19. Jahrhundert beschrieb.",
+   "en": "This network between the cells is called the Hartig net, named after the forest botanist Theodor Hartig, who described it in the 19th century.",
+   "nl": "Dit netwerk tussen de cellen wordt het Hartignet genoemd, naar de bosbotanicus Theodor Hartig, die het in de 19e eeuw beschreef.",
+   "fr": "Ce réseau entre les cellules est appelé réseau de Hartig, du nom du botaniste forestier Theodor Hartig, qui l’a décrit au XIXe siècle.",
+   "es": "Esta red entre las células se denomina red de Hartig, en honor al botánico forestal Theodor Hartig, que la describió en el siglo XIX."
+  },
+  "ekto_3": {
+   "de": "Ektomykorrhiza findet man vor allem bei Waldbäumen wie Kiefern, Fichten, Buchen und Eichen. Viele bekannte Waldpilze, darunter Steinpilze, Pfifferlinge und Fliegenpilze, gehören zu den Pilzarten, die solche Partnerschaften eingehen.",
+   "en": "Ectomycorrhiza is found mainly in forest trees such as pines, spruces, beeches and oaks. Many well-known forest fungi, including ceps, chanterelles and fly agarics, are among the species that form such partnerships.",
+   "nl": "Ectomycorrhiza komt vooral voor bij bosbomen zoals dennen, sparren, beuken en eiken. Veel bekende bospaddenstoelen, waaronder eekhoorntjesbrood, cantharellen en vliegenzwammen, behoren tot de soorten die zulke partnerschappen aangaan.",
+   "fr": "On trouve l’ectomycorhize surtout chez les arbres forestiers comme les pins, les épicéas, les hêtres et les chênes. De nombreux champignons forestiers bien connus, dont les cèpes, les girolles et les amanites tue-mouches, font partie des espèces qui forment de tels partenariats.",
+   "es": "La ectomicorriza se encuentra sobre todo en árboles forestales como pinos, abetos rojos, hayas y robles. Muchos hongos forestales conocidos, entre ellos boletos, rebozuelos y amanitas matamoscas, pertenecen a las especies que forman este tipo de asociaciones."
+  },
+  "formen_weitere": {
+   "de": "Daneben gibt es weitere Formen der Mykorrhiza, beispielsweise bei Orchideen und Heidekrautgewächsen.",
+   "en": "There are also other forms of mycorrhiza, for example in orchids and heathers.",
+   "nl": "Daarnaast zijn er nog andere vormen van mycorrhiza, bijvoorbeeld bij orchideeën en heideachtigen.",
+   "fr": "Il existe en outre d’autres formes de mycorhizes, par exemple chez les orchidées et les éricacées.",
+   "es": "Además, existen otras formas de micorriza, por ejemplo en las orquídeas y las ericáceas."
+  },
+  "bild_schema": {
+   "de": "Zwei Formen der Mykorrhiza im Vergleich. Links: Ein Arbuskel innerhalb einer Wurzelrindenzelle, umhüllt von der Membran der Pflanze. Rechts: Eine Wurzel im Querschnitt mit Pilzmantel und Hartigschem Netz zwischen den äußeren Wurzelzellen. Schematische Darstellung, nicht maßstäblich.",
+   "en": "Two forms of mycorrhiza compared. Left: an arbuscule inside a root cortex cell, enveloped by the plant membrane. Right: a root in cross-section with fungal mantle and Hartig net between the outer root cells. Schematic, not to scale.",
+   "nl": "Twee vormen van mycorrhiza vergeleken. Links: een arbuscule in een cel van de wortelschors, omhuld door het membraan van de plant. Rechts: een wortel in dwarsdoorsnede met schimmelmantel en Hartignet tussen de buitenste wortelcellen. Schematische weergave, niet op schaal.",
+   "fr": "Deux formes de mycorhizes comparées. À gauche : un arbuscule dans une cellule du cortex racinaire, enveloppé par la membrane de la plante. À droite : une racine en coupe transversale, avec manteau fongique et réseau de Hartig entre les cellules externes. Représentation schématique, pas à l’échelle.",
+   "es": "Comparación de dos formas de micorriza. Izquierda: un arbúsculo dentro de una célula de la corteza radical, envuelto por la membrana de la planta. Derecha: una raíz en sección transversal con manto fúngico y red de Hartig entre las células externas. Representación esquemática, no a escala."
+  },
+  "bild_am": {
+   "de": "Arbuskuläre Mykorrhiza unter dem Mikroskop: Blau gefärbte Hyphen und Arbuskel in den Wurzelzellen, unten rechts ein Vesikel (Speicherstruktur des Pilzes). Maßstabsbalken: 50 µm.",
+   "en": "Arbuscular mycorrhiza under the microscope: blue-stained hyphae and arbuscules in the root cells, bottom right a vesicle (storage structure of the fungus). Scale bar: 50 µm.",
+   "nl": "Arbusculaire mycorrhiza onder de microscoop: blauw gekleurde hyfen en arbuscules in de wortelcellen, rechtsonder een vesikel (opslagstructuur van de schimmel). Schaalbalk: 50 µm.",
+   "fr": "Mycorhize arbusculaire au microscope : hyphes et arbuscules colorés en bleu dans les cellules racinaires, en bas à droite une vésicule (structure de réserve du champignon). Barre d’échelle : 50 µm.",
+   "es": "Micorriza arbuscular al microscopio: hifas y arbúsculos teñidos de azul en las células de la raíz; abajo a la derecha, una vesícula (estructura de reserva del hongo). Barra de escala: 50 µm."
+  },
+  "bild_ekto": {
+   "de": "Ektomykorrhiza des Edel-Reizkers an einer Kiefernwurzel: Wurzelspitzen, Wurzelquerschnitt und vergrößerter Ausschnitt mit Pilzmantel und Hartigschem Netz. Kein Maßstab angegeben.",
+   "en": "Ectomycorrhiza of the saffron milk cap on a pine root: root tips, root cross-section and enlarged detail with fungal mantle and Hartig net. No scale given.",
+   "nl": "Ectomycorrhiza van de echte reuzenzwam op een dennenwortel: worteltoppen, dwarsdoorsnede van de wortel en vergroot detail met schimmelmantel en Hartignet. Geen schaal vermeld.",
+   "fr": "Ectomycorhize du lactaire délicieux sur une racine de pin : extrémités racinaires, coupe transversale et détail agrandi avec manteau fongique et réseau de Hartig. Pas d’échelle indiquée.",
+   "es": "Ectomicorriza del níscalo en una raíz de pino: puntas de raíz, sección transversal y detalle ampliado con manto fúngico y red de Hartig. Sin escala indicada."
+  },
+  "wirkung_marke": {
+   "de": "Wirkung",
+   "en": "Effects",
+   "nl": "Werking",
+   "fr": "Effets",
+   "es": "Efectos"
+  },
+  "wirkung_titel": {
+   "de": "Was Mykorrhiza im Boden bewirkt",
+   "en": "What mycorrhiza does in the soil",
+   "nl": "Wat mycorrhiza in de bodem teweegbrengt",
+   "fr": "Ce que font les mycorhizes dans le sol",
+   "es": "Lo que la micorriza produce en el suelo"
+  },
+  "wirkung_1": {
+   "de": "Durch das Pilzgeflecht vergrößert sich der Bereich des Bodens, aus dem eine Pflanze Wasser und Nährstoffe beziehen kann. Besonders bei Phosphorverbindungen, die sich im Boden nur wenig bewegen, kann das einen erheblichen Unterschied machen. Untersuchungen weisen außerdem darauf hin, dass Mykorrhiza unter bestimmten Bedingungen dazu beitragen kann, dass Pflanzen Trockenperioden besser überstehen.",
+   "en": "The fungal network enlarges the area of soil from which a plant can obtain water and nutrients. This can make a considerable difference especially for phosphorus compounds, which move very little in the soil. Studies also suggest that under certain conditions mycorrhiza can help plants cope better with dry periods.",
+   "nl": "Door het schimmelnetwerk wordt het deel van de bodem groter waaruit een plant water en voedingsstoffen kan halen. Vooral bij fosforverbindingen, die zich in de bodem nauwelijks verplaatsen, kan dat een aanzienlijk verschil maken. Onderzoek wijst er bovendien op dat mycorrhiza onder bepaalde omstandigheden kan bijdragen aan het beter doorstaan van droge perioden.",
+   "fr": "Le réseau fongique agrandit le volume de sol dans lequel une plante peut puiser de l’eau et des nutriments. Cela peut faire une différence considérable, en particulier pour les composés phosphorés, qui se déplacent très peu dans le sol. Des études indiquent en outre que, dans certaines conditions, les mycorhizes peuvent aider les plantes à mieux supporter les périodes de sécheresse.",
+   "es": "La red fúngica amplía la zona del suelo de la que una planta puede obtener agua y nutrientes. Esto puede suponer una diferencia considerable, sobre todo en el caso de los compuestos de fósforo, que apenas se desplazan en el suelo. Además, diversos estudios indican que, en determinadas condiciones, la micorriza puede ayudar a las plantas a soportar mejor los periodos secos."
+  },
+  "wirkung_2": {
+   "de": "Auch die Struktur des Bodens wird durch Pilze beeinflusst. Pilzfäden und die von ihnen abgegebenen Stoffe tragen dazu bei, einzelne Bodenteilchen zu größeren Einheiten, den sogenannten Bodenaggregaten oder Bodenkrümeln, zu verbinden.",
+   "en": "Fungi also influence the structure of the soil. Fungal threads and the substances they release help to bind individual soil particles into larger units, known as soil aggregates or crumbs.",
+   "nl": "Ook de structuur van de bodem wordt door schimmels beïnvloed. Schimmeldraden en de stoffen die ze afgeven, helpen afzonderlijke bodemdeeltjes te verbinden tot grotere eenheden, de zogenaamde bodemaggregaten of kruimels.",
+   "fr": "Les champignons influencent aussi la structure du sol. Les filaments fongiques et les substances qu’ils libèrent contribuent à lier les particules du sol en unités plus grandes, appelées agrégats ou grumeaux.",
+   "es": "Los hongos también influyen en la estructura del suelo. Los filamentos fúngicos y las sustancias que liberan contribuyen a unir partículas individuales del suelo en unidades mayores, los llamados agregados o grumos del suelo."
+  },
+  "wirkung_3": {
+   "de": "Ein Boden mit einer stabilen Krümelstruktur kann Wasser besser aufnehmen, ist besser durchlüftet und weniger anfällig für Erosion.",
+   "en": "A soil with a stable crumb structure absorbs water better, is better aerated and less prone to erosion.",
+   "nl": "Een bodem met een stabiele kruimelstructuur kan water beter opnemen, is beter doorlucht en minder gevoelig voor erosie.",
+   "fr": "Un sol à structure grumeleuse stable absorbe mieux l’eau, est mieux aéré et moins sensible à l’érosion.",
+   "es": "Un suelo con una estructura grumosa estable absorbe mejor el agua, está mejor aireado y es menos propenso a la erosión."
+  },
+  "wirkung_4": {
+   "de": "Pilzgeflechte spielen zudem eine Rolle im Kohlenstoffkreislauf. Ein beträchtlicher Teil des Kohlenstoffs, den Pflanzen durch Photosynthese aus dem Kohlendioxid der Luft aufnehmen, gelangt über ihre Wurzeln in die Pilzpartner.",
+   "en": "Fungal networks also play a role in the carbon cycle. A considerable part of the carbon that plants take up from atmospheric carbon dioxide through photosynthesis passes via their roots into their fungal partners.",
+   "nl": "Schimmelnetwerken spelen bovendien een rol in de koolstofkringloop. Een aanzienlijk deel van de koolstof die planten via fotosynthese uit het koolstofdioxide in de lucht opnemen, komt via hun wortels terecht bij de schimmelpartners.",
+   "fr": "Les réseaux fongiques jouent aussi un rôle dans le cycle du carbone. Une part considérable du carbone que les plantes captent dans le dioxyde de carbone de l’air grâce à la photosynthèse passe par leurs racines vers leurs partenaires fongiques.",
+   "es": "Las redes fúngicas también desempeñan un papel en el ciclo del carbono. Una parte considerable del carbono que las plantas captan del dióxido de carbono del aire mediante la fotosíntesis pasa a través de sus raíces a sus socios fúngicos."
+  },
+  "wirkung_5": {
+   "de": "Eine Übersichtsarbeit aus dem Jahr 2023 schätzt diese Menge weltweit auf rund 13 Milliarden Tonnen CO₂-Äquivalent pro Jahr. Diese Schätzung ist allerdings mit erheblichen Unsicherheiten verbunden.",
+   "en": "A 2023 review estimates this amount worldwide at around 13 billion tonnes of CO₂ equivalent per year. However, this estimate is subject to considerable uncertainty.",
+   "nl": "Een overzichtsartikel uit 2023 schat deze hoeveelheid wereldwijd op ongeveer 13 miljard ton CO₂-equivalent per jaar. Deze schatting is echter met aanzienlijke onzekerheden omgeven.",
+   "fr": "Une synthèse publiée en 2023 estime cette quantité à environ 13 milliards de tonnes d’équivalent CO₂ par an à l’échelle mondiale. Cette estimation comporte toutefois d’importantes incertitudes.",
+   "es": "Una revisión de 2023 estima esta cantidad a escala mundial en unos 13 000 millones de toneladas de CO₂ equivalente al año. No obstante, esta estimación conlleva incertidumbres considerables."
+  },
+  "wirkung_6": {
+   "de": "Die Zahl beschreibt, wie viel Kohlenstoff jährlich an das Myzel weitergegeben wird. Sie sagt nicht aus, wie viel davon dauerhaft im Boden gespeichert bleibt. Diese Frage ist bislang nicht abschließend geklärt.",
+   "en": "The figure describes how much carbon is passed to the mycelium each year. It does not say how much of it remains stored in the soil in the long term. That question has not yet been fully answered.",
+   "nl": "Het getal beschrijft hoeveel koolstof jaarlijks aan het mycelium wordt doorgegeven. Het zegt niet hoeveel daarvan blijvend in de bodem wordt vastgelegd. Die vraag is nog niet definitief beantwoord.",
+   "fr": "Ce chiffre indique la quantité de carbone transmise chaque année au mycélium. Il ne dit pas quelle part en reste durablement stockée dans le sol. Cette question n’est pas encore tranchée.",
+   "es": "La cifra describe cuánto carbono se transfiere cada año al micelio. No indica cuánto queda almacenado de forma duradera en el suelo. Esa cuestión aún no está resuelta del todo."
+  },
+  "wirkung_7": {
+   "de": "Die Partnerschaft zwischen Pilz und Pflanze bringt nicht unter allen Bedingungen dieselben Vorteile. Was eine Pflanze im Gegenzug für die bereitgestellten Kohlenstoffverbindungen erhält, hängt unter anderem von den Eigenschaften des Bodens, den klimatischen Bedingungen und den beteiligten Arten ab.",
+   "en": "The partnership between fungus and plant does not bring the same benefits under all conditions. What a plant receives in return for the carbon compounds it provides depends, among other things, on the properties of the soil, the climatic conditions and the species involved.",
+   "nl": "Het partnerschap tussen schimmel en plant levert niet onder alle omstandigheden dezelfde voordelen op. Wat een plant terugkrijgt voor de geleverde koolstofverbindingen, hangt onder meer af van de eigenschappen van de bodem, de klimatologische omstandigheden en de betrokken soorten.",
+   "fr": "Le partenariat entre champignon et plante n’apporte pas les mêmes avantages dans toutes les conditions. Ce qu’une plante reçoit en échange des composés carbonés qu’elle fournit dépend notamment des propriétés du sol, des conditions climatiques et des espèces en présence.",
+   "es": "La asociación entre hongo y planta no aporta las mismas ventajas en todas las condiciones. Lo que una planta recibe a cambio de los compuestos de carbono que aporta depende, entre otras cosas, de las propiedades del suelo, de las condiciones climáticas y de las especies implicadas."
+  },
+  "wirkung_8": {
+   "de": "Das zeigte auch ein Feldversuch auf 54 Maisanbauflächen in der Schweiz. Je nach Standort führte die gezielte Zugabe eines Mykorrhizapilzes zu sehr unterschiedlichen Wachstumsreaktionen der Pflanzen. Die Ergebnisse reichten von einer Abnahme um 12 Prozent bis zu einer Zunahme um 40 Prozent.",
+   "en": "This was also shown by a field trial on 54 maize fields in Switzerland. Depending on the site, the targeted addition of a mycorrhizal fungus led to very different growth responses in the plants. The results ranged from a decrease of 12 percent to an increase of 40 percent.",
+   "nl": "Dat bleek ook uit een veldproef op 54 maïspercelen in Zwitserland. Afhankelijk van de locatie leidde het gericht toevoegen van een mycorrhizaschimmel tot zeer verschillende groeireacties van de planten. De resultaten liepen uiteen van een afname met 12 procent tot een toename met 40 procent.",
+   "fr": "C’est ce qu’a montré un essai au champ mené sur 54 parcelles de maïs en Suisse. Selon le site, l’apport ciblé d’un champignon mycorhizien a entraîné des réactions de croissance très différentes. Les résultats allaient d’une baisse de 12 pour cent à une hausse de 40 pour cent.",
+   "es": "Así lo mostró también un ensayo de campo en 54 parcelas de maíz en Suiza. Según el lugar, la aportación dirigida de un hongo micorrícico produjo respuestas de crecimiento muy distintas en las plantas. Los resultados oscilaron entre una disminución del 12 por ciento y un aumento del 40 por ciento."
+  },
+  "wirkung_kern": {
+   "de": "Was an einem Standort funktioniert, muss an einem anderen noch lange nicht funktionieren.",
+   "en": "What works in one place need not work in another.",
+   "nl": "Wat op de ene plek werkt, hoeft op een andere nog lang niet te werken.",
+   "fr": "Ce qui fonctionne à un endroit ne fonctionne pas forcément ailleurs.",
+   "es": "Lo que funciona en un lugar no tiene por qué funcionar en otro."
+  },
+  "mehr_marke": {
+   "de": "Verbindungen",
+   "en": "Connections",
+   "nl": "Verbindingen",
+   "fr": "Connexions",
+   "es": "Conexiones"
+  },
+  "mehr_titel": {
+   "de": "Mehr als eine Pflanze",
+   "en": "More than one plant",
+   "nl": "Meer dan één plant",
+   "fr": "Plus d’une plante",
+   "es": "Más de una planta"
+  },
+  "mehr_1": {
+   "de": "Ein einzelner Pilz kann die Wurzeln mehrerer Pflanzen zugleich besiedeln, auch wenn diese unterschiedlichen Arten angehören. Auf diese Weise können unter der Erde gemeinsame Pilzgeflechte entstehen, die mehrere Pflanzen miteinander verbinden.",
+   "en": "A single fungus can colonise the roots of several plants at once, even if they belong to different species. In this way, shared fungal networks can form underground that connect several plants with one another.",
+   "nl": "Eén enkele schimmel kan de wortels van meerdere planten tegelijk koloniseren, ook als die tot verschillende soorten behoren. Zo kunnen onder de grond gemeenschappelijke schimmelnetwerken ontstaan die meerdere planten met elkaar verbinden.",
+   "fr": "Un seul champignon peut coloniser simultanément les racines de plusieurs plantes, même si elles appartiennent à des espèces différentes. Il peut ainsi se former sous terre des réseaux fongiques communs qui relient plusieurs plantes entre elles.",
+   "es": "Un solo hongo puede colonizar a la vez las raíces de varias plantas, aunque pertenezcan a especies distintas. De este modo pueden formarse bajo tierra redes fúngicas comunes que conectan varias plantas entre sí."
+  },
+  "mehr_2": {
+   "de": "Ob und in welchem Umfang Pflanzen über solche Verbindungen Stoffe oder Signale austauschen und welche Bedeutung das für die beteiligten Pflanzen hat, ist Gegenstand intensiver Forschung und wissenschaftlicher Diskussion.",
+   "en": "Whether and to what extent plants exchange substances or signals via such connections, and what this means for the plants involved, is the subject of intensive research and scientific debate.",
+   "nl": "Of en in welke mate planten via zulke verbindingen stoffen of signalen uitwisselen en welke betekenis dat heeft voor de betrokken planten, is onderwerp van intensief onderzoek en wetenschappelijke discussie.",
+   "fr": "Si, et dans quelle mesure, les plantes échangent des substances ou des signaux par ces connexions, et ce que cela signifie pour les plantes concernées, fait l’objet de recherches intensives et de débats scientifiques.",
+   "es": "Si las plantas intercambian sustancias o señales a través de estas conexiones, en qué medida lo hacen y qué significa para las plantas implicadas es objeto de una intensa investigación y de debate científico."
+  },
+  "mehr_verweis": {
+   "de": "Mehr dazu: Was wir wissen – und was nicht",
+   "en": "More on this: What we know – and what we don’t",
+   "nl": "Meer hierover: Wat we weten – en wat niet",
+   "fr": "Pour en savoir plus : Ce que nous savons – et ce que nous ignorons",
+   "es": "Más sobre esto: Lo que sabemos y lo que no"
+  },
+  "mensch_marke": {
+   "de": "Mensch und Boden",
+   "en": "People and soil",
+   "nl": "Mens en bodem",
+   "fr": "L’homme et le sol",
+   "es": "Las personas y el suelo"
+  },
+  "mensch_titel": {
+   "de": "Wie wir Böden verändern",
+   "en": "How we change soils",
+   "nl": "Hoe wij bodems veranderen",
+   "fr": "Comment nous modifions les sols",
+   "es": "Cómo cambiamos los suelos"
+  },
+  "mensch_lead": {
+   "de": "Wir greifen jeden Tag in dieses unterirdische Leben ein, meist ohne es zu bemerken.",
+   "en": "We intervene in this underground life every day, usually without noticing.",
+   "nl": "We grijpen elke dag in dit ondergrondse leven in, meestal zonder het te merken.",
+   "fr": "Nous intervenons chaque jour dans cette vie souterraine, le plus souvent sans nous en rendre compte.",
+   "es": "Intervenimos cada día en esta vida subterránea, casi siempre sin darnos cuenta."
+  },
+  "mensch_1": {
+   "de": "Beim Pflügen können bestehende Pilzgeflechte unterbrochen werden. Die Pilze müssen ihr Geflecht anschließend neu aufbauen. Bleibt ein Feld nach der Ernte monatelang ohne lebende Pflanzen, fehlen vielen Mykorrhizapilzen zeitweise die Partner, von denen sie Kohlenstoffverbindungen erhalten.",
+   "en": "Ploughing can break up existing fungal networks. The fungi then have to rebuild their network. If a field remains without living plants for months after harvest, many mycorrhizal fungi temporarily lack the partners from which they receive carbon compounds.",
+   "nl": "Bij het ploegen kunnen bestaande schimmelnetwerken worden onderbroken. De schimmels moeten hun netwerk daarna opnieuw opbouwen. Blijft een akker na de oogst maandenlang zonder levende planten, dan ontbreken veel mycorrhizaschimmels tijdelijk de partners van wie ze koolstofverbindingen krijgen.",
+   "fr": "Le labour peut rompre des réseaux fongiques existants. Les champignons doivent ensuite reconstruire leur réseau. Si un champ reste plusieurs mois sans plantes vivantes après la récolte, de nombreux champignons mycorhiziens sont temporairement privés des partenaires qui leur fournissent des composés carbonés.",
+   "es": "El arado puede interrumpir las redes fúngicas existentes. Después, los hongos tienen que reconstruir su red. Si un campo permanece meses sin plantas vivas tras la cosecha, muchos hongos micorrícicos carecen temporalmente de los socios de los que reciben compuestos de carbono."
+  },
+  "mensch_2": {
+   "de": "Auch die Düngung kann diese Partnerschaft verändern. Eine Auswertung zahlreicher Feldstudien ergab, dass die Häufigkeit und Menge von Mykorrhizapilzen bei Stickstoffdüngung im Mittel um 15 Prozent und bei Phosphordüngung um 32 Prozent zurückgingen.",
+   "en": "Fertilisation can also change this partnership. An analysis of numerous field studies found that the abundance of mycorrhizal fungi fell on average by 15 percent under nitrogen fertilisation and by 32 percent under phosphorus fertilisation.",
+   "nl": "Ook bemesting kan dit partnerschap veranderen. Een analyse van talrijke veldstudies liet zien dat de hoeveelheid mycorrhizaschimmels bij stikstofbemesting gemiddeld met 15 procent en bij fosforbemesting met 32 procent afnam.",
+   "fr": "La fertilisation peut elle aussi modifier ce partenariat. Une analyse de nombreuses études de terrain a montré que l’abondance des champignons mycorhiziens diminuait en moyenne de 15 pour cent avec une fertilisation azotée et de 32 pour cent avec une fertilisation phosphatée.",
+   "es": "La fertilización también puede alterar esta asociación. Un análisis de numerosos estudios de campo halló que la abundancia de hongos micorrícicos disminuía en promedio un 15 por ciento con la fertilización nitrogenada y un 32 por ciento con la fosfatada."
+  },
+  "mensch_3": {
+   "de": "Weitere Veränderungen entstehen durch Bodenversiegelung, Bodenverdichtung und ein Klima, das vielerorts wärmer und trockener wird. Ein mehrjähriger Feldversuch zeigt zudem, dass Erwärmung und Stickstoffeinträge beeinflussen, wie Kohlenstoff zwischen Pflanzenwurzeln, Pilzen und Boden verteilt wird.",
+   "en": "Further changes result from soil sealing, soil compaction and a climate that is becoming warmer and drier in many places. A multi-year field experiment also shows that warming and nitrogen inputs influence how carbon is distributed between plant roots, fungi and soil.",
+   "nl": "Verdere veranderingen ontstaan door bodemafdichting, bodemverdichting en een klimaat dat op veel plaatsen warmer en droger wordt. Een meerjarige veldproef laat bovendien zien dat opwarming en stikstofinbreng beïnvloeden hoe koolstof over plantenwortels, schimmels en bodem wordt verdeeld.",
+   "fr": "D’autres changements résultent de l’imperméabilisation et du tassement des sols, ainsi que d’un climat qui devient en de nombreux endroits plus chaud et plus sec. Un essai de terrain pluriannuel montre en outre que le réchauffement et les apports d’azote influencent la répartition du carbone entre les racines, les champignons et le sol.",
+   "es": "Otros cambios se deben al sellado y la compactación del suelo y a un clima que en muchos lugares se vuelve más cálido y seco. Además, un ensayo de campo de varios años muestra que el calentamiento y los aportes de nitrógeno influyen en cómo se distribuye el carbono entre las raíces, los hongos y el suelo."
+  },
+  "mensch_4": {
+   "de": "Doch wir können auch Bedingungen schaffen, unter denen sich das Leben im Boden besser entwickeln kann.",
+   "en": "But we can also create conditions in which life in the soil can develop better.",
+   "nl": "Maar we kunnen ook omstandigheden scheppen waarin het leven in de bodem zich beter kan ontwikkelen.",
+   "fr": "Mais nous pouvons aussi créer des conditions dans lesquelles la vie du sol peut mieux se développer.",
+   "es": "Pero también podemos crear condiciones en las que la vida del suelo pueda desarrollarse mejor."
+  },
+  "mensch_5": {
+   "de": "Eine Auswertung von 54 Feldstudien auf fünf Kontinenten zeigte, dass sowohl eine weniger intensive Bodenbearbeitung als auch der Anbau von Zwischenfrüchten im Winter die Besiedlung der Wurzeln nachfolgender Kulturen durch Mykorrhizapilze begünstigten. Bei beiden Maßnahmen lag die Zunahme der Wurzelbesiedlung im Durchschnitt bei rund 30 Prozent.",
+   "en": "An analysis of 54 field studies on five continents showed that both less intensive tillage and growing winter cover crops favoured the colonisation of the roots of subsequent crops by mycorrhizal fungi. For both measures, root colonisation increased by around 30 percent on average.",
+   "nl": "Een analyse van 54 veldstudies op vijf continenten liet zien dat zowel een minder intensieve grondbewerking als het telen van winterse groenbemesters de kolonisatie van de wortels van volggewassen door mycorrhizaschimmels bevorderde. Bij beide maatregelen nam de wortelkolonisatie gemiddeld met zo’n 30 procent toe.",
+   "fr": "Une analyse de 54 études de terrain menées sur cinq continents a montré qu’un travail du sol moins intensif comme la culture de couverts hivernaux favorisaient la colonisation des racines des cultures suivantes par les champignons mycorhiziens. Pour les deux mesures, la colonisation racinaire augmentait en moyenne d’environ 30 pour cent.",
+   "es": "Un análisis de 54 estudios de campo en cinco continentes mostró que tanto un laboreo menos intensivo como el cultivo de cubiertas vegetales en invierno favorecían la colonización de las raíces de los cultivos siguientes por hongos micorrícicos. En ambas medidas, la colonización radical aumentó en promedio alrededor de un 30 por ciento."
+  },
+  "mensch_6": {
+   "de": "Viele Landwirtinnen und Landwirte, Gärtnerinnen und Gärtner arbeiten bereits mit bodenschonenden Methoden.",
+   "en": "Many farmers and gardeners already work with soil-friendly methods.",
+   "nl": "Veel boeren en tuiniers werken al met bodemvriendelijke methoden.",
+   "fr": "De nombreux agriculteurs, agricultrices, jardiniers et jardinières travaillent déjà avec des méthodes respectueuses du sol.",
+   "es": "Muchas agricultoras y agricultores, jardineras y jardineros ya trabajan con métodos que cuidan el suelo."
+  },
+  "mensch_7": {
+   "de": "Und doch wissen wir über viele der dabei ablaufenden Vorgänge noch erstaunlich wenig. Vor allem darüber, wie sich das Leben im Boden im Laufe solcher Veränderungen entwickelt.",
+   "en": "And yet we still know surprisingly little about many of the processes involved. Above all about how life in the soil develops in the course of such changes.",
+   "nl": "En toch weten we over veel van de processen die daarbij spelen nog verrassend weinig. Vooral over hoe het leven in de bodem zich in de loop van zulke veranderingen ontwikkelt.",
+   "fr": "Et pourtant, nous savons encore étonnamment peu de choses sur bon nombre des processus en jeu. Surtout sur la manière dont la vie du sol évolue au fil de ces changements.",
+   "es": "Y, sin embargo, aún sabemos sorprendentemente poco sobre muchos de los procesos implicados. Sobre todo, sobre cómo evoluciona la vida del suelo a lo largo de estos cambios."
+  },
+  "mensch_8": {
+   "de": "Nicht jeder Boden reagiert gleich auf dieselben Einflüsse. Was in einem Garten, einem Wald oder auf einem Acker geschieht, hängt von vielen miteinander verbundenen Faktoren ab.",
+   "en": "Not every soil reacts in the same way to the same influences. What happens in a garden, a forest or a field depends on many interconnected factors.",
+   "nl": "Niet elke bodem reageert hetzelfde op dezelfde invloeden. Wat er in een tuin, een bos of op een akker gebeurt, hangt af van veel onderling verbonden factoren.",
+   "fr": "Tous les sols ne réagissent pas de la même façon aux mêmes influences. Ce qui se passe dans un jardin, une forêt ou un champ dépend de nombreux facteurs liés entre eux.",
+   "es": "No todos los suelos reaccionan igual a las mismas influencias. Lo que ocurre en un jardín, un bosque o un campo de cultivo depende de muchos factores interrelacionados."
+  },
+  "mensch_9": {
+   "de": "Gerade das macht es so interessant, genauer hinzusehen.",
+   "en": "That is exactly what makes it so interesting to take a closer look.",
+   "nl": "Juist dat maakt het zo interessant om beter te kijken.",
+   "fr": "C’est justement ce qui rend si intéressant le fait d’y regarder de plus près.",
+   "es": "Precisamente eso es lo que hace tan interesante mirar con más atención."
+  },
+  "beob_marke": {
+   "de": "Beobachten",
+   "en": "Observing",
+   "nl": "Waarnemen",
+   "fr": "Observer",
+   "es": "Observar"
+  },
+  "beob_titel": {
+   "de": "Warum das Leben im Boden so schwer zu beobachten ist",
+   "en": "Why life in the soil is so hard to observe",
+   "nl": "Waarom het leven in de bodem zo moeilijk waar te nemen is",
+   "fr": "Pourquoi la vie du sol est si difficile à observer",
+   "es": "Por qué la vida del suelo es tan difícil de observar"
+  },
+  "beob_1": {
+   "de": "Wer das Leben im Boden erforschen will, steht vor einem grundlegenden Problem: Die meisten Vorgänge entziehen sich unserer unmittelbaren Beobachtung.",
+   "en": "Anyone who wants to study life in the soil faces a fundamental problem: most processes escape our direct observation.",
+   "nl": "Wie het leven in de bodem wil onderzoeken, staat voor een fundamenteel probleem: de meeste processen onttrekken zich aan onze directe waarneming.",
+   "fr": "Quiconque veut étudier la vie du sol se heurte à un problème fondamental : la plupart des processus échappent à notre observation directe.",
+   "es": "Quien quiere investigar la vida del suelo se enfrenta a un problema fundamental: la mayoría de los procesos escapan a nuestra observación directa."
+  },
+  "beob_2": {
+   "de": "Forschende nehmen Bodenproben, färben Pflanzenwurzeln an und untersuchen unter dem Mikroskop, in welchem Umfang diese von Pilzen besiedelt sind. Sie bestimmen anhand des Erbguts, welche Pilze vorkommen, oder verfolgen mithilfe markierter Stoffe, wohin Kohlenstoff und Nährstoffe transportiert werden.",
+   "en": "Researchers take soil samples, stain plant roots and examine under the microscope to what extent they are colonised by fungi. They use DNA to identify which fungi are present, or use labelled substances to trace where carbon and nutrients are transported.",
+   "nl": "Onderzoekers nemen bodemmonsters, kleuren plantenwortels aan en bekijken onder de microscoop in welke mate die door schimmels gekoloniseerd zijn. Ze bepalen aan de hand van het erfelijk materiaal welke schimmels er voorkomen, of volgen met gemerkte stoffen waar koolstof en voedingsstoffen naartoe worden getransporteerd.",
+   "fr": "Les chercheurs prélèvent des échantillons de sol, colorent des racines et examinent au microscope dans quelle mesure elles sont colonisées par des champignons. Ils identifient grâce à l’ADN les champignons présents ou suivent, à l’aide de substances marquées, le trajet du carbone et des nutriments.",
+   "es": "Los investigadores toman muestras de suelo, tiñen raíces y examinan al microscopio en qué medida están colonizadas por hongos. Identifican mediante el material genético qué hongos están presentes o siguen, con sustancias marcadas, hacia dónde se transportan el carbono y los nutrientes."
+  },
+  "beob_3": {
+   "de": "Diese Methoden liefern wertvolle Erkenntnisse. Viele Untersuchungen erfassen jedoch nur den Zustand zu bestimmten Zeitpunkten. Eine Bodenprobe beispielsweise zeigt uns, welche Bedingungen zum Zeitpunkt ihrer Entnahme vorlagen.",
+   "en": "These methods provide valuable insights. However, many studies only capture the state at particular points in time. A soil sample, for example, shows us the conditions at the moment it was taken.",
+   "nl": "Deze methoden leveren waardevolle inzichten op. Veel onderzoeken leggen echter alleen de toestand op bepaalde momenten vast. Een bodemmonster laat ons bijvoorbeeld zien welke omstandigheden er waren op het moment dat het werd genomen.",
+   "fr": "Ces méthodes apportent des connaissances précieuses. Mais beaucoup d’études ne saisissent l’état du sol qu’à certains moments. Un échantillon de sol, par exemple, nous montre les conditions qui régnaient au moment de son prélèvement.",
+   "es": "Estos métodos aportan conocimientos valiosos. Sin embargo, muchos estudios solo registran el estado en momentos concretos. Una muestra de suelo, por ejemplo, nos muestra las condiciones existentes en el momento en que se tomó."
+  },
+  "beob_4": {
+   "de": "Doch was geschieht zwischen diesen Beobachtungen? Wie verändern sich die Vorgänge im Boden im Laufe eines Tages, während einer längeren Trockenperiode oder beim Wechsel der Jahreszeiten?",
+   "en": "But what happens between these observations? How do processes in the soil change over the course of a day, during a longer dry spell or as the seasons change?",
+   "nl": "Maar wat gebeurt er tussen deze waarnemingen? Hoe veranderen de processen in de bodem in de loop van een dag, tijdens een langere droge periode of bij de wisseling van de seizoenen?",
+   "fr": "Mais que se passe-t-il entre ces observations ? Comment les processus du sol évoluent-ils au cours d’une journée, pendant une longue période sèche ou au fil des saisons ?",
+   "es": "Pero ¿qué ocurre entre estas observaciones? ¿Cómo cambian los procesos del suelo a lo largo de un día, durante un periodo seco prolongado o con el cambio de las estaciones?"
+  },
+  "beob_5": {
+   "de": "Eine weitere Möglichkeit, Vorgänge in Pilzgeflechten zu untersuchen, bieten Messungen elektrischer Aktivität. Solche Untersuchungen wurden bereits im Labor{q} und auch unter Freilandbedingungen{q} durchgeführt.",
+   "en": "Measurements of electrical activity offer another way of studying processes in fungal networks. Such studies have already been carried out in the laboratory{q} and also under field conditions.{q}",
+   "nl": "Metingen van elektrische activiteit bieden een andere mogelijkheid om processen in schimmelnetwerken te onderzoeken. Zulke onderzoeken zijn al in het laboratorium{q} en ook onder veldomstandigheden{q} uitgevoerd.",
+   "fr": "Les mesures de l’activité électrique offrent une autre possibilité d’étudier les processus dans les réseaux fongiques. De telles études ont déjà été menées en laboratoire{q} et aussi en conditions de terrain.{q}",
+   "es": "Las mediciones de actividad eléctrica ofrecen otra posibilidad de estudiar los procesos en las redes fúngicas. Este tipo de estudios ya se han realizado en el laboratorio{q} y también en condiciones de campo.{q}"
+  },
+  "beob_6": {
+   "de": "Ob sich durch langfristige elektrische Messungen zusätzliche Einblicke in die Veränderungen des Lebens im Boden gewinnen lassen, wissen wir noch nicht.",
+   "en": "We do not yet know whether long-term electrical measurements can provide additional insights into changes in life in the soil.",
+   "nl": "Of langdurige elektrische metingen extra inzicht kunnen geven in de veranderingen van het leven in de bodem, weten we nog niet.",
+   "fr": "Nous ne savons pas encore si des mesures électriques à long terme permettent de mieux comprendre les changements de la vie du sol.",
+   "es": "Todavía no sabemos si las mediciones eléctricas a largo plazo pueden aportar nuevas perspectivas sobre los cambios en la vida del suelo."
+  },
+  "beob_kern": {
+   "de": "Aber wir würden es gerne herausfinden.",
+   "en": "But we would like to find out.",
+   "nl": "Maar we zouden het graag ontdekken.",
+   "fr": "Mais nous aimerions le découvrir.",
+   "es": "Pero nos gustaría averiguarlo."
+  },
+  "weiter": {
+   "de": "Weiter auf dem Erkenntnisweg: Was wir wissen – und was nicht",
+   "en": "Continue on the path of discovery: What we know – and what we don’t",
+   "nl": "Verder op het kennispad: Wat we weten – en wat niet",
+   "fr": "Suite du chemin de connaissance : Ce que nous savons – et ce que nous ignorons",
+   "es": "Sigue el camino del conocimiento: Lo que sabemos y lo que no"
+  },
+  "quellen": {
+   "de": "Quellen",
+   "en": "Sources",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "nachweis_ki": {
+   "de": "KI-generierte Illustration",
+   "en": "AI-generated illustration",
+   "nl": "Door AI gegenereerde illustratie",
+   "fr": "Illustration générée par IA",
+   "es": "Ilustración generada por IA"
+  },
+  "nachweis_zeichnung": {
+   "de": "Eigene Zeichnung",
+   "en": "Our own drawing",
+   "nl": "Eigen tekening",
+   "fr": "Dessin original",
+   "es": "Dibujo propio"
+  },
+  "bild_am_nachweis": {
+   "de": "Mikroskopaufnahme · Foto: Rajarshi Rit, CC BY 4.0, Wikimedia Commons",
+   "en": "Micrograph · Photo: Rajarshi Rit, CC BY 4.0, Wikimedia Commons",
+   "nl": "Microscoopopname · Foto: Rajarshi Rit, CC BY 4.0, Wikimedia Commons",
+   "fr": "Microphotographie · Photo : Rajarshi Rit, CC BY 4.0, Wikimedia Commons",
+   "es": "Micrografía · Foto: Rajarshi Rit, CC BY 4.0, Wikimedia Commons"
+  },
+  "bild_ekto_nachweis": {
+   "de": "Mikroskopische Darstellungen · Foto: Marc-André Selosse, CC0, Wikimedia Commons",
+   "en": "Microscopic images · Photo: Marc-André Selosse, CC0, Wikimedia Commons",
+   "nl": "Microscopische opnamen · Foto: Marc-André Selosse, CC0, Wikimedia Commons",
+   "fr": "Images microscopiques · Photo : Marc-André Selosse, CC0, Wikimedia Commons",
+   "es": "Imágenes microscópicas · Foto: Marc-André Selosse, CC0, Wikimedia Commons"
+  },
+  "v_01": {
+   "de": "Schematische Zeichnung: Pilzfäden verbinden sich mit einer Feinwurzel und reichen weit in den Boden; Austausch von Wasser und Nährstoffen gegen Zucker und Fette",
+   "en": "Schematic drawing: fungal threads connect with a fine root and reach far into the soil; water and nutrients are exchanged for sugars and fats",
+   "nl": "Schematische tekening: schimmeldraden verbinden zich met een fijne wortel en reiken ver de bodem in; uitwisseling van water en voedingsstoffen tegen suikers en vetten",
+   "fr": "Dessin schématique : des filaments fongiques se lient à une radicelle et s’étendent loin dans le sol ; échange d’eau et de nutriments contre des sucres et des graisses",
+   "es": "Dibujo esquemático: los filamentos fúngicos se unen a una raíz fina y se extienden por el suelo; intercambio de agua y nutrientes por azúcares y grasas"
+  },
+  "v_02": {
+   "de": "Feinwurzel",
+   "en": "Fine root",
+   "nl": "Fijne wortel",
+   "fr": "Radicelle",
+   "es": "Raíz fina"
+  },
+  "v_03": {
+   "de": "Pilzfäden (Hyphen)",
+   "en": "Fungal threads (hyphae)",
+   "nl": "Schimmeldraden (hyfen)",
+   "fr": "Filaments fongiques (hyphes)",
+   "es": "Filamentos fúngicos (hifas)"
+  },
+  "v_04": {
+   "de": "Bodenteilchen",
+   "en": "Soil particles",
+   "nl": "Bodemdeeltjes",
+   "fr": "Particules de sol",
+   "es": "Partículas de suelo"
+  },
+  "v_05": {
+   "de": "Wasser und Nährstoffe: vom Pilz zur Pflanze",
+   "en": "Water and nutrients: from fungus to plant",
+   "nl": "Water en voedingsstoffen: van schimmel naar plant",
+   "fr": "Eau et nutriments : du champignon à la plante",
+   "es": "Agua y nutrientes: del hongo a la planta"
+  },
+  "v_06": {
+   "de": "Zucker und Fette: von der Pflanze zum Pilz",
+   "en": "Sugars and fats: from plant to fungus",
+   "nl": "Suikers en vetten: van plant naar schimmel",
+   "fr": "Sucres et graisses : de la plante au champignon",
+   "es": "Azúcares y grasas: de la planta al hongo"
+  },
+  "v_07": {
+   "de": "Schema der zwei Mykorrhiza-Formen. Links arbuskuläre Mykorrhiza: Eine Pilzhyphe wächst zwischen den Wurzelzellen und bildet in einer Rindenzelle ein verzweigtes Arbuskel, das von der Zellmembran der Pflanze umhüllt bleibt. Rechts Ektomykorrhiza im Querschnitt: Ein Pilzmantel umgibt die Wurzel, Hyphen wachsen als Hartigsches Netz zwischen die äußeren Zellen, ohne in sie einzudringen.",
+   "en": "Diagram of the two forms of mycorrhiza. Left, arbuscular mycorrhiza: a fungal hypha grows between the root cells and forms a branched arbuscule in a cortical cell, which remains enclosed by the plant’s cell membrane. Right, ectomycorrhiza in cross-section: a fungal mantle surrounds the root, and hyphae grow as a Hartig net between the outer cells without entering them.",
+   "nl": "Schema van de twee vormen van mycorrhiza. Links arbusculaire mycorrhiza: een schimmelhyfe groeit tussen de wortelcellen en vormt in een schorscel een vertakte arbuscule, die omhuld blijft door het celmembraan van de plant. Rechts ectomycorrhiza in doorsnede: een schimmelmantel omgeeft de wortel, hyfen groeien als Hartignet tussen de buitenste cellen zonder erin door te dringen.",
+   "fr": "Schéma des deux formes de mycorhize. À gauche, mycorhize arbusculaire : une hyphe pousse entre les cellules de la racine et forme dans une cellule corticale un arbuscule ramifié, qui reste entouré par la membrane cellulaire de la plante. À droite, ectomycorhize en coupe : un manteau fongique entoure la racine, des hyphes forment un réseau de Hartig entre les cellules externes sans y pénétrer.",
+   "es": "Esquema de las dos formas de micorriza. A la izquierda, micorriza arbuscular: una hifa crece entre las células de la raíz y forma en una célula de la corteza un arbúsculo ramificado, que sigue envuelto por la membrana celular de la planta. A la derecha, ectomicorriza en sección: un manto fúngico rodea la raíz y las hifas crecen como red de Hartig entre las células externas sin penetrar en ellas."
+  },
+  "v_08": {
+   "de": "Boden",
+   "en": "Soil",
+   "nl": "Bodem",
+   "fr": "Sol",
+   "es": "Suelo"
+  },
+  "v_09": {
+   "de": "Epidermis",
+   "en": "Epidermis",
+   "nl": "Epidermis",
+   "fr": "Épiderme",
+   "es": "Epidermis"
+  },
+  "v_10": {
+   "de": "Hyphe im Boden",
+   "en": "Hypha in the soil",
+   "nl": "Hyfe in de bodem",
+   "fr": "Hyphe dans le sol",
+   "es": "Hifa en el suelo"
+  },
+  "v_11": {
+   "de": "Hyphe zwischen",
+   "en": "Hypha between",
+   "nl": "Hyfe tussen",
+   "fr": "Hyphe entre",
+   "es": "Hifa entre"
+  },
+  "v_12": {
+   "de": "den Zellen",
+   "en": "the cells",
+   "nl": "de cellen",
+   "fr": "les cellules",
+   "es": "las células"
+  },
+  "v_13": {
+   "de": "Arbuskel",
+   "en": "Arbuscule",
+   "nl": "Arbuscule",
+   "fr": "Arbuscule",
+   "es": "Arbúsculo"
+  },
+  "v_14": {
+   "de": "umhüllt von der",
+   "en": "enclosed by the",
+   "nl": "omhuld door het",
+   "fr": "entouré par la",
+   "es": "envuelto por la"
+  },
+  "v_15": {
+   "de": "Membran der Pflanze",
+   "en": "plant’s membrane",
+   "nl": "membraan van de plant",
+   "fr": "membrane de la plante",
+   "es": "membrana de la planta"
+  },
+  "v_16": {
+   "de": "Vesikel (Speicher)",
+   "en": "Vesicle (storage)",
+   "nl": "Vesikel (opslag)",
+   "fr": "Vésicule (réserve)",
+   "es": "Vesícula (reserva)"
+  },
+  "v_17": {
+   "de": "Rindenzellen",
+   "en": "Cortical cells",
+   "nl": "Schorscellen",
+   "fr": "Cellules corticales",
+   "es": "Células corticales"
+  },
+  "v_18": {
+   "de": "Die Hyphe wächst in die Zelle hinein. Das Zellinnere",
+   "en": "The hypha grows into the cell. The cell interior",
+   "nl": "De hyfe groeit de cel in. Het celinwendige",
+   "fr": "L’hyphe pénètre dans la cellule. L’intérieur",
+   "es": "La hifa crece hacia el interior de la célula. El interior"
+  },
+  "v_19": {
+   "de": "bleibt durch die Membran der Pflanze abgegrenzt.",
+   "en": "remains separated by the plant’s membrane.",
+   "nl": "blijft door het membraan van de plant afgescheiden.",
+   "fr": "reste séparé par la membrane de la plante.",
+   "es": "sigue separado por la membrana de la planta."
+  },
+  "v_20": {
+   "de": "Ektomykorrhiza (Querschnitt)",
+   "en": "Ectomycorrhiza (cross-section)",
+   "nl": "Ectomycorrhiza (doorsnede)",
+   "fr": "Ectomycorhize (coupe)",
+   "es": "Ectomicorriza (sección)"
+  },
+  "v_21": {
+   "de": "Pilzmantel",
+   "en": "Fungal mantle",
+   "nl": "Schimmelmantel",
+   "fr": "Manteau fongique",
+   "es": "Manto fúngico"
+  },
+  "v_22": {
+   "de": "Hartigsches Netz:",
+   "en": "Hartig net:",
+   "nl": "Hartignet:",
+   "fr": "Réseau de Hartig :",
+   "es": "Red de Hartig:"
+  },
+  "v_23": {
+   "de": "Hyphen zwischen",
+   "en": "hyphae between",
+   "nl": "hyfen tussen",
+   "fr": "hyphes entre",
+   "es": "hifas entre"
+  },
+  "v_24": {
+   "de": "Hyphen im Boden",
+   "en": "Hyphae in the soil",
+   "nl": "Hyfen in de bodem",
+   "fr": "Hyphes dans le sol",
+   "es": "Hifas en el suelo"
+  },
+  "v_25": {
+   "de": "Leitgewebe",
+   "en": "Vascular tissue",
+   "nl": "Vaatweefsel",
+   "fr": "Tissu conducteur",
+   "es": "Tejido vascular"
+  },
+  "v_26": {
+   "de": "<a href=\"#pilz\">Was ein Pilz eigentlich ist</a>",
+   "en": "<a href=\"#pilz\">What a fungus actually is</a>",
+   "nl": "<a href=\"#pilz\">Wat een schimmel eigenlijk is</a>",
+   "fr": "<a href=\"#pilz\">Ce qu’est vraiment un champignon</a>",
+   "es": "<a href=\"#pilz\">Qué es realmente un hongo</a>"
+  },
+  "v_27": {
+   "de": "<a href=\"#partnerschaft\">Eine uralte Partnerschaft</a>",
+   "en": "<a href=\"#partnerschaft\">An ancient partnership</a>",
+   "nl": "<a href=\"#partnerschaft\">Een eeuwenoud partnerschap</a>",
+   "fr": "<a href=\"#partnerschaft\">Un partenariat très ancien</a>",
+   "es": "<a href=\"#partnerschaft\">Una asociación antiquísima</a>"
+  },
+  "v_28": {
+   "de": "<a href=\"#wirkung\">Was Mykorrhiza im Boden bewirkt</a>",
+   "en": "<a href=\"#wirkung\">What mycorrhiza does in the soil</a>",
+   "nl": "<a href=\"#wirkung\">Wat mycorrhiza in de bodem teweegbrengt</a>",
+   "fr": "<a href=\"#wirkung\">Ce que font les mycorhizes dans le sol</a>",
+   "es": "<a href=\"#wirkung\">Lo que la micorriza produce en el suelo</a>"
+  },
+  "v_29": {
+   "de": "<a href=\"#verbindungen\">Mehr als eine Pflanze</a>",
+   "en": "<a href=\"#verbindungen\">More than one plant</a>",
+   "nl": "<a href=\"#verbindungen\">Meer dan één plant</a>",
+   "fr": "<a href=\"#verbindungen\">Plus d’une plante</a>",
+   "es": "<a href=\"#verbindungen\">Más de una planta</a>"
+  },
+  "v_30": {
+   "de": "<a href=\"#mensch\">Wie wir Böden verändern</a>",
+   "en": "<a href=\"#mensch\">How we change soils</a>",
+   "nl": "<a href=\"#mensch\">Hoe wij bodems veranderen</a>",
+   "fr": "<a href=\"#mensch\">Comment nous modifions les sols</a>",
+   "es": "<a href=\"#mensch\">Cómo cambiamos los suelos</a>"
+  },
+  "v_31": {
+   "de": "<a href=\"#beobachten\">Warum das Leben im Boden so schwer zu beobachten ist</a>",
+   "en": "<a href=\"#beobachten\">Why life in the soil is so hard to observe</a>",
+   "nl": "<a href=\"#beobachten\">Waarom het leven in de bodem zo moeilijk waar te nemen is</a>",
+   "fr": "<a href=\"#beobachten\">Pourquoi la vie du sol est si difficile à observer</a>",
+   "es": "<a href=\"#beobachten\">Por qué la vida del suelo es tan difícil de observar</a>"
+  },
+  "v_32": {
+   "de": "Wenn wir von Pilzen sprechen, denken wir meist an Steinpilze, Pfifferlinge oder Fliegenpilze. Doch was wir im Wald finden, ist nur der <dfn title=\"Der Teil des Pilzes, der Sporen bildet und verbreitet. Er wächst meist über dem Boden.\">Fruchtkörper</dfn> des Pilzes, vergleichbar mit dem Apfel an einem Baum. Er dient der Bildung und Verbreitung von Sporen. Der größte Teil vieler dieser Pilze lebt verborgen im Boden, im Laub oder im Holz: das <dfn title=\"Das Geflecht aus feinen Pilzfäden (Hyphen), das den Boden, Laub oder Holz durchzieht.\">Myzel</dfn>.",
+   "en": "When we talk about fungi, we usually think of ceps, chanterelles or fly agarics. But what we find in the forest is only the <dfn title=\"The part of the fungus that forms and disperses spores. It usually grows above ground.\">fruiting body</dfn> of the fungus, comparable to the apple on a tree. It serves to produce and disperse spores. The largest part of many of these fungi lives hidden in the soil, in leaf litter or in wood: the <dfn title=\"The network of fine fungal threads (hyphae) that runs through soil, leaf litter or wood.\">mycelium</dfn>.",
+   "nl": "Als we het over paddenstoelen hebben, denken we meestal aan eekhoorntjesbrood, cantharellen of vliegenzwammen. Maar wat we in het bos vinden, is alleen het <dfn title=\"Het deel van de schimmel dat sporen vormt en verspreidt. Het groeit meestal boven de grond.\">vruchtlichaam</dfn> van de schimmel, te vergelijken met de appel aan een boom. Het dient voor de vorming en verspreiding van sporen. Het grootste deel van veel van deze schimmels leeft verborgen in de bodem, in het strooisel of in hout: het <dfn title=\"Het netwerk van fijne schimmeldraden (hyfen) dat door bodem, strooisel of hout loopt.\">mycelium</dfn>.",
+   "fr": "Quand nous parlons de champignons, nous pensons généralement aux cèpes, aux girolles ou aux amanites tue-mouches. Mais ce que nous trouvons en forêt n’est que le <dfn title=\"La partie du champignon qui forme et disperse les spores. Elle pousse généralement au-dessus du sol.\">sporophore</dfn> du champignon, comparable à la pomme sur un arbre. Il sert à former et à disperser les spores. La plus grande partie de beaucoup de ces champignons vit cachée dans le sol, dans la litière ou dans le bois : le <dfn title=\"Le réseau de fins filaments fongiques (hyphes) qui parcourt le sol, la litière ou le bois.\">mycélium</dfn>.",
+   "es": "Cuando hablamos de hongos, solemos pensar en boletos, rebozuelos o amanitas matamoscas. Pero lo que encontramos en el bosque es solo el <dfn title=\"La parte del hongo que forma y dispersa las esporas. Suele crecer por encima del suelo.\">cuerpo fructífero</dfn> del hongo, comparable a la manzana de un árbol. Sirve para formar y dispersar esporas. La mayor parte de muchos de estos hongos vive oculta en el suelo, en la hojarasca o en la madera: el <dfn title=\"La red de finos filamentos fúngicos (hifas) que recorre el suelo, la hojarasca o la madera.\">micelio</dfn>."
+  },
+  "v_33": {
+   "de": "Das Myzel besteht aus <dfn title=\"Einzelne Pilzfäden, meist nur wenige Tausendstel Millimeter dick.\">Hyphen</dfn>, feinen Pilzfäden, die meist nur wenige Tausendstel Millimeter dick und damit deutlich dünner als ein menschliches Haar sind. Hyphen wachsen an ihren Spitzen, verzweigen sich und können miteinander verschmelzen. So entsteht ein Geflecht, das sich ständig verändert. Wo es ausreichend Nahrung und günstige Lebensbedingungen findet, kann es dichter werden, während andere Teile absterben.",
+   "en": "The mycelium consists of <dfn title=\"Individual fungal threads, usually only a few thousandths of a millimetre thick.\">hyphae</dfn>, fine fungal threads that are usually only a few thousandths of a millimetre thick and thus much thinner than a human hair. Hyphae grow at their tips, branch and can fuse with one another. This creates a network that is constantly changing. Where it finds enough food and favourable living conditions, it can become denser, while other parts die off.",
+   "nl": "Het mycelium bestaat uit <dfn title=\"Afzonderlijke schimmeldraden, meestal maar enkele duizendsten van een millimeter dik.\">hyfen</dfn>, fijne schimmeldraden die meestal maar enkele duizendsten van een millimeter dik zijn en daarmee veel dunner dan een mensenhaar. Hyfen groeien aan hun toppen, vertakken zich en kunnen met elkaar versmelten. Zo ontstaat een netwerk dat voortdurend verandert. Waar het voldoende voedsel en gunstige leefomstandigheden vindt, kan het dichter worden, terwijl andere delen afsterven.",
+   "fr": "Le mycélium est constitué d’<dfn title=\"Filaments fongiques individuels, ne mesurant généralement que quelques millièmes de millimètre d’épaisseur.\">hyphes</dfn>, de fins filaments fongiques qui ne mesurent généralement que quelques millièmes de millimètre d’épaisseur et sont donc bien plus fins qu’un cheveu humain. Les hyphes croissent par leur extrémité, se ramifient et peuvent fusionner entre elles. Il se forme ainsi un réseau en constante évolution. Là où il trouve suffisamment de nourriture et des conditions favorables, il peut se densifier, tandis que d’autres parties dépérissent.",
+   "es": "El micelio está formado por <dfn title=\"Filamentos fúngicos individuales, que suelen medir solo unas milésimas de milímetro de grosor.\">hifas</dfn>, finos filamentos fúngicos que suelen medir solo unas milésimas de milímetro de grosor y son, por tanto, mucho más finos que un cabello humano. Las hifas crecen por sus extremos, se ramifican y pueden fusionarse entre sí. Así surge una red que cambia constantemente. Donde encuentra suficiente alimento y condiciones favorables, puede volverse más densa, mientras otras partes mueren."
+  },
+  "v_34": {
+   "de": "Mykorrhiza, schematisch und nicht maßstäblich: Pilzfäden verbinden sich mit einer Feinwurzel und reichen weit in den Boden.",
+   "en": "Mycorrhiza, schematic and not to scale: fungal threads connect with a fine root and reach far into the soil.",
+   "nl": "Mycorrhiza, schematisch en niet op schaal: schimmeldraden verbinden zich met een fijne wortel en reiken ver de bodem in.",
+   "fr": "Mycorhize, schématique et pas à l’échelle : des filaments fongiques se lient à une radicelle et s’étendent loin dans le sol.",
+   "es": "Micorriza, esquemática y no a escala: los filamentos fúngicos se unen a una raíz fina y se extienden por el suelo."
+  },
+  "v_35": {
+   "de": "Bei der <b>arbuskulären Mykorrhiza</b> wachsen die Pilzfäden in die Wurzel hinein und bilden in einzelnen Zellen der Wurzelrinde fein verzweigte, bäumchenartige Strukturen, die sogenannten <dfn title=\"Fein verzweigte Pilzstruktur in einer Wurzelzelle, umhüllt von der Membran der Pflanze. Von lateinisch arbuscula, Bäumchen.\">Arbuskel</dfn>. Der Name leitet sich vom lateinischen Wort <i>arbuscula</i> ab, das „Bäumchen“ bedeutet.",
+   "en": "In <b>arbuscular mycorrhiza</b>, the fungal threads grow into the root and form finely branched, tree-like structures in individual cells of the root cortex, the so-called <dfn title=\"Finely branched fungal structure in a root cell, enclosed by the plant’s membrane. From Latin arbuscula, little tree.\">arbuscules</dfn>. The name comes from the Latin word <i>arbuscula</i>, meaning “little tree”.",
+   "nl": "Bij de <b>arbusculaire mycorrhiza</b> groeien de schimmeldraden de wortel in en vormen ze in afzonderlijke cellen van de wortelschors fijn vertakte, boompjesachtige structuren, de zogenaamde <dfn title=\"Fijn vertakte schimmelstructuur in een wortelcel, omhuld door het membraan van de plant. Van het Latijnse arbuscula, boompje.\">arbuscules</dfn>. De naam komt van het Latijnse woord <i>arbuscula</i>, dat „boompje” betekent.",
+   "fr": "Dans la <b>mycorhize arbusculaire</b>, les filaments fongiques pénètrent dans la racine et forment, dans certaines cellules du cortex racinaire, des structures finement ramifiées en forme de petits arbres : les <dfn title=\"Structure fongique finement ramifiée dans une cellule de la racine, entourée par la membrane de la plante. Du latin arbuscula, petit arbre.\">arbuscules</dfn>. Le nom vient du latin <i>arbuscula</i>, qui signifie « petit arbre ».",
+   "es": "En la <b>micorriza arbuscular</b>, los filamentos fúngicos penetran en la raíz y forman en determinadas células de la corteza radical estructuras finamente ramificadas con forma de arbolito, los llamados <dfn title=\"Estructura fúngica finamente ramificada en una célula de la raíz, envuelta por la membrana de la planta. Del latín arbuscula, arbolito.\">arbúsculos</dfn>. El nombre procede de la palabra latina <i>arbuscula</i>, que significa «arbolito»."
+  },
+  "v_36": {
+   "de": "Mikroskopaufnahme · Foto: Rajarshi Rit, <a href=\"https://creativecommons.org/licenses/by/4.0/deed.de\">CC BY 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>",
+   "en": "Micrograph · Photo: Rajarshi Rit, <a href=\"https://creativecommons.org/licenses/by/4.0/deed.en\">CC BY 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>",
+   "nl": "Microscoopopname · Foto: Rajarshi Rit, <a href=\"https://creativecommons.org/licenses/by/4.0/deed.nl\">CC BY 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>",
+   "fr": "Microphotographie · Photo : Rajarshi Rit, <a href=\"https://creativecommons.org/licenses/by/4.0/deed.fr\">CC BY 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>",
+   "es": "Micrografía · Foto: Rajarshi Rit, <a href=\"https://creativecommons.org/licenses/by/4.0/deed.es\">CC BY 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>"
+  },
+  "v_37": {
+   "de": "Bildangaben",
+   "en": "Image details",
+   "nl": "Beeldgegevens",
+   "fr": "Détails de l’image",
+   "es": "Datos de la imagen"
+  },
+  "v_38": {
+   "de": "Wurzel der Pferdebohne <i>Macrotyloma uniflorum</i>, gefärbt, Lichtmikroskop (Leica, 40×-Objektiv), University of Burdwan, 2019. Quelle: <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>. Für diese Seite verkleinert.",
+   "en": "Root of horse gram <i>Macrotyloma uniflorum</i>, stained, light microscope (Leica, 40× objective), University of Burdwan, 2019. Source: <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>. Reduced in size for this page.",
+   "nl": "Wortel van <i>Macrotyloma uniflorum</i> (paardengram), gekleurd, lichtmicroscoop (Leica, 40×-objectief), University of Burdwan, 2019. Bron: <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>. Voor deze pagina verkleind.",
+   "fr": "Racine de <i>Macrotyloma uniflorum</i> (horse gram), colorée, microscope optique (Leica, objectif 40×), University of Burdwan, 2019. Source : <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>. Réduite pour cette page.",
+   "es": "Raíz de <i>Macrotyloma uniflorum</i> (horse gram), teñida, microscopio óptico (Leica, objetivo 40×), University of Burdwan, 2019. Fuente: <a href=\"https://commons.wikimedia.org/wiki/File:Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\">Wikimedia Commons</a>. Reducida para esta página."
+  },
+  "v_39": {
+   "de": "Bei der <b>Ektomykorrhiza</b> bleiben die Pilzfäden außerhalb der Pflanzenzellen. Sie umgeben die feinen Wurzelspitzen mit einem dichten Mantel und wachsen zwischen die äußeren Zellen der Wurzel hinein.",
+   "en": "In <b>ectomycorrhiza</b>, the fungal threads remain outside the plant cells. They surround the fine root tips with a dense mantle and grow in between the outer cells of the root.",
+   "nl": "Bij de <b>ectomycorrhiza</b> blijven de schimmeldraden buiten de plantencellen. Ze omgeven de fijne worteltoppen met een dichte mantel en groeien tussen de buitenste cellen van de wortel in.",
+   "fr": "Dans l’<b>ectomycorhize</b>, les filaments fongiques restent à l’extérieur des cellules végétales. Ils entourent les fines extrémités des racines d’un manteau dense et s’insinuent entre les cellules externes de la racine.",
+   "es": "En la <b>ectomicorriza</b>, los filamentos fúngicos permanecen fuera de las células vegetales. Rodean las finas puntas de las raíces con un manto denso y crecen entre las células externas de la raíz."
+  },
+  "v_40": {
+   "de": "Dieses Geflecht zwischen den Zellen wird als <dfn title=\"Geflecht aus Pilzfäden zwischen den äußeren Zellen der Wurzel, ohne in die Zellen einzudringen.\">Hartigsches Netz</dfn> bezeichnet, benannt nach dem Forstbotaniker Theodor Hartig, der es im 19. Jahrhundert beschrieb.",
+   "en": "This network between the cells is called the <dfn title=\"Network of fungal threads between the outer cells of the root, without entering the cells.\">Hartig net</dfn>, named after the forest botanist Theodor Hartig, who described it in the 19th century.",
+   "nl": "Dit netwerk tussen de cellen wordt het <dfn title=\"Netwerk van schimmeldraden tussen de buitenste cellen van de wortel, zonder de cellen binnen te dringen.\">Hartignet</dfn> genoemd, naar de bosbotanicus Theodor Hartig, die het in de 19e eeuw beschreef.",
+   "fr": "Ce réseau entre les cellules est appelé <dfn title=\"Réseau de filaments fongiques entre les cellules externes de la racine, sans pénétrer dans les cellules.\">réseau de Hartig</dfn>, du nom du botaniste forestier Theodor Hartig, qui l’a décrit au XIXe siècle.",
+   "es": "Esta red entre las células se denomina <dfn title=\"Red de filamentos fúngicos entre las células externas de la raíz, sin penetrar en las células.\">red de Hartig</dfn>, en honor al botánico forestal Theodor Hartig, que la describió en el siglo XIX."
+  },
+  "v_41": {
+   "de": "Mikroskopische Darstellungen · Foto: Marc-André Selosse, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.de\">CC0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>",
+   "en": "Microscopic images · Photo: Marc-André Selosse, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.en\">CC0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>",
+   "nl": "Microscopische opnamen · Foto: Marc-André Selosse, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.nl\">CC0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>",
+   "fr": "Images microscopiques · Photo : Marc-André Selosse, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.fr\">CC0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>",
+   "es": "Imágenes microscópicas · Foto: Marc-André Selosse, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.es\">CC0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>"
+  },
+  "v_42": {
+   "de": "Edel-Reizker (<i>Lactarius deliciosus</i>) an Kiefer (<i>Pinus</i>). Standbild aus einem Vortrag von Marc-André Selosse (2020). Kein Maßstab angegeben. Quelle: <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>.",
+   "en": "Saffron milk cap (<i>Lactarius deliciosus</i>) on pine (<i>Pinus</i>). Still from a lecture by Marc-André Selosse (2020). No scale given. Source: <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>.",
+   "nl": "Echte reizker (<i>Lactarius deliciosus</i>) op den (<i>Pinus</i>). Still uit een lezing van Marc-André Selosse (2020). Geen schaal aangegeven. Bron: <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>.",
+   "fr": "Lactaire délicieux (<i>Lactarius deliciosus</i>) sur pin (<i>Pinus</i>). Image extraite d’une conférence de Marc-André Selosse (2020). Pas d’échelle indiquée. Source : <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>.",
+   "es": "Níscalo (<i>Lactarius deliciosus</i>) en pino (<i>Pinus</i>). Fotograma de una conferencia de Marc-André Selosse (2020). Sin escala indicada. Fuente: <a href=\"https://commons.wikimedia.org/wiki/File:Ectomycorhizae_of_Lactarius_deliciosus_on_Pinus.jpg\">Wikimedia Commons</a>."
+  },
+  "v_43": {
+   "de": "<a href=\"/was-wir-wissen\">Mehr dazu: Was wir wissen – und was nicht</a>",
+   "en": "<a href=\"/was-wir-wissen\">More on this: What we know – and what we don’t</a>",
+   "nl": "<a href=\"/was-wir-wissen\">Meer hierover: Wat we weten – en wat niet</a>",
+   "fr": "<a href=\"/was-wir-wissen\">Pour en savoir plus : Ce que nous savons – et ce que nous ignorons</a>",
+   "es": "<a href=\"/was-wir-wissen\">Más sobre esto: Lo que sabemos y lo que no</a>"
+  },
+  "v_44": {
+   "de": "Nachweise",
+   "en": "References",
+   "nl": "Verantwoording",
+   "fr": "Références",
+   "es": "Referencias"
+  },
+  "v_45": {
+   "de": "Bildnachweise stehen jeweils unter den Abbildungen. Alle Quellen des Projekts: <a href=\"/quellen\">Quellen</a>.",
+   "en": "Image credits appear below each image. All of the project’s sources: <a href=\"/quellen\">Sources</a>.",
+   "nl": "De fotoverantwoording staat telkens onder de afbeeldingen. Alle bronnen van het project: <a href=\"/quellen\">Bronnen</a>.",
+   "fr": "Les crédits figurent sous chaque image. Toutes les sources du projet : <a href=\"/quellen\">Sources</a>.",
+   "es": "Los créditos de las imágenes figuran debajo de cada una. Todas las fuentes del proyecto: <a href=\"/quellen\">Fuentes</a>."
+  },
+  "v_46": {
+   "de": "Weiter auf dem Erkenntnisweg · Schritt 2",
+   "en": "Continue on the path of discovery · Step 2",
+   "nl": "Verder op het kennispad · Stap 2",
+   "fr": "Suite du chemin de connaissance · Étape 2",
+   "es": "Sigue el camino del conocimiento · Paso 2"
+  },
+  "v_47": {
+   "de": "<a href=\"/\">Zurück zur Startseite</a> &nbsp;·&nbsp; <a href=\"#titel\">Zum Seitenanfang</a>",
+   "en": "<a href=\"/\">Back to the home page</a> &nbsp;·&nbsp; <a href=\"#titel\">Back to top</a>",
+   "nl": "<a href=\"/\">Terug naar de startpagina</a> &nbsp;·&nbsp; <a href=\"#titel\">Naar boven</a>",
+   "fr": "<a href=\"/\">Retour à l’accueil</a> &nbsp;·&nbsp; <a href=\"#titel\">Haut de page</a>",
+   "es": "<a href=\"/\">Volver a la página de inicio</a> &nbsp;·&nbsp; <a href=\"#titel\">Volver arriba</a>"
+  },
+  "v_48": {
+   "de": "doi.org/",
+   "en": "doi.org/",
+   "nl": "doi.org/",
+   "fr": "doi.org/",
+   "es": "doi.org/"
+  },
+  "v_49": {
+   "de": "Vorschlag",
+   "en": "Proposal",
+   "nl": "Voorstel",
+   "fr": "Proposition",
+   "es": "Propuesta"
+  },
+  "v_50": {
+   "de": "Waldrand, Wiese und Feld nebeneinander im Morgenlicht",
+   "en": "Forest edge, meadow and field side by side in the morning light",
+   "nl": "Bosrand, weide en akker naast elkaar in het ochtendlicht",
+   "fr": "Lisière de forêt, prairie et champ côte à côte dans la lumière du matin",
+   "es": "Linde del bosque, prado y campo uno junto a otro a la luz de la mañana"
+  },
+  "v_51": {
+   "de": "Weißes Pilzgeflecht zwischen feuchtem Laub, Moos und Erde",
+   "en": "White fungal mycelium among damp leaves, moss and soil",
+   "nl": "Wit schimmelnetwerk tussen vochtige bladeren, mos en aarde",
+   "fr": "Mycélium blanc parmi des feuilles humides, de la mousse et de la terre",
+   "es": "Micelio blanco entre hojas húmedas, musgo y tierra"
+  },
+  "v_52": {
+   "de": "Mikroskopaufnahme einer angefärbten Wurzel: blau gefärbte Hyphen und Arbuskel in den Rindenzellen, rechts unten ein Vesikel; Maßstabsbalken 50 Mikrometer",
+   "en": "Micrograph of a stained root: blue-stained hyphae and arbuscules in the cortical cells, a vesicle at bottom right; scale bar 50 micrometres",
+   "nl": "Microscoopopname van een gekleurde wortel: blauw gekleurde hyfen en arbuscules in de schorscellen, rechtsonder een vesikel; schaalbalk 50 micrometer",
+   "fr": "Microphotographie d’une racine colorée : hyphes et arbuscules colorés en bleu dans les cellules corticales, une vésicule en bas à droite ; barre d’échelle 50 micromètres",
+   "es": "Micrografía de una raíz teñida: hifas y arbúsculos teñidos de azul en las células corticales, abajo a la derecha una vesícula; barra de escala de 50 micrómetros"
+  },
+  "v_53": {
+   "de": "Ektomykorrhiza des Edel-Reizkers an einer Kiefernwurzel: Wurzelspitzen, Wurzelquerschnitt und Ausschnitt mit Pilzmantel und Hyphen zwischen den Zellen",
+   "en": "Ectomycorrhiza of the saffron milk cap on a pine root: root tips, root cross-section and detail with fungal mantle and hyphae between the cells",
+   "nl": "Ectomycorrhiza van de echte reizker aan een dennenwortel: worteltoppen, dwarsdoorsnede van de wortel en detail met schimmelmantel en hyfen tussen de cellen",
+   "fr": "Ectomycorhize du lactaire délicieux sur une racine de pin : extrémités racinaires, coupe transversale de la racine et détail avec manteau fongique et hyphes entre les cellules",
+   "es": "Ectomicorriza del níscalo en una raíz de pino: puntas de raíz, sección transversal de la raíz y detalle con manto fúngico e hifas entre las células"
+  },
+  "v_54": {
+   "de": "Vorschlag, noch nicht im Quellenverzeichnis",
+   "en": "Proposal, not yet in the source directory",
+   "nl": "Voorstel, nog niet in de bronnenlijst",
+   "fr": "Proposition, pas encore dans le répertoire des sources",
+   "es": "Propuesta, aún no incluida en el directorio de fuentes"
+  },
+  "weiter_text": {
+   "de": "Was über die elektrische Aktivität von Pilzen bekannt ist, was noch diskutiert wird und wo die Debatte um Netzwerke zwischen Pflanzen steht.",
+   "en": "What is known about the electrical activity of fungi, what is still being debated, and where the debate about networks between plants stands.",
+   "nl": "Wat er bekend is over de elektrische activiteit van schimmels, wat nog ter discussie staat en waar het debat over netwerken tussen planten staat.",
+   "fr": "Ce que l’on sait de l’activité électrique des champignons, ce qui est encore débattu et où en est le débat sur les réseaux entre plantes.",
+   "es": "Qué se sabe de la actividad eléctrica de los hongos, qué se sigue debatiendo y en qué punto está el debate sobre las redes entre plantas."
+  }
+ }
+}

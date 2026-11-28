@@ -1,0 +1,130 @@
+/* Unterseiten (Wissensseiten) – ergänzt startseite_neu.css (Farben, Schrift, Navigation, Fuß).
+   „Leben im Boden“, Gestaltungsentwurf 1, 24.11.2026. Leitbild: Artikel einer wissenschaftlichen
+   Naturzeitschrift: Lesespalte mit Randnotizen, große Abbildungen, Quellen nummeriert. */
+
+/* ---------- Einstieg ---------- */
+.u-hero{position:relative;margin:0;overflow:hidden;background:#000}
+.u-hero-bild{display:block;width:100%;height:min(46vh,420px);object-fit:cover;object-position:50% 45%}
+.u-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,44,32,0) 45%,rgba(11,44,32,.6) 80%,var(--wald) 100%);pointer-events:none}
+.u-hero .hero-bildart{bottom:.6rem}
+.u-kopf{max-width:var(--breit);margin:0 auto;padding:.4rem var(--rand) 2.6rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:0 3.5rem;align-items:start}
+.u-kopf .marke{grid-column:1 / -1;margin-top:-.4rem}
+.u-kopf h1{grid-column:1 / -1;font:400 clamp(2.4rem,5vw,3.8rem)/1.08 'Playfair Display',Georgia,serif;color:#fff;margin:0 0 1.2rem}
+.u-lead p{font-size:1.2rem;line-height:1.62;margin:0 0 .8em}
+.u-einladung{font:italic 1.35rem/1.4 'Playfair Display',Georgia,serif!important;color:#fff}
+.u-inhalt{border-left:1px solid var(--linie);padding-left:1.4rem}
+.u-inhalt ol{list-style:none;margin:0;padding:0;counter-reset:abschnitt}
+.u-inhalt li{counter-increment:abschnitt;padding:.28rem 0;font-size:.98rem}
+.u-inhalt li::before{content:counter(abschnitt);display:inline-block;width:1.5rem;font:500 .74rem/1 'JetBrains Mono',monospace;color:var(--akzent)}
+.u-inhalt a{color:var(--text)!important;text-decoration:none!important}
+.u-inhalt a:hover{color:#fff!important}
+
+/* ---------- Artikel ---------- */
+.zone-artikel{padding-bottom:2rem}
+.artikel{max-width:var(--breit);margin:0 auto}
+.u-kapitel{max-width:none}
+.u-text{max-width:var(--spalte)}
+.u-mitte{margin-left:auto;margin-right:auto;transform:translateX(-140px)}
+.u-raster{display:grid;gap:3rem;align-items:start}
+.u-raster-bild-rechts{grid-template-columns:minmax(0,var(--spalte)) minmax(300px,1fr)}
+.u-raster-bild-links{grid-template-columns:minmax(300px,1fr) minmax(0,var(--spalte))}
+.u-raster .abbildung{margin-top:3.4rem}
+.u-foto-hoch img{aspect-ratio:4/5;object-fit:cover}
+dfn{font-style:normal;border-bottom:1px dotted var(--leise);cursor:help}
+
+/* Randnotizen (Quellen direkt an der Aussage) */
+.mit-rand{position:relative}
+.rn{float:right;clear:right;width:240px;margin:-.2rem -280px .8rem 0;font:400 .8rem/1.45 'Lora',serif;color:var(--leise);border-top:1px solid var(--linie);padding-top:.35rem}
+.rn i{font-style:italic}
+.u-raster .rn{float:none;width:auto;margin:-.3rem 0 .9rem;display:block}
+.u-kapitel{display:flow-root}
+.q{font:500 .68rem/0 'JetBrains Mono',monospace;margin-left:1px}
+.zone .q a{text-decoration:none;color:var(--akzent)}
+.rn-inline{font:400 .8rem/1.45 'Lora',serif;color:var(--leise);border-top:1px solid var(--linie);padding-top:.35rem;margin-top:-.2rem}
+.beleg-fehlt{font:600 .62rem/1 'JetBrains Mono',monospace;color:#9b3d2f;background:#f8e4df;padding:1px 4px;margin-left:3px;border-radius:2px;vertical-align:super}
+
+/* Zwei Formen: großes Schema, darunter Vergleich nebeneinander */
+.u-zwischen{font:italic 400 1.5rem/1.3 'Playfair Display',serif!important;color:var(--stark)!important;max-width:var(--spalte);margin:3rem auto .4rem!important;transform:translateX(-140px)}
+.u-zwischen-text{max-width:var(--spalte);margin:0 auto 1rem;transform:translateX(-140px)}
+.u-schema-breit{margin:1.4rem 0 2.2rem;padding:1.4rem 1.6rem 1rem;background:rgba(255,255,255,.45);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.u-schema-breit figcaption{max-width:760px}
+.u-vergleich{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.u-form h4{font:400 1.35rem/1.25 'Playfair Display',serif;color:var(--stark);margin:0 0 .6rem;padding-top:.6rem;border-top:2px solid var(--akzent)}
+.u-form p{font-size:1.02rem;line-height:1.68}
+.mikro{margin-top:1.2rem}
+.mikro img{aspect-ratio:auto;background:#000}
+.bildangaben{margin-top:.4rem;font-size:.86rem;color:var(--leise)}
+.bildangaben summary{cursor:pointer;font:500 .72rem/1.6 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--akzent);list-style:none}
+.bildangaben summary::-webkit-details-marker{display:none}
+.bildangaben summary::before{content:"+ "}
+.bildangaben[open] summary::before{content:"– "}
+.bildangaben p{margin:.3rem 0 0}
+
+/* Kernsatz als Einschub */
+.u-kernsatz{clear:both;max-width:760px;margin:1.6rem auto .4rem!important;text-align:center}
+
+/* Kurzer Einschub „Mehr als eine Pflanze“ */
+.u-einschub{padding-top:2rem;padding-bottom:2rem}
+.u-einschub-innen{max-width:760px;margin:0 auto;padding:1.4rem 1.8rem;border-left:3px solid var(--akzent);background:rgba(255,255,255,.4)}
+.u-einschub-innen h2{font-size:1.6rem!important}
+
+/* Wie wir Böden verändern: Belastung und Schonung nebeneinander */
+.u-lead-klein{font-size:1.18rem}
+.u-zweiseitig{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:.6rem auto 1.4rem;max-width:980px}
+.u-zweiseitig>div{padding:0 1.8rem}
+.u-zweiseitig>div+div{border-left:1px solid var(--linie)}
+.u-zweiseitig>div:first-child{padding-left:0}
+.u-zweiseitig p{font-size:1.02rem}
+
+/* Quellenliste */
+.u-quellen{max-width:980px;margin:0 auto}
+.quellenliste{margin:0 0 1rem;padding-left:1.6rem;font-size:.92rem;line-height:1.55}
+.quellenliste li{margin:.4rem 0;padding-left:.3rem}
+.quellenliste li::marker{font:500 .78rem 'JetBrains Mono',monospace;color:var(--akzent)}
+.quellenliste li:target{background:rgba(217,166,60,.18)}
+.quellenliste .ww-art{font:500 .66rem/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--akzent);border:1px solid var(--linie);padding:2px 5px;border-radius:2px;white-space:nowrap}
+
+/* Weiter */
+.u-weiter{max-width:980px;margin:0 auto;padding:2.4rem var(--rand) 3rem}
+.zone a.u-weiter-link{display:block;text-decoration:none;padding:1.4rem 0 1.2rem;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.u-weiter-titel{display:block;font:400 clamp(1.7rem,3vw,2.4rem)/1.15 'Playfair Display',serif;color:#fff}
+.u-weiter-titel::after{content:" →";color:var(--akzent)}
+.u-weiter-text{display:block;margin-top:.5rem;color:var(--text);font-size:1.05rem;max-width:640px}
+.u-zurueck{margin-top:1.2rem;font-size:.92rem}
+
+/* Schema „zwei Formen“ (eigene Zeichnung, Papier-Ton) */
+.ill .titel{font:italic 15px 'Playfair Display',Georgia,serif;fill:#9a6a12}
+.ill .klein{font-size:11.5px;fill:#2a2822}
+.ill .leise{font-size:11px;fill:#6b6453;font-style:italic}
+.ill .zelle{fill:#efe6cf;stroke:#5a6658;stroke-width:1.2}
+.ill .membran{fill:none;stroke:#2b6a45;stroke-width:1;stroke-dasharray:3 2}
+.ill .huelle{stroke-dasharray:none;stroke-width:1.2;fill:rgba(43,106,69,.07)}
+.ill .hyphe{fill:none;stroke:#a8741a;stroke-width:1.8;stroke-linecap:round}
+.ill .hyphe.fein{stroke-width:1;opacity:.85}
+.ill .arbuskel path{fill:none;stroke:#a8741a;stroke-width:1.6;stroke-linecap:round}
+.ill .vesikel{fill:rgba(168,116,26,.25);stroke:#a8741a;stroke-width:1.2}
+.ill .mantel{fill:none;stroke:rgba(168,116,26,.24);stroke-width:26}
+.ill .hartig{fill:none;stroke:#a8741a;stroke-width:6;opacity:.75}
+.ill .leitgewebe{fill:#e2d8bd;stroke:#5a6658;stroke-width:1.2}
+
+/* ---------- Schmal ---------- */
+@media (max-width:1180px){
+  .u-mitte,.u-zwischen,.u-zwischen-text{transform:none}
+  .rn{display:none}
+}
+@media (max-width:980px){
+  .u-kopf{grid-template-columns:1fr}
+  .u-inhalt{border-left:0;border-top:1px solid var(--linie);padding:1rem 0 0;margin-top:1rem}
+  .u-raster-bild-rechts,.u-raster-bild-links,.u-vergleich,.u-zweiseitig{grid-template-columns:1fr;gap:1.6rem}
+  .u-raster-bild-links .abbildung{order:2}
+  .u-raster .abbildung{margin-top:0}
+  .u-zweiseitig>div{padding:0}
+  .u-zweiseitig>div+div{border-left:0;border-top:1px solid var(--linie);padding-top:1rem}
+  .u-schema-breit{padding:1rem .6rem;overflow-x:auto}
+  .u-schema-breit svg{min-width:640px}
+}
+@media (max-width:600px){
+  .u-hero-bild{height:min(40vh,300px)}
+  .u-lead p{font-size:1.08rem}
+  .u-einschub-innen{padding:1rem 1.1rem}
+}

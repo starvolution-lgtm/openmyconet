@@ -1,0 +1,259 @@
+{#- biocomm_datenlabor.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/biocomm.json. -#}
+{#- BioComm Datenlabor – Gestaltungsentwurf 1 (27.11.2026). Text: Fassung Robby 27.11.2026. Schaubild als HTML; Bildschirmansichten nur echte Aufnahmen des Datenlabors (folgen). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('biocomm') -%}
+{%- set lang = current_lang() -%}
+{%- macro fk(k) -%}<a class="bc-f" href="{{ ff[k].link }}" title="{{ ff[k].frage }}">{{ k }}</a>{%- endmacro -%}
+{%- set ff = forschungsfragen(lang).nach_kennung -%}
+{% block title %}Das BioComm-Datenlabor – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/biocomm.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/datenlabor_seite.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf dl-kopf">
+    <p class="marke">{{ T('bdl2_marke') }}</p>
+    <h1 id="titel">{{ T('bdl2_h1') }}</h1>
+    <p class="dl-sim-marke">{{ T('bdl2_sim') }}</p>
+    <div class="u-lead">
+      <p>{{ T('bdl2_intro_1') }}</p>
+      <p>{{ T('bdl2_intro_2') }}</p>
+      <p class="u-einladung">{{ T('bdl2_intro_3') }}</p>
+    </div>
+    <p class="dl-knoepfe">{{ T('v_61')|safe }}</p>
+    <figure class="dl-hauptbild">
+      <img src="{{ asset('datenlabor_vorschau.webp') }}" width="1400" height="1064" alt="{{ T('bdl2_hauptbild_alt') }}">
+      <figcaption>{{ T('bdl2_hauptbild_text') }}</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- Einordnung -->
+  <section class="kapitel u-kapitel" id="einordnung">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_042') }}</p>
+      <h2>{{ T('bdl2_zeigt_h2') }}</h2>
+      <p>{{ T('bdl2_zeigt_1') }}</p>
+      <p>{{ T('bdl2_zeigt_2') }}</p>
+    </div>
+    <p class="ww-merksatz">{{ T('bdl2_zeigt_3') }}</p>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bdl2_zeigt_4') }}</p>
+      <p class="wh-verweise">{{ T('v_63')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- Berechnet / echt -->
+  <section class="kapitel u-kapitel" id="berechnet">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bdl2_sim_marke') }}</p>
+      <h2>{{ T('bdl2_echt_h2') }}</h2>
+    </div>
+    <div class="wf-zwei-orte bs-zwei dl-zwei">
+      <div class="dl-simuliert">
+        <p class="ww-debatte-marke">{{ T('bdl2_sim_h') }}</p>
+        <ul>
+          <li>{{ T('bdl2_sim_1') }}</li>
+          <li>{{ T('bdl2_sim_2') }}</li>
+          <li>{{ T('bdl2_sim_3') }}</li>
+        </ul>
+      </div>
+      <div class="dl-umgesetzt">
+        <p class="ww-debatte-marke">{{ T('bdl2_umg_h') }}</p>
+        <ul>
+          <li>{{ T('bdl2_umg_1') }}</li>
+          <li>{{ T('bdl2_umg_2') }}</li>
+          <li>{{ T('bdl2_umg_3') }}</li>
+          <li>{{ T('bdl2_umg_4') }}</li>
+          <li>{{ T('bdl2_umg_5') }}</li>
+          <li>{{ T('bdl2_umg_6') }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weg der Daten -->
+  <section class="kapitel u-kapitel" id="weg">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bdl2_weg_marke') }}</p>
+      <h2>{{ T('bdl2_weg_h2') }}</h2>
+    </div>
+    {#- Schaubild als HTML (übersetzbar), eigene Darstellung. Simulation: Minuten-/Stundenwerte direkt berechnet,
+        Rohdaten nur exemplarisch -- nicht der Eindruck, alles sei aus Rohdaten verdichtet (Robby 27.11.) -#}
+    <figure class="dl-weg" aria-labelledby="dl-weg-titel">
+      <p class="dl-weg-zeile-marke">{{ T('bdl2_weg_heute') }}</p>
+      <ol class="dl-weg-zeile">
+        <li class="dl-w-quelle"><p class="bc-ort">{{ T('bdl2_weg_q_ort') }}</p><h3>{{ T('bdl2_weg_q_h') }}</h3><p>{{ T('bdl2_weg_q_p') }}</p></li>
+        <li class="dl-w-zwei">
+          <p class="dl-w-gabel">{{ T('bdl2_weg_gabel') }}</p>
+          <div><p class="bc-ort">{{ T('bdl2_weg_m_ort') }}</p><h3>{{ T('bdl2_weg_m_h') }}</h3><p>{{ T('bdl2_weg_m_p') }}</p></div>
+          <div class="dl-w-roh"><p class="bc-ort">{{ T('bdl2_weg_r_ort') }}</p><h3>{{ T('bdl2_weg_r_h') }}</h3><p>{{ T('bdl2_weg_r_p') }}</p></div>
+        </li>
+        <li><p class="bc-ort">{{ T('datenplattform') }}</p><h3>{{ T('bdl2_weg_p_h') }}</h3><p>{{ T('bdl2_weg_p_p') }}</p></li>
+        <li class="dl-w-ziel"><p class="bc-ort">{{ T('datenlabor') }}</p><h3>{{ T('bdl2_weg_d_h') }}</h3><p>{{ T('bdl2_weg_d_p') }}</p></li>
+      </ol>
+      <p class="dl-weg-zeile-marke dl-spaeter">{{ T('bdl2_weg_spaeter') }}</p>
+      <ol class="dl-weg-zeile dl-spaeter">
+        <li class="dl-w-quelle"><h3>{{ T('messknoten') }}</h3></li>
+        <li><h3>{{ T('bdl2_weg_s_2') }}</h3></li>
+        <li><h3>{{ T('bdl2_weg_s_3') }}</h3></li>
+        <li class="dl-w-ziel"><h3>{{ T('datenlabor') }}</h3></li>
+      </ol>
+      <figcaption id="dl-weg-titel">{{ T('bdl2_weg_titel') }}</figcaption>
+      <p class="bildnachweis">{{ T('eigene_darstellung') }}</p>
+    </figure>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bdl2_weg_1') }}</p>
+      <p>{{ T('bdl2_weg_2') }}</p>
+      <p>{{ T('bdl2_weg_3') }}</p>
+      <p>{{ T('bdl2_weg_4') }}</p>
+    </div>
+  </section>
+
+  <!-- Szenarien -->
+  <section class="kapitel u-kapitel" id="szenarien">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bdl2_sz_marke') }}</p>
+      <h2>{{ T('bdl2_sz_h2') }}</h2>
+      <p>{{ T('bdl2_sz_1') }}</p>
+      <p>{{ T('bdl2_sz_2') }}</p>
+    </div>
+    <ol class="dl-szenarien">
+      <li><h3>{{ T('bdl2_sz_a_h') }}</h3><p>{{ T('bdl2_sz_a_p') }}</p></li>
+      <li><h3>{{ T('bdl2_sz_b_h') }}</h3><p>{{ T('bdl2_sz_b_p') }}</p></li>
+      <li><h3>{{ T('bdl2_sz_c_h') }}</h3><p>{{ T('bdl2_sz_c_p') }}</p></li>
+      <li><h3>{{ T('bdl2_sz_d_h') }}</h3><p>{{ T('bdl2_sz_d_p') }}</p></li>
+      <li><h3>{{ T('bdl2_sz_e_h') }}</h3><p>{{ T('bdl2_sz_e_p') }}</p></li>
+      <li><h3>{{ T('bdl2_sz_f_h') }}</h3><p>{{ T('bdl2_sz_f_p1') }}</p><p>{{ T('bdl2_sz_f_p2') }}</p></li>
+    </ol>
+    {%- if gw %}
+    {#- Zahlen nur aus der gespeicherten Zählung (omn/datengrundlage.py), nie fest im Text -#}
+    <aside class="dl-grundlage" id="datengrundlage" aria-labelledby="dl-grundlage-titel">
+      <h3 id="dl-grundlage-titel">{{ T('bdl2_g_h') }}</h3>
+      <p class="dl-g-zeile">{{ T('bdl2_g_zeile')|platz(szenarien=gw.szenarien, reihen=gw.reihen, standorte=gw.standorte, jahr=gw.jahr) }}</p>
+      <div class="dl-g-zahlen">
+        <p><span class="dl-g-zahl">{{ gw.roh }}</span> {{ T('bdl2_g_roh') }}<span class="dl-g-klein">{{ T('bdl2_g_bio')|platz(bio=gw.bio) }}</span></p>
+        <p><span class="dl-g-zahl">{{ gw.verdichtet }}</span> {{ T('bdl2_g_verdichtet') }}<span class="dl-g-klein">{{ T('bdl2_g_verdichtet_klein') }}</span></p>
+      </div>
+      <p>{{ T('bdl2_g_1')|platz(roh_dauer=gw.roh_dauer) }}</p>
+      <p>{{ T('bdl2_g_2')|platz(rate=gw.rate) }}</p>
+    </aside>
+    {%- endif %}
+  </section>
+
+  <!-- Tun -->
+  <section class="kapitel u-kapitel" id="erkunden">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bdl2_tun_marke') }}</p>
+      <h2>{{ T('bdl2_tun_h2') }}</h2>
+      <ul class="bs-liste dl-tun">
+        <li>{{ T('bdl2_tun_1') }}</li>
+        <li>{{ T('bdl2_tun_2') }}</li>
+        <li>{{ T('bdl2_tun_3') }}</li>
+        <li>{{ T('bdl2_tun_4') }}</li>
+        <li>{{ T('bdl2_tun_5') }}</li>
+      </ul>
+    </div>
+    {#- Galerie: echte Bildschirmansichten nach der Umbenennung der Messgröße (Robby 27.11.). Erscheint erst, wenn alle
+        Bilder unter app/static/seiten/bilder/ liegen (Route: omn/site_live.py DATENLABOR_GALERIE, Robby 28.11.). -#}
+    {% if galerie %}
+    <figure class="bs-galerie dl-galerie" aria-labelledby="bs-galerie-titel">
+      <ul>
+        {% for b in galerie %}
+        <li><button type="button" class="bs-bild" data-gross="{{ asset(b.datei) }}" data-breite="{{ b.breite }}" data-hoehe="{{ b.hoehe }}" aria-label="{{ T(b.text) }}"><img src="{{ asset(b.datei) }}" width="{{ b.breite }}" height="{{ b.hoehe }}" alt="{{ T(b.text) }}" loading="lazy" decoding="async"></button>
+          <p>{{ T(b.text) }}</p></li>
+        {% endfor %}
+      </ul>
+      <figcaption id="bs-galerie-titel" class="bh-entwurf">{{ T('bdl2_gal_marke') }}</figcaption>
+    </figure>
+    {% endif %}
+    <dialog class="bs-gross" id="bs-gross" aria-label="{{ T('bcs_grossansicht') }}">
+      <button type="button" class="bs-zu" aria-label="{{ T('bcs_schliessen') }}">{{ T('v_50')|safe }}</button>
+      <img src="" alt="">
+      <p class="bs-gross-text"></p>
+    </dialog>
+    <div class="u-text ww-mitte">
+      <aside class="wf-stand dl-wichtig"><p class="wf-stand-marke">{{ T('bdl2_wichtig_h') }}</p>
+        <p>{{ T('bdl2_wichtig_1') }}</p>
+        <p class="mm-betont">{{ T('bdl2_wichtig_2') }}</p>
+        <p>{{ T('bdl2_wichtig_3') }}</p>
+        <p>{{ T('bdl2_wichtig_4') }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="kapitel u-kapitel" id="fragen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bdl2_faq_marke') }}</p>
+      <h2>{{ T('bdl2_faq_h2') }}</h2>
+      <div class="dl-faq">
+        <details><summary>{{ T('bdl2_faq_1_q') }}</summary>
+          <p>{{ T('bdl2_faq_1_a1') }}</p>
+          <p>{{ T('bdl2_faq_1_a2') }}</p></details>
+        <details><summary>{{ T('bdl2_faq_2_q') }}</summary>
+          <p>{{ T('bdl2_faq_2_a') }}</p></details>
+        <details><summary>{{ T('bdl2_faq_3_q') }}</summary>
+          <p>{{ T('bdl2_faq_3_a1') }}</p>
+          <p>{{ T('bdl2_faq_3_a2') }}</p></details>
+        <details><summary>{{ T('bdl2_faq_4_q') }}</summary>
+          <p>{{ T('bdl2_faq_4_a1') }}</p>
+          <p>{{ T('bdl2_faq_4_a2') }}</p>
+          <p>{{ T('v_64')|safe }}</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stand -->
+  <section class="kapitel u-kapitel" id="stand">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcu_stand_marke') }}</p>
+      <h2>{{ T('bdl2_stand_h2') }}</h2>
+    </div>
+    {%- set ps = projektstand(lang) %}
+    <ul class="ws-bereiche bc-stand bh-stand">
+      {%- for b in ps.bereiche if b.id == 'infrastruktur' %}
+      <li class="ws-bereich ws-{{ b.zustand }}">
+        <p class="ws-status"><span class="ws-punkt" aria-hidden="true"></span>{{ b.status }}</p>
+        <h3>{{ b.titel }}</h3>
+        <p>{{ b.kurz }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="u-text ww-mitte">
+      <p class="wh-verweise">{{ T('v_09')|safe }}</p>
+    </div>
+  </section>
+</article>
+</div>
+
+<!-- ===================== Einladung (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter dl-einladung">
+    <h2>{{ T('bdl2_cta_h2') }}</h2>
+    <p>{{ T('bdl2_cta_1') }}</p>
+    <p>{{ T('bdl2_cta_2') }}</p>
+    <p>{{ T('bdl2_cta_3') }}</p>
+    <p class="dl-knoepfe">{{ T('v_61')|safe }}</p>
+    <a class="u-weiter-link" href="/mitmachen">
+      <span class="u-weiter-titel">{{ T('bdl2_weiter_titel') }}</span>
+      <span class="u-weiter-text">{{ T('bdl2_weiter_text') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_65')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

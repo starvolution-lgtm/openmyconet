@@ -1,0 +1,71 @@
+/* News (Übersicht + Artikel) – Gestaltungsentwurf 1 (27.11.2026), eingebaut 28.11.2026 (Etappe 5). Nur Gestaltung,
+   Beiträge unverändert. Kombi-Stil: Waldgrün-Kopf, Papier-Liste; Artikeltext in der Lesespalte. */
+
+.nw-kopf{padding-bottom:2rem}
+.nw-kopf .marke a{color:inherit;text-decoration:none}
+.nw-rahmen{max-width:1100px;margin:0 auto;padding:1.6rem var(--rand) 3rem}
+
+/* Leiste: Hinweis + Sprache */
+.nw-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.4rem;padding:.2rem 0 1rem;border-bottom:1px solid var(--linie);margin-bottom:1.6rem}
+.nw-ki{margin:0;font:500 .74rem/1.4 'JetBrains Mono',monospace;color:var(--leise)}
+.nw-sprache{display:flex;align-items:center;gap:.5rem;font:500 .78rem/1.3 'JetBrains Mono',monospace;color:var(--leise)}
+.nw-sprache select{padding:.3rem .5rem;border:1px solid var(--linie);border-radius:3px;background:#fffdf8;font:inherit;color:var(--text)}
+.nw-filter{margin:-.6rem 0 1.4rem;font-size:.95rem}
+.nw-filter a{margin-left:.6rem;font:500 .78rem/1.3 'JetBrains Mono',monospace}
+
+/* Liste */
+.nw-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem 2.4rem}
+.nw-eintrag{display:flex;flex-direction:column;border-top:2px solid #2b6a45;padding-top:1rem}
+.nw-bild{display:block;margin-bottom:.9rem;overflow:hidden;background:#e9e4d6}
+.nw-bild img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s ease}
+.nw-bild:hover img{transform:scale(1.02)}
+.nw-datum{margin:0 0 .35rem!important;font:500 .72rem/1.4 'JetBrains Mono',monospace!important;letter-spacing:.06em;color:var(--akzent)}
+.nw-eintrag h2{margin:0 0 .45rem;font:400 clamp(1.3rem,2.2vw,1.6rem)/1.22 'Playfair Display',Georgia,serif}
+.nw-eintrag h2 a{color:var(--stark);text-decoration:none}
+.nw-eintrag h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.nw-untertitel{margin:0 0 .6rem;font:italic 1.02rem/1.5 'Playfair Display',Georgia,serif;color:var(--text)}
+.nw-exzerpt{margin:0 0 .7rem;font-size:.96rem;line-height:1.6;color:var(--leise)}
+.nw-weiter{align-self:flex-start;font:500 .8rem/1.3 'JetBrains Mono',monospace;color:#2b6a45}
+.nw-tags{display:flex;flex-wrap:wrap;gap:.35rem .45rem;margin:.8rem 0 0}
+.nw-tags a{padding:.15rem .5rem;border:1px solid var(--linie);border-radius:99px;font:500 .7rem/1.4 'JetBrains Mono',monospace;color:var(--leise);text-decoration:none;background:rgba(255,255,255,.5)}
+.nw-tags a:hover{border-color:#2b6a45;color:#2b6a45}
+
+/* Neuester Beitrag: über die ganze Breite, Bild links, Text rechts */
+.nw-erster{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 2.2rem;align-items:start}
+.nw-erster .nw-bild{margin-bottom:0}
+.nw-erster h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+
+.nw-pager{margin:2.4rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);font:500 .78rem/1.3 'JetBrains Mono',monospace;color:var(--leise);text-align:center}
+.nw-leer{font-style:italic;color:var(--leise)}
+
+/* Artikel */
+.nd-kopf .u-lead{grid-column:1 / -1;max-width:46rem}
+.nd-kopf h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+.nd-datum{grid-column:1 / -1;margin:.2rem 0 0;font:500 .76rem/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#d9a63c}
+.nd-artikel{max-width:860px;margin:0 auto;padding:1.4rem var(--rand) 3rem}
+.nd-zurueck{margin:0 0 1rem;font:500 .8rem/1.3 'JetBrains Mono',monospace}
+.nd-zurueck a{color:#2b6a45}
+.nd-bild{margin:0 0 1.8rem}
+.nd-bild img{display:block;width:100%;height:auto}
+.nd-bild figcaption{margin-top:.4rem}
+.nd-inhalt{max-width:var(--spalte);margin:0 auto;font-size:1.08rem;line-height:1.72;color:var(--text)}
+.nd-inhalt p{margin:0 0 1.05em}
+.nd-inhalt p:empty,.nd-inhalt p:has(> br:only-child){display:none}
+.nd-inhalt h2,.nd-inhalt h3{margin:1.8em 0 .5em;font:400 1.5rem/1.25 'Playfair Display',Georgia,serif;color:var(--stark)}
+.nd-inhalt h3{font-size:1.25rem;font-style:italic}
+.nd-inhalt a{color:#2b6a45;text-underline-offset:3px}
+.nd-inhalt ul,.nd-inhalt ol{padding-left:1.3rem;margin:0 0 1.05em}
+.nd-inhalt li{margin:0 0 .35em}
+.nd-inhalt blockquote{margin:1.4em 0;padding:.2em 0 .2em 1rem;border-left:3px solid var(--akzent);font-style:italic}
+.nd-inhalt img{display:block;max-width:100%;height:auto;margin:.4em 0}
+.nd-inhalt h2:has(img){margin:1.6em 0 .2em}
+.nd-tags{max-width:var(--spalte);margin:2rem auto 0;padding-top:1rem;border-top:1px solid var(--linie)}
+
+@media (max-width:760px){
+  .nw-liste{grid-template-columns:1fr;gap:1.8rem}
+  .nw-erster{display:flex}
+  .nw-erster .nw-bild{margin-bottom:.9rem}
+  .nw-leiste{flex-direction:column;align-items:flex-start}
+  .nd-inhalt{font-size:1.02rem}
+}
+.nw-pager a{color:#2b6a45}

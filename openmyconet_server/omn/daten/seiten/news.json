@@ -1,0 +1,20 @@
+{
+ "_hinweis": "Bedienelemente der News-Seiten (/news, /news/<slug>), Etappe 5 der Website-Neuordnung (28.11.2026). Wortlaut de wie bisher in news.html/news_detail.html; vorher nur Deutsch, seit 28.11.2026 in 5 Sprachen. Die Beiträge selbst stehen in der Datenbank (Tabelle news) und bleiben unverändert.",
+ "texte": {
+  "marke": {"de": "News", "en": "News", "nl": "Nieuws", "fr": "Actualités", "es": "Noticias"},
+  "titel": {"de": "OpenMycoNet News", "en": "OpenMycoNet News", "nl": "OpenMycoNet-nieuws", "fr": "Actualités d’OpenMycoNet", "es": "Noticias de OpenMycoNet"},
+  "meta_beschreibung": {"de": "Neuigkeiten und Updates aus dem OpenMycoNet-Projekt.", "en": "News and updates from the OpenMycoNet project.", "nl": "Nieuws en updates uit het OpenMycoNet-project.", "fr": "Actualités et nouvelles du projet OpenMycoNet.", "es": "Noticias y novedades del proyecto OpenMycoNet."},
+  "ki_hinweis": {"de": "ℹ️ Hinweis: Die Bilder in diesen Beiträgen sind KI-generiert.", "en": "ℹ️ Note: The images in these posts are AI-generated.", "nl": "ℹ️ Let op: de afbeeldingen in deze berichten zijn met AI gegenereerd.", "fr": "ℹ️ Remarque : les images de ces articles sont générées par IA.", "es": "ℹ️ Nota: las imágenes de estas entradas han sido generadas con IA."},
+  "sprache": {"de": "Sprache:", "en": "Language:", "nl": "Taal:", "fr": "Langue :", "es": "Idioma:"},
+  "alle": {"de": "Alle", "en": "All", "nl": "Alle", "fr": "Toutes", "es": "Todos"},
+  "gefiltert": {"de": "Gefiltert nach {tag}", "en": "Filtered by {tag}", "nl": "Gefilterd op {tag}", "fr": "Filtré par {tag}", "es": "Filtrado por {tag}"},
+  "filter_zurueck": {"de": "✕ Filter zurücksetzen", "en": "✕ Reset filter", "nl": "✕ Filter wissen", "fr": "✕ Réinitialiser le filtre", "es": "✕ Quitar el filtro"},
+  "weiterlesen": {"de": "Weiterlesen →", "en": "Read more →", "nl": "Verder lezen →", "fr": "Lire la suite →", "es": "Seguir leyendo →"},
+  "seite_von": {"de": "Seite {seite} von {seiten}", "en": "Page {seite} of {seiten}", "nl": "Pagina {seite} van {seiten}", "fr": "Page {seite} sur {seiten}", "es": "Página {seite} de {seiten}"},
+  "neuer": {"de": "← Neuer", "en": "← Newer", "nl": "← Nieuwer", "fr": "← Plus récents", "es": "← Más recientes"},
+  "aelter": {"de": "Älter →", "en": "Older →", "nl": "Ouder →", "fr": "Plus anciens →", "es": "Más antiguos →"},
+  "leer": {"de": "Noch keine News vorhanden.", "en": "No news yet.", "nl": "Nog geen nieuws.", "fr": "Pas encore d’actualités.", "es": "Todavía no hay noticias."},
+  "alle_news": {"de": "Alle News", "en": "All news", "nl": "Al het nieuws", "fr": "Toutes les actualités", "es": "Todas las noticias"},
+  "zum_seitenanfang": {"de": "Zum Seitenanfang", "en": "Back to top", "nl": "Naar boven", "fr": "Haut de page", "es": "Volver arriba"}
+ }
+}

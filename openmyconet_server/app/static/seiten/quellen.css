@@ -1,0 +1,102 @@
+/* Seite „Quellen“ – Gestaltungsentwurf 1 (25.11.2026). Ergänzt startseite_neu.css + unterseite.css.
+   Leitbild: Literaturverzeichnis einer guten Naturzeitschrift. Links Autoren und Jahr (zum Überfliegen),
+   rechts Titel, Erscheinungsort und das, was die Arbeit zeigt. Keine Karten, keine Leuchtfarben. */
+
+/* ---------- Einstieg: kurz, ohne Bild ---------- */
+.ql-einstieg{padding-top:2.6rem}
+.ql-einstieg .u-kopf{padding-bottom:2.4rem}
+.ql-suche{margin:1.6rem 0 .4rem}
+.ql-suche label{display:block;font:500 .72rem/1 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--akzent);margin-bottom:.6rem}
+.ql-suche-feld{position:relative}
+.ql-suche-feld::before{content:"";position:absolute;left:.1rem;top:50%;width:.8rem;height:.8rem;border:1.5px solid var(--leise);border-radius:50%;transform:translateY(-62%)}
+.ql-suche-feld::after{content:"";position:absolute;left:.82rem;top:58%;width:.4rem;height:1.5px;background:var(--leise);transform:rotate(45deg)}
+.ql-suche input{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid var(--leise);color:#fff;
+  font:italic 1.15rem/1.4 'Lora',Georgia,serif;padding:.45rem .2rem .45rem 1.8rem;border-radius:0;outline:none}
+.ql-suche input::placeholder{color:var(--leise);opacity:.85}
+.ql-suche input:focus{border-bottom-color:var(--akzent)}
+.ql-suche input::-webkit-search-cancel-button{filter:invert(.8)}
+.ql-suche-ergebnis{min-height:1.3em;margin:.45rem 0 0!important;font:500 .8rem/1.4 'JetBrains Mono',monospace!important;color:var(--akzent)}
+.ql-stand{font:500 .78rem/1.4 'JetBrains Mono',monospace!important;letter-spacing:.04em;color:var(--leise);margin-top:.4rem!important}
+.ql-zahl{font:500 .72rem/1 'JetBrains Mono',monospace;color:var(--leise);margin-left:.3rem}
+.ql-inhalt-aend{margin:.7rem 0 0;padding-top:.5rem;border-top:1px dashed var(--linie);font-size:.9rem}
+.ql-inhalt-aend a{color:var(--leise)!important;text-decoration:none!important}
+
+/* ---------- Arbeitsweise: sechs Grundsätze, typografisch ---------- */
+.ql-arbeitsweise{max-width:1100px}
+.ql-grundsaetze{list-style:none;margin:1.2rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.4rem}
+.ql-grundsaetze li{padding:1rem 0 .9rem;border-top:1px solid var(--linie)}
+.ql-grundsaetze h3{margin:0 0 .3rem!important;font:italic 400 1.15rem/1.3 'Playfair Display',serif!important;color:var(--stark)!important}
+.ql-grundsaetze p{margin:0;font-size:.97rem;line-height:1.62}
+.ql-verweis{font-size:.97rem;color:var(--leise);margin-top:.6rem}
+
+/* ---------- Themen ---------- */
+.ql-thema{max-width:1100px}
+.ql-thema-kopf{max-width:760px;margin-bottom:1.4rem}
+.ql-thema-kopf h2{margin-bottom:.5rem!important}
+.ql-thema-satz{margin:0;font-size:1.08rem;color:var(--leise)}
+.ql-liste{border-bottom:1px solid var(--linie)}
+
+/* ---------- Ein Eintrag ---------- */
+.ql{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 2.4rem;padding:1.25rem 0 1.1rem;border-top:1px solid var(--linie);scroll-margin-top:90px}
+.ql:target{background:linear-gradient(90deg,rgba(217,166,60,.16),rgba(217,166,60,0) 80%);box-shadow:-1rem 0 0 rgba(217,166,60,.16)}
+.ql p{margin:0}
+.ql-kopf{padding-top:.15rem}
+.ql-wer{font:400 1.02rem/1.35 'Playfair Display',Georgia,serif;color:var(--stark)}
+.ql-jahr{font:400 1.55rem/1.2 'Playfair Display',Georgia,serif;color:var(--akzent);margin-top:.15rem!important}
+.ql-marken{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem!important}
+.ql-art,.ql-zugang{font:500 .64rem/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;border-radius:2px;white-space:nowrap}
+.ql-art{color:var(--akzent);border:1px solid var(--linie)}
+.ql-art.art-preprint{color:#8a3f2c;border-color:#d8b4a7;background:#f6e6df}
+.ql-art.art-kommentar,.ql-art.art-meinungsbeitrag,.ql-art.art-perspective,.ql-art.art-editorial{color:#5a4a7a;border-color:#cfc5dc}
+.ql-zugang{color:var(--leise);border:1px dashed var(--linie)}
+.ql-zugang.frei{color:#2b6a45;border:1px solid #b9d3c0}
+
+.ql-titel{margin:0 0 .25rem!important;font:400 1.14rem/1.4 'Lora',Georgia,serif!important;color:var(--stark)!important;font-style:normal!important}
+.ql-wo{font-size:.93rem;color:var(--leise);margin-bottom:.6rem!important}
+.ql-label{display:block;font:500 .66rem/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--akzent);margin-bottom:.2rem}
+.ql-zeigt{font-size:1rem;line-height:1.65;max-width:var(--spalte)}
+.ql-wofuer{font-size:.95rem;line-height:1.6;max-width:var(--spalte);margin-top:.6rem!important;padding-left:.8rem;border-left:2px solid var(--linie);color:var(--text)}
+.ql-wofuer .ql-label{color:var(--leise)}
+/* Beziehungen und Korrekturen: ein kompakter Block, Einträge fortlaufend mit Trennpunkt */
+.ql-bez{max-width:var(--spalte);margin-top:.7rem;padding:.45rem .8rem .5rem;background:rgba(255,255,255,.45);border-left:2px solid var(--akzent)}
+.ql-bez .ql-label{margin-bottom:.15rem}
+.ql-bez ul{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.6}
+.ql-bez li{display:inline}
+.ql-bez li+li::before{content:" · ";color:var(--leise);padding:0 .15rem}
+.ql-bez-label{font-style:italic;color:var(--leise)}
+.ql-bez-label::after{content:":"}
+.ql-fuss{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;margin-top:.7rem!important;font:400 .8rem/1.5 'JetBrains Mono',monospace;color:var(--leise)}
+.ql-fuss a{word-break:break-all}
+.ql-frei::before{content:"↗ "}
+.ql-zitiert{font-family:'Lora',Georgia,serif;font-size:.88rem}
+.ql-zitiert a{word-break:normal}
+.zone a.ql-anker{margin-left:auto;text-decoration:none;color:var(--linie);font-size:.95rem}
+.ql:hover .ql-anker,.ql:target .ql-anker{color:var(--akzent)}
+
+.ql-keine{max-width:1100px;margin:0 auto;padding:2rem var(--rand) 3rem;font-size:1.05rem}
+.ql-keine button{font:inherit;background:none;border:0;border-bottom:1px solid currentColor;color:var(--link);cursor:pointer;padding:0;margin-left:.4rem}
+
+/* ---------- Änderungen ---------- */
+.ql-aenderungen{max-width:1100px}
+.ql-aend-liste{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:0 1.4rem;margin:1rem 0 1.4rem;max-width:900px}
+.ql-aend-liste dt,.ql-aend-liste dd{margin:0;padding:.6rem 0;border-top:1px solid var(--linie)}
+.ql-aend-liste dt{font:500 .78rem/1.6 'JetBrains Mono',monospace;color:var(--akzent)}
+.ql-aend-liste dd{font-size:.98rem;line-height:1.6}
+
+/* ---------- Schmal ---------- */
+@media (max-width:980px){
+  .ql-grundsaetze{grid-template-columns:1fr 1fr}
+  .ql{grid-template-columns:170px minmax(0,1fr);gap:0 1.6rem}
+}
+@media (max-width:700px){
+  .ql-einstieg{padding-top:1.6rem}
+  .ql-grundsaetze{grid-template-columns:1fr}
+  .ql{grid-template-columns:1fr;padding:1.1rem 0 1rem}
+  .ql-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;margin-bottom:.5rem;padding-top:0}
+  .ql-jahr{font-size:1.02rem;margin:0!important}
+  .ql-jahr::before{content:"("} .ql-jahr::after{content:")"}
+  .ql-marken{flex-basis:100%;margin-top:.35rem!important}
+  .ql-aend-liste{grid-template-columns:1fr}
+  .ql-aend-liste dd{border-top:0;padding-top:0}
+  .ql:target{box-shadow:none}
+}

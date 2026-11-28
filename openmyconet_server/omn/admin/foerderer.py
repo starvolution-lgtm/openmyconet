@@ -1,7 +1,7 @@
 """Verwaltung der Bewerbungen und der Foerderer-/Kooperations-Eintraege."""
 from flask import render_template, request
 
-from omn import kollaboration
+from omn import kollaboration, sporist
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db
@@ -72,7 +72,9 @@ def foerderer_admin():
             db.session.commit()
             kollaboration.dateien_entfernen(anhang_pfade)
             protokollieren('foerderer_geloescht', f'#{foerderer_id} {eintrag.firma}')
-        elif request.form.get('action') == 'activate':
+        elif request.form.get('action') == 'activate' and (
+                eintrag.typ == 'kooperation' or eintrag.status in ('pending', 'zahlung_eingegangen')):
+            # Sporist-Eintraege im neuen Ablauf werden nur ueber eine Zahlung aktiv (nie ohne).
             eintrag.status = 'active'
             eintrag.aktiviert_am = utcnow()
             eintrag.status_geaendert_am = utcnow()
@@ -94,6 +96,22 @@ def foerderer_admin():
             if rechnung_nr:
                 protokollieren('foerderer_rechnung', f'#{eintrag.id} {rechnung_nr}')
                 nachricht += f' Rechnung {rechnung_nr} erstellt und an {eintrag.email} geschickt.'
+        elif request.form.get('action') == 'annehmen' and eintrag.typ == 'foerderer'                 and eintrag.status == 'eingereicht':
+            # Neuer Sporist-Ablauf (27.11.2026): Annahme -> Mail mit Link zur Zahlungsseite
+            sporist.annehmen(eintrag)
+            protokollieren('sporist_angenommen', f'#{eintrag.id} {eintrag.firma}')
+            nachricht = f'"{eintrag.firma}" angenommen. Die Mail mit dem Link zur Zahlungsseite ist verschickt.'
+        elif request.form.get('action') == 'ueberweisung' and eintrag.typ == 'foerderer'                 and eintrag.status in ('angenommen', 'active', 'abgelaufen'):
+            betrag = request.form.get('betrag', type=float)
+            if not betrag or betrag < sporist.MIN_BETRAG:
+                fehler = f'Bitte den eingegangenen Betrag angeben (mindestens {sporist.MIN_BETRAG} €).'
+            else:
+                zahlung = sporist.zahlung_verbuchen(eintrag, betrag, 'ueberweisung')
+                protokollieren('sporist_ueberweisung', f'#{eintrag.id} {eintrag.firma} {betrag:.2f} '
+                               f'{zahlung.rechnung_nr}')
+                nachricht = (f'Überweisung über {betrag:.2f} € verbucht: "{eintrag.firma}" ist veröffentlicht '
+                             f'bis {zahlung.zeitraum_bis.strftime("%d.%m.%Y")}, Rechnung {zahlung.rechnung_nr} '
+                             f'an {eintrag.email} geschickt.')
         elif request.form.get('action') == 'reject':
             eintrag.status = 'rejected'
             eintrag.status_geaendert_am = utcnow()
@@ -107,7 +125,13 @@ def foerderer_admin():
             fehler = 'Ungültige Aktion.'
 
     liste = Foerderer.query.order_by(
-        db.case((Foerderer.status.in_(['pending', 'zahlung_eingegangen']), 0), else_=1),
+        db.case((Foerderer.status.in_(['eingereicht', 'pending', 'zahlung_eingegangen']), 0),
+                (Foerderer.status == 'angenommen', 1), else_=2),
         Foerderer.erstellt_am.desc()
     ).all()
-    return render_template('foerderer_admin.html', liste=liste, nachricht=nachricht, fehler=fehler)
+    from omn.models import SporistZahlung
+    zahlungen = {}
+    for z in SporistZahlung.query.order_by(SporistZahlung.bezahlt_am.desc()).all():
+        zahlungen.setdefault(z.foerderer_id, []).append(z)
+    return render_template('foerderer_admin.html', liste=liste, nachricht=nachricht, fehler=fehler,
+                           zahlungen=zahlungen, min_betrag=sporist.MIN_BETRAG)

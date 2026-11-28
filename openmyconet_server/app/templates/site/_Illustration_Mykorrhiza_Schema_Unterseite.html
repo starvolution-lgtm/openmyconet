@@ -1,0 +1,38 @@
+{#- Teilvorlage Illustration_Mykorrhiza_Schema_Unterseite.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/leben_im_boden.json. -#}
+{%- set T = seitentexte('leben_im_boden') -%}
+{%- set lang = current_lang() -%}
+<!-- Schemazeichnung Mykorrhiza (Startseite Entwurf 2), vorgesehen für die Unterseite „Leben im Boden“. Braucht die .ill-Klassen aus startseite_neu.css. -->
+<svg class="ill" viewBox="0 0 420 392" role="img" aria-labelledby="ill-myk-titel">
+        <title id="ill-myk-titel">{{ T('v_01') }}</title>
+        <g class="ill-boden">
+          <circle cx="40" cy="70" r="9"/><circle cx="72" cy="112" r="6"/><circle cx="30" cy="150" r="11"/><circle cx="58" cy="236" r="8"/><circle cx="24" cy="282" r="6"/><circle cx="96" cy="300" r="10"/>
+          <circle cx="158" cy="70" r="7"/><circle cx="268" cy="60" r="10"/><circle cx="352" cy="78" r="7"/><circle cx="398" cy="140" r="9"/><circle cx="300" cy="190" r="6"/><circle cx="385" cy="300" r="11"/>
+          <circle cx="250" cy="300" r="7"/><circle cx="170" cy="252" r="5"/><circle cx="120" cy="160" r="5"/>
+        </g>
+        <line class="ill-oberflaeche" x1="0" y1="22" x2="420" y2="22"/>
+        <g class="ill-wurzel">
+          <path d="M205 0 C 208 60, 196 120, 212 330"/>
+          <path class="fein" d="M204 110 C 170 140, 130 160, 96 205"/>
+          <path class="fein" d="M209 190 C 250 210, 300 222, 338 262"/>
+        </g>
+        <g class="ill-hyphen">
+          <path d="M120 176 C 96 160, 70 168, 44 150 M86 170 C 70 190, 52 194, 40 214"/>
+          <path d="M104 198 C 92 230, 80 252, 66 290 M86 240 C 70 246, 50 258, 34 256"/>
+          <path d="M150 154 C 150 120, 128 100, 112 84 M136 120 C 118 128, 96 120, 82 96"/>
+          <path d="M300 236 C 330 214, 360 214, 404 196 M350 214 C 362 190, 376 176, 392 160"/>
+          <path d="M326 252 C 340 280, 352 300, 372 318 M342 282 C 316 296, 296 300, 278 318"/>
+          <path d="M210 150 C 250 136, 290 140, 330 120 C 350 110, 366 96, 380 104 M292 138 C 300 116, 314 100, 320 84"/>
+          <path d="M207 260 C 180 270, 160 290, 140 316"/>
+        </g>
+        <g class="ill-beschriftung">
+          <line x1="214" y1="44" x2="250" y2="34"/><text x="254" y="38">{{ T('v_02') }}</text>
+          <line x1="332" y1="122" x2="352" y2="140"/><text x="300" y="156">{{ T('v_03') }}</text>
+          <line x1="30" y1="161" x2="26" y2="182"/><text x="6" y="196">{{ T('v_04') }}</text>
+        </g>
+        <g class="ill-austausch">
+          <line class="trenner" x1="0" y1="338" x2="420" y2="338"/>
+          <path class="pfeil" d="M0 356 L 28 356" marker-end="url(#spitze)"/><text x="36" y="360">{{ T('v_05') }}</text>
+          <path class="pfeil" d="M28 378 L 0 378" marker-end="url(#spitze)"/><text x="36" y="382">{{ T('v_06') }}</text>
+        </g>
+        <defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="spitze"/></marker></defs>
+      </svg>

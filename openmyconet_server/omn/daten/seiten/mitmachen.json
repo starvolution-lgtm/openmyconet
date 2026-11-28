@@ -1,0 +1,1314 @@
+{
+ "_hinweis": "Seiten „Mitmachen“ (mm_) und „Sporist werden“ (sw_): Fassung Robby 26.11.2026 (Deutsch maßgeblich, mit „aufbereiten“), übersetzt am 26.11.2026. Rollen-Eigennamen Mycelist/Hyphist/Sporist unverändert. Anrede du / you / je / tu / tú wie auf den übrigen Seiten. Messstation = measuring station / meetstation / station de mesure / estación de medición. „finanziell unterstützen“ ohne das Wort „Spende“ (nur im Satz zur Spendenbescheinigung und in „keine Spende“). Formularbeschriftungen und Einwilligungstexte (form_*) sind Vorschläge von Claude, nicht Teil von Robbys Fassung. Beim Einbau als mm_/sw_<schluessel> in translations.json.",
+ "texte": {
+  "mm_titel": {
+   "de": "Mitmachen",
+   "en": "Get involved",
+   "nl": "Doe mee",
+   "fr": "Participer",
+   "es": "Participa"
+  },
+  "mm_marke": {
+   "de": "Mitmachen · Erkenntnisweg, Schritt 6",
+   "en": "Get involved · Path of discovery, step 6",
+   "nl": "Doe mee · Kennispad, stap 6",
+   "fr": "Participer · Chemin de connaissance, étape 6",
+   "es": "Participa · Camino del conocimiento, paso 6"
+  },
+  "mm_bild_alt": {
+   "de": "Zwei Hände greifen in lockeren Waldboden zwischen Laub, Farn und Moos",
+   "en": "Two hands reaching into loose forest soil among leaves, ferns and moss",
+   "nl": "Twee handen grijpen in losse bosgrond tussen bladeren, varens en mos",
+   "fr": "Deux mains plongent dans un sol forestier meuble, entre feuilles, fougères et mousse",
+   "es": "Dos manos se hunden en suelo forestal suelto entre hojas, helechos y musgo"
+  },
+  "mm_bild_nachweis": {
+   "de": "KI-generierte Illustration",
+   "en": "AI-generated illustration",
+   "nl": "Met AI gegenereerde illustratie",
+   "fr": "Illustration générée par IA",
+   "es": "Ilustración generada por IA"
+  },
+  "mm_einstieg_1": {
+   "de": "Mitmachen beginnt nicht mit einer Anmeldung. Wenn du beim Lesen etwas über das Leben im Boden erfahren hast, das du vorher nicht wusstest, hast du bereits teilgenommen.",
+   "en": "Getting involved does not start with signing up. If, while reading, you learned something about life in the soil that you did not know before, you have already taken part.",
+   "nl": "Meedoen begint niet met aanmelden. Als je tijdens het lezen iets over het leven in de bodem te weten bent gekomen dat je nog niet wist, heb je al deelgenomen.",
+   "fr": "Participer ne commence pas par une inscription. Si, en lisant, tu as appris sur la vie du sol quelque chose que tu ne savais pas, tu as déjà participé.",
+   "es": "Participar no empieza con un registro. Si al leer has descubierto algo sobre la vida en el suelo que antes no sabías, ya has participado."
+  },
+  "mm_einstieg_2": {
+   "de": "Lesen, Fragen stellen, sich mit anderen darüber austauschen und weitererzählen – auch das gehört für uns zu OpenMycoNet.",
+   "en": "Reading, asking questions, talking it over with others and passing it on – for us, that is also part of OpenMycoNet.",
+   "nl": "Lezen, vragen stellen, er met anderen over praten en het doorvertellen – ook dat hoort voor ons bij OpenMycoNet.",
+   "fr": "Lire, poser des questions, en discuter avec d’autres et en parler autour de soi – pour nous, cela fait aussi partie d’OpenMycoNet.",
+   "es": "Leer, hacer preguntas, comentarlo con otras personas y contarlo – para nosotros, eso también forma parte de OpenMycoNet."
+  },
+  "mm_einstieg_3": {
+   "de": "Wenn du darüber hinaus etwas beitragen möchtest, findest du hier verschiedene Möglichkeiten.",
+   "en": "If you would like to contribute beyond that, you will find several ways here.",
+   "nl": "Wil je daarnaast iets bijdragen, dan vind je hier verschillende mogelijkheden.",
+   "fr": "Si tu souhaites contribuer davantage, tu trouveras ici plusieurs possibilités.",
+   "es": "Si además quieres aportar algo, aquí encontrarás varias posibilidades."
+  },
+  "auf_dieser_seite": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "mm_wege_marke": {
+   "de": "Auf einen Blick",
+   "en": "At a glance",
+   "nl": "In één oogopslag",
+   "fr": "En bref",
+   "es": "De un vistazo"
+  },
+  "mm_wege_titel": {
+   "de": "Wege, dich zu beteiligen",
+   "en": "Ways to take part",
+   "nl": "Manieren om mee te doen",
+   "fr": "Les façons de participer",
+   "es": "Formas de participar"
+  },
+  "mm_wege_text": {
+   "de": "Bei OpenMycoNet gibt es drei Rollen. Sie unterscheiden sich durch die Art des Beitrags, nicht durch dessen Wert. Keine Rolle setzt eine andere voraus, und du kannst dich auch auf mehreren Wegen beteiligen.",
+   "en": "OpenMycoNet has three roles. They differ in the kind of contribution, not in its value. No role requires another, and you can take part in more than one way.",
+   "nl": "Bij OpenMycoNet zijn er drie rollen. Ze verschillen in de aard van de bijdrage, niet in de waarde ervan. Geen enkele rol veronderstelt een andere, en je kunt ook op meerdere manieren meedoen.",
+   "fr": "OpenMycoNet compte trois rôles. Ils se distinguent par la nature de la contribution, non par sa valeur. Aucun rôle n’en suppose un autre, et tu peux aussi participer de plusieurs façons.",
+   "es": "En OpenMycoNet hay tres roles. Se diferencian por el tipo de aportación, no por su valor. Ningún rol presupone otro, y puedes participar de varias formas a la vez."
+  },
+  "mm_rolle_mycelist": {
+   "de": "Du interessierst dich für unsere Forschung, möchtest mehr erfahren, dich mit anderen austauschen oder selbst einen Blick in unsere Daten werfen.",
+   "en": "You are interested in our research and want to learn more, talk with others or take a look at our data yourself.",
+   "nl": "Je bent geïnteresseerd in ons onderzoek, wilt meer weten, met anderen van gedachten wisselen of zelf eens naar onze data kijken.",
+   "fr": "Tu t’intéresses à notre recherche, tu veux en savoir plus, échanger avec d’autres ou jeter toi-même un œil à nos données.",
+   "es": "Te interesa nuestra investigación y quieres saber más, intercambiar ideas con otras personas o echar tú mismo un vistazo a nuestros datos."
+  },
+  "mm_rolle_hyphist": {
+   "de": "Du möchtest deine Kenntnisse, Erfahrungen oder andere Möglichkeiten im Rahmen einer Zusammenarbeit einbringen.",
+   "en": "You would like to contribute your knowledge, experience or other resources as part of a collaboration.",
+   "nl": "Je wilt je kennis, ervaring of andere mogelijkheden inbrengen in het kader van een samenwerking.",
+   "fr": "Tu souhaites apporter tes connaissances, ton expérience ou d’autres ressources dans le cadre d’une collaboration.",
+   "es": "Quieres aportar tus conocimientos, tu experiencia u otros recursos en el marco de una colaboración."
+  },
+  "mm_rolle_sporist": {
+   "de": "Dein Unternehmen möchte die Entwicklung von OpenMycoNet finanziell unterstützen.",
+   "en": "Your company would like to support the development of OpenMycoNet financially.",
+   "nl": "Je bedrijf wil de ontwikkeling van OpenMycoNet financieel steunen.",
+   "fr": "Ton entreprise souhaite soutenir financièrement le développement d’OpenMycoNet.",
+   "es": "Tu empresa quiere apoyar económicamente el desarrollo de OpenMycoNet."
+  },
+  "mm_quer": {
+   "de": "Unabhängig von diesen Rollen kannst du dich um eine eigene Messstation bewerben. Du kannst OpenMycoNet auch finanziell unterstützen, ohne dich dafür registrieren zu müssen.",
+   "en": "Independently of these roles, you can apply to run a measuring station of your own. You can also support OpenMycoNet financially without having to register.",
+   "nl": "Los van deze rollen kun je je aanmelden voor een eigen meetstation. Je kunt OpenMycoNet ook financieel steunen zonder je daarvoor te registreren.",
+   "fr": "Indépendamment de ces rôles, tu peux poser ta candidature pour une station de mesure à toi. Tu peux aussi soutenir OpenMycoNet financièrement sans avoir à t’inscrire.",
+   "es": "Con independencia de estos roles, puedes solicitar una estación de medición propia. También puedes apoyar económicamente a OpenMycoNet sin necesidad de registrarte."
+  },
+  "mm_myc_titel": {
+   "de": "Dabei sein",
+   "en": "Be part of it",
+   "nl": "Erbij zijn",
+   "fr": "En faire partie",
+   "es": "Formar parte"
+  },
+  "mm_myc_text": {
+   "de": "Als Mycelist bist du kostenlos Teil von OpenMycoNet. Ob du dich für Pilze, Böden, Wälder oder die Auswertung von Messdaten interessierst, spielt keine Rolle. Besondere Vorkenntnisse brauchst du nicht.",
+   "en": "As a Mycelist you are part of OpenMycoNet free of charge. Whether you are interested in fungi, soils, forests or the analysis of measurement data does not matter. You do not need any particular prior knowledge.",
+   "nl": "Als Mycelist ben je gratis deel van OpenMycoNet. Of je nu geïnteresseerd bent in schimmels, bodems, bossen of de analyse van meetdata, maakt niet uit. Bijzondere voorkennis heb je niet nodig.",
+   "fr": "En tant que Mycelist, tu fais partie d’OpenMycoNet gratuitement. Que tu t’intéresses aux champignons, aux sols, aux forêts ou à l’analyse de données de mesure, peu importe. Aucune connaissance préalable particulière n’est nécessaire.",
+   "es": "Como Mycelist formas parte de OpenMycoNet de forma gratuita. Da igual si te interesan los hongos, los suelos, los bosques o el análisis de datos de medición. No necesitas conocimientos previos especiales."
+  },
+  "mm_myc_offen_titel": {
+   "de": "Was dir offensteht",
+   "en": "What is open to you",
+   "nl": "Wat voor jou openstaat",
+   "fr": "Ce qui t’est ouvert",
+   "es": "Lo que tienes a tu alcance"
+  },
+  "mm_myc_offen_1": {
+   "de": "Das Datenlabor, in dem du dir ansehen kannst, wie wir Messdaten verarbeiten und aufbereiten. Die dort verfügbaren Messreihen basieren bisher auf simulierten Daten, die entsprechend gekennzeichnet sind.",
+   "en": "The data lab, where you can see how we process and prepare measurement data. The measurement series available there are so far based on simulated data, which are labelled as such.",
+   "nl": "Het datalab, waar je kunt zien hoe we meetdata verwerken en voorbereiden. De meetreeksen die daar beschikbaar zijn, zijn tot nu toe gebaseerd op gesimuleerde data, die als zodanig zijn gemarkeerd.",
+   "fr": "Le laboratoire de données, où tu peux voir comment nous traitons et préparons les données de mesure. Les séries de mesures qui y sont disponibles reposent pour l’instant sur des données simulées, signalées comme telles.",
+   "es": "El laboratorio de datos, donde puedes ver cómo procesamos y preparamos los datos de medición. Las series de medición disponibles allí se basan por ahora en datos simulados, marcados como tales."
+  },
+  "mm_myc_offen_2": {
+   "de": "Die wissenschaftlichen Themenräume, in denen du dich mit Fachleuten und anderen Interessierten austauschen kannst. Beim ersten Besuch stimmst du den gemeinsamen Nutzungsregeln zu.",
+   "en": "The scientific topic rooms, where you can exchange ideas with experts and other interested people. On your first visit you agree to the shared rules of use.",
+   "nl": "De wetenschappelijke themaruimtes, waar je van gedachten kunt wisselen met vakmensen en andere geïnteresseerden. Bij je eerste bezoek ga je akkoord met de gezamenlijke gebruiksregels.",
+   "fr": "Les espaces thématiques scientifiques, où tu peux échanger avec des spécialistes et d’autres personnes intéressées. Lors de ta première visite, tu acceptes les règles d’utilisation communes.",
+   "es": "Las salas temáticas científicas, donde puedes intercambiar ideas con especialistas y otras personas interesadas. En tu primera visita aceptas las normas de uso comunes."
+  },
+  "mm_myc_offen_3": {
+   "de": "Auf Wunsch erhältst du unsere Neuigkeiten per E-Mail.",
+   "en": "If you wish, you will receive our news by email.",
+   "nl": "Als je wilt, ontvang je ons nieuws per e-mail.",
+   "fr": "Si tu le souhaites, tu reçois nos actualités par e-mail.",
+   "es": "Si lo deseas, recibirás nuestras novedades por correo electrónico."
+  },
+  "mm_anm_titel": {
+   "de": "So funktioniert die Anmeldung",
+   "en": "How signing up works",
+   "nl": "Zo werkt het aanmelden",
+   "fr": "Comment fonctionne l’inscription",
+   "es": "Cómo funciona el registro"
+  },
+  "mm_anm_1": {
+   "de": "Für die Anmeldung benötigen wir lediglich deine E-Mail-Adresse. Deinen Namen kannst du freiwillig angeben.",
+   "en": "To sign up we only need your email address. Giving your name is optional.",
+   "nl": "Voor het aanmelden hebben we alleen je e-mailadres nodig. Je naam kun je vrijwillig opgeven.",
+   "fr": "Pour t’inscrire, nous avons seulement besoin de ton adresse e-mail. Indiquer ton nom est facultatif.",
+   "es": "Para registrarte solo necesitamos tu dirección de correo electrónico. Indicar tu nombre es opcional."
+  },
+  "mm_anm_2": {
+   "de": "Eine Einladung ist nicht erforderlich. Mit der Anmeldung gehst du keine finanziellen Verpflichtungen ein.",
+   "en": "No invitation is needed. Signing up does not commit you to any financial obligations.",
+   "nl": "Een uitnodiging is niet nodig. Met je aanmelding ga je geen financiële verplichtingen aan.",
+   "fr": "Aucune invitation n’est nécessaire. L’inscription ne t’engage à aucune obligation financière.",
+   "es": "No hace falta invitación. Registrarte no implica ninguna obligación económica."
+  },
+  "danach_titel": {
+   "de": "Was danach geschieht",
+   "en": "What happens next",
+   "nl": "Wat er daarna gebeurt",
+   "fr": "Ce qui se passe ensuite",
+   "es": "Qué ocurre después"
+  },
+  "mm_anm_danach_1": {
+   "de": "Du erhältst eine E-Mail mit einem Bestätigungslink. Sobald du diesen anklickst, ist dein Konto aktiviert.",
+   "en": "You will receive an email with a confirmation link. As soon as you click it, your account is activated.",
+   "nl": "Je ontvangt een e-mail met een bevestigingslink. Zodra je daarop klikt, is je account geactiveerd.",
+   "fr": "Tu reçois un e-mail avec un lien de confirmation. Dès que tu cliques dessus, ton compte est activé.",
+   "es": "Recibirás un correo con un enlace de confirmación. En cuanto hagas clic en él, tu cuenta quedará activada."
+  },
+  "mm_anm_danach_2": {
+   "de": "Auch für spätere Anmeldungen benötigst du kein Passwort. Du erhältst auf Anfrage einen Anmeldelink per E-Mail.",
+   "en": "You will not need a password to log in later either. On request, you receive a login link by email.",
+   "nl": "Ook voor latere aanmeldingen heb je geen wachtwoord nodig. Op aanvraag ontvang je een inloglink per e-mail.",
+   "fr": "Pour te connecter par la suite, tu n’as pas non plus besoin de mot de passe. Sur demande, tu reçois un lien de connexion par e-mail.",
+   "es": "Tampoco necesitarás contraseña para entrar más adelante. Cuando lo solicites, recibirás un enlace de acceso por correo electrónico."
+  },
+  "mm_daten_titel": {
+   "de": "Deine Daten und deine Einwilligungen",
+   "en": "Your data and your consents",
+   "nl": "Je gegevens en je toestemmingen",
+   "fr": "Tes données et tes consentements",
+   "es": "Tus datos y tus consentimientos"
+  },
+  "mm_daten_1": {
+   "de": "Für die Verwaltung deines Kontos speichern wir deine E-Mail-Adresse und, sofern angegeben, deinen Namen.",
+   "en": "To manage your account, we store your email address and, if given, your name.",
+   "nl": "Voor het beheer van je account bewaren we je e-mailadres en, als je die hebt opgegeven, je naam.",
+   "fr": "Pour gérer ton compte, nous enregistrons ton adresse e-mail et, si tu l’as indiqué, ton nom.",
+   "es": "Para gestionar tu cuenta guardamos tu dirección de correo electrónico y, si lo has indicado, tu nombre."
+  },
+  "mm_daten_2": {
+   "de": "Zur Dokumentation der Anmeldung werden außerdem der Zeitpunkt und deine IP-Adresse gespeichert. Die IP-Adresse wird nach sechs Monaten gelöscht.",
+   "en": "To document the sign-up, the time and your IP address are also stored. The IP address is deleted after six months.",
+   "nl": "Ter documentatie van de aanmelding worden bovendien het tijdstip en je IP-adres opgeslagen. Het IP-adres wordt na zes maanden verwijderd.",
+   "fr": "Pour documenter l’inscription, la date et l’heure ainsi que ton adresse IP sont également enregistrées. L’adresse IP est supprimée au bout de six mois.",
+   "es": "Para documentar el registro se guardan además la fecha y hora y tu dirección IP. La dirección IP se borra a los seis meses."
+  },
+  "mm_daten_3": {
+   "de": "Ob du unsere Neuigkeiten per E-Mail erhalten möchtest, entscheidest du unabhängig von deiner Anmeldung. Diese Einwilligung ist freiwillig und kann jederzeit über den Abmeldelink in unseren Rundschreiben widerrufen werden.",
+   "en": "Whether you want to receive our news by email is a separate decision from signing up. This consent is voluntary and can be withdrawn at any time via the unsubscribe link in our newsletters.",
+   "nl": "Of je ons nieuws per e-mail wilt ontvangen, beslis je los van je aanmelding. Deze toestemming is vrijwillig en kan op elk moment worden ingetrokken via de afmeldlink in onze nieuwsbrieven.",
+   "fr": "Recevoir nos actualités par e-mail est une décision indépendante de ton inscription. Ce consentement est facultatif et peut être retiré à tout moment via le lien de désinscription présent dans nos envois.",
+   "es": "Decides recibir o no nuestras novedades por correo con independencia de tu registro. Este consentimiento es voluntario y puede retirarse en cualquier momento mediante el enlace de baja de nuestros boletines."
+  },
+  "mm_daten_4": {
+   "de": "Weitere Informationen findest du in unserer Datenschutzerklärung.",
+   "en": "You can find more information in our privacy policy.",
+   "nl": "Meer informatie vind je in onze privacyverklaring.",
+   "fr": "Tu trouveras plus d’informations dans notre politique de confidentialité.",
+   "es": "Encontrarás más información en nuestra política de privacidad."
+  },
+  "mm_hyp_titel": {
+   "de": "Etwas einbringen",
+   "en": "Contribute something",
+   "nl": "Iets inbrengen",
+   "fr": "Apporter sa contribution",
+   "es": "Aportar algo"
+  },
+  "mm_hyp_1": {
+   "de": "Als Hyphist möchtest du dich mit deinen Kenntnissen, Erfahrungen oder Möglichkeiten unmittelbar in die Entwicklung und Forschungsarbeit von OpenMycoNet einbringen – als Einzelperson oder im Rahmen einer Organisation.",
+   "en": "As a Hyphist you want to contribute your knowledge, experience or resources directly to the development and research work of OpenMycoNet – as an individual or as part of an organisation.",
+   "nl": "Als Hyphist wil je je kennis, ervaring of mogelijkheden rechtstreeks inbrengen in de ontwikkeling en het onderzoekswerk van OpenMycoNet – als individu of namens een organisatie.",
+   "fr": "En tant que Hyphist, tu souhaites apporter directement tes connaissances, ton expérience ou tes ressources au développement et au travail de recherche d’OpenMycoNet – à titre individuel ou au sein d’une organisation.",
+   "es": "Como Hyphist quieres aportar directamente tus conocimientos, tu experiencia o tus recursos al desarrollo y al trabajo de investigación de OpenMycoNet, a título individual o en el marco de una organización."
+  },
+  "mm_hyp_2": {
+   "de": "Das kann ganz unterschiedlich aussehen: Fachwissen aus der Biologie, Bodenkunde, Messtechnik oder Datenanalyse, handwerkliche und technische Fähigkeiten, Zugang zu Laboren oder geeigneten Messflächen oder auch Unterstützung bei der Vermittlung unserer Arbeit.",
+   "en": "This can take many forms: expertise in biology, soil science, measurement technology or data analysis, practical and technical skills, access to laboratories or suitable measurement sites, or help in communicating our work.",
+   "nl": "Dat kan er heel verschillend uitzien: vakkennis uit de biologie, bodemkunde, meettechniek of data-analyse, praktische en technische vaardigheden, toegang tot laboratoria of geschikte meetlocaties, of ondersteuning bij het uitdragen van ons werk.",
+   "fr": "Cela peut prendre des formes très diverses : expertise en biologie, en science du sol, en métrologie ou en analyse de données, compétences manuelles et techniques, accès à des laboratoires ou à des terrains de mesure adaptés, ou encore aide pour faire connaître notre travail.",
+   "es": "Puede adoptar formas muy distintas: conocimientos de biología, edafología, técnica de medición o análisis de datos, habilidades manuales y técnicas, acceso a laboratorios o a terrenos de medición adecuados, o también apoyo para dar a conocer nuestro trabajo."
+  },
+  "mm_hyp_3": {
+   "de": "Welche Möglichkeiten einer Zusammenarbeit sich daraus ergeben, besprechen wir gemeinsam.",
+   "en": "We discuss together what possibilities for collaboration arise from this.",
+   "nl": "Welke mogelijkheden voor samenwerking daaruit voortkomen, bespreken we samen.",
+   "fr": "Nous discutons ensemble des possibilités de collaboration qui en découlent.",
+   "es": "Las posibilidades de colaboración que surjan las hablamos juntos."
+  },
+  "mm_hyp_4": {
+   "de": "Als Hyphist stehen dir selbstverständlich auch alle Möglichkeiten eines Mycelists offen.",
+   "en": "As a Hyphist, everything open to a Mycelist is of course open to you as well.",
+   "nl": "Als Hyphist staan vanzelfsprekend ook alle mogelijkheden van een Mycelist voor je open.",
+   "fr": "En tant que Hyphist, tu as bien sûr aussi accès à tout ce qui est ouvert à un Mycelist.",
+   "es": "Como Hyphist, por supuesto también tienes a tu alcance todo lo que puede hacer un Mycelist."
+  },
+  "mm_hyp_knopf": {
+   "de": "Zusammenarbeit anbieten",
+   "en": "Offer a collaboration",
+   "nl": "Samenwerking aanbieden",
+   "fr": "Proposer une collaboration",
+   "es": "Ofrecer una colaboración"
+  },
+  "mm_hyp_danach_1": {
+   "de": "Wir lesen jede Kooperationsanfrage persönlich und melden uns bei dir.",
+   "en": "We read every collaboration request personally and get back to you.",
+   "nl": "We lezen elke samenwerkingsaanvraag persoonlijk en nemen contact met je op.",
+   "fr": "Nous lisons personnellement chaque demande de collaboration et revenons vers toi.",
+   "es": "Leemos personalmente cada solicitud de colaboración y te respondemos."
+  },
+  "mm_hyp_danach_2": {
+   "de": "Falls du noch kein Konto bei OpenMycoNet hast, wird mit deiner Anfrage eines angelegt, das du über einen Link in einer E-Mail bestätigst.",
+   "en": "If you do not yet have an OpenMycoNet account, one is created with your request, which you confirm via a link in an email.",
+   "nl": "Heb je nog geen account bij OpenMycoNet, dan wordt er met je aanvraag een aangemaakt, dat je bevestigt via een link in een e-mail.",
+   "fr": "Si tu n’as pas encore de compte OpenMycoNet, ta demande en crée un, que tu confirmes via un lien reçu par e-mail.",
+   "es": "Si aún no tienes cuenta en OpenMycoNet, se crea una con tu solicitud, que confirmas mediante un enlace en un correo electrónico."
+  },
+  "mm_hyp_danach_3": {
+   "de": "Die Rolle als Hyphist erhältst du, sobald wir eine Zusammenarbeit gemeinsam vereinbart haben.",
+   "en": "You receive the Hyphist role as soon as we have agreed on a collaboration together.",
+   "nl": "De rol van Hyphist krijg je zodra we samen een samenwerking hebben afgesproken.",
+   "fr": "Tu obtiens le rôle de Hyphist dès que nous avons convenu ensemble d’une collaboration.",
+   "es": "Recibes el rol de Hyphist en cuanto hayamos acordado juntos una colaboración."
+  },
+  "mm_hyp_danach_4": {
+   "de": "Ob wir dich oder deine Organisation als Kooperationspartner auf unserer Webseite vorstellen, entscheidest du selbst. Eine öffentliche Nennung erfolgt nur mit deinem ausdrücklichen Einverständnis.",
+   "en": "You decide yourself whether we present you or your organisation as a collaboration partner on our website. We will only name you publicly with your explicit consent.",
+   "nl": "Of we jou of je organisatie als samenwerkingspartner op onze website voorstellen, bepaal je zelf. Een openbare vermelding gebeurt alleen met je uitdrukkelijke toestemming.",
+   "fr": "C’est toi qui décides si nous te présentons, toi ou ton organisation, comme partenaire sur notre site web. Une mention publique n’a lieu qu’avec ton accord explicite.",
+   "es": "Tú decides si te presentamos a ti o a tu organización como socio de colaboración en nuestra web. Solo te mencionaremos públicamente con tu consentimiento expreso."
+  },
+  "mm_spo_titel": {
+   "de": "Als Unternehmen fördern",
+   "en": "Support as a company",
+   "nl": "Als bedrijf steunen",
+   "fr": "Soutenir en tant qu’entreprise",
+   "es": "Apoyar como empresa"
+  },
+  "mm_spo_1": {
+   "de": "Als Sporist unterstützt dein Unternehmen die Entwicklung von OpenMycoNet mit einem Jahresbeitrag.",
+   "en": "As a Sporist, your company supports the development of OpenMycoNet with an annual contribution.",
+   "nl": "Als Sporist steunt je bedrijf de ontwikkeling van OpenMycoNet met een jaarlijkse bijdrage.",
+   "fr": "En tant que Sporist, ton entreprise soutient le développement d’OpenMycoNet par une contribution annuelle.",
+   "es": "Como Sporist, tu empresa apoya el desarrollo de OpenMycoNet con una aportación anual."
+  },
+  "mm_spo_2": {
+   "de": "Im Gegenzug stellen wir dein Unternehmen zwölf Monate lang mit Namen, Logo, einer kurzen Beschreibung und einem Link auf unserer Webseite vor.",
+   "en": "In return, we present your company on our website for twelve months with its name, logo, a short description and a link.",
+   "nl": "In ruil daarvoor stellen we je bedrijf twaalf maanden lang voor op onze website, met naam, logo, een korte beschrijving en een link.",
+   "fr": "En contrepartie, nous présentons ton entreprise sur notre site pendant douze mois, avec son nom, son logo, une courte description et un lien.",
+   "es": "A cambio, presentamos a tu empresa en nuestra web durante doce meses con su nombre, logotipo, una breve descripción y un enlace."
+  },
+  "jahresbeitrag_hoehe": {
+   "de": "Die Höhe des Jahresbeitrags bestimmst du selbst. Er beginnt bei 50 Euro.",
+   "en": "You decide the amount of the annual contribution yourself. It starts at 50 euros.",
+   "nl": "De hoogte van de jaarlijkse bijdrage bepaal je zelf. Die begint bij 50 euro.",
+   "fr": "Tu fixes toi-même le montant de la contribution annuelle. Il commence à 50 euros.",
+   "es": "Tú decides la cuantía de la aportación anual. Empieza en 50 euros."
+  },
+  "gleichwertig": {
+   "de": "Alle Sporists werden unabhängig von der Höhe ihres Beitrags gleichwertig dargestellt.",
+   "en": "All Sporists are presented equally, regardless of the size of their contribution.",
+   "nl": "Alle Sporists worden gelijkwaardig weergegeven, ongeacht de hoogte van hun bijdrage.",
+   "fr": "Tous les Sporists sont présentés de la même manière, quel que soit le montant de leur contribution.",
+   "es": "Todos los Sporists se presentan por igual, independientemente de la cuantía de su aportación."
+  },
+  "mm_spo_3": {
+   "de": "Auch als Sporist stehen dir alle Möglichkeiten eines Mycelists offen.",
+   "en": "As a Sporist, too, everything open to a Mycelist is open to you.",
+   "nl": "Ook als Sporist staan alle mogelijkheden van een Mycelist voor je open.",
+   "fr": "En tant que Sporist, tu as aussi accès à tout ce qui est ouvert à un Mycelist.",
+   "es": "También como Sporist tienes a tu alcance todo lo que puede hacer un Mycelist."
+  },
+  "mm_spo_weiter": {
+   "de": "Weitere Informationen: Sporist werden",
+   "en": "More information: Become a Sporist",
+   "nl": "Meer informatie: Sporist worden",
+   "fr": "En savoir plus : devenir Sporist",
+   "es": "Más información: hazte Sporist"
+  },
+  "mm_mess_titel": {
+   "de": "Selbst messen",
+   "en": "Measure for yourself",
+   "nl": "Zelf meten",
+   "fr": "Mesurer soi-même",
+   "es": "Medir por tu cuenta"
+  },
+  "mm_mess_1": {
+   "de": "Wer eine Messstation betreibt, leistet einen eigenen Beitrag zu unserer Forschung.",
+   "en": "Anyone who runs a measuring station makes a contribution of their own to our research.",
+   "nl": "Wie een meetstation beheert, levert een eigen bijdrage aan ons onderzoek.",
+   "fr": "Exploiter une station de mesure, c’est apporter sa propre contribution à notre recherche.",
+   "es": "Quien opera una estación de medición hace una aportación propia a nuestra investigación."
+  },
+  "mm_mess_2": {
+   "de": "Dabei geht es um mehr als das Aufstellen und Betreuen eines Messgeräts. Du kennst deinen Standort und kannst Veränderungen beobachten, die ein Messgerät allein nicht erfassen kann.",
+   "en": "It is about more than setting up and looking after a measuring device. You know your site and can observe changes that a measuring device alone cannot capture.",
+   "nl": "Het gaat om meer dan het plaatsen en verzorgen van een meetapparaat. Je kent je locatie en kunt veranderingen waarnemen die een meetapparaat alleen niet kan vastleggen.",
+   "fr": "Il s’agit de plus que d’installer et d’entretenir un appareil de mesure. Tu connais ton site et tu peux observer des changements qu’un appareil seul ne peut pas saisir.",
+   "es": "Se trata de algo más que instalar y cuidar un equipo de medición. Conoces tu emplazamiento y puedes observar cambios que un equipo por sí solo no puede registrar."
+  },
+  "mm_frage_1": {
+   "de": "Wann wurde gemäht oder der Boden bearbeitet?",
+   "en": "When was it mown or the soil worked?",
+   "nl": "Wanneer is er gemaaid of de bodem bewerkt?",
+   "fr": "Quand a-t-on fauché ou travaillé le sol ?",
+   "es": "¿Cuándo se segó o se trabajó el suelo?"
+  },
+  "mm_frage_2": {
+   "de": "Wo sammelt sich nach einem Regenschauer das Wasser?",
+   "en": "Where does water collect after a shower?",
+   "nl": "Waar verzamelt zich het water na een regenbui?",
+   "fr": "Où l’eau s’accumule-t-elle après une averse ?",
+   "es": "¿Dónde se acumula el agua después de un chaparrón?"
+  },
+  "mm_frage_3": {
+   "de": "Wann erscheinen welche Pilze?",
+   "en": "When do which fungi appear?",
+   "nl": "Wanneer verschijnen welke paddenstoelen?",
+   "fr": "Quels champignons apparaissent, et quand ?",
+   "es": "¿Qué hongos aparecen, y cuándo?"
+  },
+  "mm_mess_3": {
+   "de": "Solche Beobachtungen helfen uns, die Bedingungen zu verstehen, unter denen unsere Messdaten entstehen, und Messreihen verschiedener Standorte miteinander zu vergleichen.",
+   "en": "Such observations help us understand the conditions under which our measurement data arise and compare measurement series from different sites.",
+   "nl": "Zulke waarnemingen helpen ons de omstandigheden te begrijpen waaronder onze meetdata ontstaan, en meetreeksen van verschillende locaties met elkaar te vergelijken.",
+   "fr": "De telles observations nous aident à comprendre les conditions dans lesquelles nos données de mesure sont obtenues et à comparer entre elles des séries de mesures de différents sites.",
+   "es": "Estas observaciones nos ayudan a entender las condiciones en las que se generan nuestros datos de medición y a comparar series de medición de distintos emplazamientos."
+  },
+  "mm_mess_verweis": {
+   "de": "Warum das wichtig ist, erklären wir auf der Seite „Wie wir forschen“",
+   "en": "We explain why this matters on the page “How we do research”",
+   "nl": "Waarom dat belangrijk is, leggen we uit op de pagina ‘Hoe we onderzoek doen’",
+   "fr": "Nous expliquons pourquoi c’est important sur la page « Notre façon de chercher »",
+   "es": "Explicamos por qué es importante en la página «Cómo investigamos»"
+  },
+  "stand_marke": {
+   "de": "Wo wir heute stehen",
+   "en": "Where we stand today",
+   "nl": "Waar we vandaag staan",
+   "fr": "Où nous en sommes aujourd’hui",
+   "es": "Dónde estamos hoy"
+  },
+  "mm_stand_1": {
+   "de": "Du kannst dich bereits heute für den Betrieb einer Messstation bewerben, auch wenn du außerhalb Deutschlands lebst.",
+   "en": "You can already apply today to run a measuring station, even if you live outside Germany.",
+   "nl": "Je kunt je nu al aanmelden voor het beheer van een meetstation, ook als je buiten Duitsland woont.",
+   "fr": "Tu peux dès aujourd’hui poser ta candidature pour exploiter une station de mesure, même si tu vis hors d’Allemagne.",
+   "es": "Ya hoy puedes solicitar operar una estación de medición, aunque vivas fuera de Alemania."
+  },
+  "mm_stand_2": {
+   "de": "Einsatzbereite Messgeräte stehen derzeit allerdings noch nicht zur Verfügung. Wir arbeiten an der Fertigstellung der Messelektronik und an einer geeigneten Herstellung unserer Bodensonden.",
+   "en": "However, ready-to-use measuring devices are not yet available. We are working on completing the measurement electronics and on a suitable way of manufacturing our soil probes.",
+   "nl": "Gebruiksklare meetapparaten zijn op dit moment echter nog niet beschikbaar. We werken aan de afronding van de meetelektronica en aan een geschikte productie van onze bodemsondes.",
+   "fr": "Des appareils de mesure prêts à l’emploi ne sont toutefois pas encore disponibles. Nous travaillons à l’achèvement de l’électronique de mesure et à un mode de fabrication adapté pour nos sondes de sol.",
+   "es": "Sin embargo, todavía no hay equipos de medición listos para usar. Estamos trabajando en terminar la electrónica de medición y en una forma adecuada de fabricar nuestras sondas de suelo."
+  },
+  "mm_stand_3": {
+   "de": "Verbindliche Vereinbarungen über die Einrichtung von Messstationen treffen wir erst, wenn Messungen tatsächlich durchgeführt werden können.",
+   "en": "We will only make binding agreements on setting up measuring stations once measurements can actually be carried out.",
+   "nl": "Bindende afspraken over het inrichten van meetstations maken we pas wanneer er echt gemeten kan worden.",
+   "fr": "Nous ne concluons d’accords fermes sur l’installation de stations de mesure que lorsque des mesures peuvent réellement être effectuées.",
+   "es": "Solo cerraremos acuerdos vinculantes sobre la instalación de estaciones de medición cuando realmente se puedan realizar mediciones."
+  },
+  "mm_stand_4": {
+   "de": "Eine Bewerbung ist deshalb noch keine Zusage für ein Messgerät oder einen bestimmten Zeitpunkt.",
+   "en": "An application is therefore not yet a commitment to a measuring device or a particular date.",
+   "nl": "Een aanmelding is daarom nog geen toezegging voor een meetapparaat of een bepaald tijdstip.",
+   "fr": "Une candidature ne vaut donc pas encore promesse d’un appareil de mesure ni d’une date précise.",
+   "es": "Por eso, una solicitud aún no es una garantía de recibir un equipo de medición ni de una fecha determinada."
+  },
+  "mm_mitbringen_titel": {
+   "de": "Was du mitbringen solltest",
+   "en": "What you should bring",
+   "nl": "Wat je zou moeten meebrengen",
+   "fr": "Ce que tu devrais apporter",
+   "es": "Lo que deberías aportar"
+  },
+  "mm_mitbringen_1": {
+   "de": "Einen geeigneten Standort, den du kennst und über längere Zeit nutzen darfst, beispielsweise einen Garten, ein Waldstück, eine Wiese oder eine landwirtschaftliche Fläche.",
+   "en": "A suitable site that you know and may use over a longer period, for example a garden, a piece of woodland, a meadow or agricultural land.",
+   "nl": "Een geschikte locatie die je kent en langere tijd mag gebruiken, bijvoorbeeld een tuin, een stuk bos, een weide of een landbouwperceel.",
+   "fr": "Un site adapté que tu connais et que tu peux utiliser sur une longue période, par exemple un jardin, un bois, une prairie ou une parcelle agricole.",
+   "es": "Un emplazamiento adecuado que conozcas y que puedas usar durante bastante tiempo, por ejemplo un jardín, un trozo de bosque, un prado o una parcela agrícola."
+  },
+  "mm_mitbringen_2": {
+   "de": "Die Bereitschaft, eine Messstation langfristig zu betreuen. Wir streben eine Messdauer von mindestens drei Monaten an, wünschen uns aber möglichst Messreihen über mehrere Jahreszeiten hinweg.",
+   "en": "A willingness to look after a measuring station in the long term. We aim for a measurement period of at least three months, but ideally would like measurement series spanning several seasons.",
+   "nl": "De bereidheid om een meetstation langdurig te verzorgen. We streven naar een meetduur van minstens drie maanden, maar wensen bij voorkeur meetreeksen over meerdere seizoenen.",
+   "fr": "La volonté de t’occuper d’une station de mesure sur la durée. Nous visons une durée de mesure d’au moins trois mois, mais souhaitons de préférence des séries couvrant plusieurs saisons.",
+   "es": "La disposición a cuidar una estación de medición a largo plazo. Aspiramos a una duración mínima de tres meses, pero idealmente nos gustaría contar con series de medición a lo largo de varias estaciones del año."
+  },
+  "mm_mitbringen_3": {
+   "de": "Die Bereitschaft, die Bedingungen am Standort nach gemeinsamen Regeln zu dokumentieren und besondere Ereignisse oder Störungen festzuhalten.",
+   "en": "A willingness to document the conditions at the site according to shared rules and to record special events or disturbances.",
+   "nl": "De bereidheid om de omstandigheden op de locatie volgens gezamenlijke regels te documenteren en bijzondere gebeurtenissen of storingen vast te leggen.",
+   "fr": "La volonté de documenter les conditions du site selon des règles communes et de consigner les événements particuliers ou les perturbations.",
+   "es": "La disposición a documentar las condiciones del emplazamiento según normas comunes y a registrar acontecimientos especiales o perturbaciones."
+  },
+  "mm_mess_4": {
+   "de": "Du musst weder löten noch programmieren können. Auch eine wissenschaftliche Ausbildung ist keine Voraussetzung.",
+   "en": "You do not need to be able to solder or program. A scientific background is not a requirement either.",
+   "nl": "Je hoeft niet te kunnen solderen of programmeren. Ook een wetenschappelijke opleiding is geen voorwaarde.",
+   "fr": "Tu n’as besoin de savoir ni souder ni programmer. Une formation scientifique n’est pas non plus requise.",
+   "es": "No necesitas saber soldar ni programar. Tampoco es requisito tener formación científica."
+  },
+  "mm_mess_5": {
+   "de": "Welche technischen Voraussetzungen erfüllt sein müssen und unter welchen Bedingungen wir die Messgeräte zur Verfügung stellen können, teilen wir dir rechtzeitig vor Beginn der Messungen mit.",
+   "en": "We will let you know in good time before measurements begin which technical requirements must be met and on what terms we can provide the measuring devices.",
+   "nl": "Aan welke technische voorwaarden moet worden voldaan en onder welke voorwaarden we de meetapparaten ter beschikking kunnen stellen, laten we je tijdig voor het begin van de metingen weten.",
+   "fr": "Nous t’indiquerons suffisamment tôt avant le début des mesures quelles conditions techniques doivent être remplies et à quelles conditions nous pouvons mettre les appareils de mesure à disposition.",
+   "es": "Te comunicaremos con antelación suficiente antes del inicio de las mediciones qué requisitos técnicos deben cumplirse y en qué condiciones podemos facilitar los equipos de medición."
+  },
+  "mm_bew_danach_1": {
+   "de": "Wir lesen deine Bewerbung persönlich.",
+   "en": "We read your application personally.",
+   "nl": "We lezen je aanmelding persoonlijk.",
+   "fr": "Nous lisons personnellement ta candidature.",
+   "es": "Leemos tu solicitud personalmente."
+  },
+  "mm_bew_danach_2": {
+   "de": "Falls du noch kein Konto bei OpenMycoNet hast, wird mit deiner Bewerbung eines angelegt. Dieses bestätigst du über einen Link in einer E-Mail.",
+   "en": "If you do not yet have an OpenMycoNet account, one is created with your application. You confirm it via a link in an email.",
+   "nl": "Heb je nog geen account bij OpenMycoNet, dan wordt er met je aanmelding een aangemaakt. Dat bevestig je via een link in een e-mail.",
+   "fr": "Si tu n’as pas encore de compte OpenMycoNet, ta candidature en crée un. Tu le confirmes via un lien reçu par e-mail.",
+   "es": "Si aún no tienes cuenta en OpenMycoNet, se crea una con tu solicitud. La confirmas mediante un enlace en un correo electrónico."
+  },
+  "mm_bew_danach_3": {
+   "de": "Anschließend kannst du in deinem persönlichen Bereich den Stand deiner Bewerbung einsehen.",
+   "en": "You can then see the status of your application in your personal area.",
+   "nl": "Daarna kun je in je persoonlijke omgeving de stand van je aanmelding bekijken.",
+   "fr": "Tu peux ensuite consulter l’état de ta candidature dans ton espace personnel.",
+   "es": "Después puedes consultar el estado de tu solicitud en tu área personal."
+  },
+  "mm_bew_danach_4": {
+   "de": "Sobald erste einsatzbereite Messgeräte zur Verfügung stehen, können wir gemeinsam klären, ob und unter welchen Bedingungen eine Messstation an deinem Standort eingerichtet werden kann.",
+   "en": "As soon as the first ready-to-use measuring devices are available, we can work out together whether, and on what terms, a measuring station can be set up at your site.",
+   "nl": "Zodra de eerste gebruiksklare meetapparaten beschikbaar zijn, kunnen we samen bekijken of en onder welke voorwaarden er op jouw locatie een meetstation kan worden ingericht.",
+   "fr": "Dès que les premiers appareils de mesure prêts à l’emploi seront disponibles, nous pourrons voir ensemble si, et à quelles conditions, une station de mesure peut être installée sur ton site.",
+   "es": "En cuanto haya los primeros equipos de medición listos para usar, podremos aclarar juntos si se puede instalar una estación de medición en tu emplazamiento y en qué condiciones."
+  },
+  "mm_bew_daten_titel": {
+   "de": "Deine Daten",
+   "en": "Your data",
+   "nl": "Je gegevens",
+   "fr": "Tes données",
+   "es": "Tus datos"
+  },
+  "mm_bew_daten_1": {
+   "de": "Wir verwenden deine Bewerbungsdaten zur Bearbeitung deiner Bewerbung und zur Planung möglicher Messstandorte.",
+   "en": "We use your application data to process your application and to plan possible measurement sites.",
+   "nl": "We gebruiken je aanmeldgegevens om je aanmelding te behandelen en mogelijke meetlocaties te plannen.",
+   "fr": "Nous utilisons les données de ta candidature pour la traiter et pour planifier de possibles sites de mesure.",
+   "es": "Utilizamos los datos de tu solicitud para tramitarla y para planificar posibles puntos de medición."
+  },
+  "mm_bew_daten_2": {
+   "de": "Die Angabe einer genauen Adresse ist freiwillig. Möchtest du die Karte oder die Adresssuche nutzen, werden die entsprechenden Dienste von OpenStreetMap erst nach deiner Aktivierung geladen.",
+   "en": "Giving an exact address is optional. If you want to use the map or the address search, the corresponding OpenStreetMap services are only loaded after you activate them.",
+   "nl": "Het opgeven van een exact adres is vrijwillig. Wil je de kaart of de adreszoekfunctie gebruiken, dan worden de betreffende diensten van OpenStreetMap pas na jouw activering geladen.",
+   "fr": "Indiquer une adresse précise est facultatif. Si tu veux utiliser la carte ou la recherche d’adresse, les services OpenStreetMap correspondants ne sont chargés qu’après ton activation.",
+   "es": "Indicar una dirección exacta es opcional. Si quieres usar el mapa o la búsqueda de direcciones, los servicios correspondientes de OpenStreetMap solo se cargan después de que los actives."
+  },
+  "mm_bew_daten_3": {
+   "de": "Eine Bewerbung ist auch ohne Nutzung dieser Funktionen möglich.",
+   "en": "You can also apply without using these functions.",
+   "nl": "Je kunt je ook aanmelden zonder deze functies te gebruiken.",
+   "fr": "Il est aussi possible de candidater sans utiliser ces fonctions.",
+   "es": "También puedes presentar la solicitud sin usar estas funciones."
+  },
+  "mm_bew_daten_4": {
+   "de": "Wird später an deinem Standort gemessen, veröffentlichen wir keine genauen Standortkoordinaten. Die öffentliche geografische Zuordnung erfolgt über ein Rasterfeld von zehn mal zehn Kilometern.",
+   "en": "If measurements are later taken at your site, we do not publish exact site coordinates. The public geographic assignment is made via a grid square of ten by ten kilometres.",
+   "nl": "Wordt er later op jouw locatie gemeten, dan publiceren we geen exacte coördinaten. De openbare geografische toewijzing gebeurt via een rastervak van tien bij tien kilometer.",
+   "fr": "Si des mesures sont effectuées plus tard sur ton site, nous ne publions pas ses coordonnées exactes. La localisation publique se fait par une maille de dix kilomètres sur dix.",
+   "es": "Si más adelante se mide en tu emplazamiento, no publicaremos coordenadas exactas. La asignación geográfica pública se hace mediante una cuadrícula de diez por diez kilómetros."
+  },
+  "mm_bew_daten_5": {
+   "de": "Unser Ziel ist es, die erhobenen Messdaten als offenen wissenschaftlichen Datensatz zur Verfügung zu stellen. Über die Bedingungen der Datenbereitstellung und die verwendete Lizenz informieren wir dich vor Beginn der Messungen.",
+   "en": "Our aim is to make the collected measurement data available as an open scientific dataset. We will inform you about the terms of data provision and the licence used before measurements begin.",
+   "nl": "Ons doel is de verzamelde meetdata als open wetenschappelijke dataset beschikbaar te stellen. Over de voorwaarden van de terbeschikkingstelling en de gebruikte licentie informeren we je vóór het begin van de metingen.",
+   "fr": "Notre objectif est de mettre les données de mesure recueillies à disposition sous forme de jeu de données scientifique ouvert. Nous t’informerons des conditions de mise à disposition et de la licence utilisée avant le début des mesures.",
+   "es": "Nuestro objetivo es poner los datos de medición recogidos a disposición como conjunto de datos científico abierto. Te informaremos de las condiciones de publicación y de la licencia utilizada antes de que empiecen las mediciones."
+  },
+  "mm_unt_marke": {
+   "de": "Unterstützen",
+   "en": "Support",
+   "nl": "Steunen",
+   "fr": "Soutenir",
+   "es": "Apoyar"
+  },
+  "mm_unt_titel": {
+   "de": "OpenMycoNet finanziell unterstützen",
+   "en": "Support OpenMycoNet financially",
+   "nl": "OpenMycoNet financieel steunen",
+   "fr": "Soutenir financièrement OpenMycoNet",
+   "es": "Apoyar económicamente a OpenMycoNet"
+  },
+  "mm_unt_1": {
+   "de": "OpenMycoNet wird bislang ohne institutionelle Forschungsförderung entwickelt.",
+   "en": "OpenMycoNet has so far been developed without institutional research funding.",
+   "nl": "OpenMycoNet wordt tot nu toe ontwikkeld zonder institutionele onderzoeksfinanciering.",
+   "fr": "OpenMycoNet est jusqu’ici développé sans financement institutionnel de la recherche.",
+   "es": "Hasta ahora, OpenMycoNet se desarrolla sin financiación institucional para la investigación."
+  },
+  "mm_unt_2": {
+   "de": "Die Entwicklung der Messtechnik, der Betrieb unserer Datenplattform und die laufende Projektarbeit sind mit Kosten verbunden. Hinzu kommt die Zeit, die Menschen in die Entwicklung des Projekts einbringen.",
+   "en": "Developing the measurement hardware, running our data platform and the ongoing project work all involve costs. On top of that comes the time people put into developing the project.",
+   "nl": "De ontwikkeling van de meettechniek, het beheer van ons dataplatform en het lopende projectwerk brengen kosten met zich mee. Daar komt de tijd bij die mensen in de ontwikkeling van het project steken.",
+   "fr": "Le développement du matériel de mesure, l’exploitation de notre plateforme de données et le travail courant du projet ont un coût. S’y ajoute le temps que des personnes consacrent au développement du projet.",
+   "es": "El desarrollo de los equipos de medición, el funcionamiento de nuestra plataforma de datos y el trabajo continuo del proyecto tienen costes. A ello se suma el tiempo que muchas personas dedican al desarrollo del proyecto."
+  },
+  "mm_unt_3": {
+   "de": "Wenn du unsere Arbeit finanziell unterstützen möchtest, kannst du dies mit einem Betrag deiner Wahl tun. Eine Registrierung ist dafür nicht erforderlich.",
+   "en": "If you would like to support our work financially, you can do so with an amount of your choice. No registration is required.",
+   "nl": "Wil je ons werk financieel steunen, dan kan dat met een bedrag naar keuze. Registreren is daarvoor niet nodig.",
+   "fr": "Si tu souhaites soutenir financièrement notre travail, tu peux le faire avec le montant de ton choix. Aucune inscription n’est nécessaire.",
+   "es": "Si quieres apoyar económicamente nuestro trabajo, puedes hacerlo con la cantidad que elijas. No hace falta registrarse."
+  },
+  "mm_unt_4": {
+   "de": "Mit einer freiwilligen finanziellen Unterstützung sind keine besonderen Zugangsrechte verbunden. Das Datenlabor und die wissenschaftlichen Themenräume stehen dir unabhängig davon über die kostenlose Anmeldung als Mycelist offen.",
+   "en": "Voluntary financial support does not come with any special access rights. The data lab and the scientific topic rooms are open to you regardless, through free sign-up as a Mycelist.",
+   "nl": "Aan vrijwillige financiële steun zijn geen bijzondere toegangsrechten verbonden. Het datalab en de wetenschappelijke themaruimtes staan los daarvan voor je open via de gratis aanmelding als Mycelist.",
+   "fr": "Un soutien financier volontaire ne donne aucun droit d’accès particulier. Le laboratoire de données et les espaces thématiques scientifiques te sont ouverts de toute façon grâce à l’inscription gratuite en tant que Mycelist.",
+   "es": "Un apoyo económico voluntario no conlleva derechos de acceso especiales. El laboratorio de datos y las salas temáticas científicas están a tu alcance de todos modos mediante el registro gratuito como Mycelist."
+  },
+  "mm_unt_5": {
+   "de": "Eine steuerlich abzugsfähige Spendenbescheinigung können wir derzeit nicht ausstellen.",
+   "en": "We are currently unable to issue tax-deductible donation receipts.",
+   "nl": "Een fiscaal aftrekbare giftverklaring kunnen we op dit moment niet afgeven.",
+   "fr": "Nous ne pouvons pas délivrer actuellement de reçu fiscal pour dons.",
+   "es": "Actualmente no podemos emitir certificados de donación deducibles fiscalmente."
+  },
+  "mm_una_marke": {
+   "de": "Unabhängigkeit",
+   "en": "Independence",
+   "nl": "Onafhankelijkheid",
+   "fr": "Indépendance",
+   "es": "Independencia"
+  },
+  "mm_una_titel": {
+   "de": "Unsere Forschung bleibt unabhängig",
+   "en": "Our research remains independent",
+   "nl": "Ons onderzoek blijft onafhankelijk",
+   "fr": "Notre recherche reste indépendante",
+   "es": "Nuestra investigación sigue siendo independiente"
+  },
+  "mm_una_1": {
+   "de": "OpenMycoNet lebt von den Menschen, die ihre Zeit, ihr Wissen, ihre Erfahrungen, ihre Möglichkeiten oder finanzielle Mittel einbringen.",
+   "en": "OpenMycoNet thrives on the people who contribute their time, knowledge, experience, resources or financial means.",
+   "nl": "OpenMycoNet bestaat dankzij de mensen die hun tijd, kennis, ervaring, mogelijkheden of financiële middelen inbrengen.",
+   "fr": "OpenMycoNet vit grâce aux personnes qui apportent leur temps, leurs connaissances, leur expérience, leurs ressources ou des moyens financiers.",
+   "es": "OpenMycoNet vive gracias a las personas que aportan su tiempo, sus conocimientos, su experiencia, sus recursos o medios económicos."
+  },
+  "mm_una_2": {
+   "de": "Anregungen, Kritik und unterschiedliche Sichtweisen sind ausdrücklich willkommen. Sie können uns helfen, unsere Forschungsfragen weiterzuentwickeln und unsere Methoden zu verbessern.",
+   "en": "Suggestions, criticism and different perspectives are explicitly welcome. They can help us develop our research questions further and improve our methods.",
+   "nl": "Suggesties, kritiek en verschillende gezichtspunten zijn uitdrukkelijk welkom. Ze kunnen ons helpen onze onderzoeksvragen verder te ontwikkelen en onze methoden te verbeteren.",
+   "fr": "Les suggestions, les critiques et les points de vue différents sont expressément bienvenus. Ils peuvent nous aider à faire évoluer nos questions de recherche et à améliorer nos méthodes.",
+   "es": "Las sugerencias, las críticas y los distintos puntos de vista son expresamente bienvenidos. Pueden ayudarnos a desarrollar nuestras preguntas de investigación y a mejorar nuestros métodos."
+  },
+  "mm_una_3": {
+   "de": "Die wissenschaftliche Bewertung unserer Untersuchungen, die Interpretation der Ergebnisse und deren Veröffentlichung bleiben jedoch unabhängig von den persönlichen oder wirtschaftlichen Interessen der Beteiligten.",
+   "en": "The scientific assessment of our studies, the interpretation of the results and their publication, however, remain independent of the personal or economic interests of those involved.",
+   "nl": "De wetenschappelijke beoordeling van onze onderzoeken, de interpretatie van de resultaten en de publicatie ervan blijven echter onafhankelijk van de persoonlijke of economische belangen van de betrokkenen.",
+   "fr": "L’évaluation scientifique de nos études, l’interprétation des résultats et leur publication restent toutefois indépendantes des intérêts personnels ou économiques des personnes impliquées.",
+   "es": "Sin embargo, la evaluación científica de nuestros estudios, la interpretación de los resultados y su publicación siguen siendo independientes de los intereses personales o económicos de las personas implicadas."
+  },
+  "mm_una_4": {
+   "de": "Das gilt für jede Form der Zusammenarbeit und Unterstützung.",
+   "en": "This applies to every form of collaboration and support.",
+   "nl": "Dat geldt voor elke vorm van samenwerking en steun.",
+   "fr": "Cela vaut pour toute forme de collaboration et de soutien.",
+   "es": "Esto se aplica a cualquier forma de colaboración y apoyo."
+  },
+  "mm_una_5": {
+   "de": "Wo Beteiligte eigene Interessen haben, machen wir diese transparent.",
+   "en": "Where those involved have interests of their own, we make them transparent.",
+   "nl": "Waar betrokkenen eigen belangen hebben, maken we die transparant.",
+   "fr": "Lorsque des personnes impliquées ont leurs propres intérêts, nous les rendons transparents.",
+   "es": "Cuando las personas implicadas tienen intereses propios, los hacemos transparentes."
+  },
+  "mm_una_verweis": {
+   "de": "Mehr darüber, wer hinter dem Projekt steht: Über OpenMycoNet",
+   "en": "More about who is behind the project: About OpenMycoNet",
+   "nl": "Meer over wie er achter het project staat: Over OpenMycoNet",
+   "fr": "En savoir plus sur qui porte le projet : À propos d’OpenMycoNet",
+   "es": "Más sobre quién está detrás del proyecto: Sobre OpenMycoNet"
+  },
+  "mm_schon_angemeldet": {
+   "de": "Schon angemeldet?",
+   "en": "Already signed up?",
+   "nl": "Al aangemeld?",
+   "fr": "Déjà inscrit ?",
+   "es": "¿Ya te has registrado?"
+  },
+  "mm_zu_themen": {
+   "de": "Zu den wissenschaftlichen Themenräumen",
+   "en": "To the scientific topic rooms",
+   "nl": "Naar de wetenschappelijke themaruimtes",
+   "fr": "Vers les espaces thématiques scientifiques",
+   "es": "Ir a las salas temáticas científicas"
+  },
+  "mm_zu_labor": {
+   "de": "Zum Datenlabor",
+   "en": "To the data lab",
+   "nl": "Naar het datalab",
+   "fr": "Vers le laboratoire de données",
+   "es": "Ir al laboratorio de datos"
+  },
+  "neuigkeiten": {
+   "de": "Neuigkeiten",
+   "en": "News",
+   "nl": "Nieuws",
+   "fr": "Actualités",
+   "es": "Novedades"
+  },
+  "kontakt": {
+   "de": "Kontakt",
+   "en": "Contact",
+   "nl": "Contact",
+   "fr": "Contact",
+   "es": "Contacto"
+  },
+  "mm_zurueck": {
+   "de": "Zurück: Wo wir stehen",
+   "en": "Back: Where we stand",
+   "nl": "Terug: Waar we staan",
+   "fr": "Retour : Où nous en sommes",
+   "es": "Volver: Dónde estamos"
+  },
+  "form_anmelden_titel": {
+   "de": "Als Mycelist anmelden",
+   "en": "Sign up as a Mycelist",
+   "nl": "Aanmelden als Mycelist",
+   "fr": "S’inscrire comme Mycelist",
+   "es": "Registrarse como Mycelist"
+  },
+  "form_name": {
+   "de": "Name",
+   "en": "Name",
+   "nl": "Naam",
+   "fr": "Nom",
+   "es": "Nombre"
+  },
+  "form_freiwillig": {
+   "de": "freiwillig",
+   "en": "optional",
+   "nl": "vrijwillig",
+   "fr": "facultatif",
+   "es": "opcional"
+  },
+  "form_email": {
+   "de": "E-Mail-Adresse",
+   "en": "Email address",
+   "nl": "E-mailadres",
+   "fr": "Adresse e-mail",
+   "es": "Correo electrónico"
+  },
+  "form_newsletter": {
+   "de": "Ja, ich möchte Neuigkeiten von OpenMycoNet per E-Mail erhalten. Diese Einwilligung ist freiwillig und jederzeit widerrufbar.",
+   "en": "Yes, I would like to receive news from OpenMycoNet by email. This consent is voluntary and can be withdrawn at any time.",
+   "nl": "Ja, ik wil nieuws van OpenMycoNet per e-mail ontvangen. Deze toestemming is vrijwillig en kan op elk moment worden ingetrokken.",
+   "fr": "Oui, je souhaite recevoir les actualités d’OpenMycoNet par e-mail. Ce consentement est facultatif et peut être retiré à tout moment.",
+   "es": "Sí, quiero recibir novedades de OpenMycoNet por correo electrónico. Este consentimiento es voluntario y puede retirarse en cualquier momento."
+  },
+  "form_ds_konto": {
+   "de": "Ich habe die Datenschutzerklärung gelesen und bin einverstanden, dass meine Angaben für mein Konto gespeichert werden.",
+   "en": "I have read the privacy policy and agree that my details are stored for my account.",
+   "nl": "Ik heb de privacyverklaring gelezen en ga ermee akkoord dat mijn gegevens voor mijn account worden opgeslagen.",
+   "fr": "J’ai lu la politique de confidentialité et j’accepte que mes données soient enregistrées pour mon compte.",
+   "es": "He leído la política de privacidad y acepto que mis datos se guarden para mi cuenta."
+  },
+  "form_anmelden_knopf": {
+   "de": "Anmelden",
+   "en": "Sign up",
+   "nl": "Aanmelden",
+   "fr": "S’inscrire",
+   "es": "Registrarse"
+  },
+  "form_bewerben_titel": {
+   "de": "Für eine Messstation bewerben",
+   "en": "Apply for a measuring station",
+   "nl": "Aanmelden voor een meetstation",
+   "fr": "Candidater pour une station de mesure",
+   "es": "Solicitar una estación de medición"
+  },
+  "form_hintergrund": {
+   "de": "Beruf oder Hintergrund",
+   "en": "Occupation or background",
+   "nl": "Beroep of achtergrond",
+   "fr": "Profession ou parcours",
+   "es": "Profesión o formación"
+  },
+  "form_standort": {
+   "de": "Geplanter Standort und Boden",
+   "en": "Planned site and soil",
+   "nl": "Geplande locatie en bodem",
+   "fr": "Site prévu et type de sol",
+   "es": "Emplazamiento previsto y suelo"
+  },
+  "form_standort_bsp": {
+   "de": "z. B. Garten, Waldstück, Wiese",
+   "en": "e.g. garden, woodland, meadow",
+   "nl": "bijv. tuin, stuk bos, weide",
+   "fr": "p. ex. jardin, bois, prairie",
+   "es": "p. ej., jardín, bosque, prado"
+  },
+  "form_adresse": {
+   "de": "Adresse",
+   "en": "Address",
+   "nl": "Adres",
+   "fr": "Adresse",
+   "es": "Dirección"
+  },
+  "form_karte": {
+   "de": "Karte und Adresssuche aktivieren (OpenStreetMap)",
+   "en": "Activate map and address search (OpenStreetMap)",
+   "nl": "Kaart en adreszoeken activeren (OpenStreetMap)",
+   "fr": "Activer la carte et la recherche d’adresse (OpenStreetMap)",
+   "es": "Activar mapa y búsqueda de direcciones (OpenStreetMap)"
+  },
+  "form_warum": {
+   "de": "Warum möchtest du eine Messstation betreiben?",
+   "en": "Why would you like to run a measuring station?",
+   "nl": "Waarom wil je een meetstation beheren?",
+   "fr": "Pourquoi souhaites-tu exploiter une station de mesure ?",
+   "es": "¿Por qué quieres operar una estación de medición?"
+  },
+  "form_ds_bewerbung": {
+   "de": "Ich habe die Datenschutzerklärung gelesen und bin einverstanden, dass meine Angaben für die Bearbeitung meiner Bewerbung gespeichert werden.",
+   "en": "I have read the privacy policy and agree that my details are stored to process my application.",
+   "nl": "Ik heb de privacyverklaring gelezen en ga ermee akkoord dat mijn gegevens worden opgeslagen voor de behandeling van mijn aanmelding.",
+   "fr": "J’ai lu la politique de confidentialité et j’accepte que mes données soient enregistrées pour le traitement de ma candidature.",
+   "es": "He leído la política de privacidad y acepto que mis datos se guarden para tramitar mi solicitud."
+  },
+  "form_bewerben_knopf": {
+   "de": "Bewerbung senden",
+   "en": "Send application",
+   "nl": "Aanmelding versturen",
+   "fr": "Envoyer la candidature",
+   "es": "Enviar solicitud"
+  },
+  "form_betrag_titel": {
+   "de": "Betrag wählen",
+   "en": "Choose an amount",
+   "nl": "Bedrag kiezen",
+   "fr": "Choisir un montant",
+   "es": "Elige una cantidad"
+  },
+  "form_gebuehr": {
+   "de": "Ich übernehme die Transaktionskosten (+{betrag}).",
+   "en": "I will cover the transaction costs (+{betrag}).",
+   "nl": "Ik neem de transactiekosten voor mijn rekening (+{betrag}).",
+   "fr": "Je prends en charge les frais de transaction (+{betrag}).",
+   "es": "Asumo los costes de la transacción (+{betrag})."
+  },
+  "form_paypal_knopf": {
+   "de": "Mit PayPal unterstützen · {betrag}",
+   "en": "Support with PayPal · {betrag}",
+   "nl": "Steunen met PayPal · {betrag}",
+   "fr": "Soutenir avec PayPal · {betrag}",
+   "es": "Apoyar con PayPal · {betrag}"
+  },
+  "sw_titel": {
+   "de": "Sporist werden",
+   "en": "Become a Sporist",
+   "nl": "Sporist worden",
+   "fr": "Devenir Sporist",
+   "es": "Hazte Sporist"
+  },
+  "sw_marke": {
+   "de": "Mitmachen · Sporist",
+   "en": "Get involved · Sporist",
+   "nl": "Doe mee · Sporist",
+   "fr": "Participer · Sporist",
+   "es": "Participa · Sporist"
+  },
+  "sw_einstieg_1": {
+   "de": "Mit einem Jahresbeitrag unterstützt dein Unternehmen den Aufbau eines offenen bürgerwissenschaftlichen Messnetzes, die Entwicklung der BioComm-Messtechnik und die damit verbundene Forschungsarbeit.",
+   "en": "With an annual contribution, your company supports the building of an open citizen-science measurement network, the development of the BioComm measurement hardware and the research work that goes with it.",
+   "nl": "Met een jaarlijkse bijdrage steunt je bedrijf de opbouw van een open burgerwetenschappelijk meetnet, de ontwikkeling van de BioComm-meettechniek en het onderzoekswerk dat daarbij hoort.",
+   "fr": "Par une contribution annuelle, ton entreprise soutient la construction d’un réseau de mesure ouvert de science participative, le développement du matériel de mesure BioComm et le travail de recherche qui y est lié.",
+   "es": "Con una aportación anual, tu empresa apoya la creación de una red de medición abierta de ciencia ciudadana, el desarrollo de los equipos de medición BioComm y el trabajo de investigación asociado."
+  },
+  "sw_einstieg_2": {
+   "de": "Im Gegenzug stellen wir dein Unternehmen als Sporist auf der Webseite von OpenMycoNet vor.",
+   "en": "In return, we present your company as a Sporist on the OpenMycoNet website.",
+   "nl": "In ruil daarvoor stellen we je bedrijf als Sporist voor op de website van OpenMycoNet.",
+   "fr": "En contrepartie, nous présentons ton entreprise comme Sporist sur le site web d’OpenMycoNet.",
+   "es": "A cambio, presentamos a tu empresa como Sporist en la web de OpenMycoNet."
+  },
+  "sw_leistung_marke": {
+   "de": "Leistung",
+   "en": "What you get",
+   "nl": "Tegenprestatie",
+   "fr": "Contrepartie",
+   "es": "Contrapartida"
+  },
+  "sw_leistung_titel": {
+   "de": "Was damit verbunden ist",
+   "en": "What it includes",
+   "nl": "Wat erbij hoort",
+   "fr": "Ce que cela comprend",
+   "es": "Qué incluye"
+  },
+  "sw_leistung_1": {
+   "de": "Als Sporist erhält dein Unternehmen für zwölf Monate einen Eintrag auf unserer Webseite mit:",
+   "en": "As a Sporist, your company receives an entry on our website for twelve months with:",
+   "nl": "Als Sporist krijgt je bedrijf twaalf maanden lang een vermelding op onze website met:",
+   "fr": "En tant que Sporist, ton entreprise bénéficie pendant douze mois d’une fiche sur notre site avec :",
+   "es": "Como Sporist, tu empresa recibe durante doce meses una entrada en nuestra web con:"
+  },
+  "sw_leistung_name": {
+   "de": "Unternehmensname,",
+   "en": "company name,",
+   "nl": "bedrijfsnaam,",
+   "fr": "le nom de l’entreprise,",
+   "es": "nombre de la empresa,"
+  },
+  "sw_leistung_logo": {
+   "de": "Unternehmenslogo,",
+   "en": "company logo,",
+   "nl": "bedrijfslogo,",
+   "fr": "le logo de l’entreprise,",
+   "es": "logotipo de la empresa,"
+  },
+  "sw_leistung_text": {
+   "de": "einer kurzen Beschreibung,",
+   "en": "a short description,",
+   "nl": "een korte beschrijving,",
+   "fr": "une courte description,",
+   "es": "una breve descripción,"
+  },
+  "sw_leistung_link": {
+   "de": "einem Link zur Unternehmenswebseite.",
+   "en": "a link to the company website.",
+   "nl": "een link naar de website van het bedrijf.",
+   "fr": "un lien vers le site web de l’entreprise.",
+   "es": "un enlace a la web de la empresa."
+  },
+  "sw_leistung_2": {
+   "de": "Darüber hinaus stehen dir alle Möglichkeiten eines Mycelists offen, einschließlich des Zugangs zum Datenlabor und zu den wissenschaftlichen Themenräumen.",
+   "en": "In addition, everything open to a Mycelist is open to you, including access to the data lab and the scientific topic rooms.",
+   "nl": "Daarnaast staan alle mogelijkheden van een Mycelist voor je open, inclusief toegang tot het datalab en de wetenschappelijke themaruimtes.",
+   "fr": "Tu as en outre accès à tout ce qui est ouvert à un Mycelist, y compris le laboratoire de données et les espaces thématiques scientifiques.",
+   "es": "Además, tienes a tu alcance todo lo que puede hacer un Mycelist, incluido el acceso al laboratorio de datos y a las salas temáticas científicas."
+  },
+  "sw_beitrag_marke": {
+   "de": "Beitrag",
+   "en": "Contribution",
+   "nl": "Bijdrage",
+   "fr": "Contribution",
+   "es": "Aportación"
+  },
+  "sw_beitrag_titel": {
+   "de": "Der Jahresbeitrag",
+   "en": "The annual contribution",
+   "nl": "De jaarlijkse bijdrage",
+   "fr": "La contribution annuelle",
+   "es": "La aportación anual"
+  },
+  "sw_beitrag_3": {
+   "de": "Eine höhere finanzielle Unterstützung führt weder zu einer bevorzugten Darstellung noch zu besonderen Einflussmöglichkeiten auf unsere Forschungsarbeit.",
+   "en": "Higher financial support leads neither to preferential presentation nor to any special influence on our research work.",
+   "nl": "Meer financiële steun leidt niet tot een voorkeursweergave en ook niet tot bijzondere invloed op ons onderzoekswerk.",
+   "fr": "Un soutien financier plus élevé n’entraîne ni une présentation privilégiée ni une influence particulière sur notre travail de recherche.",
+   "es": "Un apoyo económico mayor no conlleva ni una presentación preferente ni posibilidades especiales de influir en nuestro trabajo de investigación."
+  },
+  "sw_ablauf_marke": {
+   "de": "Ablauf",
+   "en": "Process",
+   "nl": "Verloop",
+   "fr": "Déroulement",
+   "es": "Proceso"
+  },
+  "sw_ablauf_titel": {
+   "de": "So läuft es ab",
+   "en": "How it works",
+   "nl": "Zo werkt het",
+   "fr": "Comment cela se passe",
+   "es": "Cómo funciona"
+  },
+  "sw_s1_titel": {
+   "de": "Deinen Eintrag gestalten",
+   "en": "Design your entry",
+   "nl": "Je vermelding vormgeven",
+   "fr": "Composer ta fiche",
+   "es": "Diseña tu entrada"
+  },
+  "sw_s1_1": {
+   "de": "Du gibst den Namen deines Unternehmens an, ergänzt eine kurze Beschreibung, einen Link und das Unternehmenslogo.",
+   "en": "You enter your company’s name and add a short description, a link and the company logo.",
+   "nl": "Je geeft de naam van je bedrijf op en voegt een korte beschrijving, een link en het bedrijfslogo toe.",
+   "fr": "Tu indiques le nom de ton entreprise et ajoutes une courte description, un lien et le logo de l’entreprise.",
+   "es": "Indicas el nombre de tu empresa y añades una breve descripción, un enlace y el logotipo de la empresa."
+  },
+  "sw_s1_2": {
+   "de": "Anschließend wählst du die Höhe deines Jahresbeitrags und kannst dir eine Vorschau deines späteren Eintrags ansehen.",
+   "en": "You then choose the amount of your annual contribution and can view a preview of your future entry.",
+   "nl": "Daarna kies je de hoogte van je jaarlijkse bijdrage en kun je een voorbeeld van je latere vermelding bekijken.",
+   "fr": "Tu choisis ensuite le montant de ta contribution annuelle et peux voir un aperçu de ta future fiche.",
+   "es": "Después eliges la cuantía de tu aportación anual y puedes ver una vista previa de tu futura entrada."
+  },
+  "sw_s2_titel": {
+   "de": "Anfrage prüfen",
+   "en": "Review of the request",
+   "nl": "Aanvraag beoordelen",
+   "fr": "Examen de la demande",
+   "es": "Revisión de la solicitud"
+  },
+  "sw_s2_1": {
+   "de": "Du übermittelst uns deine Anfrage. Wir prüfen, ob die vorgesehene Förderung mit den Grundsätzen von OpenMycoNet vereinbar ist.",
+   "en": "You send us your request. We check whether the proposed support is compatible with the principles of OpenMycoNet.",
+   "nl": "Je stuurt ons je aanvraag. Wij beoordelen of de voorgenomen steun verenigbaar is met de uitgangspunten van OpenMycoNet.",
+   "fr": "Tu nous transmets ta demande. Nous vérifions si le soutien envisagé est compatible avec les principes d’OpenMycoNet.",
+   "es": "Nos envías tu solicitud. Comprobamos si el apoyo previsto es compatible con los principios de OpenMycoNet."
+  },
+  "sw_s3_titel": {
+   "de": "Jahresbeitrag leisten",
+   "en": "Pay the annual contribution",
+   "nl": "Jaarlijkse bijdrage betalen",
+   "fr": "Verser la contribution annuelle",
+   "es": "Abonar la aportación anual"
+  },
+  "sw_s3_1": {
+   "de": "Nach Annahme deiner Anfrage erhältst du die Informationen zur Zahlung.",
+   "en": "Once your request has been accepted, you receive the payment information.",
+   "nl": "Na aanvaarding van je aanvraag ontvang je de betalingsinformatie.",
+   "fr": "Une fois ta demande acceptée, tu reçois les informations de paiement.",
+   "es": "Una vez aceptada tu solicitud, recibes la información de pago."
+  },
+  "sw_s3_2": {
+   "de": "Du kannst deinen Jahresbeitrag per PayPal oder Banküberweisung leisten.",
+   "en": "You can pay your annual contribution by PayPal or bank transfer.",
+   "nl": "Je kunt je jaarlijkse bijdrage betalen via PayPal of bankoverschrijving.",
+   "fr": "Tu peux verser ta contribution annuelle par PayPal ou par virement bancaire.",
+   "es": "Puedes abonar tu aportación anual mediante PayPal o transferencia bancaria."
+  },
+  "sw_s4_titel": {
+   "de": "Veröffentlichung",
+   "en": "Publication",
+   "nl": "Publicatie",
+   "fr": "Publication",
+   "es": "Publicación"
+  },
+  "sw_s4_1": {
+   "de": "Nach Eingang des Jahresbeitrags veröffentlichen wir deinen Eintrag und stellen dir eine Rechnung zur Verfügung.",
+   "en": "Once the annual contribution has been received, we publish your entry and provide you with an invoice.",
+   "nl": "Na ontvangst van de jaarlijkse bijdrage publiceren we je vermelding en stellen we een factuur voor je beschikbaar.",
+   "fr": "Dès réception de la contribution annuelle, nous publions ta fiche et te fournissons une facture.",
+   "es": "Tras recibir la aportación anual, publicamos tu entrada y te facilitamos una factura."
+  },
+  "sw_s4_2": {
+   "de": "Dein Eintrag bleibt ab seiner Veröffentlichung zwölf Monate sichtbar.",
+   "en": "Your entry remains visible for twelve months from its publication.",
+   "nl": "Je vermelding blijft vanaf de publicatie twaalf maanden zichtbaar.",
+   "fr": "Ta fiche reste visible pendant douze mois à compter de sa publication.",
+   "es": "Tu entrada permanece visible durante doce meses a partir de su publicación."
+  },
+  "sw_s5_titel": {
+   "de": "Förderung fortsetzen",
+   "en": "Continue your support",
+   "nl": "Steun voortzetten",
+   "fr": "Poursuivre le soutien",
+   "es": "Continuar el apoyo"
+  },
+  "sw_s5_1": {
+   "de": "Rechtzeitig vor Ablauf dieses Zeitraums informieren wir dich darüber, dass deine Förderung endet.",
+   "en": "In good time before this period ends, we let you know that your support is coming to an end.",
+   "nl": "Tijdig voor het einde van deze periode laten we je weten dat je steun afloopt.",
+   "fr": "Suffisamment tôt avant la fin de cette période, nous t’informons que ton soutien arrive à échéance.",
+   "es": "Con antelación suficiente antes de que termine este periodo, te avisamos de que tu apoyo finaliza."
+  },
+  "sw_s5_2": {
+   "de": "Wenn du OpenMycoNet weiterhin unterstützen möchtest, kannst du deinen Eintrag mit einem weiteren Jahresbeitrag verlängern.",
+   "en": "If you would like to keep supporting OpenMycoNet, you can extend your entry with a further annual contribution.",
+   "nl": "Wil je OpenMycoNet blijven steunen, dan kun je je vermelding met een nieuwe jaarlijkse bijdrage verlengen.",
+   "fr": "Si tu souhaites continuer à soutenir OpenMycoNet, tu peux prolonger ta fiche par une nouvelle contribution annuelle.",
+   "es": "Si quieres seguir apoyando a OpenMycoNet, puedes prolongar tu entrada con una nueva aportación anual."
+  },
+  "sw_s5_3": {
+   "de": "Eine automatische Verlängerung findet nicht statt.",
+   "en": "There is no automatic renewal.",
+   "nl": "Er vindt geen automatische verlenging plaats.",
+   "fr": "Il n’y a pas de reconduction automatique.",
+   "es": "No hay renovación automática."
+  },
+  "sw_una_titel": {
+   "de": "Unabhängigkeit unserer Forschung",
+   "en": "Independence of our research",
+   "nl": "Onafhankelijkheid van ons onderzoek",
+   "fr": "Indépendance de notre recherche",
+   "es": "Independencia de nuestra investigación"
+  },
+  "sw_una_1": {
+   "de": "Die Förderung durch Unternehmen hilft uns bei der Entwicklung von OpenMycoNet.",
+   "en": "Support from companies helps us develop OpenMycoNet.",
+   "nl": "Steun van bedrijven helpt ons bij de ontwikkeling van OpenMycoNet.",
+   "fr": "Le soutien des entreprises nous aide à développer OpenMycoNet.",
+   "es": "El apoyo de las empresas nos ayuda a desarrollar OpenMycoNet."
+  },
+  "sw_una_2": {
+   "de": "Sie ist jedoch nicht mit einem Anspruch auf bestimmte Forschungsinhalte, Ergebnisse oder deren wissenschaftliche Bewertung verbunden.",
+   "en": "However, it carries no entitlement to particular research content, results or their scientific assessment.",
+   "nl": "Ze geeft echter geen aanspraak op bepaalde onderzoeksinhoud, resultaten of de wetenschappelijke beoordeling daarvan.",
+   "fr": "Il ne donne toutefois droit à aucun contenu de recherche, résultat ou évaluation scientifique particuliers.",
+   "es": "Sin embargo, no da derecho a contenidos de investigación, resultados ni evaluaciones científicas determinados."
+  },
+  "sw_una_3": {
+   "de": "Da dein Unternehmen mit seinem Jahresbeitrag eine vereinbarte Gegenleistung erhält, handelt es sich nicht um eine Spende.",
+   "en": "Since your company receives an agreed service in return for its annual contribution, it is not a donation.",
+   "nl": "Omdat je bedrijf voor zijn jaarlijkse bijdrage een afgesproken tegenprestatie ontvangt, gaat het niet om een gift.",
+   "fr": "Comme ton entreprise reçoit une contrepartie convenue pour sa contribution annuelle, il ne s’agit pas d’un don.",
+   "es": "Como tu empresa recibe una contrapartida acordada por su aportación anual, no se trata de una donación."
+  },
+  "sw_knopf": {
+   "de": "Eintrag gestalten",
+   "en": "Design your entry",
+   "nl": "Vermelding vormgeven",
+   "fr": "Composer ta fiche",
+   "es": "Diseñar tu entrada"
+  },
+  "sw_liste_titel": {
+   "de": "Unsere Sporists",
+   "en": "Our Sporists",
+   "nl": "Onze Sporists",
+   "fr": "Nos Sporists",
+   "es": "Nuestros Sporists"
+  },
+  "sw_liste_leer": {
+   "de": "Hier erscheinen die Unternehmen, die OpenMycoNet als Sporist fördern.",
+   "en": "The companies supporting OpenMycoNet as Sporists will appear here.",
+   "nl": "Hier verschijnen de bedrijven die OpenMycoNet als Sporist steunen.",
+   "fr": "Les entreprises qui soutiennent OpenMycoNet en tant que Sporist apparaîtront ici.",
+   "es": "Aquí aparecerán las empresas que apoyan a OpenMycoNet como Sporists."
+  },
+  "sw_zurueck": {
+   "de": "Zurück zu Mitmachen",
+   "en": "Back to Get involved",
+   "nl": "Terug naar Doe mee",
+   "fr": "Retour à Participer",
+   "es": "Volver a Participa"
+  },
+  "sw_zurueck_text": {
+   "de": "Alle Wege, dich an OpenMycoNet zu beteiligen",
+   "en": "All the ways to take part in OpenMycoNet",
+   "nl": "Alle manieren om aan OpenMycoNet mee te doen",
+   "fr": "Toutes les façons de participer à OpenMycoNet",
+   "es": "Todas las formas de participar en OpenMycoNet"
+  },
+  "v_01": {
+   "de": "<a href=\"#wege\">Wege, dich zu beteiligen</a>",
+   "en": "<a href=\"#wege\">Ways to take part</a>",
+   "nl": "<a href=\"#wege\">Manieren om mee te doen</a>",
+   "fr": "<a href=\"#wege\">Les façons de participer</a>",
+   "es": "<a href=\"#wege\">Formas de participar</a>"
+  },
+  "v_02": {
+   "de": "<a href=\"#mycelist\">Mycelist – Dabei sein</a>",
+   "en": "<a href=\"#mycelist\">Mycelist – Take part</a>",
+   "nl": "<a href=\"#mycelist\">Mycelist – Erbij zijn</a>",
+   "fr": "<a href=\"#mycelist\">Mycelist – En faire partie</a>",
+   "es": "<a href=\"#mycelist\">Mycelist – Formar parte</a>"
+  },
+  "v_03": {
+   "de": "<a href=\"#hyphist\">Hyphist – Etwas einbringen</a>",
+   "en": "<a href=\"#hyphist\">Hyphist – Contribute</a>",
+   "nl": "<a href=\"#hyphist\">Hyphist – Iets inbrengen</a>",
+   "fr": "<a href=\"#hyphist\">Hyphist – Apporter sa contribution</a>",
+   "es": "<a href=\"#hyphist\">Hyphist – Aportar algo</a>"
+  },
+  "v_04": {
+   "de": "<a href=\"#sporist\">Sporist – Als Unternehmen fördern</a>",
+   "en": "<a href=\"#sporist\">Sporist – Support as a company</a>",
+   "nl": "<a href=\"#sporist\">Sporist – Als bedrijf steunen</a>",
+   "fr": "<a href=\"#sporist\">Sporist – Soutenir en tant qu’entreprise</a>",
+   "es": "<a href=\"#sporist\">Sporist – Apoyar como empresa</a>"
+  },
+  "v_05": {
+   "de": "<a href=\"#messstation\">Eigene Messstation – Selbst messen</a>",
+   "en": "<a href=\"#messstation\">Your own measuring station – Measure yourself</a>",
+   "nl": "<a href=\"#messstation\">Eigen meetstation – Zelf meten</a>",
+   "fr": "<a href=\"#messstation\">Ta propre station de mesure – Mesurer toi-même</a>",
+   "es": "<a href=\"#messstation\">Tu propia estación de medición – Medir tú mismo</a>"
+  },
+  "v_06": {
+   "de": "<a href=\"#unterstuetzen\">OpenMycoNet finanziell unterstützen</a>",
+   "en": "<a href=\"#unterstuetzen\">Support OpenMycoNet financially</a>",
+   "nl": "<a href=\"#unterstuetzen\">OpenMycoNet financieel steunen</a>",
+   "fr": "<a href=\"#unterstuetzen\">Soutenir financièrement OpenMycoNet</a>",
+   "es": "<a href=\"#unterstuetzen\">Apoyar económicamente a OpenMycoNet</a>"
+  },
+  "v_07": {
+   "de": "<a href=\"#unabhaengig\">Unsere Forschung bleibt unabhängig</a>",
+   "en": "<a href=\"#unabhaengig\">Our research remains independent</a>",
+   "nl": "<a href=\"#unabhaengig\">Ons onderzoek blijft onafhankelijk</a>",
+   "fr": "<a href=\"#unabhaengig\">Notre recherche reste indépendante</a>",
+   "es": "<a href=\"#unabhaengig\">Nuestra investigación sigue siendo independiente</a>"
+  },
+  "v_08": {
+   "de": "Unabhängig von diesen Rollen kannst du dich um eine <a href=\"#messstation\">eigene Messstation</a> bewerben. Du kannst OpenMycoNet auch <a href=\"#unterstuetzen\">finanziell unterstützen</a>, ohne dich dafür registrieren zu müssen.",
+   "en": "Regardless of these roles, you can apply for your <a href=\"#messstation\">own measuring station</a>. You can also <a href=\"#unterstuetzen\">support OpenMycoNet financially</a> without having to register.",
+   "nl": "Los van deze rollen kun je solliciteren naar een <a href=\"#messstation\">eigen meetstation</a>. Je kunt OpenMycoNet ook <a href=\"#unterstuetzen\">financieel steunen</a> zonder je daarvoor te registreren.",
+   "fr": "Indépendamment de ces rôles, tu peux poser ta candidature pour ta <a href=\"#messstation\">propre station de mesure</a>. Tu peux aussi <a href=\"#unterstuetzen\">soutenir OpenMycoNet financièrement</a> sans devoir t’inscrire.",
+   "es": "Con independencia de estos roles, puedes solicitar tu <a href=\"#messstation\">propia estación de medición</a>. También puedes <a href=\"#unterstuetzen\">apoyar económicamente a OpenMycoNet</a> sin necesidad de registrarte."
+  },
+  "v_09": {
+   "de": "Mycelist",
+   "en": "Mycelist",
+   "nl": "Mycelist",
+   "fr": "Mycelist",
+   "es": "Mycelist"
+  },
+  "v_10": {
+   "de": "Das <a href=\"/biocomm/datenlabor\">Datenlabor</a>, in dem du dir ansehen kannst, wie wir Messdaten verarbeiten und aufbereiten. Die dort verfügbaren Messreihen basieren bisher auf simulierten Daten, die entsprechend gekennzeichnet sind.",
+   "en": "The <a href=\"/biocomm/datenlabor\">data lab</a>, where you can see how we process and prepare measurement data. The measurement series available there are so far based on simulated data, which are labelled as such.",
+   "nl": "Het <a href=\"/biocomm/datenlabor\">datalab</a>, waar je kunt zien hoe we meetdata verwerken en voorbereiden. De meetreeksen die daar beschikbaar zijn, zijn tot nu toe gebaseerd op gesimuleerde data, die als zodanig zijn gemarkeerd.",
+   "fr": "Le <a href=\"/biocomm/datenlabor\">laboratoire de données</a>, où tu peux voir comment nous traitons et préparons les données de mesure. Les séries de mesures qui y sont disponibles reposent jusqu’ici sur des données simulées, signalées comme telles.",
+   "es": "El <a href=\"/biocomm/datenlabor\">laboratorio de datos</a>, donde puedes ver cómo procesamos y preparamos los datos de medición. Las series de medición disponibles allí se basan hasta ahora en datos simulados, que están señalados como tales."
+  },
+  "v_12": {
+   "de": "Weitere Informationen findest du in unserer <a href=\"/datenschutz.html\">Datenschutzerklärung</a>.",
+   "en": "You can find more information in our <a href=\"/datenschutz.html\">privacy policy</a>.",
+   "nl": "Meer informatie vind je in onze <a href=\"/datenschutz.html\">privacyverklaring</a>.",
+   "fr": "Tu trouveras plus d’informations dans notre <a href=\"/datenschutz.html\">politique de confidentialité</a>.",
+   "es": "Encontrarás más información en nuestra <a href=\"/datenschutz.html\">política de privacidad</a>."
+  },
+  "v_13": {
+   "de": "Hyphist",
+   "en": "Hyphist",
+   "nl": "Hyphist",
+   "fr": "Hyphist",
+   "es": "Hyphist"
+  },
+  "v_14": {
+   "de": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/kooperation\">Zusammenarbeit anbieten</a>",
+   "en": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/kooperation\">Offer a collaboration</a>",
+   "nl": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/kooperation\">Samenwerking aanbieden</a>",
+   "fr": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/kooperation\">Proposer une collaboration</a>",
+   "es": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/kooperation\">Ofrecer una colaboración</a>"
+  },
+  "v_15": {
+   "de": "Sporist",
+   "en": "Sporist",
+   "nl": "Sporist",
+   "fr": "Sporist",
+   "es": "Sporist"
+  },
+  "v_16": {
+   "de": "<a href=\"/sporist-werden\">Weitere Informationen: Sporist werden</a>",
+   "en": "<a href=\"/sporist-werden\">More information: Become a Sporist</a>",
+   "nl": "<a href=\"/sporist-werden\">Meer informatie: Sporist worden</a>",
+   "fr": "<a href=\"/sporist-werden\">En savoir plus : devenir Sporist</a>",
+   "es": "<a href=\"/sporist-werden\">Más información: hazte Sporist</a>"
+  },
+  "v_17": {
+   "de": "Eigene Messstation",
+   "en": "Your own measuring station",
+   "nl": "Eigen meetstation",
+   "fr": "Ta propre station de mesure",
+   "es": "Tu propia estación de medición"
+  },
+  "v_18": {
+   "de": "<a href=\"/wie-wir-forschen#gemeinsam\">Warum das wichtig ist, erklären wir auf der Seite „Wie wir forschen“</a>",
+   "en": "<a href=\"/wie-wir-forschen#gemeinsam\">We explain why this matters on the page “How we do research”</a>",
+   "nl": "<a href=\"/wie-wir-forschen#gemeinsam\">Waarom dat belangrijk is, leggen we uit op de pagina ‘Hoe we onderzoek doen’</a>",
+   "fr": "<a href=\"/wie-wir-forschen#gemeinsam\">Nous expliquons pourquoi c’est important sur la page « Notre façon de chercher »</a>",
+   "es": "<a href=\"/wie-wir-forschen#gemeinsam\">Explicamos por qué es importante en la página «Cómo investigamos»</a>"
+  },
+  "v_22": {
+   "de": "Die wissenschaftliche Bewertung unserer Untersuchungen, die Interpretation der Ergebnisse und deren Veröffentlichung bleiben jedoch unabhängig von den persönlichen oder wirtschaftlichen Interessen der Beteiligten. Das gilt für jede Form der Zusammenarbeit und Unterstützung.",
+   "en": "However, the scientific assessment of our studies, the interpretation of the results and their publication remain independent of the personal or economic interests of those involved. This applies to every form of collaboration and support.",
+   "nl": "De wetenschappelijke beoordeling van ons onderzoek, de interpretatie van de resultaten en de publicatie ervan blijven echter onafhankelijk van de persoonlijke of economische belangen van de betrokkenen. Dat geldt voor elke vorm van samenwerking en steun.",
+   "fr": "L’évaluation scientifique de nos études, l’interprétation des résultats et leur publication restent toutefois indépendantes des intérêts personnels ou économiques des personnes impliquées. Cela vaut pour toute forme de collaboration et de soutien.",
+   "es": "Sin embargo, la evaluación científica de nuestros estudios, la interpretación de los resultados y su publicación siguen siendo independientes de los intereses personales o económicos de los participantes. Esto se aplica a cualquier forma de colaboración y apoyo."
+  },
+  "v_23": {
+   "de": "<a href=\"/ueber-openmyconet\">Mehr darüber, wer hinter dem Projekt steht: Über OpenMycoNet</a>",
+   "en": "<a href=\"/ueber-openmyconet\">More about who is behind the project: About OpenMycoNet</a>",
+   "nl": "<a href=\"/ueber-openmyconet\">Meer over wie er achter het project staat: Over OpenMycoNet</a>",
+   "fr": "<a href=\"/ueber-openmyconet\">En savoir plus sur qui porte le projet : À propos d’OpenMycoNet</a>",
+   "es": "<a href=\"/ueber-openmyconet\">Más sobre quién está detrás del proyecto: Sobre OpenMycoNet</a>"
+  },
+  "v_24": {
+   "de": "<a href=\"/dashboard/datenlabor\">Zum Datenlabor</a> &nbsp;·&nbsp; <a href=\"/news\">Neuigkeiten</a> &nbsp;·&nbsp; <a href=\"/kontakt\">Kontakt</a> &nbsp;·&nbsp; <a href=\"/wo-wir-stehen\">Zurück: Wo wir stehen</a> &nbsp;·&nbsp; <a href=\"#titel\">Zum Seitenanfang</a>",
+   "en": "<a href=\"/dashboard/datenlabor\">To the data lab</a> &nbsp;·&nbsp; <a href=\"/news\">News</a> &nbsp;·&nbsp; <a href=\"/kontakt\">Contact</a> &nbsp;·&nbsp; <a href=\"/wo-wir-stehen\">Back: Where we stand</a> &nbsp;·&nbsp; <a href=\"#titel\">Back to top</a>",
+   "nl": "<a href=\"/dashboard/datenlabor\">Naar het datalab</a> &nbsp;·&nbsp; <a href=\"/news\">Nieuws</a> &nbsp;·&nbsp; <a href=\"/kontakt\">Contact</a> &nbsp;·&nbsp; <a href=\"/wo-wir-stehen\">Terug: Waar we staan</a> &nbsp;·&nbsp; <a href=\"#titel\">Naar boven</a>",
+   "fr": "<a href=\"/dashboard/datenlabor\">Vers le laboratoire de données</a> &nbsp;·&nbsp; <a href=\"/news\">Actualités</a> &nbsp;·&nbsp; <a href=\"/kontakt\">Contact</a> &nbsp;·&nbsp; <a href=\"/wo-wir-stehen\">Retour : Où nous en sommes</a> &nbsp;·&nbsp; <a href=\"#titel\">Haut de page</a>",
+   "es": "<a href=\"/dashboard/datenlabor\">Al laboratorio de datos</a> &nbsp;·&nbsp; <a href=\"/news\">Novedades</a> &nbsp;·&nbsp; <a href=\"/kontakt\">Contacto</a> &nbsp;·&nbsp; <a href=\"/wo-wir-stehen\">Volver: Dónde estamos</a> &nbsp;·&nbsp; <a href=\"#titel\">Volver arriba</a>"
+  },
+  "v_26": {
+   "de": "<a href=\"#leistung\">Was damit verbunden ist</a>",
+   "en": "<a href=\"#leistung\">What it includes</a>",
+   "nl": "<a href=\"#leistung\">Wat erbij hoort</a>",
+   "fr": "<a href=\"#leistung\">Ce que cela comprend</a>",
+   "es": "<a href=\"#leistung\">Qué incluye</a>"
+  },
+  "v_27": {
+   "de": "<a href=\"#beitrag\">Der Jahresbeitrag</a>",
+   "en": "<a href=\"#beitrag\">The annual contribution</a>",
+   "nl": "<a href=\"#beitrag\">De jaarlijkse bijdrage</a>",
+   "fr": "<a href=\"#beitrag\">La contribution annuelle</a>",
+   "es": "<a href=\"#beitrag\">La aportación anual</a>"
+  },
+  "v_28": {
+   "de": "<a href=\"#ablauf\">So läuft es ab</a>",
+   "en": "<a href=\"#ablauf\">How it works</a>",
+   "nl": "<a href=\"#ablauf\">Zo werkt het</a>",
+   "fr": "<a href=\"#ablauf\">Comment cela se passe</a>",
+   "es": "<a href=\"#ablauf\">Cómo funciona</a>"
+  },
+  "v_29": {
+   "de": "<a href=\"#unabhaengig\">Unabhängigkeit unserer Forschung</a>",
+   "en": "<a href=\"#unabhaengig\">Independence of our research</a>",
+   "nl": "<a href=\"#unabhaengig\">Onafhankelijkheid van ons onderzoek</a>",
+   "fr": "<a href=\"#unabhaengig\">Indépendance de notre recherche</a>",
+   "es": "<a href=\"#unabhaengig\">Independencia de nuestra investigación</a>"
+  },
+  "v_30": {
+   "de": "<a href=\"#sporists\">Unsere Sporists</a>",
+   "en": "<a href=\"#sporists\">Our Sporists</a>",
+   "nl": "<a href=\"#sporists\">Onze Sporists</a>",
+   "fr": "<a href=\"#sporists\">Nos Sporists</a>",
+   "es": "<a href=\"#sporists\">Nuestros Sporists</a>"
+  },
+  "v_31": {
+   "de": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/antrag\">Eintrag gestalten</a>",
+   "en": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/antrag\">Design your entry</a>",
+   "nl": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/antrag\">Vermelding vormgeven</a>",
+   "fr": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/antrag\">Composer ta fiche</a>",
+   "es": "<a class=\"mm-knopf\" href=\"https://api.openmyconet.de/foerderer/antrag\">Diseñar tu entrada</a>"
+  },
+  "v_32": {
+   "de": "Sporists",
+   "en": "Sporists",
+   "nl": "Sporists",
+   "fr": "Sporists",
+   "es": "Sporists"
+  },
+  "v_33": {
+   "de": "<a href=\"#titel\">Zum Seitenanfang</a>",
+   "en": "<a href=\"#titel\">Back to top</a>",
+   "nl": "<a href=\"#titel\">Naar boven</a>",
+   "fr": "<a href=\"#titel\">Haut de page</a>",
+   "es": "<a href=\"#titel\">Volver arriba</a>"
+  }
+ }
+}

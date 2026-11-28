@@ -1,0 +1,49 @@
+{#- Seite „Unsere Sporists“ (/unsere-sporists, seit 28.11.2026). Text: Unterstuetzer_Textentwurf_1.md im
+    Kontrollzentrum, freigegeben von Robby 28.11.2026 (alle Vorschläge). Texte: omn/daten/seiten/unterstuetzer.json.
+    Einträge aus der Route in zufälliger Reihenfolge (omn/unterstuetzer.py); bezahlte Links mit rel="sponsored". -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('unterstuetzer') -%}
+{% block title %}{{ T('sp_titel') }} – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/unterstuetzer.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('sp_marke') }}</p>
+    <h1 id="titel">{{ T('sp_titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('sp_1') }}</p>
+      <p>{{ T('sp_2') }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<section class="us-rahmen" aria-labelledby="titel">
+  {% if eintraege %}
+  <ul class="us-liste">
+    {% for f in eintraege %}
+    {%- set url = f.website|sichere_url %}
+    <li class="us-eintrag">
+      <div class="us-logo">{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="{{ f.firma }}" width="160" height="100" loading="lazy" decoding="async">{% endif %}</div>
+      <div class="us-text">
+        <h2>{{ f.firma }}</h2>
+        {% if f.beschreibung %}<p>{{ f.beschreibung }}</p>{% endif %}
+        {% if url %}<a href="{{ url }}" rel="sponsored noopener">{{ url|anzeige_url }}</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if eintraege|length <= 2 %}<p class="us-einladung">{{ T('sp_kurz') }} <a href="/sporist-werden">{{ T('sporist_werden') }} →</a></p>{% endif %}
+  {% else %}
+  <p class="us-einladung us-leer">{{ T('sp_leer') }}</p>
+  <p class="us-aktion"><a class="mm-knopf" href="/sporist-werden">{{ T('sporist_werden') }}</a></p>
+  {% endif %}
+  <p class="us-verweise"><a href="/sporist-werden">{{ T('sporist_werden') }}</a> · <a href="/ueber-openmyconet#interessen">{{ T('interessen') }}</a> · <a href="/unsere-hyphists">{{ T('hy_titel') }}</a></p>
+</section>
+</div>
+{% endblock %}

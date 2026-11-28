@@ -1,0 +1,100 @@
+{#- Teilvorlage _schema_drei_ebenen.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/was_wir_wissen.json. -#}
+{%- set T = seitentexte('was_wir_wissen') -%}
+{%- set lang = current_lang() -%}
+<svg class="ill ww-ill" viewBox="0 0 960 360" role="img" aria-labelledby="ebenen-titel ebenen-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="ebenen-titel">{{ T('z_ebenen_titel') }}</title>
+  <desc id="ebenen-text">{{ T('z_ebenen_beschreibung') }}</desc>
+
+  <!-- Panel 1: Membran -->
+  <g transform="translate(10,0)">
+    <text class="ww-nr" x="0" y="26">1</text>
+    <text class="titel" x="22" y="26">{{ T('ebene1_titel') }}</text>
+    <rect class="ww-aussen" x="0" y="48" width="290" height="230" rx="4"/>
+    <!-- Ausschnitt eines Pilzfadens, stark vergrößert -->
+    <rect class="ww-wand" x="20" y="118" width="250" height="96" rx="48"/>
+    <rect class="ww-membran" x="30" y="128" width="230" height="76" rx="38"/>
+    <rect class="ww-innen" x="31" y="129" width="228" height="74" rx="37"/>
+    <!-- Ionen: außen eher positiv, innen eher negativ (schematisch) -->
+    <g class="ww-ion plus">
+      <circle cx="52" cy="92" r="8"/><circle cx="116" cy="82" r="8"/><circle cx="182" cy="94" r="8"/><circle cx="246" cy="84" r="8"/>
+      <circle cx="78" cy="242" r="8"/><circle cx="150" cy="250" r="8"/><circle cx="224" cy="240" r="8"/>
+    </g>
+    <g class="ww-ion-zeichen">
+      <text x="52" y="96">+</text><text x="116" y="86">+</text><text x="182" y="98">+</text><text x="246" y="88">+</text>
+      <text x="78" y="246">+</text><text x="150" y="254">+</text><text x="224" y="244">+</text>
+    </g>
+    <g class="ww-ion minus">
+      <circle cx="76" cy="152" r="8"/><circle cx="140" cy="176" r="8"/><circle cx="204" cy="150" r="8"/><circle cx="232" cy="182" r="8"/>
+    </g>
+    <g class="ww-ion-zeichen">
+      <text x="76" y="156">−</text><text x="140" y="180">−</text><text x="204" y="154">−</text><text x="232" y="186">−</text>
+    </g>
+    <g class="ww-beschriftung">
+      <text class="klein" x="8" y="66">{{ T('z_aussen') }}</text>
+      <text class="klein" x="104" y="196">{{ T('z_innen') }}</text>
+      <line x1="270" y1="166" x2="282" y2="300"/><text class="klein" x="190" y="314">{{ T('z_zellwand') }}</text>
+    </g>
+    <text class="leise" x="0" y="340">{{ T('z_ionen') }}</text>
+  </g>
+
+  <!-- Panel 2: Myzel -->
+  <g transform="translate(335,0)">
+    <text class="ww-nr" x="0" y="26">2</text>
+    <text class="titel" x="22" y="26">{{ T('ebene2_titel') }}</text>
+    <rect class="ww-aussen" x="0" y="48" width="290" height="230" rx="4"/>
+    <g class="hyphe">
+      <path d="M14 214 C 70 200, 110 176, 150 166 S 226 140, 262 108"/>
+      <path d="M150 166 C 176 186, 206 204, 248 214"/>
+      <path d="M96 188 C 104 150, 112 120, 132 92"/>
+      <path d="M200 144 C 214 120, 220 96, 214 72"/>
+      <path d="M62 202 C 58 226, 64 248, 80 262"/>
+    </g>
+    <g class="hyphe fein">
+      <path d="M190 194 C 206 178, 222 170, 240 168"/>
+      <path d="M120 172 C 132 196, 150 214, 168 236"/>
+    </g>
+    <!-- wachsende Spitzen -->
+    <g class="ww-spitze">
+      <circle cx="262" cy="108" r="9"/><circle cx="248" cy="214" r="9"/><circle cx="132" cy="92" r="9"/><circle cx="214" cy="72" r="9"/><circle cx="80" cy="262" r="9"/>
+    </g>
+    <g class="ww-beschriftung">
+      <line x1="132" y1="83" x2="118" y2="64"/><text class="klein" x="30" y="60">{{ T('z_spitze') }}</text>
+      <line x1="150" y1="166" x2="168" y2="296"/><text class="klein" x="96" y="314">{{ T('z_membran_geflecht') }}</text>
+    </g>
+    <text class="leise" x="0" y="340">{{ T('z_stroeme') }}</text>
+  </g>
+
+  <!-- Panel 3: Messung außerhalb der Zellen -->
+  <g transform="translate(660,0)">
+    <text class="ww-nr" x="0" y="26">3</text>
+    <text class="titel" x="22" y="26">{{ T('ebene3_titel') }}</text>
+    <rect class="ww-boden" x="0" y="118" width="290" height="160" rx="4"/>
+    <g class="ww-korn">
+      <circle cx="28" cy="150" r="6"/><circle cx="64" cy="232" r="8"/><circle cx="120" cy="140" r="5"/><circle cx="170" cy="252" r="7"/><circle cx="226" cy="146" r="6"/><circle cx="262" cy="236" r="7"/><circle cx="98" cy="190" r="4"/><circle cx="208" cy="204" r="5"/>
+    </g>
+    <g class="hyphe fein">
+      <path d="M20 210 C 70 196, 110 214, 150 200 S 230 188, 276 204"/>
+      <path d="M110 214 C 120 236, 140 250, 160 262"/>
+    </g>
+    <!-- Elektroden und Messgerät -->
+    <line class="ww-elektrode" x1="90" y1="96" x2="90" y2="210"/>
+    <line class="ww-elektrode" x1="200" y1="96" x2="200" y2="210"/>
+    <path class="ww-draht" d="M90 96 V 76 H 128 M200 96 V 76 H 162"/>
+    <rect class="ww-geraet" x="128" y="58" width="34" height="34" rx="3"/>
+    <text class="ww-geraet-text" x="145" y="81">U</text>
+    <text class="klein" x="0" y="54">{{ T('z_spannungsdifferenz') }}</text>
+    <text class="klein" x="0" y="68">{{ T('z_tausendstel') }}</text>
+    <!-- mögliche Einflüsse: gestrichelt, ohne Richtungspfeil -->
+    <g class="ww-einfluss">
+      <text x="8" y="140">{{ T('z_feuchte') }}</text>
+      <text x="8" y="270">{{ T('z_bodenchemie') }}</text>
+      <text x="214" y="270">{{ T('z_temperatur') }}</text>
+      <text x="214" y="132">{{ T('z_elektroden') }}</text>
+      <text x="8" y="112">{{ T('z_stoerungen') }}</text>
+    </g>
+    <g class="ww-beschriftung">
+      <line x1="150" y1="200" x2="150" y2="296"/><text class="klein" x="96" y="314">{{ T('z_pilzfaeden') }}</text>
+    </g>
+    <text class="leise" x="0" y="340">{{ T('z_messwert') }}</text>
+  </g>
+</svg>

@@ -274,11 +274,10 @@ def test_erklaerseite_oeffentlich(app):
     assert r.status_code == 200
     html = r.get_data(as_text=True)
     assert 'Das BioComm-Datenlabor' in html
-    assert 'datenlabor_vorschau.webp' in html
-    assert 'index.html#anmelden' in html and 'dashboard/login' in html
-    assert 'kein Wirkungsnachweis' in html
+    # neue Seite (Etappe 3, 28.11.2026): Anmeldung über /mitmachen, Login für Angemeldete
+    assert '/mitmachen#mycelist' in html and 'dashboard/login' in html
     # andere Sprache kommt serverseitig an
-    assert 'The BioComm Data Lab' in c.get('/biocomm/datenlabor?lang=en').get_data(as_text=True)
+    assert 'The BioComm data lab' in c.get('/biocomm/datenlabor?lang=en').get_data(as_text=True)
 
 
 def test_erklaerseite_verlinkt(app):

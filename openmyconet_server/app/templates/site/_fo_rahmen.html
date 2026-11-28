@@ -1,0 +1,36 @@
+{#- Gemeinsame Bausteine der Formularseiten (Sporist-Antrag, Zahlung/Danke, Kooperation), Etappe 4 (28.11.2026).
+    Gestaltung „Formularseiten“ freigegeben von Robby 27.11.2026. Texte omn/daten/seiten/formulare.json. -#}
+{%- macro schritte(T, aktiv) -%}
+<ol class="fo-schritte" aria-label="{{ T('ablauf') }}">
+  {%- for i in range(1, 5) %}
+  <li class="{% if i == aktiv %}fo-jetzt{% elif i < aktiv %}fo-erledigt{% endif %}"{% if i == aktiv %} aria-current="step"{% endif %}><span class="fo-nr">{{ i }}</span>{{ T('schritt_' ~ i) }}</li>
+  {%- endfor %}
+</ol>
+{%- endmacro -%}
+
+{%- macro karte(d) -%}
+<div class="fo-karte">
+  <div class="fo-logo">{% if d.logo %}<img src="{{ url_for('static', filename='uploads/foerderer/' + d.logo) }}" alt="Logo {{ d.firma }}">{% else %}<span>Logo</span>{% endif %}</div>
+  <div class="fo-karte-text">
+    <p class="fo-kategorie">{{ d.kategorie }}</p>
+    <p class="fo-firma">{{ d.firma }}</p>
+    <p class="fo-beschreibung">{{ d.beschreibung }}</p>
+    {% if d.website %}<p class="fo-web"><a href="{{ d.website }}" rel="noopener">{{ d.website | replace('https://', '') }}</a></p>{% endif %}
+  </div>
+</div>
+{%- endmacro -%}
+
+{%- macro fehlerliste(fehler) -%}
+{% if fehler %}<div class="fo-fehler" role="alert"><ul>{% for f in fehler %}<li>{{ f }}</li>{% endfor %}</ul></div>{% endif %}
+{%- endmacro -%}
+
+{%- macro versteckt(data, felder) -%}
+{%- for f in felder %}<input type="hidden" name="{{ f }}" value="{{ data.get(f, '') }}">{% endfor %}
+{%- endmacro -%}
+
+{%- macro css() -%}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/formular_seite.css') }}">
+{%- endmacro -%}

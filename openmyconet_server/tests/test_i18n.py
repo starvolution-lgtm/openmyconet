@@ -23,9 +23,10 @@ def test_unbekannte_sprache_gibt_404(client):
 
 
 def test_seite_meldet_server_sprache_an_den_client(client):
-    # base.html laedt Uebersetzungen nur, wenn die Browsersprache von SERVER_LANG abweicht.
-    assert 'var SERVER_LANG = "de";' in client.get('/biocomm').get_data(as_text=True)
-    assert 'var SERVER_LANG = "es";' in client.get('/biocomm?lang=es').get_data(as_text=True)
+    # site/base.html (alte Seiten) laedt Uebersetzungen nur, wenn die Browsersprache von SERVER_LANG abweicht.
+    # /biocomm laeuft seit Etappe 3, /news seit Etappe 5 auf dem neuen Grundgerüst (Sprachwechsel per ?lang=) -> /presse
+    assert 'var SERVER_LANG = "de";' in client.get('/presse').get_data(as_text=True)
+    assert 'var SERVER_LANG = "es";' in client.get('/presse?lang=es').get_data(as_text=True)
 
 
 def test_block_ist_kleiner_als_die_gesamtdatei(client):

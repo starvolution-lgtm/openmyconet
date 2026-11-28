@@ -1,0 +1,45 @@
+{#- Teilvorlage _schema_regen.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/was_wir_wissen.json. -#}
+{%- set T = seitentexte('was_wir_wissen') -%}
+{%- set lang = current_lang() -%}
+<svg class="ill ww-ill" viewBox="0 0 960 300" role="img" aria-labelledby="regen-titel regen-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="regen-titel">{{ T('z_regen_titel') }}</title>
+  <desc id="regen-text">{{ T('z_regen_beschreibung') }}</desc>
+
+  <!-- Bodenschnitt -->
+  <g transform="translate(10,0)">
+    <text class="titel" x="0" y="24">{{ T('z_regen_beobachtung') }}</text>
+    <g class="ww-wolke"><ellipse cx="70" cy="62" rx="62" ry="15"/><ellipse cx="120" cy="54" rx="44" ry="13"/></g>
+    <g class="ww-regen">
+      <line x1="22" y1="84" x2="17" y2="100"/><line x1="46" y1="86" x2="41" y2="102"/><line x1="70" y1="84" x2="65" y2="100"/><line x1="94" y1="86" x2="89" y2="102"/><line x1="146" y1="82" x2="141" y2="98"/>
+    </g>
+    <rect class="ww-boden" x="0" y="120" width="420" height="150" rx="4"/>
+    <line class="ww-oberflaeche" x1="0" y1="120" x2="420" y2="120"/>
+    <!-- Feuchtefront: links tiefer als rechts -->
+    <path class="ww-nass" d="M0 120 H 420 V 132 C 330 136, 260 150, 200 172 C 150 190, 90 204, 0 210 Z"/>
+    <g class="hyphe fein"><path d="M30 236 C 120 224, 220 244, 320 230 S 400 238, 414 232"/></g>
+    <line class="ww-elektrode" x1="110" y1="104" x2="110" y2="214"/>
+    <line class="ww-elektrode" x1="310" y1="104" x2="310" y2="214"/>
+    <text class="ww-marke" x="118" y="112">A</text>
+    <text class="ww-marke" x="318" y="112">B</text>
+    <text class="leise" x="0" y="292">{{ T('z_regen_feuchte') }}</text>
+  </g>
+
+  <!-- Gedachte Verläufe -->
+  <g transform="translate(480,0)">
+    <text class="titel" x="0" y="24">{{ T('z_regen_zeigt') }}</text>
+    <line class="ww-achse" x1="20" y1="170" x2="440" y2="170"/>
+    <line class="ww-achse" x1="20" y1="60" x2="20" y2="170"/>
+    <text class="klein" x="380" y="188">{{ T('z_regen_zeit') }}</text>
+    <text class="klein" x="26" y="60">{{ T('z_regen_spannung') }}</text>
+    <path class="ww-verlauf a" d="M20 150 H 120 C 150 150, 160 96, 200 94 S 300 100, 440 104"/>
+    <path class="ww-verlauf b" d="M20 158 H 200 C 230 158, 240 112, 280 110 S 380 116, 440 118"/>
+    <text class="ww-marke" x="208" y="88">A</text>
+    <text class="ww-marke" x="300" y="146">{{ T('z_regen_b_spaeter') }}</text>
+    <text class="leise" x="20" y="206">{{ T('z_regen_keine_werte') }}</text>
+    <!-- drei mögliche Erklärungen -->
+    <text class="titel" x="0" y="240">{{ T('z_regen_warum') }}</text>
+    <text class="klein" x="2" y="264">{{ T('z_regen_pilz') }}</text>
+    <text class="klein" x="160" y="264">{{ T('z_regen_boden') }}</text>
+    <text class="klein" x="340" y="264">{{ T('z_regen_beides') }}</text>
+  </g>
+</svg>

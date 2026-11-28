@@ -1,0 +1,1447 @@
+{
+ "_hinweis": "Seite „Wie wir forschen“: Textfassung Robby 26.11.2026 (mit „Bei einem Pilz …“; Deutsch maßgeblich), übersetzt am 26.11.2026. Quellenziffern setzt die Vorlage (vorschau_server.QUELLEN_WWF). Begriffe wie auf „Was wir herausfinden möchten“ (schimmelnetwerk, réseau fongique, red fúngica; Scheinreiz = sham stimulus / schijnprikkel / stimulation simulée / estímulo simulado). Beim Einbau als wwf_<schluessel> in translations.json.",
+ "texte": {
+  "titel": {
+   "de": "Wie wir forschen",
+   "en": "How we do research",
+   "nl": "Hoe we onderzoek doen",
+   "fr": "Notre façon de chercher",
+   "es": "Cómo investigamos"
+  },
+  "marke": {
+   "de": "Forschung · Erkenntnisweg, Schritt 4",
+   "en": "Research · Path of discovery, step 4",
+   "nl": "Onderzoek · Kennispad, stap 4",
+   "fr": "Recherche · Chemin de connaissance, étape 4",
+   "es": "Investigación · Camino del conocimiento, paso 4"
+  },
+  "bild_alt": {
+   "de": "Eine Forscherin kniet im Laubwald und hält einen Bodenbohrstock, der im Boden steckt",
+   "en": "A researcher kneels in a deciduous forest holding a soil probe inserted in the ground",
+   "nl": "Een onderzoekster knielt in een loofbos en houdt een grondboor vast die in de bodem steekt",
+   "fr": "Une chercheuse agenouillée dans une forêt de feuillus tient une sonde pédologique plantée dans le sol",
+   "es": "Una investigadora arrodillada en un bosque caducifolio sostiene una sonda de suelo clavada en la tierra"
+  },
+  "bildnachweis": {
+   "de": "Feldforschung · Bodenprobe im Wald (Radrick Forest, University of Michigan) · Foto: Dave Brenner, University of Michigan SEAS, CC BY 2.0, Wikimedia Commons, Ausschnitt",
+   "en": "Field research · Soil sampling in the forest (Radrick Forest, University of Michigan) · Photo: Dave Brenner, University of Michigan SEAS, CC BY 2.0, Wikimedia Commons, cropped",
+   "nl": "Veldonderzoek · Bodemmonster in het bos (Radrick Forest, University of Michigan) · Foto: Dave Brenner, University of Michigan SEAS, CC BY 2.0, Wikimedia Commons, uitsnede",
+   "fr": "Recherche de terrain · Prélèvement de sol en forêt (Radrick Forest, University of Michigan) · Photo : Dave Brenner, University of Michigan SEAS, CC BY 2.0, Wikimedia Commons, recadré",
+   "es": "Investigación de campo · Muestreo de suelo en el bosque (Radrick Forest, University of Michigan) · Foto: Dave Brenner, University of Michigan SEAS, CC BY 2.0, Wikimedia Commons, recortado"
+  },
+  "lead1": {
+   "de": "Unsere Fragen stehen fest. Doch wie finden wir heraus, ob eine gemessene elektrische Spannung tatsächlich etwas über das Leben im Boden verrät? Wie unterscheiden wir biologische Vorgänge von den Einflüssen des Wetters, des Bodens oder unserer eigenen Messtechnik?",
+   "en": "Our questions are set. But how do we find out whether a measured electrical voltage actually tells us something about life in the soil? How do we distinguish biological processes from the influences of the weather, the soil or our own measuring equipment?",
+   "nl": "Onze vragen liggen vast. Maar hoe komen we erachter of een gemeten elektrische spanning werkelijk iets zegt over het leven in de bodem? Hoe onderscheiden we biologische processen van de invloeden van het weer, de bodem of onze eigen meettechniek?",
+   "fr": "Nos questions sont posées. Mais comment savoir si une tension électrique mesurée nous apprend réellement quelque chose sur la vie du sol ? Comment distinguer les processus biologiques des influences de la météo, du sol ou de notre propre matériel de mesure ?",
+   "es": "Nuestras preguntas están definidas. Pero ¿cómo averiguamos si una tensión eléctrica medida nos dice realmente algo sobre la vida en el suelo? ¿Cómo distinguimos los procesos biológicos de las influencias del tiempo, del suelo o de nuestra propia técnica de medición?"
+  },
+  "lead2": {
+   "de": "Auf dieser Seite beschreiben wir, wie wir dabei vorgehen wollen: wo und wie wir messen, wie wir unsere Beobachtungen überprüfen und wie andere unsere Arbeit nachvollziehen können.",
+   "en": "On this page we describe how we intend to proceed: where and how we measure, how we check our observations and how others can retrace our work.",
+   "nl": "Op deze pagina beschrijven we hoe we daarbij te werk willen gaan: waar en hoe we meten, hoe we onze waarnemingen controleren en hoe anderen ons werk kunnen volgen.",
+   "fr": "Sur cette page, nous décrivons comment nous comptons procéder : où et comment nous mesurons, comment nous vérifions nos observations et comment d’autres peuvent retracer notre travail.",
+   "es": "En esta página describimos cómo queremos proceder: dónde y cómo medimos, cómo comprobamos nuestras observaciones y cómo otras personas pueden reconstruir nuestro trabajo."
+  },
+  "lead3": {
+   "de": "Vieles davon befindet sich noch in der Vorbereitung. Deshalb unterscheiden wir zwischen dem, was bereits umgesetzt ist, und dem, was wir noch entwickeln und erproben müssen.",
+   "en": "Much of this is still in preparation. We therefore distinguish between what has already been put in place and what we still have to develop and test.",
+   "nl": "Veel daarvan wordt nog voorbereid. Daarom maken we onderscheid tussen wat al is gerealiseerd en wat we nog moeten ontwikkelen en uitproberen.",
+   "fr": "Une grande partie est encore en préparation. Nous distinguons donc ce qui est déjà en place de ce que nous devons encore développer et tester.",
+   "es": "Gran parte de ello está aún en preparación. Por eso distinguimos entre lo que ya está implantado y lo que todavía tenemos que desarrollar y probar."
+  },
+  "lead_leitgedanke": {
+   "de": "Ein Gedanke begleitet uns dabei: Ein Muster ist noch keine Erklärung.",
+   "en": "One thought guides us throughout: a pattern is not yet an explanation.",
+   "nl": "Eén gedachte begeleidt ons daarbij: een patroon is nog geen verklaring.",
+   "fr": "Une idée nous accompagne : un motif n’est pas encore une explication.",
+   "es": "Una idea nos acompaña: un patrón no es todavía una explicación."
+  },
+  "inhalt_marke": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "stand_marke": {
+   "de": "Wo wir heute stehen",
+   "en": "Where we stand today",
+   "nl": "Waar we nu staan",
+   "fr": "Où nous en sommes aujourd’hui",
+   "es": "Dónde estamos hoy"
+  },
+  "weg_marke": {
+   "de": "Auf einen Blick",
+   "en": "At a glance",
+   "nl": "In één oogopslag",
+   "fr": "En un coup d’œil",
+   "es": "De un vistazo"
+  },
+  "weg_h": {
+   "de": "Der Weg einer Messung",
+   "en": "The path of a measurement",
+   "nl": "De weg van een meting",
+   "fr": "Le parcours d’une mesure",
+   "es": "El recorrido de una medición"
+  },
+  "weg_p1": {
+   "de": "Zwischen einer Forschungsfrage und einer belastbaren Antwort liegen mehrere Schritte. Diese folgen nicht zwangsläufig aufeinander. Die Messung der elektrischen Aktivität, die Erfassung der Umweltbedingungen und die Dokumentation erfolgen weitgehend gleichzeitig.",
+   "en": "There are several steps between a research question and a robust answer. They do not necessarily follow one another. Measuring electrical activity, recording environmental conditions and documentation largely happen at the same time.",
+   "nl": "Tussen een onderzoeksvraag en een betrouwbaar antwoord liggen meerdere stappen. Die volgen niet noodzakelijk op elkaar. Het meten van de elektrische activiteit, het vastleggen van de omgevingsomstandigheden en de documentatie gebeuren grotendeels tegelijk.",
+   "fr": "Plusieurs étapes séparent une question de recherche d’une réponse solide. Elles ne se suivent pas forcément. La mesure de l’activité électrique, l’enregistrement des conditions environnementales et la documentation se font en grande partie simultanément.",
+   "es": "Entre una pregunta de investigación y una respuesta sólida hay varios pasos. No se suceden necesariamente uno tras otro. La medición de la actividad eléctrica, el registro de las condiciones ambientales y la documentación se realizan en gran medida al mismo tiempo."
+  },
+  "weg_p2": {
+   "de": "Was wir bei der anschließenden Auswertung und Überprüfung erfahren, führt uns möglicherweise zu neuen Fragen oder dazu, unser bisheriges Vorgehen zu überdenken.",
+   "en": "What we learn in the subsequent analysis and checking may lead us to new questions or to reconsider our approach so far.",
+   "nl": "Wat we bij de daaropvolgende analyse en controle te weten komen, leidt ons mogelijk tot nieuwe vragen of ertoe dat we onze werkwijze heroverwegen.",
+   "fr": "Ce que nous apprenons lors de l’analyse et de la vérification qui suivent peut nous conduire à de nouvelles questions ou à repenser notre démarche.",
+   "es": "Lo que averiguamos en el análisis y la comprobación posteriores puede llevarnos a nuevas preguntas o a replantear nuestro proceder."
+  },
+  "schritt1_h": {
+   "de": "Vorbereiten",
+   "en": "Prepare",
+   "nl": "Voorbereiden",
+   "fr": "Préparer",
+   "es": "Preparar"
+  },
+  "schritt1_p": {
+   "de": "Wir legen die Fragestellung, die Messbedingungen und die Kriterien fest, anhand derer wir unsere Ergebnisse beurteilen wollen.",
+   "en": "We define the question, the measuring conditions and the criteria by which we want to judge our results.",
+   "nl": "We leggen de vraagstelling, de meetomstandigheden en de criteria vast waarmee we onze resultaten willen beoordelen.",
+   "fr": "Nous fixons la question, les conditions de mesure et les critères selon lesquels nous voulons juger nos résultats.",
+   "es": "Fijamos la pregunta, las condiciones de medición y los criterios con los que queremos valorar nuestros resultados."
+  },
+  "schritt2_h": {
+   "de": "Messen, Umgebung erfassen und dokumentieren",
+   "en": "Measure, record the surroundings and document",
+   "nl": "Meten, omgeving vastleggen en documenteren",
+   "fr": "Mesurer, enregistrer l’environnement et documenter",
+   "es": "Medir, registrar el entorno y documentar"
+  },
+  "schritt2_p": {
+   "de": "Wir zeichnen die elektrische Aktivität und verschiedene Umweltgrößen auf und halten die Bedingungen fest, unter denen die Messungen stattfinden.",
+   "en": "We record electrical activity and various environmental variables and note the conditions under which the measurements take place.",
+   "nl": "We registreren de elektrische activiteit en verschillende omgevingsgrootheden en leggen de omstandigheden vast waaronder de metingen plaatsvinden.",
+   "fr": "Nous enregistrons l’activité électrique et différentes grandeurs environnementales, et consignons les conditions dans lesquelles les mesures ont lieu.",
+   "es": "Registramos la actividad eléctrica y diversas magnitudes ambientales, y anotamos las condiciones en que se realizan las mediciones."
+  },
+  "schritt2_zusatz": {
+   "de": "weitgehend gleichzeitig",
+   "en": "largely simultaneous",
+   "nl": "grotendeels gelijktijdig",
+   "fr": "en grande partie simultané",
+   "es": "en gran medida simultáneo"
+  },
+  "schritt3_h": {
+   "de": "Vergleichen",
+   "en": "Compare",
+   "nl": "Vergelijken",
+   "fr": "Comparer",
+   "es": "Comparar"
+  },
+  "schritt3_p": {
+   "de": "Wir untersuchen Gemeinsamkeiten und Unterschiede zwischen Messreihen verschiedener Standorte, Zeiträume und Geräte.",
+   "en": "We examine similarities and differences between series of measurements from different sites, periods and devices.",
+   "nl": "We onderzoeken overeenkomsten en verschillen tussen meetreeksen van verschillende locaties, perioden en apparaten.",
+   "fr": "Nous examinons les points communs et les différences entre des séries de mesures de différents sites, périodes et appareils.",
+   "es": "Estudiamos similitudes y diferencias entre series de mediciones de distintos lugares, periodos y aparatos."
+  },
+  "schritt4_h": {
+   "de": "Prüfen",
+   "en": "Check",
+   "nl": "Toetsen",
+   "fr": "Vérifier",
+   "es": "Comprobar"
+  },
+  "schritt4_p": {
+   "de": "Mithilfe von Kontrollmessungen, Wiederholungen und zuvor festgelegten Prüfkriterien untersuchen wir, welche Erklärungen durch die Daten gestützt werden.",
+   "en": "Using control measurements, repetitions and test criteria set in advance, we examine which explanations are supported by the data.",
+   "nl": "Met behulp van controlemetingen, herhalingen en vooraf vastgelegde toetsingscriteria onderzoeken we welke verklaringen door de gegevens worden ondersteund.",
+   "fr": "À l’aide de mesures témoins, de répétitions et de critères fixés à l’avance, nous examinons quelles explications sont étayées par les données.",
+   "es": "Mediante mediciones de control, repeticiones y criterios de comprobación fijados de antemano, examinamos qué explicaciones están respaldadas por los datos."
+  },
+  "schritt5_h": {
+   "de": "Teilen",
+   "en": "Share",
+   "nl": "Delen",
+   "fr": "Partager",
+   "es": "Compartir"
+  },
+  "schritt5_p": {
+   "de": "Wir machen unsere Daten, Methoden und Ergebnisse zugänglich und stellen sie zur Diskussion.",
+   "en": "We make our data, methods and results accessible and open them up for discussion.",
+   "nl": "We maken onze gegevens, methoden en resultaten toegankelijk en stellen ze ter discussie.",
+   "fr": "Nous rendons nos données, méthodes et résultats accessibles et les soumettons à la discussion.",
+   "es": "Ponemos nuestros datos, métodos y resultados a disposición y los sometemos a debate."
+  },
+  "weg_ruecklauf": {
+   "de": "neue Fragen",
+   "en": "new questions",
+   "nl": "nieuwe vragen",
+   "fr": "nouvelles questions",
+   "es": "nuevas preguntas"
+  },
+  "nachweis_darstellung": {
+   "de": "Eigene Darstellung",
+   "en": "Our own diagram",
+   "nl": "Eigen weergave",
+   "fr": "Schéma original",
+   "es": "Esquema propio"
+  },
+  "weg_unterschrift": {
+   "de": "Der Weg einer Messung. Kein starrer Ablauf, denn neue Erkenntnisse können uns zurück zum Anfang führen.",
+   "en": "The path of a measurement. Not a rigid sequence, because new findings can take us back to the beginning.",
+   "nl": "De weg van een meting. Geen star verloop, want nieuwe inzichten kunnen ons terugvoeren naar het begin.",
+   "fr": "Le parcours d’une mesure. Pas un déroulement figé, car de nouvelles connaissances peuvent nous ramener au point de départ.",
+   "es": "El recorrido de una medición. No es un proceso rígido, porque los nuevos conocimientos pueden llevarnos de vuelta al principio."
+  },
+  "weg_p3": {
+   "de": "Das Messsystem für unsere Untersuchungen entwickeln wir selbst. Es heißt BioComm. Seine Aufgabe besteht darin, uns die Daten zu liefern, die wir für unsere Forschung benötigen.",
+   "en": "We develop the measuring system for our studies ourselves. It is called BioComm. Its job is to provide us with the data we need for our research.",
+   "nl": "Het meetsysteem voor ons onderzoek ontwikkelen we zelf. Het heet BioComm. Het heeft als taak ons de gegevens te leveren die we voor ons onderzoek nodig hebben.",
+   "fr": "Nous développons nous-mêmes le système de mesure de nos études. Il s’appelle BioComm. Son rôle est de nous fournir les données dont nous avons besoin pour notre recherche.",
+   "es": "El sistema de medición para nuestros estudios lo desarrollamos nosotros mismos. Se llama BioComm. Su función es proporcionarnos los datos que necesitamos para nuestra investigación."
+  },
+  "weg_p4": {
+   "de": "Wie das System aufgebaut ist und welche Möglichkeiten es bietet, beschreiben wir auf den <a href='/biocomm'>BioComm-Seiten</a>.",
+   "en": "How the system is built and what it can do is described on the <a href='/biocomm'>BioComm pages</a>.",
+   "nl": "Hoe het systeem is opgebouwd en welke mogelijkheden het biedt, beschrijven we op de <a href='/biocomm'>BioComm-pagina’s</a>.",
+   "fr": "La structure du système et ses possibilités sont décrites sur les <a href='/biocomm'>pages BioComm</a>.",
+   "es": "Cómo está construido el sistema y qué posibilidades ofrece lo describimos en las <a href='/biocomm'>páginas de BioComm</a>."
+  },
+  "lf_marke": {
+   "de": "Wo wir messen",
+   "en": "Where we measure",
+   "nl": "Waar we meten",
+   "fr": "Où nous mesurons",
+   "es": "Dónde medimos"
+  },
+  "lf_h": {
+   "de": "Labor und Freiland",
+   "en": "Laboratory and field",
+   "nl": "Laboratorium en veld",
+   "fr": "Laboratoire et terrain",
+   "es": "Laboratorio y campo"
+  },
+  "lf_labor_marke": {
+   "de": "Im Labor",
+   "en": "In the laboratory",
+   "nl": "In het laboratorium",
+   "fr": "En laboratoire",
+   "es": "En el laboratorio"
+  },
+  "lf_labor_p": {
+   "de": "Im Labor lassen sich bestimmte Bedingungen konstant halten und einzelne Einflussgrößen gezielt verändern. Das erleichtert die Untersuchung der Frage, welche Anteile der gemessenen elektrischen Aktivität auf biologische Vorgänge zurückzuführen sind.",
+   "en": "In the laboratory, certain conditions can be kept constant and individual factors changed deliberately. This makes it easier to investigate which parts of the measured electrical activity can be attributed to biological processes.",
+   "nl": "In het laboratorium kunnen bepaalde omstandigheden constant worden gehouden en afzonderlijke invloedsfactoren gericht worden veranderd. Dat maakt het makkelijker te onderzoeken welke delen van de gemeten elektrische activiteit aan biologische processen zijn toe te schrijven.",
+   "fr": "En laboratoire, certaines conditions peuvent être maintenues constantes et certains facteurs modifiés de manière ciblée. Il est ainsi plus facile d’étudier quelles parts de l’activité électrique mesurée relèvent de processus biologiques.",
+   "es": "En el laboratorio se pueden mantener constantes determinadas condiciones y modificar de forma dirigida factores concretos. Eso facilita estudiar qué parte de la actividad eléctrica medida se debe a procesos biológicos."
+  },
+  "lf_freiland_marke": {
+   "de": "Im Freiland",
+   "en": "In the field",
+   "nl": "In het veld",
+   "fr": "Sur le terrain",
+   "es": "En el campo"
+  },
+  "lf_freiland_p": {
+   "de": "Unter natürlichen Bedingungen wirken dagegen zahlreiche Einflüsse gleichzeitig. Wie sich ein Pilzgeflecht bei wechselndem Wetter, im Laufe der Jahreszeiten und in unterschiedlichen Böden verhält, lässt sich durch Untersuchungen im Freiland besser erfassen.",
+   "en": "Under natural conditions, by contrast, many influences act at once. How a fungal network behaves with changing weather, through the seasons and in different soils can be captured better by studies in the field.",
+   "nl": "Onder natuurlijke omstandigheden werken daarentegen talrijke invloeden tegelijk. Hoe een schimmelnetwerk zich gedraagt bij wisselend weer, in de loop van de seizoenen en in verschillende bodems, is beter te vatten met onderzoek in het veld.",
+   "fr": "En conditions naturelles, en revanche, de nombreuses influences agissent simultanément. Le comportement d’un réseau fongique face à une météo changeante, au fil des saisons et dans différents sols se saisit mieux par des études de terrain.",
+   "es": "En condiciones naturales, en cambio, actúan numerosas influencias a la vez. Cómo se comporta una red fúngica con un tiempo cambiante, a lo largo de las estaciones y en distintos suelos se capta mejor con estudios de campo."
+  },
+  "lf_p1": {
+   "de": "Gerade solche Untersuchungen sind bislang vergleichsweise selten. Auch in der Forschung zu gemeinsamen Mykorrhizanetzwerken fehlt es insbesondere an belastbaren Daten aus dem Freiland.",
+   "en": "Such studies in particular are still comparatively rare. Research on common mycorrhizal networks, too, lacks robust field data above all.",
+   "nl": "Juist zulke onderzoeken zijn tot nu toe relatief zeldzaam. Ook in het onderzoek naar gemeenschappelijke mycorrhizanetwerken ontbreekt het vooral aan betrouwbare gegevens uit het veld.",
+   "fr": "Ce type d’études reste justement assez rare. Dans la recherche sur les réseaux mycorhiziens communs aussi, ce sont surtout des données de terrain solides qui font défaut.",
+   "es": "Precisamente este tipo de estudios es aún relativamente escaso. También en la investigación sobre redes micorrícicas comunes faltan sobre todo datos de campo sólidos."
+  },
+  "lf_betont": {
+   "de": "Wir wollen deshalb beide Ansätze miteinander verbinden.",
+   "en": "We therefore want to combine both approaches.",
+   "nl": "Daarom willen we beide benaderingen met elkaar verbinden.",
+   "fr": "Nous voulons donc associer les deux approches.",
+   "es": "Por eso queremos combinar ambos enfoques."
+  },
+  "lf_p2": {
+   "de": "Neben den Messungen unter natürlichen Bedingungen planen wir Vergleichs- und Referenzmessungen unter kontrollierten Bedingungen. Sie sollen uns helfen, das Verhalten unserer Messgeräte besser zu verstehen, einzelne Einflussgrößen gezielt zu untersuchen und eine Vergleichsgrundlage für die späteren Freilandmessungen zu schaffen.",
+   "en": "Alongside measurements under natural conditions, we are planning comparison and reference measurements under controlled conditions. They are meant to help us understand the behaviour of our measuring devices better, study individual factors in a targeted way and create a basis for comparison for the later field measurements.",
+   "nl": "Naast de metingen onder natuurlijke omstandigheden plannen we vergelijkings- en referentiemetingen onder gecontroleerde omstandigheden. Die moeten ons helpen het gedrag van onze meetapparaten beter te begrijpen, afzonderlijke invloedsfactoren gericht te onderzoeken en een vergelijkingsbasis te leggen voor de latere veldmetingen.",
+   "fr": "Outre les mesures en conditions naturelles, nous prévoyons des mesures de comparaison et de référence en conditions contrôlées. Elles doivent nous aider à mieux comprendre le comportement de nos appareils, à étudier certains facteurs de manière ciblée et à créer une base de comparaison pour les mesures de terrain ultérieures.",
+   "es": "Además de las mediciones en condiciones naturales, planeamos mediciones de comparación y de referencia en condiciones controladas. Deben ayudarnos a comprender mejor el comportamiento de nuestros aparatos de medición, estudiar factores concretos de forma dirigida y crear una base de comparación para las mediciones de campo posteriores."
+  },
+  "lf_p3": {
+   "de": "Wie unterschiedlich biologische Vorgänge von Standort zu Standort sein können, haben wir auf der <a href='/was-wir-herausfinden#f3'>vorhergehenden Seite</a> am Beispiel eines großen Feldversuchs gezeigt.",
+   "en": "How much biological processes can differ from site to site was shown on the <a href='/was-wir-herausfinden#f3'>previous page</a> using the example of a large field trial.",
+   "nl": "Hoe verschillend biologische processen per locatie kunnen zijn, hebben we op de <a href='/was-wir-herausfinden#f3'>vorige pagina</a> laten zien aan de hand van een grote veldproef.",
+   "fr": "À quel point les processus biologiques peuvent varier d’un site à l’autre, nous l’avons montré à la <a href='/was-wir-herausfinden#f3'>page précédente</a> avec l’exemple d’un grand essai au champ.",
+   "es": "Lo distintos que pueden ser los procesos biológicos de un lugar a otro lo mostramos en la <a href='/was-wir-herausfinden#f3'>página anterior</a> con el ejemplo de un gran ensayo de campo."
+  },
+  "lf_p4": {
+   "de": "Messungen an vielen Standorten können uns dabei helfen, allgemeinere Zusammenhänge von örtlichen Besonderheiten zu unterscheiden.",
+   "en": "Measurements at many sites can help us distinguish more general relationships from local peculiarities.",
+   "nl": "Metingen op veel locaties kunnen ons helpen algemenere verbanden te onderscheiden van plaatselijke bijzonderheden.",
+   "fr": "Des mesures sur de nombreux sites peuvent nous aider à distinguer des liens plus généraux de particularités locales.",
+   "es": "Las mediciones en muchos lugares pueden ayudarnos a distinguir relaciones más generales de particularidades locales."
+  },
+  "beo_marke": {
+   "de": "Beobachten",
+   "en": "Observing",
+   "nl": "Waarnemen",
+   "fr": "Observer",
+   "es": "Observar"
+  },
+  "beo_h": {
+   "de": "Beobachten über lange Zeit",
+   "en": "Observing over long periods",
+   "nl": "Waarnemen over lange tijd",
+   "fr": "Observer sur la durée",
+   "es": "Observar durante largo tiempo"
+  },
+  "beo_p1": {
+   "de": "Bevor wir mit gezielten Reizversuchen beginnen, möchten wir zunächst den Verlauf der elektrischen Aktivität unter den jeweiligen Messbedingungen kennenlernen.",
+   "en": "Before we start targeted stimulation experiments, we first want to get to know the course of electrical activity under the respective measuring conditions.",
+   "nl": "Voordat we met gerichte prikkelproeven beginnen, willen we eerst het verloop van de elektrische activiteit onder de betreffende meetomstandigheden leren kennen.",
+   "fr": "Avant de commencer des essais de stimulation ciblés, nous voulons d’abord connaître l’évolution de l’activité électrique dans les conditions de mesure concernées.",
+   "es": "Antes de comenzar con experimentos de estimulación dirigidos, queremos conocer primero el curso de la actividad eléctrica en las condiciones de medición correspondientes."
+  },
+  "beo_p2": {
+   "de": "Dazu zeichnen wir über einen festgelegten Zeitraum Messwerte ohne gezielte Stimulation auf. Diese erste Messphase dient uns als Vergleichsgrundlage, auch Grundlinie genannt.",
+   "en": "To do so, we record values without targeted stimulation over a set period. This first measuring phase serves as our basis for comparison, also called the baseline.",
+   "nl": "Daarvoor registreren we gedurende een vastgelegde periode meetwaarden zonder gerichte stimulatie. Deze eerste meetfase dient als vergelijkingsbasis, ook wel basislijn genoemd.",
+   "fr": "Pour cela, nous enregistrons des valeurs sans stimulation ciblée pendant une période déterminée. Cette première phase de mesure nous sert de base de comparaison, appelée aussi ligne de base.",
+   "es": "Para ello registramos valores sin estimulación dirigida durante un periodo fijado. Esta primera fase de medición nos sirve de base de comparación, también llamada línea de base."
+  },
+  "beo_p3": {
+   "de": "Uns interessiert dabei beispielsweise, welche Veränderungen sich im Wechsel von Tag und Nacht, bei Wärme und Kälte oder während einer Trockenperiode und nach einem Regenschauer beobachten lassen.",
+   "en": "We are interested, for example, in which changes can be observed between day and night, with warmth and cold, or during a dry spell and after a rain shower.",
+   "nl": "Ons interesseert daarbij bijvoorbeeld welke veranderingen er te zien zijn bij de wisseling van dag en nacht, bij warmte en kou of tijdens een droge periode en na een regenbui.",
+   "fr": "Nous cherchons par exemple à savoir quelles variations s’observent entre le jour et la nuit, par temps chaud ou froid, ou pendant une sécheresse et après une averse.",
+   "es": "Nos interesa, por ejemplo, qué cambios se observan con la alternancia del día y la noche, con el calor y el frío, o durante un periodo seco y tras un chaparrón."
+  },
+  "beo_p4": {
+   "de": "Dass bereits ein Regenereignis mit deutlichen Veränderungen der gemessenen elektrischen Spannung einhergehen kann, zeigen Untersuchungen an Pilzen im Wald.",
+   "en": "Studies on fungi in the forest show that even a single rain event can be accompanied by clear changes in the measured electrical voltage.",
+   "nl": "Dat al één regenbui gepaard kan gaan met duidelijke veranderingen in de gemeten elektrische spanning, blijkt uit onderzoek aan paddenstoelen in het bos.",
+   "fr": "Des études menées sur des champignons en forêt montrent qu’un simple épisode de pluie peut s’accompagner de variations nettes de la tension électrique mesurée.",
+   "es": "Estudios con hongos en el bosque muestran que ya un episodio de lluvia puede ir acompañado de cambios claros en la tensión eléctrica medida."
+  },
+  "beo_p5": {
+   "de": "Die elektrische Aktivität und Umweltgrößen wie Bodentemperatur und Bodenfeuchtigkeit erfassen wir auf einer gemeinsamen Zeitbasis. Dadurch können wir ihre zeitlichen Verläufe miteinander vergleichen.",
+   "en": "We record electrical activity and environmental variables such as soil temperature and soil moisture on a common time base. This allows us to compare how they change over time.",
+   "nl": "De elektrische activiteit en omgevingsgrootheden zoals bodemtemperatuur en bodemvocht registreren we op een gemeenschappelijke tijdbasis. Zo kunnen we hun verloop in de tijd met elkaar vergelijken.",
+   "fr": "Nous enregistrons l’activité électrique et des grandeurs environnementales comme la température et l’humidité du sol sur une base de temps commune. Nous pouvons ainsi comparer leurs évolutions dans le temps.",
+   "es": "Registramos la actividad eléctrica y magnitudes ambientales como la temperatura y la humedad del suelo sobre una base temporal común. Así podemos comparar su evolución en el tiempo."
+  },
+  "beo_h3": {
+   "de": "Was wir zu jeder Messreihe festhalten",
+   "en": "What we record for every series of measurements",
+   "nl": "Wat we bij elke meetreeks vastleggen",
+   "fr": "Ce que nous consignons pour chaque série de mesures",
+   "es": "Lo que anotamos en cada serie de mediciones"
+  },
+  "beo_p6": {
+   "de": "Um Messwerte richtig einordnen zu können, müssen wir wissen, unter welchen Bedingungen sie entstanden sind.",
+   "en": "To interpret measured values correctly, we need to know the conditions under which they were obtained.",
+   "nl": "Om meetwaarden goed te kunnen plaatsen, moeten we weten onder welke omstandigheden ze zijn ontstaan.",
+   "fr": "Pour bien interpréter des valeurs mesurées, nous devons savoir dans quelles conditions elles ont été obtenues.",
+   "es": "Para interpretar correctamente los valores medidos, necesitamos saber en qué condiciones se obtuvieron."
+  },
+  "beo_p7": {
+   "de": "Zu jeder Messreihe gehören deshalb Angaben über den Standort, den Boden oder das verwendete Substrat, das Messgerät, seine Einstellungen und den Zeitraum der Messung.",
+   "en": "Every series of measurements therefore includes details of the site, the soil or substrate used, the measuring device, its settings and the measuring period.",
+   "nl": "Bij elke meetreeks horen daarom gegevens over de locatie, de bodem of het gebruikte substraat, het meetapparaat, de instellingen ervan en de meetperiode.",
+   "fr": "Chaque série de mesures comporte donc des indications sur le site, le sol ou le substrat utilisé, l’appareil de mesure, ses réglages et la période de mesure.",
+   "es": "Por eso, cada serie de mediciones incluye datos sobre el lugar, el suelo o el sustrato utilizado, el aparato de medición, su configuración y el periodo de medición."
+  },
+  "beo_p8": {
+   "de": "Ebenso wichtig sind besondere Ereignisse, beispielsweise das Gießen von Pflanzen, eine Bodenbearbeitung, Frost, ein Gewitter oder eine Störung am Gerät.",
+   "en": "Special events are just as important, for example watering plants, tilling the soil, frost, a thunderstorm or a fault in the device.",
+   "nl": "Even belangrijk zijn bijzondere gebeurtenissen, bijvoorbeeld het water geven van planten, grondbewerking, vorst, onweer of een storing aan het apparaat.",
+   "fr": "Les événements particuliers sont tout aussi importants, par exemple l’arrosage des plantes, un travail du sol, le gel, un orage ou une panne de l’appareil.",
+   "es": "Igual de importantes son los acontecimientos especiales, por ejemplo el riego de plantas, una labor del suelo, una helada, una tormenta o una avería del aparato."
+  },
+  "beo_p9": {
+   "de": "Wer einen Messknoten betreibt, soll solche Informationen nach gemeinsamen Regeln dokumentieren. Sie helfen uns dabei, Messreihen unterschiedlicher Standorte miteinander zu vergleichen und mögliche Ursachen für auffällige Veränderungen zu finden.",
+   "en": "Anyone operating a measuring node is to document such information according to shared rules. This helps us compare series of measurements from different sites and find possible causes of conspicuous changes.",
+   "nl": "Wie een meetknooppunt beheert, moet zulke informatie volgens gemeenschappelijke regels documenteren. Dat helpt ons meetreeksen van verschillende locaties te vergelijken en mogelijke oorzaken van opvallende veranderingen te vinden.",
+   "fr": "Toute personne exploitant un nœud de mesure doit documenter ces informations selon des règles communes. Elles nous aident à comparer des séries de mesures de différents sites et à trouver les causes possibles de variations marquantes.",
+   "es": "Quien opera un nodo de medición debe documentar esta información según reglas comunes. Nos ayuda a comparar series de mediciones de distintos lugares y a encontrar posibles causas de cambios llamativos."
+  },
+  "beo_p10": {
+   "de": "Zum Schutz der Beteiligten veröffentlichen wir keine genauen Standortkoordinaten. Die öffentliche geografische Zuordnung erfolgt lediglich über ein Rasterfeld von zehn mal zehn Kilometern.",
+   "en": "To protect those involved, we do not publish exact site coordinates. Public geographic assignment is made only via a grid square of ten by ten kilometres.",
+   "nl": "Ter bescherming van de deelnemers publiceren we geen exacte coördinaten. De openbare geografische indeling gebeurt alleen via een rastervak van tien bij tien kilometer.",
+   "fr": "Pour protéger les personnes impliquées, nous ne publions pas les coordonnées exactes des sites. La localisation publique se fait uniquement par une maille de dix kilomètres sur dix.",
+   "es": "Para proteger a las personas participantes no publicamos coordenadas exactas. La asignación geográfica pública se realiza solo mediante una cuadrícula de diez por diez kilómetros."
+  },
+  "beo_stand1": {
+   "de": "Unsere Datenplattform ermöglicht bereits die Zuordnung der Messdaten zu den jeweiligen Geräten, Geräteeinstellungen und Messreihen. Für die öffentliche geografische Zuordnung wird nur das Rasterfeld gespeichert.",
+   "en": "Our data platform already links measurement data to the respective devices, device settings and series of measurements. For public geographic assignment, only the grid square is stored.",
+   "nl": "Ons dataplatform maakt het al mogelijk de meetgegevens te koppelen aan de betreffende apparaten, apparaatinstellingen en meetreeksen. Voor de openbare geografische indeling wordt alleen het rastervak opgeslagen.",
+   "fr": "Notre plateforme de données permet déjà de rattacher les mesures aux appareils, réglages et séries de mesures correspondants. Pour la localisation publique, seule la maille est enregistrée.",
+   "es": "Nuestra plataforma de datos ya permite asignar los datos de medición a los aparatos, configuraciones y series de mediciones correspondientes. Para la asignación geográfica pública solo se guarda la cuadrícula."
+  },
+  "beo_stand2": {
+   "de": "Die gemeinsamen Dokumentationsregeln für den Betrieb der Messknoten legen wir vor Beginn der Feldmessungen fest.",
+   "en": "We will set the shared documentation rules for operating measuring nodes before field measurements begin.",
+   "nl": "De gemeenschappelijke documentatieregels voor het beheer van de meetknooppunten leggen we vast voordat de veldmetingen beginnen.",
+   "fr": "Nous fixerons les règles communes de documentation pour l’exploitation des nœuds de mesure avant le début des mesures de terrain.",
+   "es": "Fijaremos las reglas comunes de documentación para operar los nodos de medición antes de que comiencen las mediciones de campo."
+  },
+  "ko_marke": {
+   "de": "Absichern",
+   "en": "Safeguarding",
+   "nl": "Borgen",
+   "fr": "Consolider",
+   "es": "Asegurar"
+  },
+  "ko_h": {
+   "de": "Kontrollieren und wiederholen",
+   "en": "Controls and repetition",
+   "nl": "Controleren en herhalen",
+   "fr": "Contrôler et répéter",
+   "es": "Controlar y repetir"
+  },
+  "ko_p1": {
+   "de": "Eine elektrische Messung im Boden erfasst nicht ausschließlich biologische Vorgänge. Um deren mögliche Anteile von anderen Einflüssen zu unterscheiden, sind Kontrollmessungen, die Untersuchung möglicher Störquellen und Wiederholungen von besonderer Bedeutung.",
+   "en": "An electrical measurement in the soil does not capture biological processes alone. To distinguish their possible share from other influences, control measurements, the investigation of possible sources of interference and repetitions are particularly important.",
+   "nl": "Een elektrische meting in de bodem legt niet uitsluitend biologische processen vast. Om hun mogelijke aandeel te onderscheiden van andere invloeden, zijn controlemetingen, het onderzoek naar mogelijke storingsbronnen en herhalingen van bijzonder belang.",
+   "fr": "Une mesure électrique dans le sol ne saisit pas uniquement des processus biologiques. Pour distinguer leur part éventuelle d’autres influences, les mesures témoins, l’étude des sources de perturbation possibles et les répétitions sont particulièrement importantes.",
+   "es": "Una medición eléctrica en el suelo no registra exclusivamente procesos biológicos. Para distinguir su posible parte de otras influencias, son especialmente importantes las mediciones de control, el estudio de posibles fuentes de interferencia y las repeticiones."
+  },
+  "ko_h_kontroll": {
+   "de": "Kontrollmessungen",
+   "en": "Control measurements",
+   "nl": "Controlemetingen",
+   "fr": "Mesures témoins",
+   "es": "Mediciones de control"
+  },
+  "ko_p2": {
+   "de": "Unter kontrollierten Bedingungen wollen wir auch in Substraten ohne lebendes Myzel messen. Die Bedingungen sollen dabei möglichst gut mit denen der eigentlichen Untersuchung vergleichbar sein.",
+   "en": "Under controlled conditions, we also want to measure in substrates without living mycelium. The conditions should be as comparable as possible to those of the actual study.",
+   "nl": "Onder gecontroleerde omstandigheden willen we ook meten in substraten zonder levend mycelium. De omstandigheden moeten daarbij zo goed mogelijk vergelijkbaar zijn met die van het eigenlijke onderzoek.",
+   "fr": "En conditions contrôlées, nous voulons aussi mesurer dans des substrats sans mycélium vivant. Les conditions doivent être aussi comparables que possible à celles de l’étude proprement dite.",
+   "es": "En condiciones controladas queremos medir también en sustratos sin micelio vivo. Las condiciones deben ser lo más comparables posible a las del estudio propiamente dicho."
+  },
+  "ko_p3": {
+   "de": "Solche Kontrollmessungen werden bereits in Laboruntersuchungen eingesetzt, um Hinweise auf den biologischen Ursprung elektrischer Signale zu gewinnen.",
+   "en": "Such control measurements are already used in laboratory studies to obtain evidence of the biological origin of electrical signals.",
+   "nl": "Zulke controlemetingen worden al in laboratoriumonderzoek gebruikt om aanwijzingen te krijgen over de biologische oorsprong van elektrische signalen.",
+   "fr": "De telles mesures témoins sont déjà utilisées en laboratoire pour obtenir des indices sur l’origine biologique de signaux électriques.",
+   "es": "Estas mediciones de control ya se utilizan en estudios de laboratorio para obtener indicios sobre el origen biológico de señales eléctricas."
+  },
+  "ko_p4": {
+   "de": "Treten vergleichbare Signale sowohl mit als auch ohne lebendes Myzel auf, müssen wir andere Ursachen in Betracht ziehen. Elektrische Spannungen können beispielsweise bereits an der Grenzfläche zwischen einer Elektrode und dem umgebenden Material entstehen.",
+   "en": "If comparable signals appear both with and without living mycelium, we have to consider other causes. Electrical voltages can arise, for example, at the interface between an electrode and the surrounding material.",
+   "nl": "Treden vergelijkbare signalen zowel met als zonder levend mycelium op, dan moeten we andere oorzaken in overweging nemen. Elektrische spanningen kunnen bijvoorbeeld al ontstaan op het grensvlak tussen een elektrode en het omringende materiaal.",
+   "fr": "Si des signaux comparables apparaissent avec et sans mycélium vivant, nous devons envisager d’autres causes. Des tensions électriques peuvent par exemple déjà naître à l’interface entre une électrode et le matériau qui l’entoure.",
+   "es": "Si aparecen señales comparables tanto con micelio vivo como sin él, tenemos que considerar otras causas. Las tensiones eléctricas pueden surgir, por ejemplo, ya en la interfaz entre un electrodo y el material que lo rodea."
+  },
+  "ko_p5": {
+   "de": "Ein zusätzlicher biologischer Anteil ist dadurch allerdings nicht ausgeschlossen. Möglicherweise ist er zu schwach oder tritt zu selten auf, um ihn mit dem verwendeten Messverfahren zuverlässig zu erkennen.",
+   "en": "An additional biological component is not ruled out by this, however. It may be too weak or occur too rarely to be reliably detected with the measuring method used.",
+   "nl": "Een bijkomend biologisch aandeel is daarmee echter niet uitgesloten. Mogelijk is het te zwak of treedt het te zelden op om het met de gebruikte meetmethode betrouwbaar te herkennen.",
+   "fr": "Une part biologique supplémentaire n’est cependant pas exclue pour autant. Elle est peut-être trop faible ou trop rare pour être détectée de manière fiable avec la méthode de mesure utilisée.",
+   "es": "Sin embargo, esto no descarta una componente biológica adicional. Quizá sea demasiado débil o aparezca con demasiada poca frecuencia para detectarla de forma fiable con el método de medición utilizado."
+  },
+  "ko_h_stoer": {
+   "de": "Mögliche Störquellen",
+   "en": "Possible sources of interference",
+   "nl": "Mogelijke storingsbronnen",
+   "fr": "Sources de perturbation possibles",
+   "es": "Posibles fuentes de interferencia"
+  },
+  "ko_p6": {
+   "de": "Nicht nur die Umweltbedingungen, sondern auch unsere eigenen Messgeräte können die Aufzeichnungen beeinflussen.",
+   "en": "Not only environmental conditions but also our own measuring devices can influence the recordings.",
+   "nl": "Niet alleen de omgevingsomstandigheden, maar ook onze eigen meetapparaten kunnen de registraties beïnvloeden.",
+   "fr": "Non seulement les conditions environnementales, mais aussi nos propres appareils de mesure peuvent influencer les enregistrements.",
+   "es": "No solo las condiciones ambientales, sino también nuestros propios aparatos de medición pueden influir en los registros."
+  },
+  "ko_p7": {
+   "de": "Dazu gehören beispielsweise elektrische Einstreuungen, Veränderungen an den Elektroden oder der Betrieb weiterer Sensoren innerhalb des Messsystems.",
+   "en": "These include, for example, electrical interference, changes at the electrodes or the operation of other sensors within the measuring system.",
+   "nl": "Daartoe behoren bijvoorbeeld elektrische inkoppeling, veranderingen aan de elektroden of de werking van andere sensoren binnen het meetsysteem.",
+   "fr": "Il peut s’agir par exemple de parasites électriques, de modifications des électrodes ou du fonctionnement d’autres capteurs du système de mesure.",
+   "es": "Entre ellas están, por ejemplo, las interferencias eléctricas, los cambios en los electrodos o el funcionamiento de otros sensores del sistema de medición."
+  },
+  "ko_p8": {
+   "de": "Wir wollen solche Einflüsse gezielt untersuchen und die Zeitpunkte möglicher Störungen dokumentieren. Dadurch lassen sich betroffene Abschnitte einer Messreihe bei späteren Auswertungen besser berücksichtigen.",
+   "en": "We want to study such influences specifically and document the times of possible interference. Affected sections of a series of measurements can then be taken into account better in later analyses.",
+   "nl": "We willen zulke invloeden gericht onderzoeken en de tijdstippen van mogelijke storingen documenteren. Zo kunnen betrokken delen van een meetreeks bij latere analyses beter worden meegenomen.",
+   "fr": "Nous voulons étudier ces influences de manière ciblée et documenter les moments de perturbations possibles. Les passages concernés d’une série de mesures pourront ainsi être mieux pris en compte lors des analyses ultérieures.",
+   "es": "Queremos estudiar estas influencias de forma dirigida y documentar los momentos de posibles interferencias. Así, los tramos afectados de una serie de mediciones pueden tenerse mejor en cuenta en análisis posteriores."
+  },
+  "ko_h_wdh": {
+   "de": "Wiederholungen",
+   "en": "Repetitions",
+   "nl": "Herhalingen",
+   "fr": "Répétitions",
+   "es": "Repeticiones"
+  },
+  "ko_p9": {
+   "de": "Eine einzelne Beobachtung kann interessant sein. Wie belastbar sie ist, zeigt sich jedoch häufig erst durch weitere Untersuchungen.",
+   "en": "A single observation can be interesting. How robust it is, however, often only becomes clear through further studies.",
+   "nl": "Eén enkele waarneming kan interessant zijn. Hoe betrouwbaar ze is, blijkt echter vaak pas uit verder onderzoek.",
+   "fr": "Une observation isolée peut être intéressante. Mais sa solidité n’apparaît souvent qu’à travers d’autres études.",
+   "es": "Una sola observación puede ser interesante. Sin embargo, lo sólida que es a menudo solo se aprecia con estudios adicionales."
+  },
+  "ko_p10": {
+   "de": "Dabei unterscheiden wir drei Arten der Wiederholung:",
+   "en": "We distinguish three kinds of repetition:",
+   "nl": "Daarbij onderscheiden we drie soorten herhaling:",
+   "fr": "Nous distinguons trois types de répétition :",
+   "es": "Distinguimos tres tipos de repetición:"
+  },
+  "wdh1_h": {
+   "de": "Zeitliche Wiederholung",
+   "en": "Repetition over time",
+   "nl": "Herhaling in de tijd",
+   "fr": "Répétition dans le temps",
+   "es": "Repetición en el tiempo"
+  },
+  "wdh1_p": {
+   "de": "Wir wiederholen Untersuchungen am selben Standort zu unterschiedlichen Zeiten.",
+   "en": "We repeat studies at the same site at different times.",
+   "nl": "We herhalen onderzoeken op dezelfde locatie op verschillende tijdstippen.",
+   "fr": "Nous répétons les études sur le même site à différents moments.",
+   "es": "Repetimos estudios en el mismo lugar en distintos momentos."
+  },
+  "wdh1_frage": {
+   "de": "Zeigt sich eine Beobachtung erneut, wenn vergleichbare Bedingungen vorliegen?",
+   "en": "Does an observation reappear when conditions are comparable?",
+   "nl": "Keert een waarneming terug als de omstandigheden vergelijkbaar zijn?",
+   "fr": "Une observation se reproduit-elle lorsque les conditions sont comparables ?",
+   "es": "¿Vuelve a aparecer una observación cuando se dan condiciones comparables?"
+  },
+  "wdh2_h": {
+   "de": "Technische Wiederholung",
+   "en": "Technical repetition",
+   "nl": "Technische herhaling",
+   "fr": "Répétition technique",
+   "es": "Repetición técnica"
+  },
+  "wdh2_p": {
+   "de": "Wir vergleichen Messungen mit unterschiedlichen Geräten oder Elektroden.",
+   "en": "We compare measurements with different devices or electrodes.",
+   "nl": "We vergelijken metingen met verschillende apparaten of elektroden.",
+   "fr": "Nous comparons des mesures réalisées avec différents appareils ou électrodes.",
+   "es": "Comparamos mediciones con distintos aparatos o electrodos."
+  },
+  "wdh2_frage": {
+   "de": "Lassen sich bestimmte Auffälligkeiten auf das Messgerät oder die Messanordnung zurückführen?",
+   "en": "Can certain anomalies be traced back to the measuring device or the set-up?",
+   "nl": "Zijn bepaalde opvallende kenmerken terug te voeren op het meetapparaat of de meetopstelling?",
+   "fr": "Certaines particularités peuvent-elles être attribuées à l’appareil ou au dispositif de mesure ?",
+   "es": "¿Pueden atribuirse determinadas anomalías al aparato o al montaje de medición?"
+  },
+  "wdh3_h": {
+   "de": "Standortübergreifende Wiederholung",
+   "en": "Repetition across sites",
+   "nl": "Herhaling over locaties heen",
+   "fr": "Répétition sur plusieurs sites",
+   "es": "Repetición entre lugares"
+  },
+  "wdh3_p": {
+   "de": "Wir führen vergleichbare Untersuchungen an anderen Standorten und in unterschiedlichen Böden durch.",
+   "en": "We carry out comparable studies at other sites and in different soils.",
+   "nl": "We voeren vergelijkbaar onderzoek uit op andere locaties en in verschillende bodems.",
+   "fr": "Nous menons des études comparables sur d’autres sites et dans différents sols.",
+   "es": "Realizamos estudios comparables en otros lugares y en distintos suelos."
+  },
+  "wdh3_frage": {
+   "de": "Handelt es sich um eine örtliche Besonderheit oder um einen allgemeineren Zusammenhang?",
+   "en": "Is it a local peculiarity or a more general relationship?",
+   "nl": "Gaat het om een plaatselijke bijzonderheid of om een algemener verband?",
+   "fr": "S’agit-il d’une particularité locale ou d’un lien plus général ?",
+   "es": "¿Se trata de una particularidad local o de una relación más general?"
+  },
+  "ko_h_geraete": {
+   "de": "Vergleichbare Messgeräte",
+   "en": "Comparable measuring devices",
+   "nl": "Vergelijkbare meetapparaten",
+   "fr": "Des appareils de mesure comparables",
+   "es": "Aparatos de medición comparables"
+  },
+  "ko_p11": {
+   "de": "Wenn viele Messstationen zusammenarbeiten, müssen wir wissen, in welchem Umfang ihre Messwerte miteinander vergleichbar sind.",
+   "en": "When many measuring stations work together, we need to know to what extent their values are comparable.",
+   "nl": "Als veel meetstations samenwerken, moeten we weten in hoeverre hun meetwaarden met elkaar vergelijkbaar zijn.",
+   "fr": "Lorsque de nombreuses stations de mesure travaillent ensemble, nous devons savoir dans quelle mesure leurs valeurs sont comparables.",
+   "es": "Cuando muchas estaciones de medición trabajan juntas, debemos saber en qué medida sus valores son comparables."
+  },
+  "ko_p12": {
+   "de": "Auch baugleiche Geräte können sich in ihren Messeigenschaften unterscheiden. Hinzu kommen mögliche Veränderungen durch Alterung und die Weiterentwicklung unserer Messtechnik.",
+   "en": "Even identical devices can differ in their measuring properties. In addition, there are possible changes due to ageing and the further development of our measuring technology.",
+   "nl": "Ook identieke apparaten kunnen verschillen in hun meeteigenschappen. Daarbij komen mogelijke veranderingen door veroudering en de verdere ontwikkeling van onze meettechniek.",
+   "fr": "Même des appareils identiques peuvent différer dans leurs propriétés de mesure. S’y ajoutent d’éventuels changements dus au vieillissement et à l’évolution de notre technique de mesure.",
+   "es": "Incluso aparatos idénticos pueden diferir en sus propiedades de medición. A ello se suman posibles cambios por envejecimiento y por la evolución de nuestra técnica de medición."
+  },
+  "ko_p13": {
+   "de": "Deshalb dokumentieren wir die jeweilige Geräteversion und die verwendeten Einstellungen. Darüber hinaus wollen wir verschiedene Messgeräte unter möglichst gleichen Bedingungen vergleichen und ihre Messabweichungen untersuchen.",
+   "en": "We therefore document the device version and the settings used. Beyond that, we want to compare different devices under conditions that are as similar as possible and study their measurement deviations.",
+   "nl": "Daarom documenteren we de betreffende apparaatversie en de gebruikte instellingen. Daarnaast willen we verschillende meetapparaten onder zo gelijk mogelijke omstandigheden vergelijken en hun meetafwijkingen onderzoeken.",
+   "fr": "Nous documentons donc la version de l’appareil et les réglages utilisés. Nous voulons en outre comparer différents appareils dans des conditions aussi identiques que possible et étudier leurs écarts de mesure.",
+   "es": "Por eso documentamos la versión del aparato y la configuración utilizada. Además, queremos comparar distintos aparatos en condiciones lo más parecidas posible y estudiar sus desviaciones de medición."
+  },
+  "ko_merksatz": {
+   "de": "Nur wenn wir die Eigenschaften und Grenzen unserer Messtechnik kennen, können wir die Unterschiede zwischen einzelnen Messreihen sinnvoll einordnen.",
+   "en": "Only if we know the properties and limits of our measuring technology can we make sense of the differences between individual series of measurements.",
+   "nl": "Alleen als we de eigenschappen en grenzen van onze meettechniek kennen, kunnen we de verschillen tussen afzonderlijke meetreeksen zinvol plaatsen.",
+   "fr": "Ce n’est qu’en connaissant les propriétés et les limites de notre technique de mesure que nous pouvons interpréter correctement les différences entre séries de mesures.",
+   "es": "Solo si conocemos las propiedades y los límites de nuestra técnica de medición podemos interpretar con sentido las diferencias entre series de mediciones."
+  },
+  "rz_marke": {
+   "de": "Reizversuche",
+   "en": "Stimulation experiments",
+   "nl": "Prikkelproeven",
+   "fr": "Essais de stimulation",
+   "es": "Experimentos de estimulación"
+  },
+  "rz_h": {
+   "de": "Mit Bedacht reizen",
+   "en": "Stimulating with care",
+   "nl": "Met beleid prikkelen",
+   "fr": "Stimuler avec prudence",
+   "es": "Estimular con cuidado"
+  },
+  "rz_lead": {
+   "de": "Durch Beobachtungen können wir mögliche Zusammenhänge erkennen. Gezielte Reize bieten uns darüber hinaus die Möglichkeit, einzelne Einflussgrößen bewusst zu verändern und die darauf folgenden Reaktionen zu untersuchen.",
+   "en": "Observation lets us recognise possible relationships. Targeted stimuli also give us the opportunity to change individual factors deliberately and study the responses that follow.",
+   "nl": "Door waarnemingen kunnen we mogelijke verbanden herkennen. Gerichte prikkels geven ons bovendien de mogelijkheid afzonderlijke invloedsfactoren bewust te veranderen en de reacties daarop te onderzoeken.",
+   "fr": "L’observation nous permet de repérer des liens possibles. Des stimuli ciblés nous donnent en outre la possibilité de modifier délibérément certains facteurs et d’étudier les réactions qui s’ensuivent.",
+   "es": "Mediante la observación podemos reconocer posibles relaciones. Los estímulos dirigidos nos ofrecen además la posibilidad de modificar deliberadamente factores concretos y estudiar las reacciones que les siguen."
+  },
+  "rz_stand": {
+   "de": "Unsere geplanten Reizversuche wurden noch nicht praktisch erprobt. Die folgenden Grundsätze bilden den Rahmen für ihre Vorbereitung. Die konkreten Versuchsparameter und Prüfkriterien werden in einer gesonderten methodischen Dokumentation festgehalten. Änderungen daran werden nachvollziehbar dokumentiert.",
+   "en": "Our planned stimulation experiments have not yet been tried out in practice. The following principles frame their preparation. The specific experimental parameters and test criteria will be set out in separate methodological documentation. Changes to it will be documented traceably.",
+   "nl": "Onze geplande prikkelproeven zijn nog niet in de praktijk uitgeprobeerd. De volgende principes vormen het kader voor de voorbereiding ervan. De concrete proefparameters en toetsingscriteria worden vastgelegd in een afzonderlijke methodologische documentatie. Wijzigingen daarin worden navolgbaar gedocumenteerd.",
+   "fr": "Nos essais de stimulation prévus n’ont pas encore été mis à l’épreuve en pratique. Les principes suivants encadrent leur préparation. Les paramètres expérimentaux et critères d’examen concrets seront consignés dans une documentation méthodologique distincte. Toute modification y sera documentée de façon traçable.",
+   "es": "Nuestros experimentos de estimulación previstos aún no se han probado en la práctica. Los siguientes principios forman el marco de su preparación. Los parámetros experimentales y criterios de comprobación concretos se recogerán en una documentación metodológica aparte. Los cambios en ella se documentarán de forma trazable."
+  },
+  "rz1_h": {
+   "de": "Reizung und Messung unterscheiden",
+   "en": "Keeping stimulation and measurement apart",
+   "nl": "Prikkeling en meting onderscheiden",
+   "fr": "Distinguer stimulation et mesure",
+   "es": "Distinguir estimulación y medición"
+  },
+  "rz1_p1": {
+   "de": "Ein elektrischer oder optischer Reiz kann nicht nur biologische Vorgänge beeinflussen, sondern auch unmittelbar auf die Messung einwirken.",
+   "en": "An electrical or optical stimulus can influence not only biological processes but also act directly on the measurement.",
+   "nl": "Een elektrische of optische prikkel kan niet alleen biologische processen beïnvloeden, maar ook rechtstreeks op de meting inwerken.",
+   "fr": "Un stimulus électrique ou optique peut influencer non seulement des processus biologiques, mais aussi agir directement sur la mesure.",
+   "es": "Un estímulo eléctrico u óptico no solo puede influir en procesos biológicos, sino también actuar directamente sobre la medición."
+  },
+  "rz1_p2": {
+   "de": "Deshalb wollen wir Reizung und Messung so weit wie möglich voneinander trennen. Zeitabschnitte, in denen das Messsignal durch die Stimulation beeinflusst sein könnte, werden entsprechend gekennzeichnet.",
+   "en": "We therefore want to keep stimulation and measurement as separate as possible. Time periods in which the signal could be affected by the stimulation are flagged accordingly.",
+   "nl": "Daarom willen we prikkeling en meting zo veel mogelijk van elkaar scheiden. Tijdvakken waarin het meetsignaal door de stimulatie beïnvloed kan zijn, worden dienovereenkomstig gemarkeerd.",
+   "fr": "Nous voulons donc séparer autant que possible stimulation et mesure. Les intervalles où le signal pourrait être influencé par la stimulation sont signalés en conséquence.",
+   "es": "Por eso queremos separar en la medida de lo posible la estimulación y la medición. Los intervalos en los que la señal podría verse afectada por la estimulación se marcan como corresponde."
+  },
+  "rz2_h": {
+   "de": "Reizarten getrennt untersuchen",
+   "en": "Studying types of stimulus separately",
+   "nl": "Prikkelsoorten afzonderlijk onderzoeken",
+   "fr": "Étudier séparément les types de stimulus",
+   "es": "Estudiar por separado los tipos de estímulo"
+  },
+  "rz2_p1": {
+   "de": "Elektrische und optische Reize setzen wir zunächst getrennt ein. Dadurch soll es leichter werden, mögliche Veränderungen der jeweiligen Reizart zuzuordnen.",
+   "en": "We initially use electrical and optical stimuli separately. This should make it easier to attribute possible changes to the respective type of stimulus.",
+   "nl": "Elektrische en optische prikkels zetten we eerst afzonderlijk in. Zo moet het makkelijker worden mogelijke veranderingen aan de betreffende prikkelsoort toe te schrijven.",
+   "fr": "Nous utilisons d’abord séparément les stimuli électriques et optiques. Il doit ainsi être plus facile d’attribuer d’éventuelles variations au type de stimulus concerné.",
+   "es": "Al principio aplicamos por separado los estímulos eléctricos y ópticos. Así debería ser más fácil atribuir posibles cambios al tipo de estímulo correspondiente."
+  },
+  "rz2_p2": {
+   "de": "Zwischen den einzelnen Reizen sehen wir ausreichend lange Beobachtungsphasen vor.",
+   "en": "We plan sufficiently long observation phases between individual stimuli.",
+   "nl": "Tussen de afzonderlijke prikkels voorzien we voldoende lange waarnemingsfasen.",
+   "fr": "Nous prévoyons des phases d’observation suffisamment longues entre les stimuli.",
+   "es": "Entre los estímulos prevemos fases de observación suficientemente largas."
+  },
+  "rz3_h": {
+   "de": "Feste und zufällige Reizfolgen",
+   "en": "Fixed and random stimulus sequences",
+   "nl": "Vaste en willekeurige prikkelreeksen",
+   "fr": "Séquences de stimuli fixes et aléatoires",
+   "es": "Secuencias de estímulos fijas y aleatorias"
+  },
+  "rz3_p1": {
+   "de": "Je nach Forschungsfrage sind unterschiedliche Reizfolgen sinnvoll.",
+   "en": "Depending on the research question, different stimulus sequences make sense.",
+   "nl": "Afhankelijk van de onderzoeksvraag zijn verschillende prikkelreeksen zinvol.",
+   "fr": "Selon la question de recherche, différentes séquences de stimuli sont pertinentes.",
+   "es": "Según la pregunta de investigación, tienen sentido distintas secuencias de estímulos."
+  },
+  "rz3_fest_marke": {
+   "de": "Feste Reizfolge",
+   "en": "Fixed sequence",
+   "nl": "Vaste reeks",
+   "fr": "Séquence fixe",
+   "es": "Secuencia fija"
+  },
+  "rz3_fest_p1": {
+   "de": "Eine feste, wiederkehrende Reizfolge schafft eine gemeinsame Vergleichsgrundlage für Untersuchungen zu unterschiedlichen Zeiten, an verschiedenen Standorten und mit verschiedenen Geräten.",
+   "en": "A fixed, recurring stimulus sequence creates a common basis for comparing studies at different times, at different sites and with different devices.",
+   "nl": "Een vaste, terugkerende prikkelreeks schept een gemeenschappelijke vergelijkingsbasis voor onderzoek op verschillende tijdstippen, op verschillende locaties en met verschillende apparaten.",
+   "fr": "Une séquence de stimuli fixe et répétée crée une base de comparaison commune pour des études menées à différents moments, sur différents sites et avec différents appareils.",
+   "es": "Una secuencia de estímulos fija y repetida crea una base de comparación común para estudios en distintos momentos, lugares y con distintos aparatos."
+  },
+  "rz3_fest_p2": {
+   "de": "Sie dient uns später auch als Referenz für Versuche mit einer Steuerung, die ihre Reize an die zuvor gemessene elektrische Aktivität anpasst.",
+   "en": "Later, it will also serve as a reference for experiments with a control that adapts its stimuli to the previously measured electrical activity.",
+   "nl": "Later dient ze ook als referentie voor proeven met een besturing die haar prikkels aanpast aan de eerder gemeten elektrische activiteit.",
+   "fr": "Elle nous servira aussi plus tard de référence pour des essais avec une commande qui adapte ses stimuli à l’activité électrique mesurée auparavant.",
+   "es": "Más adelante nos servirá también de referencia para experimentos con un control que adapta sus estímulos a la actividad eléctrica medida previamente."
+  },
+  "rz3_zufall_marke": {
+   "de": "Zufällige Reizfolge",
+   "en": "Random sequence",
+   "nl": "Willekeurige reeks",
+   "fr": "Séquence aléatoire",
+   "es": "Secuencia aleatoria"
+  },
+  "rz3_zufall_p1": {
+   "de": "Zufällig gewählte Reizzeitpunkte und Reizfolgen können dagegen helfen, systematische Einflüsse der Tageszeit, der Reihenfolge oder vorangegangener Reize zu verringern.",
+   "en": "Randomly chosen stimulus times and sequences, on the other hand, can help reduce systematic influences of the time of day, the order or preceding stimuli.",
+   "nl": "Willekeurig gekozen prikkeltijdstippen en prikkelreeksen kunnen daarentegen helpen systematische invloeden van het tijdstip, de volgorde of voorafgaande prikkels te verminderen.",
+   "fr": "Des moments et des séquences de stimulation choisis au hasard peuvent en revanche aider à réduire les influences systématiques de l’heure, de l’ordre ou de stimuli antérieurs.",
+   "es": "En cambio, momentos y secuencias de estímulos elegidos al azar pueden ayudar a reducir las influencias sistemáticas de la hora del día, del orden o de estímulos anteriores."
+  },
+  "rz3_zufall_p2": {
+   "de": "Bei einem Pilz wurde beispielsweise beobachtet, dass seine Empfindlichkeit gegenüber Licht nach einem Lichtreiz vorübergehend abnimmt.{q} Auch deshalb ist es wichtig, die Reihenfolge und die zeitlichen Abstände der Reize bei der Auswertung zu berücksichtigen.",
+   "en": "In one fungus, for example, it has been observed that its sensitivity to light temporarily decreases after a light stimulus.{q} This is another reason why the order and timing of stimuli must be taken into account in the analysis.",
+   "nl": "Bij een schimmel is bijvoorbeeld waargenomen dat zijn gevoeligheid voor licht na een lichtprikkel tijdelijk afneemt.{q} Ook daarom is het belangrijk de volgorde en de tussenpozen van de prikkels bij de analyse mee te nemen.",
+   "fr": "Chez un champignon, on a par exemple observé que sa sensibilité à la lumière diminue temporairement après un stimulus lumineux.{q} C’est aussi pour cela qu’il importe de tenir compte de l’ordre et des intervalles des stimuli lors de l’analyse.",
+   "es": "En un hongo se ha observado, por ejemplo, que su sensibilidad a la luz disminuye temporalmente tras un estímulo luminoso.{q} También por eso es importante tener en cuenta en el análisis el orden y los intervalos de los estímulos."
+  },
+  "rz4_h": {
+   "de": "Scheinreize und Kontrollmessungen",
+   "en": "Sham stimuli and control measurements",
+   "nl": "Schijnprikkels en controlemetingen",
+   "fr": "Stimulations simulées et mesures témoins",
+   "es": "Estímulos simulados y mediciones de control"
+  },
+  "rz4_p1": {
+   "de": "Bei einem Scheinreiz läuft ein Versuch unter möglichst gleichen Bedingungen ab, ohne dass der eigentliche Reiz gesetzt wird.",
+   "en": "With a sham stimulus, an experiment runs under conditions as similar as possible, but without the actual stimulus being applied.",
+   "nl": "Bij een schijnprikkel verloopt een proef onder zo gelijk mogelijke omstandigheden, zonder dat de eigenlijke prikkel wordt toegediend.",
+   "fr": "Lors d’une stimulation simulée, l’essai se déroule dans des conditions aussi identiques que possible, sans que le stimulus proprement dit soit appliqué.",
+   "es": "En un estímulo simulado, el experimento se desarrolla en condiciones lo más parecidas posible, pero sin aplicar el estímulo propiamente dicho."
+  },
+  "rz4_p2": {
+   "de": "Vergleichbare Reizprogramme wollen wir auch in Kontrollaufbauten ohne lebendes Myzel durchführen. So können wir beispielsweise untersuchen, welchen Einfluss eine Erwärmung des Substrats durch die Beleuchtung oder Veränderungen an den Elektroden auf die Messergebnisse haben.",
+   "en": "We also want to run comparable stimulus programmes in control set-ups without living mycelium. This lets us study, for example, how warming of the substrate by the illumination or changes at the electrodes affect the results.",
+   "nl": "Vergelijkbare prikkelprogramma’s willen we ook uitvoeren in controle-opstellingen zonder levend mycelium. Zo kunnen we bijvoorbeeld onderzoeken welke invloed een opwarming van het substraat door de belichting of veranderingen aan de elektroden op de meetresultaten hebben.",
+   "fr": "Nous voulons aussi réaliser des programmes de stimulation comparables dans des dispositifs témoins sans mycélium vivant. Nous pouvons ainsi étudier, par exemple, l’influence d’un réchauffement du substrat par l’éclairage ou de modifications des électrodes sur les résultats.",
+   "es": "También queremos realizar programas de estimulación comparables en montajes de control sin micelio vivo. Así podemos estudiar, por ejemplo, qué influencia tienen en los resultados un calentamiento del sustrato por la iluminación o los cambios en los electrodos."
+  },
+  "rz5_h": {
+   "de": "Jeden Reiz dokumentieren",
+   "en": "Documenting every stimulus",
+   "nl": "Elke prikkel documenteren",
+   "fr": "Documenter chaque stimulus",
+   "es": "Documentar cada estímulo"
+  },
+  "rz5_p": {
+   "de": "Jeder Reiz und jeder Scheinreiz wird dokumentiert. Dazu gehören neben den vorgesehenen Einstellungen auch die tatsächlich erfassten Reizparameter, soweit diese messbar sind.",
+   "en": "Every stimulus and every sham stimulus is documented. Besides the intended settings, this includes the stimulus parameters actually recorded, where measurable.",
+   "nl": "Elke prikkel en elke schijnprikkel wordt gedocumenteerd. Daartoe behoren naast de beoogde instellingen ook de werkelijk vastgelegde prikkelparameters, voor zover die meetbaar zijn.",
+   "fr": "Chaque stimulus et chaque stimulation simulée sont documentés. Outre les réglages prévus, cela comprend les paramètres de stimulation réellement enregistrés, dans la mesure où ils sont mesurables.",
+   "es": "Cada estímulo y cada estímulo simulado se documenta. Además de la configuración prevista, se incluyen los parámetros de estimulación realmente registrados, en la medida en que sean medibles."
+  },
+  "rz6_h": {
+   "de": "Die Beeinflussung begrenzen",
+   "en": "Limiting the influence",
+   "nl": "De beïnvloeding beperken",
+   "fr": "Limiter l’influence",
+   "es": "Limitar la influencia"
+  },
+  "rz6_p1": {
+   "de": "Wir wollen unbeabsichtigte Veränderungen des untersuchten Pilzgeflechts möglichst gering halten. Reizstärken, Reizdauer und zeitliche Abstände werden deshalb innerhalb zuvor festgelegter Grenzen gewählt.",
+   "en": "We want to keep unintended changes to the fungal network under study as small as possible. Stimulus strengths, durations and intervals are therefore chosen within limits set in advance.",
+   "nl": "We willen onbedoelde veranderingen van het onderzochte schimmelnetwerk zo klein mogelijk houden. Prikkelsterkte, prikkelduur en tussenpozen worden daarom binnen vooraf vastgelegde grenzen gekozen.",
+   "fr": "Nous voulons limiter autant que possible les modifications involontaires du réseau fongique étudié. L’intensité, la durée et l’espacement des stimuli sont donc choisis dans des limites fixées à l’avance.",
+   "es": "Queremos reducir al mínimo los cambios involuntarios en la red fúngica estudiada. Por eso, la intensidad, la duración y los intervalos de los estímulos se eligen dentro de límites fijados de antemano."
+  },
+  "rz6_p2": {
+   "de": "Ob diese Grenzen für die untersuchten Organismen und Bedingungen geeignet sind, müssen die vorbereitenden Untersuchungen zeigen.",
+   "en": "Whether these limits are suitable for the organisms and conditions studied must be shown by the preparatory studies.",
+   "nl": "Of deze grenzen geschikt zijn voor de onderzochte organismen en omstandigheden, moet uit het voorbereidende onderzoek blijken.",
+   "fr": "Les études préparatoires devront montrer si ces limites conviennent aux organismes et aux conditions étudiés.",
+   "es": "Los estudios preparatorios tendrán que mostrar si estos límites son adecuados para los organismos y condiciones estudiados."
+  },
+  "aw_marke": {
+   "de": "Auswerten",
+   "en": "Analysis",
+   "nl": "Analyseren",
+   "fr": "Analyser",
+   "es": "Analizar"
+  },
+  "aw_h": {
+   "de": "Auswerten, ohne sich selbst zu täuschen",
+   "en": "Analysing without fooling ourselves",
+   "nl": "Analyseren zonder onszelf voor de gek te houden",
+   "fr": "Analyser sans se tromper soi-même",
+   "es": "Analizar sin engañarnos a nosotros mismos"
+  },
+  "aw_p1": {
+   "de": "Wer in großen Datenmengen nach Auffälligkeiten sucht, wird häufig etwas finden. Doch nicht jeder scheinbare Zusammenhang hat eine biologische Bedeutung.",
+   "en": "Anyone who searches large amounts of data for anomalies will often find something. But not every apparent relationship has a biological meaning.",
+   "nl": "Wie in grote hoeveelheden gegevens naar opvallende zaken zoekt, vindt vaak wel iets. Maar niet elk schijnbaar verband heeft een biologische betekenis.",
+   "fr": "Qui cherche des particularités dans de grandes quantités de données trouvera souvent quelque chose. Mais tout lien apparent n’a pas de signification biologique.",
+   "es": "Quien busca anomalías en grandes cantidades de datos suele encontrar algo. Pero no toda relación aparente tiene un significado biológico."
+  },
+  "aw_p2": {
+   "de": "Deshalb unterscheiden wir zwischen zwei grundsätzlich verschiedenen Aufgaben der Datenanalyse.",
+   "en": "We therefore distinguish between two fundamentally different tasks of data analysis.",
+   "nl": "Daarom maken we onderscheid tussen twee fundamenteel verschillende taken van data-analyse.",
+   "fr": "Nous distinguons donc deux tâches fondamentalement différentes de l’analyse des données.",
+   "es": "Por eso distinguimos entre dos tareas fundamentalmente distintas del análisis de datos."
+  },
+  "aw_erk_marke": {
+   "de": "Erkunden",
+   "en": "Exploring",
+   "nl": "Verkennen",
+   "fr": "Explorer",
+   "es": "Explorar"
+  },
+  "aw_erk_p1": {
+   "de": "Bei der erkundenden oder explorativen Auswertung suchen wir nach Auffälligkeiten, wiederkehrenden Mustern und möglichen Zusammenhängen.",
+   "en": "In exploratory analysis we look for anomalies, recurring patterns and possible relationships.",
+   "nl": "Bij de verkennende of exploratieve analyse zoeken we naar opvallende zaken, terugkerende patronen en mogelijke verbanden.",
+   "fr": "Dans l’analyse exploratoire, nous recherchons des particularités, des motifs récurrents et des liens possibles.",
+   "es": "En el análisis exploratorio buscamos anomalías, patrones recurrentes y posibles relaciones."
+  },
+  "aw_erk_p2": {
+   "de": "Verändert sich die elektrische Aktivität beispielsweise zu bestimmten Tageszeiten? Gibt es Ähnlichkeiten zwischen Messreihen verschiedener Standorte? Treten bestimmte Muster gemeinsam mit Veränderungen der Temperatur oder Bodenfeuchtigkeit auf?",
+   "en": "Does electrical activity change at certain times of day, for example? Are there similarities between series of measurements from different sites? Do certain patterns occur together with changes in temperature or soil moisture?",
+   "nl": "Verandert de elektrische activiteit bijvoorbeeld op bepaalde tijdstippen van de dag? Zijn er overeenkomsten tussen meetreeksen van verschillende locaties? Treden bepaalde patronen op samen met veranderingen in temperatuur of bodemvocht?",
+   "fr": "L’activité électrique change-t-elle par exemple à certaines heures ? Existe-t-il des similitudes entre des séries de mesures de différents sites ? Certains motifs apparaissent-ils en même temps que des variations de température ou d’humidité du sol ?",
+   "es": "¿Cambia la actividad eléctrica, por ejemplo, a determinadas horas del día? ¿Hay similitudes entre series de mediciones de distintos lugares? ¿Aparecen determinados patrones junto con cambios de temperatura o de humedad del suelo?"
+  },
+  "aw_erk_p3": {
+   "de": "Dabei können uns auch Verfahren der künstlichen Intelligenz unterstützen.",
+   "en": "Artificial intelligence methods can also help us here.",
+   "nl": "Daarbij kunnen ook methoden van kunstmatige intelligentie ons ondersteunen.",
+   "fr": "Des méthodes d’intelligence artificielle peuvent aussi nous y aider.",
+   "es": "En ello también pueden ayudarnos métodos de inteligencia artificial."
+  },
+  "aw_erk_p4": {
+   "de": "Solche Beobachtungen liefern Anhaltspunkte für weitere Untersuchungen. Sie können uns auf Zusammenhänge aufmerksam machen, nach denen wir ursprünglich gar nicht gesucht haben.",
+   "en": "Such observations provide leads for further studies. They can draw our attention to relationships we were not originally looking for at all.",
+   "nl": "Zulke waarnemingen leveren aanknopingspunten voor verder onderzoek. Ze kunnen ons attent maken op verbanden waarnaar we oorspronkelijk helemaal niet zochten.",
+   "fr": "De telles observations fournissent des pistes pour d’autres études. Elles peuvent attirer notre attention sur des liens que nous ne cherchions pas du tout au départ.",
+   "es": "Estas observaciones aportan pistas para estudios posteriores. Pueden llamar nuestra atención sobre relaciones que en un principio ni siquiera buscábamos."
+  },
+  "aw_pr_marke": {
+   "de": "Überprüfen",
+   "en": "Testing",
+   "nl": "Toetsen",
+   "fr": "Vérifier",
+   "es": "Comprobar"
+  },
+  "aw_pr_p1": {
+   "de": "Ob ein entdeckter Zusammenhang tatsächlich belastbar ist, untersuchen wir in einem weiteren, davon getrennten Schritt.",
+   "en": "Whether a relationship we have found is actually robust is examined in a further, separate step.",
+   "nl": "Of een ontdekt verband werkelijk betrouwbaar is, onderzoeken we in een verdere, daarvan gescheiden stap.",
+   "fr": "Nous vérifions dans une étape ultérieure et distincte si un lien découvert est réellement solide.",
+   "es": "Si una relación descubierta es realmente sólida lo examinamos en un paso posterior y separado."
+  },
+  "aw_pr_p2": {
+   "de": "Dazu verwenden wir möglichst unabhängige Daten aus anderen Messreihen, Zeiträumen oder Standorten. Die Kriterien für diese Überprüfung legen wir fest, bevor wir die dafür vorgesehenen Daten auswerten.",
+   "en": "For this we use data that are as independent as possible, from other series of measurements, periods or sites. We set the criteria for this test before we analyse the data intended for it.",
+   "nl": "Daarvoor gebruiken we zo onafhankelijk mogelijke gegevens uit andere meetreeksen, perioden of locaties. De criteria voor deze toetsing leggen we vast voordat we de daarvoor bestemde gegevens analyseren.",
+   "fr": "Nous utilisons pour cela des données aussi indépendantes que possible, issues d’autres séries de mesures, périodes ou sites. Nous fixons les critères de cette vérification avant d’analyser les données qui y sont destinées.",
+   "es": "Para ello utilizamos datos lo más independientes posible de otras series de mediciones, periodos o lugares. Fijamos los criterios de esta comprobación antes de analizar los datos destinados a ella."
+  },
+  "aw_pr_p3": {
+   "de": "Ein Zusammenhang, der bislang nur in den Daten gefunden wurde, in denen wir ursprünglich nach Mustern gesucht haben, ist damit noch nicht unabhängig bestätigt.",
+   "en": "A relationship that has so far only been found in the data in which we originally searched for patterns has not yet been independently confirmed.",
+   "nl": "Een verband dat tot nu toe alleen is gevonden in de gegevens waarin we oorspronkelijk naar patronen zochten, is daarmee nog niet onafhankelijk bevestigd.",
+   "fr": "Un lien qui n’a été trouvé jusqu’ici que dans les données où nous avions initialement cherché des motifs n’est pas encore confirmé de manière indépendante.",
+   "es": "Una relación que hasta ahora solo se ha encontrado en los datos en los que buscamos patrones en un principio todavía no está confirmada de forma independiente."
+  },
+  "aw_h3": {
+   "de": "Einfache Verfahren als Maßstab",
+   "en": "Simple methods as a benchmark",
+   "nl": "Eenvoudige methoden als maatstaf",
+   "fr": "Des méthodes simples comme référence",
+   "es": "Métodos sencillos como referencia"
+  },
+  "aw_p3": {
+   "de": "Aufwendige Analyseverfahren sind nicht zwangsläufig besser als einfache.",
+   "en": "Elaborate analysis methods are not necessarily better than simple ones.",
+   "nl": "Complexe analysemethoden zijn niet noodzakelijk beter dan eenvoudige.",
+   "fr": "Les méthodes d’analyse complexes ne sont pas forcément meilleures que les méthodes simples.",
+   "es": "Los métodos de análisis complejos no son necesariamente mejores que los sencillos."
+  },
+  "aw_p4": {
+   "de": "Wir vergleichen deshalb unterschiedliche Methoden miteinander. Dabei interessiert uns auch, ob ein komplexeres Verfahren tatsächlich zusätzliche Erkenntnisse liefert oder lediglich Zusammenhänge anders darstellt, die sich bereits mit einfacheren Methoden erkennen lassen.",
+   "en": "We therefore compare different methods with one another. We are also interested in whether a more complex method actually provides additional insight or merely presents relationships differently that can already be seen with simpler methods.",
+   "nl": "Daarom vergelijken we verschillende methoden met elkaar. Daarbij interesseert ons ook of een complexere methode werkelijk extra inzicht oplevert of alleen verbanden anders weergeeft die al met eenvoudigere methoden te herkennen zijn.",
+   "fr": "Nous comparons donc différentes méthodes entre elles. Nous voulons aussi savoir si une méthode plus complexe apporte réellement des connaissances supplémentaires ou présente seulement autrement des liens déjà visibles avec des méthodes plus simples.",
+   "es": "Por eso comparamos distintos métodos entre sí. También nos interesa saber si un método más complejo aporta realmente conocimientos adicionales o solo presenta de otra forma relaciones que ya pueden reconocerse con métodos más sencillos."
+  },
+  "aw_p5": {
+   "de": "Wenn sich eine beobachtete Veränderung bereits ausreichend durch bekannte physikalische Einflüsse erklären lässt, benötigen wir dafür zunächst keine weitergehende biologische Erklärung.",
+   "en": "If an observed change can already be sufficiently explained by known physical influences, we do not need any further biological explanation for it for the time being.",
+   "nl": "Als een waargenomen verandering al voldoende door bekende fysische invloeden te verklaren is, hebben we daarvoor voorlopig geen verdergaande biologische verklaring nodig.",
+   "fr": "Si une variation observée s’explique déjà suffisamment par des influences physiques connues, nous n’avons pas besoin, dans un premier temps, d’une explication biologique supplémentaire.",
+   "es": "Si un cambio observado ya puede explicarse suficientemente por influencias físicas conocidas, en principio no necesitamos una explicación biológica adicional."
+  },
+  "aw_p6": {
+   "de": "Unsere Auswerteverfahren erproben wir bereits an simulierten Messdaten. Da wir deren vorgegebene Eigenschaften kennen, können wir untersuchen, welche Muster die Verfahren erkennen und unter welchen Bedingungen sie möglicherweise irreführende Ergebnisse liefern.",
+   "en": "We are already testing our analysis methods on simulated data. Because we know their predefined properties, we can examine which patterns the methods detect and under which conditions they may produce misleading results.",
+   "nl": "Onze analysemethoden testen we al op gesimuleerde meetgegevens. Omdat we hun vooraf bepaalde eigenschappen kennen, kunnen we onderzoeken welke patronen de methoden herkennen en onder welke omstandigheden ze mogelijk misleidende resultaten opleveren.",
+   "fr": "Nous testons déjà nos méthodes d’analyse sur des données de mesure simulées. Comme nous en connaissons les propriétés prédéfinies, nous pouvons examiner quels motifs les méthodes détectent et dans quelles conditions elles risquent de fournir des résultats trompeurs.",
+   "es": "Ya estamos probando nuestros métodos de análisis con datos de medición simulados. Como conocemos sus propiedades predefinidas, podemos examinar qué patrones detectan los métodos y en qué condiciones podrían dar resultados engañosos."
+  },
+  "aw_p7": {
+   "de": "Was wir dabei bisher herausgefunden haben, beschreiben wir auf der Seite „Wo wir stehen“. Im Datenlabor lassen sich die simulierten Messreihen und ihre Verarbeitung nachvollziehen.",
+   "en": "What we have found out so far is described on the page “Where we stand”. In the Data Lab, the simulated series of measurements and their processing can be followed.",
+   "nl": "Wat we daarbij tot nu toe hebben ontdekt, beschrijven we op de pagina ‘Waar we staan’. In het Datalab zijn de gesimuleerde meetreeksen en hun verwerking te volgen.",
+   "fr": "Ce que nous avons découvert jusqu’ici est décrit sur la page « Où nous en sommes ». Dans le Laboratoire de données, on peut suivre les séries de mesures simulées et leur traitement.",
+   "es": "Lo que hemos descubierto hasta ahora lo describimos en la página «Dónde estamos». En el Laboratorio de datos pueden seguirse las series de mediciones simuladas y su procesamiento."
+  },
+  "aw_p8": {
+   "de": "Künstliche Intelligenz kann uns bei der Suche nach möglichen Zusammenhängen unterstützen. Welche Bedeutung diese Zusammenhänge haben, muss jedoch durch weitere Untersuchungen geklärt werden.",
+   "en": "Artificial intelligence can help us search for possible relationships. What these relationships mean, however, must be clarified by further studies.",
+   "nl": "Kunstmatige intelligentie kan ons helpen bij het zoeken naar mogelijke verbanden. Welke betekenis die verbanden hebben, moet echter door verder onderzoek worden opgehelderd.",
+   "fr": "L’intelligence artificielle peut nous aider à rechercher des liens possibles. Leur signification doit toutefois être éclaircie par d’autres études.",
+   "es": "La inteligencia artificial puede ayudarnos a buscar posibles relaciones. Sin embargo, qué significado tienen esas relaciones debe aclararse con estudios adicionales."
+  },
+  "aw_kernsatz": {
+   "de": "Ein Muster ist noch keine Erklärung.",
+   "en": "A pattern is not yet an explanation.",
+   "nl": "Een patroon is nog geen verklaring.",
+   "fr": "Un motif n’est pas encore une explication.",
+   "es": "Un patrón no es todavía una explicación."
+  },
+  "gm_marke": {
+   "de": "Bürgerwissenschaft",
+   "en": "Citizen science",
+   "nl": "Burgerwetenschap",
+   "fr": "Sciences participatives",
+   "es": "Ciencia ciudadana"
+  },
+  "gm_h": {
+   "de": "Gemeinsam messen",
+   "en": "Measuring together",
+   "nl": "Samen meten",
+   "fr": "Mesurer ensemble",
+   "es": "Medir juntos"
+  },
+  "gm_p1": {
+   "de": "Viele Menschen an vielen Orten können etwas ermöglichen, das ein einzelnes Labor allein kaum leisten könnte: langfristige Messreihen aus unterschiedlichen Böden, Landschaften und Klimazonen.",
+   "en": "Many people in many places can make possible something a single laboratory could hardly achieve on its own: long-term series of measurements from different soils, landscapes and climate zones.",
+   "nl": "Veel mensen op veel plaatsen kunnen iets mogelijk maken wat één laboratorium alleen nauwelijks zou kunnen: langdurige meetreeksen uit verschillende bodems, landschappen en klimaatzones.",
+   "fr": "De nombreuses personnes en de nombreux endroits peuvent rendre possible ce qu’un laboratoire seul pourrait difficilement réaliser : des séries de mesures à long terme issues de sols, de paysages et de zones climatiques différents.",
+   "es": "Muchas personas en muchos lugares pueden hacer posible algo que un solo laboratorio difícilmente lograría: series de mediciones a largo plazo de distintos suelos, paisajes y zonas climáticas."
+  },
+  "gm_p2": {
+   "de": "Doch Bürgerwissenschaft, auch Citizen Science genannt, bedeutet für uns mehr als den Aufbau eines größeren Messnetzes.",
+   "en": "But for us, citizen science means more than building a larger measuring network.",
+   "nl": "Maar burgerwetenschap, ook wel citizen science genoemd, betekent voor ons meer dan de opbouw van een groter meetnet.",
+   "fr": "Mais pour nous, les sciences participatives, ou citizen science, signifient plus que la construction d’un réseau de mesure plus vaste.",
+   "es": "Pero la ciencia ciudadana, también llamada citizen science, significa para nosotros más que construir una red de medición mayor."
+  },
+  "gm_p3": {
+   "de": "Wer seinen Garten, sein Waldstück oder seine landwirtschaftlichen Flächen seit Jahren kennt, verfügt über Erfahrungen und Ortskenntnisse, die kein Messgerät ersetzen kann.",
+   "en": "Anyone who has known their garden, woodland or farmland for years has experience and local knowledge that no measuring device can replace.",
+   "nl": "Wie zijn tuin, zijn stuk bos of zijn landbouwgrond al jaren kent, beschikt over ervaring en plaatselijke kennis die geen meetapparaat kan vervangen.",
+   "fr": "Qui connaît depuis des années son jardin, sa parcelle de forêt ou ses terres agricoles dispose d’une expérience et d’une connaissance du terrain qu’aucun appareil de mesure ne peut remplacer.",
+   "es": "Quien conoce desde hace años su jardín, su parcela de bosque o sus tierras de cultivo tiene una experiencia y un conocimiento del lugar que ningún aparato de medición puede sustituir."
+  },
+  "gm_box_marke": {
+   "de": "Was Ortskundige wissen",
+   "en": "What locals know",
+   "nl": "Wat plaatselijke kenners weten",
+   "fr": "Ce que savent les gens du lieu",
+   "es": "Lo que saben quienes conocen el lugar"
+  },
+  "gm_box1": {
+   "de": "Wo sammelt sich nach einem Regenschauer das Wasser?",
+   "en": "Where does water collect after a rain shower?",
+   "nl": "Waar verzamelt zich na een regenbui het water?",
+   "fr": "Où l’eau s’accumule-t-elle après une averse ?",
+   "es": "¿Dónde se acumula el agua tras un chaparrón?"
+  },
+  "gm_box2": {
+   "de": "Welche Bereiche trocknen besonders schnell aus?",
+   "en": "Which areas dry out particularly quickly?",
+   "nl": "Welke delen drogen bijzonder snel uit?",
+   "fr": "Quelles zones s’assèchent particulièrement vite ?",
+   "es": "¿Qué zonas se secan especialmente rápido?"
+  },
+  "gm_box3": {
+   "de": "Wann erscheinen bestimmte Pilzarten?",
+   "en": "When do certain fungal species appear?",
+   "nl": "Wanneer verschijnen bepaalde paddenstoelsoorten?",
+   "fr": "Quand certaines espèces de champignons apparaissent-elles ?",
+   "es": "¿Cuándo aparecen determinadas especies de hongos?"
+  },
+  "gm_box4": {
+   "de": "Wann wurde zuletzt gemäht, gedüngt oder der Boden bearbeitet?",
+   "en": "When was the land last mown, fertilised or tilled?",
+   "nl": "Wanneer is er voor het laatst gemaaid, bemest of de grond bewerkt?",
+   "fr": "Quand a-t-on fauché, fertilisé ou travaillé le sol pour la dernière fois ?",
+   "es": "¿Cuándo se segó, se abonó o se trabajó el suelo por última vez?"
+  },
+  "gm_p4": {
+   "de": "Solche ergänzenden Beobachtungen können wichtige Hinweise darauf geben, unter welchen Bedingungen unsere Messdaten entstanden sind und welche Ursachen bestimmte Veränderungen haben könnten.",
+   "en": "Such additional observations can provide important clues about the conditions under which our data were obtained and what might have caused certain changes.",
+   "nl": "Zulke aanvullende waarnemingen kunnen belangrijke aanwijzingen geven over de omstandigheden waaronder onze meetgegevens zijn ontstaan en welke oorzaken bepaalde veranderingen zouden kunnen hebben.",
+   "fr": "De telles observations complémentaires peuvent fournir des indices importants sur les conditions dans lesquelles nos données ont été obtenues et sur les causes possibles de certaines variations.",
+   "es": "Estas observaciones complementarias pueden dar pistas importantes sobre las condiciones en que se obtuvieron nuestros datos y sobre las posibles causas de determinados cambios."
+  },
+  "gm_p5": {
+   "de": "Dass Citizen Science unter geeigneten Voraussetzungen wissenschaftlich wertvolle Daten liefern kann, zeigen bereits zahlreiche Projekte.",
+   "en": "Numerous projects already show that citizen science can deliver scientifically valuable data under suitable conditions.",
+   "nl": "Dat citizen science onder geschikte voorwaarden wetenschappelijk waardevolle gegevens kan leveren, laten talrijke projecten al zien.",
+   "fr": "De nombreux projets montrent déjà que les sciences participatives peuvent, dans de bonnes conditions, fournir des données scientifiquement précieuses.",
+   "es": "Numerosos proyectos muestran ya que la ciencia ciudadana puede aportar, en condiciones adecuadas, datos de valor científico."
+  },
+  "gm_p6": {
+   "de": "Eine wissenschaftliche Übersichtsarbeit kommt zu dem Ergebnis, dass solche Daten eine mit professionellen Erhebungen vergleichbare Genauigkeit erreichen können. Dazu tragen unter anderem Schulungen, fachliche Überprüfungen, wiederholte Beobachtungen und statistische Verfahren zur Berücksichtigung systematischer Fehler bei.",
+   "en": "A scientific review concludes that such data can achieve an accuracy comparable to professional surveys. Training, expert checks, repeated observations and statistical methods that account for systematic errors contribute to this, among other things.",
+   "nl": "Een wetenschappelijk overzichtsartikel concludeert dat zulke gegevens een nauwkeurigheid kunnen bereiken die vergelijkbaar is met professionele inventarisaties. Daartoe dragen onder meer trainingen, controle door deskundigen, herhaalde waarnemingen en statistische methoden bij die rekening houden met systematische fouten.",
+   "fr": "Une synthèse scientifique conclut que de telles données peuvent atteindre une précision comparable à celle de relevés professionnels. Y contribuent notamment la formation, les vérifications par des spécialistes, les observations répétées et des méthodes statistiques tenant compte des erreurs systématiques.",
+   "es": "Una revisión científica concluye que estos datos pueden alcanzar una precisión comparable a la de los muestreos profesionales. A ello contribuyen, entre otras cosas, la formación, las revisiones por especialistas, las observaciones repetidas y los métodos estadísticos que tienen en cuenta los errores sistemáticos."
+  },
+  "gm_p7": {
+   "de": "Auch in der Pilzforschung gibt es entsprechende Beispiele.",
+   "en": "There are examples of this in fungal research too.",
+   "nl": "Ook in het schimmelonderzoek zijn er voorbeelden van.",
+   "fr": "La recherche sur les champignons en offre aussi des exemples.",
+   "es": "También en la investigación sobre hongos hay ejemplos de ello."
+  },
+  "gm_p8": {
+   "de": "Das Projekt FunDive verbindet die Beteiligung vieler Menschen mit einheitlichen Untersuchungsprotokollen sowie fachlichen und molekularbiologischen Überprüfungen.",
+   "en": "The FunDive project combines the participation of many people with standardised study protocols and expert and molecular-biological checks.",
+   "nl": "Het project FunDive verbindt de deelname van veel mensen met uniforme onderzoeksprotocollen en met controles door deskundigen en moleculair-biologische controles.",
+   "fr": "Le projet FunDive associe la participation de nombreuses personnes à des protocoles d’étude harmonisés ainsi qu’à des vérifications par des spécialistes et par biologie moléculaire.",
+   "es": "El proyecto FunDive combina la participación de muchas personas con protocolos de estudio uniformes y con revisiones especializadas y de biología molecular."
+  },
+  "gm_p9": {
+   "de": "Eine Untersuchung der über iNaturalist erfassten Pilzbeobachtungen zeigt ebenfalls das Potenzial einer breiten Beteiligung. Sie macht aber auch auf Schwierigkeiten aufmerksam, beispielsweise unsichere Artbestimmungen, fehlende Belegexemplare und eine ungleichmäßige Erfassung verschiedener Pilzarten.",
+   "en": "A study of fungal observations recorded on iNaturalist likewise shows the potential of broad participation. But it also points to difficulties, for example uncertain species identifications, missing voucher specimens and uneven coverage of different fungal species.",
+   "nl": "Een onderzoek naar de via iNaturalist vastgelegde paddenstoelwaarnemingen laat eveneens het potentieel van brede deelname zien. Het wijst echter ook op moeilijkheden, zoals onzekere soortbepalingen, ontbrekende bewijsexemplaren en een ongelijkmatige registratie van verschillende soorten.",
+   "fr": "Une étude des observations de champignons enregistrées sur iNaturalist montre elle aussi le potentiel d’une large participation. Mais elle signale aussi des difficultés, par exemple des identifications incertaines, l’absence de spécimens de référence et une couverture inégale des différentes espèces.",
+   "es": "Un estudio de las observaciones de hongos registradas en iNaturalist muestra igualmente el potencial de una amplia participación. Pero también señala dificultades, por ejemplo identificaciones inseguras, la falta de ejemplares de referencia y un registro desigual de las distintas especies."
+  },
+  "gm_p10": {
+   "de": "Für OpenMycoNet gehören deshalb die Beteiligung vieler Menschen, ihre individuellen Erfahrungen und die fachliche Prüfung der erhobenen Daten zusammen.",
+   "en": "For OpenMycoNet, therefore, the participation of many people, their individual experience and expert checking of the data collected belong together.",
+   "nl": "Voor OpenMycoNet horen daarom de deelname van veel mensen, hun persoonlijke ervaring en de vakkundige controle van de verzamelde gegevens bij elkaar.",
+   "fr": "Pour OpenMycoNet, la participation de nombreuses personnes, leur expérience individuelle et la vérification par des spécialistes des données recueillies vont donc de pair.",
+   "es": "Por eso, para OpenMycoNet van juntas la participación de muchas personas, su experiencia individual y la revisión especializada de los datos recogidos."
+  },
+  "gm_p11": {
+   "de": "Ob sich auf diesem Weg auch langfristig vergleichbare und wissenschaftlich verwertbare bioelektrische Messreihen gewinnen lassen, müssen wir erst noch zeigen.",
+   "en": "Whether this approach can also yield comparable and scientifically usable bioelectrical series of measurements over the long term is something we still have to show.",
+   "nl": "Of op deze manier ook op lange termijn vergelijkbare en wetenschappelijk bruikbare bio-elektrische meetreeksen te verkrijgen zijn, moeten we nog laten zien.",
+   "fr": "Il nous reste à montrer si cette approche permet aussi d’obtenir à long terme des séries de mesures bioélectriques comparables et exploitables scientifiquement.",
+   "es": "Si por este camino pueden obtenerse también a largo plazo series de mediciones bioeléctricas comparables y científicamente aprovechables es algo que aún tenemos que demostrar."
+  },
+  "gm_verweis": {
+   "de": "Wie du dich an unserer Forschung beteiligen kannst: Mitmachen",
+   "en": "How you can take part in our research: Get involved",
+   "nl": "Hoe je aan ons onderzoek kunt deelnemen: Meedoen",
+   "fr": "Comment participer à notre recherche : Participer",
+   "es": "Cómo puedes participar en nuestra investigación: Participar"
+  },
+  "dt_marke": {
+   "de": "Nachvollziehbarkeit",
+   "en": "Traceability",
+   "nl": "Navolgbaarheid",
+   "fr": "Traçabilité",
+   "es": "Trazabilidad"
+  },
+  "dt_h": {
+   "de": "Offene Daten und Prüfung von außen",
+   "en": "Open data and external review",
+   "nl": "Open data en toetsing van buitenaf",
+   "fr": "Données ouvertes et examen extérieur",
+   "es": "Datos abiertos y revisión externa"
+  },
+  "dt_p1": {
+   "de": "Wer unsere Ergebnisse beurteilen oder eigene Untersuchungen mit unseren Daten durchführen möchte, soll nachvollziehen können, wie diese Daten entstanden sind und wie wir sie verarbeitet haben.",
+   "en": "Anyone who wants to assess our results or carry out their own studies with our data should be able to trace how the data were obtained and how we processed them.",
+   "nl": "Wie onze resultaten wil beoordelen of met onze gegevens eigen onderzoek wil doen, moet kunnen nagaan hoe die gegevens zijn ontstaan en hoe we ze hebben verwerkt.",
+   "fr": "Toute personne souhaitant évaluer nos résultats ou mener ses propres études avec nos données doit pouvoir retracer comment ces données ont été obtenues et comment nous les avons traitées.",
+   "es": "Quien quiera valorar nuestros resultados o realizar sus propios estudios con nuestros datos debe poder reconstruir cómo se obtuvieron esos datos y cómo los hemos procesado."
+  },
+  "dt_p2": {
+   "de": "Deshalb unterscheiden wir vier Ebenen.",
+   "en": "We therefore distinguish four levels.",
+   "nl": "Daarom onderscheiden we vier niveaus.",
+   "fr": "Nous distinguons donc quatre niveaux.",
+   "es": "Por eso distinguimos cuatro niveles."
+  },
+  "eb1_h": {
+   "de": "Rohdaten",
+   "en": "Raw data",
+   "nl": "Ruwe gegevens",
+   "fr": "Données brutes",
+   "es": "Datos en bruto"
+  },
+  "eb1_p": {
+   "de": "Die ursprünglichen Messwerte, wie sie vom Messgerät geliefert werden. Sie sollen unverändert erhalten bleiben, auch wenn einzelne Abschnitte für bestimmte Untersuchungen nicht geeignet sind.",
+   "en": "The original values as delivered by the measuring device. They are to be kept unchanged, even if individual sections are unsuitable for certain studies.",
+   "nl": "De oorspronkelijke meetwaarden zoals het meetapparaat ze levert. Ze moeten ongewijzigd bewaard blijven, ook als afzonderlijke delen voor bepaald onderzoek niet geschikt zijn.",
+   "fr": "Les valeurs d’origine telles que l’appareil de mesure les fournit. Elles doivent être conservées sans modification, même si certains passages ne conviennent pas à certaines études.",
+   "es": "Los valores originales tal como los entrega el aparato de medición. Deben conservarse sin cambios, aunque algunos tramos no sean adecuados para determinados estudios."
+  },
+  "eb2_h": {
+   "de": "Qualitätskennzeichnungen",
+   "en": "Quality flags",
+   "nl": "Kwaliteitsmarkeringen",
+   "fr": "Indicateurs de qualité",
+   "es": "Indicadores de calidad"
+  },
+  "eb2_p": {
+   "de": "Ergänzende Informationen über Messlücken, mögliche Störungen und besondere Ereignisse. Sie erleichtern die spätere Beurteilung der Daten, ohne die ursprünglichen Messwerte zu verändern.",
+   "en": "Additional information about gaps, possible interference and special events. It makes later assessment of the data easier without changing the original values.",
+   "nl": "Aanvullende informatie over meetgaten, mogelijke storingen en bijzondere gebeurtenissen. Die maakt de latere beoordeling van de gegevens makkelijker, zonder de oorspronkelijke meetwaarden te veranderen.",
+   "fr": "Des informations complémentaires sur les lacunes de mesure, les perturbations possibles et les événements particuliers. Elles facilitent l’évaluation ultérieure des données sans modifier les valeurs d’origine.",
+   "es": "Información complementaria sobre lagunas de medición, posibles interferencias y acontecimientos especiales. Facilita la valoración posterior de los datos sin modificar los valores originales."
+  },
+  "eb3_h": {
+   "de": "Aufbereitete Daten",
+   "en": "Processed data",
+   "nl": "Bewerkte gegevens",
+   "fr": "Données traitées",
+   "es": "Datos procesados"
+  },
+  "eb3_p1": {
+   "de": "Für bestimmte Untersuchungen können Messwerte beispielsweise zusammengefasst, gefiltert oder nach festgelegten Kriterien ausgewählt werden.",
+   "en": "For certain studies, values can for example be aggregated, filtered or selected according to set criteria.",
+   "nl": "Voor bepaald onderzoek kunnen meetwaarden bijvoorbeeld worden samengevat, gefilterd of volgens vastgelegde criteria geselecteerd.",
+   "fr": "Pour certaines études, les valeurs peuvent par exemple être regroupées, filtrées ou sélectionnées selon des critères définis.",
+   "es": "Para determinados estudios, los valores pueden, por ejemplo, agregarse, filtrarse o seleccionarse según criterios fijados."
+  },
+  "eb3_p2": {
+   "de": "Welche Verarbeitungsschritte dabei vorgenommen wurden, wird nachvollziehbar dokumentiert.",
+   "en": "The processing steps applied are documented traceably.",
+   "nl": "Welke verwerkingsstappen daarbij zijn uitgevoerd, wordt navolgbaar gedocumenteerd.",
+   "fr": "Les étapes de traitement appliquées sont documentées de façon traçable.",
+   "es": "Los pasos de procesamiento aplicados se documentan de forma trazable."
+  },
+  "eb4_h": {
+   "de": "Analyseergebnisse",
+   "en": "Analysis results",
+   "nl": "Analyseresultaten",
+   "fr": "Résultats d’analyse",
+   "es": "Resultados de análisis"
+  },
+  "eb4_p1": {
+   "de": "Hierzu gehören die Ergebnisse unserer Untersuchungen sowie die verwendeten Auswerteverfahren und die Angaben darüber, auf welchen Daten sie beruhen.",
+   "en": "These include the results of our studies as well as the analysis methods used and information on which data they are based.",
+   "nl": "Hiertoe behoren de resultaten van ons onderzoek, de gebruikte analysemethoden en de gegevens over welke data ze zijn gebaseerd.",
+   "fr": "Il s’agit des résultats de nos études, des méthodes d’analyse employées et des indications sur les données sur lesquelles ils reposent.",
+   "es": "Incluyen los resultados de nuestros estudios, los métodos de análisis utilizados y la información sobre los datos en que se basan."
+  },
+  "eb4_p2": {
+   "de": "Die daraus abgeleiteten Erklärungen und Schlussfolgerungen unterscheiden wir von den eigentlichen Analyseergebnissen.",
+   "en": "We distinguish the explanations and conclusions derived from them from the actual analysis results.",
+   "nl": "De daaruit afgeleide verklaringen en conclusies onderscheiden we van de eigenlijke analyseresultaten.",
+   "fr": "Nous distinguons les explications et conclusions qui en découlent des résultats d’analyse proprement dits.",
+   "es": "Distinguimos las explicaciones y conclusiones derivadas de ellos de los resultados de análisis propiamente dichos."
+  },
+  "eb1_art": {
+   "de": "bleibt unverändert",
+   "en": "stays unchanged",
+   "nl": "blijft ongewijzigd",
+   "fr": "reste inchangé",
+   "es": "se mantiene sin cambios"
+  },
+  "eb2_art": {
+   "de": "wird ergänzt",
+   "en": "is added",
+   "nl": "wordt toegevoegd",
+   "fr": "est ajouté",
+   "es": "se añade"
+  },
+  "eb3_art": {
+   "de": "wird abgeleitet",
+   "en": "is derived",
+   "nl": "wordt afgeleid",
+   "fr": "est dérivé",
+   "es": "se deriva"
+  },
+  "eb4_art": {
+   "de": "wird abgeleitet",
+   "en": "is derived",
+   "nl": "wordt afgeleid",
+   "fr": "est dérivé",
+   "es": "se deriva"
+  },
+  "eb_basis": {
+   "de": "Die Rohdaten bleiben unverändert erhalten. Alle weiteren Ebenen kommen hinzu und beziehen sich auf sie.",
+   "en": "The raw data are kept unchanged. All further levels are added and refer back to them.",
+   "nl": "De ruwe gegevens blijven ongewijzigd bewaard. Alle andere niveaus komen erbij en verwijzen ernaar.",
+   "fr": "Les données brutes sont conservées sans modification. Tous les autres niveaux s’y ajoutent et s’y réfèrent.",
+   "es": "Los datos en bruto se conservan sin cambios. Todos los demás niveles se añaden y remiten a ellos."
+  },
+  "dt_stand1": {
+   "de": "Die Verarbeitung der Rohdaten, die Ergänzung von Qualitätskennzeichnungen und die Bereitstellung aufbereiteter Daten sind bereits in unserer Datenplattform umgesetzt und werden bisher mit simulierten Messdaten erprobt.",
+   "en": "Processing of raw data, the addition of quality flags and the provision of processed data are already implemented in our data platform and are being tested with simulated data so far.",
+   "nl": "De verwerking van de ruwe gegevens, het toevoegen van kwaliteitsmarkeringen en het beschikbaar stellen van bewerkte gegevens zijn al in ons dataplatform gerealiseerd en worden tot nu toe met gesimuleerde meetgegevens uitgeprobeerd.",
+   "fr": "Le traitement des données brutes, l’ajout d’indicateurs de qualité et la mise à disposition de données traitées sont déjà en place dans notre plateforme de données et testés jusqu’ici avec des données simulées.",
+   "es": "El procesamiento de los datos en bruto, la adición de indicadores de calidad y la puesta a disposición de datos procesados ya están implantados en nuestra plataforma de datos y, por ahora, se prueban con datos de medición simulados."
+  },
+  "dt_stand2": {
+   "de": "Die Datenpakete werden über Prüfsummen miteinander verkettet. Dadurch lassen sich nachträgliche Veränderungen innerhalb dieser Kette bei einer entsprechenden Prüfung erkennen.",
+   "en": "The data packages are chained together via checksums. This means that subsequent changes within the chain can be detected when it is checked.",
+   "nl": "De datapakketten zijn via controlesommen met elkaar verbonden. Daardoor zijn latere veranderingen binnen deze keten bij een passende controle te herkennen.",
+   "fr": "Les paquets de données sont chaînés entre eux par des sommes de contrôle. Toute modification ultérieure au sein de cette chaîne peut ainsi être détectée lors d’une vérification appropriée.",
+   "es": "Los paquetes de datos están encadenados entre sí mediante sumas de comprobación. Así, los cambios posteriores dentro de esta cadena pueden detectarse con una comprobación adecuada."
+  },
+  "dt_stand3": {
+   "de": "Wie wir zukünftige wissenschaftliche Analyseergebnisse dokumentieren und veröffentlichen, wollen wir im Rahmen der Vorbereitung unserer ersten Untersuchungen verbindlich festlegen.",
+   "en": "How we will document and publish future scientific analysis results is something we intend to set bindingly as part of preparing our first studies.",
+   "nl": "Hoe we toekomstige wetenschappelijke analyseresultaten documenteren en publiceren, willen we bij de voorbereiding van ons eerste onderzoek bindend vastleggen.",
+   "fr": "La manière dont nous documenterons et publierons les futurs résultats d’analyse scientifiques sera fixée de façon contraignante lors de la préparation de nos premières études.",
+   "es": "Cómo documentaremos y publicaremos los futuros resultados de análisis científicos lo queremos fijar de forma vinculante al preparar nuestros primeros estudios."
+  },
+  "dt_p3": {
+   "de": "Unser Ziel ist es, anderen Forschenden die erhobenen Daten und die zugehörigen Informationen über ihre Entstehung und Verarbeitung für eigene Untersuchungen zugänglich zu machen.",
+   "en": "Our aim is to make the data collected, together with information on how they were obtained and processed, available to other researchers for their own studies.",
+   "nl": "Ons doel is de verzamelde gegevens en de bijbehorende informatie over hun ontstaan en verwerking voor eigen onderzoek toegankelijk te maken voor andere onderzoekers.",
+   "fr": "Notre objectif est de rendre accessibles à d’autres chercheurs, pour leurs propres études, les données recueillies et les informations sur leur obtention et leur traitement.",
+   "es": "Nuestro objetivo es poner a disposición de otras personas investigadoras, para sus propios estudios, los datos recogidos y la información sobre su obtención y procesamiento."
+  },
+  "dt_p4": {
+   "de": "Dazu gehört selbstverständlich auch, Ergebnisse zu veröffentlichen, die unseren Erwartungen widersprechen, keine erkennbaren Zusammenhänge zeigen oder bestimmte Fragen unbeantwortet lassen.",
+   "en": "Naturally, this also means publishing results that contradict our expectations, show no recognisable relationships or leave certain questions unanswered.",
+   "nl": "Daar hoort vanzelfsprekend ook bij dat we resultaten publiceren die ingaan tegen onze verwachtingen, geen herkenbare verbanden laten zien of bepaalde vragen onbeantwoord laten.",
+   "fr": "Cela implique bien sûr aussi de publier des résultats qui contredisent nos attentes, ne montrent aucun lien perceptible ou laissent certaines questions sans réponse.",
+   "es": "Esto incluye, por supuesto, publicar también resultados que contradicen nuestras expectativas, no muestran relaciones reconocibles o dejan determinadas preguntas sin respuesta."
+  },
+  "dt_h3": {
+   "de": "Prüfung von außen",
+   "en": "External review",
+   "nl": "Toetsing van buitenaf",
+   "fr": "Examen extérieur",
+   "es": "Revisión externa"
+  },
+  "dt_p5": {
+   "de": "Auch eine sorgfältig vorbereitete Untersuchung kann Fehler enthalten oder zu Schlussfolgerungen führen, die einer kritischen Betrachtung nicht standhalten.",
+   "en": "Even a carefully prepared study can contain errors or lead to conclusions that do not stand up to critical scrutiny.",
+   "nl": "Ook een zorgvuldig voorbereid onderzoek kan fouten bevatten of tot conclusies leiden die een kritische beschouwing niet doorstaan.",
+   "fr": "Même une étude soigneusement préparée peut contenir des erreurs ou conduire à des conclusions qui ne résistent pas à un examen critique.",
+   "es": "Incluso un estudio cuidadosamente preparado puede contener errores o llevar a conclusiones que no resisten un examen crítico."
+  },
+  "dt_p6": {
+   "de": "Deshalb möchten wir unsere Methoden, Daten und Schlussfolgerungen auch unabhängigen Fachleuten zur Prüfung und Diskussion vorlegen.",
+   "en": "We therefore want to submit our methods, data and conclusions to independent experts for review and discussion.",
+   "nl": "Daarom willen we onze methoden, gegevens en conclusies ook aan onafhankelijke deskundigen voorleggen ter toetsing en discussie.",
+   "fr": "Nous souhaitons donc soumettre aussi nos méthodes, données et conclusions à des spécialistes indépendants pour examen et discussion.",
+   "es": "Por eso queremos someter también nuestros métodos, datos y conclusiones a especialistas independientes para su revisión y debate."
+  },
+  "dt_p7": {
+   "de": "Bereits während der Entwicklung unseres Forschungsprojekts nutzen wir wissenschaftliche Themenräume für den fachlichen Austausch. Dort können Erfahrungen aus unterschiedlichen Bereichen zusammenfließen, mögliche Schwierigkeiten frühzeitig erkannt und alternative Vorgehensweisen diskutiert werden.",
+   "en": "Even while our research project is being developed, we use scientific topic rooms for professional exchange. There, experience from different fields can come together, possible difficulties can be recognised early and alternative approaches discussed.",
+   "nl": "Al tijdens de ontwikkeling van ons onderzoeksproject gebruiken we wetenschappelijke themaruimten voor vakinhoudelijke uitwisseling. Daar kunnen ervaringen uit verschillende vakgebieden samenkomen, mogelijke moeilijkheden vroeg worden herkend en alternatieve werkwijzen worden besproken.",
+   "fr": "Dès le développement de notre projet de recherche, nous utilisons des espaces thématiques scientifiques pour les échanges entre spécialistes. Des expériences de différents domaines peuvent s’y rejoindre, des difficultés être repérées tôt et d’autres démarches être discutées.",
+   "es": "Ya durante el desarrollo de nuestro proyecto de investigación utilizamos salas temáticas científicas para el intercambio especializado. Allí pueden confluir experiencias de distintos ámbitos, detectarse pronto posibles dificultades y debatirse enfoques alternativos."
+  },
+  "dt_merksatz": {
+   "de": "Wir verstehen diesen Austausch nicht als Bestätigung unserer Vorstellungen, sondern als Möglichkeit, unsere Fragen, Methoden und späteren Ergebnisse kritisch zu hinterfragen.",
+   "en": "We see this exchange not as confirmation of our ideas but as an opportunity to question our questions, methods and later results critically.",
+   "nl": "We zien deze uitwisseling niet als bevestiging van onze ideeën, maar als gelegenheid om onze vragen, methoden en latere resultaten kritisch te bevragen.",
+   "fr": "Nous ne voyons pas ces échanges comme une confirmation de nos idées, mais comme l’occasion de remettre en question de manière critique nos questions, nos méthodes et nos résultats futurs.",
+   "es": "No entendemos este intercambio como una confirmación de nuestras ideas, sino como una oportunidad para cuestionar críticamente nuestras preguntas, métodos y resultados futuros."
+  },
+  "dt_verweis": {
+   "de": "Du beschäftigst dich selbst mit Pilzen, Böden, Messtechnik oder Datenanalyse und möchtest dich an unserer Forschung beteiligen? Mitmachen",
+   "en": "Do you work with fungi, soils, measurement technology or data analysis yourself and would like to take part in our research? Get involved",
+   "nl": "Houd je je zelf bezig met schimmels, bodems, meettechniek of data-analyse en wil je aan ons onderzoek deelnemen? Meedoen",
+   "fr": "Tu travailles toi-même sur les champignons, les sols, la technique de mesure ou l’analyse de données et tu souhaites participer à notre recherche ? Participer",
+   "es": "¿Te dedicas a los hongos, los suelos, la técnica de medición o el análisis de datos y quieres participar en nuestra investigación? Participar"
+  },
+  "weiter_titel": {
+   "de": "Wo wir stehen",
+   "en": "Where we stand",
+   "nl": "Waar we staan",
+   "fr": "Où nous en sommes",
+   "es": "Dónde estamos"
+  },
+  "weiter_text": {
+   "de": "Weiter auf dem Erkenntnisweg",
+   "en": "Continue on the path of discovery",
+   "nl": "Verder op het kennispad",
+   "fr": "Suite du chemin de connaissance",
+   "es": "Sigue el camino del conocimiento"
+  },
+  "zurueck": {
+   "de": "Zurück: Was wir herausfinden möchten",
+   "en": "Back: What we want to find out",
+   "nl": "Terug: Wat we willen ontdekken",
+   "fr": "Retour : Ce que nous voulons découvrir",
+   "es": "Volver: Lo que queremos averiguar"
+  },
+  "seitenanfang": {
+   "de": "Zum Seitenanfang",
+   "en": "Back to top",
+   "nl": "Naar boven",
+   "fr": "Haut de page",
+   "es": "Volver arriba"
+  },
+  "quellen_marke": {
+   "de": "Nachweise",
+   "en": "References",
+   "nl": "Verantwoording",
+   "fr": "Références",
+   "es": "Referencias"
+  },
+  "quellen_h": {
+   "de": "Quellen",
+   "en": "Sources",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "quellen_hinweis": {
+   "de": "Die Nummern entsprechen der Reihenfolge, in der die Arbeiten im Text zuerst genannt werden. Mit ↩ geht es zurück zur Textstelle.",
+   "en": "The numbers follow the order in which the works are first mentioned in the text. ↩ takes you back to the passage.",
+   "nl": "De nummers volgen de volgorde waarin de publicaties voor het eerst in de tekst worden genoemd. Met ↩ ga je terug naar de tekstplaats.",
+   "fr": "Les numéros suivent l’ordre dans lequel les travaux sont cités pour la première fois dans le texte. ↩ ramène au passage concerné.",
+   "es": "Los números siguen el orden en que se citan por primera vez los trabajos en el texto. Con ↩ se vuelve al pasaje."
+  },
+  "bildnachweis_ende": {
+   "de": "Bildnachweise stehen jeweils direkt unter den Abbildungen. Alle Quellen des Projekts: Quellen.",
+   "en": "Image credits appear directly below each image. All of the project’s sources: Sources.",
+   "nl": "De fotoverantwoording staat telkens direct onder de afbeeldingen. Alle bronnen van het project: Bronnen.",
+   "fr": "Les crédits figurent directement sous chaque image. Toutes les sources du projet : Sources.",
+   "es": "Los créditos de las imágenes figuran directamente debajo de cada una. Todas las fuentes del proyecto: Fuentes."
+  },
+  "v_01": {
+   "de": "<a href=\"#weg\">Der Weg einer Messung</a>",
+   "en": "<a href=\"#weg\">The path of a measurement</a>",
+   "nl": "<a href=\"#weg\">De weg van een meting</a>",
+   "fr": "<a href=\"#weg\">Le parcours d’une mesure</a>",
+   "es": "<a href=\"#weg\">El recorrido de una medición</a>"
+  },
+  "v_02": {
+   "de": "<a href=\"#labor-freiland\">Labor und Freiland</a>",
+   "en": "<a href=\"#labor-freiland\">Laboratory and field</a>",
+   "nl": "<a href=\"#labor-freiland\">Laboratorium en veld</a>",
+   "fr": "<a href=\"#labor-freiland\">Laboratoire et terrain</a>",
+   "es": "<a href=\"#labor-freiland\">Laboratorio y campo</a>"
+  },
+  "v_03": {
+   "de": "<a href=\"#beobachten\">Beobachten über lange Zeit</a>",
+   "en": "<a href=\"#beobachten\">Observing over long periods</a>",
+   "nl": "<a href=\"#beobachten\">Waarnemen over lange tijd</a>",
+   "fr": "<a href=\"#beobachten\">Observer sur la durée</a>",
+   "es": "<a href=\"#beobachten\">Observar durante largo tiempo</a>"
+  },
+  "v_04": {
+   "de": "<a href=\"#kontrollieren\">Kontrollieren und wiederholen</a>",
+   "en": "<a href=\"#kontrollieren\">Controls and repetition</a>",
+   "nl": "<a href=\"#kontrollieren\">Controleren en herhalen</a>",
+   "fr": "<a href=\"#kontrollieren\">Contrôler et répéter</a>",
+   "es": "<a href=\"#kontrollieren\">Controlar y repetir</a>"
+  },
+  "v_05": {
+   "de": "<a href=\"#reizen\">Mit Bedacht reizen</a>",
+   "en": "<a href=\"#reizen\">Stimulating with care</a>",
+   "nl": "<a href=\"#reizen\">Met beleid prikkelen</a>",
+   "fr": "<a href=\"#reizen\">Stimuler avec prudence</a>",
+   "es": "<a href=\"#reizen\">Estimular con cuidado</a>"
+  },
+  "v_06": {
+   "de": "<a href=\"#auswerten\">Auswerten, ohne sich selbst zu täuschen</a>",
+   "en": "<a href=\"#auswerten\">Analysing without fooling ourselves</a>",
+   "nl": "<a href=\"#auswerten\">Analyseren zonder onszelf voor de gek te houden</a>",
+   "fr": "<a href=\"#auswerten\">Analyser sans se tromper soi-même</a>",
+   "es": "<a href=\"#auswerten\">Analizar sin engañarnos a nosotros mismos</a>"
+  },
+  "v_07": {
+   "de": "<a href=\"#gemeinsam\">Gemeinsam messen</a>",
+   "en": "<a href=\"#gemeinsam\">Measuring together</a>",
+   "nl": "<a href=\"#gemeinsam\">Samen meten</a>",
+   "fr": "<a href=\"#gemeinsam\">Mesurer ensemble</a>",
+   "es": "<a href=\"#gemeinsam\">Medir juntos</a>"
+  },
+  "v_08": {
+   "de": "<a href=\"#daten\">Offene Daten und Prüfung von außen</a>",
+   "en": "<a href=\"#daten\">Open data and external review</a>",
+   "nl": "<a href=\"#daten\">Open data en toetsing van buitenaf</a>",
+   "fr": "<a href=\"#daten\">Données ouvertes et examen extérieur</a>",
+   "es": "<a href=\"#daten\">Datos abiertos y revisión externa</a>"
+  },
+  "v_09": {
+   "de": "<a href=\"#quellen\">Quellen</a>",
+   "en": "<a href=\"#quellen\">Sources</a>",
+   "nl": "<a href=\"#quellen\">Bronnen</a>",
+   "fr": "<a href=\"#quellen\">Sources</a>",
+   "es": "<a href=\"#quellen\">Fuentes</a>"
+  },
+  "v_10": {
+   "de": "Wie das System aufgebaut ist und welche Möglichkeiten es bietet, beschreiben wir auf den <a href=\"/biocomm\">BioComm-Seiten</a>.",
+   "en": "How the system is built and what it can do is described on the <a href=\"/biocomm\">BioComm pages</a>.",
+   "nl": "Hoe het systeem is opgebouwd en welke mogelijkheden het biedt, beschrijven we op de <a href=\"/biocomm\">BioComm-pagina’s</a>.",
+   "fr": "La structure du système et ses possibilités sont décrites sur les <a href=\"/biocomm\">pages BioComm</a>.",
+   "es": "Cómo está construido el sistema y qué posibilidades ofrece lo describimos en las <a href=\"/biocomm\">páginas de BioComm</a>."
+  },
+  "v_11": {
+   "de": "Wie unterschiedlich biologische Vorgänge von Standort zu Standort sein können, haben wir auf der <a href=\"/was-wir-herausfinden#f3\">vorhergehenden Seite</a> am Beispiel eines großen Feldversuchs gezeigt.",
+   "en": "How much biological processes can differ from site to site was shown on the <a href=\"/was-wir-herausfinden#f3\">previous page</a> using the example of a large field trial.",
+   "nl": "Hoe verschillend biologische processen per locatie kunnen zijn, hebben we op de <a href=\"/was-wir-herausfinden#f3\">vorige pagina</a> laten zien aan de hand van een grote veldproef.",
+   "fr": "À quel point les processus biologiques peuvent varier d’un site à l’autre, nous l’avons montré à la <a href=\"/was-wir-herausfinden#f3\">page précédente</a> avec l’exemple d’un grand essai au champ.",
+   "es": "Lo distintos que pueden ser los procesos biológicos de un lugar a otro lo mostramos en la <a href=\"/was-wir-herausfinden#f3\">página anterior</a> con el ejemplo de un gran ensayo de campo."
+  },
+  "v_12": {
+   "de": "Was wir dabei bisher herausgefunden haben, beschreiben wir auf der Seite <a href=\"/wo-wir-stehen\">„Wo wir stehen“</a>. Im <a href=\"/biocomm/datenlabor\">Datenlabor</a> lassen sich die simulierten Messreihen und ihre Verarbeitung nachvollziehen.",
+   "en": "What we have found out so far is described on the page <a href=\"/wo-wir-stehen\">“Where we stand”</a>. In the <a href=\"/biocomm/datenlabor\">data lab</a>, the simulated series of measurements and their processing can be followed.",
+   "nl": "Wat we daarbij tot nu toe hebben ontdekt, beschrijven we op de pagina <a href=\"/wo-wir-stehen\">‘Waar we staan’</a>. In het <a href=\"/biocomm/datenlabor\">datalab</a> zijn de gesimuleerde meetreeksen en hun verwerking te volgen.",
+   "fr": "Ce que nous avons découvert jusqu’ici est décrit sur la page <a href=\"/wo-wir-stehen\">« Où nous en sommes »</a>. Dans le <a href=\"/biocomm/datenlabor\">laboratoire de données</a>, on peut suivre les séries de mesures simulées et leur traitement.",
+   "es": "Lo que hemos descubierto hasta ahora lo describimos en la página <a href=\"/wo-wir-stehen\">«Dónde estamos»</a>. En el <a href=\"/biocomm/datenlabor\">laboratorio de datos</a> pueden seguirse las series de mediciones simuladas y su procesamiento."
+  },
+  "v_13": {
+   "de": "<a href=\"/mitmachen\">Wie du dich an unserer Forschung beteiligen kannst: Mitmachen</a>",
+   "en": "<a href=\"/mitmachen\">How you can take part in our research: Get involved</a>",
+   "nl": "<a href=\"/mitmachen\">Hoe je aan ons onderzoek kunt deelnemen: Meedoen</a>",
+   "fr": "<a href=\"/mitmachen\">Comment participer à notre recherche : Participer</a>",
+   "es": "<a href=\"/mitmachen\">Cómo puedes participar en nuestra investigación: Participar</a>"
+  },
+  "v_14": {
+   "de": "<a href=\"/mitmachen\">Du beschäftigst dich selbst mit Pilzen, Böden, Messtechnik oder Datenanalyse und möchtest dich an unserer Forschung beteiligen? Mitmachen</a>",
+   "en": "<a href=\"/mitmachen\">Do you work with fungi, soils, measurement technology or data analysis yourself and would like to take part in our research? Get involved</a>",
+   "nl": "<a href=\"/mitmachen\">Houd je je zelf bezig met schimmels, bodems, meettechniek of data-analyse en wil je aan ons onderzoek deelnemen? Meedoen</a>",
+   "fr": "<a href=\"/mitmachen\">Tu travailles toi-même sur les champignons, les sols, la technique de mesure ou l’analyse de données et tu souhaites participer à notre recherche ? Participer</a>",
+   "es": "<a href=\"/mitmachen\">¿Te dedicas a los hongos, los suelos, la técnica de medición o el análisis de datos y quieres participar en nuestra investigación? Participar</a>"
+  },
+  "v_15": {
+   "de": "<a href=\"/was-wir-herausfinden\">Zurück: Was wir herausfinden möchten</a> &nbsp;·&nbsp; <a href=\"#quellen\">Quellen</a> &nbsp;·&nbsp; <a href=\"#titel\">Zum Seitenanfang</a>",
+   "en": "<a href=\"/was-wir-herausfinden\">Back: What we want to find out</a> &nbsp;·&nbsp; <a href=\"#quellen\">Sources</a> &nbsp;·&nbsp; <a href=\"#titel\">Back to top</a>",
+   "nl": "<a href=\"/was-wir-herausfinden\">Terug: Wat we willen ontdekken</a> &nbsp;·&nbsp; <a href=\"#quellen\">Bronnen</a> &nbsp;·&nbsp; <a href=\"#titel\">Naar boven</a>",
+   "fr": "<a href=\"/was-wir-herausfinden\">Retour : Ce que nous voulons découvrir</a> &nbsp;·&nbsp; <a href=\"#quellen\">Sources</a> &nbsp;·&nbsp; <a href=\"#titel\">Haut de page</a>",
+   "es": "<a href=\"/was-wir-herausfinden\">Volver: Lo que queremos averiguar</a> &nbsp;·&nbsp; <a href=\"#quellen\">Fuentes</a> &nbsp;·&nbsp; <a href=\"#titel\">Volver arriba</a>"
+  },
+  "v_16": {
+   "de": "Bildnachweise stehen jeweils direkt unter den Abbildungen. Alle Quellen des Projekts: <a href=\"/quellen\">Quellen</a>.",
+   "en": "Image credits appear directly below each image. All of the project’s sources: <a href=\"/quellen\">Sources</a>.",
+   "nl": "De fotoverantwoording staat telkens direct onder de afbeeldingen. Alle bronnen van het project: <a href=\"/quellen\">Bronnen</a>.",
+   "fr": "Les crédits figurent directement sous chaque image. Toutes les sources du projet : <a href=\"/quellen\">Sources</a>.",
+   "es": "Los créditos de las imágenes figuran directamente debajo de cada una. Todas las fuentes del proyecto: <a href=\"/quellen\">Fuentes</a>."
+  },
+  "v_17": {
+   "de": "Bildstreifen: echte, frei lizenzierte Aufnahme von Feldforschung im Boden (Auswahl durch Robby)",
+   "en": "Image strip: real, freely licensed photograph of field research in the soil",
+   "nl": "Beeldstrook: echte, vrij gelicentieerde opname van veldonderzoek in de bodem",
+   "fr": "Bandeau : photographie réelle, sous licence libre, d’une recherche de terrain dans le sol",
+   "es": "Franja de imagen: fotografía real, con licencia libre, de investigación de campo en el suelo"
+  }
+ }
+}

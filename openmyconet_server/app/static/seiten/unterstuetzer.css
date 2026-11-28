@@ -1,0 +1,19 @@
+/* Seiten „Unsere Sporists“ / „Unsere Hyphists“ (28.11.2026). Keine style-Attribute (CSP). */
+.us-rahmen{max-width:980px;margin:0 auto;padding:2.4rem var(--rand) 3rem}
+.us-liste{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.us-eintrag{display:grid;grid-template-columns:160px 1fr;gap:1.4rem;align-items:start;padding:1.3rem 0;border-bottom:1px solid var(--linie)}
+.us-eintrag:first-child{border-top:1px solid var(--linie)}
+.us-logo img{display:block;max-width:160px;max-height:100px;width:auto;height:auto;object-fit:contain}
+.us-text h2{margin:0 0 .3rem;font:400 1.35rem/1.25 'Playfair Display',serif;color:var(--stark)}
+.us-text p{margin:0 0 .4rem}
+.us-text a{color:var(--link);font-size:.92rem}
+.us-namen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.2rem 2rem}
+.us-namen li{padding:.7rem 0;border-bottom:1px solid var(--linie);font:400 1.15rem/1.3 'Playfair Display',serif;color:var(--stark)}
+.us-namen a{color:var(--stark);text-decoration-color:var(--linie)}
+.us-einladung{margin:1.4rem 0 0;font:italic 400 1.15rem/1.45 'Playfair Display',serif;color:var(--stark)}
+.us-einladung a{font:500 .85rem/1 'JetBrains Mono',monospace;color:var(--link);white-space:nowrap}
+.us-leer{margin-top:0}
+.us-aktion{margin:1.1rem 0 0}
+.us-verweise{margin:2.4rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);font-size:.92rem;color:var(--leise)}
+.us-verweise a{color:var(--link)}
+@media (max-width:600px){.us-eintrag{grid-template-columns:1fr;gap:.6rem}}

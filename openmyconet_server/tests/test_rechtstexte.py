@@ -16,12 +16,15 @@ def test_seite_in_jeder_sprache(client, art, lang):
     html = r.get_data(as_text=True)
     texte = RECHTSTEXTE[lang][art]
     assert f'<html lang="{lang}"' in html or f"lang=\"{lang}\"" in html
-    assert f'<h1>{texte["h1"]}</h1>' in html
-    # alle Abschnitte mit Anker, in derselben Reihenfolge wie im Deutschen
-    ids = re.findall(r'<h2 id="([^"]+)"', html)
+    assert f'<h1 id="titel">{texte["h1"]}</h1>' in html
+    # alle Abschnitte mit Anker, in derselben Reihenfolge wie im Deutschen (Kombi-Stil seit 28.11.2026)
+    ids = re.findall(r'<section id="([^"]+)" class="rs-abschnitt"', html)
     assert ids == [a['id'] for a in RECHTSTEXTE['de'][art]['abschnitte']]
     # Uebersetzungshinweis nur ausserhalb der deutschen (massgeblichen) Fassung
-    assert ('rechtstext-hinweis' in html) == (lang != 'de')
+    assert ('rs-hinweis' in html) == (lang != 'de')
+    assert RECHTSTEXTE[lang]['ui']['seitenanfang'] in html
+    # Inhaltsverzeichnis ab 7 Abschnitten
+    assert ('class="rs-inhalt"' in html) == (len(texte['abschnitte']) > 6)
 
 
 def test_gleicher_aufbau_in_allen_sprachen():
@@ -51,7 +54,7 @@ def test_sprache_aus_cookie(client):
     """Ohne ?lang= gilt das Cookie (setzt der Flaggen-Klick) -> Seite in der Sprache."""
     client.set_cookie('omn_lang', 'fr', domain='testserver.local')  # SERVER_NAME der TestConfig
     html = client.get('/datenschutz.html').get_data(as_text=True)
-    assert '<h1>Politique de confidentialité</h1>' in html
+    assert '<h1 id="titel">Politique de confidentialité</h1>' in html
 
 
 def test_keine_veralteten_gesetze(client):

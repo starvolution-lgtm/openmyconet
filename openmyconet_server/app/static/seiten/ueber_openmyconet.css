@@ -1,0 +1,36 @@
+/* „Über OpenMycoNet“ – Gestaltungsentwurf 1 (27.11.2026). Ergänzt startseite_neu.css, unterseite.css,
+   was_wir_wissen.css, was_wir_herausfinden.css, wie_wir_forschen.css, wo_wir_stehen.css und mitmachen.css.
+   Kein Bild, kein Porträt (Robby 27.11.): Das Projekt steht im Mittelpunkt, nicht die Person. Sachlich,
+   „heute“ und „künftig“ sichtbar getrennt. */
+
+/* ---------- Organisation: heute / heute / künftig ---------- */
+.uo-drei{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2rem;max-width:1100px;margin:1rem auto 0}
+.uo-drei>div{border-top:2px solid #2b6a45;padding:.9rem 0 .4rem}
+.uo-drei .uo-kuenftig{border-top-style:dashed;border-top-color:var(--akzent)}
+.uo-zeit{margin:0 0 .35rem!important;font:600 .7rem/1.3 'JetBrains Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase;color:#2b6a45}
+.uo-kuenftig .uo-zeit{color:var(--akzent)}
+.uo-drei h3{margin:0 0 .5rem!important;font:italic 400 1.2rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.uo-drei p{font-size:.98rem;line-height:1.62;margin:0 0 .6rem}
+
+/* ---------- Gebrauchsmuster ---------- */
+.uo-gm{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;max-width:1000px;margin:1rem auto 1.2rem}
+.uo-gm .ws-pruefung p:not(.ws-pruef-art){font-size:.98rem;line-height:1.6;margin:0 0 .7rem}
+.uo-gm dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:0;padding-top:.6rem;border-top:1px solid var(--linie)}
+.uo-gm dt{margin:0!important}
+.uo-gm dd{font:500 .9rem/1.4 'JetBrains Mono',monospace!important}
+
+/* ---------- Methoden, Daten, Software ---------- */
+.uo-offen{margin-top:1.4rem}
+.uo-offen dd p{margin:0 0 .55rem;font-size:1rem;line-height:1.64}
+.uo-offen .uo-breit{grid-column:1 / -1}
+
+/* ---------- Grundsätze der Unabhängigkeit ---------- */
+.uo-grundsaetze{margin-bottom:1.2rem}
+
+/* ---------- Schmal ---------- */
+@media (max-width:980px){
+  .uo-drei{grid-template-columns:1fr;max-width:var(--spalte);gap:.6rem}
+}
+@media (max-width:760px){
+  .uo-gm{grid-template-columns:1fr}
+}

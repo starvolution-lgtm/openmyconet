@@ -37,24 +37,20 @@ def test_antrag_preview_honeypot_stiller_leerlauf(client, app):
         assert Foerderer.query.count() == 0
 
 
-def test_antrag_checkout_legt_foerderer_an_und_leitet_zu_paypal(client, app, monkeypatch):
-    monkeypatch.setenv('PAYPAL_SANDBOX', 'true')
-    monkeypatch.setenv('PAYPAL_EMAIL', 'verkaeufer@example.com')
-
-    daten = dict(GUELTIGE_ANTRAG_DATEN, action='checkout', logo_datei='')
-    resp = client.post('/foerderer/antrag', data=daten, follow_redirects=False)
-
-    assert resp.status_code == 302
-    location = resp.headers['Location']
-    assert location.startswith('https://www.sandbox.paypal.com/cgi-bin/webscr')
-    assert 'business=verkaeufer%40example.com' in location
-
-    with app.app_context():
-        foerderer = Foerderer.query.filter_by(firma='Testfirma GmbH').first()
-        assert foerderer is not None
-        assert foerderer.status == 'pending'
-        assert foerderer.typ == 'foerderer'
-        assert f'custom={foerderer.token}' in location
+def test_antrag_absenden_legt_anfrage_ohne_zahlung_an(client, app):
+    """Seit 27.11.2026 (Robby, „Sporist werden“): Absenden = Anfrage ohne Zahlung, keine
+    PayPal-Weiterleitung, keine Laufzeit. 'checkout' bleibt Alias fuer alte Formulare."""
+    for aktion, firma in (('submit', 'Testfirma GmbH'), ('checkout', 'Altformular GmbH')):
+        daten = dict(GUELTIGE_ANTRAG_DATEN, action=aktion, firma=firma, logo_datei='')
+        with mail.record_messages() as ausgehend:
+            resp = client.post('/foerderer/antrag', data=daten, follow_redirects=False)
+        assert resp.status_code == 200
+        assert 'Anfrage' in resp.get_data(as_text=True) and 'eingegangen' in resp.get_data(as_text=True)
+        with app.app_context():
+            f = Foerderer.query.filter_by(firma=firma).one()
+            assert f.status == 'eingereicht' and f.typ == 'foerderer'
+            assert f.laeuft_ab_am is None and not f.paypal_txn_id
+        assert any('Sporist-Anfrage' in m.subject for m in ausgehend)
 
 
 def test_kooperation_ohne_ansprechpartner_fehlt(client):
@@ -206,11 +202,13 @@ def test_checkout_ohne_vorschau_wird_geprueft(client, app):
 # --- Seit 23.10.2026: keine Schluessel in URLs, Rechnungsnummer aus der DB ---
 
 def test_paypal_ruecksprung_ohne_token(client, app, monkeypatch):
+    """Zahlungsseite (neuer Ablauf) leitet zu PayPal, ohne Schluessel in der Ruecksprung-URL."""
     monkeypatch.setenv('PAYPAL_EMAIL', 'verkaeufer@example.com')
-    daten = dict(GUELTIGE_ANTRAG_DATEN, action='checkout', logo_datei='')
-    location = client.post('/foerderer/antrag', data=daten).headers['Location']
+    _pending_foerderer(app, token='tok-rueck', status='angenommen', typ='foerderer', zahlung_schluessel='zs-rueck')
+    location = client.post('/foerderer/zahlung/zs-rueck').headers['Location']
     assert 'return=https%3A%2F%2Fapi.openmyconet.de%2Ffoerderer%2Fdanke&' in location
-    # Danke-Seite findet den Antrag ueber die Session
+    assert 'custom=tok-rueck' in location and 'zs-rueck' not in location.split('cancel_return')[0]
+    # Danke-Seite findet den Eintrag ueber die Session
     assert 'Zahlung wird' in client.get('/foerderer/danke').get_data(as_text=True)
 
 

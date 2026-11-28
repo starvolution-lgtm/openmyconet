@@ -1,0 +1,62 @@
+/* Rahmen der neuen Seiten (site/kombi_base.html), 28.11.2026 – ergänzt kombi.css um das, was die
+   Vorschau nur angedeutet hat: Sprung zum Inhalt, Sprachwahl, „Fragen?“-Knopf, aktiver Menüpunkt,
+   Fußzeile und den Musik-Player im Kombi-Stil (Player-IDs/Klassen wie in site/_player_markup.html). */
+
+/* ---------- Sprung zum Inhalt (nur bei Tastaturfokus sichtbar) ---------- */
+.zum-inhalt{position:absolute;left:-9999px;top:0;z-index:100;background:#f0c870;color:#08231a;padding:.6rem 1rem;font:600 .9rem/1 'Lora',serif}
+.zum-inhalt:focus{left:1rem;top:.6rem}
+
+/* ---------- aktiver Menüpunkt ---------- */
+.hauptmenue>ul>li.aktiv>a{color:#fff;box-shadow:inset 0 -2px 0 #d9a63c}
+.hat-unter>ul a[aria-current="page"]{color:#f0c870}
+
+/* ---------- Werkzeuge: Sprachwahl + Fragen ---------- */
+.werkzeuge button.fragen-knopf{background:none;cursor:pointer;font:inherit}
+.werkzeuge button.fragen-knopf:hover,.werkzeuge button.fragen-knopf:focus-visible,.werkzeuge .einloggen:hover{background:rgba(217,166,60,.12);color:#fff}
+.sprachwahl{position:relative;padding:0!important}
+.sprachwahl>summary{list-style:none;cursor:pointer;padding:.42rem .7rem}
+.sprachwahl>summary::-webkit-details-marker{display:none}
+.sprachwahl>summary::after{content:" ▾";font-size:.7em}
+.sprachwahl[open]>summary,.sprachwahl>summary:hover{background:rgba(217,166,60,.12);color:#fff}
+.sprachwahl>ul{position:absolute;right:-1px;top:calc(100% + 1px);z-index:30;list-style:none;margin:0;padding:.35rem 0;min-width:10rem;background:#0e3526;border:1px solid #245440;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.sprachwahl a{display:block;padding:.45rem 1rem;font:400 .95rem/1.2 'Lora',serif;letter-spacing:0;color:#d5e6d6;text-decoration:none}
+.sprachwahl a:hover{background:rgba(255,255,255,.05);color:#fff}
+.sprachwahl a[aria-current="true"]{color:#f0c870}
+
+/* ---------- Fuß ---------- */
+.fuss-zeile{margin:1.2rem 0 0;font:400 .78rem/1.5 'JetBrains Mono',monospace;color:#9fb8a5}
+
+/* ---------- Musik-Player (Mini-Steuerung unten links) ---------- */
+.omn-audio-fab{position:fixed;bottom:1.4rem;left:1.2rem;z-index:890;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.omn-play-btn{width:40px;height:40px;border-radius:50%;background:#08231a;border:1px solid rgba(217,166,60,.6);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:border-color .2s}
+.omn-play-btn:hover{border-color:#f0c870}
+.omn-play-btn svg{width:14px;height:14px;fill:#f0c870}
+.omn-play-btn svg *{fill:#f0c870;stroke:#f0c870}
+.omn-play-btn svg path[fill="none"]{fill:none}
+.omn-play-btn svg.icon-pause{display:none}
+.omn-play-btn.playing svg.icon-play{display:none}
+.omn-play-btn.playing svg.icon-pause{display:block}
+.omn-play-btn-sm{width:34px;height:34px}
+.omn-fab-hinweis{border-color:#f0c870}
+.omn-audio-panel{display:none;background:#0e3526;border:1px solid #245440;padding:.9rem 1.1rem;min-width:220px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-family:'JetBrains Mono',monospace}
+.omn-audio-panel.is-open{display:block}
+.omn-audio-panel-title{font-size:.62rem;color:#d9a63c;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.7rem}
+.omn-vol-row{display:flex;align-items:center;gap:.6rem}
+.omn-vol-label{font-size:.62rem;color:#b9cfbd;min-width:60px}
+.omn-vol-slider{flex:1;accent-color:#d9a63c;cursor:pointer;height:8px}
+.omn-vol-pct-label{font-size:.62rem;color:#f0c870;min-width:32px;text-align:right}
+.omn-vol-hint{font-size:.56rem;color:#9fb8a5;margin-top:.6rem;text-align:center}
+
+@media (max-width:600px){
+  .omn-audio-fab{bottom:1rem;left:.8rem}
+}
+
+/* ---------- Zeile „Gefördert von“ über dem Fuß (28.11.2026; nur mit Sporists, nicht auf der Startseite) ---------- */
+.gefoerdert{background:var(--wald-tief);border-top:1px solid #1d4a37}
+.gefoerdert-innen{max-width:var(--breit);margin:0 auto;padding:.9rem var(--rand);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.8rem}
+.gefoerdert-titel{font:500 .7rem/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#b4975a}
+.gefoerdert ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
+.gefoerdert li a,.gefoerdert li span{color:#cfe0d1;text-decoration:none;font-size:.88rem}
+.gefoerdert img{display:block;max-height:40px;max-width:110px;width:auto;height:auto;object-fit:contain;background:#f5f0e4;padding:4px 6px;border-radius:2px}
+.gefoerdert-alle{margin-left:auto;font:500 .78rem/1 'JetBrains Mono',monospace;color:#93ab98;text-decoration:none}
+.gefoerdert-alle:hover,.gefoerdert li a:hover span{color:#fff}

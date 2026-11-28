@@ -1,0 +1,880 @@
+{
+ "_hinweis": "Seite „Wo wir stehen“: Textentwurf 1 nach Robbys Durchsicht vom 26.11.2026 (Deutsch maßgeblich), übersetzt am 26.11.2026. Die sechs Bereiche (Titel, Zustand, Kurztext) stehen NICHT hier, sondern zentral in omn/daten/projektstand.json (auch für die Startseite). Quellenziffern setzt die Vorlage (vorschau_server.QUELLEN_WOS). Begriffe wie auf den Nachbarseiten (measurement node / meetknooppunt / nœud de mesure / nodo de medición; data platform / dataplatform / plateforme de données / plataforma de datos; data lab / datalab / laboratoire de données / laboratorio de datos; radio hub / radiocentrale / centrale radio / central de radio). Reize qualitativ, keine Zahlen; „galvanisch“ bewusst nicht verwendet. Platzhalter [ … ] erst bei Veröffentlichung füllen. Beim Einbau als wos_<schluessel> in translations.json.",
+ "texte": {
+  "titel": {
+   "de": "Wo wir stehen",
+   "en": "Where we stand",
+   "nl": "Waar we staan",
+   "fr": "Où nous en sommes",
+   "es": "Dónde estamos"
+  },
+  "marke": {
+   "de": "Forschung · Erkenntnisweg, Schritt 5",
+   "en": "Research · Path of discovery, step 5",
+   "nl": "Onderzoek · Kennispad, stap 5",
+   "fr": "Recherche · Chemin de connaissance, étape 5",
+   "es": "Investigación · Camino del conocimiento, paso 5"
+  },
+  "einstieg": {
+   "de": "Auf den vorigen Seiten haben wir beschrieben, welche Fragen wir untersuchen möchten und wie wir dabei vorgehen wollen. Hier legen wir Rechenschaft ab: was bereits entstanden ist, woran wir gerade arbeiten, was noch fehlt und wo wir auf Schwierigkeiten gestoßen sind.",
+   "en": "On the previous pages we described which questions we want to investigate and how we intend to go about it. Here we give an account of where things stand: what has already been built, what we are working on, what is still missing and where we have run into difficulties.",
+   "nl": "Op de vorige pagina’s hebben we beschreven welke vragen we willen onderzoeken en hoe we daarbij te werk willen gaan. Hier leggen we verantwoording af: wat er al is ontstaan, waaraan we op dit moment werken, wat nog ontbreekt en waar we op moeilijkheden zijn gestuit.",
+   "fr": "Dans les pages précédentes, nous avons décrit les questions que nous souhaitons étudier et la manière dont nous comptons procéder. Ici, nous rendons des comptes : ce qui existe déjà, ce sur quoi nous travaillons, ce qui manque encore et les difficultés que nous avons rencontrées.",
+   "es": "En las páginas anteriores describimos qué preguntas queremos investigar y cómo pensamos proceder. Aquí rendimos cuentas: qué se ha creado ya, en qué estamos trabajando, qué falta todavía y dónde nos hemos encontrado con dificultades."
+  },
+  "kernsatz": {
+   "de": "Eigene biologische Erkenntnisse aus Feldmessungen stehen noch aus.",
+   "en": "We do not yet have any biological findings of our own from field measurements.",
+   "nl": "Eigen biologische inzichten uit veldmetingen hebben we nog niet.",
+   "fr": "Nous n’avons pas encore de résultats biologiques propres issus de mesures sur le terrain.",
+   "es": "Aún no contamos con resultados biológicos propios procedentes de mediciones de campo."
+  },
+  "stand_zeile": {
+   "de": "Stand: {datum} · Wir aktualisieren diese Seite bei jedem wesentlichen Schritt.",
+   "en": "Last updated: {datum} · We update this page with every significant step.",
+   "nl": "Stand van zaken: {datum} · We werken deze pagina bij bij elke belangrijke stap.",
+   "fr": "Mise à jour : {datum} · Nous actualisons cette page à chaque étape importante.",
+   "es": "Actualizado: {datum} · Actualizamos esta página con cada paso importante."
+  },
+  "auf_dieser_seite": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "ueb_marke": {
+   "de": "Auf einen Blick",
+   "en": "At a glance",
+   "nl": "In één oogopslag",
+   "fr": "En bref",
+   "es": "De un vistazo"
+  },
+  "ueb_titel": {
+   "de": "Sechs Bereiche des Projektstands",
+   "en": "Six areas of the project",
+   "nl": "Zes onderdelen van het project",
+   "fr": "Six domaines du projet",
+   "es": "Seis áreas del proyecto"
+  },
+  "ueb_text": {
+   "de": "OpenMycoNet entwickelt sich in mehreren Bereichen gleichzeitig. Manche sind weit fortgeschritten, andere stehen noch am Anfang.",
+   "en": "OpenMycoNet is developing in several areas at once. Some are well advanced, others are only just beginning.",
+   "nl": "OpenMycoNet ontwikkelt zich op meerdere terreinen tegelijk. Sommige zijn al ver gevorderd, andere staan nog aan het begin.",
+   "fr": "OpenMycoNet progresse dans plusieurs domaines à la fois. Certains sont bien avancés, d’autres n’en sont qu’au début.",
+   "es": "OpenMycoNet avanza en varias áreas a la vez. Algunas están muy avanzadas; otras apenas comienzan."
+  },
+  "ueb_datenlabor": {
+   "de": "Wie die Datenverarbeitung mit simulierten Daten aussieht: Datenlabor",
+   "en": "What data processing looks like with simulated data: data lab",
+   "nl": "Hoe de dataverwerking met gesimuleerde data eruitziet: datalab",
+   "fr": "À quoi ressemble le traitement des données avec des données simulées : laboratoire de données",
+   "es": "Cómo es el procesamiento de datos con datos simulados: laboratorio de datos"
+  },
+  "kon_marke": {
+   "de": "Konzepte",
+   "en": "Concepts",
+   "nl": "Concepten",
+   "fr": "Concepts",
+   "es": "Conceptos"
+  },
+  "kon_titel": {
+   "de": "Was ausgearbeitet ist",
+   "en": "What has been worked out",
+   "nl": "Wat is uitgewerkt",
+   "fr": "Ce qui est élaboré",
+   "es": "Qué está elaborado"
+  },
+  "kon_text1": {
+   "de": "Die Fragen, denen wir nachgehen wollen, und die Grundsätze, nach denen wir dabei vorgehen, haben wir auf den Seiten „Was wir herausfinden möchten“ und „Wie wir forschen“ beschrieben.",
+   "en": "The questions we want to pursue, and the principles we follow in doing so, are described on the pages “What we want to find out” and “How we do research”.",
+   "nl": "De vragen die we willen onderzoeken en de uitgangspunten die we daarbij hanteren, hebben we beschreven op de pagina’s ‘Wat we willen ontdekken’ en ‘Hoe we onderzoek doen’.",
+   "fr": "Les questions que nous voulons explorer et les principes qui guident notre démarche sont décrits dans les pages « Ce que nous voulons découvrir » et « Notre façon de chercher ».",
+   "es": "Las preguntas que queremos investigar y los principios con los que procedemos están descritos en las páginas «Lo que queremos averiguar» y «Cómo investigamos»."
+  },
+  "kon_text2": {
+   "de": "Festgelegt ist auch das Datenformat, in dem ein Messknoten seine Daten an die Datenplattform übergibt. Danach trägt jedes Datenpaket Prüfsummen, ist mit dem vorherigen Paket verkettet und wird vom Messknoten digital signiert. Unsere Software setzt dieses Format bereits um; erprobt ist es bisher mit simulierten Messknoten.",
+   "en": "We have also defined the data format in which a measurement node hands its data over to the data platform. Under this format, every data packet carries checksums, is chained to the previous packet and is digitally signed by the measurement node. Our software already implements this format; so far it has been tested with simulated measurement nodes.",
+   "nl": "Ook het dataformaat waarin een meetknooppunt zijn data aan het dataplatform overdraagt, ligt vast. Volgens dit formaat draagt elk datapakket controlesommen, is het gekoppeld aan het vorige pakket en wordt het door het meetknooppunt digitaal ondertekend. Onze software past dit formaat al toe; tot nu toe is het getest met gesimuleerde meetknooppunten.",
+   "fr": "Le format de données dans lequel un nœud de mesure transmet ses données à la plateforme est lui aussi défini. Chaque paquet de données porte des sommes de contrôle, est chaîné au paquet précédent et est signé numériquement par le nœud de mesure. Notre logiciel applique déjà ce format ; il n’a jusqu’ici été testé qu’avec des nœuds de mesure simulés.",
+   "es": "También está definido el formato de datos con el que un nodo de medición entrega sus datos a la plataforma. Según este formato, cada paquete de datos lleva sumas de verificación, está encadenado al paquete anterior y el nodo de medición lo firma digitalmente. Nuestro software ya aplica este formato; hasta ahora se ha probado con nodos de medición simulados."
+  },
+  "kon_signatur": {
+   "de": "Eine gültige Signatur belegt, von welchem Gerät ein Paket stammt und dass es unterwegs nicht verändert wurde. Ob die Messung selbst richtig ist, belegt sie nicht.",
+   "en": "A valid signature shows which device a packet came from and that it was not altered on the way. It does not show whether the measurement itself is correct.",
+   "nl": "Een geldige handtekening toont aan van welk apparaat een pakket afkomstig is en dat het onderweg niet is veranderd. Of de meting zelf klopt, toont ze niet aan.",
+   "fr": "Une signature valide atteste de quel appareil provient un paquet et qu’il n’a pas été modifié en chemin. Elle n’atteste pas que la mesure elle-même est juste.",
+   "es": "Una firma válida demuestra de qué dispositivo procede un paquete y que no se modificó por el camino. No demuestra que la medición en sí sea correcta."
+  },
+  "kon_reize": {
+   "de": "Die Grundsätze für unsere Reizversuche liegen als Entwurf vor. Die genauen Versuchsparameter halten wir in einer gesonderten, versionierten methodischen Dokumentation fest, die noch entsteht.",
+   "en": "The principles for our stimulation experiments exist as a draft. We will record the exact experimental parameters in a separate, versioned methodological documentation that is still being written.",
+   "nl": "De uitgangspunten voor onze prikkelproeven liggen als ontwerp klaar. De precieze proefparameters leggen we vast in een aparte, geversioneerde methodologische documentatie die nog in de maak is.",
+   "fr": "Les principes de nos expériences de stimulation existent à l’état de projet. Les paramètres expérimentaux précis seront consignés dans une documentation méthodologique distincte et versionnée, en cours de rédaction.",
+   "es": "Los principios de nuestros experimentos de estimulación existen como borrador. Los parámetros experimentales exactos los recogeremos en una documentación metodológica aparte y versionada, que aún está en elaboración."
+  },
+  "inf_marke": {
+   "de": "Infrastruktur",
+   "en": "Infrastructure",
+   "nl": "Infrastructuur",
+   "fr": "Infrastructure",
+   "es": "Infraestructura"
+  },
+  "inf_titel": {
+   "de": "Was in Betrieb ist",
+   "en": "What is running",
+   "nl": "Wat in gebruik is",
+   "fr": "Ce qui est en service",
+   "es": "Qué está en funcionamiento"
+  },
+  "inf_hinweis_marke": {
+   "de": "Bisher nur simuliert",
+   "en": "Simulated only so far",
+   "nl": "Tot nu toe alleen gesimuleerd",
+   "fr": "Uniquement simulé à ce stade",
+   "es": "Por ahora solo simulado"
+  },
+  "inf_hinweis": {
+   "de": "Alles in diesem Abschnitt läuft bisher nur mit simulierten Daten und mit Testgeräten, noch nicht mit Messungen an Pilzgeflechten.",
+   "en": "Everything in this section has so far run only with simulated data and test devices, not yet with measurements on fungal mycelium.",
+   "nl": "Alles in dit onderdeel draait tot nu toe alleen met gesimuleerde data en testapparaten, nog niet met metingen aan schimmelnetwerken.",
+   "fr": "Tout ce qui figure dans cette section ne fonctionne pour l’instant qu’avec des données simulées et des appareils de test, pas encore avec des mesures sur des réseaux fongiques.",
+   "es": "Todo lo de esta sección funciona por ahora solo con datos simulados y dispositivos de prueba, todavía no con mediciones en redes fúngicas."
+  },
+  "plattform_titel": {
+   "de": "Datenplattform",
+   "en": "Data platform",
+   "nl": "Dataplatform",
+   "fr": "Plateforme de données",
+   "es": "Plataforma de datos"
+  },
+  "plattform_text": {
+   "de": "Die Datenplattform nimmt Datenpakete von Messknoten an. Sie prüft, ob die Kette der Prüfsummen lückenlos ist, und nimmt im Bereich für echte Messungen nur Pakete mit gültiger Signatur an. Die Rohdaten bewahrt sie unverändert auf, auch dann, wenn ein Paket wegen eines Widerspruchs zurückgestellt wird. Sie erkennt Lücken, etwa wenn ein Knoten längere Zeit nichts sendet, und fasst die Rohdaten zu Minuten- und Stundenwerten zusammen.",
+   "en": "The data platform receives data packets from measurement nodes. It checks whether the chain of checksums is complete, and in the area for real measurements it accepts only packets with a valid signature. It keeps the raw data unchanged, even when a packet is set aside because of a contradiction. It detects gaps, for example when a node sends nothing for a longer period, and aggregates the raw data into per-minute and per-hour values.",
+   "nl": "Het dataplatform ontvangt datapakketten van meetknooppunten. Het controleert of de keten van controlesommen ononderbroken is en neemt in het gedeelte voor echte metingen alleen pakketten met een geldige handtekening aan. De ruwe data bewaart het ongewijzigd, ook als een pakket vanwege een tegenstrijdigheid opzij wordt gezet. Het herkent hiaten, bijvoorbeeld wanneer een knooppunt langere tijd niets verstuurt, en vat de ruwe data samen tot minuut- en uurwaarden.",
+   "fr": "La plateforme de données reçoit les paquets envoyés par les nœuds de mesure. Elle vérifie que la chaîne des sommes de contrôle est complète et, dans l’espace réservé aux mesures réelles, n’accepte que des paquets dotés d’une signature valide. Elle conserve les données brutes sans les modifier, même lorsqu’un paquet est mis de côté en raison d’une incohérence. Elle détecte les lacunes, par exemple lorsqu’un nœud n’envoie rien pendant une longue période, et agrège les données brutes en valeurs par minute et par heure.",
+   "es": "La plataforma de datos recibe paquetes de datos de los nodos de medición. Comprueba si la cadena de sumas de verificación está completa y, en el área para mediciones reales, solo acepta paquetes con una firma válida. Conserva los datos brutos sin modificarlos, incluso cuando un paquete se aparta por una contradicción. Detecta huecos, por ejemplo cuando un nodo no envía nada durante un tiempo prolongado, y resume los datos brutos en valores por minuto y por hora."
+  },
+  "labor_titel": {
+   "de": "Datenlabor",
+   "en": "Data lab",
+   "nl": "Datalab",
+   "fr": "Laboratoire de données",
+   "es": "Laboratorio de datos"
+  },
+  "labor_text": {
+   "de": "Seit September 2026 zeigt das Datenlabor sechs simulierte Messszenarien, berechnet in unserer Datenplattform. Wie viele Werte dafür gespeichert sind, zeigt das Datenlabor direkt aus der Plattform an. Alle Daten dort sind als Simulation gekennzeichnet und keine Messwerte.",
+   "en": "Since September 2026 the data lab has shown six simulated measurement scenarios, computed in our data platform. The data lab displays how many values are stored for them directly from the platform. All data there are labelled as simulation and are not measured values.",
+   "nl": "Sinds september 2026 toont het datalab zes gesimuleerde meetscenario’s, berekend in ons dataplatform. Hoeveel waarden daarvoor zijn opgeslagen, toont het datalab rechtstreeks vanuit het platform. Alle data daar zijn gemarkeerd als simulatie en zijn geen meetwaarden.",
+   "fr": "Depuis septembre 2026, le laboratoire de données présente six scénarios de mesure simulés, calculés dans notre plateforme. Le nombre de valeurs enregistrées pour ces scénarios y est affiché directement depuis la plateforme. Toutes les données qui s’y trouvent sont signalées comme simulation et ne sont pas des valeurs mesurées.",
+   "es": "Desde septiembre de 2026, el laboratorio de datos muestra seis escenarios de medición simulados, calculados en nuestra plataforma. Cuántos valores hay almacenados para ellos lo muestra el laboratorio directamente desde la plataforma. Todos los datos que allí aparecen están marcados como simulación y no son valores medidos."
+  },
+  "knoten_titel": {
+   "de": "Software für die Messknoten",
+   "en": "Software for the measurement nodes",
+   "nl": "Software voor de meetknooppunten",
+   "fr": "Logiciel des nœuds de mesure",
+   "es": "Software para los nodos de medición"
+  },
+  "knoten_text1": {
+   "de": "Die Teile der Knotensoftware, die ohne Platine entwickelt werden können, sind fertig: Messwerte zu Datenpaketen zusammenfassen, Prüfsummen bilden, Pakete signieren. Bei jeder Änderung prüft ein automatischer Test, ob der Server diese Pakete Byte für Byte so nachrechnet wie vorgesehen. In einem Test mit einem simulierten Messknoten kamen alle Pakete vollständig bei der Plattform an.",
+   "en": "The parts of the node software that can be developed without a circuit board are finished: bundling measured values into data packets, computing checksums, signing packets. With every change, an automated test checks whether the server recomputes these packets byte for byte as intended. In a test with a simulated measurement node, all packets arrived at the platform complete.",
+   "nl": "De delen van de knooppuntsoftware die zonder printplaat kunnen worden ontwikkeld, zijn klaar: meetwaarden bundelen tot datapakketten, controlesommen berekenen, pakketten ondertekenen. Bij elke wijziging controleert een automatische test of de server deze pakketten byte voor byte narekent zoals bedoeld. In een test met een gesimuleerd meetknooppunt kwamen alle pakketten volledig aan bij het platform.",
+   "fr": "Les parties du logiciel des nœuds qui peuvent être développées sans circuit imprimé sont terminées : regrouper les valeurs mesurées en paquets de données, calculer les sommes de contrôle, signer les paquets. À chaque modification, un test automatique vérifie que le serveur recalcule ces paquets octet par octet comme prévu. Lors d’un test avec un nœud de mesure simulé, tous les paquets sont arrivés complets sur la plateforme.",
+   "es": "Las partes del software de los nodos que pueden desarrollarse sin placa están terminadas: agrupar valores medidos en paquetes de datos, calcular sumas de verificación y firmar paquetes. Con cada cambio, una prueba automática comprueba si el servidor recalcula estos paquetes byte a byte tal como está previsto. En una prueba con un nodo de medición simulado, todos los paquetes llegaron completos a la plataforma."
+  },
+  "knoten_text2": {
+   "de": "Die gerätenahen Teile, etwa die Ansteuerung der Messbausteine, der Speicherkarte und der Funkverbindung, stehen noch aus. Ihre zuverlässige Prüfung erfordert die fertige Platine.",
+   "en": "The hardware-related parts, such as controlling the measurement chips, the memory card and the radio link, are still to come. Testing them reliably requires the finished circuit board.",
+   "nl": "De apparaatgebonden delen, zoals de aansturing van de meetchips, de geheugenkaart en de radioverbinding, moeten nog volgen. Om ze betrouwbaar te testen is de afgewerkte printplaat nodig.",
+   "fr": "Les parties proches du matériel, comme le pilotage des composants de mesure, de la carte mémoire et de la liaison radio, restent à faire. Pour les tester de manière fiable, il faut le circuit imprimé définitif.",
+   "es": "Las partes cercanas al hardware, como el control de los componentes de medición, de la tarjeta de memoria y del enlace de radio, aún están pendientes. Para probarlas de forma fiable hace falta la placa terminada."
+  },
+  "austausch_titel": {
+   "de": "Austausch",
+   "en": "Exchange",
+   "nl": "Uitwisseling",
+   "fr": "Échanges",
+   "es": "Intercambio"
+  },
+  "austausch_text": {
+   "de": "Seit Oktober 2026 gibt es wissenschaftliche Themenräume für den fachlichen Austausch.",
+   "en": "Since October 2026 there have been scientific topic rooms for professional exchange.",
+   "nl": "Sinds oktober 2026 zijn er wetenschappelijke themaruimtes voor vakinhoudelijke uitwisseling.",
+   "fr": "Depuis octobre 2026, des espaces thématiques scientifiques permettent des échanges entre spécialistes.",
+   "es": "Desde octubre de 2026 existen salas temáticas científicas para el intercambio especializado."
+  },
+  "ausw_marke": {
+   "de": "Auswertung",
+   "en": "Analysis",
+   "nl": "Analyse",
+   "fr": "Analyse",
+   "es": "Análisis"
+  },
+  "ausw_titel": {
+   "de": "Methodische Vorarbeiten",
+   "en": "Methodological groundwork",
+   "nl": "Methodologisch voorwerk",
+   "fr": "Travaux méthodologiques préparatoires",
+   "es": "Trabajo metodológico previo"
+  },
+  "ausw_text1": {
+   "de": "Bevor wir eigene Messdaten auswerten, prüfen wir unsere Werkzeuge. Sichtbare Strukturen allein zeigen noch nicht, ob ein Verfahren relevante Unterschiede zuverlässig erkennt. Deshalb legen wir die Prüfregeln vor jedem Durchgang fest und berichten auch über Ergebnisse, die nicht unseren Erwartungen entsprechen.",
+   "en": "Before we analyse our own measurement data, we test our tools. Visible structures alone do not show whether a method reliably detects relevant differences. That is why we fix the test rules before every run, and we also report results that do not match our expectations.",
+   "nl": "Voordat we eigen meetdata analyseren, toetsen we ons gereedschap. Zichtbare structuren alleen laten nog niet zien of een methode relevante verschillen betrouwbaar herkent. Daarom leggen we de toetsregels vóór elke ronde vast en rapporteren we ook over resultaten die niet aan onze verwachtingen beantwoorden.",
+   "fr": "Avant d’analyser nos propres données de mesure, nous mettons nos outils à l’épreuve. Des structures visibles ne suffisent pas à montrer qu’une méthode détecte de manière fiable des différences pertinentes. C’est pourquoi nous fixons les règles d’évaluation avant chaque essai et rendons compte aussi des résultats qui ne correspondent pas à nos attentes.",
+   "es": "Antes de analizar nuestros propios datos de medición, ponemos a prueba nuestras herramientas. Las estructuras visibles por sí solas no demuestran que un método detecte de forma fiable diferencias relevantes. Por eso fijamos las reglas de evaluación antes de cada prueba e informamos también de los resultados que no se ajustan a nuestras expectativas."
+  },
+  "ausw_text2": {
+   "de": "Geprüft haben wir bisher vor allem ein Verfahren zur Mustersuche mit selbstorganisierenden Karten, das ähnliche Signalabschnitte auf einer Karte nebeneinander anordnet.",
+   "en": "So far we have mainly tested one pattern-finding method based on self-organising maps, which places similar signal segments next to each other on a map.",
+   "nl": "Tot nu toe hebben we vooral één methode voor patroonherkenning met zelforganiserende kaarten getoetst, die vergelijkbare signaalfragmenten naast elkaar op een kaart plaatst.",
+   "fr": "Jusqu’ici, nous avons surtout évalué une méthode de recherche de motifs fondée sur des cartes auto-organisatrices, qui place côte à côte sur une carte des segments de signal semblables.",
+   "es": "Hasta ahora hemos evaluado sobre todo un método de búsqueda de patrones con mapas autoorganizados, que coloca uno junto a otro en un mapa los fragmentos de señal similares."
+  },
+  "label_rahmen": {
+   "de": "Prüfrahmen",
+   "en": "Test setup",
+   "nl": "Toetskader",
+   "fr": "Cadre de l’évaluation",
+   "es": "Marco de la prueba"
+  },
+  "label_auftrag": {
+   "de": "Prüfauftrag",
+   "en": "Task",
+   "nl": "Toetsopdracht",
+   "fr": "Objectif de l’évaluation",
+   "es": "Objetivo de la prueba"
+  },
+  "label_ergebnis": {
+   "de": "Ergebnis",
+   "en": "Result",
+   "nl": "Resultaat",
+   "fr": "Résultat",
+   "es": "Resultado"
+  },
+  "label_grenze": {
+   "de": "Grenze",
+   "en": "Limitation",
+   "nl": "Beperking",
+   "fr": "Limite",
+   "es": "Límite"
+  },
+  "p1_art": {
+   "de": "Simulierte Daten",
+   "en": "Simulated data",
+   "nl": "Gesimuleerde data",
+   "fr": "Données simulées",
+   "es": "Datos simulados"
+  },
+  "p1_frage": {
+   "de": "Findet das Verfahren, was wir hineingelegt haben?",
+   "en": "Does the method find what we put in?",
+   "nl": "Vindt de methode wat we erin hebben gestopt?",
+   "fr": "La méthode retrouve-t-elle ce que nous y avons placé ?",
+   "es": "¿Encuentra el método lo que hemos puesto?"
+  },
+  "p1_rahmen": {
+   "de": "Sechs simulierte Messszenarien mit bekannten Eigenschaften. Vergleich mit einfacheren Verfahren nach vorher festgelegten Kriterien.",
+   "en": "Six simulated measurement scenarios with known properties. Comparison with simpler methods according to criteria fixed in advance.",
+   "nl": "Zes gesimuleerde meetscenario’s met bekende eigenschappen. Vergelijking met eenvoudigere methoden volgens vooraf vastgelegde criteria.",
+   "fr": "Six scénarios de mesure simulés aux propriétés connues. Comparaison avec des méthodes plus simples selon des critères fixés à l’avance.",
+   "es": "Seis escenarios de medición simulados con propiedades conocidas. Comparación con métodos más sencillos según criterios fijados de antemano."
+  },
+  "p1_ergebnis": {
+   "de": "Unter den bisher geprüften Bedingungen kein belastbarer Mehrwert gegenüber einfacheren Verfahren. Bekannte Strukturen trennten einfachere Verfahren gleich gut oder besser. Was die Karte darüber hinaus zeigte, ließ sich auf Eigenheiten der verwendeten Merkmale zurückführen. Als Übersicht über die Daten war die Karte dennoch hilfreich.",
+   "en": "Under the conditions tested so far, no robust added value over simpler methods. Simpler methods separated known structures equally well or better. What the map showed beyond that could be traced back to peculiarities of the features used. As an overview of the data, the map was nevertheless helpful.",
+   "nl": "Onder de tot nu toe getoetste omstandigheden geen aantoonbare meerwaarde ten opzichte van eenvoudigere methoden. Bekende structuren scheidden eenvoudigere methoden even goed of beter. Wat de kaart daarnaast liet zien, was terug te voeren op eigenaardigheden van de gebruikte kenmerken. Als overzicht van de data was de kaart toch nuttig.",
+   "fr": "Dans les conditions évaluées jusqu’ici, aucune valeur ajoutée solide par rapport à des méthodes plus simples. Celles-ci séparaient aussi bien, voire mieux, les structures connues. Ce que la carte montrait en plus s’expliquait par des particularités des caractéristiques utilisées. Comme vue d’ensemble des données, la carte s’est néanmoins révélée utile.",
+   "es": "En las condiciones evaluadas hasta ahora, ningún valor añadido sólido frente a métodos más sencillos. Estos separaron las estructuras conocidas igual de bien o mejor. Lo que el mapa mostró además se pudo atribuir a particularidades de las características utilizadas. Como visión general de los datos, el mapa resultó, no obstante, útil."
+  },
+  "p1_grenze": {
+   "de": "Nur simulierte Daten und ein Satz von Merkmalen. Ein überarbeiteter Merkmalssatz ist noch nicht geprüft.",
+   "en": "Simulated data and one feature set only. A revised feature set has not yet been tested.",
+   "nl": "Alleen gesimuleerde data en één set kenmerken. Een herziene set kenmerken is nog niet getoetst.",
+   "fr": "Uniquement des données simulées et un seul jeu de caractéristiques. Un jeu révisé n’a pas encore été évalué.",
+   "es": "Solo datos simulados y un único conjunto de características. Un conjunto revisado aún no se ha evaluado."
+  },
+  "p2_art": {
+   "de": "Simulierte Daten · Nachrechnung",
+   "en": "Simulated data · Replication",
+   "nl": "Gesimuleerde data · Herberekening",
+   "fr": "Données simulées · Recalcul",
+   "es": "Datos simulados · Recálculo"
+  },
+  "p2_frage": {
+   "de": "Kommt eine zweite Umsetzung zum gleichen Ergebnis?",
+   "en": "Does a second implementation reach the same result?",
+   "nl": "Komt een tweede implementatie tot hetzelfde resultaat?",
+   "fr": "Une seconde implémentation aboutit-elle au même résultat ?",
+   "es": "¿Llega una segunda implementación al mismo resultado?"
+  },
+  "p2_rahmen": {
+   "de": "Dieselben Daten, ausgewertet mit einer zweiten, unabhängig entwickelten Umsetzung des Verfahrens. Vergleichsregeln vorher festgelegt.",
+   "en": "The same data, analysed with a second, independently developed implementation of the method. Comparison rules fixed in advance.",
+   "nl": "Dezelfde data, geanalyseerd met een tweede, onafhankelijk ontwikkelde implementatie van de methode. Vergelijkingsregels vooraf vastgelegd.",
+   "fr": "Les mêmes données, analysées avec une seconde implémentation de la méthode, développée indépendamment. Règles de comparaison fixées à l’avance.",
+   "es": "Los mismos datos, analizados con una segunda implementación del método desarrollada de forma independiente. Reglas de comparación fijadas de antemano."
+  },
+  "p2_ergebnis": {
+   "de": "Die deutlichen Strukturen zeigten beide Umsetzungen. Eine feinere Aufteilung kurzer Ausschläge zeigte nur unsere Umsetzung. Nach den vorher festgelegten Regeln gilt das Gesamtergebnis deshalb als abweichend. Die Ursache liegt vermutlich im Trainingsverfahren und ist noch nicht geklärt.",
+   "en": "Both implementations showed the clear structures. Only our implementation showed a finer subdivision of short spikes. Under the rules fixed in advance, the overall result therefore counts as divergent. The cause probably lies in the training procedure and has not yet been resolved.",
+   "nl": "De duidelijke structuren lieten beide implementaties zien. Een fijnere indeling van korte uitschieters liet alleen onze implementatie zien. Volgens de vooraf vastgelegde regels geldt het totaalresultaat daarom als afwijkend. De oorzaak ligt vermoedelijk in de trainingsprocedure en is nog niet opgehelderd.",
+   "fr": "Les deux implémentations faisaient apparaître les structures nettes. Seule la nôtre distinguait plus finement les pics brefs. Selon les règles fixées à l’avance, le résultat global est donc jugé divergent. La cause tient probablement à la procédure d’entraînement et n’est pas encore élucidée.",
+   "es": "Ambas implementaciones mostraron las estructuras claras. Solo la nuestra mostró una subdivisión más fina de los picos breves. Según las reglas fijadas de antemano, el resultado global se considera por ello divergente. La causa reside probablemente en el procedimiento de entrenamiento y aún no está aclarada."
+  },
+  "p2_grenze": {
+   "de": "Welche Eigenschaft des Trainings den Unterschied verursacht, ist nicht geprüft. Weitere Durchgänge stimmen wir mit den Entwicklern der zweiten Umsetzung ab.",
+   "en": "Which property of the training causes the difference has not been tested. We are coordinating further runs with the developers of the second implementation.",
+   "nl": "Welke eigenschap van de training het verschil veroorzaakt, is niet getoetst. Verdere rondes stemmen we af met de ontwikkelaars van de tweede implementatie.",
+   "fr": "Quelle propriété de l’entraînement cause la différence n’a pas été vérifié. Nous concertons d’autres essais avec les développeurs de la seconde implémentation.",
+   "es": "No se ha comprobado qué propiedad del entrenamiento causa la diferencia. Las pruebas siguientes las acordamos con los desarrolladores de la segunda implementación."
+  },
+  "p3_art": {
+   "de": "Veröffentlichte Messdaten einer anderen Forschungsgruppe",
+   "en": "Published measurement data from another research group",
+   "nl": "Gepubliceerde meetdata van een andere onderzoeksgroep",
+   "fr": "Données de mesure publiées par un autre groupe de recherche",
+   "es": "Datos de medición publicados por otro grupo de investigación"
+  },
+  "p3_frage": {
+   "de": "Erkennt das Verfahren Kanäle ohne Pilz?",
+   "en": "Does the method recognise channels without fungus?",
+   "nl": "Herkent de methode kanalen zonder schimmel?",
+   "fr": "La méthode reconnaît-elle les canaux sans champignon ?",
+   "es": "¿Reconoce el método los canales sin hongo?"
+  },
+  "p3_auftrag": {
+   "de": "In frei veröffentlichten Labormessungen von Buffi und Kollegen{q} lagen in drei Messdateien jeweils zwei Kanäle ohne Pilz. Das Verfahren sollte diese beiden Kanäle mit unserer automatischen Regel zur Abgrenzung von Gruppen erkennen, ohne zu wissen, welche es sind.",
+   "en": "In openly published laboratory measurements by Buffi and colleagues{q}, three measurement files each contained two channels without fungus. The method was to identify these two channels using our automatic rule for delimiting groups, without knowing which ones they were.",
+   "nl": "In vrij gepubliceerde laboratoriummetingen van Buffi en collega’s{q} bevatten drie meetbestanden elk twee kanalen zonder schimmel. De methode moest deze twee kanalen met onze automatische regel voor het afbakenen van groepen herkennen, zonder te weten welke het waren.",
+   "fr": "Dans des mesures de laboratoire publiées en accès libre par Buffi et ses collègues{q}, trois fichiers de mesure contenaient chacun deux canaux sans champignon. La méthode devait identifier ces deux canaux grâce à notre règle automatique de délimitation des groupes, sans savoir lesquels c’étaient.",
+   "es": "En mediciones de laboratorio publicadas en abierto por Buffi y colaboradores{q}, tres archivos de medición contenían cada uno dos canales sin hongo. El método debía identificar esos dos canales con nuestra regla automática de delimitación de grupos, sin saber cuáles eran."
+  },
+  "p3_ergebnis": {
+   "de": "In keiner der drei Dateien. Ein einfaches Maß für die Signalstärke fand die beiden Kanäle in zwei von drei Dateien. Auf der Karte lagen die Kanäle ohne Pilz zwar in zusammenhängenden Gebieten, unsere automatische Abgrenzung der Gruppen trennte sie aber nicht heraus.",
+   "en": "In none of the three files. A simple measure of signal strength found the two channels in two of the three files. On the map, the channels without fungus did lie in contiguous areas, but our automatic delimitation of groups did not separate them out.",
+   "nl": "In geen van de drie bestanden. Een eenvoudige maat voor de signaalsterkte vond de twee kanalen in twee van de drie bestanden. Op de kaart lagen de kanalen zonder schimmel weliswaar in aaneengesloten gebieden, maar onze automatische afbakening van groepen scheidde ze niet af.",
+   "fr": "Dans aucun des trois fichiers. Une simple mesure de l’intensité du signal a trouvé les deux canaux dans deux fichiers sur trois. Sur la carte, les canaux sans champignon occupaient certes des zones d’un seul tenant, mais notre délimitation automatique des groupes ne les a pas isolés.",
+   "es": "En ninguno de los tres archivos. Una medida sencilla de la intensidad de la señal encontró los dos canales en dos de los tres archivos. En el mapa, los canales sin hongo sí quedaban en zonas contiguas, pero nuestra delimitación automática de grupos no los separó."
+  },
+  "p3_grenze": {
+   "de": "Das Ergebnis betrifft unsere Regel zur Abgrenzung von Gruppen auf diesen Daten. Es ist kein allgemeines Urteil über das Verfahren. Ob eine andere Abgrenzung die Kanäle trennt, wäre ein neuer Prüfschritt mit eigenen Regeln.",
+   "en": "The result concerns our rule for delimiting groups on these data. It is not a general verdict on the method. Whether a different delimitation would separate the channels would be a new test step with its own rules.",
+   "nl": "Het resultaat betreft onze regel voor het afbakenen van groepen op deze data. Het is geen algemeen oordeel over de methode. Of een andere afbakening de kanalen scheidt, zou een nieuwe toetsstap met eigen regels zijn.",
+   "fr": "Le résultat concerne notre règle de délimitation des groupes appliquée à ces données. Ce n’est pas un jugement général sur la méthode. Savoir si une autre délimitation séparerait les canaux constituerait une nouvelle étape d’évaluation, avec ses propres règles.",
+   "es": "El resultado se refiere a nuestra regla de delimitación de grupos aplicada a estos datos. No es un juicio general sobre el método. Si otra delimitación separaría los canales sería un nuevo paso de evaluación con sus propias reglas."
+  },
+  "ausw_merksatz": {
+   "de": "Was wir daraus mitnehmen: Einfache Verfahren bleiben unser Maßstab, und ein aufwendiges Verfahren muss erst zeigen, dass es mehr leistet.",
+   "en": "What we take away: simple methods remain our benchmark, and an elaborate method must first show that it delivers more.",
+   "nl": "Wat we hieruit meenemen: eenvoudige methoden blijven onze maatstaf, en een bewerkelijke methode moet eerst laten zien dat ze meer oplevert.",
+   "fr": "Ce que nous en retenons : les méthodes simples restent notre référence, et une méthode élaborée doit d’abord prouver qu’elle apporte davantage.",
+   "es": "Lo que sacamos en claro: los métodos sencillos siguen siendo nuestra referencia, y un método complejo debe demostrar primero que aporta más."
+  },
+  "mt_marke": {
+   "de": "Messtechnik",
+   "en": "Measurement hardware",
+   "nl": "Meettechniek",
+   "fr": "Matériel de mesure",
+   "es": "Equipos de medición"
+  },
+  "mt_titel": {
+   "de": "Was in Vorbereitung ist",
+   "en": "What is in preparation",
+   "nl": "Wat in voorbereiding is",
+   "fr": "Ce qui est en préparation",
+   "es": "Qué está en preparación"
+  },
+  "platinen_titel": {
+   "de": "Platinen",
+   "en": "Circuit boards",
+   "nl": "Printplaten",
+   "fr": "Circuits imprimés",
+   "es": "Placas de circuito"
+  },
+  "platinen_text": {
+   "de": "Die Platinen für die Messknoten und die Funkzentrale sind entworfen und wurden in mehreren Runden geprüft. In die aktuelle Fassung werden noch Korrekturen eingearbeitet. Danach wird sie erneut geprüft und für die Fertigung freigegeben. Erst dann können erste Platinen in kleiner Stückzahl gefertigt werden.",
+   "en": "The circuit boards for the measurement nodes and the radio hub have been designed and reviewed in several rounds. Corrections are still being incorporated into the current version. It will then be reviewed again and released for production. Only then can the first boards be manufactured in small numbers.",
+   "nl": "De printplaten voor de meetknooppunten en de radiocentrale zijn ontworpen en in meerdere rondes gecontroleerd. In de huidige versie worden nog correcties verwerkt. Daarna wordt ze opnieuw gecontroleerd en vrijgegeven voor productie. Pas dan kunnen de eerste printplaten in kleine aantallen worden gemaakt.",
+   "fr": "Les circuits imprimés des nœuds de mesure et de la centrale radio ont été conçus et vérifiés en plusieurs étapes. Des corrections sont encore intégrées à la version actuelle. Celle-ci sera ensuite vérifiée à nouveau et validée pour la fabrication. Ce n’est qu’alors que de premiers circuits pourront être fabriqués en petite série.",
+   "es": "Las placas de circuito de los nodos de medición y de la central de radio están diseñadas y se han revisado en varias rondas. En la versión actual aún se están incorporando correcciones. Después se revisará de nuevo y se aprobará para su fabricación. Solo entonces podrán fabricarse las primeras placas en pequeñas cantidades."
+  },
+  "sonde_titel": {
+   "de": "Sondenkörper",
+   "en": "Probe body",
+   "nl": "Sondebehuizing",
+   "fr": "Corps de sonde",
+   "es": "Cuerpo de la sonda"
+  },
+  "sonde_text": {
+   "de": "Für den Sondenkörper, der Elektroden und Sensoren im Boden aufnimmt, liegt ein Konzept vor. Wie und von wem er hergestellt wird, ist noch nicht geklärt. Ein vollständiges Messgerät entsteht erst, wenn Platine und Sondenkörper zusammenkommen.",
+   "en": "There is a concept for the probe body that holds the electrodes and sensors in the soil. How it will be manufactured, and by whom, has not yet been settled. A complete measuring device only exists once circuit board and probe body come together.",
+   "nl": "Voor de sondebehuizing, die de elektroden en sensoren in de bodem draagt, ligt een concept klaar. Hoe en door wie ze wordt gemaakt, is nog niet duidelijk. Een volledig meetapparaat ontstaat pas wanneer printplaat en sondebehuizing samenkomen.",
+   "fr": "Il existe un concept pour le corps de sonde qui accueille les électrodes et les capteurs dans le sol. La manière de le fabriquer, et par qui, n’est pas encore décidée. Un appareil de mesure complet n’existe qu’une fois réunis le circuit imprimé et le corps de sonde.",
+   "es": "Existe un concepto para el cuerpo de la sonda, que aloja los electrodos y sensores en el suelo. Aún no está decidido cómo ni quién lo fabricará. Un equipo de medición completo solo existe cuando se unen la placa y el cuerpo de la sonda."
+  },
+  "mt_empfang": {
+   "de": "Den Empfang der Daten haben wir auf der Plattform bereits umgesetzt.",
+   "en": "We have already implemented data reception on the platform.",
+   "nl": "De ontvangst van de data hebben we op het platform al gerealiseerd.",
+   "fr": "La réception des données est déjà en place sur la plateforme.",
+   "es": "La recepción de los datos ya está implementada en la plataforma."
+  },
+  "off_marke": {
+   "de": "Offen",
+   "en": "Open",
+   "nl": "Open",
+   "fr": "En suspens",
+   "es": "Pendiente"
+  },
+  "off_titel": {
+   "de": "Was noch nicht gelöst ist",
+   "en": "What has not yet been solved",
+   "nl": "Wat nog niet is opgelost",
+   "fr": "Ce qui n’est pas encore résolu",
+   "es": "Qué no está resuelto todavía"
+  },
+  "off_text": {
+   "de": "Einige Fragen sind noch offen. Wir nennen sie hier, weil sie bestimmen, wie schnell wir vorankommen.",
+   "en": "Some questions are still open. We list them here because they determine how quickly we can progress.",
+   "nl": "Enkele vragen zijn nog open. We noemen ze hier, omdat ze bepalen hoe snel we vooruitkomen.",
+   "fr": "Certaines questions restent ouvertes. Nous les citons ici, car elles déterminent la vitesse à laquelle nous avançons.",
+   "es": "Algunas cuestiones siguen abiertas. Las mencionamos aquí porque determinan lo rápido que avanzamos."
+  },
+  "o1_titel": {
+   "de": "Freigabe der Platinen",
+   "en": "Release of the circuit boards",
+   "nl": "Vrijgave van de printplaten",
+   "fr": "Validation des circuits imprimés",
+   "es": "Aprobación de las placas"
+  },
+  "o1_text": {
+   "de": "Der eigentliche Engpass ist derzeit die Freigabe der Platinen: Erst wenn die letzten Korrekturen eingearbeitet und geprüft sind, können wir erste Platinen fertigen lassen. Für größere Stückzahlen haben wir noch keinen Fertigungspartner. Eine angefragte Auftragsfertigung kommt erst bei hohen Mindestmengen in Frage.",
+   "en": "The real bottleneck at the moment is the release of the circuit boards: only once the last corrections have been incorporated and reviewed can we have the first boards made. We do not yet have a manufacturing partner for larger quantities. A contract manufacturer we approached would only be an option at high minimum quantities.",
+   "nl": "Het eigenlijke knelpunt is op dit moment de vrijgave van de printplaten: pas wanneer de laatste correcties zijn verwerkt en gecontroleerd, kunnen we de eerste printplaten laten maken. Voor grotere aantallen hebben we nog geen productiepartner. Een aangevraagde contractproductie komt pas bij hoge minimumaantallen in aanmerking.",
+   "fr": "Le véritable goulet d’étranglement est actuellement la validation des circuits imprimés : ce n’est qu’une fois les dernières corrections intégrées et vérifiées que nous pourrons faire fabriquer les premiers circuits. Nous n’avons pas encore de partenaire de fabrication pour des quantités plus importantes. Un sous-traitant sollicité n’entre en ligne de compte qu’à partir de quantités minimales élevées.",
+   "es": "El verdadero cuello de botella es ahora la aprobación de las placas: solo cuando se hayan incorporado y revisado las últimas correcciones podremos encargar las primeras placas. Para cantidades mayores aún no tenemos socio de fabricación. Un fabricante por encargo al que consultamos solo sería una opción con cantidades mínimas elevadas."
+  },
+  "o2_titel": {
+   "de": "Herstellung des Sondenkörpers",
+   "en": "Manufacturing the probe body",
+   "nl": "Productie van de sondebehuizing",
+   "fr": "Fabrication du corps de sonde",
+   "es": "Fabricación del cuerpo de la sonda"
+  },
+  "o2_text": {
+   "de": "Für den Sondenkörper liegt ein Konzept vor, seine Herstellung ist noch nicht geklärt. Auch nach der Freigabe der Platinen sind damit noch keine vollständigen Messgeräte verfügbar.",
+   "en": "There is a concept for the probe body, but its manufacture has not yet been settled. So even after the circuit boards are released, complete measuring devices will not yet be available.",
+   "nl": "Voor de sondebehuizing ligt een concept klaar, maar de productie is nog niet geregeld. Ook na de vrijgave van de printplaten zijn er dus nog geen volledige meetapparaten beschikbaar.",
+   "fr": "Il existe un concept pour le corps de sonde, mais sa fabrication n’est pas encore réglée. Même après la validation des circuits imprimés, aucun appareil de mesure complet ne sera donc encore disponible.",
+   "es": "Existe un concepto para el cuerpo de la sonda, pero su fabricación aún no está resuelta. Por tanto, incluso después de aprobar las placas, todavía no habrá equipos de medición completos."
+  },
+  "o3_titel": {
+   "de": "Elektrische Reize",
+   "en": "Electrical stimuli",
+   "nl": "Elektrische prikkels",
+   "fr": "Stimuli électriques",
+   "es": "Estímulos eléctricos"
+  },
+  "o3_text": {
+   "de": "Vorgesehen sind elektrische Wechsel- und Pulsreize. Die Schaltung dafür wird derzeit überarbeitet, damit sich Reizung und Messung im Gerät nicht mehr gegenseitig stören. Offen bleibt, wie viel Strom bei einem Reiz tatsächlich in den Boden fließt: Das hängt vom Boden und von den Elektroden ab und lässt sich erst an Prototypen messen. Angaben zur Reizstärke veröffentlichen wir deshalb erst nach diesen Messungen. Auch bei getrennter Schaltung kann ein Reiz über den Boden in die Messung einwirken; solche Abschnitte werden in den Daten gekennzeichnet.",
+   "en": "Alternating and pulsed electrical stimuli are planned. The circuit for this is currently being revised so that stimulation and measurement no longer interfere with each other inside the device. What remains open is how much current actually flows into the soil during a stimulus: this depends on the soil and the electrodes and can only be measured on prototypes. We will therefore publish figures on stimulus strength only after these measurements. Even with separate circuits, a stimulus can affect the measurement via the soil; such segments are flagged in the data.",
+   "nl": "Gepland zijn elektrische wissel- en pulsprikkels. De schakeling daarvoor wordt momenteel herzien, zodat prikkeling en meting elkaar in het apparaat niet langer storen. Open blijft hoeveel stroom bij een prikkel werkelijk de bodem in gaat: dat hangt af van de bodem en de elektroden en kan pas aan prototypes worden gemeten. Gegevens over de prikkelsterkte publiceren we daarom pas na deze metingen. Ook met gescheiden schakelingen kan een prikkel via de bodem op de meting inwerken; zulke fragmenten worden in de data gemarkeerd.",
+   "fr": "Des stimuli électriques alternatifs et pulsés sont prévus. Le circuit correspondant est en cours de révision, afin que stimulation et mesure ne se perturbent plus mutuellement dans l’appareil. Reste à savoir quelle quantité de courant passe réellement dans le sol lors d’un stimulus : cela dépend du sol et des électrodes et ne pourra être mesuré que sur des prototypes. Nous ne publierons donc d’indications sur l’intensité des stimuli qu’après ces mesures. Même avec des circuits séparés, un stimulus peut influer sur la mesure par l’intermédiaire du sol ; ces segments sont signalés dans les données.",
+   "es": "Están previstos estímulos eléctricos alternos y pulsados. El circuito correspondiente se está revisando para que la estimulación y la medición dejen de interferir entre sí dentro del equipo. Queda por saber cuánta corriente fluye realmente hacia el suelo durante un estímulo: depende del suelo y de los electrodos, y solo podrá medirse en prototipos. Por eso publicaremos datos sobre la intensidad de los estímulos solo después de esas mediciones. Incluso con circuitos separados, un estímulo puede influir en la medición a través del suelo; esos fragmentos se marcan en los datos."
+  },
+  "o4_titel": {
+   "de": "Elektroden",
+   "en": "Electrodes",
+   "nl": "Elektroden",
+   "fr": "Électrodes",
+   "es": "Electrodos"
+  },
+  "o4_text": {
+   "de": "Welches Elektrodenmaterial sich im Boden über lange Zeit bewährt, ist noch nicht geklärt. Elektroden können selbst Spannungen erzeugen.",
+   "en": "Which electrode material holds up in the soil over long periods has not yet been determined. Electrodes can generate voltages themselves.",
+   "nl": "Welk elektrodemateriaal zich in de bodem op lange termijn bewijst, is nog niet duidelijk. Elektroden kunnen zelf spanningen opwekken.",
+   "fr": "On ne sait pas encore quel matériau d’électrode tient dans le sol sur une longue durée. Les électrodes peuvent elles-mêmes générer des tensions.",
+   "es": "Aún no está claro qué material de electrodo resiste bien en el suelo a largo plazo. Los propios electrodos pueden generar tensiones."
+  },
+  "o5_titel": {
+   "de": "Datenübertragung",
+   "en": "Data transmission",
+   "nl": "Dataoverdracht",
+   "fr": "Transmission des données",
+   "es": "Transmisión de datos"
+  },
+  "o5_text": {
+   "de": "Festgelegt ist: Die Rohdaten bleiben auf dem Messknoten gespeichert, per Funk gehen nur zusammengefasste Werte. Noch nicht umgesetzt ist, dass die Plattform solche zusammengefassten Werte vom Knoten annimmt. Bisher nimmt sie nur Rohdaten an.",
+   "en": "It has been decided that the raw data stay stored on the measurement node and only aggregated values are sent by radio. Not yet implemented is the platform accepting such aggregated values from the node. So far it accepts raw data only.",
+   "nl": "Vastgelegd is: de ruwe data blijven opgeslagen op het meetknooppunt, via de radio gaan alleen samengevatte waarden. Nog niet gerealiseerd is dat het platform zulke samengevatte waarden van het knooppunt aanneemt. Tot nu toe neemt het alleen ruwe data aan.",
+   "fr": "Il est établi que les données brutes restent stockées sur le nœud de mesure et que seules des valeurs agrégées sont transmises par radio. Il reste à faire en sorte que la plateforme accepte ces valeurs agrégées venant du nœud. Pour l’instant, elle n’accepte que des données brutes.",
+   "es": "Está decidido que los datos brutos se quedan almacenados en el nodo de medición y por radio solo se envían valores resumidos. Aún no está implementado que la plataforma acepte esos valores resumidos del nodo. Por ahora solo acepta datos brutos."
+  },
+  "o6_titel": {
+   "de": "Rückweg zum Messknoten",
+   "en": "Return channel to the measurement node",
+   "nl": "Terugweg naar het meetknooppunt",
+   "fr": "Voie de retour vers le nœud de mesure",
+   "es": "Canal de retorno al nodo de medición"
+  },
+  "o6_text": {
+   "de": "Ein neuer Messplan lässt sich noch nicht aus der Ferne auf einen Knoten übertragen. Bis dahin muss er direkt am Gerät eingespielt werden.",
+   "en": "A new measurement plan cannot yet be transferred to a node remotely. Until then it has to be loaded directly on the device.",
+   "nl": "Een nieuw meetplan kan nog niet op afstand naar een knooppunt worden overgezet. Tot die tijd moet het direct op het apparaat worden geladen.",
+   "fr": "Un nouveau plan de mesure ne peut pas encore être transmis à distance à un nœud. D’ici là, il doit être chargé directement sur l’appareil.",
+   "es": "Todavía no se puede transferir a distancia un nuevo plan de medición a un nodo. Hasta entonces hay que cargarlo directamente en el equipo."
+  },
+  "o7_titel": {
+   "de": "Umrechnung der Sensorwerte",
+   "en": "Converting sensor values",
+   "nl": "Omrekening van de sensorwaarden",
+   "fr": "Conversion des valeurs des capteurs",
+   "es": "Conversión de los valores de los sensores"
+  },
+  "o7_text": {
+   "de": "Wie die Rohwerte der Feuchte- und Leitfähigkeitssensoren in physikalische Größen umgerechnet und diese Umrechnung versioniert wird, ist noch festzulegen.",
+   "en": "How the raw values of the moisture and conductivity sensors are converted into physical quantities, and how this conversion is versioned, is still to be defined.",
+   "nl": "Hoe de ruwe waarden van de vochtigheids- en geleidbaarheidssensoren worden omgerekend naar fysische grootheden en hoe die omrekening wordt geversioneerd, moet nog worden vastgelegd.",
+   "fr": "Reste à définir comment les valeurs brutes des capteurs d’humidité et de conductivité sont converties en grandeurs physiques et comment cette conversion est versionnée.",
+   "es": "Queda por definir cómo se convierten en magnitudes físicas los valores brutos de los sensores de humedad y conductividad, y cómo se versiona esa conversión."
+  },
+  "o8_titel": {
+   "de": "Auswertung",
+   "en": "Analysis",
+   "nl": "Analyse",
+   "fr": "Analyse",
+   "es": "Análisis"
+  },
+  "o8_text": {
+   "de": "Die Ursache der Abweichung bei der Nachrechnung ist offen, ebenso eine verlässlichere Abgrenzung von Gruppen auf der Karte.",
+   "en": "The cause of the divergence in the replication is open, as is a more reliable way of delimiting groups on the map.",
+   "nl": "De oorzaak van de afwijking bij de herberekening is nog open, net als een betrouwbaardere afbakening van groepen op de kaart.",
+   "fr": "La cause de l’écart constaté lors du recalcul reste ouverte, de même qu’une délimitation plus fiable des groupes sur la carte.",
+   "es": "La causa de la divergencia en el recálculo sigue abierta, igual que una delimitación más fiable de los grupos en el mapa."
+  },
+  "ab_marke": {
+   "de": "Ausblick",
+   "en": "Outlook",
+   "nl": "Vooruitblik",
+   "fr": "Perspectives",
+   "es": "Perspectivas"
+  },
+  "ab_titel": {
+   "de": "Was als Nächstes kommt",
+   "en": "What comes next",
+   "nl": "Wat er nu komt",
+   "fr": "Les prochaines étapes",
+   "es": "Qué viene después"
+  },
+  "ab_text": {
+   "de": "Manche der nächsten Schritte hängen voneinander ab, andere können gleichzeitig laufen. Feste Termine nennen wir erst, wenn wir sie halten können.",
+   "en": "Some of the next steps depend on each other, others can run in parallel. We will only give fixed dates once we can keep them.",
+   "nl": "Sommige volgende stappen hangen van elkaar af, andere kunnen tegelijk lopen. Vaste data noemen we pas als we ze kunnen waarmaken.",
+   "fr": "Certaines des prochaines étapes dépendent les unes des autres, d’autres peuvent se dérouler en parallèle. Nous n’annoncerons de dates fermes que lorsque nous pourrons les tenir.",
+   "es": "Algunos de los próximos pasos dependen unos de otros; otros pueden avanzar en paralelo. Solo daremos fechas fijas cuando podamos cumplirlas."
+  },
+  "ab_proto_titel": {
+   "de": "Sobald Prototypen vorliegen",
+   "en": "Once prototypes are available",
+   "nl": "Zodra er prototypes zijn",
+   "fr": "Dès que des prototypes seront disponibles",
+   "es": "En cuanto haya prototipos"
+  },
+  "ab_proto_1": {
+   "de": "die Messtechnik unter kontrollierten Bedingungen prüfen, mit Kontrollmessungen ohne lebendes Myzel und im Vergleich mehrerer Geräte,",
+   "en": "test the measurement hardware under controlled conditions, with control measurements without living mycelium and by comparing several devices,",
+   "nl": "de meettechniek onder gecontroleerde omstandigheden toetsen, met controlemetingen zonder levend mycelium en door meerdere apparaten te vergelijken,",
+   "fr": "tester le matériel de mesure en conditions contrôlées, avec des mesures témoins sans mycélium vivant et en comparant plusieurs appareils,",
+   "es": "probar los equipos de medición en condiciones controladas, con mediciones de control sin micelio vivo y comparando varios dispositivos,"
+  },
+  "ab_proto_2": {
+   "de": "Grundlinien ohne gezielte Stimulation aufzeichnen,",
+   "en": "record baselines without targeted stimulation,",
+   "nl": "basislijnen zonder gerichte prikkeling vastleggen,",
+   "fr": "enregistrer des lignes de base sans stimulation ciblée,",
+   "es": "registrar líneas de base sin estimulación dirigida,"
+  },
+  "ab_proto_3": {
+   "de": "erste kontrollierte Reizversuche im Labor, auch schon vor dem ersten Einsatz im Freiland,",
+   "en": "first controlled stimulation experiments in the laboratory, even before the first deployment in the field,",
+   "nl": "eerste gecontroleerde prikkelproeven in het laboratorium, al vóór de eerste inzet in het veld,",
+   "fr": "premières expériences de stimulation contrôlées en laboratoire, avant même le premier déploiement sur le terrain,",
+   "es": "primeros experimentos de estimulación controlados en el laboratorio, incluso antes del primer uso en campo,"
+  },
+  "ab_proto_4": {
+   "de": "erste Messstandorte im Freiland einrichten.",
+   "en": "set up the first measurement sites in the field.",
+   "nl": "de eerste meetlocaties in het veld inrichten.",
+   "fr": "installer les premiers sites de mesure sur le terrain.",
+   "es": "instalar los primeros puntos de medición en campo."
+  },
+  "ab_unab_titel": {
+   "de": "Unabhängig davon",
+   "en": "Independently of that",
+   "nl": "Los daarvan",
+   "fr": "Indépendamment de cela",
+   "es": "Con independencia de ello"
+  },
+  "ab_unab_1": {
+   "de": "Auswerteverfahren weiter prüfen, mit einem überarbeiteten Merkmalssatz,",
+   "en": "continue testing analysis methods, with a revised feature set,",
+   "nl": "analysemethoden verder toetsen, met een herziene set kenmerken,",
+   "fr": "poursuivre l’évaluation des méthodes d’analyse, avec un jeu de caractéristiques révisé,",
+   "es": "seguir evaluando métodos de análisis, con un conjunto de características revisado,"
+  },
+  "ab_unab_2": {
+   "de": "die methodische Dokumentation der Reizversuche ausarbeiten,",
+   "en": "write the methodological documentation for the stimulation experiments,",
+   "nl": "de methodologische documentatie van de prikkelproeven uitwerken,",
+   "fr": "rédiger la documentation méthodologique des expériences de stimulation,",
+   "es": "elaborar la documentación metodológica de los experimentos de estimulación,"
+  },
+  "ab_unab_3": {
+   "de": "die Dokumentationsregeln für Knotenbetreiber festlegen,",
+   "en": "define the documentation rules for node operators,",
+   "nl": "de documentatieregels voor knooppuntbeheerders vastleggen,",
+   "fr": "définir les règles de documentation pour les exploitants de nœuds,",
+   "es": "definir las normas de documentación para quienes operen nodos,"
+  },
+  "ab_unab_4": {
+   "de": "die Annahme zusammengefasster Werte auf der Plattform umsetzen.",
+   "en": "implement the acceptance of aggregated values on the platform.",
+   "nl": "de aanname van samengevatte waarden op het platform realiseren.",
+   "fr": "mettre en place l’acceptation des valeurs agrégées sur la plateforme.",
+   "es": "implementar en la plataforma la aceptación de valores resumidos."
+  },
+  "bet_marke": {
+   "de": "Beteiligung",
+   "en": "Participation",
+   "nl": "Deelname",
+   "fr": "Participation",
+   "es": "Participación"
+  },
+  "bet_titel": {
+   "de": "Interesse an Messstandorten",
+   "en": "Interest in measurement sites",
+   "nl": "Belangstelling voor meetlocaties",
+   "fr": "Intérêt pour des sites de mesure",
+   "es": "Interés en puntos de medición"
+  },
+  "bet_text": {
+   "de": "Für den Betrieb eines eigenen Messknotens haben sich bereits Interessierte beworben, auch aus dem Ausland. Wir unterscheiden dabei zwischen allgemeinem Interesse, einer Bewerbung um einen Messstandort und einer verbindlichen Vereinbarung. Verbindliche Vereinbarungen gibt es noch nicht. Wir treffen sie erst, wenn Messungen tatsächlich durchgeführt werden können, und rechtzeitig, bevor sie beginnen.",
+   "en": "People interested in operating a measurement node of their own have already applied, including from abroad. We distinguish between general interest, an application for a measurement site and a binding agreement. There are no binding agreements yet. We will only make them once measurements can actually be carried out, and in good time before they begin.",
+   "nl": "Geïnteresseerden hebben zich al aangemeld om een eigen meetknooppunt te beheren, ook uit het buitenland. We maken daarbij onderscheid tussen algemene belangstelling, een aanmelding voor een meetlocatie en een bindende afspraak. Bindende afspraken zijn er nog niet. Die maken we pas wanneer er echt gemeten kan worden, en tijdig voordat de metingen beginnen.",
+   "fr": "Des personnes intéressées par l’exploitation de leur propre nœud de mesure se sont déjà portées candidates, y compris depuis l’étranger. Nous distinguons l’intérêt général, une candidature pour un site de mesure et un accord ferme. Il n’existe pas encore d’accord ferme. Nous ne les conclurons que lorsque des mesures pourront réellement être effectuées, et suffisamment tôt avant qu’elles ne commencent.",
+   "es": "Ya se han presentado personas interesadas en operar su propio nodo de medición, también desde el extranjero. Distinguimos entre el interés general, una solicitud para un punto de medición y un acuerdo vinculante. Todavía no hay acuerdos vinculantes. Solo los cerraremos cuando realmente se puedan realizar mediciones, y con antelación suficiente antes de que comiencen."
+  },
+  "mitmachen": {
+   "de": "Mitmachen",
+   "en": "Get involved",
+   "nl": "Doe mee",
+   "fr": "Participer",
+   "es": "Participa"
+  },
+  "ver_marke": {
+   "de": "Verlauf",
+   "en": "Timeline",
+   "nl": "Verloop",
+   "fr": "Chronologie",
+   "es": "Cronología"
+  },
+  "ver_titel": {
+   "de": "Was sich zuletzt getan hat",
+   "en": "What has happened recently",
+   "nl": "Wat er onlangs is gebeurd",
+   "fr": "Ce qui s’est passé récemment",
+   "es": "Qué ha pasado últimamente"
+  },
+  "monat_2026_11": {
+   "de": "November 2026",
+   "en": "November 2026",
+   "nl": "November 2026",
+   "fr": "Novembre 2026",
+   "es": "Noviembre de 2026"
+  },
+  "monat_2026_10": {
+   "de": "Oktober 2026",
+   "en": "October 2026",
+   "nl": "Oktober 2026",
+   "fr": "Octobre 2026",
+   "es": "Octubre de 2026"
+  },
+  "monat_2026_09": {
+   "de": "September 2026",
+   "en": "September 2026",
+   "nl": "September 2026",
+   "fr": "Septembre 2026",
+   "es": "Septiembre de 2026"
+  },
+  "ver_2026_11": {
+   "de": "Prüfung eines Verfahrens zur Mustersuche an simulierten und an veröffentlichten Messdaten. Neue Fassung der Platinen geliefert, Korrekturen laufen.",
+   "en": "Testing of a pattern-finding method on simulated and on published measurement data. New version of the circuit boards delivered, corrections under way.",
+   "nl": "Toetsing van een methode voor patroonherkenning aan gesimuleerde en aan gepubliceerde meetdata. Nieuwe versie van de printplaten geleverd, correcties lopen.",
+   "fr": "Évaluation d’une méthode de recherche de motifs sur des données simulées et sur des données de mesure publiées. Nouvelle version des circuits imprimés livrée, corrections en cours.",
+   "es": "Evaluación de un método de búsqueda de patrones con datos simulados y con datos de medición publicados. Entregada una nueva versión de las placas; correcciones en curso."
+  },
+  "ver_2026_10": {
+   "de": "Wissenschaftliche Themenräume eröffnet. Knotensoftware: Datenpakete bilden und signieren fertig, automatisch gegen die Plattform geprüft.",
+   "en": "Scientific topic rooms opened. Node software: building and signing data packets finished, automatically tested against the platform.",
+   "nl": "Wetenschappelijke themaruimtes geopend. Knooppuntsoftware: datapakketten samenstellen en ondertekenen klaar, automatisch getoetst tegen het platform.",
+   "fr": "Ouverture des espaces thématiques scientifiques. Logiciel des nœuds : constitution et signature des paquets de données terminées, testées automatiquement avec la plateforme.",
+   "es": "Abiertas las salas temáticas científicas. Software de los nodos: creación y firma de paquetes de datos terminadas y probadas automáticamente con la plataforma."
+  },
+  "ver_2026_09": {
+   "de": "Datenformat zwischen Messknoten und Plattform festgelegt. Datenlabor mit sechs simulierten Szenarien.",
+   "en": "Data format between measurement nodes and platform defined. Data lab with six simulated scenarios.",
+   "nl": "Dataformaat tussen meetknooppunten en platform vastgelegd. Datalab met zes gesimuleerde scenario’s.",
+   "fr": "Format de données entre nœuds de mesure et plateforme défini. Laboratoire de données avec six scénarios simulés.",
+   "es": "Definido el formato de datos entre los nodos de medición y la plataforma. Laboratorio de datos con seis escenarios simulados."
+  },
+  "weiter_frage": {
+   "de": "Du möchtest dabei sein?",
+   "en": "Would you like to be part of it?",
+   "nl": "Wil je erbij zijn?",
+   "fr": "Tu veux en faire partie ?",
+   "es": "¿Quieres formar parte?"
+  },
+  "zurueck": {
+   "de": "Zurück: Wie wir forschen",
+   "en": "Back: How we do research",
+   "nl": "Terug: Hoe we onderzoek doen",
+   "fr": "Retour : Notre façon de chercher",
+   "es": "Volver: Cómo investigamos"
+  },
+  "quellen_alle": {
+   "de": "Alle Quellen des Projekts:",
+   "en": "All of the project’s sources:",
+   "nl": "Alle bronnen van het project:",
+   "fr": "Toutes les sources du projet :",
+   "es": "Todas las fuentes del proyecto:"
+  },
+  "v_02": {
+   "de": "<a href=\"#ueberblick\">Sechs Bereiche des Projektstands</a>",
+   "en": "<a href=\"#ueberblick\">Six areas of the project</a>",
+   "nl": "<a href=\"#ueberblick\">Zes onderdelen van het project</a>",
+   "fr": "<a href=\"#ueberblick\">Six domaines du projet</a>",
+   "es": "<a href=\"#ueberblick\">Seis áreas del proyecto</a>"
+  },
+  "v_03": {
+   "de": "<a href=\"#konzepte\">Was ausgearbeitet ist</a>",
+   "en": "<a href=\"#konzepte\">What has been worked out</a>",
+   "nl": "<a href=\"#konzepte\">Wat is uitgewerkt</a>",
+   "fr": "<a href=\"#konzepte\">Ce qui est élaboré</a>",
+   "es": "<a href=\"#konzepte\">Qué está elaborado</a>"
+  },
+  "v_04": {
+   "de": "<a href=\"#infrastruktur\">Was in Betrieb ist</a>",
+   "en": "<a href=\"#infrastruktur\">What is running</a>",
+   "nl": "<a href=\"#infrastruktur\">Wat in gebruik is</a>",
+   "fr": "<a href=\"#infrastruktur\">Ce qui est en service</a>",
+   "es": "<a href=\"#infrastruktur\">Qué está en funcionamiento</a>"
+  },
+  "v_05": {
+   "de": "<a href=\"#auswertung\">Methodische Vorarbeiten</a>",
+   "en": "<a href=\"#auswertung\">Methodological groundwork</a>",
+   "nl": "<a href=\"#auswertung\">Methodologisch voorwerk</a>",
+   "fr": "<a href=\"#auswertung\">Travaux méthodologiques préparatoires</a>",
+   "es": "<a href=\"#auswertung\">Trabajo metodológico previo</a>"
+  },
+  "v_06": {
+   "de": "<a href=\"#messtechnik\">Was in Vorbereitung ist</a>",
+   "en": "<a href=\"#messtechnik\">What is in preparation</a>",
+   "nl": "<a href=\"#messtechnik\">Wat in voorbereiding is</a>",
+   "fr": "<a href=\"#messtechnik\">Ce qui est en préparation</a>",
+   "es": "<a href=\"#messtechnik\">Qué está en preparación</a>"
+  },
+  "v_07": {
+   "de": "<a href=\"#offen\">Was noch nicht gelöst ist</a>",
+   "en": "<a href=\"#offen\">What has not yet been solved</a>",
+   "nl": "<a href=\"#offen\">Wat nog niet is opgelost</a>",
+   "fr": "<a href=\"#offen\">Ce qui n’est pas encore résolu</a>",
+   "es": "<a href=\"#offen\">Qué no está resuelto todavía</a>"
+  },
+  "v_08": {
+   "de": "<a href=\"#ausblick\">Was als Nächstes kommt</a>",
+   "en": "<a href=\"#ausblick\">What comes next</a>",
+   "nl": "<a href=\"#ausblick\">Wat er nu komt</a>",
+   "fr": "<a href=\"#ausblick\">Les prochaines étapes</a>",
+   "es": "<a href=\"#ausblick\">Qué viene después</a>"
+  },
+  "v_09": {
+   "de": "<a href=\"#messstandorte\">Interesse an Messstandorten</a>",
+   "en": "<a href=\"#messstandorte\">Interest in measurement sites</a>",
+   "nl": "<a href=\"#messstandorte\">Belangstelling voor meetlocaties</a>",
+   "fr": "<a href=\"#messstandorte\">Intérêt pour des sites de mesure</a>",
+   "es": "<a href=\"#messstandorte\">Interés en puntos de medición</a>"
+  },
+  "v_10": {
+   "de": "<a href=\"#verlauf\">Was sich zuletzt getan hat</a>",
+   "en": "<a href=\"#verlauf\">What has happened recently</a>",
+   "nl": "<a href=\"#verlauf\">Wat er onlangs is gebeurd</a>",
+   "fr": "<a href=\"#verlauf\">Ce qui s’est passé récemment</a>",
+   "es": "<a href=\"#verlauf\">Qué ha pasado últimamente</a>"
+  },
+  "v_11": {
+   "de": "<a href=\"#quellen\">Quellen</a>",
+   "en": "<a href=\"#quellen\">Sources</a>",
+   "nl": "<a href=\"#quellen\">Bronnen</a>",
+   "fr": "<a href=\"#quellen\">Sources</a>",
+   "es": "<a href=\"#quellen\">Fuentes</a>"
+  },
+  "v_12": {
+   "de": "<a href=\"/biocomm/datenlabor\">Wie die Datenverarbeitung mit simulierten Daten aussieht: Datenlabor</a>",
+   "en": "<a href=\"/biocomm/datenlabor\">What data processing looks like with simulated data: data lab</a>",
+   "nl": "<a href=\"/biocomm/datenlabor\">Hoe de dataverwerking met gesimuleerde data eruitziet: datalab</a>",
+   "fr": "<a href=\"/biocomm/datenlabor\">À quoi ressemble le traitement des données avec des données simulées : laboratoire de données</a>",
+   "es": "<a href=\"/biocomm/datenlabor\">Cómo es el procesamiento de datos con datos simulados: laboratorio de datos</a>"
+  },
+  "v_13": {
+   "de": "Die Fragen, denen wir nachgehen wollen, und die Grundsätze, nach denen wir dabei vorgehen, haben wir auf den Seiten <a href=\"/was-wir-herausfinden\">„Was wir herausfinden möchten“</a> und <a href=\"/wie-wir-forschen\">„Wie wir forschen“</a> beschrieben.",
+   "en": "The questions we want to pursue, and the principles we follow in doing so, are described on the pages <a href=\"/was-wir-herausfinden\">“What we want to find out”</a> and <a href=\"/wie-wir-forschen\">“How we do research”</a>.",
+   "nl": "De vragen die we willen onderzoeken en de uitgangspunten die we daarbij hanteren, hebben we beschreven op de pagina’s <a href=\"/was-wir-herausfinden\">‘Wat we willen ontdekken’</a> en <a href=\"/wie-wir-forschen\">‘Hoe we onderzoek doen’</a>.",
+   "fr": "Les questions que nous voulons explorer et les principes qui guident notre démarche sont décrits dans les pages <a href=\"/was-wir-herausfinden\">« Ce que nous voulons découvrir »</a> et <a href=\"/wie-wir-forschen\">« Notre façon de chercher »</a>.",
+   "es": "Las preguntas que queremos investigar y los principios con los que procedemos están descritos en las páginas <a href=\"/was-wir-herausfinden\">«Lo que queremos averiguar»</a> y <a href=\"/wie-wir-forschen\">«Cómo investigamos»</a>."
+  },
+  "v_14": {
+   "de": "Seit September 2026 zeigt das <a href=\"/biocomm/datenlabor\">Datenlabor</a> sechs simulierte Messszenarien, berechnet in unserer Datenplattform. Wie viele Werte dafür gespeichert sind, zeigt das Datenlabor direkt aus der Plattform an. Alle Daten dort sind als Simulation gekennzeichnet und keine Messwerte.",
+   "en": "Since September 2026 the <a href=\"/biocomm/datenlabor\">data lab</a> has shown six simulated measurement scenarios, computed in our data platform. The data lab displays how many values are stored for them directly from the platform. All data there are labelled as simulation and are not measured values.",
+   "nl": "Sinds september 2026 toont het <a href=\"/biocomm/datenlabor\">datalab</a> zes gesimuleerde meetscenario’s, berekend in ons dataplatform. Hoeveel waarden daarvoor zijn opgeslagen, toont het datalab rechtstreeks vanuit het platform. Alle data daar zijn gemarkeerd als simulatie en zijn geen meetwaarden.",
+   "fr": "Depuis septembre 2026, le <a href=\"/biocomm/datenlabor\">laboratoire de données</a> présente six scénarios de mesure simulés, calculés dans notre plateforme. Le nombre de valeurs enregistrées pour ces scénarios y est affiché directement depuis la plateforme. Toutes les données qui s’y trouvent sont signalées comme simulation et ne sont pas des valeurs mesurées.",
+   "es": "Desde septiembre de 2026, el <a href=\"/biocomm/datenlabor\">laboratorio de datos</a> muestra seis escenarios de medición simulados, calculados en nuestra plataforma. Cuántos valores hay almacenados para ellos lo muestra el laboratorio directamente desde la plataforma. Todos los datos que allí aparecen están marcados como simulación y no son valores medidos."
+  },
+  "v_16": {
+   "de": "<a href=\"/mitmachen#messstation\">Mitmachen</a>",
+   "en": "<a href=\"/mitmachen#messstation\">Get involved</a>",
+   "nl": "<a href=\"/mitmachen#messstation\">Doe mee</a>",
+   "fr": "<a href=\"/mitmachen#messstation\">Participer</a>",
+   "es": "<a href=\"/mitmachen#messstation\">Participa</a>"
+  },
+  "v_18": {
+   "de": "<a href=\"/wie-wir-forschen\">Zurück: Wie wir forschen</a> &nbsp;·&nbsp; <a href=\"/biocomm/datenlabor\">Datenlabor</a> &nbsp;·&nbsp; <a href=\"#quellen\">Quellen</a> &nbsp;·&nbsp; <a href=\"#titel\">Zum Seitenanfang</a>",
+   "en": "<a href=\"/wie-wir-forschen\">Back: How we do research</a> &nbsp;·&nbsp; <a href=\"/biocomm/datenlabor\">Data lab</a> &nbsp;·&nbsp; <a href=\"#quellen\">Sources</a> &nbsp;·&nbsp; <a href=\"#titel\">Back to top</a>",
+   "nl": "<a href=\"/wie-wir-forschen\">Terug: Hoe we onderzoek doen</a> &nbsp;·&nbsp; <a href=\"/biocomm/datenlabor\">Datalab</a> &nbsp;·&nbsp; <a href=\"#quellen\">Bronnen</a> &nbsp;·&nbsp; <a href=\"#titel\">Naar boven</a>",
+   "fr": "<a href=\"/wie-wir-forschen\">Retour : Notre façon de chercher</a> &nbsp;·&nbsp; <a href=\"/biocomm/datenlabor\">Laboratoire de données</a> &nbsp;·&nbsp; <a href=\"#quellen\">Sources</a> &nbsp;·&nbsp; <a href=\"#titel\">Haut de page</a>",
+   "es": "<a href=\"/wie-wir-forschen\">Volver: Cómo investigamos</a> &nbsp;·&nbsp; <a href=\"/biocomm/datenlabor\">Laboratorio de datos</a> &nbsp;·&nbsp; <a href=\"#quellen\">Fuentes</a> &nbsp;·&nbsp; <a href=\"#titel\">Volver arriba</a>"
+  },
+  "v_19": {
+   "de": "Nachweise",
+   "en": "References",
+   "nl": "Verantwoording",
+   "fr": "Références",
+   "es": "Referencias"
+  },
+  "v_20": {
+   "de": "Quellen",
+   "en": "Sources",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "v_21": {
+   "de": "Die Nummern entsprechen der Reihenfolge, in der die Arbeiten im Text zuerst genannt werden. Mit ↩ geht es zurück zur Textstelle. <i>Stand: {datum}</i>",
+   "en": "The numbers follow the order in which the works are first mentioned in the text. ↩ takes you back to the passage. <i>As of: {datum}</i>",
+   "nl": "De nummers volgen de volgorde waarin de publicaties voor het eerst in de tekst worden genoemd. Met ↩ ga je terug naar de tekstplek. <i>Stand: {datum}</i>",
+   "fr": "Les numéros suivent l’ordre dans lequel les travaux sont cités pour la première fois dans le texte. ↩ ramène au passage concerné. <i>État : {datum}</i>",
+   "es": "Los números siguen el orden en que los trabajos se citan por primera vez en el texto. Con ↩ vuelves al pasaje. <i>Actualizado: {datum}</i>"
+  }
+ }
+}

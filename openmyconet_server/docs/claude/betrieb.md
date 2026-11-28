@@ -65,7 +65,9 @@ offene Konflikte, letzte Anlieferung/Verdichtung, Knoten/Bridges/Läufe/Schlüss
 `deploy/deploy-exclude.txt` schützt vor `--delete`: `instance/`, `.env*`, `venv/`,
 `app/static/uploads/`, `*.log`, sowie **serververwaltete Grossmedien, die bewusst
 nicht im Git liegen** (~92 MB): `app/static/*.mp3` (Player-Tracks),
-`app/static/*.pdf` (Broschüren), `biocomm-bridge/komplett.png` (nur /preview/leihgeraete).
+`app/static/*.pdf` (Broschüren; ebenso der Projektsteckbrief `OpenMycoNet_Projektsteckbrief_DE.pdf`/`_EN.pdf`
+– die Links auf „Über OpenMycoNet“ erscheinen erst, wenn beide Dateien auf dem Server liegen, `omn/site_live.py`
+`STECKBRIEF_PDF`), `biocomm-bridge/komplett.png` (früher /preview/leihgeraete, seit 28.11.2026 ungenutzt).
 Diese Datei **muss LF-Zeilenenden haben** (.gitattributes erzwingt das; release.sh
 strippt zusätzlich `\r` und bricht ab, wenn `/instance/` nicht geschützt ist).
 
@@ -121,7 +123,20 @@ Staging hat **keine** Grossmedien (mp3/pdf, per deploy-exclude ausgeschlossen).
 steht so in der Datenschutzerklärung — bei Änderung dort nachziehen). CLI `flask
 aufbewahrung-bereinigen`, täglich per Cron `deploy/aufbewahrung.sh` (03:40 Prod, 03:45
 Staging, eingetragen von `install_backup_cron.sh`, Log `aufbewahrung.log`). nginx-Logs:
-14 Tage per logrotate (Server-Standard). Tests `tests/test_aufbewahrung.py`. Chat-Fenster (`biocomm-chat.js`) zeigt seit 28.09.2026 einen Datenschutzhinweis (Anthropic/USA, keine persönlichen Daten); Risikoabwägung (TIA) im Kontrollzentrum `03_Website_Backend/TIA_Anthropic_Chatbot.md`. **Service Worker:** Assets ohne `?v=` (z. B. `/biocomm-chat.css`, `/i18n/<lang>.json`) sind cache-first -> bei Änderung `CACHE` in `sw.js` hochzählen.
+14 Tage per logrotate (Server-Standard). Abgelehnte und unbezahlt verfallene Sporist-Anfragen (Status `rejected`/`verfallen`, ohne Zahlung/Rechnung) **6 Monate nach Ablehnung bzw. Verfall** samt Logo (Robby, 27.11.2026). Tests `tests/test_aufbewahrung.py`. Chat-Fenster (`biocomm-chat.js`) zeigt seit 28.09.2026 einen Datenschutzhinweis (Anthropic/USA, keine persönlichen Daten); Risikoabwägung (TIA) im Kontrollzentrum `03_Website_Backend/TIA_Anthropic_Chatbot.md`. **Service Worker:** Assets ohne `?v=` (z. B. `/biocomm-chat.css`, `/i18n/<lang>.json`) sind cache-first -> bei Änderung `CACHE` in `sw.js` hochzählen.
+
+## Sporist-Ablauf (seit 27.11.2026, Robby)
+`omn/sporist.py`, Routen in `omn/foerderer.py`, Admin `/admin/foerderer`. Anfrage ohne Zahlung
+(`eingereicht`) → Admin „Annehmen“ (Mail mit Link `/foerderer/zahlung/<zahlung_schluessel>`) → PayPal-IPN
+(verbucht automatisch) oder Admin „Überweisung eingegangen“ → `active`, 12 Monate ab Veröffentlichung bzw.
+nahtlos ab dem bisherigen Ende, Rechnung je Jahresbeitrag in Tabelle `sporist_zahlung` (timestamptz).
+Täglich `flask sporist-laufzeit` (hängt in `deploy/aufbewahrung.sh` hinter `aufbewahrung-bereinigen`):
+Erinnerung 30 Tage vor Ablauf (einmal, Link zum Verlängern), danach `abgelaufen` (Sporist-Markierung weg,
+wenn kein anderer aktiver Eintrag), unbezahlte Annahmen nach 30 Tagen `verfallen`. **Bankverbindung** für die
+Zahlungsseite in der `.env` (`BANK_INHABER`, `BANK_IBAN`, optional `BANK_BIC`, `BANK_NAME`) – trägt Robby
+selbst ein; ohne IBAN/Inhaber zeigt die Seite nur PayPal. Alt-Zustände `pending`/`zahlung_eingegangen`
+(Anträge vor dem 27.11.) laufen über den alten Weg weiter. Kooperationen (Hyphists): `oeffentlich_nennen`
+(Häkchen im Formular, Bestand = ja), nur dann in der öffentlichen Liste. Tests `tests/test_sporist.py`.
 
 ## Fehler-Monitoring
 `omn/errors.py` (`init_errors(app)`): unbehandelte Exceptions → rotierende Logdatei

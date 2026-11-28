@@ -4,7 +4,7 @@ import pytest
 
 from omn.i18n import TRANSLATIONS
 from omn.llms import ECKDATEN, GRUPPEN_SEITE, NICHT_IM_VOLLTEXT, SEITEN, SEITEN_GRUPPEN, WEBSITE, _url
-from omn.wissensbasis import GROUPS, abschnitte, clean
+from omn.wissensbasis import GROUPS, aktuelle_abschnitte, clean
 
 URLS = ['/llms.txt', '/llms-full.txt', '/llms-full-en.txt']
 
@@ -22,18 +22,21 @@ def test_antwort_und_header(client, url):
 def test_llms_txt_inhalt(client):
     text = client.get('/llms.txt').get_data(as_text=True)
     assert text.startswith('# OpenMycoNet\n')
-    # Einordnung kommt aus den Website-Texten, nicht aus einer Kopie
-    assert clean(TRANSLATIONS['de']['bdl_interp_p']) in text
-    assert clean(TRANSLATIONS['en']['bdl_interp_p']) in text
+    # Einordnung + Eckdaten kommen aus den freigegebenen Seitentexten (seit Etappe 6, 28.11.2026), nicht aus einer Kopie
+    from omn.projektstand import projektstand
+    from omn.seitentexte import Seitentexte
+    for lang in ('de', 'en'):
+        assert clean(Seitentexte('biocomm', lang)('bdl2_wichtig_2')) in text
+        for _, datei, keys in ECKDATEN:
+            for key in keys:
+                assert clean(Seitentexte(datei, lang)(key)) in text
+        for b in projektstand(lang)['bereiche']:
+            assert clean(b['kurz']) in text
     for pfad, _, _ in SEITEN:
         assert f'({_url(pfad, "de")})' in text
         assert f'({_url(pfad, "en")})' in text
     for gruppe, _ in SEITEN_GRUPPEN:
         assert f"## {gruppe['de']}\n" in text and f"### {gruppe['en']}\n" in text
-    # Eckdaten kommen aus den Website-Texten
-    for _, key in ECKDATEN:
-        assert clean(TRANSLATIONS['de'][key]) in text
-        assert clean(TRANSLATIONS['en'][key]) in text
     assert f'{WEBSITE}/llms-full.txt' in text and f'{WEBSITE}/llms-full-en.txt' in text
     assert '<' not in text.replace('<https', '')  # kein HTML durchgerutscht
 
@@ -41,21 +44,26 @@ def test_llms_txt_inhalt(client):
 @pytest.mark.parametrize('lang, url', [('de', '/llms-full.txt'), ('en', '/llms-full-en.txt')])
 def test_volltext_enthaelt_alle_themen(client, lang, url):
     text = client.get(url).get_data(as_text=True)
-    for slug, titel, absaetze in abschnitte(TRANSLATIONS, lang):
+    for slug, titel, absaetze in aktuelle_abschnitte(TRANSLATIONS, lang):
         if slug in NICHT_IM_VOLLTEXT:
             assert f'## {titel}\n' not in text or slug != 'entwicklungsstand'
             continue
         assert f'## {titel}\n' in text
         for absatz in absaetze:
             assert absatz in text
-    # die FAQ der Datenlabor-Seite (fiel beim Chatbot frueher weg) ist vollstaendig drin
-    assert clean(TRANSLATIONS[lang]['bdl_faq_1_a']) in text
+    # die FAQ der Datenlabor-Seite (fiel beim Chatbot frueher weg) ist drin – seit Etappe 3 von der neuen Seite
+    from omn.seitentexte import Seitentexte
+    B = Seitentexte('biocomm', lang)
+    assert clean(B('bdl2_faq_1_q')) in text and clean(B('bdl2_faq_1_a1')) in text
+    # Kurzbeschreibung = freigegebene Fassung der neuen Startseite, nicht mehr die alte meta_desc_index
+    assert clean(Seitentexte('startseite', lang)('meta_beschreibung')) in text
 
 
 @pytest.mark.parametrize('lang', ['de', 'en'])
 def test_seiten_keys_existieren(lang):
     """Umbenannte/gestrichene Text-Keys fielen sonst still auf Deutsch oder None zurueck."""
-    keys = [k for _, titel, beschreibung in SEITEN for k in (titel, beschreibung)] + [k for _, k in ECKDATEN]
+    keys = [k for _, titel, beschreibung in SEITEN for k in (titel, beschreibung)
+            if not isinstance(k, tuple)]
     for key in keys:
         if isinstance(key, str):
             assert TRANSLATIONS[lang].get(key), f'{lang}: {key} fehlt'

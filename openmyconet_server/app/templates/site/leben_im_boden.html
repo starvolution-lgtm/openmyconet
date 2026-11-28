@@ -1,0 +1,236 @@
+{#- leben_im_boden.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/leben_im_boden.json. -#}
+{#- Unterseite „Leben im Boden“ – Gestaltungsentwurf 1 (24.11.2026). Texte: Textentwurf 2.
+    Gestaltungssprache: Kombi (Waldgrün/Papier). Vertiefende Wissensseite im Charakter
+    einer wissenschaftlichen Naturzeitschrift: Lesespalte mit Randnotizen (Quellen),
+    nummerierte Quellen am Ende, aufklappbare Bildangaben. -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('leben_im_boden') -%}
+{%- set lang = current_lang() -%}
+{%- macro q(n) -%}<sup class="q"><a href="#q{{ n }}" aria-label="{{ seitentexte('rahmen')('quelle') }} {{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a></sup>{%- endmacro -%}
+{%- macro qs() -%}<sup class="q">{% for n in varargs %}<a href="#q{{ n }}" aria-label="{{ seitentexte('rahmen')('quelle') }} {{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</sup>{%- endmacro -%}
+{%- macro rn() -%}{% for n in varargs %}{{ n }} · {{ quellen[n-1].kurz }}{% if quellen[n-1].vorschlag %} <span class="beleg-fehlt" title="Vorschlag, noch nicht im Quellenverzeichnis">Vorschlag</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}{%- endmacro -%}
+{% block title %}Leben im Boden – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <section class="u-hero" aria-labelledby="titel">
+    <img class="u-hero-bild" src="{{ asset('seiten/bilder/landschaft-1200.webp') }}" width="1200" height="900" alt="{{ T('v_50') }}" fetchpriority="high">
+  </section>
+  <p class="bildnachweis hero-nachweis">{{ T('bild_hero') }}</p>
+  <div class="u-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('lead1') }}</p>
+      <p>{{ T('lead2') }}</p>
+      <p class="u-einladung">{{ T('einladung') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_26')|safe }}</li>
+        <li>{{ T('v_27')|safe }}</li>
+        <li>{{ T('v_28')|safe }}</li>
+        <li>{{ T('v_29')|safe }}</li>
+        <li>{{ T('v_30')|safe }}</li>
+        <li>{{ T('v_31')|safe }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- 1 -->
+  <section class="kapitel u-kapitel" id="pilz">
+    <div class="u-raster u-raster-bild-rechts">
+      <div class="u-text">
+        <p class="marke">{{ T('pilz_marke') }}</p>
+        <h2>{{ T('pilz_titel') }}</h2>
+        <p class="initial">{{ T('v_32')|safe }}</p>
+        <p>{{ T('v_33')|safe }}</p>
+        <p>{{ T('pilz_3') }}</p>
+      </div>
+      <figure class="abbildung foto u-foto-hoch">
+        <img src="{{ asset('seiten/bilder/myzel_laub-900.webp') }}" width="900" height="675" alt="{{ T('v_51') }}" loading="lazy">
+        <p class="bildnachweis">{{ T('bild_hero') }}</p>
+        <figcaption>{{ T('bild_myzel') }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="kapitel u-kapitel" id="partnerschaft">
+    <div class="u-raster u-raster-bild-links">
+      <figure class="abbildung illustration u-schema-klein">
+        {% include 'site/_Illustration_Mykorrhiza_Schema_Unterseite.html' %}
+        <p class="bildnachweis">{{ T('nachweis_zeichnung') }}</p>
+        <figcaption>{{ T('v_34') }}</figcaption>
+      </figure>
+      <div class="u-text mit-rand">
+        <p class="marke">{{ T('partner_marke') }}</p>
+        <h2>{{ T('partner_titel') }}</h2>
+        <p>{{ T('partner_1') }}</p>
+        <p>{{ T('partner_2') }}</p>
+        <p>{{ T('partner_3') }}{{ qs(1, 2) }}</p>
+        <p class="rn-inline">{{ rn(1, 2) }}</p>
+        <p>{{ T('partner_4') }}{{ q(3) }}</p>
+        <p>{{ T('partner_5')|mitq(q(4)) }}</p>
+        <p class="rn-inline">{{ rn(3, 4) }}</p>
+      </div>
+    </div>
+
+    <h3 class="u-zwischen">{{ T('formen_titel') }}</h3>
+    <p class="u-zwischen-text">{{ T('formen_1') }}</p>
+    <figure class="abbildung illustration u-schema-breit">
+      {% include 'site/_schema_formen_snippet.html' %}
+      <p class="bildnachweis">{{ T('nachweis_zeichnung') }}</p>
+      <figcaption>{{ T('bild_schema') }}</figcaption>
+    </figure>
+
+    <div class="u-vergleich">
+      <div class="u-form">
+        <h4>{{ T('am_titel') }}</h4>
+        <p>{{ T('v_35')|safe }}</p>
+        <p>{{ T('am_2') }}</p>
+        <p>{{ T('am_3') }}</p>
+        <figure class="abbildung foto mikro">
+          <img src="{{ asset('seiten/bilder/am_rit-1200.webp') }}" width="1200" height="900" alt="{{ T('v_52') }}" loading="lazy">
+          <p class="bildnachweis">{{ T('v_36')|safe }}</p>
+          <figcaption>{{ T('bild_am') }}</figcaption>
+          <details class="bildangaben">
+            <summary>{{ T('v_37') }}</summary>
+            <p>{{ T('v_38')|safe }}</p>
+          </details>
+        </figure>
+      </div>
+      <div class="u-form">
+        <h4>{{ T('ekto_titel') }}</h4>
+        <p>{{ T('v_39')|safe }}</p>
+        <p>{{ T('v_40')|safe }}{{ q(5) }}</p>
+        <p>{{ T('ekto_3') }}</p>
+        <p class="rn-inline">{{ rn(5) }}</p>
+        <figure class="abbildung foto mikro">
+          <img src="{{ asset('seiten/bilder/ekto_selosse-1053.webp') }}" width="1053" height="800" alt="{{ T('v_53') }}" loading="lazy">
+          <p class="bildnachweis">{{ T('v_41')|safe }}</p>
+          <figcaption>{{ T('bild_ekto') }}</figcaption>
+          <details class="bildangaben">
+            <summary>{{ T('v_37') }}</summary>
+            <p>{{ T('v_42')|safe }}</p>
+          </details>
+        </figure>
+      </div>
+    </div>
+    <p class="u-zwischen-text leise">{{ T('formen_weitere') }}</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="kapitel u-kapitel" id="wirkung">
+    <div class="u-text mit-rand u-mitte">
+      <p class="marke">{{ T('wirkung_marke') }}</p>
+      <h2>{{ T('wirkung_titel') }}</h2>
+      <aside class="rn">{{ rn(6) }}</aside>
+      <p>{{ T('wirkung_1') }}{{ q(6) }}</p>
+      <aside class="rn">{{ rn(7) }}</aside>
+      <p>{{ T('wirkung_2') }}{{ q(7) }}</p>
+      <p>{{ T('wirkung_3') }}</p>
+      <aside class="rn">{{ rn(8) }}</aside>
+      <p>{{ T('wirkung_4') }}</p>
+      <p>{{ T('wirkung_5') }}{{ q(8) }}</p>
+      <p>{{ T('wirkung_6') }}</p>
+      <p>{{ T('wirkung_7') }}</p>
+      <aside class="rn">{{ rn(9) }}</aside>
+      <p>{{ T('wirkung_8') }}{{ q(9) }}</p>
+    </div>
+    <p class="kernsatz u-kernsatz">{{ T('wirkung_kern') }}</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="kapitel u-kapitel u-einschub" id="verbindungen">
+    <div class="u-einschub-innen">
+      <p class="marke">{{ T('mehr_marke') }}</p>
+      <h2>{{ T('mehr_titel') }}</h2>
+      <p>{{ T('mehr_1') }}</p>
+      <p>{{ T('mehr_2') }}</p>
+      <p class="verweis">{{ T('v_43')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="kapitel u-kapitel" id="mensch">
+    <div class="u-text u-mitte">
+      <p class="marke">{{ T('mensch_marke') }}</p>
+      <h2>{{ T('mensch_titel') }}</h2>
+      <p class="u-lead-klein">{{ T('mensch_lead') }}</p>
+    </div>
+    <div class="u-zweiseitig">
+      <div>
+        <p>{{ T('mensch_1') }}</p>
+        <p>{{ T('mensch_2') }}{{ q(10) }}</p>
+        <p>{{ T('mensch_3') }}{{ q(11) }}</p>
+        <p class="rn-inline">{{ rn(10, 11) }}</p>
+      </div>
+      <div>
+        <p>{{ T('mensch_4') }}</p>
+        <p>{{ T('mensch_5') }}{{ q(12) }}</p>
+        <p>{{ T('mensch_6') }}</p>
+        <p class="rn-inline">{{ rn(12) }}</p>
+      </div>
+    </div>
+    <div class="u-text u-mitte">
+      <p>{{ T('mensch_7') }}</p>
+      <p>{{ T('mensch_8') }}</p>
+      <p>{{ T('mensch_9') }}</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="kapitel u-kapitel" id="beobachten">
+    <div class="u-text mit-rand u-mitte">
+      <p class="marke">{{ T('beob_marke') }}</p>
+      <h2>{{ T('beob_titel') }}</h2>
+      <p>{{ T('beob_1') }}</p>
+      <p>{{ T('beob_2') }}</p>
+      <p>{{ T('beob_3') }}</p>
+      <p>{{ T('beob_4') }}</p>
+      <aside class="rn">{{ rn(13, 14, 15) }}</aside>
+      <p>{{ T('beob_5')|mitq(q(13), qs(14, 15)) }}</p>
+      <p>{{ T('beob_6') }}</p>
+    </div>
+    <p class="kernsatz u-kernsatz">{{ T('beob_kern') }}</p>
+  </section>
+
+  <!-- Quellen -->
+  <section class="kapitel u-quellen" id="quellen" aria-labelledby="quellen-titel">
+    <p class="marke">{{ T('v_44') }}</p>
+    <h2 id="quellen-titel">{{ T('quellen') }}</h2>
+    <ol class="quellenliste">
+      {% for e in quellen %}
+      <li id="q{{ loop.index }}">{{ e.autoren }} ({{ e.jahr }}): {{ e.titel }}. <i>{{ e.quelle }}</i>.{% if e.art %} <span class="ww-art">{{ e.art }}</span>{% endif %} {% if e.doi %}<a href="https://doi.org/{{ e.doi }}">{{ T('v_48') }}{{ e.doi }}</a>{% else %}<a href="{{ e.url }}">{{ e.url | replace('https://', '') }}</a>{% endif %}{% if e.vorschlag %} <span class="beleg-fehlt" title="{{ T('v_54') }}">{{ T('v_49') }}</span>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    <p class="leise">{{ T('v_45')|safe }}</p>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Weiter auf dem Erkenntnisweg (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter" id="weiter">
+  <section class="u-weiter">
+    <p class="marke">{{ T('v_46') }}</p>
+    <a class="u-weiter-link" href="/was-wir-wissen">
+      <span class="u-weiter-titel">{{ seitentexte('rahmen')('was_wir_wissen') }}</span>
+      <span class="u-weiter-text">{{ T('weiter_text') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_47')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

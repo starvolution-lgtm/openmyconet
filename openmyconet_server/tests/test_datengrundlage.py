@@ -22,7 +22,7 @@ BEISPIEL = {'schema': 'sandbox', 'szenarien': 6, 'reihen': 13, 'standorte': 4, '
 
 
 @pytest.mark.parametrize('lang,roh,klein', [
-    ('de', '51,1 Mio.', '682.990'),
+    ('de', '51,1 Millionen', '682.990'),
     ('en', '51.1 million', '682,990'),
     ('nl', '51,1 miljoen', '682.990'),
     ('fr', '51,1 millions', '682 990'),
@@ -34,17 +34,18 @@ def test_kurzzahl_je_sprache(lang, roh, klein):
 
 
 def test_kurzzahl_rundung_und_einzahl():
-    assert dg.kurzzahl(1548640, 'de') == '1,55 Mio.'
+    assert dg.kurzzahl(1548640, 'de') == '1,55 Millionen'
+    assert dg.kurzzahl(1_000_000, 'de') == '1 Million'
     assert dg.kurzzahl(46217500, 'en') == '46.2 million'
     assert dg.kurzzahl(1_000_000, 'fr') == '1 million'
     assert dg.kurzzahl(1_000_000, 'es') == '1 millón'
-    assert dg.kurzzahl(123_456_789_012, 'de') == '123 Mrd.'
+    assert dg.kurzzahl(123_456_789_012, 'de') == '123 Milliarden'
     assert dg.kurzzahl(0, 'de') == '0'
     # fr: Einzahl unter 2; fr/es vor einem Hauptwort mit "de"
     assert dg.kurzzahl(1548640, 'fr') == '1,55 million'
     assert dg.kurzzahl(1548640, 'es') == '1,55 millones'
     assert dg.kurzzahl(51112262, 'es', vor_nomen=True) == '51,1 millones de'
-    assert dg.kurzzahl(51112262, 'de', vor_nomen=True) == '51,1 Mio.'
+    assert dg.kurzzahl(51112262, 'de', vor_nomen=True) == '51,1 Millionen'
     assert dg.kurzzahl(682990, 'fr', vor_nomen=True) == '682 990'
 
 
@@ -56,7 +57,7 @@ def test_rate_kommt_aus_den_daten():
 
 def test_platzhalter():
     w = dg.platzhalter(BEISPIEL, 'de')
-    assert w == {'roh': '51,1 Mio.', 'bio': '46,2 Mio.', 'verdichtet': '1,55 Mio.', 'rate': '250',
+    assert w == {'roh': '51,1 Millionen', 'bio': '46,2 Millionen', 'verdichtet': '1,55 Millionen', 'rate': '250',
                  'reihen': '13', 'standorte': '4', 'knoten': '13', 'szenarien': '6', 'jahr': '2025',
                  'roh_dauer': 'eine Stunde'}
     assert dg.platzhalter(dict(BEISPIEL, roh_stunden_je_jahreszeit=2), 'fr')['roh_dauer'] == '2 heures'.replace(' ', ' ')
@@ -99,33 +100,23 @@ def _datei_schreiben(app, daten):
 
 
 def test_kasten_aus_gespeicherter_datei(app):
+    """Neue Datenlabor-Seite (Website-Neuordnung, Etappe 3): Kasten „Datengrundlage“ in der Seitensprache."""
+    nb = "\u00a0"
     _datei_schreiben(app, BEISPIEL)
     c = app.test_client()
-    de = c.get('/biocomm/datenlabor').get_data(as_text=True)
-    assert 'Datengrundlage der Simulation' in de
-    assert '6 Szenarien · 13 Messreihen · 4 synthetische Standorte · Simulationsjahr 2025' in de
-    assert '51,1 Mio. simulierte Rohwerte, davon 46,2 Mio. bioelektrisch (250 Werte pro Sekunde' in de
-    assert '1,55 Mio. verdichtete Werte (Minuten- und Stundenwerte)' in de
-    assert 'Die Simulation basiert auf einem Rechenmodell' in de
-    assert 'für je eine Stunde pro Jahreszeit einzelne Rohwerte, 250 pro Sekunde' in de   # Rate + Dauer aus den Daten
-    # feste Texte bekommen Rate/Dauer ebenfalls, Einladung verweist auf den Kasten
-    assert '(in der Simulation 250 pro Sekunde, je Jahreszeit eine Stunde)' in de
-    assert 'Die Simulation erzeugt 250 Werte pro Sekunde' in de
-    assert 'exemplarisch vor (siehe „<a href="#datengrundlage" data-i18n="bdl_grundlage_h">Datengrundlage der Simulation</a>“)' in de
-    assert not re.search(r'>[^<]*\{(rate|roh_dauer|link|roh|bio|verdichtet)\}', _ohne_skripte(de))
+    de = c.get('/biocomm/datenlabor?lang=de').get_data(as_text=True)
+    assert '6 Szenarien · 13 Messreihen · 4 fiktive Standorte · Simulationsjahr 2025' in de
+    assert f'>51,1{nb}Millionen</span> simulierte Rohwerte' in de
+    assert f'Davon 46,2{nb}Millionen für die elektrische Spannung.' in de
+    assert f'>1,55{nb}Millionen</span> zusammengefasste Werte' in de
+    assert 'eine Woche in Minutenauflösung und eine Stunde mit simulierten Rohdaten' in de
+    assert 'in diesen Rohdatenabschnitten 250 Werte pro Sekunde' in de
+    assert not re.search(r'\{(rate|roh_dauer|roh|bio|verdichtet|szenarien|reihen|standorte|jahr)\}', _ohne_skripte(de))
     en = c.get('/biocomm/datenlabor?lang=en').get_data(as_text=True)
-    assert 'Data basis of the simulation' in en
-    assert '51.1 million simulated raw values, 46.2 million of them bioelectrical (250 values per second' in en
-    assert '1.55 million aggregated values' in en
-    # alle Sprachen fuer den Umschalter eingebettet, keine offenen Platzhalter im Kasten
-    block = re.search(r'<div class="grundlage-box".*?</div>', de, re.S).group(0)
-    assert '{' not in block
-    eingebettet = json.loads(re.search(r'id="bdl-grundlage">(.*?)</script>', de, re.S).group(1))
-    assert set(eingebettet) == {'de', 'en', 'nl', 'fr', 'es'}
-    assert eingebettet['fr']['roh'] == '51,1 millions de'          # "… de valeurs brutes"
-    assert eingebettet['fr']['verdichtet'] == '1,55 million de'    # fr: Mehrzahl erst ab 2
-    # nie vertretene Werte (die Aggregate stehen rechnerisch fuer ~100 Mrd. Einzelwerte)
-    assert 'Mrd.' not in block and 'Milliarden' not in de
+    assert f'51.1{nb}million' in en and f'1.55{nb}million' in en
+    fr = c.get('/biocomm/datenlabor?lang=fr').get_data(as_text=True)
+    assert f'51,1{nb}millions de' in fr      # "… de valeurs brutes"
+    assert 'Milliarde' not in de             # nie vertretene Werte (Aggregate stehen fuer ~100 Mrd. Einzelwerte)
 
 
 def test_kasten_keine_dbabfrage_pro_aufruf(app, monkeypatch):
@@ -133,31 +124,28 @@ def test_kasten_keine_dbabfrage_pro_aufruf(app, monkeypatch):
     monkeypatch.setattr(dg, 'zaehlen', lambda *a, **k: pytest.fail('keine Zaehlung pro Seitenaufruf'))
     c = app.test_client()
     for _ in range(2):
-        assert 'Datengrundlage der Simulation' in c.get('/biocomm/datenlabor').get_data(as_text=True)
+        assert 'Simulationsjahr 2025' in c.get('/biocomm/datenlabor?lang=de').get_data(as_text=True)
 
 
 def test_neue_datei_wird_gelesen(app):
     _datei_schreiben(app, BEISPIEL)
     c = app.test_client()
-    assert 'Simulationsjahr 2025' in c.get('/biocomm/datenlabor').get_data(as_text=True)
+    assert 'Simulationsjahr 2025' in c.get('/biocomm/datenlabor?lang=de').get_data(as_text=True)
     ziel = os.path.join(app.instance_path, 'datengrundlage_sandbox.json')
     _datei_schreiben(app, dict(BEISPIEL, raten_hz=[256.0]))
     st = os.stat(ziel)
     os.utime(ziel, (st.st_atime, st.st_mtime + 5))
-    html = c.get('/biocomm/datenlabor').get_data(as_text=True)
-    assert '(256 Werte pro Sekunde' in html and 'einzelne Rohwerte, 256 pro Sekunde' in html
-    assert '(in der Simulation 256 pro Sekunde' in html
+    html = c.get('/biocomm/datenlabor?lang=de').get_data(as_text=True)
+    assert 'in diesen Rohdatenabschnitten 256 Werte pro Sekunde' in html
 
 
 def test_ohne_daten_kein_kasten(app):
     c = app.test_client()
-    html = c.get('/biocomm/datenlabor').get_data(as_text=True)
-    assert 'class="grundlage-box"' not in html and '<span data-i18n-verweis' not in html
-    # ohne Zaehlung: Rate/Dauer der festen Texte aus der Generator-Konfiguration, keine Platzhalter
-    assert '(in der Simulation 250 pro Sekunde, je Jahreszeit eine Stunde)' in html
-    assert not re.search(r'>[^<]*\{(rate|roh_dauer|link)\}', _ohne_skripte(html))
+    html = c.get('/biocomm/datenlabor?lang=de').get_data(as_text=True)
+    assert 'Simulationsjahr' not in html
+    assert not re.search(r'>[^<]*\{(rate|roh_dauer|roh|bio)\}', _ohne_skripte(html))
     _datei_schreiben(app, dict(BEISPIEL, roh=0, bio=0, verdichtet=0))
-    assert 'class="grundlage-box"' not in c.get('/biocomm/datenlabor').get_data(as_text=True)
+    assert 'Simulationsjahr' not in c.get('/biocomm/datenlabor?lang=de').get_data(as_text=True)
 
 
 def test_dashboard_texte_je_sprache():

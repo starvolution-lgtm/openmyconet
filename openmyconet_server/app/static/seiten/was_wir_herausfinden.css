@@ -1,0 +1,132 @@
+/* „Was wir herausfinden möchten“ – Gestaltungsentwurf 1 (26.11.2026). Ergänzt startseite_neu.css, unterseite.css
+   und was_wir_wissen.css (gleiche Bausteine: Teilköpfe, Zwischenfläche, drei Spalten, Quellenliste).
+   Neu: schmaler Bildstreifen, Fragenblöcke F1–F7, Schema der Fragen, Ausblick. */
+
+/* ---------- Einstieg: schmaler Bildstreifen ---------- */
+.wh-streifen{position:relative;margin:0 auto;max-width:1280px;overflow:hidden;background:var(--wald)}
+.wh-streifen-bild{display:block;width:100%;height:clamp(150px,22vh,220px);object-fit:cover;object-position:50% 55%}
+.wh-streifen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,44,32,0) 55%,var(--wald) 100%),linear-gradient(90deg,var(--wald) 0,rgba(11,44,32,0) 6%,rgba(11,44,32,0) 94%,var(--wald) 100%);pointer-events:none}
+.wh-inhalt-f{font:500 .7rem/1 'JetBrains Mono',monospace;color:var(--akzent);margin-left:.3rem;white-space:nowrap}
+
+/* Teilköpfe: „Teil A – Beobachten und verstehen“ */
+.seite-herausfinden .ww-teil-name::before{content:"– "}
+
+/* ---------- Schema F1–F7 ---------- */
+.wh-schema{max-width:1000px;margin-left:auto!important;margin-right:auto!important}
+.wh-ill{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.zone .wh-ill a,.wh-ill a{text-decoration:none!important}
+.wh-ill .wh-ebene{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;fill:#6b6453}
+.wh-ill .wh-kachel rect{fill:#f8f3e6;stroke:#9a6a12;stroke-width:1.2;transition:fill .15s}
+.wh-ill .wh-kachel.grund rect{fill:#efe4c8;stroke-width:1.6}
+.wh-ill .wh-kachel.weiter rect{fill:transparent;stroke-dasharray:6 4}
+.wh-ill .wh-kachel:hover rect,.wh-ill .wh-kachel:focus rect{fill:#fbefd6}
+.wh-ill .wh-kennung{font:400 21px 'Playfair Display',Georgia,serif;fill:#9a6a12}
+.wh-ill .wh-kurz{font:italic 15px 'Playfair Display',Georgia,serif;fill:#1d2a22}
+.wh-ill .wh-kachel.lang .wh-kurz{font-size:13.5px}
+.wh-ill .wh-grund-text{font:italic 12px 'Lora',Georgia,serif;fill:#6b6453}
+
+/* ---------- Fragenblöcke ---------- */
+.wh-frage{max-width:var(--spalte);margin:0 auto;padding:2.4rem 0 1.6rem;scroll-margin-top:90px}
+.wh-frage+.wh-frage{border-top:1px solid var(--linie)}
+.wh-frage-kopf{position:relative;margin-bottom:1.2rem}
+.wh-kennung-gross{position:absolute;left:-6.2rem;top:-.35rem;margin:0;font:400 3.6rem/1 'Playfair Display',Georgia,serif;color:var(--akzent)}
+.wh-frage-kopf h2{margin:0 0 .5rem!important;font-size:clamp(1.6rem,2.6vw,2.15rem)!important;line-height:1.2!important}
+.wh-unterfrage{margin:0;font:italic 1.2rem/1.5 'Playfair Display',Georgia,serif;color:var(--leise)}
+.sr-nur{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wh-teil{margin:1.6rem 0 .5rem!important;font:500 .78rem/1.4 'JetBrains Mono',monospace!important;letter-spacing:.1em;text-transform:uppercase;color:var(--akzent)!important}
+/* Kleine Kennzeilen auf dieser Seite etwas weniger gesperrt (Lesbarkeit, Robby 26.11.) */
+.seite-herausfinden .ww-teil-name,.seite-herausfinden .wh-weiter-marke{letter-spacing:.12em}
+
+/* Schema auf dem Handy: gestapelte Liste statt Zeichnung */
+.wh-schema-schmal{display:none}
+.wh-s-ebene{margin:.9rem 0 .35rem;font:500 .74rem/1.3 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}
+.wh-s-reihe{display:flex;flex-wrap:wrap;gap:.45rem}
+.zone a.wh-s-kachel{flex:1 1 9rem;display:flex;align-items:baseline;gap:.55rem;padding:.55rem .7rem;border:1.2px solid var(--akzent);border-radius:3px;background:#f8f3e6;text-decoration:none!important;color:var(--stark)!important;font:italic 1rem/1.3 'Playfair Display',Georgia,serif}
+.wh-s-kachel b{font:400 1.15rem/1 'Playfair Display',Georgia,serif;font-style:normal;color:var(--akzent)}
+.zone a.wh-s-kachel.weiter{border-style:dashed;background:transparent}
+.zone a.wh-s-kachel.grund{margin-top:.6rem;background:#efe4c8;border-width:1.6px}
+.wh-s-grund{margin:.35rem 0 0;font:italic .9rem/1.4 'Lora',Georgia,serif;color:var(--leise)}
+.wh-antwort{margin:1.6rem 0 .4rem;padding:1.1rem 1.5rem .5rem;background:rgba(43,106,69,.07);border-left:3px solid #2b6a45}
+.wh-antwort .wh-teil{margin-top:0!important;color:#2b6a45!important}
+.wh-antwort p{font-size:1.04rem}
+.wh-erklaerung{font-size:.95rem!important;color:var(--leise);padding-left:.9rem;border-left:1px solid var(--linie)}
+.wh-zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin:.6rem 0 1.1rem}
+.wh-zwei>p{margin:0;border-top:2px solid #2b6a45;padding-top:.5rem;font-size:1rem!important;line-height:1.6}
+.wh-zwei b{font:italic 400 1.08rem 'Playfair Display',Georgia,serif;color:var(--stark)}
+
+/* F7: weiterführend, gestrichelt abgesetzt */
+.wh-weiterfuehrend{margin-top:1.6rem;padding:1.8rem 2rem 1.4rem;border:1.5px dashed var(--akzent)!important;border-radius:4px}
+.wh-weiterfuehrend .wh-kennung-gross{left:-8.2rem}
+.wh-weiter-marke{margin:0 0 .8rem;font:500 .72rem/1.4 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--akzent)}
+.wh-kernfrage{margin:1.2rem 0!important;font:italic 400 clamp(1.25rem,2vw,1.5rem)/1.35 'Playfair Display',Georgia,serif!important;color:var(--stark)}
+.wh-dank{margin:1.6rem 0 0!important;padding-top:.8rem;border-top:1px solid var(--linie);font:italic .98rem/1.6 'Lora',Georgia,serif!important;color:var(--leise)}
+
+/* ---------- Grundsätze ---------- */
+.wh-grundsaetze{margin-top:1.4rem!important}
+.wh-nach-grundsaetzen{margin-top:1.8rem}
+.wh-verweise{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font:500 .8rem/1.4 'JetBrains Mono',monospace;letter-spacing:.04em}
+.wh-verweise a::after{content:" →";color:var(--akzent)}
+
+/* ---------- Ausblick ---------- */
+.wh-ausblick{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;max-width:1000px;margin:1.6rem auto 1rem}
+.wh-ausblick>div{border-top:1px solid var(--linie);padding:1.1rem 0 .6rem}
+.wh-ausblick h3{margin:0 0 .5rem!important;font:italic 400 1.35rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.wh-ausblick p{font-size:1.02rem;line-height:1.66}
+.wh-ausblick .wh-unerwartet{grid-column:1 / -1;max-width:var(--spalte);justify-self:center;border-top:2px solid var(--akzent);text-align:left}
+
+/* Lange DOI-Links in der Quellenliste umbrechen (sonst ragt der Rücksprung auf dem Handy hinaus) */
+.seite-herausfinden .quellenliste li{overflow-wrap:anywhere}
+/* Mehrere Quellenziffern („3, 4“) nicht umbrechen */
+.seite-herausfinden sup.q{white-space:nowrap}
+
+/* ---------- Schmal ---------- */
+@media (max-width:1180px){
+  .wh-kennung-gross,.wh-weiterfuehrend .wh-kennung-gross{position:static;margin:0 0 .3rem;font-size:2.6rem}
+}
+@media (max-width:980px){
+  .wh-ausblick{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wh-ill{display:none}
+  .wh-schema-schmal{display:block}
+  .wh-schema{padding:.6rem 1rem 1rem!important}
+  .wh-teil{font-size:.8rem!important;letter-spacing:.05em}
+  .seite-herausfinden .marke,.seite-herausfinden .ww-teil-name,.seite-herausfinden .wh-weiter-marke{letter-spacing:.06em}
+  .wh-kennung-gross,.wh-weiterfuehrend .wh-kennung-gross{font-size:2.3rem}
+  .wh-antwort{padding:1rem 1rem .4rem}
+  .wh-weiterfuehrend{padding:1.2rem 1rem 1rem}
+  .wh-zwei{grid-template-columns:1fr;gap:1rem}
+}
+
+/* F7: A/B/C-Schema (Robby 28.11.2026) – konzeptionell, eigene Darstellung */
+.f7-schema{margin:1.4rem 0 1.4rem;padding:1rem 1.1rem .7rem;border:1.5px dashed var(--akzent);background:rgba(255,255,255,.35)}
+.f7s-marke{margin:0 0 .9rem!important;font:600 .68rem/1.4 'JetBrains Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase;color:var(--akzent)}
+.f7s-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1rem}
+.f7s-zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.4rem 1.2rem;align-items:center;padding-top:.9rem;border-top:1px solid var(--linie)}
+.f7s-zeile:first-child{border-top:0;padding-top:0}
+.f7s-kopf{display:flex;gap:.7rem;align-items:flex-start}
+.f7s-buchstabe{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1.5px solid #2b6a45;border-radius:50%;font:400 1.1rem/1 'Playfair Display',Georgia,serif;color:#2b6a45}
+.f7s-titel{margin:0 0 .2rem!important;font:italic 400 1.02rem/1.3 'Playfair Display',Georgia,serif;color:var(--stark)}
+.f7s-text{margin:0!important;font-size:.88rem!important;line-height:1.45!important;color:var(--leise)}
+.f7s-fluss{position:relative;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 1.3rem;align-items:stretch}
+.f7s-box{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.25rem;min-height:2.9rem;padding:.35rem .5rem;background:#fffdf8;border:1px solid var(--linie);border-top:2px solid #2b6a45;text-align:center}
+.f7s-box span{font:500 .7rem/1.2 'JetBrains Mono',monospace;color:var(--stark)}
+.f7s-box:not(:nth-child(3))::after{content:"";position:absolute;right:-1.15rem;top:50%;border:5px solid transparent;border-left:8px solid var(--akzent);border-right:0;transform:translateY(-50%)}
+.f7s-box:not(:nth-child(3))::before{content:"";position:absolute;right:-1.3rem;top:50%;width:.7rem;border-top:1.5px solid var(--akzent)}
+.f7s-puls{display:block;width:100%;height:1.1rem}
+.f7s-puls path{fill:none;stroke:#2b6a45;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.f7s-c .f7s-puls path{stroke:var(--leise);stroke-dasharray:3 2}
+.f7s-rueck{grid-column:1 / -1;position:relative;margin:.35rem 0 0!important;padding:.55rem .4rem .1rem;border:1.5px solid var(--akzent);border-top:0;border-radius:0 0 12px 12px;margin-left:15%!important;margin-right:15%!important;text-align:center}
+.f7s-rueck::before{content:"";position:absolute;left:-6px;top:-7px;border:5px solid transparent;border-bottom:8px solid var(--akzent);border-top:0}
+.f7s-rueck{font:500 .66rem/1.35 'JetBrains Mono',monospace!important}
+.f7s-rueck span{font:inherit;color:var(--akzent)}
+.f7s-ohne{border-style:dashed;border-color:var(--linie)}
+.f7s-ohne::before{display:none}
+.f7s-ohne span{color:var(--leise)}
+.f7s-hinweis{margin:1rem 0 .4rem!important;padding-top:.7rem;border-top:1px dashed var(--linie);font-size:.9rem!important;line-height:1.55!important}
+.f7-schema figcaption{font-size:.85rem;color:var(--leise)}
+@media (max-width:760px){
+  .f7s-zeile{grid-template-columns:1fr}
+  .f7s-fluss{gap:0 1.1rem}
+  .f7s-rueck{margin-left:8%!important;margin-right:8%!important}
+}

@@ -1,0 +1,1258 @@
+{
+ "_hinweis": "Seite „Was wir herausfinden möchten“: Textfassung Robby 26.11.2026 (freigegeben, mit Wald-Satz und Dank an Lucas Pawlik; Deutsch maßgeblich), übersetzt am 26.11.2026. Wortlaut von F1–F7, Kurzbezeichnungen und Bereichstitel NICHT hier, sondern zentral in openmyconet_server/omn/daten/forschungsfragen.json. Quellenziffern setzt die Vorlage (vorschau_server.QUELLEN_WWH); Absätze mit Quelle mitten im Absatz sind geteilt (…a/…b). Gemeinsame Begriffe wie auf „Was wir wissen“ (Natuuropname, schizophylle, preprint). Beim Einbau als wwh_<schluessel> in translations.json. F7: vier Präzisierungen und Danksagung von Lucas Pawlik übernommen (Zustimmung zur Nennung, Robby 28.11.2026); Schlüssel f7_o2, f7_o3, f7_a7, f7_a8 entfallen, neu f7_a1b, f7_a5b, f7_schluss. F7: A/B/C-Schema (f7s_*, Robby 28.11.2026).",
+ "texte": {
+  "titel": {
+   "de": "Was wir herausfinden möchten",
+   "en": "What we want to find out",
+   "nl": "Wat we willen ontdekken",
+   "fr": "Ce que nous voulons découvrir",
+   "es": "Lo que queremos averiguar"
+  },
+  "marke": {
+   "de": "Forschung · Erkenntnisweg, Schritt 3",
+   "en": "Research · Path of discovery, step 3",
+   "nl": "Onderzoek · Kennispad, stap 3",
+   "fr": "Recherche · Chemin de connaissance, étape 3",
+   "es": "Investigación · Camino del conocimiento, paso 3"
+  },
+  "lead1": {
+   "de": "Auf den vorhergehenden Seiten sind wir vielen offenen Fragen begegnet. Welche der gemessenen elektrischen Signale stammen tatsächlich vom Pilz? Wie verändert sich die elektrische Aktivität draußen im Boden, wo Wetter und Jahreszeiten wechseln? Und welche Bedeutung haben die Muster, die in manchen Aufzeichnungen zu erkennen sind?",
+   "en": "On the previous pages we encountered many open questions. Which of the measured electrical signals actually come from the fungus? How does electrical activity change outdoors in the soil, where weather and seasons change? And what is the significance of the patterns that can be seen in some recordings?",
+   "nl": "Op de vorige pagina’s zijn we veel open vragen tegengekomen. Welke van de gemeten elektrische signalen zijn werkelijk afkomstig van de schimmel? Hoe verandert de elektrische activiteit buiten in de bodem, waar weer en seizoenen wisselen? En welke betekenis hebben de patronen die in sommige registraties te zien zijn?",
+   "fr": "Au fil des pages précédentes, nous avons rencontré de nombreuses questions ouvertes. Lesquels des signaux électriques mesurés proviennent réellement du champignon ? Comment l’activité électrique évolue-t-elle dehors, dans le sol, où le temps et les saisons changent ? Et quelle signification ont les motifs que l’on distingue dans certains enregistrements ?",
+   "es": "En las páginas anteriores nos hemos encontrado con muchas preguntas abiertas. ¿Cuáles de las señales eléctricas medidas proceden realmente del hongo? ¿Cómo cambia la actividad eléctrica al aire libre, en el suelo, donde el tiempo y las estaciones varían? ¿Y qué significado tienen los patrones que se aprecian en algunos registros?"
+  },
+  "lead2": {
+   "de": "An diese Fragen knüpfen wir an. Wir wollen keine bestimmte Theorie bestätigen, sondern eine Grundlage schaffen, auf der sich Annahmen überprüfen und gegebenenfalls auch verwerfen lassen.",
+   "en": "This is where we pick up. We do not want to confirm any particular theory, but to create a basis on which assumptions can be tested and, where necessary, rejected.",
+   "nl": "Bij deze vragen sluiten wij aan. We willen geen bepaalde theorie bevestigen, maar een basis leggen waarop aannames kunnen worden getoetst en zo nodig ook verworpen.",
+   "fr": "C’est de ces questions que nous partons. Nous ne cherchons pas à confirmer une théorie particulière, mais à créer une base sur laquelle des hypothèses peuvent être vérifiées et, le cas échéant, rejetées.",
+   "es": "Partimos de estas preguntas. No queremos confirmar ninguna teoría concreta, sino crear una base sobre la que se puedan comprobar supuestos y, en su caso, también descartarlos."
+  },
+  "lead3": {
+   "de": "Auf dieser Seite stellen wir die Fragen vor, die unserer Forschung die Richtung geben, und beschreiben, woran wir mögliche Antworten erkennen würden.",
+   "en": "On this page we present the questions that give our research its direction, and describe how we would recognise possible answers.",
+   "nl": "Op deze pagina stellen we de vragen voor die ons onderzoek richting geven, en beschrijven we waaraan we mogelijke antwoorden zouden herkennen.",
+   "fr": "Sur cette page, nous présentons les questions qui orientent notre recherche et décrivons à quoi nous reconnaîtrions des réponses possibles.",
+   "es": "En esta página presentamos las preguntas que orientan nuestra investigación y describimos en qué reconoceríamos posibles respuestas."
+  },
+  "inhalt_marke": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "bild_alt": {
+   "de": "Verzweigte weiße Pilzfäden auf dunkler Walderde unter Laub",
+   "en": "Branching white fungal threads on dark forest soil beneath leaf litter",
+   "nl": "Vertakte witte schimmeldraden op donkere bosgrond onder bladstrooisel",
+   "fr": "Filaments fongiques blancs ramifiés sur une terre forestière sombre, sous la litière",
+   "es": "Filamentos fúngicos blancos ramificados sobre tierra de bosque oscura, bajo la hojarasca"
+  },
+  "bildnachweis": {
+   "de": "Naturaufnahme · Verzweigte weiße Pilzfäden (Myzel) auf Walderde unter Laub · Foto: FungiFriendly, CC BY-SA 4.0, Wikimedia Commons, Ausschnitt",
+   "en": "Nature photograph · Branching white fungal threads (mycelium) on forest soil beneath leaf litter · Photo: FungiFriendly, CC BY-SA 4.0, Wikimedia Commons, cropped",
+   "nl": "Natuuropname · Vertakte witte schimmeldraden (mycelium) op bosgrond onder bladstrooisel · Foto: FungiFriendly, CC BY-SA 4.0, Wikimedia Commons, uitsnede",
+   "fr": "Photographie nature · Filaments fongiques blancs ramifiés (mycélium) sur une terre forestière, sous la litière · Photo : FungiFriendly, CC BY-SA 4.0, Wikimedia Commons, recadré",
+   "es": "Fotografía de naturaleza · Filamentos fúngicos blancos ramificados (micelio) sobre tierra de bosque, bajo la hojarasca · Foto: FungiFriendly, CC BY-SA 4.0, Wikimedia Commons, recortado"
+  },
+  "warum_marke": {
+   "de": "Der Ausgangspunkt",
+   "en": "The starting point",
+   "nl": "Het uitgangspunt",
+   "fr": "Le point de départ",
+   "es": "El punto de partida"
+  },
+  "warum_h": {
+   "de": "Warum gerade elektrische Aktivität?",
+   "en": "Why electrical activity in particular?",
+   "nl": "Waarom juist elektrische activiteit?",
+   "fr": "Pourquoi précisément l’activité électrique ?",
+   "es": "¿Por qué precisamente la actividad eléctrica?"
+  },
+  "warum_p1": {
+   "de": "Viele Untersuchungsmethoden liefern uns Momentaufnahmen des Lebens im Boden. Eine Bodenprobe beispielsweise zeigt, welche Bedingungen zum Zeitpunkt ihrer Entnahme vorlagen. Was zwischen zwei Probenahmen geschieht, bleibt häufig verborgen.",
+   "en": "Many research methods give us snapshots of life in the soil. A soil sample, for example, shows the conditions at the time it was taken. What happens between two samplings often remains hidden.",
+   "nl": "Veel onderzoeksmethoden leveren ons momentopnamen van het leven in de bodem. Een bodemmonster laat bijvoorbeeld zien welke omstandigheden er op het moment van bemonstering heersten. Wat er tussen twee bemonsteringen gebeurt, blijft vaak verborgen.",
+   "fr": "De nombreuses méthodes d’étude nous livrent des instantanés de la vie du sol. Un échantillon de sol, par exemple, montre les conditions qui régnaient au moment de son prélèvement. Ce qui se passe entre deux prélèvements reste souvent caché.",
+   "es": "Muchos métodos de investigación nos ofrecen instantáneas de la vida en el suelo. Una muestra de suelo, por ejemplo, muestra las condiciones existentes en el momento de su toma. Lo que ocurre entre dos muestreos suele permanecer oculto."
+  },
+  "warum_p2": {
+   "de": "Elektrische Messungen könnten diese Untersuchungsmethoden ergänzen. Eine einmal eingerichtete Messstelle kann fortlaufend Daten erfassen, Tag und Nacht, über Wochen und Jahreszeiten, ohne dass dafür immer wieder Bodenproben entnommen werden müssen.",
+   "en": "Electrical measurements could complement these methods. Once set up, a measuring point can record data continuously, day and night, over weeks and seasons, without soil samples having to be taken again and again.",
+   "nl": "Elektrische metingen zouden deze onderzoeksmethoden kunnen aanvullen. Een eenmaal ingericht meetpunt kan doorlopend gegevens vastleggen, dag en nacht, gedurende weken en seizoenen, zonder dat daarvoor steeds opnieuw bodemmonsters hoeven te worden genomen.",
+   "fr": "Les mesures électriques pourraient compléter ces méthodes. Une fois installé, un point de mesure peut enregistrer des données en continu, jour et nuit, pendant des semaines et au fil des saisons, sans qu’il faille sans cesse prélever des échantillons de sol.",
+   "es": "Las mediciones eléctricas podrían complementar estos métodos. Un punto de medición, una vez instalado, puede registrar datos de forma continua, día y noche, durante semanas y estaciones, sin necesidad de tomar una y otra vez muestras de suelo."
+  },
+  "warum_p3": {
+   "de": "Vielleicht lässt sich auf diese Weise beobachten, wie sich die Aktivität eines Pilzgeflechts bei Trockenheit, Wärme oder anderen Umwelteinflüssen verändert.",
+   "en": "In this way it might be possible to observe how the activity of a fungal network changes with drought, warmth or other environmental influences.",
+   "nl": "Misschien is op deze manier waar te nemen hoe de activiteit van een schimmelnetwerk verandert bij droogte, warmte of andere omgevingsinvloeden.",
+   "fr": "Peut-être pourra-t-on ainsi observer comment l’activité d’un réseau fongique évolue sous l’effet de la sécheresse, de la chaleur ou d’autres influences de l’environnement.",
+   "es": "Quizá así se pueda observar cómo cambia la actividad de una red fúngica con la sequía, el calor u otras influencias ambientales."
+  },
+  "warum_p4": {
+   "de": "Ganz ohne Eingriff geht das allerdings nicht. Bereits das Einbringen von Elektroden verändert den Boden an der jeweiligen Messstelle. Auch die Elektroden selbst können das Messergebnis beeinflussen.",
+   "en": "This is not possible entirely without intervention, however. Simply inserting electrodes changes the soil at the measuring point. The electrodes themselves can also influence the measurement.",
+   "nl": "Helemaal zonder ingreep gaat dat echter niet. Alleen al het aanbrengen van elektroden verandert de bodem op het betreffende meetpunt. Ook de elektroden zelf kunnen het meetresultaat beïnvloeden.",
+   "fr": "Cela ne va toutefois pas sans intervention. La simple mise en place d’électrodes modifie déjà le sol à l’endroit de la mesure. Les électrodes elles-mêmes peuvent aussi influencer le résultat.",
+   "es": "Sin embargo, esto no es posible sin ninguna intervención. Ya la colocación de electrodos modifica el suelo en el punto de medición. Los propios electrodos también pueden influir en el resultado de la medición."
+  },
+  "warum_merksatz": {
+   "de": "Ob und in welchem Umfang sich mit solchen Messungen biologische Vorgänge erfassen und von anderen Einflüssen unterscheiden lassen, ist eine der grundlegenden Fragen unserer Forschung.",
+   "en": "Whether, and to what extent, such measurements can capture biological processes and distinguish them from other influences is one of the fundamental questions of our research.",
+   "nl": "Of en in welke mate zulke metingen biologische processen kunnen vastleggen en van andere invloeden kunnen onderscheiden, is een van de fundamentele vragen van ons onderzoek.",
+   "fr": "Savoir si, et dans quelle mesure, de telles mesures permettent de saisir des processus biologiques et de les distinguer d’autres influences est l’une des questions fondamentales de notre recherche.",
+   "es": "Si estas mediciones permiten registrar procesos biológicos y distinguirlos de otras influencias, y en qué medida, es una de las preguntas fundamentales de nuestra investigación."
+  },
+  "rahmen_marke": {
+   "de": "Der Forschungsrahmen",
+   "en": "The research framework",
+   "nl": "Het onderzoekskader",
+   "fr": "Le cadre de recherche",
+   "es": "El marco de investigación"
+  },
+  "rahmen_h": {
+   "de": "Sieben Fragen, zwei Zugänge",
+   "en": "Seven questions, two approaches",
+   "nl": "Zeven vragen, twee benaderingen",
+   "fr": "Sept questions, deux approches",
+   "es": "Siete preguntas, dos enfoques"
+  },
+  "rahmen_p1": {
+   "de": "Unsere Forschung orientiert sich an sieben Fragen.",
+   "en": "Our research is guided by seven questions.",
+   "nl": "Ons onderzoek richt zich op zeven vragen.",
+   "fr": "Notre recherche s’articule autour de sept questions.",
+   "es": "Nuestra investigación se orienta por siete preguntas."
+  },
+  "rahmen_p2": {
+   "de": "Die ersten vier betreffen das Beobachten: Wir erfassen die elektrische Aktivität ohne gezielte Stimulation und untersuchen mögliche Zusammenhänge mit den Bedingungen in ihrer Umgebung.",
+   "en": "The first four concern observation: we record electrical activity without targeted stimulation and investigate possible relationships with the conditions in its surroundings.",
+   "nl": "De eerste vier gaan over waarnemen: we registreren de elektrische activiteit zonder gerichte stimulatie en onderzoeken mogelijke verbanden met de omstandigheden in de omgeving.",
+   "fr": "Les quatre premières concernent l’observation : nous enregistrons l’activité électrique sans stimulation ciblée et étudions ses liens possibles avec les conditions de son environnement.",
+   "es": "Las cuatro primeras se refieren a la observación: registramos la actividad eléctrica sin estimulación dirigida y estudiamos sus posibles relaciones con las condiciones de su entorno."
+  },
+  "rahmen_p3": {
+   "de": "Die weiteren Fragen beschäftigen sich mit gezielten Reizen und den darauf folgenden Reaktionen. In einem späteren Schritt möchten wir auch untersuchen, was geschieht, wenn ein technisches System seine Reize an die gemessene Aktivität anpasst.",
+   "en": "The other questions deal with targeted stimuli and the responses that follow. At a later stage we also want to investigate what happens when a technical system adapts its stimuli to the measured activity.",
+   "nl": "De overige vragen gaan over gerichte prikkels en de reacties die daarop volgen. In een later stadium willen we ook onderzoeken wat er gebeurt wanneer een technisch systeem zijn prikkels aanpast aan de gemeten activiteit.",
+   "fr": "Les autres questions portent sur des stimuli ciblés et les réactions qui suivent. Dans un second temps, nous voulons aussi étudier ce qui se passe lorsqu’un système technique adapte ses stimuli à l’activité mesurée.",
+   "es": "Las demás preguntas tratan de estímulos dirigidos y de las reacciones que les siguen. En una fase posterior también queremos investigar qué ocurre cuando un sistema técnico adapta sus estímulos a la actividad medida."
+  },
+  "rahmen_p4": {
+   "de": "Diese sieben Fragen bilden unseren Forschungsrahmen. Sie sind keine fertigen Versuchsanleitungen. Bevor wir mit einer Untersuchung beginnen, legen wir fest, wie wir die jeweilige Frage prüfen, wie wir die Daten auswerten und welche Ergebnisse für oder gegen eine mögliche Erklärung sprechen würden.",
+   "en": "These seven questions form our research framework. They are not ready-made experimental protocols. Before we begin a study, we specify how we will test the question in hand, how we will analyse the data and which results would speak for or against a possible explanation.",
+   "nl": "Deze zeven vragen vormen ons onderzoekskader. Het zijn geen kant-en-klare proefvoorschriften. Voordat we met een onderzoek beginnen, leggen we vast hoe we de betreffende vraag toetsen, hoe we de gegevens analyseren en welke resultaten voor of tegen een mogelijke verklaring zouden pleiten.",
+   "fr": "Ces sept questions constituent notre cadre de recherche. Ce ne sont pas des protocoles expérimentaux tout prêts. Avant de commencer une étude, nous définissons comment nous examinerons la question concernée, comment nous analyserons les données et quels résultats parleraient en faveur ou en défaveur d’une explication possible.",
+   "es": "Estas siete preguntas forman nuestro marco de investigación. No son protocolos experimentales listos para usar. Antes de comenzar un estudio, establecemos cómo vamos a examinar la pregunta correspondiente, cómo analizaremos los datos y qué resultados hablarían a favor o en contra de una posible explicación."
+  },
+  "schema_titel": {
+   "de": "Schema der Forschungsfragen F1 bis F7",
+   "en": "Diagram of research questions F1 to F7",
+   "nl": "Schema van de onderzoeksvragen F1 tot en met F7",
+   "fr": "Schéma des questions de recherche F1 à F7",
+   "es": "Esquema de las preguntas de investigación F1 a F7"
+  },
+  "schema_beschreibung": {
+   "de": "F1, die Herkunft der Signale, bildet die Grundlage. Darauf bauen F2 bis F4 (Beobachten und verstehen) auf, darauf F5 und F6 (Reize und Reaktionen untersuchen). Ganz oben, gestrichelt, die weiterführende Frage F7. Das Schema zeigt den inhaltlichen Aufbau, keine zeitliche Abfolge.",
+   "en": "F1, the origin of the signals, forms the basis. F2 to F4 (observing and understanding) build on it, and F5 and F6 (studying stimuli and responses) build on those. At the very top, dashed, is the further question F7. The diagram shows how the content builds up, not a sequence in time.",
+   "nl": "F1, de herkomst van de signalen, vormt de basis. Daarop bouwen F2 tot en met F4 voort (waarnemen en begrijpen), en daarop F5 en F6 (prikkels en reacties onderzoeken). Helemaal bovenaan, gestippeld, de vervolgvraag F7. Het schema toont de inhoudelijke opbouw, geen volgorde in de tijd.",
+   "fr": "F1, l’origine des signaux, constitue le fondement. F2 à F4 (observer et comprendre) s’appuient sur elle, puis F5 et F6 (étudier les stimuli et les réactions). Tout en haut, en pointillés, la question complémentaire F7. Le schéma montre l’articulation du contenu, non un ordre chronologique.",
+   "es": "F1, el origen de las señales, constituye la base. Sobre ella se apoyan F2 a F4 (observar y comprender) y, sobre estas, F5 y F6 (investigar estímulos y reacciones). Arriba del todo, con línea discontinua, la pregunta complementaria F7. El esquema muestra la estructura del contenido, no un orden temporal."
+  },
+  "schema_ebene_weiter": {
+   "de": "Weiterführend",
+   "en": "Further question",
+   "nl": "Vervolgvraag",
+   "fr": "Question complémentaire",
+   "es": "Pregunta complementaria"
+  },
+  "schema_grund": {
+   "de": "Grundlage aller weiteren Fragen",
+   "en": "Basis for all further questions",
+   "nl": "Basis voor alle verdere vragen",
+   "fr": "Fondement de toutes les autres questions",
+   "es": "Base de todas las demás preguntas"
+  },
+  "schema_grund_schmal": {
+   "de": "F1 ist die Grundlage aller weiteren Fragen.",
+   "en": "F1 is the basis for all further questions.",
+   "nl": "F1 is de basis voor alle verdere vragen.",
+   "fr": "F1 est le fondement de toutes les autres questions.",
+   "es": "F1 es la base de todas las demás preguntas."
+  },
+  "schema_unterschrift": {
+   "de": "Wie die Forschungsfragen F1 bis F7 inhaltlich aufeinander aufbauen.",
+   "en": "How the research questions F1 to F7 build on one another in terms of content.",
+   "nl": "Hoe de onderzoeksvragen F1 tot en met F7 inhoudelijk op elkaar voortbouwen.",
+   "fr": "Comment les questions de recherche F1 à F7 s’appuient les unes sur les autres sur le plan du contenu.",
+   "es": "Cómo se apoyan unas en otras, en cuanto a contenido, las preguntas de investigación F1 a F7."
+  },
+  "nachweis_zeichnung": {
+   "de": "Eigene Zeichnung",
+   "en": "Our own drawing",
+   "nl": "Eigen tekening",
+   "fr": "Dessin original",
+   "es": "Dibujo propio"
+  },
+  "rahmen_p5": {
+   "de": "Das Schema zeigt keine zwingende zeitliche Abfolge. Manche Untersuchungen können parallel stattfinden, und neue Erkenntnisse können dazu führen, dass wir uns erneut mit einer früheren Frage beschäftigen.",
+   "en": "The diagram does not show a fixed sequence in time. Some studies can take place in parallel, and new findings may lead us to return to an earlier question.",
+   "nl": "Het schema toont geen vaste volgorde in de tijd. Sommige onderzoeken kunnen parallel plaatsvinden, en nieuwe inzichten kunnen ertoe leiden dat we ons opnieuw met een eerdere vraag bezighouden.",
+   "fr": "Le schéma n’impose aucun ordre chronologique. Certaines études peuvent se dérouler en parallèle, et de nouvelles connaissances peuvent nous amener à revenir sur une question antérieure.",
+   "es": "El esquema no muestra un orden temporal obligatorio. Algunos estudios pueden realizarse en paralelo, y los nuevos conocimientos pueden llevarnos a volver a ocuparnos de una pregunta anterior."
+  },
+  "rahmen_p6": {
+   "de": "Zu jeder Forschungsfrage erläutern wir, warum sie noch offen ist und welche Beobachtungen uns einer Antwort näherbringen könnten. Die konkreten Prüfkriterien beschreiben wir auf der methodischen Ebene.",
+   "en": "For each research question we explain why it is still open and which observations could bring us closer to an answer. The specific test criteria are described at the methodological level.",
+   "nl": "Bij elke onderzoeksvraag lichten we toe waarom ze nog open is en welke waarnemingen ons dichter bij een antwoord zouden kunnen brengen. De concrete toetsingscriteria beschrijven we op methodologisch niveau.",
+   "fr": "Pour chaque question de recherche, nous expliquons pourquoi elle reste ouverte et quelles observations pourraient nous rapprocher d’une réponse. Les critères d’examen concrets sont décrits au niveau méthodologique.",
+   "es": "Para cada pregunta de investigación explicamos por qué sigue abierta y qué observaciones podrían acercarnos a una respuesta. Los criterios de comprobación concretos los describimos en el nivel metodológico."
+  },
+  "teil_a": {
+   "de": "Teil A",
+   "en": "Part A",
+   "nl": "Deel A",
+   "fr": "Partie A",
+   "es": "Parte A"
+  },
+  "teil_b": {
+   "de": "Teil B",
+   "en": "Part B",
+   "nl": "Deel B",
+   "fr": "Partie B",
+   "es": "Parte B"
+  },
+  "h_offen": {
+   "de": "Warum die Frage offen ist",
+   "en": "Why the question is open",
+   "nl": "Waarom de vraag open is",
+   "fr": "Pourquoi la question reste ouverte",
+   "es": "Por qué la pregunta sigue abierta"
+  },
+  "h_antwort": {
+   "de": "Was uns einer Antwort näherbringen könnte",
+   "en": "What could bring us closer to an answer",
+   "nl": "Wat ons dichter bij een antwoord zou kunnen brengen",
+   "fr": "Ce qui pourrait nous rapprocher d’une réponse",
+   "es": "Qué podría acercarnos a una respuesta"
+  },
+  "f1_o1": {
+   "de": "Eine elektrische Messung im Boden kann nicht nur Vorgänge im Pilzgeflecht erfassen. Feuchtigkeit, Temperatur, chemische Vorgänge im Boden, die Elektroden selbst und elektrische Störungen aus der Umgebung können das Messergebnis ebenfalls beeinflussen.",
+   "en": "An electrical measurement in the soil may capture more than processes in the fungal network. Moisture, temperature, chemical processes in the soil, the electrodes themselves and electrical interference from the surroundings can also influence the measurement.",
+   "nl": "Een elektrische meting in de bodem kan niet alleen processen in het schimmelnetwerk vastleggen. Vocht, temperatuur, chemische processen in de bodem, de elektroden zelf en elektrische storingen uit de omgeving kunnen het meetresultaat eveneens beïnvloeden.",
+   "fr": "Une mesure électrique dans le sol ne saisit pas seulement des processus du réseau fongique. L’humidité, la température, des processus chimiques du sol, les électrodes elles-mêmes et des perturbations électriques de l’environnement peuvent également influencer le résultat.",
+   "es": "Una medición eléctrica en el suelo no solo puede registrar procesos de la red fúngica. La humedad, la temperatura, los procesos químicos del suelo, los propios electrodos y las interferencias eléctricas del entorno también pueden influir en el resultado."
+  },
+  "f1_o2": {
+   "de": "Im Labor gibt es inzwischen Messaufbauten, bei denen Kontrollmessungen ohne lebendes Myzel und Versuche mit Hemmstoffen dazu dienen, einen möglichen biologischen Ursprung der Signale zu untersuchen.",
+   "en": "In the laboratory there are now measurement set-ups in which control measurements without living mycelium and experiments with inhibitors are used to investigate a possible biological origin of the signals.",
+   "nl": "In het laboratorium bestaan inmiddels meetopstellingen waarbij controlemetingen zonder levend mycelium en proeven met remmers dienen om een mogelijke biologische oorsprong van de signalen te onderzoeken.",
+   "fr": "En laboratoire, il existe désormais des dispositifs de mesure dans lesquels des mesures témoins sans mycélium vivant et des essais avec des inhibiteurs servent à étudier une possible origine biologique des signaux.",
+   "es": "En el laboratorio existen ya montajes de medición en los que se utilizan mediciones de control sin micelio vivo y experimentos con inhibidores para investigar un posible origen biológico de las señales."
+  },
+  "f1_o3": {
+   "de": "Bei anderen Untersuchungen ist umstritten, welcher Anteil der gemessenen Spannungsschwankungen tatsächlich auf die Aktivität der Pilze zurückzuführen ist.",
+   "en": "In other studies it is disputed what proportion of the measured voltage fluctuations can actually be attributed to the activity of the fungi.",
+   "nl": "Bij andere onderzoeken staat ter discussie welk deel van de gemeten spanningsschommelingen werkelijk aan de activiteit van de schimmels is toe te schrijven.",
+   "fr": "Pour d’autres études, la part des fluctuations de tension mesurées réellement imputable à l’activité des champignons est controversée.",
+   "es": "En otros estudios se discute qué parte de las fluctuaciones de tensión medidas se debe realmente a la actividad de los hongos."
+  },
+  "f1_o4": {
+   "de": "Für Messungen im Boden unter natürlichen Bedingungen ist diese Frage noch weitgehend offen.",
+   "en": "For measurements in the soil under natural conditions, this question is still largely open.",
+   "nl": "Voor metingen in de bodem onder natuurlijke omstandigheden is deze vraag nog grotendeels open.",
+   "fr": "Pour des mesures dans le sol en conditions naturelles, cette question reste largement ouverte.",
+   "es": "Para mediciones en el suelo en condiciones naturales, esta pregunta sigue en gran parte abierta."
+  },
+  "f1_a1": {
+   "de": "Für einen biologischen Ursprung bestimmter Signale würde sprechen, wenn sie dort auftreten, wo lebendes Myzel wächst, in vergleichbaren Kontrollmessungen ohne lebendes Myzel jedoch nicht. Weitere Hinweise könnten sich ergeben, wenn sich die Signale bei einer gezielten Beeinflussung des Pilzwachstums verändern.",
+   "en": "It would speak for a biological origin of certain signals if they occur where living mycelium grows, but not in comparable control measurements without living mycelium. Further indications could arise if the signals change when fungal growth is deliberately influenced.",
+   "nl": "Voor een biologische oorsprong van bepaalde signalen zou pleiten als ze optreden waar levend mycelium groeit, maar niet in vergelijkbare controlemetingen zonder levend mycelium. Verdere aanwijzingen zouden kunnen ontstaan als de signalen veranderen wanneer de groei van de schimmel gericht wordt beïnvloed.",
+   "fr": "Une origine biologique de certains signaux serait plausible s’ils apparaissent là où pousse du mycélium vivant, mais pas dans des mesures témoins comparables sans mycélium vivant. D’autres indices pourraient apparaître si les signaux changent lorsque la croissance du champignon est influencée de manière ciblée.",
+   "es": "Hablaría a favor de un origen biológico de determinadas señales que aparecieran donde crece micelio vivo, pero no en mediciones de control comparables sin micelio vivo. Podrían surgir más indicios si las señales cambian al influir de forma dirigida en el crecimiento del hongo."
+  },
+  "f1_a2": {
+   "de": "Treten vergleichbare Signale auch in den Kontrollmessungen auf, müssen wir andere Ursachen in Betracht ziehen.",
+   "en": "If comparable signals also appear in the control measurements, we have to consider other causes.",
+   "nl": "Treden vergelijkbare signalen ook in de controlemetingen op, dan moeten we andere oorzaken in overweging nemen.",
+   "fr": "Si des signaux comparables apparaissent aussi dans les mesures témoins, nous devons envisager d’autres causes.",
+   "es": "Si en las mediciones de control aparecen también señales comparables, tenemos que considerar otras causas."
+  },
+  "f1_a3": {
+   "de": "Ein zusätzlicher biologischer Anteil ist damit allerdings nicht ausgeschlossen. Möglicherweise ist er zu schwach oder tritt zu selten auf, um ihn mit dem verwendeten Messverfahren zuverlässig zu erkennen.",
+   "en": "An additional biological component is not ruled out by this, however. It may be too weak or occur too rarely to be reliably detected with the measuring method used.",
+   "nl": "Een bijkomend biologisch aandeel is daarmee echter niet uitgesloten. Mogelijk is het te zwak of treedt het te zelden op om het met de gebruikte meetmethode betrouwbaar te herkennen.",
+   "fr": "Une part biologique supplémentaire n’est cependant pas exclue pour autant. Elle est peut-être trop faible ou trop rare pour être détectée de manière fiable avec la méthode de mesure utilisée.",
+   "es": "Sin embargo, esto no descarta una componente biológica adicional. Quizá sea demasiado débil o aparezca con demasiada poca frecuencia para detectarla de forma fiable con el método de medición utilizado."
+  },
+  "f1_a4": {
+   "de": "Auch das wäre eine wichtige Erkenntnis, denn sie würde uns zeigen, wo die Grenzen unserer Messungen liegen.",
+   "en": "That too would be an important finding, because it would show us where the limits of our measurements lie.",
+   "nl": "Ook dat zou een belangrijk inzicht zijn, want het zou ons laten zien waar de grenzen van onze metingen liggen.",
+   "fr": "Ce serait aussi un enseignement important, car il nous montrerait où se situent les limites de nos mesures.",
+   "es": "También eso sería un hallazgo importante, porque nos mostraría dónde están los límites de nuestras mediciones."
+  },
+  "f2_o1": {
+   "de": "Die bisher vorgestellten Freilanduntersuchungen erstreckten sich über wenige Tage. Gemessen wurde an Fruchtkörpern von Pilzen, nicht unmittelbar am Myzel im Boden.",
+   "en": "The field studies presented so far extended over a few days. Measurements were taken on fungal fruiting bodies, not directly on the mycelium in the soil.",
+   "nl": "De tot nu toe besproken veldonderzoeken besloegen enkele dagen. Er werd gemeten aan vruchtlichamen van schimmels, niet rechtstreeks aan het mycelium in de bodem.",
+   "fr": "Les études de terrain présentées jusqu’ici ont duré quelques jours. Les mesures portaient sur des fructifications de champignons, et non directement sur le mycélium dans le sol.",
+   "es": "Los estudios de campo presentados hasta ahora abarcaron pocos días. Se midió en cuerpos fructíferos de hongos, no directamente en el micelio del suelo."
+  },
+  "f2_o2": {
+   "de": "Bei einer dieser Untersuchungen wurden nach einem Regenereignis deutliche Spannungsänderungen beobachtet. Die Autoren weisen selbst darauf hin, dass Regentropfen auch die Messung unmittelbar beeinflussen können.",
+   "en": "In one of these studies, clear changes in voltage were observed after a rain event. The authors themselves point out that raindrops can also influence the measurement directly.",
+   "nl": "Bij een van deze onderzoeken werden na een regenbui duidelijke spanningsveranderingen waargenomen. De auteurs wijzen er zelf op dat regendruppels ook de meting rechtstreeks kunnen beïnvloeden.",
+   "fr": "Dans l’une de ces études, des variations de tension nettes ont été observées après un épisode de pluie. Les auteurs signalent eux-mêmes que les gouttes de pluie peuvent aussi influencer directement la mesure.",
+   "es": "En uno de estos estudios se observaron cambios de tensión claros tras un episodio de lluvia. Los propios autores señalan que las gotas de lluvia también pueden influir directamente en la medición."
+  },
+  "f2_o3": {
+   "de": "Wie sich die elektrische Aktivität von Pilzgeflechten im Boden über längere Zeiträume und bei wechselnden Umweltbedingungen verändert, ist bislang nur unzureichend untersucht.",
+   "en": "How the electrical activity of fungal networks in the soil changes over longer periods and under changing environmental conditions has so far been insufficiently studied.",
+   "nl": "Hoe de elektrische activiteit van schimmelnetwerken in de bodem over langere perioden en bij wisselende omgevingsomstandigheden verandert, is tot nu toe onvoldoende onderzocht.",
+   "fr": "La manière dont l’activité électrique des réseaux fongiques du sol évolue sur de longues périodes et dans des conditions environnementales changeantes reste à ce jour insuffisamment étudiée.",
+   "es": "Cómo cambia la actividad eléctrica de las redes fúngicas del suelo durante periodos más largos y con condiciones ambientales variables se ha estudiado hasta ahora de forma insuficiente."
+  },
+  "f2_a1": {
+   "de": "Neben der elektrischen Aktivität wollen wir auch verschiedene Umweltgrößen erfassen, darunter die Bodentemperatur und die Bodenfeuchtigkeit.",
+   "en": "Alongside electrical activity, we also want to record various environmental variables, including soil temperature and soil moisture.",
+   "nl": "Naast de elektrische activiteit willen we ook verschillende omgevingsgrootheden vastleggen, waaronder de bodemtemperatuur en het bodemvocht.",
+   "fr": "Outre l’activité électrique, nous voulons aussi enregistrer différentes grandeurs environnementales, dont la température et l’humidité du sol.",
+   "es": "Además de la actividad eléctrica, queremos registrar también diversas magnitudes ambientales, entre ellas la temperatura y la humedad del suelo."
+  },
+  "f2_a2": {
+   "de": "Für eine biologische Reaktion würde sprechen, wenn sich wiederkehrende Veränderungen beobachten lassen, die durch die untersuchten physikalischen und chemischen Einflüsse allein nicht ausreichend erklärt werden können und in vergleichbaren Kontrollmessungen ohne lebendes Myzel nicht auftreten.",
+   "en": "It would speak for a biological response if recurring changes can be observed that cannot be sufficiently explained by the physical and chemical influences studied alone and that do not occur in comparable control measurements without living mycelium.",
+   "nl": "Voor een biologische reactie zou pleiten als er terugkerende veranderingen waar te nemen zijn die niet voldoende door de onderzochte fysische en chemische invloeden alleen kunnen worden verklaard en die in vergelijkbare controlemetingen zonder levend mycelium niet optreden.",
+   "fr": "Une réaction biologique serait plausible si l’on observe des variations récurrentes que les seules influences physiques et chimiques étudiées n’expliquent pas suffisamment et qui n’apparaissent pas dans des mesures témoins comparables sans mycélium vivant.",
+   "es": "Hablaría a favor de una reacción biológica que se observaran cambios recurrentes que las influencias físicas y químicas estudiadas no puedan explicar suficientemente por sí solas y que no aparezcan en mediciones de control comparables sin micelio vivo."
+  },
+  "f2_a3": {
+   "de": "Stellt sich dagegen heraus, dass bestimmte Veränderungen überwiegend physikalische Ursachen haben, ist auch das eine wertvolle Erkenntnis.",
+   "en": "If, on the other hand, it turns out that certain changes have mainly physical causes, that too is a valuable finding.",
+   "nl": "Blijkt daarentegen dat bepaalde veranderingen overwegend fysische oorzaken hebben, dan is ook dat een waardevol inzicht.",
+   "fr": "S’il s’avère en revanche que certaines variations ont surtout des causes physiques, c’est aussi un enseignement précieux.",
+   "es": "Si, por el contrario, resulta que determinados cambios tienen causas predominantemente físicas, también eso es un hallazgo valioso."
+  },
+  "f2_a4": {
+   "de": "Wir könnten diese Einflüsse bei der weiteren Auswertung gezielter berücksichtigen und dadurch möglicherweise biologische Anteile besser erkennen.",
+   "en": "We could then take these influences into account more specifically in further analysis and so possibly recognise biological components better.",
+   "nl": "We zouden deze invloeden bij de verdere analyse gerichter kunnen meenemen en daardoor biologische aandelen mogelijk beter kunnen herkennen.",
+   "fr": "Nous pourrions alors en tenir compte de manière plus ciblée dans la suite de l’analyse et peut-être mieux reconnaître les parts biologiques.",
+   "es": "Podríamos tener en cuenta estas influencias de forma más precisa en el análisis posterior y, quizá, reconocer mejor las componentes biológicas."
+  },
+  "f3_o1a": {
+   "de": "In Laborversuchen wurden bei verschiedenen Pilzarten elektrische Spike-Muster aufgezeichnet und ausgewertet.",
+   "en": "In laboratory experiments, electrical spike patterns have been recorded and analysed in various fungal species.",
+   "nl": "In laboratoriumproeven zijn bij verschillende schimmelsoorten elektrische spikepatronen geregistreerd en geanalyseerd.",
+   "fr": "En laboratoire, des motifs de « spikes » électriques ont été enregistrés et analysés chez différentes espèces de champignons.",
+   "es": "En experimentos de laboratorio se han registrado y analizado patrones de «spikes» eléctricos en distintas especies de hongos."
+  },
+  "f3_o1b": {
+   "de": "Ob sich solche Beobachtungen unter anderen Bedingungen und durch unabhängige Untersuchungen bestätigen lassen, ist für viele Befunde noch nicht geklärt.",
+   "en": "Whether such observations can be confirmed under other conditions and by independent studies has not yet been clarified for many findings.",
+   "nl": "Of zulke waarnemingen onder andere omstandigheden en door onafhankelijk onderzoek kunnen worden bevestigd, is voor veel bevindingen nog niet opgehelderd.",
+   "fr": "Pour de nombreux résultats, on ne sait pas encore si ces observations peuvent être confirmées dans d’autres conditions et par des études indépendantes.",
+   "es": "Para muchos resultados aún no está claro si estas observaciones pueden confirmarse en otras condiciones y mediante estudios independientes."
+  },
+  "f3_o2": {
+   "de": "Eine Untersuchung zur elektrischen Signalübertragung in myzelhaltigen Verbundwerkstoffen verdeutlicht diese Schwierigkeit. Während sich die mittlere Signalstärke zwischen wiederholten Versuchen nicht reproduzieren ließ, erwies sich die Varianz zwischen den untersuchten Gruppen als sehr konsistent.",
+   "en": "A study of electrical signal transmission in mycelium-containing composite materials illustrates this difficulty. While the mean signal strength could not be reproduced between repeated experiments, the variance between the groups studied proved to be very consistent.",
+   "nl": "Een onderzoek naar elektrische signaaloverdracht in myceliumhoudende composietmaterialen maakt deze moeilijkheid duidelijk. Terwijl de gemiddelde signaalsterkte tussen herhaalde proeven niet reproduceerbaar was, bleek de variantie tussen de onderzochte groepen zeer consistent.",
+   "fr": "Une étude sur la transmission de signaux électriques dans des matériaux composites contenant du mycélium illustre cette difficulté. Si l’intensité moyenne du signal n’a pas pu être reproduite d’un essai à l’autre, la variance entre les groupes étudiés s’est révélée très constante.",
+   "es": "Un estudio sobre la transmisión de señales eléctricas en materiales compuestos con micelio ilustra esta dificultad. Mientras que la intensidad media de la señal no pudo reproducirse entre experimentos repetidos, la varianza entre los grupos estudiados resultó muy constante."
+  },
+  "f3_o3": {
+   "de": "Unter natürlichen Bedingungen kommen weitere Einflüsse hinzu: wechselndes Wetter, unterschiedliche Bodeneigenschaften und eine Vielzahl von Pilzarten.",
+   "en": "Under natural conditions, further influences come into play: changing weather, different soil properties and a multitude of fungal species.",
+   "nl": "Onder natuurlijke omstandigheden komen er nog meer invloeden bij: wisselend weer, verschillende bodemeigenschappen en een veelheid aan schimmelsoorten.",
+   "fr": "En conditions naturelles s’ajoutent d’autres influences : un temps changeant, des propriétés de sol différentes et une multitude d’espèces de champignons.",
+   "es": "En condiciones naturales se suman otras influencias: el tiempo cambiante, propiedades del suelo diferentes y una gran variedad de especies de hongos."
+  },
+  "f3_a1": {
+   "de": "Für ein allgemeineres Muster würde sprechen, wenn es an mehreren Orten, in verschiedenen Böden und zu unterschiedlichen Zeiten wiederkehrt.",
+   "en": "It would speak for a more general pattern if it recurs at several sites, in different soils and at different times.",
+   "nl": "Voor een algemener patroon zou pleiten als het op meerdere plaatsen, in verschillende bodems en op verschillende tijdstippen terugkeert.",
+   "fr": "Un motif plus général serait plausible s’il réapparaît en plusieurs lieux, dans différents sols et à différents moments.",
+   "es": "Hablaría a favor de un patrón más general que se repitiera en varios lugares, en distintos suelos y en distintos momentos."
+  },
+  "f3_a2": {
+   "de": "Anhand welcher Merkmale wir solche Muster erkennen und vergleichen, müssen wir vor der jeweiligen Untersuchung festlegen. Auch der Vergleich unterschiedlicher Auswerteverfahren ist wichtig. Ein vermeintliches Muster kann schließlich auch durch das verwendete Analyseverfahren entstehen.",
+   "en": "The features by which we recognise and compare such patterns must be specified before each study. Comparing different analysis methods is also important. After all, an apparent pattern can also be produced by the analysis method used.",
+   "nl": "Aan de hand van welke kenmerken we zulke patronen herkennen en vergelijken, moeten we vóór het betreffende onderzoek vastleggen. Ook de vergelijking van verschillende analysemethoden is belangrijk. Een vermeend patroon kan immers ook door de gebruikte analysemethode ontstaan.",
+   "fr": "Les caractéristiques permettant de reconnaître et de comparer de tels motifs doivent être définies avant chaque étude. La comparaison de différentes méthodes d’analyse est également importante. Un motif apparent peut en effet aussi être produit par la méthode d’analyse utilisée.",
+   "es": "Los rasgos con los que reconocemos y comparamos estos patrones deben fijarse antes de cada estudio. También es importante comparar distintos métodos de análisis. Al fin y al cabo, un supuesto patrón también puede surgir del propio método de análisis utilizado."
+  },
+  "f3_a3": {
+   "de": "Ein Muster, das nur an einem bestimmten Ort auftritt, muss deshalb weder bedeutungslos noch ein Messfehler sein. Es könnte mit den Eigenschaften des Standorts, der Zusammensetzung des Bodens oder den dort vorkommenden Pilzarten zusammenhängen.",
+   "en": "A pattern that occurs only at one particular site therefore need be neither meaningless nor a measurement error. It could be related to the characteristics of the site, the composition of the soil or the fungal species found there.",
+   "nl": "Een patroon dat alleen op een bepaalde plaats optreedt, hoeft daarom niet betekenisloos of een meetfout te zijn. Het zou kunnen samenhangen met de eigenschappen van de locatie, de samenstelling van de bodem of de schimmelsoorten die daar voorkomen.",
+   "fr": "Un motif qui n’apparaît qu’en un lieu donné n’est donc pas forcément dénué de sens ni une erreur de mesure. Il pourrait être lié aux caractéristiques du site, à la composition du sol ou aux espèces de champignons qui y sont présentes.",
+   "es": "Por eso, un patrón que solo aparece en un lugar determinado no tiene por qué carecer de significado ni ser un error de medición. Podría estar relacionado con las características del lugar, la composición del suelo o las especies de hongos presentes allí."
+  },
+  "f3_a4": {
+   "de": "Wie unterschiedlich biologische Vorgänge je nach Standort sein können, zeigte beispielsweise ein Feldversuch auf 54 Maisanbauflächen. Die Pflanzen reagierten auf die Zugabe desselben Mykorrhizapilzes je nach Standort sehr unterschiedlich.",
+   "en": "How much biological processes can differ from site to site was shown, for example, by a field trial on 54 maize fields. The plants responded very differently to the addition of the same mycorrhizal fungus depending on the site.",
+   "nl": "Hoe verschillend biologische processen per locatie kunnen zijn, liet bijvoorbeeld een veldproef op 54 maispercelen zien. De planten reageerden per locatie zeer verschillend op de toevoeging van dezelfde mycorrhizaschimmel.",
+   "fr": "Un essai au champ mené sur 54 parcelles de maïs a par exemple montré à quel point les processus biologiques peuvent varier d’un site à l’autre. Les plantes ont réagi très différemment, selon le site, à l’apport du même champignon mycorhizien.",
+   "es": "Un ensayo de campo en 54 parcelas de maíz mostró, por ejemplo, lo distintos que pueden ser los procesos biológicos según el lugar. Las plantas reaccionaron de forma muy diferente, según el lugar, a la aportación del mismo hongo micorrícico."
+  },
+  "f3_a5": {
+   "de": "Erst der Vergleich vieler Messorte kann uns helfen, allgemeine Zusammenhänge von standortspezifischen Besonderheiten zu unterscheiden.",
+   "en": "Only by comparing many measuring sites can we distinguish general relationships from features specific to a site.",
+   "nl": "Pas de vergelijking van veel meetlocaties kan ons helpen algemene verbanden te onderscheiden van locatiegebonden bijzonderheden.",
+   "fr": "Seule la comparaison de nombreux sites de mesure peut nous aider à distinguer des relations générales de particularités propres à un site.",
+   "es": "Solo la comparación de muchos puntos de medición puede ayudarnos a distinguir relaciones generales de particularidades propias de cada lugar."
+  },
+  "f4_o1": {
+   "de": "Mehrere Studien berichten von elektrischen Veränderungen, die an verschiedenen Stellen eines Pilzgeflechts zeitlich versetzt auftraten. Diese Untersuchungen fanden bisher vor allem unter Laborbedingungen statt.",
+   "en": "Several studies report electrical changes that occurred with a time lag at different points of a fungal network. These studies have so far mostly taken place under laboratory conditions.",
+   "nl": "Meerdere studies melden elektrische veranderingen die met een tijdsverschil op verschillende plaatsen van een schimmelnetwerk optraden. Deze onderzoeken vonden tot nu toe vooral onder laboratoriumomstandigheden plaats.",
+   "fr": "Plusieurs études font état de variations électriques apparues avec un décalage dans le temps en différents points d’un réseau fongique. Ces études ont jusqu’ici surtout été menées en laboratoire.",
+   "es": "Varios estudios describen cambios eléctricos que aparecieron con un desfase temporal en distintos puntos de una red fúngica. Hasta ahora, estos estudios se han realizado sobre todo en condiciones de laboratorio."
+  },
+  "f4_o2": {
+   "de": "Bei einer Freilanduntersuchung wurden Zusammenhänge insbesondere zwischen nahe beieinander stehenden Fruchtkörpern beobachtet. Ob die elektrische Aktivität dabei über das Myzel weitergegeben wurde, konnte jedoch nicht nachgewiesen werden.",
+   "en": "In one field study, relationships were observed particularly between fruiting bodies standing close together. Whether the electrical activity was passed on via the mycelium, however, could not be demonstrated.",
+   "nl": "Bij een veldonderzoek werden verbanden vooral waargenomen tussen vruchtlichamen die dicht bij elkaar stonden. Of de elektrische activiteit daarbij via het mycelium werd doorgegeven, kon echter niet worden aangetoond.",
+   "fr": "Lors d’une étude de terrain, des liens ont été observés en particulier entre des fructifications proches les unes des autres. Il n’a toutefois pas pu être démontré que l’activité électrique était transmise par le mycélium.",
+   "es": "En un estudio de campo se observaron relaciones sobre todo entre cuerpos fructíferos situados cerca unos de otros. Sin embargo, no pudo demostrarse que la actividad eléctrica se transmitiera a través del micelio."
+  },
+  "f4_o3": {
+   "de": "Welche Vorgänge solchen zeitlichen Zusammenhängen zugrunde liegen, ist noch nicht ausreichend geklärt.",
+   "en": "Which processes underlie such temporal relationships has not yet been sufficiently clarified.",
+   "nl": "Welke processen aan zulke tijdsverbanden ten grondslag liggen, is nog niet voldoende opgehelderd.",
+   "fr": "Les processus qui sous-tendent de tels liens temporels ne sont pas encore suffisamment élucidés.",
+   "es": "Qué procesos subyacen a estas relaciones temporales aún no se ha aclarado suficientemente."
+  },
+  "f4_a1": {
+   "de": "Erinnern wir uns an das <a href='/was-wir-wissen#messung'>Beispiel auf der vorhergehenden Seite</a>: Nach einem Regenschauer verändert sich die elektrische Spannung an zwei Messstellen, an der zweiten etwas später als an der ersten.",
+   "en": "Let us recall the <a href='/was-wir-wissen#messung'>example on the previous page</a>: after a rain shower, the electrical voltage changes at two measuring points, at the second slightly later than at the first.",
+   "nl": "Denk terug aan het <a href='/was-wir-wissen#messung'>voorbeeld op de vorige pagina</a>: na een regenbui verandert de elektrische spanning op twee meetpunten, op het tweede iets later dan op het eerste.",
+   "fr": "Rappelons-nous l’<a href='/was-wir-wissen#messung'>exemple de la page précédente</a> : après une averse, la tension électrique varie en deux points de mesure, au second un peu plus tard qu’au premier.",
+   "es": "Recordemos el <a href='/was-wir-wissen#messung'>ejemplo de la página anterior</a>: tras un chaparrón, la tensión eléctrica cambia en dos puntos de medición, en el segundo algo más tarde que en el primero."
+  },
+  "f4_a2": {
+   "de": "Möglicherweise hat sich eine elektrische Veränderung innerhalb des Pilzgeflechts ausgebreitet. Vielleicht wurde die zweite Messstelle aber auch einfach etwas später vom Regenwasser erreicht.",
+   "en": "Perhaps an electrical change spread within the fungal network. But perhaps the rainwater simply reached the second measuring point a little later.",
+   "nl": "Mogelijk heeft een elektrische verandering zich binnen het schimmelnetwerk verspreid. Maar misschien werd het tweede meetpunt ook gewoon iets later door het regenwater bereikt.",
+   "fr": "Peut-être une variation électrique s’est-elle propagée dans le réseau fongique. Mais peut-être l’eau de pluie a-t-elle simplement atteint le second point de mesure un peu plus tard.",
+   "es": "Quizá un cambio eléctrico se propagó dentro de la red fúngica. Pero quizá el agua de lluvia simplemente llegó algo más tarde al segundo punto de medición."
+  },
+  "f4_a3": {
+   "de": "Eine zeitliche Verzögerung allein ist deshalb noch kein Nachweis für eine Ausbreitung innerhalb des Myzels.",
+   "en": "A time delay alone is therefore not yet proof of propagation within the mycelium.",
+   "nl": "Een vertraging in de tijd alleen is daarom nog geen bewijs voor verspreiding binnen het mycelium.",
+   "fr": "Un décalage dans le temps ne prouve donc pas à lui seul une propagation au sein du mycélium.",
+   "es": "Por eso, un retraso temporal por sí solo no es todavía una prueba de propagación dentro del micelio."
+  },
+  "f4_a4": {
+   "de": "Ein solcher Zusammenhang würde an Aussagekraft gewinnen, wenn die beobachteten Verzögerungen wiederholt in einem nachvollziehbaren Verhältnis zu den Abständen der Messstellen stehen und sich nicht ausreichend durch gemeinsame oder zeitlich versetzte Umwelteinflüsse erklären lassen.",
+   "en": "Such a relationship would gain in significance if the observed delays repeatedly bear a comprehensible relation to the distances between the measuring points and cannot be sufficiently explained by shared or time-shifted environmental influences.",
+   "nl": "Zo’n verband zou aan zeggingskracht winnen als de waargenomen vertragingen herhaaldelijk in een navolgbare verhouding staan tot de afstanden tussen de meetpunten en niet voldoende te verklaren zijn door gemeenschappelijke of in de tijd verschoven omgevingsinvloeden.",
+   "fr": "Un tel lien gagnerait en force probante si les décalages observés étaient à plusieurs reprises dans un rapport cohérent avec les distances entre les points de mesure et ne s’expliquaient pas suffisamment par des influences environnementales communes ou décalées dans le temps.",
+   "es": "Esta relación ganaría fuerza si los retrasos observados guardaran repetidamente una relación comprensible con las distancias entre los puntos de medición y no pudieran explicarse suficientemente por influencias ambientales comunes o desfasadas en el tiempo."
+  },
+  "f4_a5": {
+   "de": "Können wir die Beobachtungen bereits durch die Ausbreitung von Wasser oder Wärme im Boden erklären, benötigen wir für diese Beobachtungen keine zusätzliche Erklärung durch das Myzel.",
+   "en": "If the observations can already be explained by the spread of water or heat in the soil, we do not need an additional explanation involving the mycelium for them.",
+   "nl": "Kunnen we de waarnemingen al verklaren door de verspreiding van water of warmte in de bodem, dan hebben we voor deze waarnemingen geen aanvullende verklaring via het mycelium nodig.",
+   "fr": "Si la propagation de l’eau ou de la chaleur dans le sol suffit à expliquer les observations, nous n’avons pas besoin d’une explication supplémentaire faisant intervenir le mycélium.",
+   "es": "Si las observaciones ya pueden explicarse por la propagación del agua o del calor en el suelo, no necesitamos para ellas ninguna explicación adicional a través del micelio."
+  },
+  "b_h": {
+   "de": "Vom Beobachten zum Nachfragen",
+   "en": "From observing to probing further",
+   "nl": "Van waarnemen naar doorvragen",
+   "fr": "De l’observation à l’interrogation",
+   "es": "De observar a indagar"
+  },
+  "b_p1": {
+   "de": "Durch Beobachtungen können wir feststellen, welche Veränderungen gemeinsam oder zeitlich versetzt auftreten. Ob zwischen ihnen auch ein ursächlicher Zusammenhang besteht, lässt sich auf diese Weise allein häufig nicht klären.",
+   "en": "Through observation we can establish which changes occur together or with a time lag. Whether there is also a causal relationship between them often cannot be clarified in this way alone.",
+   "nl": "Door waarnemingen kunnen we vaststellen welke veranderingen samen of met een tijdsverschil optreden. Of er tussen hen ook een oorzakelijk verband bestaat, is op deze manier alleen vaak niet op te helderen.",
+   "fr": "Par l’observation, nous pouvons établir quelles variations surviennent ensemble ou avec un décalage. S’il existe aussi entre elles un lien de cause à effet, l’observation seule ne permet souvent pas de le dire.",
+   "es": "Mediante la observación podemos determinar qué cambios se producen a la vez o con desfase. Si además existe entre ellos una relación causal, a menudo no puede aclararse solo de esta manera."
+  },
+  "b_p2": {
+   "de": "Deshalb möchten wir ergänzend kleine, genau definierte elektrische und optische Reize setzen und untersuchen, welche Veränderungen darauf folgen.",
+   "en": "We therefore also want to apply small, precisely defined electrical and optical stimuli and investigate which changes follow.",
+   "nl": "Daarom willen we aanvullend kleine, nauwkeurig omschreven elektrische en optische prikkels toedienen en onderzoeken welke veranderingen daarop volgen.",
+   "fr": "C’est pourquoi nous voulons, en complément, appliquer de petits stimuli électriques et optiques précisément définis et étudier quelles variations s’ensuivent.",
+   "es": "Por eso queremos aplicar, de forma complementaria, estímulos eléctricos y ópticos pequeños y definidos con precisión, e investigar qué cambios les siguen."
+  },
+  "b_p3": {
+   "de": "Die Ergebnisse vergleichen wir mit Messungen, bei denen kein gezielter Reiz gesetzt wurde.",
+   "en": "We compare the results with measurements in which no targeted stimulus was applied.",
+   "nl": "De resultaten vergelijken we met metingen waarbij geen gerichte prikkel werd toegediend.",
+   "fr": "Nous comparons les résultats à des mesures sans stimulus ciblé.",
+   "es": "Comparamos los resultados con mediciones en las que no se aplicó ningún estímulo dirigido."
+  },
+  "b_p4": {
+   "de": "Dabei wollen wir die unbeabsichtigte Beeinflussung des untersuchten Pilzgeflechts möglichst gering halten. Die Reize werden deshalb zeitlich begrenzt und innerhalb zuvor festgelegter Grenzen eingesetzt.",
+   "en": "In doing so, we want to keep any unintended influence on the fungal network under study as small as possible. The stimuli are therefore applied for limited periods and within limits set in advance.",
+   "nl": "Daarbij willen we de onbedoelde beïnvloeding van het onderzochte schimmelnetwerk zo klein mogelijk houden. De prikkels worden daarom in de tijd beperkt en binnen vooraf vastgelegde grenzen toegepast.",
+   "fr": "Nous voulons ce faisant limiter autant que possible toute influence involontaire sur le réseau fongique étudié. Les stimuli sont donc appliqués de façon limitée dans le temps et dans des limites fixées au préalable.",
+   "es": "Al hacerlo, queremos reducir al mínimo la influencia involuntaria sobre la red fúngica estudiada. Por eso, los estímulos se aplican de forma limitada en el tiempo y dentro de límites fijados de antemano."
+  },
+  "f5_o1": {
+   "de": "Dass sich die elektrische Aktivität von Pilzen bei bestimmten Reizen verändern kann, wurde bereits in mehreren Laboruntersuchungen beschrieben.",
+   "en": "That the electrical activity of fungi can change in response to certain stimuli has already been described in several laboratory studies.",
+   "nl": "Dat de elektrische activiteit van schimmels bij bepaalde prikkels kan veranderen, is al in meerdere laboratoriumonderzoeken beschreven.",
+   "fr": "Plusieurs études de laboratoire ont déjà décrit que l’activité électrique des champignons peut varier en réponse à certains stimuli.",
+   "es": "Que la actividad eléctrica de los hongos puede cambiar ante determinados estímulos ya se ha descrito en varios estudios de laboratorio."
+  },
+  "f5_o2": {
+   "de": "Eine noch nicht begutachtete Vorabveröffentlichung berichtet beispielsweise, dass der Spaltblättling auf Licht mit einer veränderten Häufigkeit elektrischer Spikes reagierte.",
+   "en": "A preprint that has not yet been peer-reviewed reports, for example, that the split-gill fungus responded to light with a change in the frequency of electrical spikes.",
+   "nl": "Een nog niet beoordeelde voorpublicatie meldt bijvoorbeeld dat het waaiertje op licht reageerde met een veranderde frequentie van elektrische spikes.",
+   "fr": "Une prépublication non encore évaluée par les pairs rapporte par exemple que le schizophylle a réagi à la lumière par une modification de la fréquence des « spikes » électriques.",
+   "es": "Un preprint aún no revisado por pares informa, por ejemplo, de que el hongo Schizophyllum commune reaccionó a la luz con un cambio en la frecuencia de «spikes» eléctricos."
+  },
+  "f5_o3": {
+   "de": "Andere Untersuchungen weisen darauf hin, dass elektrische Signale bei der Übertragung durch myzelhaltige Systeme in Abhängigkeit von ihrer Frequenz unterschiedlich verändert werden können.",
+   "en": "Other studies indicate that electrical signals can be altered differently, depending on their frequency, as they pass through mycelium-containing systems.",
+   "nl": "Andere onderzoeken wijzen erop dat elektrische signalen bij de overdracht door myceliumhoudende systemen afhankelijk van hun frequentie verschillend kunnen worden veranderd.",
+   "fr": "D’autres études indiquent que des signaux électriques peuvent être modifiés différemment, selon leur fréquence, lors de leur transmission à travers des systèmes contenant du mycélium.",
+   "es": "Otros estudios indican que las señales eléctricas pueden modificarse de manera diferente, según su frecuencia, al transmitirse a través de sistemas con micelio."
+  },
+  "f5_o4": {
+   "de": "Auch im Freiland wurden bereits einzelne Reize untersucht, beispielsweise die Zugabe von Wasser.",
+   "en": "Individual stimuli have also already been studied in the field, for example the addition of water.",
+   "nl": "Ook in het veld zijn al afzonderlijke prikkels onderzocht, bijvoorbeeld het toevoegen van water.",
+   "fr": "Quelques stimuli ont aussi déjà été étudiés sur le terrain, par exemple l’apport d’eau.",
+   "es": "También en el campo se han estudiado ya algunos estímulos, por ejemplo el aporte de agua."
+  },
+  "f5_o5": {
+   "de": "Wie Pilzgeflechte im Boden unter natürlichen Bedingungen auf gezielte elektrische oder optische Reize reagieren, ist bislang weitgehend offen.",
+   "en": "How fungal networks in the soil respond to targeted electrical or optical stimuli under natural conditions is so far largely open.",
+   "nl": "Hoe schimmelnetwerken in de bodem onder natuurlijke omstandigheden op gerichte elektrische of optische prikkels reageren, is tot nu toe grotendeels open.",
+   "fr": "La manière dont les réseaux fongiques du sol réagissent à des stimuli électriques ou optiques ciblés en conditions naturelles reste à ce jour largement inconnue.",
+   "es": "Cómo reaccionan las redes fúngicas del suelo a estímulos eléctricos u ópticos dirigidos en condiciones naturales es, hasta ahora, en gran parte una incógnita."
+  },
+  "f5_a1": {
+   "de": "Eine besondere Schwierigkeit besteht darin, dass ein Reiz nicht nur das Pilzgeflecht, sondern auch die Messung selbst beeinflussen kann.",
+   "en": "A particular difficulty is that a stimulus can influence not only the fungal network but also the measurement itself.",
+   "nl": "Een bijzondere moeilijkheid is dat een prikkel niet alleen het schimmelnetwerk, maar ook de meting zelf kan beïnvloeden.",
+   "fr": "Une difficulté particulière tient au fait qu’un stimulus peut influencer non seulement le réseau fongique, mais aussi la mesure elle-même.",
+   "es": "Una dificultad especial es que un estímulo puede influir no solo en la red fúngica, sino también en la propia medición."
+  },
+  "f5_a2": {
+   "de": "Ein elektrischer Reiz kann beispielsweise die elektrischen Eigenschaften an den Elektroden vorübergehend verändern. Licht kann das untersuchte Substrat erwärmen oder die Messung auf andere Weise beeinflussen.",
+   "en": "An electrical stimulus can, for example, temporarily change the electrical properties at the electrodes. Light can warm the substrate under study or influence the measurement in other ways.",
+   "nl": "Een elektrische prikkel kan bijvoorbeeld de elektrische eigenschappen bij de elektroden tijdelijk veranderen. Licht kan het onderzochte substraat verwarmen of de meting op een andere manier beïnvloeden.",
+   "fr": "Un stimulus électrique peut par exemple modifier temporairement les propriétés électriques au niveau des électrodes. La lumière peut réchauffer le substrat étudié ou influencer la mesure d’une autre manière.",
+   "es": "Un estímulo eléctrico puede, por ejemplo, alterar temporalmente las propiedades eléctricas en los electrodos. La luz puede calentar el sustrato estudiado o influir de otro modo en la medición."
+  },
+  "f5_a3": {
+   "de": "Bei der Untersuchung des Spaltblättlings wurde deshalb unter anderem erfasst, wie stark sich die Probe durch die Beleuchtung erwärmte.",
+   "en": "In the study of the split-gill fungus, one of the things recorded was therefore how much the sample warmed up under the illumination.",
+   "nl": "Bij het onderzoek naar het waaiertje werd daarom onder meer vastgelegd hoe sterk het monster door de belichting opwarmde.",
+   "fr": "Dans l’étude du schizophylle, on a donc notamment mesuré dans quelle mesure l’échantillon se réchauffait sous l’éclairage.",
+   "es": "Por eso, en el estudio de Schizophyllum commune se registró, entre otras cosas, cuánto se calentaba la muestra con la iluminación."
+  },
+  "f5_a4": {
+   "de": "Für eine biologische Reaktion würde sprechen, wenn sich bei wiederholten Reizen vergleichbare Veränderungen beobachten lassen, die weder bei sogenannten Scheinreizen noch in vergleichbaren Kontrollmessungen ohne lebendes Myzel auftreten.",
+   "en": "It would speak for a biological response if comparable changes can be observed with repeated stimuli that occur neither with so-called sham stimuli nor in comparable control measurements without living mycelium.",
+   "nl": "Voor een biologische reactie zou pleiten als bij herhaalde prikkels vergelijkbare veranderingen waar te nemen zijn die noch bij zogenoemde schijnprikkels, noch in vergelijkbare controlemetingen zonder levend mycelium optreden.",
+   "fr": "Une réaction biologique serait plausible si des stimuli répétés produisent des variations comparables qui n’apparaissent ni lors de stimulations dites simulées, ni dans des mesures témoins comparables sans mycélium vivant.",
+   "es": "Hablaría a favor de una reacción biológica que, con estímulos repetidos, se observaran cambios comparables que no aparecieran ni con los llamados estímulos simulados ni en mediciones de control comparables sin micelio vivo."
+  },
+  "f5_a5": {
+   "de": "Bei einem Scheinreiz läuft der Versuch unter möglichst gleichen Bedingungen ab, ohne dass der eigentliche Reiz gesetzt wird.",
+   "en": "With a sham stimulus, the experiment runs under conditions as similar as possible, but without the actual stimulus being applied.",
+   "nl": "Bij een schijnprikkel verloopt de proef onder zo gelijk mogelijke omstandigheden, zonder dat de eigenlijke prikkel wordt toegediend.",
+   "fr": "Lors d’une stimulation simulée, l’essai se déroule dans des conditions aussi identiques que possible, sans que le stimulus proprement dit soit appliqué.",
+   "es": "En un estímulo simulado, el experimento se desarrolla en condiciones lo más parecidas posible, pero sin aplicar el estímulo propiamente dicho."
+  },
+  "f5_a6": {
+   "de": "Treten vergleichbare Veränderungen auch ohne lebendes Myzel auf, müssen wir prüfen, inwieweit der Reiz selbst oder die Messanordnung dafür verantwortlich ist.",
+   "en": "If comparable changes also occur without living mycelium, we have to check to what extent the stimulus itself or the measurement set-up is responsible.",
+   "nl": "Treden vergelijkbare veranderingen ook zonder levend mycelium op, dan moeten we nagaan in hoeverre de prikkel zelf of de meetopstelling daarvoor verantwoordelijk is.",
+   "fr": "Si des variations comparables apparaissent aussi sans mycélium vivant, nous devons vérifier dans quelle mesure le stimulus lui-même ou le dispositif de mesure en est responsable.",
+   "es": "Si también aparecen cambios comparables sin micelio vivo, tenemos que comprobar en qué medida son responsables el propio estímulo o el montaje de medición."
+  },
+  "f5_a7": {
+   "de": "Die Unterscheidung zwischen einer möglichen biologischen Reaktion und den durch die Stimulation verursachten Messartefakten ist eine grundlegende Voraussetzung für unsere Reizversuche.",
+   "en": "Distinguishing between a possible biological response and measurement artefacts caused by the stimulation is a fundamental prerequisite for our stimulation experiments.",
+   "nl": "Het onderscheid tussen een mogelijke biologische reactie en de door de stimulatie veroorzaakte meetartefacten is een fundamentele voorwaarde voor onze prikkelproeven.",
+   "fr": "Distinguer une éventuelle réaction biologique des artefacts de mesure causés par la stimulation est une condition fondamentale de nos essais de stimulation.",
+   "es": "Distinguir entre una posible reacción biológica y los artefactos de medición causados por la estimulación es un requisito fundamental para nuestros experimentos de estimulación."
+  },
+  "f6_o1": {
+   "de": "Ein Pilzgeflecht verändert sich im Laufe seines Lebens. Es wächst, erschließt neue Bereiche, reagiert auf seine Umgebung und passt sich möglicherweise an veränderte Bedingungen an.",
+   "en": "A fungal network changes over the course of its life. It grows, colonises new areas, responds to its surroundings and possibly adapts to changed conditions.",
+   "nl": "Een schimmelnetwerk verandert in de loop van zijn leven. Het groeit, verovert nieuwe gebieden, reageert op zijn omgeving en past zich mogelijk aan veranderde omstandigheden aan.",
+   "fr": "Un réseau fongique évolue au cours de sa vie. Il croît, colonise de nouvelles zones, réagit à son environnement et s’adapte peut-être à des conditions changeantes.",
+   "es": "Una red fúngica cambia a lo largo de su vida. Crece, coloniza nuevas zonas, reacciona a su entorno y posiblemente se adapta a condiciones cambiantes."
+  },
+  "f6_o2": {
+   "de": "In einer Laboruntersuchung über mehr als 100 Tage veränderte sich das elektrische Verhalten desselben Pilzgeflechts im Laufe der Zeit.",
+   "en": "In a laboratory study lasting more than 100 days, the electrical behaviour of the same fungal network changed over time.",
+   "nl": "In een laboratoriumonderzoek van meer dan 100 dagen veranderde het elektrische gedrag van hetzelfde schimmelnetwerk in de loop van de tijd.",
+   "fr": "Dans une étude de laboratoire de plus de 100 jours, le comportement électrique d’un même réseau fongique a évolué au fil du temps.",
+   "es": "En un estudio de laboratorio de más de 100 días, el comportamiento eléctrico de una misma red fúngica cambió con el tiempo."
+  },
+  "f6_o3": {
+   "de": "Von einem anderen Pilz ist bekannt, dass seine Empfindlichkeit gegenüber Licht nach einem Lichtreiz vorübergehend abnehmen kann. Diese Untersuchung betrifft jedoch die Lichtwahrnehmung auf zellulärer Ebene und liefert keinen unmittelbaren Nachweis für entsprechende Veränderungen der außerhalb der Zellen gemessenen elektrischen Aktivität.",
+   "en": "For another fungus it is known that its sensitivity to light can temporarily decrease after a light stimulus. This study, however, concerns light perception at the cellular level and provides no direct evidence of corresponding changes in the electrical activity measured outside the cells.",
+   "nl": "Van een andere schimmel is bekend dat zijn gevoeligheid voor licht na een lichtprikkel tijdelijk kan afnemen. Dit onderzoek betreft echter de lichtwaarneming op cellulair niveau en levert geen rechtstreeks bewijs voor overeenkomstige veranderingen in de buiten de cellen gemeten elektrische activiteit.",
+   "fr": "On sait d’un autre champignon que sa sensibilité à la lumière peut diminuer temporairement après un stimulus lumineux. Cette étude porte toutefois sur la perception de la lumière au niveau cellulaire et n’apporte pas de preuve directe de variations correspondantes de l’activité électrique mesurée hors des cellules.",
+   "es": "De otro hongo se sabe que su sensibilidad a la luz puede disminuir temporalmente tras un estímulo luminoso. Sin embargo, este estudio se refiere a la percepción de la luz a nivel celular y no aporta una prueba directa de cambios correspondientes en la actividad eléctrica medida fuera de las células."
+  },
+  "f6_o4": {
+   "de": "Ob sich vergleichbare Veränderungen auch bei anderen Pilzarten und unter natürlichen Bedingungen beobachten lassen, ist offen.",
+   "en": "Whether comparable changes can also be observed in other fungal species and under natural conditions is open.",
+   "nl": "Of vergelijkbare veranderingen ook bij andere schimmelsoorten en onder natuurlijke omstandigheden waar te nemen zijn, is open.",
+   "fr": "On ignore si des variations comparables peuvent aussi être observées chez d’autres espèces et en conditions naturelles.",
+   "es": "Está por ver si pueden observarse cambios comparables también en otras especies de hongos y en condiciones naturales."
+  },
+  "f6_a1": {
+   "de": "Bei dieser Forschungsfrage möchten wir zwei Aspekte möglichst gut voneinander unterscheiden.",
+   "en": "For this research question we want to distinguish two aspects as clearly as possible.",
+   "nl": "Bij deze onderzoeksvraag willen we twee aspecten zo goed mogelijk van elkaar onderscheiden.",
+   "fr": "Pour cette question de recherche, nous voulons distinguer le mieux possible deux aspects.",
+   "es": "En esta pregunta de investigación queremos distinguir lo mejor posible dos aspectos."
+  },
+  "f6_a2": {
+   "de": "Der <b>aktuelle Zustand</b> umfasst die gegenwärtigen Lebens- und Umgebungsbedingungen des Pilzgeflechts, beispielsweise sein Wachstum, die Temperatur und die Feuchtigkeit des Substrats.",
+   "en": "The <b>current state</b> comprises the present living and environmental conditions of the fungal network, for example its growth and the temperature and moisture of the substrate.",
+   "nl": "De <b>actuele toestand</b> omvat de huidige levens- en omgevingsomstandigheden van het schimmelnetwerk, bijvoorbeeld zijn groei en de temperatuur en vochtigheid van het substraat.",
+   "fr": "L’<b>état actuel</b> recouvre les conditions de vie et d’environnement présentes du réseau fongique, par exemple sa croissance, la température et l’humidité du substrat.",
+   "es": "El <b>estado actual</b> abarca las condiciones de vida y del entorno presentes de la red fúngica, por ejemplo su crecimiento, la temperatura y la humedad del sustrato."
+  },
+  "f6_a3": {
+   "de": "Die <b>Vorgeschichte</b> umfasst die Einflüsse, denen es zuvor ausgesetzt war: eine längere Trockenperiode, einen Frost oder einen gezielten Reiz, der vor einer Stunde, einem Tag oder einer Woche gesetzt wurde.",
+   "en": "Its <b>previous history</b> comprises the influences it was exposed to before: a longer dry spell, a frost or a targeted stimulus applied an hour, a day or a week earlier.",
+   "nl": "De <b>voorgeschiedenis</b> omvat de invloeden waaraan het eerder blootstond: een langere droge periode, vorst of een gerichte prikkel die een uur, een dag of een week eerder werd toegediend.",
+   "fr": "Les <b>antécédents</b> recouvrent les influences auxquelles il a été exposé auparavant : une période de sécheresse prolongée, un gel ou un stimulus ciblé appliqué une heure, un jour ou une semaine plus tôt.",
+   "es": "Los <b>antecedentes</b> abarcan las influencias a las que estuvo expuesta antes: un periodo seco prolongado, una helada o un estímulo dirigido aplicado una hora, un día o una semana antes."
+  },
+  "f6_a4": {
+   "de": "Für einen Einfluss der Vorgeschichte würde sprechen, wenn derselbe Reiz bei möglichst vergleichbaren aktuellen Bedingungen zu unterschiedlichen Reaktionen führt, abhängig davon, welchen Einflüssen das Pilzgeflecht zuvor ausgesetzt war.",
+   "en": "It would speak for an influence of previous history if the same stimulus, under current conditions that are as comparable as possible, leads to different responses depending on the influences the fungal network was exposed to before.",
+   "nl": "Voor een invloed van de voorgeschiedenis zou pleiten als dezelfde prikkel bij zo vergelijkbaar mogelijke actuele omstandigheden tot verschillende reacties leidt, afhankelijk van de invloeden waaraan het schimmelnetwerk eerder blootstond.",
+   "fr": "Une influence des antécédents serait plausible si un même stimulus, dans des conditions actuelles aussi comparables que possible, entraîne des réactions différentes selon les influences auxquelles le réseau fongique a été exposé auparavant.",
+   "es": "Hablaría a favor de una influencia de los antecedentes que el mismo estímulo, en condiciones actuales lo más comparables posible, provocara reacciones distintas según las influencias a las que estuvo expuesta antes la red fúngica."
+  },
+  "f6_a5": {
+   "de": "Dabei müssen wir auch berücksichtigen, dass sich das Substrat und die Eigenschaften der Elektroden im Laufe der Zeit verändern können.",
+   "en": "We must also take into account that the substrate and the properties of the electrodes can change over time.",
+   "nl": "Daarbij moeten we er ook rekening mee houden dat het substraat en de eigenschappen van de elektroden in de loop van de tijd kunnen veranderen.",
+   "fr": "Nous devons aussi tenir compte du fait que le substrat et les propriétés des électrodes peuvent évoluer avec le temps.",
+   "es": "También debemos tener en cuenta que el sustrato y las propiedades de los electrodos pueden cambiar con el tiempo."
+  },
+  "f6_a6": {
+   "de": "Lassen sich unter den untersuchten Bedingungen keine von der Vorgeschichte abhängigen Unterschiede erkennen, wäre auch das ein Ergebnis. Es würde allerdings nicht ausschließen, dass solche Zusammenhänge unter anderen Bedingungen bestehen oder mit unseren Messverfahren noch nicht erfasst werden können.",
+   "en": "If no differences depending on previous history can be detected under the conditions studied, that too would be a result. It would not, however, rule out that such relationships exist under other conditions or cannot yet be captured with our measuring methods.",
+   "nl": "Zijn onder de onderzochte omstandigheden geen van de voorgeschiedenis afhankelijke verschillen te herkennen, dan zou ook dat een resultaat zijn. Het zou echter niet uitsluiten dat zulke verbanden onder andere omstandigheden bestaan of met onze meetmethoden nog niet kunnen worden vastgelegd.",
+   "fr": "Si aucune différence liée aux antécédents n’apparaît dans les conditions étudiées, ce serait aussi un résultat. Cela n’exclurait toutefois pas que de tels liens existent dans d’autres conditions ou ne puissent pas encore être saisis par nos méthodes de mesure.",
+   "es": "Si en las condiciones estudiadas no se aprecian diferencias que dependan de los antecedentes, también eso sería un resultado. Sin embargo, no descartaría que tales relaciones existan en otras condiciones o que aún no puedan registrarse con nuestros métodos de medición."
+  },
+  "f7_marke": {
+   "de": "Weiterführende Forschungsfrage",
+   "en": "Further research question",
+   "nl": "Vervolgvraag",
+   "fr": "Question de recherche complémentaire",
+   "es": "Pregunta de investigación complementaria"
+  },
+  "f7_einl": {
+   "de": "Diese weiterführende Frage baut auf den vorhergehenden Untersuchungen auf. Bevor wir uns ihr widmen, benötigen wir belastbare Erkenntnisse über den Ursprung der Signale, die Reaktionen auf gezielte Reize und den möglichen Einfluss des aktuellen Zustands und der Vorgeschichte.",
+   "en": "This further question builds on the preceding studies. Before we turn to it, we need robust findings on the origin of the signals, the responses to targeted stimuli and the possible influence of current state and previous history.",
+   "nl": "Deze vervolgvraag bouwt voort op de voorafgaande onderzoeken. Voordat we ons ermee bezighouden, hebben we betrouwbare inzichten nodig over de oorsprong van de signalen, de reacties op gerichte prikkels en de mogelijke invloed van de actuele toestand en de voorgeschiedenis.",
+   "fr": "Cette question complémentaire s’appuie sur les études précédentes. Avant de nous y consacrer, nous avons besoin de connaissances solides sur l’origine des signaux, les réactions à des stimuli ciblés et l’influence possible de l’état actuel et des antécédents.",
+   "es": "Esta pregunta complementaria se basa en los estudios anteriores. Antes de dedicarnos a ella, necesitamos conocimientos sólidos sobre el origen de las señales, las reacciones a estímulos dirigidos y la posible influencia del estado actual y de los antecedentes."
+  },
+  "f7_o1": {
+   "de": "Elektrische Aktivität von Myzel wurde bereits zur Steuerung von Robotern genutzt, auch unter gezielter UV-Stimulation.{q} Unsere Frage ist, wie sich die Dynamik verändert, wenn die gemessene Aktivität darüber mitbestimmt, welche Reize das Myzel als Nächstes erhält.",
+   "en": "The electrical activity of mycelium has already been used to control robots, including under targeted UV stimulation.{q} Our question is how the dynamics change when the measured activity helps determine which stimuli the mycelium receives next.",
+   "nl": "Elektrische activiteit van mycelium is al gebruikt om robots aan te sturen, ook onder gerichte uv-stimulatie.{q} Onze vraag is hoe de dynamiek verandert wanneer de gemeten activiteit mede bepaalt welke prikkels het mycelium vervolgens krijgt.",
+   "fr": "L’activité électrique du mycélium a déjà été utilisée pour piloter des robots, y compris sous stimulation ciblée par UV.{q} Notre question est de savoir comment la dynamique change lorsque l’activité mesurée contribue à déterminer les stimuli que le mycélium reçoit ensuite.",
+   "es": "La actividad eléctrica del micelio ya se ha utilizado para controlar robots, también bajo estimulación UV dirigida.{q} Nuestra pregunta es cómo cambia la dinámica cuando la actividad medida contribuye a determinar qué estímulos recibe el micelio a continuación."
+  },
+  "f7_o4": {
+   "de": "Dadurch entsteht ein geschlossener Regelkreis: Das technische System erfasst die elektrische Aktivität, setzt darauf abgestimmte Reize und berücksichtigt die anschließend gemessenen Veränderungen bei der Auswahl weiterer Reize.",
+   "en": "This creates a closed control loop: the technical system records the electrical activity, applies stimuli matched to it and takes the changes measured afterwards into account when choosing further stimuli.",
+   "nl": "Zo ontstaat een gesloten regelkring: het technische systeem registreert de elektrische activiteit, dient daarop afgestemde prikkels toe en houdt bij de keuze van verdere prikkels rekening met de daarna gemeten veranderingen.",
+   "fr": "Il en résulte une boucle de régulation fermée : le système technique enregistre l’activité électrique, applique des stimuli adaptés et tient compte des variations mesurées ensuite pour choisir les stimuli suivants.",
+   "es": "Así se forma un circuito de control cerrado: el sistema técnico registra la actividad eléctrica, aplica estímulos ajustados a ella y tiene en cuenta los cambios medidos después al elegir nuevos estímulos."
+  },
+  "f7_a1": {
+   "de": "Verändert sich das Verhalten eines solchen Systems im Laufe der Zeit, stellt sich eine grundlegende Frage:",
+   "en": "If the behaviour of such a system changes over time, a fundamental question arises:",
+   "nl": "Verandert het gedrag van zo’n systeem in de loop van de tijd, dan rijst een fundamentele vraag:",
+   "fr": "Si le comportement d’un tel système évolue au fil du temps, une question fondamentale se pose :",
+   "es": "Si el comportamiento de un sistema así cambia con el tiempo, surge una pregunta fundamental:"
+  },
+  "f7_kernfrage": {
+   "de": "Was hat sich eigentlich verändert – das Pilzgeflecht, die Messanordnung oder die Steuerung?",
+   "en": "What has actually changed – the fungal network, the measurement set-up or the control?",
+   "nl": "Wat is er eigenlijk veranderd – het schimmelnetwerk, de meetopstelling of de besturing?",
+   "fr": "Qu’est-ce qui a réellement changé : le réseau fongique, le dispositif de mesure ou la commande ?",
+   "es": "¿Qué ha cambiado realmente: la red fúngica, el montaje de medición o el control?"
+  },
+  "f7_a1b": {
+   "de": "Dabei können Veränderungen sowohl in den einzelnen Bestandteilen als auch in ihrem Zusammenwirken entstehen. Uns interessiert deshalb auch, ob sich durch wiederholte Rückkopplung stabile oder wiederkehrende Muster bilden und wie diese von der Vorgeschichte des Systems abhängen.",
+   "en": "Changes can arise both in the individual components and in their interplay. We are therefore also interested in whether repeated feedback gives rise to stable or recurring patterns and how these depend on the history of the system.",
+   "nl": "Veranderingen kunnen daarbij zowel in de afzonderlijke onderdelen als in hun samenspel ontstaan. Ons interesseert daarom ook of er door herhaalde terugkoppeling stabiele of terugkerende patronen ontstaan en hoe die afhangen van de voorgeschiedenis van het systeem.",
+   "fr": "Les changements peuvent survenir aussi bien dans les différents éléments que dans leur interaction. Nous cherchons donc aussi à savoir si une rétroaction répétée fait apparaître des motifs stables ou récurrents et comment ceux-ci dépendent de l’histoire du système.",
+   "es": "Los cambios pueden surgir tanto en los componentes individuales como en su interacción. Por eso nos interesa también si la retroalimentación repetida da lugar a patrones estables o recurrentes y cómo dependen de la historia previa del sistema."
+  },
+  "f7_a2": {
+   "de": "Um diese Möglichkeiten voneinander unterscheiden zu können, benötigen wir zunächst eine verlässliche Vergleichsgrundlage.",
+   "en": "To be able to distinguish between these possibilities, we first need a reliable basis for comparison.",
+   "nl": "Om deze mogelijkheden van elkaar te kunnen onderscheiden, hebben we eerst een betrouwbare vergelijkingsbasis nodig.",
+   "fr": "Pour pouvoir distinguer ces possibilités, il nous faut d’abord une base de comparaison fiable.",
+   "es": "Para poder distinguir estas posibilidades, necesitamos primero una base de comparación fiable."
+  },
+  "f7_a3": {
+   "de": "Dazu gehören Versuche mit einer festen, wiederkehrenden Reizfolge, bei denen wir die elektrischen Rohsignale zusammen mit den Umweltbedingungen und, soweit möglich, der Entwicklung des Pilzgeflechts dokumentieren.",
+   "en": "This includes experiments with a fixed, recurring sequence of stimuli, in which we document the raw electrical signals together with the environmental conditions and, as far as possible, the development of the fungal network.",
+   "nl": "Daartoe behoren proeven met een vaste, terugkerende prikkelreeks, waarbij we de elektrische ruwe signalen samen met de omgevingsomstandigheden en, voor zover mogelijk, de ontwikkeling van het schimmelnetwerk documenteren.",
+   "fr": "Cela comprend des essais avec une séquence de stimuli fixe et répétée, dans lesquels nous documentons les signaux électriques bruts avec les conditions environnementales et, dans la mesure du possible, le développement du réseau fongique.",
+   "es": "Para ello se necesitan experimentos con una secuencia de estímulos fija y repetida, en los que documentemos las señales eléctricas en bruto junto con las condiciones ambientales y, en la medida de lo posible, el desarrollo de la red fúngica."
+  },
+  "f7_a4": {
+   "de": "Anschließend können wir untersuchen, welche Unterschiede sich ergeben, wenn das technische System seine Reize anhand der zuvor erfassten Aktivität anpasst.",
+   "en": "We can then investigate what differences arise when the technical system adapts its stimuli on the basis of the activity recorded beforehand.",
+   "nl": "Vervolgens kunnen we onderzoeken welke verschillen ontstaan wanneer het technische systeem zijn prikkels aanpast op basis van de eerder vastgelegde activiteit.",
+   "fr": "Nous pourrons ensuite étudier quelles différences apparaissent lorsque le système technique adapte ses stimuli en fonction de l’activité enregistrée auparavant.",
+   "es": "A continuación podemos investigar qué diferencias surgen cuando el sistema técnico adapta sus estímulos en función de la actividad registrada previamente."
+  },
+  "f7s_marke": {
+   "de": "Konzeptioneller Ansatz für spätere Untersuchungen – kein festgelegtes oder erprobtes Versuchsverfahren",
+   "en": "Conceptual approach for later investigations – not a fixed or tested experimental procedure",
+   "nl": "Conceptuele aanpak voor later onderzoek – geen vastgelegde of beproefde proefopzet",
+   "fr": "Approche conceptuelle pour des recherches ultérieures – pas une procédure expérimentale établie ou éprouvée",
+   "es": "Enfoque conceptual para investigaciones posteriores, no un procedimiento experimental definido ni probado"
+  },
+  "f7s_a_titel": {
+   "de": "Vorgegebene Reizfolge als Referenz",
+   "en": "Predefined stimulus sequence as reference",
+   "nl": "Vooraf vastgelegde prikkelreeks als referentie",
+   "fr": "Séquence de stimuli prédéfinie comme référence",
+   "es": "Secuencia de estímulos predefinida como referencia"
+  },
+  "f7s_a_text": {
+   "de": "Die Reize folgen einem festen Ablauf, unabhängig von der Messung.",
+   "en": "The stimuli follow a fixed sequence, independent of the measurement.",
+   "nl": "De prikkels volgen een vast verloop, onafhankelijk van de meting.",
+   "fr": "Les stimuli suivent un déroulement fixe, indépendamment de la mesure.",
+   "es": "Los estímulos siguen un desarrollo fijo, independiente de la medición."
+  },
+  "f7s_b_titel": {
+   "de": "Adaptive Reizfolge mit Rückkopplung",
+   "en": "Adaptive stimulus sequence with feedback",
+   "nl": "Adaptieve prikkelreeks met terugkoppeling",
+   "fr": "Séquence de stimuli adaptative avec rétroaction",
+   "es": "Secuencia de estímulos adaptativa con retroalimentación"
+  },
+  "f7s_b_text": {
+   "de": "Die gemessene Aktivität bestimmt mit, welcher Reiz als Nächstes folgt.",
+   "en": "The measured activity helps determine which stimulus comes next.",
+   "nl": "De gemeten activiteit bepaalt mee welke prikkel als volgende komt.",
+   "fr": "L’activité mesurée contribue à déterminer le stimulus suivant.",
+   "es": "La actividad medida contribuye a determinar qué estímulo sigue a continuación."
+  },
+  "f7s_c_titel": {
+   "de": "Wiederholung der in B entstandenen Reizfolge ohne Rückkopplung (Replay)",
+   "en": "Repetition of the stimulus sequence created in B without feedback (replay)",
+   "nl": "Herhaling van de in B ontstane prikkelreeks zonder terugkoppeling (replay)",
+   "fr": "Répétition de la séquence de stimuli issue de B sans rétroaction (replay)",
+   "es": "Repetición de la secuencia de estímulos surgida en B sin retroalimentación (replay)"
+  },
+  "f7s_c_text": {
+   "de": "Dieselbe Reizfolge wie in B wird noch einmal abgespielt.",
+   "en": "The same stimulus sequence as in B is played back once more.",
+   "nl": "Dezelfde prikkelreeks als in B wordt nog een keer afgespeeld.",
+   "fr": "La même séquence de stimuli qu’en B est rejouée une nouvelle fois.",
+   "es": "La misma secuencia de estímulos que en B se reproduce otra vez."
+  },
+  "f7s_reizfolge": {
+   "de": "Reizfolge",
+   "en": "Stimulus sequence",
+   "nl": "Prikkelreeks",
+   "fr": "Séquence de stimuli",
+   "es": "Secuencia de estímulos"
+  },
+  "f7s_myzel": {
+   "de": "Myzel",
+   "en": "Mycelium",
+   "nl": "Mycelium",
+   "fr": "Mycélium",
+   "es": "Micelio"
+  },
+  "f7s_messung": {
+   "de": "Messung",
+   "en": "Measurement",
+   "nl": "Meting",
+   "fr": "Mesure",
+   "es": "Medición"
+  },
+  "f7s_rueck_b": {
+   "de": "Rückkopplung: Die Messung bestimmt den nächsten Reiz mit.",
+   "en": "Feedback: the measurement helps determine the next stimulus.",
+   "nl": "Terugkoppeling: de meting bepaalt mee wat de volgende prikkel is.",
+   "fr": "Rétroaction : la mesure contribue à déterminer le stimulus suivant.",
+   "es": "Retroalimentación: la medición contribuye a determinar el siguiente estímulo."
+  },
+  "f7s_rueck_c": {
+   "de": "Reizfolge aus B, ohne Anpassung an die laufende Messung",
+   "en": "Stimulus sequence from B, without adjustment to the ongoing measurement",
+   "nl": "Prikkelreeks uit B, zonder aanpassing aan de lopende meting",
+   "fr": "Séquence de stimuli issue de B, sans adaptation à la mesure en cours",
+   "es": "Secuencia de estímulos de B, sin adaptación a la medición en curso"
+  },
+  "f7s_hinweis": {
+   "de": "Der Vergleich von B und C kann Hinweise darauf geben, welche Bedeutung die Rückkopplung selbst hat. Eine eindeutige Zuordnung garantiert die identische Reizfolge allein nicht: Vorgeschichte, Nachwirkungen vorhergehender Versuche und vergleichbare Ausgangsbedingungen müssen mitberücksichtigt werden.",
+   "en": "Comparing B and C can provide indications of the significance of the feedback itself. The identical stimulus sequence alone does not guarantee a clear attribution: history, after-effects of previous experiments and comparable starting conditions must also be taken into account.",
+   "nl": "De vergelijking van B en C kan aanwijzingen geven over de betekenis van de terugkoppeling zelf. De identieke prikkelreeks alleen garandeert geen eenduidige toewijzing: voorgeschiedenis, nawerkingen van eerdere proeven en vergelijkbare beginomstandigheden moeten mee in aanmerking worden genomen.",
+   "fr": "La comparaison de B et C peut donner des indications sur l’importance de la rétroaction elle-même. La séquence de stimuli identique ne garantit pas à elle seule une attribution univoque : l’histoire, les effets persistants des essais précédents et des conditions initiales comparables doivent aussi être pris en compte.",
+   "es": "La comparación de B y C puede dar indicios sobre la importancia de la propia retroalimentación. La secuencia de estímulos idéntica por sí sola no garantiza una atribución inequívoca: hay que tener en cuenta también la historia previa, los efectos posteriores de ensayos anteriores y unas condiciones iniciales comparables."
+  },
+  "f7s_unterschrift": {
+   "de": "Vereinfachtes methodisches Schema. Die dargestellten Reizfolgen sind rein illustrativ.",
+   "en": "Simplified methodological diagram. The stimulus sequences shown are purely illustrative.",
+   "nl": "Vereenvoudigd methodologisch schema. De getoonde prikkelreeksen zijn louter illustratief.",
+   "fr": "Schéma méthodologique simplifié. Les séquences de stimuli représentées sont purement illustratives.",
+   "es": "Esquema metodológico simplificado. Las secuencias de estímulos mostradas son meramente ilustrativas."
+  },
+  "f7_a5": {
+   "de": "Dabei müssen wir besonders darauf achten, ob die beobachteten Veränderungen tatsächlich mit dem Pilzgeflecht zusammenhängen oder ob sie durch Veränderungen der Messbedingungen oder durch die Regeln der Steuerung selbst entstehen.",
+   "en": "In doing so we must pay particular attention to whether the observed changes are actually related to the fungal network or whether they arise from changes in the measuring conditions or from the rules of the control itself.",
+   "nl": "Daarbij moeten we er bijzonder op letten of de waargenomen veranderingen werkelijk met het schimmelnetwerk samenhangen of dat ze ontstaan door veranderingen in de meetomstandigheden of door de regels van de besturing zelf.",
+   "fr": "Nous devons alors être particulièrement attentifs à savoir si les variations observées sont réellement liées au réseau fongique ou si elles résultent de changements des conditions de mesure ou des règles mêmes de la commande.",
+   "es": "Al hacerlo debemos prestar especial atención a si los cambios observados están realmente relacionados con la red fúngica o si se deben a cambios en las condiciones de medición o a las propias reglas del control."
+  },
+  "f7_a5b": {
+   "de": "Für eine biologische Beteiligung spräche, wenn die Veränderung unter vergleichbaren Reizbedingungen reproduzierbar auftritt und sich durch Kontrollen nicht hinreichend auf Veränderungen an den Elektroden, am Substrat oder an den übrigen Messbedingungen zurückführen lässt.",
+   "en": "A biological contribution would be indicated if the change occurs reproducibly under comparable stimulus conditions and cannot be sufficiently attributed, through controls, to changes in the electrodes, the substrate or the other measurement conditions.",
+   "nl": "Voor een biologische betrokkenheid zou pleiten als de verandering onder vergelijkbare prikkelomstandigheden reproduceerbaar optreedt en zich met controles niet voldoende laat herleiden tot veranderingen aan de elektroden, het substraat of de overige meetomstandigheden.",
+   "fr": "Une participation biologique serait plausible si le changement se produit de manière reproductible dans des conditions de stimulation comparables et ne peut pas être suffisamment attribué, au moyen de contrôles, à des modifications des électrodes, du substrat ou des autres conditions de mesure.",
+   "es": "A favor de una participación biológica hablaría que el cambio aparezca de forma reproducible en condiciones de estimulación comparables y que, mediante controles, no pueda atribuirse suficientemente a cambios en los electrodos, en el sustrato o en las demás condiciones de medición."
+  },
+  "f7_a6": {
+   "de": "Eine Steuerung, die vor allem auf Veränderungen reagiert, die sie selbst im Messsignal verursacht hat, kann uns nur wenig über das Pilzgeflecht verraten.",
+   "en": "A control that mainly responds to changes it has itself caused in the measurement signal can tell us little about the fungal network.",
+   "nl": "Een besturing die vooral reageert op veranderingen die ze zelf in het meetsignaal heeft veroorzaakt, kan ons maar weinig over het schimmelnetwerk vertellen.",
+   "fr": "Une commande qui réagit surtout à des variations qu’elle a elle-même provoquées dans le signal mesuré ne peut pas nous apprendre grand-chose sur le réseau fongique.",
+   "es": "Un control que reacciona sobre todo a cambios que él mismo ha provocado en la señal medida puede decirnos poco sobre la red fúngica."
+  },
+  "f7_schluss": {
+   "de": "Wir untersuchen zunächst, wie sich Myzel und technisches System wechselseitig beeinflussen und welche Rolle Zustand und Vorgeschichte dabei spielen. Ob bestimmte Wechselwirkungen darüber hinaus sinnvoll als Kommunikation beschrieben werden können, erfordert eigene, überprüfbare Kriterien.",
+   "en": "We are first investigating how mycelium and the technical system influence each other and what role state and history play in this. Whether certain interactions can meaningfully be described as communication beyond that requires its own testable criteria.",
+   "nl": "We onderzoeken eerst hoe mycelium en technisch systeem elkaar wederzijds beïnvloeden en welke rol toestand en voorgeschiedenis daarbij spelen. Of bepaalde wisselwerkingen daarnaast zinvol als communicatie kunnen worden beschreven, vereist eigen, toetsbare criteria.",
+   "fr": "Nous étudions d’abord comment le mycélium et le système technique s’influencent mutuellement et quel rôle jouent l’état et l’histoire. Savoir si certaines interactions peuvent en outre être décrites de manière pertinente comme une communication exige des critères propres et vérifiables.",
+   "es": "Primero investigamos cómo se influyen mutuamente el micelio y el sistema técnico y qué papel desempeñan en ello el estado y la historia previa. Si determinadas interacciones pueden describirse además de forma razonable como comunicación requiere criterios propios y comprobables."
+  },
+  "f7_dank": {
+   "de": "Wir danken Mag. Dr. phil. Lucas Pawlik, Leiter des Ethikrats und der Mind Soul Forschung der MYCOVERSE Stiftung, für seine kybernetischen Impulse und den wissenschaftlichen Austausch bei der Ausarbeitung dieser Forschungsfrage.",
+   "en": "We thank Mag. Dr. phil. Lucas Pawlik, head of the Ethics Council and of Mind Soul Research at the MYCOVERSE Foundation, for his cybernetic input and the scientific exchange in developing this research question.",
+   "nl": "Wij danken Mag. Dr. phil. Lucas Pawlik, hoofd van de ethiekraad en van het Mind Soul-onderzoek van de MYCOVERSE Stiftung, voor zijn cybernetische impulsen en de wetenschappelijke uitwisseling bij het uitwerken van deze onderzoeksvraag.",
+   "fr": "Nous remercions Mag. Dr. phil. Lucas Pawlik, directeur du conseil d’éthique et de la recherche Mind Soul de la fondation MYCOVERSE, pour ses impulsions cybernétiques et les échanges scientifiques lors de l’élaboration de cette question de recherche.",
+   "es": "Agradecemos a Mag. Dr. phil. Lucas Pawlik, director del Consejo de Ética y de la investigación Mind Soul de la Fundación MYCOVERSE, sus impulsos cibernéticos y el intercambio científico en la elaboración de esta pregunta de investigación."
+  },
+  "u_marke": {
+   "de": "Der Weg zur Antwort",
+   "en": "The path to an answer",
+   "nl": "De weg naar een antwoord",
+   "fr": "Le chemin vers une réponse",
+   "es": "El camino hacia una respuesta"
+  },
+  "u_h": {
+   "de": "Wie aus Fragen Untersuchungen werden",
+   "en": "How questions become studies",
+   "nl": "Hoe vragen onderzoeken worden",
+   "fr": "Comment les questions deviennent des études",
+   "es": "Cómo las preguntas se convierten en estudios"
+  },
+  "u_p1": {
+   "de": "Zwischen einer Forschungsfrage und einer belastbaren Antwort liegt viel Arbeit. Drei Grundsätze leiten uns dabei.",
+   "en": "There is a lot of work between a research question and a robust answer. Three principles guide us.",
+   "nl": "Tussen een onderzoeksvraag en een betrouwbaar antwoord ligt veel werk. Drie principes leiden ons daarbij.",
+   "fr": "Entre une question de recherche et une réponse solide, il y a beaucoup de travail. Trois principes nous guident.",
+   "es": "Entre una pregunta de investigación y una respuesta sólida hay mucho trabajo. Nos guían tres principios."
+  },
+  "u_1_h": {
+   "de": "Vorher festlegen",
+   "en": "Decide in advance",
+   "nl": "Vooraf vastleggen",
+   "fr": "Fixer à l’avance",
+   "es": "Fijar de antemano"
+  },
+  "u_1_p": {
+   "de": "Bevor wir mit einer Untersuchung beginnen, beschreiben wir, was wir prüfen möchten, wie wir die Daten auswerten und welche Ergebnisse für oder gegen eine mögliche Erklärung sprechen würden.",
+   "en": "Before we begin a study, we describe what we want to test, how we will analyse the data and which results would speak for or against a possible explanation.",
+   "nl": "Voordat we met een onderzoek beginnen, beschrijven we wat we willen toetsen, hoe we de gegevens analyseren en welke resultaten voor of tegen een mogelijke verklaring zouden pleiten.",
+   "fr": "Avant de commencer une étude, nous décrivons ce que nous voulons vérifier, comment nous analyserons les données et quels résultats parleraient en faveur ou en défaveur d’une explication possible.",
+   "es": "Antes de comenzar un estudio, describimos qué queremos comprobar, cómo analizaremos los datos y qué resultados hablarían a favor o en contra de una posible explicación."
+  },
+  "u_2_h": {
+   "de": "Die Werkzeuge zuerst prüfen",
+   "en": "Test the tools first",
+   "nl": "Eerst de instrumenten toetsen",
+   "fr": "Vérifier d’abord les outils",
+   "es": "Comprobar primero las herramientas"
+  },
+  "u_2_p1": {
+   "de": "Unsere Auswerteverfahren erproben wir bereits an simulierten Messdaten. Da wir wissen, welche Eigenschaften und Muster wir diesen Daten gegeben haben, können wir untersuchen, welche davon unsere Verfahren erkennen und ob sie möglicherweise Zusammenhänge erkennen, die wir gar nicht vorgesehen haben.",
+   "en": "We are already testing our analysis methods on simulated measurement data. Because we know which properties and patterns we gave these data, we can examine which of them our methods detect and whether they perhaps detect relationships we never built in.",
+   "nl": "Onze analysemethoden testen we al op gesimuleerde meetgegevens. Omdat we weten welke eigenschappen en patronen we deze gegevens hebben meegegeven, kunnen we onderzoeken welke daarvan onze methoden herkennen en of ze misschien verbanden herkennen die we helemaal niet hadden voorzien.",
+   "fr": "Nous testons déjà nos méthodes d’analyse sur des données de mesure simulées. Comme nous savons quelles propriétés et quels motifs nous avons donnés à ces données, nous pouvons examiner lesquels nos méthodes détectent et si elles détectent peut-être des liens que nous n’avions pas du tout prévus.",
+   "es": "Ya estamos probando nuestros métodos de análisis con datos de medición simulados. Como sabemos qué propiedades y patrones dimos a estos datos, podemos examinar cuáles detectan nuestros métodos y si quizá detectan relaciones que no habíamos previsto en absoluto."
+  },
+  "u_2_p2": {
+   "de": "Simulationen, methodische Untersuchungen und tatsächliche Feldmessungen halten wir dabei klar voneinander getrennt.",
+   "en": "We keep simulations, methodological studies and actual field measurements clearly separate.",
+   "nl": "Simulaties, methodologisch onderzoek en echte veldmetingen houden we daarbij duidelijk van elkaar gescheiden.",
+   "fr": "Nous séparons clairement les simulations, les études méthodologiques et les mesures réelles sur le terrain.",
+   "es": "Mantenemos claramente separadas las simulaciones, los estudios metodológicos y las mediciones de campo reales."
+  },
+  "u_3_h": {
+   "de": "Auch negative Ergebnisse veröffentlichen",
+   "en": "Publish negative results too",
+   "nl": "Ook negatieve resultaten publiceren",
+   "fr": "Publier aussi les résultats négatifs",
+   "es": "Publicar también los resultados negativos"
+  },
+  "u_3_p": {
+   "de": "Nicht nur die erwarteten oder besonders interessanten Ergebnisse sind für unsere Forschung von Bedeutung. Auch unerwartete, widersprüchliche und negative Ergebnisse helfen uns, die untersuchten Vorgänge und die Grenzen unserer Methoden besser zu verstehen.",
+   "en": "It is not only the expected or particularly interesting results that matter for our research. Unexpected, contradictory and negative results also help us to better understand the processes studied and the limits of our methods.",
+   "nl": "Niet alleen de verwachte of bijzonder interessante resultaten zijn voor ons onderzoek van belang. Ook onverwachte, tegenstrijdige en negatieve resultaten helpen ons de onderzochte processen en de grenzen van onze methoden beter te begrijpen.",
+   "fr": "Ce ne sont pas seulement les résultats attendus ou particulièrement intéressants qui comptent pour notre recherche. Les résultats inattendus, contradictoires et négatifs nous aident aussi à mieux comprendre les processus étudiés et les limites de nos méthodes.",
+   "es": "Para nuestra investigación no solo importan los resultados esperados o especialmente interesantes. Los resultados inesperados, contradictorios y negativos también nos ayudan a comprender mejor los procesos estudiados y los límites de nuestros métodos."
+  },
+  "u_p2": {
+   "de": "Wie wir dabei im Einzelnen vorgehen, beschreiben wir auf der Seite „Wie wir forschen“.",
+   "en": "We describe how we proceed in detail on the page “How we do research”.",
+   "nl": "Hoe we daarbij precies te werk gaan, beschrijven we op de pagina ‘Hoe we onderzoek doen’.",
+   "fr": "Nous décrivons notre démarche en détail sur la page « Notre façon de chercher ».",
+   "es": "Cómo procedemos en detalle lo describimos en la página «Cómo investigamos»."
+  },
+  "u_p3": {
+   "de": "Unter „Wo wir stehen“ zeigen wir den aktuellen Stand unserer Arbeit. Im Datenlabor kannst du dir selbst ansehen, wie unsere simulierten Messdaten verarbeitet und ausgewertet werden.",
+   "en": "Under “Where we stand” we show the current state of our work. In the Data Lab you can see for yourself how our simulated measurement data are processed and analysed.",
+   "nl": "Onder ‘Waar we staan’ laten we de huidige stand van ons werk zien. In het Datalab kun je zelf bekijken hoe onze gesimuleerde meetgegevens worden verwerkt en geanalyseerd.",
+   "fr": "Sous « Où nous en sommes », nous présentons l’état actuel de nos travaux. Dans le Laboratoire de données, tu peux voir par toi-même comment nos données de mesure simulées sont traitées et analysées.",
+   "es": "En «Dónde estamos» mostramos el estado actual de nuestro trabajo. En el Laboratorio de datos puedes ver por ti mismo cómo se procesan y analizan nuestros datos de medición simulados."
+  },
+  "link_wie_wir_forschen": {
+   "de": "Wie wir forschen",
+   "en": "How we do research",
+   "nl": "Hoe we onderzoek doen",
+   "fr": "Notre façon de chercher",
+   "es": "Cómo investigamos"
+  },
+  "link_wo_wir_stehen": {
+   "de": "Wo wir stehen",
+   "en": "Where we stand",
+   "nl": "Waar we staan",
+   "fr": "Où nous en sommes",
+   "es": "Dónde estamos"
+  },
+  "link_datenlabor": {
+   "de": "Datenlabor",
+   "en": "Data Lab",
+   "nl": "Datalab",
+   "fr": "Laboratoire de données",
+   "es": "Laboratorio de datos"
+  },
+  "a_marke": {
+   "de": "Ausblick",
+   "en": "Outlook",
+   "nl": "Vooruitblik",
+   "fr": "Perspectives",
+   "es": "Perspectivas"
+  },
+  "a_h": {
+   "de": "Wohin das führen könnte",
+   "en": "Where this could lead",
+   "nl": "Waar dit toe zou kunnen leiden",
+   "fr": "Où cela pourrait mener",
+   "es": "Adónde podría llevar esto"
+  },
+  "a_p1": {
+   "de": "Unser erstes Ziel ist es, die Vorgänge im Boden besser zu verstehen.",
+   "en": "Our first goal is to better understand the processes in the soil.",
+   "nl": "Ons eerste doel is de processen in de bodem beter te begrijpen.",
+   "fr": "Notre premier objectif est de mieux comprendre les processus qui se déroulent dans le sol.",
+   "es": "Nuestro primer objetivo es comprender mejor los procesos del suelo."
+  },
+  "a_p2": {
+   "de": "Vielleicht ergeben sich aus unseren Untersuchungen eines Tages auch Erkenntnisse, die über die Grundlagenforschung hinaus von Bedeutung sind. Noch wissen wir nicht, ob und in welcher Form das möglich sein wird.",
+   "en": "Perhaps one day our studies will also yield findings that matter beyond basic research. We do not yet know whether, and in what form, that will be possible.",
+   "nl": "Misschien leveren onze onderzoeken ooit ook inzichten op die buiten het fundamenteel onderzoek van betekenis zijn. We weten nog niet of en in welke vorm dat mogelijk zal zijn.",
+   "fr": "Peut-être nos études livreront-elles un jour aussi des connaissances importantes au-delà de la recherche fondamentale. Nous ne savons pas encore si, et sous quelle forme, ce sera possible.",
+   "es": "Quizá algún día nuestros estudios aporten también conocimientos relevantes más allá de la investigación básica. Aún no sabemos si será posible ni de qué forma."
+  },
+  "a_lw_h": {
+   "de": "Landwirtschaft",
+   "en": "Agriculture",
+   "nl": "Landbouw",
+   "fr": "Agriculture",
+   "es": "Agricultura"
+  },
+  "a_lw_p1a": {
+   "de": "Wie wichtig die Zusammenarbeit zwischen Pflanzen und Mykorrhizapilzen sein kann, zeigen bereits zahlreiche Untersuchungen. Unter Wassermangel können Pflanzen mit arbuskulärer Mykorrhiza Wachstumsvorteile haben.",
+   "en": "Numerous studies already show how important the partnership between plants and mycorrhizal fungi can be. Under water shortage, plants with arbuscular mycorrhiza can have growth advantages.",
+   "nl": "Hoe belangrijk de samenwerking tussen planten en mycorrhizaschimmels kan zijn, tonen talrijke onderzoeken al aan. Bij watertekort kunnen planten met arbusculaire mycorrhiza groeivoordelen hebben.",
+   "fr": "De nombreuses études montrent déjà combien la coopération entre les plantes et les champignons mycorhiziens peut être importante. En cas de manque d’eau, les plantes associées à une mycorhize arbusculaire peuvent présenter des avantages de croissance.",
+   "es": "Numerosos estudios muestran ya lo importante que puede ser la colaboración entre las plantas y los hongos micorrícicos. Con escasez de agua, las plantas con micorriza arbuscular pueden tener ventajas de crecimiento."
+  },
+  "a_lw_p1b": {
+   "de": "Wie ausgeprägt solche Vorteile unter natürlichen Bedingungen sind, hängt jedoch von vielen Faktoren ab.",
+   "en": "How pronounced such advantages are under natural conditions, however, depends on many factors.",
+   "nl": "Hoe uitgesproken zulke voordelen onder natuurlijke omstandigheden zijn, hangt echter van veel factoren af.",
+   "fr": "L’ampleur de ces avantages en conditions naturelles dépend toutefois de nombreux facteurs.",
+   "es": "Sin embargo, lo marcadas que sean estas ventajas en condiciones naturales depende de muchos factores."
+  },
+  "a_lw_p2": {
+   "de": "Falls sich Zusammenhänge zwischen der elektrischen Aktivität von Pilzgeflechten und Trockenstress oder Nährstoffmangel nachweisen lassen, könnten solche Messungen eines Tages bestehende Untersuchungsmethoden in der Landwirtschaft ergänzen.",
+   "en": "If relationships between the electrical activity of fungal networks and drought stress or nutrient deficiency can be demonstrated, such measurements could one day complement existing methods of investigation in agriculture.",
+   "nl": "Als er verbanden tussen de elektrische activiteit van schimmelnetwerken en droogtestress of nutriëntentekort kunnen worden aangetoond, zouden zulke metingen ooit bestaande onderzoeksmethoden in de landbouw kunnen aanvullen.",
+   "fr": "S’il était possible de démontrer des liens entre l’activité électrique des réseaux fongiques et le stress hydrique ou les carences nutritives, de telles mesures pourraient un jour compléter les méthodes d’analyse existantes en agriculture.",
+   "es": "Si pudieran demostrarse relaciones entre la actividad eléctrica de las redes fúngicas y el estrés hídrico o la falta de nutrientes, estas mediciones podrían algún día complementar los métodos de análisis existentes en la agricultura."
+  },
+  "a_wald_h": {
+   "de": "Wald",
+   "en": "Forests",
+   "nl": "Bos",
+   "fr": "Forêt",
+   "es": "Bosque"
+  },
+  "a_wald_p1": {
+   "de": "Auch Wälder sind Trockenperioden, Hitze und anderen Belastungen ausgesetzt. Wie die unterirdische Lebensgemeinschaft aus Pflanzen und Pilzen darauf reagiert, ist nicht immer unmittelbar erkennbar.",
+   "en": "Forests, too, are exposed to dry spells, heat and other stresses. How the underground community of plants and fungi responds to them is not always immediately apparent.",
+   "nl": "Ook bossen worden blootgesteld aan droge perioden, hitte en andere belastingen. Hoe de ondergrondse levensgemeenschap van planten en schimmels daarop reageert, is niet altijd direct zichtbaar.",
+   "fr": "Les forêts aussi sont exposées à des périodes de sécheresse, à la chaleur et à d’autres contraintes. La manière dont la communauté souterraine de plantes et de champignons y réagit n’est pas toujours immédiatement perceptible.",
+   "es": "También los bosques están expuestos a periodos secos, calor y otras presiones. Cómo reacciona a ellos la comunidad subterránea de plantas y hongos no siempre es evidente a primera vista."
+  },
+  "a_wald_p2": {
+   "de": "Langfristige Messungen könnten möglicherweise dazu beitragen, Veränderungen im Boden während Trockenperioden, Hitze oder anderer Belastungen besser zu verstehen.",
+   "en": "Long-term measurements could possibly help us better understand changes in the soil during dry spells, heat or other stresses.",
+   "nl": "Langdurige metingen zouden mogelijk kunnen bijdragen aan een beter begrip van veranderingen in de bodem tijdens droge perioden, hitte of andere belastingen.",
+   "fr": "Des mesures à long terme pourraient peut-être aider à mieux comprendre les changements du sol pendant les sécheresses, les vagues de chaleur ou d’autres contraintes.",
+   "es": "Las mediciones a largo plazo podrían quizá ayudar a comprender mejor los cambios del suelo durante periodos secos, olas de calor u otras presiones."
+  },
+  "a_wald_p3": {
+   "de": "Ob sich dabei Veränderungen erkennen lassen, bevor sie an den Bäumen selbst sichtbar werden, wäre eine besonders interessante weiterführende Frage.",
+   "en": "Whether changes could be detected before they become visible in the trees themselves would be a particularly interesting further question.",
+   "nl": "Of daarbij veranderingen te herkennen zijn voordat ze aan de bomen zelf zichtbaar worden, zou een bijzonder interessante vervolgvraag zijn.",
+   "fr": "Savoir si l’on peut ainsi détecter des changements avant qu’ils ne deviennent visibles sur les arbres eux-mêmes serait une question complémentaire particulièrement intéressante.",
+   "es": "Si así pudieran detectarse cambios antes de que se hagan visibles en los propios árboles sería una pregunta complementaria especialmente interesante."
+  },
+  "a_bk_h": {
+   "de": "Boden und Klima",
+   "en": "Soil and climate",
+   "nl": "Bodem en klimaat",
+   "fr": "Sol et climat",
+   "es": "Suelo y clima"
+  },
+  "a_bk_p1": {
+   "de": "Pflanzen geben jedes Jahr große Mengen Kohlenstoff an ihre Mykorrhizapilze weiter. Welche Wege dieser Kohlenstoff anschließend nimmt und wie lange er im Boden verbleibt, ist noch nicht ausreichend geklärt.",
+   "en": "Every year, plants pass large amounts of carbon on to their mycorrhizal fungi. Which routes this carbon then takes and how long it remains in the soil has not yet been sufficiently clarified.",
+   "nl": "Planten geven elk jaar grote hoeveelheden koolstof door aan hun mycorrhizaschimmels. Welke wegen deze koolstof daarna volgt en hoe lang hij in de bodem blijft, is nog niet voldoende opgehelderd.",
+   "fr": "Chaque année, les plantes transmettent de grandes quantités de carbone à leurs champignons mycorhiziens. Les chemins que prend ensuite ce carbone et la durée pendant laquelle il reste dans le sol ne sont pas encore suffisamment élucidés.",
+   "es": "Cada año, las plantas transfieren grandes cantidades de carbono a sus hongos micorrícicos. Qué caminos sigue después ese carbono y cuánto tiempo permanece en el suelo aún no se ha aclarado suficientemente."
+  },
+  "a_bk_p2": {
+   "de": "Ob elektrische Messungen dazu beitragen können, einzelne biologische Vorgänge innerhalb dieses Kreislaufs besser zu beobachten, wissen wir noch nicht. Sollten sich belastbare Zusammenhänge zeigen, könnten sie einen zusätzlichen Einblick in die Veränderungen zwischen herkömmlichen Bodenuntersuchungen ermöglichen.",
+   "en": "We do not yet know whether electrical measurements can help to observe individual biological processes within this cycle more closely. Should robust relationships emerge, they could offer additional insight into the changes that take place between conventional soil analyses.",
+   "nl": "Of elektrische metingen kunnen helpen om afzonderlijke biologische processen binnen deze kringloop beter waar te nemen, weten we nog niet. Mochten er betrouwbare verbanden blijken, dan zouden ze een extra inkijk kunnen bieden in de veranderingen tussen gangbare bodemonderzoeken.",
+   "fr": "Nous ne savons pas encore si des mesures électriques peuvent aider à mieux observer certains processus biologiques au sein de ce cycle. Si des liens solides apparaissaient, ils pourraient offrir un éclairage supplémentaire sur les changements qui surviennent entre deux analyses de sol classiques.",
+   "es": "Aún no sabemos si las mediciones eléctricas pueden ayudar a observar mejor determinados procesos biológicos dentro de este ciclo. Si se mostraran relaciones sólidas, podrían ofrecer una visión adicional de los cambios que se producen entre los análisis de suelo convencionales."
+  },
+  "a_gf_h": {
+   "de": "Grundlagenforschung",
+   "en": "Basic research",
+   "nl": "Fundamenteel onderzoek",
+   "fr": "Recherche fondamentale",
+   "es": "Investigación básica"
+  },
+  "a_gf_p1": {
+   "de": "Auch unabhängig von möglichen praktischen Anwendungen wäre es ein Gewinn, besser zu verstehen, welche Rolle elektrische Vorgänge für das Leben von Pilzen spielen.",
+   "en": "Quite apart from any practical applications, it would be a gain to understand better what role electrical processes play in the life of fungi.",
+   "nl": "Ook los van mogelijke praktische toepassingen zou het winst zijn om beter te begrijpen welke rol elektrische processen spelen in het leven van schimmels.",
+   "fr": "Indépendamment de toute application pratique, ce serait déjà un acquis de mieux comprendre le rôle que jouent les processus électriques dans la vie des champignons.",
+   "es": "Incluso al margen de posibles aplicaciones prácticas, sería un avance comprender mejor qué papel desempeñan los procesos eléctricos en la vida de los hongos."
+  },
+  "a_gf_p2": {
+   "de": "Langfristige Messreihen an unterschiedlichen Standorten könnten dazu beitragen, bestehende Erkenntnisse zu ergänzen, neue Zusammenhänge zu erkennen und weitere Forschungsfragen zu entwickeln.",
+   "en": "Long-term series of measurements at different sites could help to complement existing knowledge, identify new relationships and develop further research questions.",
+   "nl": "Langdurige meetreeksen op verschillende locaties zouden kunnen bijdragen aan het aanvullen van bestaande kennis, het herkennen van nieuwe verbanden en het ontwikkelen van verdere onderzoeksvragen.",
+   "fr": "Des séries de mesures à long terme sur différents sites pourraient contribuer à compléter les connaissances existantes, à reconnaître de nouveaux liens et à formuler de nouvelles questions de recherche.",
+   "es": "Las series de mediciones a largo plazo en distintos lugares podrían contribuir a completar los conocimientos existentes, reconocer nuevas relaciones y desarrollar nuevas preguntas de investigación."
+  },
+  "a_ue_h": {
+   "de": "Das Unerwartete",
+   "en": "The unexpected",
+   "nl": "Het onverwachte",
+   "fr": "L’inattendu",
+   "es": "Lo inesperado"
+  },
+  "a_ue_p1": {
+   "de": "Vielleicht sind die wertvollsten Beobachtungen eines Tages diejenigen, nach denen wir heute noch gar nicht suchen.",
+   "en": "Perhaps one day the most valuable observations will be those we are not even looking for today.",
+   "nl": "Misschien zijn de waardevolste waarnemingen ooit juist die waarnaar we vandaag nog helemaal niet zoeken.",
+   "fr": "Peut-être les observations les plus précieuses seront-elles un jour celles que nous ne cherchons même pas aujourd’hui.",
+   "es": "Quizá algún día las observaciones más valiosas sean aquellas que hoy ni siquiera buscamos."
+  },
+  "a_ue_p2": {
+   "de": "Wer über lange Zeiträume und an vielen unterschiedlichen Orten misst, stößt möglicherweise auf Zusammenhänge, die sich keiner unserer bisherigen Forschungsfragen zuordnen lassen.",
+   "en": "Anyone who measures over long periods and at many different places may come across relationships that do not fit any of our current research questions.",
+   "nl": "Wie over lange perioden en op veel verschillende plaatsen meet, stuit mogelijk op verbanden die bij geen van onze huidige onderzoeksvragen passen.",
+   "fr": "Qui mesure sur de longues périodes et en de nombreux endroits différents tombera peut-être sur des liens qui ne relèvent d’aucune de nos questions de recherche actuelles.",
+   "es": "Quien mide durante largos periodos y en muchos lugares distintos quizá encuentre relaciones que no encajan en ninguna de nuestras preguntas de investigación actuales."
+  },
+  "a_ue_p3": {
+   "de": "Auch solchen Beobachtungen wollen wir nachgehen.",
+   "en": "We want to follow up such observations too.",
+   "nl": "Ook zulke waarnemingen willen we nagaan.",
+   "fr": "Ces observations-là aussi, nous voulons les approfondir.",
+   "es": "También queremos investigar ese tipo de observaciones."
+  },
+  "a_kernsatz": {
+   "de": "Das sind Möglichkeiten, keine Ergebnisse. Ob sie tragen, entscheiden die Daten.",
+   "en": "These are possibilities, not results. Whether they hold up, the data will decide.",
+   "nl": "Dit zijn mogelijkheden, geen resultaten. Of ze standhouden, bepalen de gegevens.",
+   "fr": "Ce sont des possibilités, pas des résultats. Ce sont les données qui diront si elles tiennent.",
+   "es": "Son posibilidades, no resultados. Si se sostienen, lo decidirán los datos."
+  },
+  "weiter_titel": {
+   "de": "Wie wir forschen",
+   "en": "How we do research",
+   "nl": "Hoe we onderzoek doen",
+   "fr": "Notre façon de chercher",
+   "es": "Cómo investigamos"
+  },
+  "weiter_text": {
+   "de": "Weiter auf dem Erkenntnisweg",
+   "en": "Continue on the path of discovery",
+   "nl": "Verder op het kennispad",
+   "fr": "Suite du chemin de connaissance",
+   "es": "Sigue el camino del conocimiento"
+  },
+  "zurueck": {
+   "de": "Zurück: Was wir wissen – und was nicht",
+   "en": "Back: What we know – and what we don’t",
+   "nl": "Terug: Wat we weten – en wat niet",
+   "fr": "Retour : Ce que nous savons – et ce que nous ignorons",
+   "es": "Volver: Lo que sabemos y lo que no"
+  },
+  "seitenanfang": {
+   "de": "Zum Seitenanfang",
+   "en": "Back to top",
+   "nl": "Naar boven",
+   "fr": "Haut de page",
+   "es": "Volver arriba"
+  },
+  "quellen_marke": {
+   "de": "Nachweise",
+   "en": "References",
+   "nl": "Verantwoording",
+   "fr": "Références",
+   "es": "Referencias"
+  },
+  "quellen_h": {
+   "de": "Quellen",
+   "en": "Sources",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "quellen_hinweis": {
+   "de": "Die Nummern entsprechen der Reihenfolge, in der die Arbeiten im Text zuerst genannt werden. Mit ↩ geht es zurück zur Textstelle.",
+   "en": "The numbers follow the order in which the works are first mentioned in the text. ↩ takes you back to the passage.",
+   "nl": "De nummers volgen de volgorde waarin de publicaties voor het eerst in de tekst worden genoemd. Met ↩ ga je terug naar de tekstplaats.",
+   "fr": "Les numéros suivent l’ordre dans lequel les travaux sont cités pour la première fois dans le texte. ↩ ramène au passage concerné.",
+   "es": "Los números siguen el orden en que se citan por primera vez los trabajos en el texto. Con ↩ se vuelve al pasaje."
+  },
+  "bildnachweis_ende": {
+   "de": "Bildnachweise stehen jeweils direkt unter den Abbildungen. Alle Quellen des Projekts: Quellen.",
+   "en": "Image credits appear directly below each image. All of the project’s sources: Sources.",
+   "nl": "De fotoverantwoording staat telkens direct onder de afbeeldingen. Alle bronnen van het project: Bronnen.",
+   "fr": "Les crédits figurent directement sous chaque image. Toutes les sources du projet : Sources.",
+   "es": "Los créditos de las imágenes figuran directamente debajo de cada una. Todas las fuentes del proyecto: Fuentes."
+  },
+  "v_01": {
+   "de": "Naturaufnahme · Verzweigte weiße Pilzfäden (Myzel) auf Walderde unter Laub · Foto: <a href=\"https://commons.wikimedia.org/wiki/User:FungiFriendly\">FungiFriendly</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.de\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:The_root-like_Mycelium_of_a_fungus.jpg\">Wikimedia Commons</a>, Ausschnitt",
+   "en": "Nature photograph · Branching white fungal threads (mycelium) on forest soil beneath leaf litter · Photo: <a href=\"https://commons.wikimedia.org/wiki/User:FungiFriendly\">FungiFriendly</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.en\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:The_root-like_Mycelium_of_a_fungus.jpg\">Wikimedia Commons</a>, cropped",
+   "nl": "Natuuropname · Vertakte witte schimmeldraden (mycelium) op bosgrond onder bladstrooisel · Foto: <a href=\"https://commons.wikimedia.org/wiki/User:FungiFriendly\">FungiFriendly</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.nl\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:The_root-like_Mycelium_of_a_fungus.jpg\">Wikimedia Commons</a>, uitsnede",
+   "fr": "Photographie nature · Filaments fongiques blancs ramifiés (mycélium) sur une terre forestière, sous la litière · Photo : <a href=\"https://commons.wikimedia.org/wiki/User:FungiFriendly\">FungiFriendly</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:The_root-like_Mycelium_of_a_fungus.jpg\">Wikimedia Commons</a>, recadré",
+   "es": "Fotografía de naturaleza · Filamentos fúngicos blancos ramificados (micelio) sobre tierra de bosque, bajo la hojarasca · Foto: <a href=\"https://commons.wikimedia.org/wiki/User:FungiFriendly\">FungiFriendly</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.es\">CC BY-SA 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:The_root-like_Mycelium_of_a_fungus.jpg\">Wikimedia Commons</a>, recortado"
+  },
+  "v_02": {
+   "de": "<a href=\"#warum\">Warum gerade elektrische Aktivität?</a>",
+   "en": "<a href=\"#warum\">Why electrical activity in particular?</a>",
+   "nl": "<a href=\"#warum\">Waarom juist elektrische activiteit?</a>",
+   "fr": "<a href=\"#warum\">Pourquoi précisément l’activité électrique ?</a>",
+   "es": "<a href=\"#warum\">¿Por qué precisamente la actividad eléctrica?</a>"
+  },
+  "v_03": {
+   "de": "<a href=\"#rahmen\">Sieben Fragen, zwei Zugänge</a>",
+   "en": "<a href=\"#rahmen\">Seven questions, two approaches</a>",
+   "nl": "<a href=\"#rahmen\">Zeven vragen, twee benaderingen</a>",
+   "fr": "<a href=\"#rahmen\">Sept questions, deux approches</a>",
+   "es": "<a href=\"#rahmen\">Siete preguntas, dos enfoques</a>"
+  },
+  "v_04": {
+   "de": "<a href=\"#untersuchungen\">Wie aus Fragen Untersuchungen werden</a>",
+   "en": "<a href=\"#untersuchungen\">How questions become studies</a>",
+   "nl": "<a href=\"#untersuchungen\">Hoe vragen onderzoeken worden</a>",
+   "fr": "<a href=\"#untersuchungen\">Comment les questions deviennent des études</a>",
+   "es": "<a href=\"#untersuchungen\">Cómo las preguntas se convierten en estudios</a>"
+  },
+  "v_05": {
+   "de": "<a href=\"#ausblick\">Wohin das führen könnte</a>",
+   "en": "<a href=\"#ausblick\">Where this could lead</a>",
+   "nl": "<a href=\"#ausblick\">Waar dit toe zou kunnen leiden</a>",
+   "fr": "<a href=\"#ausblick\">Où cela pourrait mener</a>",
+   "es": "<a href=\"#ausblick\">Adónde podría llevar esto</a>"
+  },
+  "v_06": {
+   "de": "<a href=\"#quellen\">Quellen</a>",
+   "en": "<a href=\"#quellen\">Sources</a>",
+   "nl": "<a href=\"#quellen\">Bronnen</a>",
+   "fr": "<a href=\"#quellen\">Sources</a>",
+   "es": "<a href=\"#quellen\">Fuentes</a>"
+  },
+  "v_07": {
+   "de": "Erinnern wir uns an das <a href=\"/was-wir-wissen#messung\">Beispiel auf der vorhergehenden Seite</a>: Nach einem Regenschauer verändert sich die elektrische Spannung an zwei Messstellen, an der zweiten etwas später als an der ersten.",
+   "en": "Let us recall the <a href=\"/was-wir-wissen#messung\">example on the previous page</a>: after a rain shower, the electrical voltage changes at two measuring points, at the second a little later than at the first.",
+   "nl": "Denk terug aan het <a href=\"/was-wir-wissen#messung\">voorbeeld op de vorige pagina</a>: na een regenbui verandert de elektrische spanning op twee meetpunten, op het tweede iets later dan op het eerste.",
+   "fr": "Rappelons-nous l’<a href=\"/was-wir-wissen#messung\">exemple de la page précédente</a> : après une averse, la tension électrique change en deux points de mesure, au second un peu plus tard qu’au premier.",
+   "es": "Recordemos el <a href=\"/was-wir-wissen#messung\">ejemplo de la página anterior</a>: tras un chaparrón, la tensión eléctrica cambia en dos puntos de medición, en el segundo algo más tarde que en el primero."
+  },
+  "v_08": {
+   "de": "Eigene Darstellung",
+   "en": "Our own illustration",
+   "nl": "Eigen weergave",
+   "fr": "Illustration réalisée par nos soins",
+   "es": "Ilustración propia"
+  },
+  "v_09": {
+   "de": "<a href=\"/wie-wir-forschen\">Wie wir forschen</a> <a href=\"/wo-wir-stehen\">Wo wir stehen</a> <a href=\"/biocomm/datenlabor\">Datenlabor</a>",
+   "en": "<a href=\"/wie-wir-forschen\">How we do research</a> <a href=\"/wo-wir-stehen\">Where we stand</a> <a href=\"/biocomm/datenlabor\">Data lab</a>",
+   "nl": "<a href=\"/wie-wir-forschen\">Hoe we onderzoek doen</a> <a href=\"/wo-wir-stehen\">Waar we staan</a> <a href=\"/biocomm/datenlabor\">Datalab</a>",
+   "fr": "<a href=\"/wie-wir-forschen\">Notre façon de chercher</a> <a href=\"/wo-wir-stehen\">Où nous en sommes</a> <a href=\"/biocomm/datenlabor\">Laboratoire de données</a>",
+   "es": "<a href=\"/wie-wir-forschen\">Cómo investigamos</a> <a href=\"/wo-wir-stehen\">Dónde estamos</a> <a href=\"/biocomm/datenlabor\">Laboratorio de datos</a>"
+  },
+  "v_10": {
+   "de": "<a href=\"/was-wir-wissen\">Zurück: Was wir wissen – und was nicht</a> &nbsp;·&nbsp; <a href=\"#quellen\">Quellen</a> &nbsp;·&nbsp; <a href=\"#titel\">Zum Seitenanfang</a>",
+   "en": "<a href=\"/was-wir-wissen\">Back: What we know – and what we don’t</a> &nbsp;·&nbsp; <a href=\"#quellen\">Sources</a> &nbsp;·&nbsp; <a href=\"#titel\">Back to top</a>",
+   "nl": "<a href=\"/was-wir-wissen\">Terug: Wat we weten – en wat niet</a> &nbsp;·&nbsp; <a href=\"#quellen\">Bronnen</a> &nbsp;·&nbsp; <a href=\"#titel\">Naar boven</a>",
+   "fr": "<a href=\"/was-wir-wissen\">Retour : Ce que nous savons – et ce que nous ignorons</a> &nbsp;·&nbsp; <a href=\"#quellen\">Sources</a> &nbsp;·&nbsp; <a href=\"#titel\">Haut de page</a>",
+   "es": "<a href=\"/was-wir-wissen\">Volver: Lo que sabemos y lo que no</a> &nbsp;·&nbsp; <a href=\"#quellen\">Fuentes</a> &nbsp;·&nbsp; <a href=\"#titel\">Volver arriba</a>"
+  },
+  "v_11": {
+   "de": "Bildnachweise stehen jeweils direkt unter den Abbildungen. Alle Quellen des Projekts: <a href=\"/quellen\">Quellen</a>.",
+   "en": "Image credits appear directly below each image. All of the project’s sources: <a href=\"/quellen\">Sources</a>.",
+   "nl": "De fotoverantwoording staat telkens direct onder de afbeeldingen. Alle bronnen van het project: <a href=\"/quellen\">Bronnen</a>.",
+   "fr": "Les crédits figurent directement sous chaque image. Toutes les sources du projet : <a href=\"/quellen\">Sources</a>.",
+   "es": "Los créditos de las imágenes figuran directamente debajo de cada una. Todas las fuentes del proyecto: <a href=\"/quellen\">Fuentes</a>."
+  }
+ }
+}

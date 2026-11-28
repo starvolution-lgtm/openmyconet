@@ -34,7 +34,6 @@ from omn.themen import themen_bp
 from omn.dashboard import dashboard_bp
 from omn.datenlabor import datenlabor_bp
 from omn.eingang.empfang import empfang_bp
-from omn.site_preview import site_preview_bp
 from omn.site_live import site_live_bp
 from omn.foerderer import foerderer_bp
 from omn.kontrollzentrum import kontrollzentrum_bp
@@ -44,6 +43,7 @@ from omn.csrf import init_csrf
 from omn.errors import init_errors
 from omn.cli import register_cli
 from omn import bildgroessen
+from omn import unterstuetzer
 from omn import kollaboration, llms, public
 
 # omn/ liegt im Repo-Root; Templates/Static bleiben unter <root>/app/.
@@ -104,7 +104,6 @@ def create_app(config=None, instance_path=None):
     app.register_blueprint(themen_bp)
     app.register_blueprint(datenlabor_bp)
     app.register_blueprint(empfang_bp)
-    app.register_blueprint(site_preview_bp)
     app.register_blueprint(site_live_bp)
     app.register_blueprint(foerderer_bp)
     app.register_blueprint(kontrollzentrum_bp)
@@ -117,6 +116,7 @@ def create_app(config=None, instance_path=None):
     init_errors(app)
     register_cli(app)
     bildgroessen.register(app)
+    unterstuetzer.register(app)
 
     # Als LETZTES: bindet die oeffentlichen Routen + Sicherheits-Header-Hooks.
     # Nach init_errors, damit _sicherheits_header (after_request) vor dessen

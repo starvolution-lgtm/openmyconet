@@ -1,4 +1,4 @@
-"""Startseite (29.09.2026): Status-Badge statt "aktiver Knoten", Mini-Dashboard mit
+"""Startseite (29.09.2026, neu 28.11.2026): Projektstand statt "aktiver Knoten", Mini-Dashboard mit
 SIMULIERTEN Daten aus app/static/startseite_vorschau.json, Prototyp-Knoten zaehlen nicht."""
 import json
 import os
@@ -36,8 +36,11 @@ def test_startseite_ohne_aktiven_knoten(client, lang):
     # alter Zaehler + Netzwerk-Animation sind weg
     assert 'node-count' not in html and 'live_badge' not in html and 'mcHero' not in html
     assert 'live-dot' not in html
-    for key in ('status_badge_1', 'status_badge_2', 'status_badge_3'):
-        assert T[key] in html
+    # seit der neuen Startseite (28.11.2026): Projektstand aus der zentralen Ablage statt Status-Badges
+    from omn.projektstand import projektstand
+    ps = projektstand(lang)
+    assert ps['stand'] in html
+    assert all(b['status'] in html for b in ps['bereiche'] if b['id'] != 'erkenntnisse')
     # Mini-Dashboard: Wasserzeichen steht IM SVG, simulierte Zeit, Hinweis mit Link
     svg = html[html.index('<svg class="vorschau-svg"'):html.index('</svg>', html.index('<svg class="vorschau-svg"'))]
     assert T['vorschau_wasserzeichen'] in svg

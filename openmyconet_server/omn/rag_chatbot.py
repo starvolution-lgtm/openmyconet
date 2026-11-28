@@ -168,16 +168,32 @@ SYNONYMS = {
     # deutschen Anfrage).
     "mycorrhiza": ["mycorrhiza", "mykorrhiza"],
     "kohlenstoff": ["kohlenstoff", "carbon", "koolstof", "carbone", "carbono"],
+    # Neuordnung 11/2026: wer das Projekt trägt, KI-Einsatz, eigene Messstation
+    "hinter": ["verantwort", "initiiert", "robert jank", "über openmyconet", "organisation"],
+    "verantwort": ["verantwort", "initiiert", "robert jank", "über openmyconet", "organisation"],
+    "behind": ["responsib", "initiated", "robert jank", "about openmyconet", "organisation"],
+    "künstlich": ["künstliche intelligenz", "ki-systeme", "mit ki arbeiten", "anthropic"],
+    "artificial": ["artificial intelligence", "ai systems", "with ai", "anthropic"],
+    "knoten": ["messknoten", "messstation", "selbst messen", "bewerb", "node"],
+    "messstation": ["messknoten", "messstation", "selbst messen", "bewerb"],
+    "node": ["measuring node", "measuring station", "measure yourself", "apply"],
 }
 
 # Kurzabkuerzungen, die als eigenstaendiges Wort nie die Mindestlaenge fuer
 # die Wortfilterung in find_chunks() erreichen (len > 3) und daher vor der
 # Tokenisierung textuell aufgeloest werden muessen, statt ueber SYNONYMS.
 _ABBREV_RE = re.compile(r"\bco2\b|\bco₂\b")
+_KI_RE = re.compile(r"\bki\b")
+_AI_RE = re.compile(r"\bai\b")
+# Satzzeichen am Wortrand ("wald?", "openmyconet,") verhinderten bis 28.11.2026 jeden Treffer
+_RAND_RE = re.compile(r"[^\w-]+")
 
 
 def _normalize_query(text: str) -> str:
-    return _ABBREV_RE.sub("kohlenstoff", text)
+    text = _KI_RE.sub("künstliche", text)
+    text = _AI_RE.sub("artificial", text)
+    text = _ABBREV_RE.sub("kohlenstoff", text)
+    return _RAND_RE.sub(" ", text)
 
 def expand_keywords(words: list[str]) -> list[str]:
     expanded = list(words)
@@ -209,13 +225,20 @@ def find_chunks(query: str, lang: str, top_k: int = 3) -> list[dict]:
 
     scored = []
     for c in lang_chunks:
-        haystack = (c["text"] + " " + c["title"]).lower()
-        score = sum(1 for w in expanded if w in haystack)
+        text, titel = c["text"].lower(), c["title"].lower()
+        # Titeltreffer zählen dreifach: seit der Neuordnung (11/2026) tragen die Abschnitte
+        # Seiten- und Zwischenüberschrift im Titel.
+        score = sum(1 for w in expanded if w in text) + sum(3 for w in expanded if w in titel)
         scored.append((score, c))
 
     scored.sort(key=lambda x: x[0], reverse=True)
     best = [c for s, c in scored if s > 0][:top_k]
-    return best if best else [c for _, c in scored[:2]]
+    best = best if best else [c for _, c in scored[:2]]
+    # Der Projektstand kommt immer mit: hält Antworten auf „Messt ihr schon …?“ ehrlich.
+    stand = next((c for c in lang_chunks if c["slug"] == "projektstand"), None)
+    if stand and stand not in best:
+        best.append(stand)
+    return best
 
 
 # ---------------------------------------------------------------------------

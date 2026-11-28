@@ -16,7 +16,7 @@
 {% endif %}
 
 {% for f in liste %}
-<div class="karte {% if f.status in ('pending', 'zahlung_eingegangen') %}pending{% endif %}">
+<div class="karte {% if f.status in ('eingereicht', 'pending', 'zahlung_eingegangen', 'angenommen') %}pending{% endif %}">
     <div class="kopf">
         {% if f.logo_datei %}<img class="logo" src="{{ url_for('static', filename='uploads/foerderer/' + f.logo_datei) }}" alt="">{% endif %}
         <span class="firma">{{ f.firma }}</span>
@@ -28,12 +28,19 @@
     <div class="feld"><label>E-Mail</label><p>{{ f.email }}</p></div>
     {% if f.website %}<div class="feld"><label>Website</label><p><a href="{{ f.website }}" target="_blank" rel="noopener">{{ f.website }}</a></p></div>{% endif %}
     <div class="feld"><label>Kategorie</label><p>{{ f.kategorie or '—' }}</p></div>
+    {% if f.typ == 'kooperation' %}<div class="feld"><label>Nennung auf der Webseite</label><p>{{ 'ja (Einverständnis)' if f.oeffentlich_nennen else 'nein – erscheint nicht in der Liste' }}</p></div>{% endif %}
     <div class="feld"><label>Was angeboten wird</label><p>{{ f.beschreibung }}</p></div>
     {% if f.gegenleistung_erwartet %}
     <div class="feld"><label>Was erwartet wird (nur bei Kooperationsanfragen)</label><p>{{ f.gegenleistung_erwartet }}</p></div>
     {% endif %}
     {% if f.typ == 'foerderer' %}
     <div class="feld"><label>Beitrag</label><p>{{ '%.2f'|format(f.betrag) }} € {% if f.paypal_txn_id %}· PayPal-Txn {{ f.paypal_txn_id }} · Rechnung {{ f.rechnung_nr }}{% endif %}</p></div>
+    {% for z in zahlungen.get(f.id, []) %}
+    <div class="feld"><label>Jahresbeitrag {{ loop.revindex }}</label><p>{{ '%.2f'|format(z.betrag) }} € · {{ 'PayPal ' ~ z.paypal_txn_id if z.art == 'paypal' else 'Überweisung' }} · {{ z.zeitraum_von.strftime('%d.%m.%Y') }}–{{ z.zeitraum_bis.strftime('%d.%m.%Y') }} · Rechnung {{ z.rechnung_nr }}</p></div>
+    {% endfor %}
+    {% if f.status == 'angenommen' and f.angenommen_am %}
+    <p class="info">Angenommen am {{ f.angenommen_am.strftime('%d.%m.%Y') }} · Zahlung offen (Frist 30 Tage).</p>
+    {% endif %}
     {% if f.paypal_txn_id and f.status not in ('active', 'rejected') %}
     <p class="err fa2-1">⚠ Zahlung bereits eingegangen — bei Ablehnung muss manuell über PayPal erstattet werden.</p>
     {% endif %}
@@ -49,11 +56,26 @@
         {% if f.typ == 'kooperation' %}
         <a class="btn" href="{{ url_for('admin.kollaboration_foerderer', foerderer_id=f.id) }}">💬 Kollaboration</a>
         {% endif %}
-        {% if f.status != 'active' %}
+        {% if f.status != 'active' and (f.typ == 'kooperation' or f.status in ('pending', 'zahlung_eingegangen')) %}
         <form class="u-inline" method="post">
             <input type="hidden" name="foerderer_id" value="{{ f.id }}">
             <input type="hidden" name="action" value="activate">
             <button type="submit" class="aktiv">✓ Freischalten</button>
+        </form>
+        {% endif %}
+        {% if f.typ == 'foerderer' and f.status == 'eingereicht' %}
+        <form class="u-inline" method="post">
+            <input type="hidden" name="foerderer_id" value="{{ f.id }}">
+            <input type="hidden" name="action" value="annehmen">
+            <button type="submit" class="aktiv">✓ Annehmen (Zahlungslink schicken)</button>
+        </form>
+        {% endif %}
+        {% if f.typ == 'foerderer' and f.status in ('angenommen', 'active', 'abgelaufen') %}
+        <form class="u-inline js-confirm-submit" method="post" data-confirm="Überweisung für „{{ f.firma }}“ als eingegangen verbuchen? Der Eintrag wird veröffentlicht bzw. verlängert und die Rechnung verschickt.">
+            <input type="hidden" name="foerderer_id" value="{{ f.id }}">
+            <input type="hidden" name="action" value="ueberweisung">
+            <input type="number" name="betrag" min="{{ min_betrag }}" step="0.01" value="{{ '%.2f'|format(f.betrag) }}" aria-label="Eingegangener Betrag in Euro">
+            <button type="submit" class="aktiv">€ Überweisung eingegangen</button>
         </form>
         {% endif %}
         {% if f.status != 'rejected' %}

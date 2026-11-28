@@ -34,7 +34,9 @@ def test_vtt_datei_ist_wohlgeformt(stem):
 
 
 def test_manifest_und_vtt_decken_sich():
-    base = (REPO / "app" / "templates" / "site" / "base.html").read_text(encoding="utf-8")
+    # Player seit 28.11.2026 in eigenen Bausteinen (gemeinsam für site/base.html und site/kombi_base.html)
+    site = REPO / "app" / "templates" / "site"
+    base = "".join((site / f).read_text(encoding="utf-8") for f in ("_player_markup.html", "_player_skript.html"))
     genannt = set(re.findall(r'asset\("lyrics/([a-z-]+)\.vtt"\)', base))
     assert genannt == set(TRACKS)
     assert '<track id="omn-cc" kind="captions"' in base

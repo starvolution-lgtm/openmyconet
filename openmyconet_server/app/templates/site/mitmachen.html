@@ -1,0 +1,295 @@
+{#- mitmachen.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/mitmachen.json. -#}
+{#- Seite „Mitmachen“ – Gestaltungsentwurf 1 (26.11.2026). Text: Fassung Robby 26.11.2026 (Mitmachen_Robby_2026-11-26.md,
+    „aufbereiten“). Prüfbericht: Pruefbericht_Mitmachen_Robby_2026-11-26.md. Die drei Rollen gleichrangig (keine optische
+    Bevorzugung finanziell Beteiligter). Formulare nur gestaltet, in der Vorschau ohne Absenden; beim Einbau an die
+    bestehenden Schnittstellen (/api/register ohne „gruppe“, /api/bewerbung ohne „rolle“, PayPal) anbinden.
+    Formularbeschriftungen + Einwilligungstexte sind Vorschläge (nicht in Robbys Fassung). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('mitmachen') -%}
+{%- set lang = current_lang() -%}
+{% block title %}Mitmachen – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, schmaler Bildstreifen) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <figure class="wh-streifen" aria-labelledby="titel">
+    <img class="wh-streifen-bild mm-streifen-bild" src="{{ asset('seiten/bilder/haende_waldboden_streifen-1448.webp') }}" width="1448" height="400" alt="{{ T('mm_bild_alt') }}" fetchpriority="high">
+  </figure>
+  <p class="bildnachweis hero-nachweis">{{ T('mm_bild_nachweis') }}</p>
+  <div class="u-kopf">
+    <p class="marke">{{ T('mm_marke') }}</p>
+    <h1 id="titel">{{ T('mm_titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('mm_einstieg_1') }}</p>
+      <p>{{ T('mm_einstieg_2') }}</p>
+      <p class="u-einladung">{{ T('mm_einstieg_3') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_01')|safe }}</li>
+        <li>{{ T('v_02')|safe }}</li>
+        <li>{{ T('v_03')|safe }}</li>
+        <li>{{ T('v_04')|safe }}</li>
+        <li>{{ T('v_05')|safe }}</li>
+        <li>{{ T('v_06')|safe }}</li>
+        <li>{{ T('v_07')|safe }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- Wege -->
+  <section class="kapitel u-kapitel" id="wege">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('mm_wege_marke') }}</p>
+      <h2>{{ T('mm_wege_titel') }}</h2>
+      <p class="initial">{{ T('mm_wege_text') }}</p>
+    </div>
+    <ul class="mm-rollen">
+      <li><a href="#mycelist">
+        <img src="{{ asset('wwa_role_mycelist.webp') }}" width="56" height="56" alt="" loading="lazy">
+        <span class="mm-rolle-name">{{ T('v_09') }}</span>
+        <span class="mm-rolle-text">{{ T('mm_rolle_mycelist') }}</span></a></li>
+      <li><a href="#hyphist">
+        <img src="{{ asset('wwa_role_hyphist.webp') }}" width="56" height="56" alt="" loading="lazy">
+        <span class="mm-rolle-name">{{ T('v_13') }}</span>
+        <span class="mm-rolle-text">{{ T('mm_rolle_hyphist') }}</span></a></li>
+      <li><a href="#sporist">
+        <img src="{{ asset('wwa_role_sporist.webp') }}" width="56" height="56" alt="" loading="lazy">
+        <span class="mm-rolle-name">{{ T('v_15') }}</span>
+        <span class="mm-rolle-text">{{ T('mm_rolle_sporist') }}</span></a></li>
+    </ul>
+    <p class="mm-quer">{{ T('v_08')|safe }}</p>
+  </section>
+
+  <!-- Mycelist -->
+  <section class="kapitel u-kapitel" id="mycelist">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('v_09') }}</p>
+      <h2>{{ T('mm_myc_titel') }}</h2>
+      <p>{{ T('mm_myc_text') }}</p>
+      <h3 class="wf-h3">{{ T('mm_myc_offen_titel') }}</h3>
+      <ul class="mm-liste">
+        <li>{{ T('v_10')|safe }}</li>
+        <li>{{ T('mm_myc_offen_2') }}</li>
+        <li>{{ T('mm_myc_offen_3') }}</li>
+      </ul>
+    </div>
+    <div class="mm-weg">
+      <div class="mm-weg-text">
+        <h3 class="wf-h3">{{ T('mm_anm_titel') }}</h3>
+        <p>{{ T('mm_anm_1') }}</p>
+        <p>{{ T('mm_anm_2') }}</p>
+        <h3 class="wf-h3">{{ T('danach_titel') }}</h3>
+        <p>{{ T('mm_anm_danach_1') }}</p>
+        <p>{{ T('mm_anm_danach_2') }}</p>
+      </div>
+      <form class="mm-formular" id="mm-anmelden" aria-labelledby="mm-anmelden-titel" novalidate
+            data-senden="{{ t('a_sending') }}" data-ok="{{ t('a_success') }}" data-fehler="{{ t('a_error') }}"
+            data-err-mail="{{ t('a_err_mail') }}" data-err-limit="{{ t('a_err_limit') }}"
+            data-err-email="{{ t('a_err_email') }}" data-err-netz="{{ t('a_err_netz') }}">
+        <p class="mm-formular-titel" id="mm-anmelden-titel">{{ T('form_anmelden_titel') }}</p>
+        <input type="text" name="website" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="mm-feld"><span>{{ T('form_name') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="name" autocomplete="name" maxlength="100"></label>
+        <label class="mm-feld"><span>{{ T('form_email') }}</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="mm-haken"><input type="checkbox" name="newsletter"><span>{{ T('form_newsletter') }}</span></label>
+        <label class="mm-haken"><input type="checkbox" name="datenschutz" required><span>{{ T('form_ds_konto')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</span></label>
+        <button type="submit" class="mm-knopf">{{ T('form_anmelden_knopf') }}</button>
+        <p class="mm-meldung" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+    <div class="u-text ww-mitte">
+      <details class="ws-aufklapp mm-daten">
+        <summary>{{ T('mm_daten_titel') }}</summary>
+        <p>{{ T('mm_daten_1') }}</p>
+        <p>{{ T('mm_daten_2') }}</p>
+        <p>{{ T('mm_daten_3') }}</p>
+        <p>{{ T('v_12')|safe }}</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Hyphist -->
+  <section class="kapitel u-kapitel" id="hyphist">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('v_13') }}</p>
+      <h2>{{ T('mm_hyp_titel') }}</h2>
+      <p>{{ T('mm_hyp_1') }}</p>
+      <p>{{ T('mm_hyp_2') }}</p>
+      <p>{{ T('mm_hyp_3') }}</p>
+      <p>{{ T('mm_hyp_4') }}</p>
+      <p class="mm-aktion">{{ T('v_14')|safe }}</p>
+      <aside class="wf-stand mm-danach"><p class="wf-stand-marke">{{ T('danach_titel') }}</p>
+        <p>{{ T('mm_hyp_danach_1') }}</p>
+        <p>{{ T('mm_hyp_danach_2') }}</p>
+        <p>{{ T('mm_hyp_danach_3') }}</p>
+        <p>{{ T('mm_hyp_danach_4') }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Sporist -->
+  <section class="kapitel u-kapitel" id="sporist">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('v_15') }}</p>
+      <h2>{{ T('mm_spo_titel') }}</h2>
+      <p>{{ T('mm_spo_1') }}</p>
+      <p>{{ T('mm_spo_2') }}</p>
+      <p>{{ T('jahresbeitrag_hoehe') }}</p>
+      <p>{{ T('gleichwertig') }}</p>
+      <p>{{ T('mm_spo_3') }}</p>
+      <p class="wh-verweise">{{ T('v_16')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- Eigene Messstation -->
+  <section class="kapitel u-kapitel" id="messstation">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('v_17') }}</p>
+      <h2>{{ T('mm_mess_titel') }}</h2>
+      <p>{{ T('mm_mess_1') }}</p>
+      <p>{{ T('mm_mess_2') }}</p>
+    </div>
+    <div class="wf-ortskenntnis mm-fragen">
+      <ul>
+        <li>{{ T('mm_frage_1') }}</li>
+        <li>{{ T('mm_frage_2') }}</li>
+        <li>{{ T('mm_frage_3') }}</li>
+      </ul>
+    </div>
+    <div class="u-text ww-mitte">
+      <p>{{ T('mm_mess_3') }}</p>
+      <p class="wh-verweise">{{ T('v_18')|safe }}</p>
+      <aside class="wf-stand"><p class="wf-stand-marke">{{ T('stand_marke') }}</p>
+        <p>{{ T('mm_stand_1') }}</p>
+        <p>{{ T('mm_stand_2') }}</p>
+        <p>{{ T('mm_stand_3') }}</p>
+        <p class="mm-betont">{{ T('mm_stand_4') }}</p>
+      </aside>
+      <h3 class="wf-h3">{{ T('mm_mitbringen_titel') }}</h3>
+      <ul class="mm-liste">
+        <li>{{ T('mm_mitbringen_1') }}</li>
+        <li>{{ T('mm_mitbringen_2') }}</li>
+        <li>{{ T('mm_mitbringen_3') }}</li>
+      </ul>
+      <p>{{ T('mm_mess_4') }}</p>
+      <p>{{ T('mm_mess_5') }}</p>
+    </div>
+    <div class="mm-weg">
+      <div class="mm-weg-text">
+        <h3 class="wf-h3">{{ T('danach_titel') }}</h3>
+        <p>{{ T('mm_bew_danach_1') }}</p>
+        <p>{{ T('mm_bew_danach_2') }}</p>
+        <p>{{ T('mm_bew_danach_3') }}</p>
+        <p>{{ T('mm_bew_danach_4') }}</p>
+      </div>
+      <form class="mm-formular" id="mm-bewerben" aria-labelledby="mm-bewerben-titel" novalidate
+            data-senden="{{ t('a_node_sending') }}" data-ok="{{ t('a_node_success') }}"
+            data-ok-bestaetigen="{{ t('a_node_success_confirm') }}" data-fehler="{{ t('a_node_error') }}"
+            data-geo-fehler="{{ t('a_node_geocode_error') }}"
+            data-leaflet-css="{{ asset('vendor/leaflet/leaflet.css') }}" data-leaflet-js="{{ asset('vendor/leaflet/leaflet.js') }}">
+        <p class="mm-formular-titel" id="mm-bewerben-titel">{{ T('form_bewerben_titel') }}</p>
+        <input type="text" name="website" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="mm-feld"><span>{{ T('form_name') }}</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label class="mm-feld"><span>{{ T('form_email') }}</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="mm-feld"><span>{{ T('form_hintergrund') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="profession"></label>
+        <label class="mm-feld"><span>{{ T('form_standort') }}</span><input type="text" name="node_substrat" placeholder="{{ T('form_standort_bsp') }}" required></label>
+        <label class="mm-feld"><span>{{ T('form_adresse') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="adresse" autocomplete="street-address"></label>
+        <input type="hidden" name="lat"><input type="hidden" name="lon">
+        <div class="mm-osm">
+          <p class="mm-osm-text">{{ t('a_node_osm_consent_text') }}</p>
+          <button type="button" class="mm-knopf-leise" data-osm-aktivieren>{{ T('form_karte') }}</button>
+          <button type="button" class="mm-knopf-leise" data-adresse-suchen hidden>{{ t('a_node_geocode_btn') }}</button>
+          <p class="mm-meldung mm-geo-meldung" hidden></p>
+          <div class="mm-karte" hidden></div>
+        </div>
+        <label class="mm-feld"><span>{{ T('form_warum') }}</span><textarea name="motivation" rows="4" required></textarea></label>
+        <label class="mm-haken"><input type="checkbox" name="datenschutz" required><span>{{ T('form_ds_bewerbung')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</span></label>
+        <button type="submit" class="mm-knopf">{{ T('form_bewerben_knopf') }}</button>
+        <p class="mm-meldung" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+    <div class="u-text ww-mitte">
+      <details class="ws-aufklapp mm-daten">
+        <summary>{{ T('mm_bew_daten_titel') }}</summary>
+        <p>{{ T('mm_bew_daten_1') }}</p>
+        <p>{{ T('mm_bew_daten_2') }}</p>
+        <p>{{ T('mm_bew_daten_3') }}</p>
+        <p>{{ T('mm_bew_daten_4') }}</p>
+        <p>{{ T('mm_bew_daten_5') }}</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Finanziell unterstützen -->
+  <section class="kapitel u-kapitel" id="unterstuetzen">
+    <div class="mm-weg">
+      <div class="mm-weg-text">
+        <p class="marke">{{ T('mm_unt_marke') }}</p>
+        <h2>{{ T('mm_unt_titel') }}</h2>
+        <p>{{ T('mm_unt_1') }}</p>
+        <p>{{ T('mm_unt_2') }}</p>
+        <p>{{ T('mm_unt_3') }}</p>
+        <p>{{ T('mm_unt_4') }}</p>
+        <p class="leise">{{ T('mm_unt_5') }}</p>
+      </div>
+      <form class="mm-formular mm-betrag" id="mm-unterstuetzen" aria-labelledby="mm-betrag-titel" novalidate
+            data-gebuehr="{{ T('form_gebuehr') }}" data-knopf="{{ T('form_paypal_knopf') }}">
+        <p class="mm-formular-titel" id="mm-betrag-titel">{{ T('form_betrag_titel') }}</p>
+        <div class="mm-betraege" role="radiogroup" aria-labelledby="mm-betrag-titel">
+          {%- for b in [5, 15, 35, 50, 100] %}
+          <label><input type="radio" name="betrag" value="{{ b }}"{% if b == 15 %} checked{% endif %}><span>{{ b }} €</span></label>
+          {%- endfor %}
+        </div>
+        <label class="mm-haken"><input type="checkbox" name="gebuehr"><span class="mm-gebuehr-text">{{ T('form_gebuehr')|replace('{betrag}', '0,72 €') }}</span></label>
+        <a class="mm-knopf" href="https://www.paypal.com/paypalme/openmyconet/15.00EUR" target="_blank" rel="noopener">{{ T('form_paypal_knopf')|replace('{betrag}', '15,00 €') }}</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- Unabhängigkeit -->
+  <section class="kapitel u-kapitel" id="unabhaengig">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('mm_una_marke') }}</p>
+      <h2>{{ T('mm_una_titel') }}</h2>
+      <p>{{ T('mm_una_1') }}</p>
+      <p>{{ T('mm_una_2') }}</p>
+    </div>
+    <p class="ww-merksatz">{{ T('v_22') }}</p>
+    <div class="u-text ww-mitte">
+      <p>{{ T('mm_una_5') }}</p>
+      <p class="wh-verweise">{{ T('v_23')|safe }}</p>
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Weiter (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <p class="marke">{{ T('mm_schon_angemeldet') }}</p>
+    <a class="u-weiter-link" href="/themen">
+      <span class="u-weiter-titel">{{ T('mm_zu_themen') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_24')|safe }}</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset('mitmachen.js') }}" defer></script>
+{% endblock %}

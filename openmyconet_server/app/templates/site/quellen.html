@@ -1,0 +1,179 @@
+{#- Seite „Quellen“ (/quellen) – Gestaltungsentwurf 1 + Einstiegstext freigegeben von Robby 25.11.2026.
+    Eingebaut 28.11.2026 (Etappe 2): Daten aus omn/daten/quellen.json über omn.neue_seiten.quellen_seite(lang),
+    Texte omn/daten/seiten/quellen_seite.json (5 Sprachen). Ersetzt /quellennachweise.html (301, alte Sprungmarken
+    löst das Skript unten über alte_anker auf). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('quellen_seite') -%}
+{%- set lang = current_lang() -%}
+{% block title %}{{ T('titel') }} – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('lead1') }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/quellen.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, ohne Bild) ===================== -->
+<div class="zone ton-dunkel zone-einstieg ql-einstieg">
+  <div class="u-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('lead1') }}</p>
+      <p>{{ T('lead2') }}</p>
+      <div class="ql-suche" role="search">
+        <label for="ql-suchfeld">{{ T('suche_label') }}</label>
+        <div class="ql-suche-feld">
+          <input id="ql-suchfeld" type="search" placeholder="{{ T('suche_platzhalter') }}" autocomplete="off"
+                 data-eins="{{ T('suche_eins') }}" data-mehrere="{{ T('suche_mehrere') }}">
+        </div>
+        <p class="ql-suche-ergebnis" id="ql-ergebnis" aria-live="polite"></p>
+      </div>
+      <p class="ql-stand">{{ T('stand')|replace('{datum}', stand[8:10] ~ '.' ~ stand[5:7] ~ '.' ~ stand[:4])|replace('{n}', anzahl|string) }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li><a href="#arbeitsweise">{{ T('arbeitsweise_titel') }}</a></li>
+        {% for t in themen %}<li><a href="#thema-{{ t.schluessel }}">{{ t.titel }}</a> <span class="ql-zahl">{{ t.eintraege|length }}</span></li>
+        {% endfor %}
+      </ol>
+      <p class="ql-inhalt-aend"><a href="#aenderungen">{{ T('aenderungen_titel') }}</a></p>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Arbeitsweise (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+  <section class="kapitel ql-arbeitsweise" id="arbeitsweise" aria-labelledby="arbeitsweise-titel">
+    <p class="marke">{{ T('arbeitsweise_marke') }}</p>
+    <h2 id="arbeitsweise-titel">{{ T('arbeitsweise_titel') }}</h2>
+    <ul class="ql-grundsaetze">
+      <li><h3>{{ T('g1_titel') }}</h3><p>{{ T('g1_text')|verlinke(T('thema_weiterlesen'), '#thema-weiterlesen') }}</p></li>
+      <li><h3>{{ T('g2_titel') }}</h3><p>{{ T('g2_text') }}</p></li>
+      <li><h3>{{ T('g3_titel') }}</h3><p>{{ T('g3_text') }}</p></li>
+      <li><h3>{{ T('g4_titel') }}</h3><p>{{ T('g4_text') }}</p></li>
+      <li><h3>{{ T('g5_titel') }}</h3><p>{{ T('g5_text') }}</p></li>
+      <li><h3>{{ T('g6_titel') }}</h3><p>{{ T('g6_text')|verlinke(T('g6_link'), '#aenderungen') }}</p></li>
+    </ul>
+    <p class="ql-verweis">{{ T('verweis_wissen')|verlinke(T('seite_was_wir_wissen'), '/was-wir-wissen') }}</p>
+  </section>
+
+  <!-- ===================== Themen ===================== -->
+  {% for t in themen %}
+  <section class="kapitel ql-thema" id="thema-{{ t.schluessel }}" aria-labelledby="titel-{{ t.schluessel }}">
+    <div class="ql-thema-kopf">
+      <p class="marke">{{ T('thema_von')|replace('{n}', loop.index|string)|replace('{gesamt}', themen|length|string) }}</p>
+      <h2 id="titel-{{ t.schluessel }}">{{ t.titel }}</h2>
+      <p class="ql-thema-satz">{{ t.satz }}</p>
+    </div>
+    <div class="ql-liste">
+      {% for e in t.eintraege %}
+      <article class="ql" id="{{ e.kennung }}" data-suche="{{ e.suche }}">
+        <div class="ql-kopf">
+          <p class="ql-wer">{{ e.autoren }}</p>
+          <p class="ql-jahr">{{ e.jahr }}</p>
+          <p class="ql-marken"><span class="ql-art art-{{ e.art_schluessel }}">{{ e.art }}</span>{% if e.zugang %}<span class="ql-zugang{% if e.zugang_frei %} frei{% endif %}">{{ e.zugang }}</span>{% endif %}</p>
+        </div>
+        <div class="ql-koerper">
+          <h3 class="ql-titel">{{ e.titel }}</h3>
+          <p class="ql-wo">{% if e.erschienen %}<i>{{ e.erschienen }}</i>{% endif %}{% if e.version %}{% if e.erschienen %} · {% endif %}{{ e.version }}{% endif %}</p>
+          <p class="ql-zeigt"><span class="ql-label">{{ T('eintrag_zeigt_daten') if e.art_schluessel == 'datensatz' else T('eintrag_zeigt') }}</span>{{ e.zeigt }}</p>
+          {% if e.heranziehen %}<p class="ql-wofuer"><span class="ql-label">{{ T('eintrag_heranziehen') }}</span>{{ e.heranziehen }}</p>{% endif %}
+          {% if e.beziehungen or e.korrekturen %}
+          <div class="ql-bez">
+            <span class="ql-label">{{ T('eintrag_zusammenhang') }}</span>
+            <ul>
+              {% for label, ziele in e.beziehungen %}<li><span class="ql-bez-label">{{ label }}</span> {% for z in ziele %}<a href="#{{ z.kennung }}">{{ z.kurz }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</li>
+              {% endfor %}
+              {% for k in e.korrekturen %}<li><span class="ql-bez-label">{{ T('bez_korrektur') }}</span> <a href="https://doi.org/{{ k.doi }}">doi.org/{{ k.doi }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+          <p class="ql-fuss">
+            {%- if e.doi %}<a href="https://doi.org/{{ e.doi }}">doi.org/{{ e.doi }}</a>
+            {%- elif e.arxiv %}<a href="https://arxiv.org/abs/{{ e.arxiv }}">arXiv:{{ e.arxiv }}</a>
+            {%- elif e.link %}<a href="{{ e.link }}">{{ e.link | replace('https://', '') | replace('www.', '') }}</a>{% endif %}
+            {%- if e.isbn %}<span class="ql-trenner">ISBN {{ e.isbn }}</span>{% endif %}
+            {%- if e.frei_link %}<a class="ql-frei" href="{{ e.frei_link }}">{{ T('eintrag_freie_fassung') }}</a>{% endif %}
+            {%- if e.zitiert %}<span class="ql-zitiert">{{ T('eintrag_zitiert_auf') }} {% for name, url in e.zitiert %}<a href="{{ url }}">{{ name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+            <a class="ql-anker" href="#{{ e.kennung }}" title="{{ T('eintrag_anker') }}" aria-label="{{ T('eintrag_anker') }}">#</a>
+          </p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <p class="ql-keine" id="ql-keine" hidden>{{ T('suche_keine') }} <button type="button" id="ql-zuruecksetzen">{{ T('suche_zuruecksetzen') }}</button></p>
+</div>
+
+<!-- ===================== Änderungen (Papier) ===================== -->
+<div class="zone ton-papier nach-dunkel zone-anhang">
+  <section class="kapitel ql-aenderungen" id="aenderungen" aria-labelledby="aenderungen-titel">
+    <p class="marke">{{ T('aenderungen_marke') }}</p>
+    <h2 id="aenderungen-titel">{{ T('aenderungen_titel') }}</h2>
+    <p class="leise">{{ T('aenderungen_text') }}</p>
+    <dl class="ql-aend-liste">
+      {%- for i in range(1, 10) %}
+      <dt>25.11.2026</dt><dd>{{ T('aend_' ~ i) }}</dd>
+      {%- endfor %}
+    </dl>
+    <p class="u-zurueck"><a href="#titel">{{ T('zum_seitenanfang') }}</a></p>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">
+(function () {
+  // Alte Sprungmarken der bisherigen Quellenseite (#ref-15, #station-kritik) auf die neuen Kennungen umlenken
+  var ALTE = {{ alte_anker | tojson }};
+  function ankerAufloesen() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h && !document.getElementById(h) && ALTE[h]) {
+      var ziel = ALTE[h];
+      if (ziel.indexOf('thema-') !== 0 && !document.getElementById(ziel)) return;
+      history.replaceState(null, '', '#' + ziel);
+      var el = document.getElementById(ziel);
+      if (el) el.scrollIntoView();
+    }
+  }
+  ankerAufloesen();
+  window.addEventListener('hashchange', ankerAufloesen);
+
+  // Suche: jedes eingegebene Wort muss als Wortanfang vorkommen (Autoren, Jahr, Titel, Zeitschrift, Art, Beschreibung, DOI)
+  var feld = document.getElementById('ql-suchfeld'), ergebnis = document.getElementById('ql-ergebnis');
+  var eintraege = Array.prototype.slice.call(document.querySelectorAll('article.ql'));
+  var themen = Array.prototype.slice.call(document.querySelectorAll('section.ql-thema'));
+  var keine = document.getElementById('ql-keine'), arbeitsweise = document.getElementById('arbeitsweise');
+  function suchen() {
+    var woerter = feld.value.toLowerCase().trim().split(/\s+/).filter(Boolean), treffer = 0;
+    eintraege.forEach(function (e) {
+      var text = e.getAttribute('data-suche');
+      var passt = woerter.every(function (w) { return text.indexOf(' ' + w) !== -1; });  // am Wortanfang
+      e.hidden = !passt;
+      if (passt) treffer++;
+    });
+    themen.forEach(function (t) { t.hidden = !t.querySelector('article.ql:not([hidden])'); });
+    arbeitsweise.hidden = woerter.length > 0;
+    keine.hidden = treffer > 0;
+    ergebnis.textContent = woerter.length
+      ? (treffer === 1 ? feld.getAttribute('data-eins') : feld.getAttribute('data-mehrere').replace('{n}', treffer))
+      : '';
+  }
+  feld.addEventListener('input', suchen);
+  feld.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { var t = document.querySelector('section.ql-thema:not([hidden])'); if (t) t.scrollIntoView(); }
+  });
+  document.getElementById('ql-zuruecksetzen').addEventListener('click', function () { feld.value = ''; suchen(); feld.focus(); });
+  // Klick auf einen Verweis innerhalb der Liste: Suche aufheben, damit das Ziel sichtbar ist
+  document.querySelectorAll('.ql-bez a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () { if (feld.value) { feld.value = ''; suchen(); } });
+  });
+})();
+</script>
+{% endblock %}

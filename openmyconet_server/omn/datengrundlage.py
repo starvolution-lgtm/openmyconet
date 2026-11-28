@@ -155,7 +155,7 @@ def lesen(engine, instance_path, schema='sandbox'):
 # ---------------------------------------------------------------------------
 _TRENNER = {'de': ('.', ','), 'en': (',', '.'), 'nl': ('.', ','), 'fr': (' ', ','), 'es': ('.', ',')}
 _GROSS = {   # (Millionen Einzahl, Mehrzahl), (Milliarden Einzahl, Mehrzahl)
-    'de': (('Mio.', 'Mio.'), ('Mrd.', 'Mrd.')),
+    'de': (('Million', 'Millionen'), ('Milliarde', 'Milliarden')),   # ausgeschrieben (Robby 27.11.2026)
     'en': (('million', 'million'), ('billion', 'billion')),
     'nl': (('miljoen', 'miljoen'), ('miljard', 'miljard')),
     'fr': (('million', 'millions'), ('milliard', 'milliards')),
@@ -168,7 +168,7 @@ def _ganzzahl(n, tausender):
 
 
 def kurzzahl(n, lang='de', vor_nomen=False):
-    """51137050 -> '51,1 Mio.' (de) / '51.1 million' (en) / '51,1 millions' (fr);
+    """51137050 -> '51,1 Millionen' (de) / '51.1 million' (en) / '51,1 millions' (fr);
     unter einer Million die ganze Zahl mit Tausendertrennern. `vor_nomen`: folgt direkt
     ein Hauptwort -> fr/es mit 'de' ('51,1 millions de valeurs')."""
     tausender, komma = _TRENNER.get(lang, _TRENNER['de'])

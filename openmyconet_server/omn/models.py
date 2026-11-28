@@ -258,6 +258,43 @@ class Foerderer(db.Model):
     # Kollaborationsbereich (kollaboration.py) nicht mehr nur ueber E-Mail-
     # Gleichheit joinen muss. NULL bei Alt-Eintraegen ohne Nutzer-Match.
     nutzer_id = db.Column(db.Integer, db.ForeignKey('nutzer.id'), nullable=True, index=True)
+    # Sporist-Ablauf seit 27.11.2026 (Robby): Anfrage ohne Zahlung -> Pruefung ->
+    # 'angenommen' (Mail mit Link zur Zahlungsseite) -> Zahlung -> 'active' fuer 12 Monate
+    # -> Erinnerung 30 Tage vor Ablauf -> 'abgelaufen'. Zustaende fuer typ='foerderer':
+    # eingereicht | angenommen | active | abgelaufen | rejected | verfallen (unbezahlt
+    # nach 30 Tagen); Alt-Zustaende pending/zahlung_eingegangen bleiben gueltig.
+    # Zahlungen + Rechnungen je Jahresbeitrag in sporist_zahlung (omn/sporist.py).
+    angenommen_am = db.Column(db.DateTime, nullable=True)
+    erinnert_am = db.Column(db.DateTime, nullable=True)
+    # Schluessel der Zahlungsseite /foerderer/zahlung/<schluessel> (Annahme + Verlaengerung);
+    # getrennt von `token` (liegt als PayPal-custom bei PayPal).
+    zahlung_schluessel = db.Column(db.String(64), unique=True, nullable=True)
+    # Nur Kooperationen (Hyphists): Einverstaendnis zur Nennung auf der Webseite.
+    # Bestand per Migration True (heute Sichtbares bleibt), neue Anfragen aus dem Formular.
+    oeffentlich_nennen = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
+
+
+def _sz_jetzt():
+    return datetime.now(timezone.utc)
+
+
+class SporistZahlung(db.Model):
+    """Ein Jahresbeitrag eines Sporists (erste Zahlung oder Verlaengerung) mit eigener
+    Rechnung. Neue Tabelle -> Zeitpunkte timestamptz + tz-aware (Regel vom 23.09.2026);
+    zeitraum_von/-bis sind reine Kalenderdaten wie Foerderer.laeuft_ab_am."""
+    __tablename__ = 'sporist_zahlung'
+    id = db.Column(db.Integer, primary_key=True)
+    foerderer_id = db.Column(db.Integer, db.ForeignKey('foerderer.id', ondelete='CASCADE'), nullable=False, index=True)
+    betrag = db.Column(db.Float, nullable=False)
+    art = db.Column(db.String(20), nullable=False)            # paypal | ueberweisung
+    paypal_txn_id = db.Column(db.String(128), unique=True, nullable=True)
+    bezahlt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    zeitraum_von = db.Column(db.Date, nullable=False)
+    zeitraum_bis = db.Column(db.Date, nullable=False)
+    rechnung_nr = db.Column(db.String(32), unique=True, nullable=True)
+    rechnung_token = db.Column(db.String(64), unique=True, nullable=True)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
 
 class RechnungsZaehler(db.Model):
     jahr = db.Column(db.Integer, primary_key=True)
@@ -455,7 +492,7 @@ class Austausch(db.Model):
     (Aufgabe/Kommentar.austausch_id) neben Kooperation und Knoten.
 
     Bewusst NICHT die Tabelle foerderer: aktive foerderer-Zeilen erscheinen oeffentlich
-    auf der Website (site_live._aktive_foerderer) und ihre Freigabe setzt Hyphist.
+    auf der Website (omn/unterstuetzer.py, /unsere-sporists, /unsere-hyphists) und ihre Freigabe setzt Hyphist.
     Ein Austausch vergibt keine Rolle und keine Mitgliedsstufe; "Fachkontakt" ist nur
     die interne Lesart "hat einen Austausch". Status deshalb auch nie 'active'.
 

@@ -1,0 +1,388 @@
+{#- was_wir_herausfinden.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/was_wir_herausfinden.json. -#}
+{#- Unterseite „Was wir herausfinden möchten“ – Gestaltungsentwurf 1 (26.11.2026). Text: Fassung Robby 26.11.2026
+    (freigegeben, mit Wald-Satz und Dank unter F7). Gestaltungssprache Kombi (Waldgrün/Papier) wie „Was wir wissen“.
+    Wortlaut von F1–F7 und der Bereichstitel kommt aus der zentralen Ablage (forschungsfragen(lang)).
+    Interne Belegtabelle steht NICHT hier (Pruefbericht_Was_wir_herausfinden_Robby_2026-11-26.md). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('was_wir_herausfinden') -%}
+{%- set lang = current_lang() -%}
+{%- macro q(n) -%}<sup class="q"><a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a></sup>{%- endmacro -%}
+{%- macro qs() -%}<sup class="q">{% for n in varargs %}<a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</sup>{%- endmacro -%}
+{%- macro fragekopf(k) -%}
+<header class="wh-frage-kopf">
+  <p class="wh-kennung-gross" aria-hidden="true">{{ k }}</p>
+  <h2><span class="sr-nur">{{ k }}: </span>{{ F[k].frage }}</h2>
+  <p class="wh-unterfrage">{{ F[k].unterfrage }}</p>
+</header>
+{%- endmacro -%}
+{%- set ff = forschungsfragen(lang) -%}
+{%- set F = ff.nach_kennung -%}
+{% block title %}Was wir herausfinden möchten – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, schmaler Bildstreifen) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <figure class="wh-streifen" aria-labelledby="titel">
+    <img class="wh-streifen-bild" src="{{ asset('seiten/bilder/myzel_wurzelartig_fungifriendly-1800.webp') }}" width="1800" height="1350" alt="{{ T('bild_alt') }}" fetchpriority="high">
+  </figure>
+  <p class="bildnachweis hero-nachweis">{{ T('v_01')|safe }}</p>
+  <div class="u-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('lead1') }}</p>
+      <p>{{ T('lead2') }}</p>
+      <p class="u-einladung">{{ T('lead3') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('inhalt_marke') }}">
+      <p class="marke">{{ T('inhalt_marke') }}</p>
+      <ol>
+        <li>{{ T('v_02')|safe }}</li>
+        <li>{{ T('v_03')|safe }}</li>
+        <li><a href="#teil-a">{{ ff.bereiche[0].titel }} <span class="wh-inhalt-f">F1–F4</span></a></li>
+        <li><a href="#teil-b">{{ ff.bereiche[1].titel }} <span class="wh-inhalt-f">F5–F7</span></a></li>
+        <li>{{ T('v_04')|safe }}</li>
+        <li>{{ T('v_05')|safe }}</li>
+      </ol>
+      <p class="ww-inhalt-quellen">{{ T('v_06')|safe }}</p>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <section class="kapitel u-kapitel" id="warum">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('warum_marke') }}</p>
+      <h2>{{ T('warum_h') }}</h2>
+      <p class="initial">{{ T('warum_p1') }}</p>
+      <p>{{ T('warum_p2') }}</p>
+      <p>{{ T('warum_p3') }}</p>
+      <p>{{ T('warum_p4') }}{{ q(1) }}</p>
+    </div>
+    <p class="ww-merksatz">{{ T('warum_merksatz') }}</p>
+  </section>
+
+  <section class="kapitel u-kapitel" id="rahmen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('rahmen_marke') }}</p>
+      <h2>{{ T('rahmen_h') }}</h2>
+      <p>{{ T('rahmen_p1') }}</p>
+      <p>{{ T('rahmen_p2') }}</p>
+      <p>{{ T('rahmen_p3') }}</p>
+      <p>{{ T('rahmen_p4') }}</p>
+    </div>
+    <figure class="abbildung illustration u-schema-breit wh-schema">
+      {% include 'site/_schema_forschungsfragen.html' %}
+      <p class="bildnachweis">{{ T('nachweis_zeichnung') }}</p>
+      <figcaption>{{ T('schema_unterschrift') }}</figcaption>
+    </figure>
+    <div class="u-text ww-mitte">
+      <p>{{ T('rahmen_p5') }}</p>
+      <p>{{ T('rahmen_p6') }}</p>
+    </div>
+  </section>
+
+  <!-- Teil A -->
+  <section class="kapitel u-kapitel ww-teil" id="teil-a">
+    <header class="ww-teil-kopf">
+      <p class="ww-teil-marke">{{ T('teil_a') }}</p>
+      <p class="ww-teil-name">{{ ff.bereiche[0].titel }}</p>
+    </header>
+
+    <div class="wh-frage" id="{{ F.F1.anker }}">
+      {{ fragekopf('F1') }}
+      <h3 class="wh-teil offen">{{ T('h_offen') }}</h3>
+      <p>{{ T('f1_o1') }}{{ q(1) }}</p>
+      <p>{{ T('f1_o2') }}{{ q(2) }}</p>
+      <p>{{ T('f1_o3') }}{{ qs(3, 4) }}</p>
+      <p>{{ T('f1_o4') }}</p>
+      <div class="wh-antwort">
+        <h3 class="wh-teil antwort">{{ T('h_antwort') }}</h3>
+        <p>{{ T('f1_a1') }}</p>
+        <p>{{ T('f1_a2') }}</p>
+        <p>{{ T('f1_a3') }}</p>
+        <p>{{ T('f1_a4') }}</p>
+      </div>
+    </div>
+
+    <div class="wh-frage" id="{{ F.F2.anker }}">
+      {{ fragekopf('F2') }}
+      <h3 class="wh-teil offen">{{ T('h_offen') }}</h3>
+      <p>{{ T('f2_o1') }}{{ qs(5, 6) }}</p>
+      <p>{{ T('f2_o2') }}{{ q(5) }}</p>
+      <p>{{ T('f2_o3') }}</p>
+      <div class="wh-antwort">
+        <h3 class="wh-teil antwort">{{ T('h_antwort') }}</h3>
+        <p>{{ T('f2_a1') }}</p>
+        <p>{{ T('f2_a2') }}</p>
+        <p>{{ T('f2_a3') }}</p>
+        <p>{{ T('f2_a4') }}</p>
+      </div>
+    </div>
+
+    <div class="wh-frage" id="{{ F.F3.anker }}">
+      {{ fragekopf('F3') }}
+      <h3 class="wh-teil offen">{{ T('h_offen') }}</h3>
+      <p>{{ T('f3_o1a') }}{{ q(7) }} {{ T('f3_o1b') }}</p>
+      <p>{{ T('f3_o2') }}{{ q(8) }}</p>
+      <p>{{ T('f3_o3') }}</p>
+      <div class="wh-antwort">
+        <h3 class="wh-teil antwort">{{ T('h_antwort') }}</h3>
+        <p>{{ T('f3_a1') }}</p>
+        <p>{{ T('f3_a2') }}</p>
+        <p>{{ T('f3_a3') }}</p>
+        <p>{{ T('f3_a4') }}{{ q(9) }}</p>
+        <p>{{ T('f3_a5') }}</p>
+      </div>
+    </div>
+
+    <div class="wh-frage" id="{{ F.F4.anker }}">
+      {{ fragekopf('F4') }}
+      <h3 class="wh-teil offen">{{ T('h_offen') }}</h3>
+      <p>{{ T('f4_o1') }}{{ qs(10, 11) }}</p>
+      <p>{{ T('f4_o2') }}{{ q(5) }}</p>
+      <p>{{ T('f4_o3') }}</p>
+      <div class="wh-antwort">
+        <h3 class="wh-teil antwort">{{ T('h_antwort') }}</h3>
+        <p>{{ T('v_07')|safe }}</p>
+        <p>{{ T('f4_a2') }}</p>
+        <p>{{ T('f4_a3') }}</p>
+        <p>{{ T('f4_a4') }}</p>
+        <p>{{ T('f4_a5') }}</p>
+      </div>
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Teil B: Zwischenfläche (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel ww-zwischenflaeche" id="teil-b">
+  <section class="ww-teil-b">
+    <header class="ww-teil-kopf">
+      <p class="ww-teil-marke">{{ T('teil_b') }}</p>
+      <p class="ww-teil-name">{{ ff.bereiche[1].titel }}</p>
+    </header>
+    <h2>{{ T('b_h') }}</h2>
+    <p class="ww-teil-b-lead">{{ T('b_p1') }}</p>
+    <p>{{ T('b_p2') }}</p>
+    <p>{{ T('b_p3') }}</p>
+    <p>{{ T('b_p4') }}</p>
+  </section>
+</div>
+
+<!-- ===================== Artikel, Teil B (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+  <section class="kapitel u-kapitel">
+
+    <div class="wh-frage" id="{{ F.F5.anker }}">
+      {{ fragekopf('F5') }}
+      <h3 class="wh-teil offen">{{ T('h_offen') }}</h3>
+      <p>{{ T('f5_o1') }}</p>
+      <p>{{ T('f5_o2') }}{{ q(12) }}</p>
+      <p>{{ T('f5_o3') }}{{ q(13) }}</p>
+      <p>{{ T('f5_o4') }}{{ q(6) }}</p>
+      <p>{{ T('f5_o5') }}</p>
+      <div class="wh-antwort">
+        <h3 class="wh-teil antwort">{{ T('h_antwort') }}</h3>
+        <p>{{ T('f5_a1') }}</p>
+        <p>{{ T('f5_a2') }}</p>
+        <p>{{ T('f5_a3') }}{{ q(12) }}</p>
+        <p>{{ T('f5_a4') }}</p>
+        <p class="wh-erklaerung">{{ T('f5_a5') }}</p>
+        <p>{{ T('f5_a6') }}</p>
+        <p>{{ T('f5_a7') }}</p>
+      </div>
+    </div>
+
+    <div class="wh-frage" id="{{ F.F6.anker }}">
+      {{ fragekopf('F6') }}
+      <h3 class="wh-teil offen">{{ T('h_offen') }}</h3>
+      <p>{{ T('f6_o1') }}</p>
+      <p>{{ T('f6_o2') }}{{ q(14) }}</p>
+      <p>{{ T('f6_o3') }}{{ q(15) }}</p>
+      <p>{{ T('f6_o4') }}</p>
+      <div class="wh-antwort">
+        <h3 class="wh-teil antwort">{{ T('h_antwort') }}</h3>
+        <p>{{ T('f6_a1') }}</p>
+        <div class="wh-zwei">
+          <p>{{ T('f6_a2')|safe }}</p>
+          <p>{{ T('f6_a3')|safe }}</p>
+        </div>
+        <p>{{ T('f6_a4') }}</p>
+        <p>{{ T('f6_a5') }}</p>
+        <p>{{ T('f6_a6') }}</p>
+      </div>
+    </div>
+
+    <div class="wh-frage wh-weiterfuehrend" id="{{ F.F7.anker }}">
+      <p class="wh-weiter-marke">{{ T('f7_marke') }}</p>
+      {{ fragekopf('F7') }}
+      <p>{{ T('f7_einl') }}</p>
+      <h3 class="wh-teil offen">{{ T('h_offen') }}</h3>
+      <p>{{ T('f7_o1')|mitq(q(16)) }}</p>
+      <p>{{ T('f7_o4') }}</p>
+      <div class="wh-antwort">
+        <h3 class="wh-teil antwort">{{ T('h_antwort') }}</h3>
+        <p>{{ T('f7_a1') }}</p>
+        <p class="wh-kernfrage">{{ T('f7_kernfrage') }}</p>
+        <p>{{ T('f7_a1b') }}</p>
+        <p>{{ T('f7_a2') }}</p>
+        <p>{{ T('f7_a3') }}</p>
+        <p>{{ T('f7_a4') }}</p>
+        {#- A/B/C-Schema (Robby 28.11.2026, Vorschlag C: Lucas Pawlik). Konzeptioneller Ansatz, eigene Darstellung. -#}
+        <figure class="f7-schema" aria-labelledby="f7s-titel">
+          <p class="f7s-marke">{{ T('f7s_marke') }}</p>
+          <ol class="f7s-liste">
+      <li class="f7s-zeile f7s-a">
+        <div class="f7s-kopf"><span class="f7s-buchstabe">A</span><div><p class="f7s-titel">{{ T('f7s_a_titel') }}</p><p class="f7s-text">{{ T('f7s_a_text') }}</p></div></div>
+        <div class="f7s-fluss">
+          <div class="f7s-box f7s-reiz"><span>{{ T('f7s_reizfolge') }}</span><svg class="f7s-puls" viewBox="0 0 100 20" aria-hidden="true" focusable="false"><path d="M0 18 H8 V4 H14 V18 H30 V4 H36 V18 H52 V4 H58 V18 H74 V4 H80 V18 H100"/></svg></div>
+          <div class="f7s-box"><span>{{ T('f7s_myzel') }}</span></div>
+          <div class="f7s-box"><span>{{ T('f7s_messung') }}</span></div>
+          
+        </div>
+      </li>
+      <li class="f7s-zeile f7s-b">
+        <div class="f7s-kopf"><span class="f7s-buchstabe">B</span><div><p class="f7s-titel">{{ T('f7s_b_titel') }}</p><p class="f7s-text">{{ T('f7s_b_text') }}</p></div></div>
+        <div class="f7s-fluss">
+          <div class="f7s-box f7s-reiz"><span>{{ T('f7s_reizfolge') }}</span><svg class="f7s-puls" viewBox="0 0 100 20" aria-hidden="true" focusable="false"><path d="M0 18 H6 V4 H10 V18 H27 V4 H37 V18 H44 V4 H47 V18 H70 V4 H79 V18 H86 V4 H89 V18 H100"/></svg></div>
+          <div class="f7s-box"><span>{{ T('f7s_myzel') }}</span></div>
+          <div class="f7s-box"><span>{{ T('f7s_messung') }}</span></div>
+          <p class="f7s-rueck"><span>{{ T('f7s_rueck_b') }}</span></p>
+        </div>
+      </li>
+      <li class="f7s-zeile f7s-c">
+        <div class="f7s-kopf"><span class="f7s-buchstabe">C</span><div><p class="f7s-titel">{{ T('f7s_c_titel') }}</p><p class="f7s-text">{{ T('f7s_c_text') }}</p></div></div>
+        <div class="f7s-fluss">
+          <div class="f7s-box f7s-reiz"><span>{{ T('f7s_reizfolge') }}</span><svg class="f7s-puls" viewBox="0 0 100 20" aria-hidden="true" focusable="false"><path d="M0 18 H6 V4 H10 V18 H27 V4 H37 V18 H44 V4 H47 V18 H70 V4 H79 V18 H86 V4 H89 V18 H100"/></svg></div>
+          <div class="f7s-box"><span>{{ T('f7s_myzel') }}</span></div>
+          <div class="f7s-box"><span>{{ T('f7s_messung') }}</span></div>
+          <p class="f7s-rueck f7s-ohne"><span>{{ T('f7s_rueck_c') }}</span></p>
+        </div>
+      </li>
+          </ol>
+          <p class="f7s-hinweis">{{ T('f7s_hinweis') }}</p>
+          <figcaption id="f7s-titel">{{ T('f7s_unterschrift') }}</figcaption>
+          <p class="bildnachweis">{{ T('v_08') }}</p>
+        </figure>
+        <p>{{ T('f7_a5') }}</p>
+        <p>{{ T('f7_a5b') }}</p>
+        <p>{{ T('f7_a6') }}</p>
+        <p>{{ T('f7_schluss') }}</p>
+      </div>
+      <p class="wh-dank">{{ T('f7_dank') }}</p>
+    </div>
+  </section>
+
+  <!-- Wie aus Fragen Untersuchungen werden -->
+  <section class="kapitel u-kapitel wh-grundsaetze-kapitel" id="untersuchungen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('u_marke') }}</p>
+      <h2>{{ T('u_h') }}</h2>
+      <p>{{ T('u_p1') }}</p>
+    </div>
+    <div class="ww-drei wh-grundsaetze">
+      <div>
+        <p class="ww-drei-nr">1</p>
+        <h3>{{ T('u_1_h') }}</h3>
+        <p>{{ T('u_1_p') }}</p>
+      </div>
+      <div>
+        <p class="ww-drei-nr">2</p>
+        <h3>{{ T('u_2_h') }}</h3>
+        <p>{{ T('u_2_p1') }}</p>
+        <p>{{ T('u_2_p2') }}</p>
+      </div>
+      <div>
+        <p class="ww-drei-nr">3</p>
+        <h3>{{ T('u_3_h') }}</h3>
+        <p>{{ T('u_3_p') }}</p>
+      </div>
+    </div>
+    <div class="u-text ww-mitte wh-nach-grundsaetzen">
+      <p>{{ T('u_p2') }}</p>
+      <p>{{ T('u_p3') }}</p>
+      <p class="wh-verweise">{{ T('v_09')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- Wohin das führen könnte -->
+  <section class="kapitel u-kapitel ww-teil" id="ausblick">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('a_marke') }}</p>
+      <h2>{{ T('a_h') }}</h2>
+      <p class="initial">{{ T('a_p1') }}</p>
+      <p>{{ T('a_p2') }}</p>
+    </div>
+    <div class="wh-ausblick">
+      <div>
+        <h3>{{ T('a_lw_h') }}</h3>
+        <p>{{ T('a_lw_p1a') }}{{ q(17) }} {{ T('a_lw_p1b') }}{{ qs(17, 9) }}</p>
+        <p>{{ T('a_lw_p2') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('a_wald_h') }}</h3>
+        <p>{{ T('a_wald_p1') }}</p>
+        <p>{{ T('a_wald_p2') }}</p>
+        <p>{{ T('a_wald_p3') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('a_bk_h') }}</h3>
+        <p>{{ T('a_bk_p1') }}{{ q(18) }}</p>
+        <p>{{ T('a_bk_p2') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('a_gf_h') }}</h3>
+        <p>{{ T('a_gf_p1') }}</p>
+        <p>{{ T('a_gf_p2') }}</p>
+      </div>
+      <div class="wh-unerwartet">
+        <h3>{{ T('a_ue_h') }}</h3>
+        <p>{{ T('a_ue_p1') }}</p>
+        <p>{{ T('a_ue_p2') }}</p>
+        <p>{{ T('a_ue_p3') }}</p>
+      </div>
+    </div>
+    <p class="kernsatz u-kernsatz">{{ T('a_kernsatz') }}</p>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Weiter (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <a class="u-weiter-link" href="/wie-wir-forschen">
+      <span class="u-weiter-titel">{{ T('link_wie_wir_forschen') }}</span>
+      <span class="u-weiter-text">{{ T('weiter_text') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_10')|safe }}</p>
+  </section>
+</div>
+
+<!-- ===================== Quellen (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel nach-dunkel zone-anhang">
+  <section class="kapitel u-quellen ww-anhang" id="quellen" aria-labelledby="quellen-titel">
+    <p class="marke">{{ T('quellen_marke') }}</p>
+    <h2 id="quellen-titel">{{ T('quellen_h') }}</h2>
+    <p class="leise">{{ T('quellen_hinweis') }} <i>{{ seitentexte('rahmen')('stand')|replace('{datum}', projektstand(lang).stand) }}</i></p>
+    <ol class="quellenliste ww-quellenliste">
+      {% for e in quellen %}
+      <li id="q{{ loop.index }}">{{ e.autoren }} ({{ e.jahr }}): {{ e.titel }}. <i>{{ e.quelle }}</i>.{% if e.art %} <span class="ww-art">{{ e.art }}</span>{% endif %} {% if e.doi %}<a href="https://doi.org/{{ e.doi }}">doi.org/{{ e.doi }}</a>{% else %}<a href="{{ e.url }}">{{ e.url | replace('https://', '') }}</a>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    <p class="leise">{{ T('v_11')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

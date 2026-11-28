@@ -1,0 +1,48 @@
+{#- Teilvorlage _schema_forschungsfragen.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/was_wir_herausfinden.json. -#}
+{#- Schema F1–F7: inhaltlicher Aufbau der Forschungsfragen (eigene Zeichnung, 26.11.2026).
+    Beschriftungen aus der zentralen Ablage (forschungsfragen), jede Kachel springt zur Frage.
+    Kein Zeitplan: keine Pfeile, nur Schichtung. -#}
+{%- set T = seitentexte('was_wir_herausfinden') -%}
+{%- set lang = current_lang() -%}
+{%- macro kachel(k, x, y, b, h, klasse='') -%}
+<a href="#{{ ff[k].anker }}" class="wh-kachel {{ klasse }}" aria-label="{{ k }}: {{ ff[k].frage }}">
+  <rect x="{{ x }}" y="{{ y }}" width="{{ b }}" height="{{ h }}" rx="3"/>
+  <text class="wh-kennung" x="{{ x + 16 }}" y="{{ y + h/2 + 7 }}">{{ k }}</text>
+  <text class="wh-kurz" x="{{ x + 58 }}" y="{{ y + h/2 + 5 }}">{{ ff[k].kurz }}</text>
+</a>
+{%- endmacro -%}
+{%- macro schmal(k, klasse='') -%}<a href="#{{ ff[k].anker }}" class="wh-s-kachel {{ klasse }}"><b>{{ k }}</b>{{ ff[k].kurz }}</a>{%- endmacro %}
+{%- set ffa = forschungsfragen(lang) -%}{%- set ff = ffa.nach_kennung -%}
+{%- set ber_beob = ffa.bereiche[0].titel -%}{%- set ber_reiz = ffa.bereiche[1].titel -%}
+
+<svg class="wh-ill" viewBox="0 0 900 372" role="img" aria-labelledby="wh-schema-titel wh-schema-text">
+  <title id="wh-schema-titel">{{ T('schema_titel') }}</title>
+  <desc id="wh-schema-text">{{ T('schema_beschreibung') }}</desc>
+
+  <text class="wh-ebene" x="40" y="44">{{ T('schema_ebene_weiter') }}</text>
+  {{ kachel('F7', 250, 56, 400, 52, 'weiter') }}
+
+  <text class="wh-ebene" x="40" y="138">{{ ber_reiz }}</text>
+  {{ kachel('F5', 130, 150, 310, 52) }}
+  {{ kachel('F6', 460, 150, 310, 52) }}
+
+  <text class="wh-ebene" x="40" y="232">{{ ber_beob }}</text>
+  {{ kachel('F2', 40, 244, 248, 52) }}
+  {{ kachel('F3', 302, 244, 248, 52) }}
+  {{ kachel('F4', 564, 244, 296, 52, 'lang') }}
+
+  {{ kachel('F1', 40, 312, 820, 52, 'grund') }}
+  <text class="wh-grund-text" x="846" y="344" text-anchor="end">{{ T('schema_grund') }}</text>
+</svg>
+{#- Handy: dieselbe Schichtung als gestapelte Liste (die Zeichnung wäre dort zu klein) -#}
+
+<div class="wh-schema-schmal">
+  <p class="wh-s-ebene">{{ T('schema_ebene_weiter') }}</p>
+  <div class="wh-s-reihe">{{ schmal('F7', 'weiter') }}</div>
+  <p class="wh-s-ebene">{{ ber_reiz }}</p>
+  <div class="wh-s-reihe">{{ schmal('F5') }}{{ schmal('F6') }}</div>
+  <p class="wh-s-ebene">{{ ber_beob }}</p>
+  <div class="wh-s-reihe">{{ schmal('F2') }}{{ schmal('F3') }}{{ schmal('F4') }}</div>
+  <div class="wh-s-reihe">{{ schmal('F1', 'grund') }}</div>
+  <p class="wh-s-grund">{{ T('schema_grund_schmal') }}</p>
+</div>

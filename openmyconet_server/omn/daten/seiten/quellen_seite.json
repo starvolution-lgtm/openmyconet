@@ -1,0 +1,523 @@
+{
+ "_hinweis": "Seitentexte der neuen Seite „Quellen“ (/quellen). Deutsch von Robby freigegeben am 25.11.2026 (Einstiegstext Entwurf 1 + Gestaltungsentwurf 1), danach übersetzt. Schlüssel werden beim Einbau als qs_<schluessel> in translations.json übernommen. {n} = Zahl, {datum} = Datum.",
+ "texte": {
+  "titel": {
+   "de": "Quellen",
+   "en": "Sources",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "marke": {
+   "de": "Verstehen · Quellen",
+   "en": "Understand · Sources",
+   "nl": "Begrijpen · Bronnen",
+   "fr": "Comprendre · Sources",
+   "es": "Entender · Fuentes"
+  },
+  "lead1": {
+   "de": "Hier stehen alle wissenschaftlichen Arbeiten, auf die sich unsere Seiten stützen – auch kritische Stimmen und Ergebnisse, die unseren eigenen Fragen widersprechen.",
+   "en": "Here you will find all the scientific works our pages rely on – including critical voices and findings that contradict our own questions.",
+   "nl": "Hier staan alle wetenschappelijke publicaties waarop onze pagina’s steunen – ook kritische stemmen en resultaten die onze eigen vragen tegenspreken.",
+   "fr": "Vous trouverez ici tous les travaux scientifiques sur lesquels s’appuient nos pages – y compris les voix critiques et les résultats qui contredisent nos propres questions.",
+   "es": "Aquí están todos los trabajos científicos en los que se basan nuestras páginas, también las voces críticas y los resultados que contradicen nuestras propias preguntas."
+  },
+  "lead2": {
+   "de": "Zu jeder Arbeit sagen wir, um welche Art von Veröffentlichung es sich handelt und was sie tatsächlich zeigt. Wer eine Aussage auf unseren Seiten nachprüfen möchte, findet hier den Weg zum Original.",
+   "en": "For each work we state what kind of publication it is and what it actually shows. Anyone who wants to check a statement on our pages will find the way to the original here.",
+   "nl": "Bij elke publicatie vermelden we om wat voor soort publicatie het gaat en wat ze werkelijk laat zien. Wie een uitspraak op onze pagina’s wil controleren, vindt hier de weg naar het origineel.",
+   "fr": "Pour chaque travail, nous indiquons de quel type de publication il s’agit et ce qu’il montre réellement. Qui souhaite vérifier une affirmation de nos pages trouvera ici le chemin vers l’original.",
+   "es": "De cada trabajo indicamos qué tipo de publicación es y qué muestra realmente. Quien quiera comprobar una afirmación de nuestras páginas encontrará aquí el camino hacia el original."
+  },
+  "suche_label": {
+   "de": "Quellen durchsuchen",
+   "en": "Search sources",
+   "nl": "Bronnen doorzoeken",
+   "fr": "Rechercher dans les sources",
+   "es": "Buscar en las fuentes"
+  },
+  "suche_platzhalter": {
+   "de": "Autor, Titel, Jahr oder Stichwort",
+   "en": "Author, title, year or keyword",
+   "nl": "Auteur, titel, jaar of trefwoord",
+   "fr": "Auteur, titre, année ou mot-clé",
+   "es": "Autor, título, año o palabra clave"
+  },
+  "suche_eins": {
+   "de": "1 Quelle gefunden",
+   "en": "1 source found",
+   "nl": "1 bron gevonden",
+   "fr": "1 source trouvée",
+   "es": "1 fuente encontrada"
+  },
+  "suche_mehrere": {
+   "de": "{n} Quellen gefunden",
+   "en": "{n} sources found",
+   "nl": "{n} bronnen gevonden",
+   "fr": "{n} sources trouvées",
+   "es": "{n} fuentes encontradas"
+  },
+  "suche_keine": {
+   "de": "Keine Quelle passt zu dieser Suche.",
+   "en": "No source matches this search.",
+   "nl": "Geen bron past bij deze zoekopdracht.",
+   "fr": "Aucune source ne correspond à cette recherche.",
+   "es": "Ninguna fuente coincide con esta búsqueda."
+  },
+  "suche_zuruecksetzen": {
+   "de": "Suche zurücksetzen",
+   "en": "Clear search",
+   "nl": "Zoekopdracht wissen",
+   "fr": "Effacer la recherche",
+   "es": "Borrar la búsqueda"
+  },
+  "stand": {
+   "de": "Stand: {datum} · {n} Quellen",
+   "en": "Last updated: {datum} · {n} sources",
+   "nl": "Stand: {datum} · {n} bronnen",
+   "fr": "Mise à jour : {datum} · {n} sources",
+   "es": "Actualizado: {datum} · {n} fuentes"
+  },
+  "auf_dieser_seite": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "arbeitsweise_marke": {
+   "de": "Unsere Arbeitsweise",
+   "en": "How we work",
+   "nl": "Onze werkwijze",
+   "fr": "Notre façon de travailler",
+   "es": "Nuestra forma de trabajar"
+  },
+  "arbeitsweise_titel": {
+   "de": "Wie wir Quellen auswählen und prüfen",
+   "en": "How we select and check sources",
+   "nl": "Hoe we bronnen kiezen en controleren",
+   "fr": "Comment nous choisissons et vérifions les sources",
+   "es": "Cómo seleccionamos y comprobamos las fuentes"
+  },
+  "g1_titel": {
+   "de": "Das Original zählt",
+   "en": "The original counts",
+   "nl": "Het origineel telt",
+   "fr": "L’original compte",
+   "es": "Lo que cuenta es el original"
+  },
+  "g1_text": {
+   "de": "Wir verweisen auf die wissenschaftliche Veröffentlichung selbst, nicht auf Berichte darüber. Bücher, Vorträge und Zeitungsartikel stehen getrennt unter „Zum Weiterlesen und -hören“.",
+   "en": "We refer to the scientific publication itself, not to reports about it. Books, talks and newspaper articles are listed separately under “Further reading and listening”.",
+   "nl": "We verwijzen naar de wetenschappelijke publicatie zelf, niet naar verslagen erover. Boeken, lezingen en krantenartikelen staan apart onder „Verder lezen en luisteren”.",
+   "fr": "Nous renvoyons à la publication scientifique elle-même, et non à des comptes rendus. Les livres, conférences et articles de presse figurent à part, sous « Pour aller plus loin ».",
+   "es": "Remitimos a la propia publicación científica, no a informaciones sobre ella. Los libros, charlas y artículos de prensa figuran aparte, en «Para leer y escuchar más»."
+  },
+  "g2_titel": {
+   "de": "Genau diese Aussage",
+   "en": "Exactly this statement",
+   "nl": "Precies deze uitspraak",
+   "fr": "Exactement cette affirmation",
+   "es": "Exactamente esta afirmación"
+  },
+  "g2_text": {
+   "de": "Bevor wir eine Arbeit anführen, prüfen wir, ob sie genau die Aussage stützt, für die wir sie nennen, und nicht nur dasselbe Thema behandelt.",
+   "en": "Before we cite a work, we check whether it supports exactly the statement we cite it for, and does not merely deal with the same topic.",
+   "nl": "Voordat we een publicatie aanhalen, controleren we of ze precies de uitspraak ondersteunt waarvoor we haar noemen, en niet alleen over hetzelfde onderwerp gaat.",
+   "fr": "Avant de citer un travail, nous vérifions qu’il étaye exactement l’affirmation pour laquelle nous le citons, et qu’il ne traite pas seulement du même sujet.",
+   "es": "Antes de citar un trabajo, comprobamos que respalde exactamente la afirmación para la que lo citamos y que no se limite a tratar el mismo tema."
+  },
+  "g3_titel": {
+   "de": "Was für eine Veröffentlichung?",
+   "en": "What kind of publication?",
+   "nl": "Wat voor publicatie?",
+   "fr": "Quel type de publication ?",
+   "es": "¿Qué tipo de publicación?"
+  },
+  "g3_text": {
+   "de": "Wir kennzeichnen, ob es sich um eine Primärstudie, eine Übersichtsarbeit, einen Kommentar, einen Meinungsbeitrag oder eine Vorabveröffentlichung handelt, die noch nicht von unabhängigen Fachleuten begutachtet wurde.",
+   "en": "We indicate whether a work is a primary study, a review, a commentary, an opinion piece or a preprint that has not yet been reviewed by independent experts.",
+   "nl": "We geven aan of het gaat om een primaire studie, een overzichtsartikel, een commentaar, een opiniestuk of een voorpublicatie die nog niet door onafhankelijke vakmensen is beoordeeld.",
+   "fr": "Nous indiquons s’il s’agit d’une étude primaire, d’une synthèse, d’un commentaire, d’un article d’opinion ou d’une prépublication qui n’a pas encore été évaluée par des spécialistes indépendants.",
+   "es": "Indicamos si se trata de un estudio primario, una revisión, un comentario, un artículo de opinión o un preprint que todavía no ha sido evaluado por especialistas independientes."
+  },
+  "g4_titel": {
+   "de": "Kritik gehört dazu",
+   "en": "Criticism is part of it",
+   "nl": "Kritiek hoort erbij",
+   "fr": "La critique en fait partie",
+   "es": "La crítica forma parte"
+  },
+  "g4_text": {
+   "de": "Kommentare, Erwiderungen und Korrekturen stehen direkt bei der Arbeit, auf die sie sich beziehen.",
+   "en": "Commentaries, replies and corrections appear directly with the work they refer to.",
+   "nl": "Commentaren, reacties en correcties staan direct bij de publicatie waarop ze betrekking hebben.",
+   "fr": "Les commentaires, réponses et corrections figurent directement à côté du travail auquel ils se rapportent.",
+   "es": "Los comentarios, réplicas y correcciones aparecen directamente junto al trabajo al que se refieren."
+  },
+  "g5_titel": {
+   "de": "Ergebnis und Nutzen getrennt",
+   "en": "Findings and use kept apart",
+   "nl": "Resultaat en gebruik gescheiden",
+   "fr": "Résultat et usage séparés",
+   "es": "Resultado y uso, por separado"
+  },
+  "g5_text": {
+   "de": "Wo wir eine Arbeit für unser eigenes Vorgehen heranziehen, steht das deutlich getrennt von dem, was die Arbeit selbst zeigt.",
+   "en": "Where we draw on a work for our own approach, this is kept clearly separate from what the work itself shows.",
+   "nl": "Waar we een publicatie gebruiken voor onze eigen aanpak, staat dat duidelijk los van wat de publicatie zelf laat zien.",
+   "fr": "Lorsque nous nous appuyons sur un travail pour notre propre démarche, cela est clairement distingué de ce que le travail lui-même montre.",
+   "es": "Cuando recurrimos a un trabajo para nuestro propio enfoque, lo indicamos claramente separado de lo que muestra el propio trabajo."
+  },
+  "g6_titel": {
+   "de": "Fehler korrigieren wir sichtbar",
+   "en": "We correct errors visibly",
+   "nl": "Fouten corrigeren we zichtbaar",
+   "fr": "Nous corrigeons les erreurs de façon visible",
+   "es": "Corregimos los errores de forma visible"
+  },
+  "g6_text": {
+   "de": "Wissenschaftlich relevante Korrekturen und Ergänzungen vermerken wir am Ende der Seite.",
+   "en": "We note scientifically relevant corrections and additions at the end of the page.",
+   "nl": "Wetenschappelijk relevante correcties en aanvullingen vermelden we onderaan de pagina.",
+   "fr": "Nous signalons les corrections et ajouts scientifiquement pertinents en bas de page.",
+   "es": "Las correcciones y adiciones científicamente relevantes las indicamos al final de la página."
+  },
+  "verweis_wissen": {
+   "de": "Wie wir dabei Beobachtung und Deutung auseinanderhalten, erklären wir auf der Seite „Was wir wissen – und was nicht“.",
+   "en": "How we keep observation and interpretation apart is explained on the page “What we know – and what we don’t”.",
+   "nl": "Hoe we daarbij waarneming en interpretatie uit elkaar houden, leggen we uit op de pagina „Wat we weten – en wat niet”.",
+   "fr": "Comment nous distinguons observation et interprétation, nous l’expliquons sur la page « Ce que nous savons – et ce que nous ignorons ».",
+   "es": "Cómo distinguimos entre observación e interpretación lo explicamos en la página «Lo que sabemos y lo que no»."
+  },
+  "thema_von": {
+   "de": "Thema {n} von {gesamt}",
+   "en": "Topic {n} of {gesamt}",
+   "nl": "Thema {n} van {gesamt}",
+   "fr": "Thème {n} sur {gesamt}",
+   "es": "Tema {n} de {gesamt}"
+  },
+  "thema_leben-im-boden": {
+   "de": "Leben im Boden",
+   "en": "Life in the soil",
+   "nl": "Leven in de bodem",
+   "fr": "La vie dans le sol",
+   "es": "Vida en el suelo"
+  },
+  "thema_leben-im-boden_satz": {
+   "de": "Mykorrhiza, Boden und Kohlenstoff, Landnutzung: Arbeiten, auf die sich die Seite „Leben im Boden“ stützt.",
+   "en": "Mycorrhiza, soil and carbon, land use: works on which the page “Life in the soil” is based.",
+   "nl": "Mycorrhiza, bodem en koolstof, landgebruik: publicaties waarop de pagina „Leven in de bodem” steunt.",
+   "fr": "Mycorhizes, sol et carbone, usage des terres : les travaux sur lesquels s’appuie la page « La vie dans le sol ».",
+   "es": "Micorrizas, suelo y carbono, uso del suelo: trabajos en los que se basa la página «Vida en el suelo»."
+  },
+  "thema_netzwerke": {
+   "de": "Netzwerke zwischen Pflanzen",
+   "en": "Networks between plants",
+   "nl": "Netwerken tussen planten",
+   "fr": "Réseaux entre plantes",
+   "es": "Redes entre plantas"
+  },
+  "thema_netzwerke_satz": {
+   "de": "Untersuchungen zu Pilzverbindungen zwischen Pflanzen, die kritischen Übersichtsarbeiten dazu und die Erwiderungen darauf.",
+   "en": "Studies of fungal connections between plants, the critical reviews of them and the replies to those reviews.",
+   "nl": "Onderzoek naar schimmelverbindingen tussen planten, de kritische overzichtsartikelen daarover en de reacties daarop.",
+   "fr": "Études sur les connexions fongiques entre plantes, les synthèses critiques à leur sujet et les réponses à ces synthèses.",
+   "es": "Estudios sobre las conexiones fúngicas entre plantas, las revisiones críticas sobre ellos y las réplicas a esas revisiones."
+  },
+  "thema_elektrische-aktivitaet": {
+   "de": "Elektrische Aktivität von Pilzen",
+   "en": "Electrical activity of fungi",
+   "nl": "Elektrische activiteit van schimmels",
+   "fr": "Activité électrique des champignons",
+   "es": "Actividad eléctrica de los hongos"
+  },
+  "thema_elektrische-aktivitaet_satz": {
+   "de": "Von den ersten Messungen in den 1970er-Jahren bis zu Labor- und Freilandmessungen heute, dazu Deutungen, Kommentare und technische Anwendungen.",
+   "en": "From the first measurements in the 1970s to laboratory and field measurements today, together with interpretations, commentaries and technical applications.",
+   "nl": "Van de eerste metingen in de jaren 1970 tot laboratorium- en veldmetingen nu, met daarbij interpretaties, commentaren en technische toepassingen.",
+   "fr": "Des premières mesures des années 1970 aux mesures actuelles en laboratoire et sur le terrain, avec les interprétations, commentaires et applications techniques.",
+   "es": "Desde las primeras mediciones de los años setenta hasta las mediciones actuales en laboratorio y en campo, con interpretaciones, comentarios y aplicaciones técnicas."
+  },
+  "thema_wie-wir-forschen": {
+   "de": "Wie wir forschen",
+   "en": "How we do research",
+   "nl": "Hoe wij onderzoek doen",
+   "fr": "Notre façon de faire de la recherche",
+   "es": "Cómo investigamos"
+  },
+  "thema_wie-wir-forschen_satz": {
+   "de": "Arbeiten, die unser eigenes Vorgehen begründen: Datenqualität in der Bürgerwissenschaft, Vergleichsprojekte, Grundlagen für unsere Versuchsplanung.",
+   "en": "Works that underpin our own approach: data quality in citizen science, comparable projects, foundations for our experimental planning.",
+   "nl": "Publicaties die onze eigen aanpak onderbouwen: datakwaliteit in burgerwetenschap, vergelijkbare projecten, grondslagen voor onze proefplanning.",
+   "fr": "Les travaux qui fondent notre propre démarche : qualité des données dans les sciences participatives, projets comparables, bases de notre planification expérimentale.",
+   "es": "Trabajos que fundamentan nuestro propio enfoque: calidad de los datos en la ciencia ciudadana, proyectos comparables, bases de nuestra planificación experimental."
+  },
+  "thema_weiterlesen": {
+   "de": "Zum Weiterlesen und -hören",
+   "en": "Further reading and listening",
+   "nl": "Verder lezen en luisteren",
+   "fr": "Pour aller plus loin",
+   "es": "Para leer y escuchar más"
+  },
+  "thema_weiterlesen_satz": {
+   "de": "Bücher, Vorträge, Gespräche und Wissenschaftsjournalismus als Einstieg in das Thema. Sie ersetzen nicht die Originalarbeiten.",
+   "en": "Books, talks, conversations and science journalism as an introduction to the subject. They do not replace the original works.",
+   "nl": "Boeken, lezingen, gesprekken en wetenschapsjournalistiek als kennismaking met het onderwerp. Ze vervangen de oorspronkelijke publicaties niet.",
+   "fr": "Livres, conférences, entretiens et journalisme scientifique pour découvrir le sujet. Ils ne remplacent pas les travaux originaux.",
+   "es": "Libros, charlas, conversaciones y periodismo científico como introducción al tema. No sustituyen a los trabajos originales."
+  },
+  "eintrag_zeigt": {
+   "de": "Was die Arbeit zeigt",
+   "en": "What the work shows",
+   "nl": "Wat de publicatie laat zien",
+   "fr": "Ce que montre le travail",
+   "es": "Qué muestra el trabajo"
+  },
+  "eintrag_zeigt_daten": {
+   "de": "Was die Daten enthalten",
+   "en": "What the data contain",
+   "nl": "Wat de gegevens bevatten",
+   "fr": "Ce que contiennent les données",
+   "es": "Qué contienen los datos"
+  },
+  "eintrag_heranziehen": {
+   "de": "Wofür wir sie heranziehen",
+   "en": "How we use it",
+   "nl": "Waarvoor wij het gebruiken",
+   "fr": "Ce pour quoi nous l’utilisons",
+   "es": "Para qué la utilizamos"
+  },
+  "eintrag_zusammenhang": {
+   "de": "Im Zusammenhang",
+   "en": "In context",
+   "nl": "In samenhang",
+   "fr": "En lien",
+   "es": "En relación"
+  },
+  "eintrag_freie_fassung": {
+   "de": "freie Fassung",
+   "en": "free version",
+   "nl": "vrije versie",
+   "fr": "version libre",
+   "es": "versión libre"
+  },
+  "eintrag_zitiert_auf": {
+   "de": "Zitiert auf:",
+   "en": "Cited on:",
+   "nl": "Geciteerd op:",
+   "fr": "Cité sur :",
+   "es": "Citado en:"
+  },
+  "eintrag_anker": {
+   "de": "Link zu dieser Quelle",
+   "en": "Link to this source",
+   "nl": "Link naar deze bron",
+   "fr": "Lien vers cette source",
+   "es": "Enlace a esta fuente"
+  },
+  "eintrag_redaktion": {
+   "de": "Redaktion",
+   "en": "Editorial team",
+   "nl": "Redactie",
+   "fr": "Rédaction",
+   "es": "Redacción"
+  },
+  "bez_kommentiert": {
+   "de": "Kommentar zu",
+   "en": "Commentary on",
+   "nl": "Commentaar op",
+   "fr": "Commentaire sur",
+   "es": "Comentario sobre"
+  },
+  "bez_kommentiert_rueck": {
+   "de": "Kommentiert von",
+   "en": "Commented on by",
+   "nl": "Becommentarieerd door",
+   "fr": "Commenté par",
+   "es": "Comentado por"
+  },
+  "bez_erwidert_auf": {
+   "de": "Erwiderung auf",
+   "en": "Reply to",
+   "nl": "Reactie op",
+   "fr": "Réponse à",
+   "es": "Réplica a"
+  },
+  "bez_erwidert_auf_rueck": {
+   "de": "Erwiderung darauf",
+   "en": "Reply to this",
+   "nl": "Reactie hierop",
+   "fr": "Réponse à ce travail",
+   "es": "Réplica a este trabajo"
+  },
+  "bez_korrigiert": {
+   "de": "Korrektur zu",
+   "en": "Correction to",
+   "nl": "Correctie op",
+   "fr": "Correction de",
+   "es": "Corrección de"
+  },
+  "bez_korrigiert_rueck": {
+   "de": "Korrigiert durch",
+   "en": "Corrected by",
+   "nl": "Gecorrigeerd door",
+   "fr": "Corrigé par",
+   "es": "Corregido por"
+  },
+  "bez_neue_fassung_von": {
+   "de": "Neue Fassung von",
+   "en": "New version of",
+   "nl": "Nieuwe versie van",
+   "fr": "Nouvelle version de",
+   "es": "Nueva versión de"
+  },
+  "bez_neue_fassung_von_rueck": {
+   "de": "Neuere Fassung",
+   "en": "Newer version",
+   "nl": "Nieuwere versie",
+   "fr": "Version plus récente",
+   "es": "Versión más reciente"
+  },
+  "bez_nimmt_bezug_auf": {
+   "de": "Bezieht sich auf",
+   "en": "Refers to",
+   "nl": "Verwijst naar",
+   "fr": "Se réfère à",
+   "es": "Se refiere a"
+  },
+  "bez_nimmt_bezug_auf_rueck": {
+   "de": "Darauf beziehen sich",
+   "en": "Referred to by",
+   "nl": "Hiernaar verwijzen",
+   "fr": "Cité par",
+   "es": "Se refieren a este trabajo"
+  },
+  "bez_thematisch_verwandt": {
+   "de": "Verwandt mit",
+   "en": "Related to",
+   "nl": "Verwant met",
+   "fr": "Apparenté à",
+   "es": "Relacionado con"
+  },
+  "bez_korrektur": {
+   "de": "Korrektur veröffentlicht",
+   "en": "Correction published",
+   "nl": "Correctie gepubliceerd",
+   "fr": "Correction publiée",
+   "es": "Corrección publicada"
+  },
+  "aenderungen_marke": {
+   "de": "Änderungen",
+   "en": "Changes",
+   "nl": "Wijzigingen",
+   "fr": "Modifications",
+   "es": "Cambios"
+  },
+  "aenderungen_titel": {
+   "de": "Korrekturen und Ergänzungen",
+   "en": "Corrections and additions",
+   "nl": "Correcties en aanvullingen",
+   "fr": "Corrections et ajouts",
+   "es": "Correcciones y adiciones"
+  },
+  "aenderungen_text": {
+   "de": "Hier vermerken wir wissenschaftlich relevante Änderungen an diesem Verzeichnis.",
+   "en": "Here we record scientifically relevant changes to this list.",
+   "nl": "Hier vermelden we wetenschappelijk relevante wijzigingen in deze lijst.",
+   "fr": "Nous signalons ici les modifications scientifiquement pertinentes apportées à cette liste.",
+   "es": "Aquí indicamos los cambios científicamente relevantes en esta lista."
+  },
+  "aend_1": {
+   "de": "Titel und Autoren bei Mishra et al. (2024) berichtigt; nicht belegte Angaben entfernt.",
+   "en": "Title and authors of Mishra et al. (2024) corrected; unsupported details removed.",
+   "nl": "Titel en auteurs bij Mishra et al. (2024) gecorrigeerd; niet onderbouwde gegevens verwijderd.",
+   "fr": "Titre et auteurs de Mishra et al. (2024) corrigés ; indications non étayées supprimées.",
+   "es": "Corregidos el título y los autores de Mishra et al. (2024); eliminados datos no respaldados."
+  },
+  "aend_2": {
+   "de": "Lehmann & Rillig (2025): nicht im Original geprüfte Zahlen entfernt.",
+   "en": "Lehmann & Rillig (2025): figures not checked against the original removed.",
+   "nl": "Lehmann & Rillig (2025): niet in het origineel gecontroleerde cijfers verwijderd.",
+   "fr": "Lehmann & Rillig (2025) : chiffres non vérifiés dans l’original supprimés.",
+   "es": "Lehmann & Rillig (2025): eliminadas cifras no comprobadas en el original."
+  },
+  "aend_3": {
+   "de": "Fukasawa et al. (2024) als Laborversuch gekennzeichnet; bei Fukasawa et al. (2026) ergänzt, dass die Fruchtkörperbildung mit Harnstoff angeregt wurde.",
+   "en": "Fukasawa et al. (2024) marked as a laboratory experiment; for Fukasawa et al. (2026) we added that fruiting was induced with urea.",
+   "nl": "Fukasawa et al. (2024) gemarkeerd als laboratoriumproef; bij Fukasawa et al. (2026) aangevuld dat de vorming van vruchtlichamen met ureum werd opgewekt.",
+   "fr": "Fukasawa et al. (2024) signalé comme expérience de laboratoire ; pour Fukasawa et al. (2026), ajout du fait que la fructification a été induite par de l’urée.",
+   "es": "Fukasawa et al. (2024) señalado como experimento de laboratorio; en Fukasawa et al. (2026) se añadió que la fructificación se indujo con urea."
+  },
+  "aend_4": {
+   "de": "Olsson & Hansson (1995): Die Ausbreitungsgeschwindigkeit ist als Schätzung gekennzeichnet.",
+   "en": "Olsson & Hansson (1995): the propagation speed is marked as an estimate.",
+   "nl": "Olsson & Hansson (1995): de voortplantingssnelheid is als schatting aangeduid.",
+   "fr": "Olsson & Hansson (1995) : la vitesse de propagation est indiquée comme une estimation.",
+   "es": "Olsson & Hansson (1995): la velocidad de propagación se indica como una estimación."
+  },
+  "aend_5": {
+   "de": "Lutz et al. (2023): Wachstumsreaktion von Mais statt Ertrag. Erstautor der Studie zu Stickstoff und Erwärmung (2026) berichtigt: Qiu et al.",
+   "en": "Lutz et al. (2023): growth response of maize rather than yield. First author of the study on nitrogen and warming (2026) corrected: Qiu et al.",
+   "nl": "Lutz et al. (2023): groeirespons van maïs in plaats van opbrengst. Eerste auteur van de studie over stikstof en opwarming (2026) gecorrigeerd: Qiu et al.",
+   "fr": "Lutz et al. (2023) : réponse de croissance du maïs et non rendement. Premier auteur de l’étude sur l’azote et le réchauffement (2026) corrigé : Qiu et al.",
+   "es": "Lutz et al. (2023): respuesta de crecimiento del maíz en lugar de rendimiento. Corregido el primer autor del estudio sobre nitrógeno y calentamiento (2026): Qiu et al."
+  },
+  "aend_6": {
+   "de": "Merckx et al. (2024) und Fukasawa et al. (2023): Beschreibungen an den Volltext angeglichen; bei Fukasawa et al. (2023) den Informationsfluss als Ergebnis einer statistischen Auswertung gekennzeichnet.",
+   "en": "Merckx et al. (2024) and Fukasawa et al. (2023): descriptions aligned with the full text; for Fukasawa et al. (2023) the information flow is marked as the result of a statistical analysis.",
+   "nl": "Merckx et al. (2024) en Fukasawa et al. (2023): beschrijvingen afgestemd op de volledige tekst; bij Fukasawa et al. (2023) de informatiestroom aangeduid als resultaat van een statistische analyse.",
+   "fr": "Merckx et al. (2024) et Fukasawa et al. (2023) : descriptions alignées sur le texte intégral ; pour Fukasawa et al. (2023), le flux d’information est indiqué comme résultat d’une analyse statistique.",
+   "es": "Merckx et al. (2024) y Fukasawa et al. (2023): descripciones ajustadas al texto completo; en Fukasawa et al. (2023) el flujo de información se indica como resultado de un análisis estadístico."
+  },
+  "aend_7": {
+   "de": "20 Arbeiten ergänzt, darunter die Kommentare von Blatt et al. (2023, 2024), die Erwiderung von Simard, Ryan & Perry (2025) und sieben Arbeiten zu „Leben im Boden“.",
+   "en": "20 works added, including the commentaries by Blatt et al. (2023, 2024), the reply by Simard, Ryan & Perry (2025) and seven works on “Life in the soil”.",
+   "nl": "20 publicaties toegevoegd, waaronder de commentaren van Blatt et al. (2023, 2024), de reactie van Simard, Ryan & Perry (2025) en zeven publicaties over „Leven in de bodem”.",
+   "fr": "20 travaux ajoutés, dont les commentaires de Blatt et al. (2023, 2024), la réponse de Simard, Ryan & Perry (2025) et sept travaux sur « La vie dans le sol ».",
+   "es": "Añadidos 20 trabajos, entre ellos los comentarios de Blatt et al. (2023, 2024), la réplica de Simard, Ryan & Perry (2025) y siete trabajos sobre «Vida en el suelo»."
+  },
+  "aend_8": {
+   "de": "Sheldrake (2020): vollständiger Originaltitel.",
+   "en": "Sheldrake (2020): full original title.",
+   "nl": "Sheldrake (2020): volledige oorspronkelijke titel.",
+   "fr": "Sheldrake (2020) : titre original complet.",
+   "es": "Sheldrake (2020): título original completo."
+  },
+  "zum_seitenanfang": {
+   "de": "Zum Seitenanfang",
+   "en": "Back to top",
+   "nl": "Naar boven",
+   "fr": "Haut de page",
+   "es": "Volver arriba"
+  },
+  "seite_leben_im_boden": {
+   "de": "Leben im Boden",
+   "en": "Life in the soil",
+   "nl": "Leven in de bodem",
+   "fr": "La vie dans le sol",
+   "es": "Vida en el suelo"
+  },
+  "seite_was_wir_wissen": {
+   "de": "Was wir wissen – und was nicht",
+   "en": "What we know – and what we don’t",
+   "nl": "Wat we weten – en wat niet",
+   "fr": "Ce que nous savons – et ce que nous ignorons",
+   "es": "Lo que sabemos y lo que no"
+  },
+  "aend_9": {
+   "de": "Zwei Arbeiten zu „Leben im Boden“ ergänzt: Jayne & Quigley (2014) zur Trockenheit, Pena & Tibbett (2024) zum Hartigschen Netz.",
+   "en": "Two works on “Life in the soil” added: Jayne & Quigley (2014) on drought, Pena & Tibbett (2024) on the Hartig net.",
+   "nl": "Twee publicaties over „Leven in de bodem” toegevoegd: Jayne & Quigley (2014) over droogte, Pena & Tibbett (2024) over het Hartignet.",
+   "fr": "Deux travaux sur « La vie dans le sol » ajoutés : Jayne & Quigley (2014) sur la sécheresse, Pena & Tibbett (2024) sur le réseau de Hartig.",
+   "es": "Añadidos dos trabajos sobre «Vida en el suelo»: Jayne & Quigley (2014) sobre la sequía, Pena & Tibbett (2024) sobre la red de Hartig."
+  },
+  "g6_link": {
+   "de": "am Ende der Seite",
+   "en": "at the end of the page",
+   "nl": "onderaan de pagina",
+   "fr": "en bas de page",
+   "es": "al final de la página"
+  }
+ }
+}

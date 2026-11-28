@@ -123,7 +123,7 @@ def steht_an():
                '1 neue Bewerbung', '{n} neue Bewerbungen')
         merken('kontakt', Kontaktanfrage.query.filter_by(status='neu').count(), 'admin.kontakt_admin',
                '1 neue Kontaktanfrage', '{n} neue Kontaktanfragen')
-        foerderer = (Foerderer.query.filter_by(status='zahlung_eingegangen').count()
+        foerderer = (Foerderer.query.filter(Foerderer.status.in_(['zahlung_eingegangen', 'eingereicht'])).count()
                      + Foerderer.query.filter_by(typ='kooperation', status='pending').count())
         merken('foerderer', foerderer, 'admin.foerderer_admin', '1 Förderer/Kooperation zu prüfen',
                '{n} Förderer/Kooperationen zu prüfen')

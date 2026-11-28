@@ -1,0 +1,288 @@
+{#- biocomm_hardware.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/biocomm.json. -#}
+{#- BioComm-Bereich – Gestaltungsentwurf 1 (27.11.2026). Text: Fassung Robby 27.11.2026. Kein KI-Bild; Schaubilder als HTML. -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('biocomm') -%}
+{%- set lang = current_lang() -%}
+{% block title %}BioComm Hardware – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/biocomm.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, ohne Bild) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('bch_marke') }}</p>
+    <h1 id="titel">{{ T('bch_titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('bch_einstieg_1') }}</p>
+      <p class="u-einladung">{{ T('bch_einstieg_2') }}</p>
+      <p>{{ T('bch_einstieg_3') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_11')|safe }}</li>
+        <li>{{ T('v_12')|safe }}</li>
+        <li>{{ T('v_13')|safe }}</li>
+        <li>{{ T('v_14')|safe }}</li>
+        <li>{{ T('v_15')|safe }}</li>
+        <li>{{ T('v_16')|safe }}</li>
+        <li>{{ T('v_17')|safe }}</li>
+        <li>{{ T('v_18')|safe }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- Stufen -->
+  <section class="kapitel u-kapitel" id="stufen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_stufen_marke') }}</p>
+      <h2>{{ T('bch_stufen_titel') }}</h2>
+      <p>{{ T('bch_stufen_1') }}</p>
+    </div>
+    <ol class="bh-stufen">
+      <li class="bh-aktiv"><p class="bh-stufe">{{ T('bch_stufe1') }}</p><p>{{ T('bch_stufe1_text') }}</p></li>
+      <li><p class="bh-stufe">{{ T('bch_stufe2') }}</p><p>{{ T('bch_stufe2_text') }}</p></li>
+      <li><p class="bh-stufe">{{ T('bch_stufe3') }}</p><p>{{ T('bch_stufe3_text') }}</p></li>
+    </ol>
+    <div class="u-text ww-mitte">
+      <p class="bh-heute">{{ T('bch_stufen_heute') }}</p>
+    </div>
+  </section>
+
+  <!-- Aufbau -->
+  <section class="kapitel u-kapitel" id="aufbau">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcu_aufbau_marke') }}</p>
+      <h2>{{ T('bch_inhalt_aufbau') }}</h2>
+    </div>
+    {#- Blockschaltbild als HTML (übersetzbar), eigene Darstellung -#}
+    <figure class="bh-block" aria-labelledby="bh-block-titel">
+      <div class="bh-sonde">
+        <p class="bc-ort">{{ T('bch_bb_ort_boden') }}</p>
+        <h3>{{ T('bodensonde') }}</h3>
+        <ul><li>{{ T('bch_bb_s1') }}</li><li>{{ T('bch_bb_s2') }}</li><li>{{ T('bch_bb_s3') }}</li><li>{{ T('bch_bb_s4') }}</li><li>{{ T('bch_bb_s5') }}</li></ul>
+      </div>
+      <div class="bh-kabel" aria-hidden="true"><span>{{ T('bch_bb_kabel') }}</span></div>
+      <div class="bh-knoten">
+        <p class="bc-ort">{{ T('bch_bb_ort_gehaeuse') }}</p>
+        <h3>{{ T('bch_bb_elektronik') }}</h3>
+        <div class="bh-module">
+          <p>{{ T('bch_bb_m1') }}</p><p>{{ T('bch_bb_m2') }}</p><p>{{ T('bch_bb_m3') }}</p><p>{{ T('bch_bb_m4') }}</p><p>{{ T('bch_bb_m5') }}</p><p>{{ T('bch_bb_m6') }}</p><p>{{ T('bch_bb_m7') }}</p>
+        </div>
+      </div>
+      <div class="bh-kabel" aria-hidden="true"><span>{{ T('bch_bb_funk') }}</span></div>
+      <div class="bh-zentrale">
+        <p class="bc-ort">{{ T('bcu_sb_ort_nah') }}</p>
+        <h3>{{ T('funkzentrale') }}</h3>
+        <p>{{ T('bch_bb_zentrale') }}</p>
+      </div>
+      <p class="bildnachweis">{{ T('eigene_darstellung') }}</p>
+      <figcaption id="bh-block-titel">{{ T('bch_bb_unterschrift') }}</figcaption>
+    </figure>
+    <div class="u-text ww-mitte">
+      <p>{{ T('v_19')|safe }}</p>
+    </div>
+    <div class="bh-platinen">
+      <figure>
+        <img src="{{ asset('seiten/bilder/pcb_messknoten_oben.webp') }}" width="880" height="605" alt="{{ T('bch_pcb_alt_oben') }}" loading="lazy">
+        <figcaption>{{ T('bch_pcb_oben') }}</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ asset('seiten/bilder/pcb_messknoten_unten.webp') }}" width="880" height="605" alt="{{ T('bch_pcb_alt_unten') }}" loading="lazy">
+        <figcaption>{{ T('bch_pcb_unten') }}</figcaption>
+      </figure>
+    </div>
+    <p class="bh-entwurf">{{ T('bch_pcb_hinweis') }}</p>
+  </section>
+
+  <!-- Spannung -->
+  <section class="kapitel u-kapitel" id="spannung">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_sp_marke') }}</p>
+      <h2>{{ T('bch_inhalt_spannung') }}</h2>
+      <p>{{ T('bch_sp_1') }}</p>
+      <p>{{ T('bch_sp_bezug') }}</p>
+    </div>
+    <dl class="bh-merkmale">
+      <div><dt>{{ T('bch_sp_verstaerker') }}</dt><dd>{{ T('bch_sp_verstaerker_text') }}</dd></div>
+      <div><dt>{{ T('bch_sp_filter') }}</dt><dd>{{ T('bch_sp_filter_text') }}</dd></div>
+      <div><dt>{{ T('bch_sp_wandler') }}</dt><dd>{{ T('bch_sp_wandler_text') }}</dd></div>
+      <div><dt>{{ T('bch_sp_rate') }}</dt><dd>{{ T('bch_sp_rate_text') }}</dd></div>
+    </dl>
+    <p class="ww-merksatz">{{ T('bch_sp_merksatz') }}</p>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bch_sp_2') }}</p>
+    </div>
+  </section>
+
+  <!-- Umgebung -->
+  <section class="kapitel u-kapitel" id="umgebung">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_um_marke') }}</p>
+      <h2>{{ T('bch_um_titel') }}</h2>
+      <p>{{ T('bch_um_1') }}</p>
+    </div>
+    <table class="bh-tabelle">
+      <thead><tr><th>{{ T('bch_um_th1') }}</th><th>{{ T('bch_um_th2') }}</th></tr></thead>
+      <tbody>
+        <tr><td>{{ T('bch_um_g1') }}</td><td>{{ T('bch_um_w1') }}</td></tr>
+        <tr><td>{{ T('bch_um_g2') }}</td><td>{{ T('bch_um_w2') }}</td></tr>
+        <tr><td>{{ T('bch_um_g3') }}</td><td>{{ T('bch_um_w3') }}</td></tr>
+        <tr><td>{{ T('bch_um_g4') }}</td><td>{{ T('bch_um_w4') }}</td></tr>
+        <tr><td>{{ T('bch_um_g5') }}</td><td>{{ T('bch_um_w5') }}</td></tr>
+        <tr><td>{{ T('bch_um_g6') }}</td><td>{{ T('bch_um_w5') }}</td></tr>
+      </tbody>
+    </table>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bch_um_2') }}</p>
+      <p>{{ T('bch_um_3') }}</p>
+    </div>
+  </section>
+
+  <!-- Reize -->
+  <section class="kapitel u-kapitel" id="reize">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_bb_m3') }}</p>
+      <h2>{{ T('bch_inhalt_reize') }}</h2>
+      <p>{{ T('bch_rz_1') }}</p>
+    </div>
+    <div class="wf-zwei-orte">
+      <div>
+        <p class="ww-debatte-marke">{{ T('bch_rz_el') }}</p>
+        <p>{{ T('bch_rz_el_1') }}</p>
+      </div>
+      <div>
+        <p class="ww-debatte-marke">{{ T('bch_rz_op') }}</p>
+        <p>{{ T('bch_rz_op_1') }}</p>
+        <p>{{ T('bch_rz_op_3') }}</p>
+      </div>
+    </div>
+    <div class="u-text ww-mitte">
+      <aside class="wf-stand"><p class="wf-stand-marke">{{ T('bch_rz_wissen') }}</p>
+        <p>{{ T('bch_rz_2') }}</p>
+      </aside>
+      <p>{{ T('bch_rz_3') }}</p>
+    </div>
+  </section>
+
+  <!-- Zeit, Speicherung, Übertragung -->
+  <section class="kapitel u-kapitel" id="daten">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcu_daten_marke') }}</p>
+      <h2>{{ T('bch_inhalt_daten') }}</h2>
+    </div>
+    <dl class="bh-merkmale">
+      <div><dt>{{ T('bch_bb_m4') }}</dt><dd>{{ T('bch_dt_zeit_text') }}</dd></div>
+      <div><dt>{{ T('bch_dt_speicher') }}</dt><dd>{{ T('bch_dt_speicher_text') }}</dd></div>
+      <div><dt>{{ T('bch_bb_m6') }}</dt><dd>{{ T('bch_dt_funk_text') }}</dd></div>
+      <div><dt>{{ T('funkzentrale') }}</dt><dd>{{ T('bch_dt_zentrale_text') }}</dd></div>
+    </dl>
+    <figure class="bh-platine-klein">
+      <img src="{{ asset('seiten/bilder/pcb_funkzentrale_oben.webp') }}" width="780" height="570" alt="{{ T('bch_pcb_alt_zentrale') }}" loading="lazy">
+      <figcaption>{{ T('bch_pcb_zentrale') }}</figcaption>
+    </figure>
+  </section>
+
+  <!-- Energie -->
+  <section class="kapitel u-kapitel" id="energie">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_bb_m7') }}</p>
+      <h2>{{ T('bch_inhalt_energie') }}</h2>
+      <p>{{ T('bch_en_1') }}</p>
+      <p>{{ T('bch_en_2') }}</p>
+    </div>
+  </section>
+
+  <!-- Sonde -->
+  <section class="kapitel u-kapitel bh-sonde-kapitel" id="sonde">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_so_marke') }}</p>
+      <h2>{{ T('bch_inhalt_sonde') }}</h2>
+    </div>
+    <p class="ww-merksatz">{{ T('bch_so_merksatz') }}</p>
+    <div class="wf-grundsaetze">
+      <div class="wf-breit">
+        <h3>{{ T('bch_so_aufnehmen') }}</h3>
+        <p>{{ T('bch_so_aufnehmen_text') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('bch_so_material') }}</h3>
+        <p>{{ T('bch_so_material_text') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('bch_so_dicht') }}</h3>
+        <p>{{ T('bch_so_dicht_text') }}</p>
+      </div>
+      <div class="wf-breit">
+        <h3>{{ T('bch_so_vergleich') }}</h3>
+        <p>{{ T('bch_so_vergleich_text') }}</p>
+      </div>
+    </div>
+    <div class="u-text ww-mitte">
+      <aside class="wf-stand bh-herstellung"><p class="wf-stand-marke">{{ T('bch_so_herstellung') }}</p>
+        <p class="mm-betont">{{ T('bch_so_herstellung_1') }}</p>
+        <p>{{ T('bch_so_herstellung_2') }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Grenzen -->
+  <section class="kapitel u-kapitel" id="grenzen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_gr_marke') }}</p>
+      <h2>{{ T('bch_gr_titel') }}</h2>
+      <p>{{ T('bch_gr_1') }}</p>
+    </div>
+    <p class="ww-merksatz">{{ T('bch_gr_merksatz') }}</p>
+  </section>
+
+  <!-- Stand -->
+  <section class="kapitel u-kapitel" id="stand">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcu_stand_marke') }}</p>
+      <h2>{{ T('bch_inhalt_stand') }}</h2>
+    </div>
+    {%- set ps = projektstand(lang) %}
+    <ul class="ws-bereiche bc-stand bh-stand">
+      {%- for b in ps.bereiche if b.id == 'messtechnik' %}
+      <li class="ws-bereich ws-{{ b.zustand }}">
+        <p class="ws-status"><span class="ws-punkt" aria-hidden="true"></span>{{ b.status }}</p>
+        <h3>{{ b.titel }}</h3>
+        <p>{{ b.kurz }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bch_st_gm') }}</p>
+      <p class="wh-verweise">{{ T('v_20')|safe }}</p>
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Weiter (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <a class="u-weiter-link" href="/biocomm/software">
+      <span class="u-weiter-titel">{{ T('bch_weiter_titel') }}</span>
+      <span class="u-weiter-text">{{ T('bch_weiter_text') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_21')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

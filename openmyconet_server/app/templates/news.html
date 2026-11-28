@@ -1,110 +1,81 @@
-{% extends "site/base.html" %}
-
-{% block title %}OpenMycoNet — News{% endblock %}
-{% block meta_description %}Neuigkeiten und Updates aus dem OpenMycoNet-Projekt.{% endblock %}
-
+{#- News-Übersicht (/news, Route omn/public.py news). Seit 28.11.2026 (Etappe 5) im Kombi-Stil: Gestaltungsentwurf 1
+    vom 27.11.2026 (Unterseiten/news.html im Kontrollzentrum), freigegeben von Robby 27.11.; Beiträge unverändert.
+    Bedienelemente in 5 Sprachen (omn/daten/seiten/news.json). Sprachfilter ?sprache= (Standard = Seitensprache g.lang,
+    'alle' = ohne Filter); die Sprachwahl im Kopf lädt mit ?lang= neu und setzt damit auch den Filter (kein Reload-Skript
+    mehr nötig). Auswahlfeld sendet per .js-autosubmit (kombi-rahmen.js). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('news') -%}
+{% block title %}{{ T('titel') }}{% endblock %}
+{% block meta_description %}{{ T('meta_beschreibung') }}{% endblock %}
 {% block hreflang %}
 <link rel="canonical" href="https://www.openmyconet.de/news">
 {% endblock %}
-
-{% block mobile_menu_self_link %}
-<a href="{{ live('news') }}" class="nw-1" data-i18n="nav_news">{{ t('nav_news') }}</a>
-{% endblock %}
-
 {% block extra_css %}
-<link rel="stylesheet" href="{{ asset('page-news.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/news_seite.css') }}">
 {% endblock %}
-
+{% block body_class %} unterseite seite-news{% endblock %}
 {% block content %}
-<div class="page-header">
-  <div class="inner">
-    <p class="section-label">News</p>
-    <h1>OpenMycoNet News</h1>
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf nw-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
   </div>
 </div>
 
-<section class="nw-2">
-  <div class="inner">
-    <p class="ki-hinweis">ℹ️ Hinweis: Die Bilder in diesen Beiträgen sind KI-generiert.</p>
-
-    <form method="GET" class="sprache-filter">
-      <label for="sprache-filter">Sprache: </label>
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="nw-rahmen">
+  <div class="nw-leiste">
+    <p class="nw-ki">{{ T('ki_hinweis') }}</p>
+    <form method="GET" class="nw-sprache">
+      {% if filter_tag %}<input type="hidden" name="tag" value="{{ filter_tag }}">{% endif %}
+      <label for="sprache-filter">{{ T('sprache') }}</label>
       <select id="sprache-filter" name="sprache" class="js-autosubmit">
-        <option value="alle" {% if filter_sprache == 'alle' %}selected{% endif %}>Alle</option>
-        <option value="de" {% if filter_sprache == 'de' %}selected{% endif %}>Deutsch</option>
-        <option value="en" {% if filter_sprache == 'en' %}selected{% endif %}>English</option>
-        <option value="nl" {% if filter_sprache == 'nl' %}selected{% endif %}>Nederlands</option>
-        <option value="fr" {% if filter_sprache == 'fr' %}selected{% endif %}>Français</option>
-        <option value="es" {% if filter_sprache == 'es' %}selected{% endif %}>Español</option>
+        <option value="alle"{% if filter_sprache == 'alle' %} selected{% endif %}>{{ T('alle') }}</option>
+        {%- for l in ['de', 'en', 'nl', 'fr', 'es'] %}
+        <option value="{{ l }}" lang="{{ l }}"{% if filter_sprache == l %} selected{% endif %}>{{ SPRACHNAMEN[l] }}</option>
+        {%- endfor %}
       </select>
     </form>
-
-    {% if filter_tag %}
-    <p class="tag-filter-hinweis">Gefiltert nach <strong>#{{ filter_tag }}</strong><a href="{{ url_for('news', sprache=filter_sprache) }}">✕ Filter zurücksetzen</a></p>
-    {% endif %}
-
-    {% if pagination.items %}
-      {% for news in pagination.items %}
-      <div class="artikel">
-        <h2><a href="{{ url_for('news_detail', slug=news.slug) }}">{{ news.titel }}</a></h2>
-        {% if news.untertitel %}<p class="untertitel">{{ news.untertitel }}</p>{% endif %}
-        <p class="datum">{{ news.veroeffentlicht.strftime('%d.%m.%Y') }} · {{ news.sprache }}</p>
-        {% if news.bild_dateiname %}
-        {% set bild = news_bild(news.bild_dateiname) %}
-        <img src="{{ bild.src }}"{% if bild.srcset %} srcset="{{ bild.srcset }}" sizes="(max-width: 900px) calc(100vw - 4rem), 812px"{% endif %}{% if bild.width %} width="{{ bild.width }}" height="{{ bild.height }}"{% endif %} alt="" {% if not loop.first %}loading="lazy" {% endif %}decoding="async">
-        {% endif %}
-        <p class="exzerpt">{{ news.exzerpt }}</p>
-        <a class="weiterlesen" href="{{ url_for('news_detail', slug=news.slug) }}">Weiterlesen →</a>
-        {% if news.tags %}
-        <p class="tags">
-          {% for tag in news.tags.split(',') %}
-          <a href="{{ url_for('news', tag=tag, sprache=filter_sprache) }}">#{{ tag }}</a>
-          {% endfor %}
-        </p>
-        {% endif %}
-      </div>
-      {% endfor %}
-
-      <div class="pager">
-        {% if pagination.has_prev %}
-          <a href="{{ url_for('news', page=pagination.prev_num, sprache=filter_sprache, tag=filter_tag) }}">← Neuer</a>
-        {% endif %}
-        Seite {{ pagination.page }} von {{ pagination.pages }}
-        {% if pagination.has_next %}
-          <a href="{{ url_for('news', page=pagination.next_num, sprache=filter_sprache, tag=filter_tag) }}">Älter →</a>
-        {% endif %}
-      </div>
-    {% else %}
-      <p class="leer">Noch keine News vorhanden.</p>
-    {% endif %}
   </div>
-</section>
-{% endblock %}
 
-{% block scripts %}
-<script nonce="{{ csp_nonce }}">
-// Diese Seite braucht fuer einen Sprachwechsel echte, andere DB-Zeilen (kein
-// reines Text-Umschalten wie auf den anderen Seiten) -- deshalb hier abweichend
-// vom sonstigen "instant, kein Reload"-Verhalten: ein einmaliger Reload beim
-// ersten Laden, falls die ueber Flaggen-Klick/localStorage gewaehlte Sprache
-// vom serverseitigen Default (Cookie/Browsersprache) abweicht, und ein eigenes
-// setLang(), das Flaggen-Klicks direkt auf den ?sprache=-Filter umleitet.
-(function() {
-  var params = new URLSearchParams(window.location.search);
-  if (params.has('sprache')) return;
-  var gewaehlt = getLang();
-  if (gewaehlt !== '{{ filter_sprache }}') {
-    params.set('sprache', gewaehlt);
-    window.location.replace(window.location.pathname + '?' + params.toString());
-  }
-})();
+  {% if filter_tag %}
+  <p class="nw-filter">{{ T('gefiltert')|platz(tag='#' ~ filter_tag) }} <a href="{{ url_for('news', sprache=filter_sprache) }}">{{ T('filter_zurueck') }}</a></p>
+  {% endif %}
 
-function setLang(lang) {
-  localStorage.setItem('omn_lang', lang);
-  var url = new URL(window.location.href);
-  url.searchParams.set('sprache', lang);
-  url.searchParams.delete('page');
-  window.location.href = url.toString();
-}
-</script>
+  {% if pagination.items %}
+  <ol class="nw-liste">
+    {% for news in pagination.items %}
+    {%- set erster = loop.first and not filter_tag and pagination.page == 1 %}
+    <li class="nw-eintrag{% if erster %} nw-erster{% endif %}" lang="{{ news.sprache }}">
+      {% if news.bild_dateiname %}
+      {%- set bild = news_bild(news.bild_dateiname) %}
+      <a class="nw-bild" href="{{ url_for('news_detail', slug=news.slug) }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ bild.src }}"{% if bild.srcset %} srcset="{{ bild.srcset }}" sizes="(max-width: 760px) calc(100vw - 2.5rem), {% if erster %}620px{% else %}520px{% endif %}"{% endif %}{% if bild.width %} width="{{ bild.width }}" height="{{ bild.height }}"{% endif %} alt="" {% if not loop.first %}loading="lazy" {% endif %}decoding="async">
+      </a>
+      {% endif %}
+      <div class="nw-text">
+        <p class="nw-datum">{{ news.veroeffentlicht.strftime('%d.%m.%Y') }} · {{ news.sprache }}</p>
+        <h2><a href="{{ url_for('news_detail', slug=news.slug) }}">{{ news.titel }}</a></h2>
+        {% if news.untertitel %}<p class="nw-untertitel">{{ news.untertitel }}</p>{% endif %}
+        <p class="nw-exzerpt">{{ news.exzerpt }}</p>
+        <a class="nw-weiter" href="{{ url_for('news_detail', slug=news.slug) }}" lang="{{ current_lang() }}">{{ T('weiterlesen') }}</a>
+        {% if news.tags %}
+        <p class="nw-tags">{% for tag in news.tags.split(',') %}<a href="{{ url_for('news', tag=tag, sprache=filter_sprache) }}">#{{ tag }}</a>{% endfor %}</p>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="nw-pager">
+    {% if pagination.has_prev %}<a href="{{ url_for('news', page=pagination.prev_num, sprache=filter_sprache, tag=filter_tag or None) }}">{{ T('neuer') }}</a> &nbsp;{% endif %}
+    {{ T('seite_von')|platz(seite=pagination.page, seiten=pagination.pages) }}
+    {% if pagination.has_next %}&nbsp; <a href="{{ url_for('news', page=pagination.next_num, sprache=filter_sprache, tag=filter_tag or None) }}">{{ T('aelter') }}</a>{% endif %}
+  </p>
+  {% else %}
+  <p class="nw-leer">{{ T('leer') }}</p>
+  {% endif %}
+</div>
+</div>
 {% endblock %}

@@ -24,10 +24,10 @@ def test_oeffentliche_seite_ohne_kenntnisnahme(client, app):
     assert 'Gelesen – weiter' not in client.get('/ueber-den-initiator?kenntnisnahme=1').get_data(as_text=True)
     en = client.get('/ueber-den-initiator?lang=en').get_data(as_text=True)
     assert 'A few personal words' in en and 'the German original is authoritative' in en
-    assert 'Über den Initiator' in client.get('/impressum.html?lang=de').get_data(as_text=True)   # Footer
-    # Sprachwechsel ohne Neuladen: Seite bringt eigenes setLang mit, Hinweis bei Deutsch nur verborgen
-    assert 'function setLang' in seite and 'id="initiator-hinweis" hidden' in seite
-    assert 'id="initiator-hinweis">' in en
+    # Menü „Über uns“ der neuen Seiten verlinkt die Seite (seit 28.11.2026, vorher Fußzeile „Über den Initiator“)
+    assert 'href="/ueber-den-initiator"' in client.get('/impressum.html?lang=de').get_data(as_text=True)
+    # Kombi-Stil (Etappe 5): Sprachwechsel lädt neu, Übersetzungshinweis nur außerhalb des deutschen Originals
+    assert 'id="initiator-hinweis"' not in seite and 'id="initiator-hinweis"' in en
 
 
 def test_alle_sprachen_gleich_viele_absaetze(app):

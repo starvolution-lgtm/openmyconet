@@ -1,0 +1,385 @@
+{#- Startseite der Website-Neuordnung (Gestaltung „Kombi“, Entwurf 3; Texte Fassung Robby 26.11.2026).
+    Eingebaut 28.11.2026 aus Kontrollzentrum Startseite_Vorschau/startseite_neu.html, Wortlaut unverändert,
+    Texte in omn/daten/seiten/startseite.json, Forschungsfragen + Projektstand aus den zentralen Ablagen.
+    Zonen: Einstieg dunkel · Natur–Vorgehen Papier · Stand dunkel · Beteiligung–News Papier. -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('startseite') -%}
+{%- set lang = current_lang() -%}
+{%- macro bild(name, breiten, sizes, breite, hoehe, alt) -%}
+<picture>
+  <source srcset="{% for b in breiten %}{{ asset('startseite/' ~ name ~ '-' ~ b ~ '.webp') }} {{ b }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" type="image/webp">
+  <img src="{{ asset('startseite/' ~ name ~ '-' ~ breiten[0] ~ '.webp') }}" width="{{ breite }}" height="{{ hoehe }}" alt="{{ alt }}" loading="lazy">
+</picture>
+{%- endmacro -%}
+
+{% block title %}{{ T('titel_seite') }}{% endblock %}
+{% block meta_description %}{{ T('meta_beschreibung') }}{% endblock %}
+{% block hreflang %}
+<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/">
+<link rel="alternate" hreflang="en" href="https://www.openmyconet.de/?lang=en">
+<link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/?lang=nl">
+<link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://www.openmyconet.de/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/">
+<link rel="canonical" href="https://www.openmyconet.de/{% if request.args.get('lang') in ('en', 'nl', 'fr', 'es') %}?lang={{ request.args.get('lang') }}{% endif %}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.openmyconet.de/">
+<meta property="og:title" content="OpenMycoNet — Listen to the Forest">
+<meta property="og:description" content="{{ T('meta_beschreibung') }}">
+<meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenMycoNet — Listen to the Forest">
+<meta property="og:locale" content="{{ {'de': 'de_DE', 'en': 'en_GB', 'nl': 'nl_NL', 'fr': 'fr_FR', 'es': 'es_ES'}[lang] }}">
+{% endblock %}
+
+{% block content %}
+<!-- ===================== Zone 1: Einstieg ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <section class="hero" aria-labelledby="leitsatz">
+    <picture>
+      <source srcset="{{ asset('startseite/hero_waldlicht-900.webp') }} 900w, {{ asset('startseite/hero_waldlicht.webp') }} 1672w" sizes="100vw" type="image/webp">
+      <img class="hero-bild" src="{{ asset('startseite/hero_waldlicht.jpg') }}" width="1672" height="941" alt="{{ T('hero_alt') }}" fetchpriority="high">
+    </picture>
+    <div class="hero-text">
+      <p class="leitmotiv">Listen to the Forest</p>
+      <h1 id="leitsatz">{{ T('leitsatz_html')|safe }}</h1>
+    </div>
+  </section>
+  <p class="bildnachweis hero-nachweis">{{ T('ki_illustration') }}</p>
+
+  <div class="einleitung">
+    <p>{{ T('einleitung_1') }}</p>
+    <p>{{ T('einleitung_2') }}</p>
+    <p>{{ T('einleitung_3') }}</p>
+    <a class="weiterlesen" href="#natur">{{ T('weiterlesen') }} <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+
+<!-- ===================== Zone 2: Inhalt (Natur … Vorgehen) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-inhalt">
+
+  <!-- 1 · Natur -->
+  <section class="kapitel raster raster-text-bild" id="natur">
+    <div class="text">
+      <p class="marke">{{ T('natur_marke') }}</p>
+      <h2>{{ T('natur_titel') }}</h2>
+      <p class="initial">{{ T('natur_1') }}</p>
+      <p>{{ T('natur_2') }}</p>
+      <p>{{ T('natur_3') }}</p>
+      <p class="verweis"><a href="/leben-im-boden">{{ T('natur_verweis') }}</a></p>
+    </div>
+    <figure class="abbildung foto">
+      {{ bild('wurzel_myzel', [800, 1400], '(max-width:980px) 100vw, 480px', 800, 600, T('natur_bild_alt')) }}
+      <p class="bildnachweis">{{ T('ki_illustration') }}</p>
+      <figcaption>{{ T('natur_bild_text') }}</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2 · Wissenslücke -->
+  <section class="kapitel" id="wissen">
+    <div class="raster raster-text-bild">
+      <div class="text">
+        <p class="marke">{{ T('wissen_marke') }}</p>
+        <h2>{{ T('wissen_titel') }}</h2>
+        <p>{{ T('wissen_1') }}</p>
+        <p>{{ T('wissen_2') }}</p>
+      </div>
+      <figure class="abbildung foto">
+        {{ bild('myzel_laub', [800, 1400], '(max-width:980px) 100vw, 480px', 800, 600, T('wissen_bild_alt')) }}
+        <p class="bildnachweis">{{ T('ki_illustration') }}</p>
+        <figcaption>{{ T('wissen_bild_text') }}</figcaption>
+      </figure>
+    </div>
+    <div class="dreiteilung">
+      <div>
+        <h3>{{ T('bekannt_titel') }}</h3>
+        <p>{{ T('bekannt_1') }}</p>
+        <p>{{ T('bekannt_2') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('diskutiert_titel') }}</h3>
+        <p>{{ T('diskutiert_1') }}</p>
+        <p>{{ T('diskutiert_2') }}</p>
+        <p>{{ T('diskutiert_3') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('herausfinden_titel') }}</h3>
+        <p>{{ T('herausfinden_1') }}</p>
+        <p class="verweis"><a href="/was-wir-wissen">{{ T('verweis_was_wir_wissen') }}</a><br><a href="/quellen">{{ T('verweis_quellen') }}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Motivation -->
+  <section class="kapitel raster raster-zitat" id="warum">
+    <div class="links">
+      <p class="marke">{{ T('motivation_marke') }}</p>
+      <h2>{{ T('motivation_titel') }}</h2>
+      <blockquote class="zitat">
+        <p>{{ T('zitat_1') }}</p>
+        <p>{{ T('zitat_2') }}</p>
+        <footer><span class="name">Robert Jank</span>, {{ T('zitat_rolle') }} · <a href="/ueber-den-initiator">{{ T('zitat_verweis') }}</a></footer>
+      </blockquote>
+      <figure class="abbildung foto quer">
+        {{ bild('waldweg_trocken', [1000, 2000], '(max-width:980px) 100vw, 520px', 1000, 333, T('motivation_bild_alt')) }}
+        <p class="bildnachweis">{{ T('ki_illustration') }}</p>
+        <figcaption>{{ T('motivation_bild_text') }}</figcaption>
+      </figure>
+    </div>
+    <div class="rechts">
+      <p>{{ T('motivation_1') }}</p>
+      <p>{{ T('motivation_2_html')|safe }}</p>
+      <p>{{ T('motivation_3') }}</p>
+      <p>{{ T('motivation_4') }}</p>
+      <p>{{ T('motivation_5') }}</p>
+      <p>{{ T('motivation_6') }}</p>
+      <details class="vision">
+        <summary>{{ T('vision_titel') }}</summary>
+        <dl>
+          {%- for v in ['landwirtschaft', 'wald', 'klima', 'grundlagen', 'unerwartet'] %}
+          <dt>{{ T('vision_' ~ v ~ '_titel') }}</dt><dd>{{ T('vision_' ~ v) }}</dd>
+          {%- endfor %}
+        </dl>
+        <p class="leise">{{ T('vision_schluss') }}</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 4 · Forschungsfragen (Wortlaut aus omn/daten/forschungsfragen.json) -->
+  <section class="kapitel raster raster-fragen" id="fragen">
+    <div class="links">
+      <p class="marke">{{ T('fragen_marke') }}</p>
+      <h2>{{ T('fragen_titel') }}</h2>
+      <p>{{ T('fragen_1') }}</p>
+      <p class="verweis"><a href="/was-wir-herausfinden">{{ T('fragen_verweis') }}</a></p>
+    </div>
+    <div class="fragen">
+      {% for bereich in forschungsfragen(lang).bereiche %}
+      <div>
+        <h3>{{ bereich.titel }}</h3>
+        <ol>
+          {% for q in bereich.fragen %}
+          <li{% if q.weiterfuehrend %} class="weiterfuehrend"{% endif %}><span class="f">{{ q.kennung }}</span><b>{{ q.frage }}</b> {{ q.unterfrage }}{% if q.hinweis %} <span class="hinweis">{{ q.hinweis }}</span>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 5 · Vorgehen -->
+  <section class="kapitel" id="vorgehen">
+    <div class="raster raster-text-bild">
+      <div class="text">
+        <p class="marke">{{ T('vorgehen_marke') }}</p>
+        <h2>{{ T('vorgehen_titel') }}</h2>
+        <p>{{ T('vorgehen_1') }}</p>
+        <p>{{ T('vorgehen_2') }}</p>
+        <p>{{ T('vorgehen_3') }}</p>
+        <p>{{ T('vorgehen_4') }}</p>
+      </div>
+      <figure class="abbildung illustration">
+        <svg class="ill" viewBox="0 0 460 300" role="img" aria-labelledby="ill-station-titel">
+          <title id="ill-station-titel">{{ T('schema_titel') }}</title>
+          <rect class="ill-erde" x="0" y="132" width="460" height="168"/>
+          <line class="ill-oberflaeche" x1="0" y1="132" x2="460" y2="132"/>
+          <g class="ill-hyphen duenn">
+            <path d="M20 230 C 60 210, 90 240, 130 220 C 160 205, 190 230, 230 214"/>
+            <path d="M40 280 C 80 260, 110 286, 150 262 C 180 246, 210 270, 250 250"/>
+            <path d="M150 170 C 140 190, 160 210, 150 240"/>
+          </g>
+          <g class="ill-geraet">
+            <rect x="60" y="88" width="110" height="44" rx="4"/>
+            <line x1="150" y1="88" x2="150" y2="60"/>
+            <path class="welle" d="M160 62 a12 12 0 0 1 0 18 M168 56 a20 20 0 0 1 0 30"/>
+            <line class="elektrode" x1="82" y1="132" x2="82" y2="246"/>
+            <line class="elektrode" x1="108" y1="132" x2="108" y2="258"/>
+            <line class="elektrode" x1="134" y1="132" x2="134" y2="246"/>
+            <line x1="160" y1="132" x2="160" y2="196"/><circle cx="160" cy="200" r="5"/>
+          </g>
+          <g class="ill-beschriftung">
+            <text x="70" y="114">{{ T('schema_messstation') }}</text>
+            <line x1="134" y1="236" x2="196" y2="266"/><text x="200" y="272">{{ T('schema_elektroden') }}</text>
+            <line x1="165" y1="200" x2="196" y2="190"/><text x="200" y="194">{{ T('schema_umwelt') }}</text>
+          </g>
+          <path class="ill-funk" d="M184 72 C 220 40, 250 40, 280 54"/>
+          <g class="ill-kasten">
+            <rect x="282" y="34" width="70" height="40" rx="4"/><text x="317" y="58" text-anchor="middle">{{ T('schema_zentrale') }}</text>
+            <line x1="352" y1="54" x2="374" y2="54" marker-end="url(#spitze2)"/>
+            <rect x="376" y="26" width="80" height="56" rx="4"/><text x="416" y="50" text-anchor="middle">{{ T('schema_plattform_1') }}</text><text x="416" y="66" text-anchor="middle">{{ T('schema_plattform_2') }}</text>
+          </g>
+          <defs><marker id="spitze2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze"/></marker></defs>
+        </svg>
+        <p class="bildnachweis">{{ T('eigene_zeichnung') }}</p>
+        <figcaption>{{ T('schema_text') }}</figcaption>
+      </figure>
+    </div>
+    <figure class="ablauf ablauf-weg" aria-labelledby="weg-titel">
+      <p class="ablauf-titel" id="weg-titel">{{ T('weg_titel') }}</p>
+      <ol>
+        {%- for i in range(1, 6) %}
+        <li{% if i == 2 %} class="gleichzeitig"{% endif %}><b>{{ T('weg_' ~ i ~ '_titel') }}</b><span>{{ T('weg_' ~ i) }}</span></li>
+        {%- endfor %}
+      </ol>
+      <figcaption class="ablauf-rueck">{{ T('weg_rueck') }}</figcaption>
+    </figure>
+    <div class="schluss-zeile">
+      <p class="kernsatz">{{ T('kernsatz') }}</p>
+      <div>
+        <p>{{ T('kernsatz_text') }}</p>
+        <p class="verweis"><a href="/wie-wir-forschen">{{ T('verweis_wie_wir_forschen') }}</a> &nbsp;·&nbsp; <a href="/biocomm">{{ T('verweis_biocomm') }}</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== Zone 3: Projektstand (aus omn/daten/projektstand.json) ===================== -->
+{%- set ps = projektstand(lang) %}
+<div class="zone ton-dunkel von-papier wechsel zone-stand">
+  <section class="kapitel raster raster-stand" id="stand">
+    <div class="links">
+      <p class="marke">{{ T('stand_marke') }} {{ ps.stand }}</p>
+      <h2>{{ T('stand_titel') }}</h2>
+      <p>{{ T('stand_1') }}</p>
+      <ul class="stufen">
+        {#- „Eigene biologische Erkenntnisse“ steht rechts als großer Satz, deshalb hier nicht doppelt #}
+        {%- for b in ps.bereiche if b.id != 'erkenntnisse' %}
+        <li><span class="zustand z-{{ b.zustand }}">{{ b.status }}</span><b>{{ b.titel }}.</b> {{ b.kurz }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="rechts">
+      <p class="vorschau-ueberschrift">{{ T('vorschau_titel') }}</p>
+      <figure class="vorschau" id="vorschau" data-quelle="{{ asset('startseite_vorschau.json') }}">
+        <div class="vorschau-kopf">
+          <span class="vorschau-zeit">{{ t('vorschau_zeit') }} · <span id="vorschau-uhr">00:00</span></span>
+          <span class="vorschau-abdeckung">{{ t('vorschau_abdeckung') }} <span id="vorschau-abdeckung-wert">–</span></span>
+        </div>
+        <div class="vorschau-flaeche">
+          <canvas class="vorschau-canvas" id="vorschau-canvas" aria-hidden="true"></canvas>
+          <svg class="vorschau-svg" id="vorschau-svg" role="img" aria-labelledby="vorschau-titel">
+            <title id="vorschau-titel">{{ vorschau_texte.get('vorschau_aria', 'Simulierter Tagesverlauf') }}</title>
+            <text class="vorschau-wasserzeichen" id="vorschau-wasserzeichen" x="50%" y="31%" text-anchor="middle" dominant-baseline="middle">{{ t('vorschau_wasserzeichen') }}</text>
+          </svg>
+        </div>
+        <figcaption class="vorschau-hinweis">{{ T('vorschau_hinweis_html')|safe }}</figcaption>
+      </figure>
+      {%- set erkenntnisse = ps.bereiche|selectattr('id', 'equalto', 'erkenntnisse')|first %}
+      <p class="ausstehend">{{ erkenntnisse.kurz }}</p>
+      <p class="warum-frage">{{ T('warum_frage') }}</p>
+      <p>{{ T('warum_1') }}</p>
+      <p>{{ T('warum_2') }}</p>
+      <p>{{ T('warum_3') }}</p>
+      <p class="verweis"><a href="/wo-wir-stehen">{{ T('verweis_wo_wir_stehen') }}</a> &nbsp;·&nbsp; <a href="/biocomm/datenlabor">{{ T('verweis_datenlabor') }}</a> &nbsp;·&nbsp; <a href="/ueber-openmyconet#steckbrief">{{ T('verweis_steckbrief') }}</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== Zone 4: Beteiligung, Menschen, Neuigkeiten ===================== -->
+<div class="zone ton-papier von-dunkel nach-dunkel wechsel zone-mitwirken">
+  <section class="kapitel" id="mitwirken">
+    <div class="raster raster-text-bild">
+      <div class="text">
+        <p class="marke">{{ T('beteiligung_marke') }}</p>
+        <h2>{{ T('beteiligung_titel') }}</h2>
+        <p>{{ T('beteiligung_1') }}</p>
+        <p class="beitrag">{{ T('beteiligung_2') }}</p>
+        <p>{{ T('beteiligung_3') }}</p>
+      </div>
+      <figure class="abbildung foto">
+        {{ bild('haende_waldboden', [800, 1400], '(max-width:980px) 100vw, 480px', 800, 600, T('beteiligung_bild_alt')) }}
+        <p class="bildnachweis">{{ T('ki_illustration') }}</p>
+        <figcaption>{{ T('beteiligung_bild_text') }}</figcaption>
+      </figure>
+    </div>
+    <div class="rollen">
+      {%- for rolle in ['mycelist', 'hyphist', 'sporist'] %}
+      <a class="rolle" href="/mitmachen#{{ rolle }}">
+        <img src="{{ asset('wwa_role_' ~ rolle ~ '.webp') }}" width="64" height="64" alt="" loading="lazy">
+        <span class="rolle-name">{{ rolle|capitalize }}</span>
+        <span class="rolle-text">{{ T(rolle ~ '_text') }}</span>
+        <span class="rolle-weiter">{{ T(rolle ~ '_weiter') }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="rollen-nach">
+      <p>{{ T('rollen_nach_1') }}</p>
+      <p>{{ T('rollen_nach_2') }}</p>
+      <p class="verweis"><a href="/mitmachen#messstation">{{ T('verweis_messstation') }}</a> &nbsp;·&nbsp; <a href="/mitmachen#unterstuetzen">{{ T('verweis_unterstuetzen') }}</a></p>
+    </div>
+    {#- Unterstützer (28.11.2026, omn/unterstuetzer.py): bei jedem Aufruf neu und gleichverteilt gezogen #}
+    {%- set U = seitentexte('unterstuetzer') %}
+    {%- set start_sp = zufalls_sporists(3) %}
+    {%- set start_hy = zufalls_hyphists(5) %}
+    <div class="unterstuetzer" id="unterstuetzer">
+      <h3 class="unterstuetzer-titel">{{ U('start_titel') }}</h3>
+      <div class="unterstuetzer-block">
+        <p class="marke">Sporists</p>
+        {% if start_sp %}
+        <ul class="unterstuetzer-logos">
+          {% for f in start_sp %}{%- set url = f.website|sichere_url %}
+          <li>{% if url %}<a href="{{ url }}" rel="sponsored noopener">{% endif %}{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="" width="120" height="75" loading="lazy" decoding="async">{% endif %}<span>{{ f.firma }}</span>{% if url %}</a>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <p class="verweis"><a href="/unsere-sporists">{{ U('alle_sporists') }}</a></p>
+        {% else %}
+        <p class="unterstuetzer-leer">{{ U('start_sp_leer') }} <a href="/sporist-werden">{{ U('sporist_werden') }} →</a></p>
+        {% endif %}
+      </div>
+      <div class="unterstuetzer-block">
+        <p class="marke">Hyphists</p>
+        {% if start_hy %}
+        <ul class="unterstuetzer-namen">
+          {% for f in start_hy %}{%- set url = f.website|sichere_url %}
+          <li>{% if url %}<a href="{{ url }}" rel="noopener">{{ f.firma }}</a>{% else %}{{ f.firma }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <p class="verweis"><a href="/unsere-hyphists">{{ U('alle_hyphists') }}</a></p>
+        {% else %}
+        <p class="unterstuetzer-leer">{{ U('start_hy_leer') }} <a href="/foerderer/kooperation">{{ U('zusammenarbeit') }} →</a></p>
+        {% endif %}
+      </div>
+    </div>
+    <p class="leise unabhaengig">{{ T('unabhaengig') }}</p>
+  </section>
+
+  <section class="kapitel raster raster-schluss">
+    <div id="dahinter" class="dahinter">
+      <p class="marke">{{ T('dahinter_marke') }}</p>
+      <img class="portraet" src="{{ asset('startseite/portraet.webp') }}" width="96" height="96" alt="Robert Jank" loading="lazy">
+      <p class="dahinter-titel">{{ T('dahinter_titel') }}</p>
+      <p>{{ T('dahinter_1') }}</p>
+      <p>{{ T('dahinter_2') }}</p>
+      <p>{{ T('dahinter_3') }}</p>
+      <p>{{ T('dahinter_4') }}</p>
+      <p class="verweis"><a href="/ueber-openmyconet">{{ T('verweis_ueber') }}</a> &nbsp;·&nbsp; <a href="/ueber-openmyconet#steckbrief">{{ T('verweis_steckbrief') }}</a></p>
+    </div>
+    <div id="neues" class="neues">
+      <p class="marke">{{ T('neues_marke') }}</p>
+      <ul class="news">
+        {% for n in news_liste %}
+        <li><a href="/news/{{ n.slug }}"><time datetime="{{ n.datum.strftime('%Y-%m-%d') if n.datum else '' }}">{{ n.datum.strftime('%d.%m.%Y') if n.datum else '' }}</time><span class="news-titel">{{ n.titel }}</span><span class="news-text">{{ n.text }}</span></a></li>
+        {% else %}
+        <li><span class="news-text">{{ T('neues_leer') }}</span></li>
+        {% endfor %}
+      </ul>
+      <p class="verweis"><a href="/news">{{ T('verweis_alle_news') }}</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">
+window.TRANSLATIONS = { de: {{ vorschau_texte_de | tojson }} };
+window.TRANSLATIONS[{{ lang | tojson }}] = {{ vorschau_texte | tojson }};
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="{{ asset('startseite-vorschau.js') }}" defer></script>
+{% endblock %}

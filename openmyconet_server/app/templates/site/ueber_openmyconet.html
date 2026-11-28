@@ -1,0 +1,264 @@
+{#- ueber_openmyconet.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/ueber_openmyconet.json. -#}
+{#- Seite „Über OpenMycoNet“ – Gestaltungsentwurf 1 (27.11.2026). Text: Fassung Robby 27.11.2026
+    (Ueber_OpenMycoNet_Robby_2026-11-27.md, mit Komma + „Datenbionik“). Prüfbericht: Pruefbericht_Ueber_OpenMycoNet_Robby_2026-11-27.md.
+    Kein Bild, kein Porträt (Robby 27.11.). Vor Veröffentlichung: Wortlaut zu Jan Daubenthaler / GPG-Projekt GmbH mit Jan
+    abstimmen; Steckbrief-PDFs (DE/EN) erst nach Abschluss aller Seiten. -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('ueber_openmyconet') -%}
+{%- set lang = current_lang() -%}
+{% block title %}Über OpenMycoNet – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/ueber_openmyconet.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, ohne Bild: Robby 27.11.) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('uo_marke') }}</p>
+    <h1 id="titel">{{ T('uo_titel') }}</h1>
+    <div class="u-lead">
+      <p class="u-einladung">{{ T('uo_einstieg_1') }}</p>
+      <p>{{ T('uo_einstieg_2') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_01')|safe }}</li>
+        <li>{{ T('v_02')|safe }}</li>
+        <li>{{ T('v_03')|safe }}</li>
+        <li>{{ T('v_04')|safe }}</li>
+        <li>{{ T('v_05')|safe }}</li>
+        <li>{{ T('v_06')|safe }}</li>
+        <li>{{ T('v_07')|safe }}</li>
+        <li>{{ T('v_08')|safe }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- Entstehung -->
+  <section class="kapitel u-kapitel" id="entstehung">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_ent_marke') }}</p>
+      <h2>{{ T('uo_ent_titel') }}</h2>
+      <p class="initial">{{ T('uo_ent_1') }}</p>
+      <p>{{ T('uo_ent_2') }}</p>
+    </div>
+    <div class="wf-zwei-orte">
+      <div>
+        <p class="ww-debatte-marke">{{ T('uo_ent_technisch') }}</p>
+        <p>{{ T('uo_ent_3') }}</p>
+      </div>
+      <div>
+        <p class="ww-debatte-marke">{{ T('uo_ent_organisatorisch') }}</p>
+        <p>{{ T('uo_ent_4') }}</p>
+      </div>
+    </div>
+    <div class="u-text ww-mitte">
+      <p>{{ T('uo_ent_5') }}</p>
+      <p class="wh-verweise">{{ T('v_09')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- Wer mitwirkt -->
+  <section class="kapitel u-kapitel" id="mitwirken">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_mit_marke') }}</p>
+      <h2>{{ T('uo_mit_titel') }}</h2>
+      <p>{{ T('uo_mit_1') }}</p>
+      <p>{{ T('uo_mit_2') }}</p>
+      <p>{{ T('uo_mit_3') }}</p>
+      <p>{{ T('uo_mit_4') }}</p>
+      <p class="wh-verweise">{{ T('v_10')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- KI -->
+  <section class="kapitel u-kapitel" id="ki">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_ki_marke') }}</p>
+      <h2>{{ T('uo_ki_titel') }}</h2>
+    </div>
+    <p class="ww-merksatz">{{ T('uo_ki_1') }}</p>
+    <div class="u-text ww-mitte">
+      <h3 class="wf-h3">{{ T('uo_ki_wofuer') }}</h3>
+      <ul class="mm-liste">
+        <li>{{ T('uo_ki_l1') }}</li>
+        <li>{{ T('uo_ki_l2') }}</li>
+        <li>{{ T('uo_ki_l3') }}</li>
+        <li>{{ T('uo_ki_l4') }}</li>
+        <li>{{ T('uo_ki_l5') }}</li>
+        <li>{{ T('uo_ki_l6') }}</li>
+      </ul>
+      <p>{{ T('uo_ki_2') }}</p>
+      <p>{{ T('uo_ki_3') }}</p>
+      <p>{{ T('v_11')|safe }}</p>
+      <aside class="wf-stand"><p class="wf-stand-marke">{{ T('uo_ki_grenzen') }}</p>
+        <p>{{ T('uo_ki_g1') }}</p>
+        <p>{{ T('uo_ki_g2') }}</p>
+        <p>{{ T('uo_ki_g3') }}</p>
+        <p>{{ T('uo_ki_g4') }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Organisation und Finanzierung -->
+  <section class="kapitel u-kapitel" id="organisation">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_org_marke') }}</p>
+      <h2>{{ T('uo_org_titel') }}</h2>
+    </div>
+    <div class="uo-drei">
+      <div>
+        <p class="uo-zeit">{{ T('uo_heute') }}</p>
+        <h3>{{ T('uo_org_form_titel') }}</h3>
+        <p>{{ T('uo_org_form_1') }}</p>
+        <p>{{ T('v_12')|safe }}</p>
+      </div>
+      <div>
+        <p class="uo-zeit">{{ T('uo_heute') }}</p>
+        <h3>{{ T('uo_fin_titel') }}</h3>
+        <p>{{ T('uo_fin_1') }}</p>
+        <p>{{ T('uo_fin_2') }}</p>
+        <p>{{ T('uo_fin_3') }}</p>
+        <p>{{ T('uo_fin_4') }}</p>
+      </div>
+      <div class="uo-kuenftig">
+        <p class="uo-zeit">{{ T('uo_kuenftig') }}</p>
+        <h3>{{ T('uo_ziel_titel') }}</h3>
+        <p>{{ T('uo_ziel_1') }}</p>
+        <p>{{ T('uo_ziel_2') }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geschützt und offen -->
+  <section class="kapitel u-kapitel" id="rechte">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_r_marke') }}</p>
+      <h2>{{ T('uo_r_titel') }}</h2>
+      <h3 class="wf-h3">{{ T('uo_gm_titel') }}</h3>
+      <p>{{ T('uo_gm_1') }}</p>
+    </div>
+    <div class="uo-gm">
+      <div class="ws-pruefung">
+        <p class="ws-pruef-art">{{ T('uo_gm_art') }}</p>
+        <h3>{{ T('uo_gm1_titel') }}</h3>
+        <p>{{ T('uo_gm1_text') }}</p>
+        <dl><dt>{{ T('uo_eintragung') }}</dt><dd>{{ T('uo_gm1_datum') }}</dd><dt>{{ T('uo_aktenzeichen') }}</dt><dd><a href="https://register.dpma.de/DPMAregister/pat/register?AKZ=2020260017333" title="{{ T('v_18') }}">DE 20 2026 001 733.3</a></dd></dl>
+      </div>
+      <div class="ws-pruefung">
+        <p class="ws-pruef-art">{{ T('uo_gm_art') }}</p>
+        <h3>{{ T('uo_gm2_titel') }}</h3>
+        <p>{{ T('uo_gm2_text') }}</p>
+        <dl><dt>{{ T('uo_eintragung') }}</dt><dd>{{ T('uo_gm2_datum') }}</dd><dt>{{ T('uo_aktenzeichen') }}</dt><dd><a href="https://register.dpma.de/DPMAregister/pat/register?AKZ=2020260032111" title="{{ T('v_18') }}">DE 20 2026 003 211.1</a></dd></dl>
+      </div>
+    </div>
+    <div class="u-text ww-mitte">
+      <p>{{ T('uo_gm_2') }}</p>
+      <p>{{ T('v_13')|safe }}</p>
+      <p class="mm-betont">{{ T('uo_gm_4') }}</p>
+    </div>
+    <dl class="ws-offen uo-offen">
+      <div>
+        <dt>{{ T('uo_meth_titel') }}</dt>
+        <dd><p>{{ T('uo_meth_1') }}</p>
+        <p>{{ T('uo_meth_2') }}</p></dd>
+      </div>
+      <div>
+        <dt>{{ T('uo_daten_titel') }}</dt>
+        <dd><p>{{ T('uo_daten_1') }}</p>
+        <p>{{ T('uo_daten_2') }}</p>
+        <p>{{ T('uo_daten_3') }}</p>
+        <p>{{ T('uo_daten_4') }}</p></dd>
+      </div>
+      <div class="uo-breit">
+        <dt>{{ T('uo_sw_titel') }}</dt>
+        <dd><p>{{ T('uo_sw_1') }}</p>
+        <p>{{ T('uo_sw_2') }}</p>
+        <p>{{ T('uo_sw_3') }}</p>
+        <p>{{ T('uo_sw_4') }}</p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Interessen -->
+  <section class="kapitel u-kapitel" id="interessen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_int_marke') }}</p>
+      <h2>{{ T('uo_int_titel') }}</h2>
+    </div>
+    <p class="ww-merksatz">{{ T('uo_int_1') }}</p>
+    <div class="u-text ww-mitte">
+      <p>{{ T('uo_int_konkret') }}</p>
+      <ul class="mm-liste">
+        <li>{{ T('uo_int_l1') }}</li>
+        <li>{{ T('uo_int_l2') }}</li>
+        <li>{{ T('uo_int_l3') }}</li>
+      </ul>
+      <p>{{ T('uo_int_2') }}</p>
+      <p>{{ T('uo_int_3') }}</p>
+      <p class="mm-betont">{{ T('uo_int_4') }}</p>
+    </div>
+  </section>
+
+  <!-- Unabhängigkeit -->
+  <section class="kapitel u-kapitel" id="unabhaengigkeit">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_u_marke') }}</p>
+      <h2>{{ T('uo_u_titel') }}</h2>
+      <p>{{ T('uo_u_1') }}</p>
+      <p>{{ T('uo_u_2') }}</p>
+    </div>
+    <ol class="sw-schritte uo-grundsaetze">
+      <li><h3>{{ T('uo_u_p1_titel') }}</h3><p>{{ T('uo_u_p1_1') }}</p><p>{{ T('uo_u_p1_2') }}</p></li>
+      <li><h3>{{ T('uo_u_p2_titel') }}</h3><p>{{ T('uo_u_p2_1') }}</p><p>{{ T('uo_u_p2_2') }}</p></li>
+      <li><h3>{{ T('uo_u_p3_titel') }}</h3><p>{{ T('uo_u_p3_1') }}</p></li>
+      <li><h3>{{ T('uo_u_p4_titel') }}</h3><p>{{ T('uo_u_p4_1') }}</p><p>{{ T('uo_u_p4_2_html')|safe }}</p></li>
+      <li><h3>{{ T('uo_u_p5_titel') }}</h3><p>{{ T('uo_u_p5_1') }}</p><p>{{ T('uo_u_p5_2') }}</p></li>
+    </ol>
+    <div class="u-text ww-mitte">
+      <aside class="wf-stand"><p class="wf-stand-marke">{{ T('stand_marke') }}</p>
+        <p>{{ T('uo_u_3') }}</p>
+        <p class="mm-betont">{{ T('uo_u_4') }}</p>
+      </aside>
+      <p class="wh-verweise">{{ T('v_14')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- Steckbrief -->
+  <section class="kapitel u-kapitel" id="steckbrief">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('uo_sb_marke') }}</p>
+      <h2>{{ T('uo_sb_titel') }}</h2>
+      <p>{{ T('uo_sb_1') }}</p>
+      {% if steckbrief_da %}<p class="wh-verweise">{{ T('v_15')|safe }}</p>{% endif %}
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Weiter (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <a class="u-weiter-link" href="/mitmachen">
+      <span class="u-weiter-titel">{{ T('uo_weiter_titel') }}</span>
+      <span class="u-weiter-text">{{ T('uo_weiter_text') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_16')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

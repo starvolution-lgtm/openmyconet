@@ -1,0 +1,43 @@
+{#- Seite „Unsere Hyphists“ (/unsere-hyphists, seit 28.11.2026). Text: Unterstuetzer_Textentwurf_1.md im
+    Kontrollzentrum, freigegeben von Robby 28.11.2026. Texte: omn/daten/seiten/unterstuetzer.json.
+    Nur Kooperationen mit Einverständnis zur Nennung, nur Name + Link, zufällige Reihenfolge (omn/unterstuetzer.py). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('unterstuetzer') -%}
+{% block title %}{{ T('hy_titel') }} – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/unterstuetzer.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('hy_marke') }}</p>
+    <h1 id="titel">{{ T('hy_titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('hy_1') }}</p>
+      <p>{{ T('hy_2') }}</p>
+      <p>{{ T('hy_3') }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<section class="us-rahmen" aria-labelledby="titel">
+  {% if eintraege %}
+  <ul class="us-namen">
+    {% for f in eintraege %}
+    {%- set url = f.website|sichere_url %}
+    <li>{% if url %}<a href="{{ url }}" rel="noopener">{{ f.firma }}</a>{% else %}{{ f.firma }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% if eintraege|length <= 2 %}<p class="us-einladung">{{ T('hy_kurz') }} <a href="/foerderer/kooperation">{{ T('zusammenarbeit') }} →</a></p>{% endif %}
+  {% else %}
+  <p class="us-einladung us-leer">{{ T('hy_leer') }}</p>
+  <p class="us-aktion"><a class="mm-knopf" href="/foerderer/kooperation">{{ T('zusammenarbeit') }}</a></p>
+  {% endif %}
+  <p class="us-verweise"><a href="/foerderer/kooperation">{{ T('zusammenarbeit') }}</a> · <a href="/unsere-sporists">{{ T('sp_titel') }}</a></p>
+</section>
+</div>
+{% endblock %}

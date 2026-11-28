@@ -1,7 +1,7 @@
 """
 site_live.py — Produktivrouten fuer die migrierten Hauptseiten (Phase 4, Schritt 4).
-Rendert dieselben site/*.html-Templates wie site_preview.py, aber unter den echten
-Ziel-URLs (kein /preview/-Praefix, kein is_preview -- also indexierbar). Das sind
+Seit der Website-Neuordnung (28.11.2026) die einzigen oeffentlichen Seitenrouten; die alte
+Vorschau /preview/* (site_preview.py) ist entfernt. Das sind
 die URLs, die nach dem DNS-Cutover unter www.openmyconet.de erreichbar sein sollen.
 
 Einbinden in app.py: from site_live import site_live_bp; app.register_blueprint(site_live_bp)
@@ -10,22 +10,39 @@ from flask import Blueprint, render_template, redirect, url_for, request, abort,
 
 from omn import datengrundlage
 from omn.extensions import db
-from omn.models import Foerderer, Presseeintrag
-from omn.site_preview import FLOW_SVGS, CARD_SVGS
+from omn.models import Presseeintrag
 from omn.i18n import LANGS
 
 site_live_bp = Blueprint('site_live', __name__)
 
 
-def _aktive_foerderer():
-    return Foerderer.query.filter_by(status='active').order_by(Foerderer.aktiviert_am.asc()).all()
+def _neueste_news(sprache, anzahl=3):
+    """Die neuesten News für die Startseite: in der gewählten Sprache, sonst die deutschen."""
+    from omn.models import News
+    from omn.public import news_exzerpt
+    zeilen = News.query.filter_by(sprache=sprache).order_by(News.veroeffentlicht.desc()).limit(anzahl).all()
+    if not zeilen and sprache != 'de':
+        zeilen = News.query.filter_by(sprache='de').order_by(News.veroeffentlicht.desc()).limit(anzahl).all()
+    return [{'titel': n.titel, 'datum': n.veroeffentlicht, 'slug': n.slug,
+             'text': news_exzerpt(n.inhalt or '', 160)} for n in zeilen]
+
+
+def _vorschau_texte(sprache):
+    """Texte des Mini-Dashboards (startseite-vorschau.js) aus translations.json."""
+    from omn.i18n import TRANSLATIONS
+    block = TRANSLATIONS.get(sprache) or TRANSLATIONS['de']
+    return {k: v for k, v in block.items() if k.startswith('vorschau_')}
 
 
 @site_live_bp.route('/')
 def index():
-    return render_template('site/index.html', current_page='index',
-                            flow_svgs=FLOW_SVGS, card_svgs=CARD_SVGS,
-                            foerderer_liste=_aktive_foerderer())
+    """Startseite der Website-Neuordnung (seit 28.11.2026, Grundgerüst site/kombi_base.html).
+    Die alte Startseite site/index.html bleibt bis zum Abschluss des Umbaus im Repo."""
+    from flask import g
+    sprache = getattr(g, 'lang', 'de')
+    return render_template('site/startseite.html', current_page='index',
+                           news_liste=_neueste_news(sprache),
+                           vorschau_texte=_vorschau_texte(sprache), vorschau_texte_de=_vorschau_texte('de'))
 
 
 @site_live_bp.route('/index.html')
@@ -51,40 +68,124 @@ def index_lang_redirect(lang):
 def foerderer_lang_redirect(lang):
     if lang == 'de' or lang not in LANGS:
         abort(404)
-    return redirect(url_for('site_live.foerderer', lang=lang), code=301)
+    return redirect(url_for('site_live.sporist_werden', lang=lang), code=301)
 
 
 @site_live_bp.route('/leihgeraete.html')
 def leihgeraete():
-    # Seite zugunsten von /biocomm/hardware eingestellt (24.08.2026) -- 301 statt
-    # hartem Entfernen, damit alte Links/Lesezeichen nicht ins Leere laufen.
-    return redirect(url_for('site_live.biocomm_hardware', **request.args), code=301)
+    # Leihbedingungen entfallen (Robby 27.11.2026); Messstation-Bewerbung steht auf /mitmachen.
+    return redirect(url_for('site_live.mitmachen', **request.args) + '#messstation', code=301)
+
+
+# --- Website-Neuordnung, Etappe 2 (28.11.2026): alte Seiten -> neue Seiten (301, Weiterleitungstabelle im
+# Kontrollzentrum, freigegeben 28.11.). Abfrageparameter (?lang=) gehen mit, Sprungmarken haengt der Browser an.
+def _weiter(endpunkt):
+    return redirect(url_for(endpunkt, **request.args), code=301)
 
 
 @site_live_bp.route('/quellennachweise.html')
 def quellennachweise():
-    return render_template('site/quellennachweise.html', current_page='quellen')
+    return _weiter('site_live.quellen')
 
 
 @site_live_bp.route('/mykorrhiza-netzwerke.html')
 def mykorrhiza_netzwerke():
-    return render_template('site/mykorrhiza-netzwerke.html', current_page='mykorrhiza')
+    return _weiter('site_live.leben_im_boden')
 
 
 @site_live_bp.route('/bioelektrizitaet-biocomm.html')
 def bioelektrizitaet_biocomm():
-    return render_template('site/bioelektrizitaet-biocomm.html', current_page='bioelektrizitaet')
+    return _weiter('site_live.was_wir_wissen')
+
+
+# --- Neue Inhaltsseiten (Texte omn/daten/seiten/, Quellenlisten omn/neue_seiten.py)
+def _sprache():
+    from flask import g
+    return getattr(g, 'lang', 'de')
+
+
+@site_live_bp.route('/leben-im-boden')
+def leben_im_boden():
+    from omn import neue_seiten as N
+    return render_template('site/leben_im_boden.html', current_page='leben-im-boden',
+                           quellen=N.seitenquellen(N.QUELLEN_LIB, _sprache()))
+
+
+@site_live_bp.route('/was-wir-wissen')
+def was_wir_wissen():
+    from omn import neue_seiten as N
+    return render_template('site/was_wir_wissen.html', current_page='was-wir-wissen',
+                           quellen=N.seitenquellen(N.QUELLEN_WWW, _sprache()))
+
+
+@site_live_bp.route('/was-wir-herausfinden')
+def was_wir_herausfinden():
+    from omn import neue_seiten as N
+    return render_template('site/was_wir_herausfinden.html', current_page='was-wir-herausfinden',
+                           quellen=N.seitenquellen(N.QUELLEN_WWH, _sprache()))
+
+
+@site_live_bp.route('/wie-wir-forschen')
+def wie_wir_forschen():
+    from omn import neue_seiten as N
+    return render_template('site/wie_wir_forschen.html', current_page='wie-wir-forschen',
+                           quellen=N.seitenquellen(N.QUELLEN_WWF, _sprache()), bild=N.BILD_WWF)
+
+
+@site_live_bp.route('/wo-wir-stehen')
+def wo_wir_stehen():
+    from omn import neue_seiten as N
+    return render_template('site/wo_wir_stehen.html', current_page='wo-wir-stehen',
+                           quellen=N.seitenquellen(N.QUELLEN_WOS, _sprache()))
+
+
+@site_live_bp.route('/ueber-openmyconet')
+def ueber_openmyconet():
+    return render_template('site/ueber_openmyconet.html', current_page='ueber-openmyconet',
+                           steckbrief_da=_steckbrief_da())
+
+
+@site_live_bp.route('/quellen')
+def quellen():
+    from omn import neue_seiten as N
+    return render_template('site/quellen.html', current_page='quellen', **N.quellen_seite(_sprache()))
 
 
 @site_live_bp.route('/citizen-science-openmyconet.html')
 def citizen_science_openmyconet():
-    return render_template('site/citizen-science-openmyconet.html', current_page='citizen-science')
+    return _weiter('site_live.mitmachen')
 
 
 @site_live_bp.route('/foerderer.html')
 def foerderer():
-    return render_template('site/foerderer.html', current_page='foerderer',
-                            foerderer_liste=_aktive_foerderer())
+    return _weiter('site_live.sporist_werden')
+
+
+# --- Mitmachen + Sporist werden (Etappe 4, 28.11.2026; Texte omn/daten/seiten/mitmachen.json)
+@site_live_bp.route('/mitmachen')
+def mitmachen():
+    return render_template('site/mitmachen.html', current_page='mitmachen')
+
+
+@site_live_bp.route('/sporist-werden')
+def sporist_werden():
+    # Die Liste der Sporists steht seit 28.11.2026 auf /unsere-sporists (hier nur ein Verweis).
+    return render_template('site/sporist_werden.html', current_page='sporist-werden')
+
+
+# --- Unterstützer (28.11.2026, omn/unterstuetzer.py; Texte omn/daten/seiten/unterstuetzer.json)
+@site_live_bp.route('/unsere-sporists')
+def unsere_sporists():
+    from omn import unterstuetzer
+    return render_template('site/unsere_sporists.html', current_page='unsere-sporists',
+                           eintraege=unterstuetzer.zufall(unterstuetzer.sporists()))
+
+
+@site_live_bp.route('/unsere-hyphists')
+def unsere_hyphists():
+    from omn import unterstuetzer
+    return render_template('site/unsere_hyphists.html', current_page='unsere-hyphists',
+                           eintraege=unterstuetzer.zufall(unterstuetzer.hyphists()))
 
 
 @site_live_bp.route('/medien.html')
@@ -94,7 +195,7 @@ def medien():
 
 @site_live_bp.route('/wie-wir-arbeiten')
 def wie_wir_arbeiten():
-    return render_template('site/wie-wir-arbeiten.html', current_page='wie-wir-arbeiten')
+    return _weiter('site_live.wie_wir_forschen')
 
 
 @site_live_bp.route('/ueber-den-initiator')
@@ -149,19 +250,20 @@ def datenschutz():
     return _rechtstext('datenschutz')
 
 
+# BioComm-Seiten der Website-Neuordnung (Etappe 3, 28.11.2026; Texte omn/daten/seiten/biocomm.json)
 @site_live_bp.route('/biocomm')
 def biocomm():
-    return render_template('site/biocomm.html', current_page='biocomm')
+    return render_template('site/biocomm_uebersicht.html', current_page='biocomm')
 
 
 @site_live_bp.route('/biocomm/hardware')
 def biocomm_hardware():
-    return render_template('site/biocomm-hardware.html', current_page='biocomm-hardware')
+    return render_template('site/biocomm_hardware.html', current_page='biocomm-hardware')
 
 
 @site_live_bp.route('/biocomm/software')
 def biocomm_software():
-    return render_template('site/biocomm-software.html', current_page='biocomm-software')
+    return render_template('site/biocomm_software.html', current_page='biocomm-software')
 
 
 @site_live_bp.route('/biocomm/datenlabor')
@@ -172,13 +274,35 @@ def biocomm_datenlabor():
     # keine DB-Abfrage pro Aufruf), Zahlen je Sprache vorformatiert fuer den Umschalter.
     # Abtastrate + Rohdatendauer der festen Texte ebenfalls von dort (ohne Zaehlung aus
     # der Generator-Konfiguration), der Kasten selbst nur mit Zaehlung.
+    # Neue Seite (Etappe 3): Werte nur in der Seitensprache; ohne Zaehlung entfaellt der Kasten.
+    from flask import g
     daten = datengrundlage.lesen(db.engine, current_app.instance_path, 'sandbox')
-    mit_kasten = bool(daten and daten.get('roh'))
-    werte = {lang: (datengrundlage.platzhalter(daten, lang) if mit_kasten else datengrundlage.seitenwerte(None, lang))
-             for lang in LANGS}
-    grundlage = {'modus': daten['schema'] if mit_kasten else None, 'werte': werte}
-    return render_template('site/biocomm-datenlabor.html', current_page='biocomm-datenlabor',
-                           grundlage=grundlage)
+    gw = datengrundlage.platzhalter(daten, getattr(g, 'lang', 'de')) if daten and daten.get('roh') else None
+    return render_template('site/biocomm_datenlabor.html', current_page='biocomm-datenlabor', gw=gw,
+                           galerie=_vorhandene_bilder(DATENLABOR_GALERIE))
+
+
+# Bildschirmansichten des Datenlabors (Aufnahme nach dem Staging-Deploy, Robby 28.11.2026). Die Galerie erscheint
+# erst, wenn ALLE Dateien da sind -- vorher keine Platzhalter auf der öffentlichen Seite.
+DATENLABOR_GALERIE = [
+    {'datei': 'seiten/bilder/datenlabor_ansicht_1.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_gal_1'},
+    {'datei': 'seiten/bilder/datenlabor_ansicht_2.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_gal_2'},
+    {'datei': 'seiten/bilder/datenlabor_ansicht_3.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_gal_3'},
+    {'datei': 'seiten/bilder/datenlabor_ansicht_4.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_sz_f_h'},
+]
+# Projektsteckbrief als PDF (Text wird noch abgestimmt); Links erst, wenn beide Dateien da sind (Robby 28.11.2026).
+STECKBRIEF_PDF = ['OpenMycoNet_Projektsteckbrief_DE.pdf', 'OpenMycoNet_Projektsteckbrief_EN.pdf']
+
+
+def _vorhandene_bilder(liste):
+    import os
+    ordner = current_app.static_folder
+    return liste if all(os.path.exists(os.path.join(ordner, b['datei'])) for b in liste) else []
+
+
+def _steckbrief_da():
+    import os
+    return all(os.path.exists(os.path.join(current_app.static_folder, f)) for f in STECKBRIEF_PDF)
 
 
 @site_live_bp.app_template_filter('grundlage_fuellen')

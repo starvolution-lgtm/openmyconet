@@ -6,7 +6,9 @@ Eine Quelle fuer zwei Abnehmer:
   * omn/llms.py        -> /llms.txt, /llms-full.txt (Textfassung fuer KI-Assistenten)
 """
 import html
+import json
 import re
+from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # Thematische Gruppen: (slug, titel, [key-praefixe/exakte keys])
@@ -265,12 +267,160 @@ SPRACHEN = ["de", "en", "nl", "fr", "es"]
 MAX_CHARS = 4000  # pro Chunk -- haelt den zusammengesetzten Kontext handhabbar
 
 
+# ---------------------------------------------------------------------------
+# Neue Seiten der Website-Neuordnung (Texte freigegeben 25.–28.11.2026)
+#
+# Die Texte stehen je Seite in omn/daten/seiten/<datei>.json ({"texte": {key: {lang: text}}},
+# Reihenfolge = Reihenfolge auf der Seite). Sie ersetzen für den Chatbot die alten Themen in
+# ERSETZT_DURCH_SEITEN (überholte Aussagen, z. B. laufender Messbetrieb). /llms.txt nutzt bis zum
+# Einbau der Seiten (Etappe 2) weiter die alten Gruppen.
+# ---------------------------------------------------------------------------
+
+SEITEN_ORDNER = Path(__file__).resolve().parent / "daten" / "seiten"
+
+# (slug, datei, Seitentitel: Key oder fester Name, nur Keys mit diesen Präfixen | None, diese Präfixe auslassen)
+SEITEN = [
+    ("leben-im-boden", "leben_im_boden", "titel", None, ()),
+    ("was-wir-wissen", "was_wir_wissen", "titel", None, ()),
+    ("was-wir-herausfinden", "was_wir_herausfinden", "titel", None, ()),
+    ("wie-wir-forschen", "wie_wir_forschen", "titel", None, ()),
+    ("wo-wir-stehen", "wo_wir_stehen", "titel", None, ()),
+    ("biocomm", "biocomm", "BioComm", ("bcu_",), ()),
+    ("biocomm-hardware", "biocomm", "bch_titel", ("bch_",), ()),
+    ("biocomm-software", "biocomm", "BioComm Software", ("bcs_",), ()),
+    ("biocomm-datenlabor", "biocomm", "bdl2_h1", ("bdl2_",), ()),
+    ("mitmachen", "mitmachen", "mm_titel", None, ("sw_", "form_")),
+    ("sporist-werden", "mitmachen", "sw_titel", ("sw_",), ()),
+    ("ueber-openmyconet", "ueber_openmyconet", "uo_titel", None, ()),
+    ("unsere-sporists", "unterstuetzer", "sp_titel", ("sp_",), ()),
+    ("unsere-hyphists", "unterstuetzer", "hy_titel", ("hy_",), ()),
+]
+
+# Seitenbausteine ohne Inhalt (Navigation, Knöpfe, Datumszeile)
+_SEITEN_UI = ("auf_dieser_seite", "zum_seitenanfang", "stand_zeile")
+_SEITEN_UI_ENDUNG = ("_knopf", "_zurueck", "_link", "_leer")
+
+ERSETZT_DURCH_SEITEN = frozenset({
+    "vision", "ueber-das-projekt", "mykorrhiza-grundlagen", "kritische-einordnung", "elektrische-aktivitaet",
+    "reize-und-reaktionen", "biocomm-plattform", "biocomm-hardware", "biocomm-software", "biocomm-datenlabor",
+    "biocomm-datenlabor-nutzung", "entwicklungsstand", "mitmachen-knoten", "rollen-methodik", "citizen-science",
+    "spenden", "foerderer-kooperation", "registrierung", "anwendungen", "fakten-zahlen",
+})
+
+SEITEN_TEIL_MAX = 2500   # Zeichen je Abschnitt; kleinere Abschnitte treffen die Stichwortsuche genauer
+SEITEN_TEIL_MIN = 1200   # ab hier beginnt bei der nächsten Überschrift ein neuer Abschnitt
+
+_PLATZHALTER = re.compile(r"\{\w+\}")
+
+
+def _seiten_datei(datei):
+    with open(SEITEN_ORDNER / f"{datei}.json", encoding="utf-8") as f:
+        return json.load(f)["texte"]
+
+
+def _seiten_werte(lang):
+    """Werte für Platzhalter in Seitentexten: Forschungsfragen-Kurzform ({F1}…) und Datenlabor ({rate} …)."""
+    from omn.datengrundlage import seitenwerte
+    from omn.forschungsfragen import forschungsfragen
+    werte = {k: q["kurz"] for k, q in forschungsfragen(lang)["nach_kennung"].items()}
+    try:
+        werte.update(seitenwerte(None, lang))
+    except Exception:  # pragma: no cover - Generator-Konfiguration fehlt
+        pass
+    return werte
+
+
+def _seiten_text(eintrag, lang, werte):
+    """Klartext eines Seiten-Keys; Platzhalter füllen, Absätze mit offenen Platzhaltern weglassen."""
+    # {q} = Stelle einer Quellenziffer (Vorlage setzt sie ein) – für den Chatbot einfach weglassen
+    text = clean(eintrag.get(lang) or eintrag.get("de") or "").replace("{q}", "")
+    for name, wert in werte.items():
+        text = text.replace("{" + name + "}", str(wert))
+    return "" if _PLATZHALTER.search(text) else text
+
+
+def seiten_abschnitte(lang):
+    """[(slug, titel, [absatz, ...])] aus den neuen Seiten, je Seite in Abschnitte ≤ SEITEN_TEIL_MAX
+    geteilt (bevorzugt an Überschriften). Dazu Forschungsfragen F1–F7 und Projektstand aus den
+    zentralen Ablagen."""
+    werte = _seiten_werte(lang)
+    ergebnis = []
+    for slug, datei, titel_angabe, nur, ohne in SEITEN:
+        texte = _seiten_datei(datei)
+        keys = [k for k in texte
+                if (nur is None or k.startswith(nur)) and not k.startswith(ohne)
+                and k not in _SEITEN_UI and not k.endswith(_SEITEN_UI_ENDUNG)]
+        titel_key = titel_angabe if titel_angabe in texte else None
+        seitentitel = _seiten_text(texte[titel_key], lang, werte) if titel_key else titel_angabe
+        teile, aktuell, laenge, ueberschrift = [], [], 0, ""
+        gesehen = set()
+        for k in keys:
+            if k == titel_key:
+                continue
+            text = _seiten_text(texte[k], lang, werte)
+            # Beim Einbau entstandene Bausteine (v_NN: Absatz mit Auszeichnung, Bildtexte, Navigation) doppeln oft
+            # einen vorhandenen Absatz; kurze davon sind Beschriftungen ohne Inhalt für den Chatbot.
+            if not text or text in gesehen or (k.startswith("v_") and len(text) < 60):
+                continue
+            gesehen.add(text)
+            ist_ueberschrift = k.endswith(("_titel", "_marke"))
+            if aktuell and (laenge + len(text) > SEITEN_TEIL_MAX or (ist_ueberschrift and laenge >= SEITEN_TEIL_MIN)):
+                teile.append((ueberschrift, aktuell))
+                aktuell, laenge, ueberschrift = [], 0, ""
+            if ist_ueberschrift and k.endswith("_titel") and not ueberschrift:
+                ueberschrift = text
+            aktuell.append(text)
+            laenge += len(text) + 1
+        if aktuell:
+            teile.append((ueberschrift, aktuell))
+        for i, (ueb, absaetze) in enumerate(teile, 1):
+            titel = seitentitel + (f" – {ueb}" if ueb and ueb != seitentitel else "")
+            ergebnis.append((f"{slug}-{i}" if len(teile) > 1 else slug, titel, absaetze))
+
+    from omn.forschungsfragen import forschungsfragen
+    from omn.projektstand import projektstand
+    ff = forschungsfragen(lang)
+    absaetze = []
+    for b in ff["bereiche"]:
+        absaetze.append(b["titel"] + ":")
+        absaetze += [" ".join(filter(None, [f"{q['kennung']}: {q['frage']}", q["unterfrage"], q["hinweis"]]))
+                     for q in b["fragen"]]
+    ergebnis.append(("forschungsfragen", next(t for s, t, _ in ergebnis if s.startswith("was-wir-herausfinden"))
+                     .split(" – ")[0] + " (F1–F7)", absaetze))
+    ps = projektstand(lang)
+    ergebnis.append(("projektstand", next(t for s, t, _ in ergebnis if s.startswith("wo-wir-stehen")).split(" – ")[0]
+                     + f" ({ps['stand']})",
+                     [f"{b['titel']} – {b['status']}: {b['kurz']}" for b in ps["bereiche"]]))
+    return ergebnis
+
+
+# Seiten-Slug -> Pfad (für Links in /llms-full.txt); Abschnitte „<slug>-<n>“ gehören zur Seite <slug>
+SEITEN_PFAD = {"leben-im-boden": "/leben-im-boden", "was-wir-wissen": "/was-wir-wissen",
+               "was-wir-herausfinden": "/was-wir-herausfinden", "wie-wir-forschen": "/wie-wir-forschen",
+               "wo-wir-stehen": "/wo-wir-stehen", "biocomm": "/biocomm", "biocomm-hardware": "/biocomm/hardware",
+               "biocomm-software": "/biocomm/software", "biocomm-datenlabor": "/biocomm/datenlabor",
+               "mitmachen": "/mitmachen", "sporist-werden": "/sporist-werden", "ueber-openmyconet": "/ueber-openmyconet",
+               "unsere-sporists": "/unsere-sporists", "unsere-hyphists": "/unsere-hyphists",
+               "forschungsfragen": "/was-wir-herausfinden", "projektstand": "/wo-wir-stehen"}
+
+
+def seiten_pfad(slug):
+    """Pfad der neuen Seite zu einem Abschnitt, sonst None."""
+    basis = re.sub(r"-\d+$", "", slug)
+    return SEITEN_PFAD.get(basis)
+
+
+def aktuelle_abschnitte(tr, lang):
+    """Was Chatbot und /llms-full.txt bekommen: neue Seiten + die noch gültigen alten Themen + Quellen."""
+    return seiten_abschnitte(lang) + [a for a in abschnitte(tr, lang) if a[0] not in ERSETZT_DURCH_SEITEN]
+
+
 def chunks(tr):
-    """RAG-Chunks aus translations.json: ein Chunk je Thema und Sprache.
-    Gemeinsam genutzt von build_rag_index.py und dem Notfall-Weg in rag_chatbot.py."""
+    """RAG-Chunks: die neuen Seiten (omn/daten/seiten/) + die noch gültigen Themen aus translations.json
+    + Quellen, je Sprache. Gemeinsam genutzt von build_rag_index.py und dem Notfall-Weg in rag_chatbot.py."""
     ergebnis = []
     for lang in SPRACHEN:
-        for slug, titel, texts in abschnitte(tr, lang):
+        for slug, titel, texts in aktuelle_abschnitte(tr, lang):
             body = " ".join(texts)
             if len(body) > MAX_CHARS:
                 body = body[:MAX_CHARS].rsplit(" ", 1)[0] + " …"

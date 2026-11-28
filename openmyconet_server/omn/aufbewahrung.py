@@ -27,6 +27,7 @@ Massen-DELETE wuerde die Anhang-Dateien auf der Platte liegen lassen.
 Themenraeume (Phase 2a): vom Admin ausgeblendete Beitraege 6 Monate nach dem Ausblenden
 (Beitrag.ausgeblendet_am) endgueltig loeschen, mit Anhaengen, Dateien, Uebersetzungen.
 """
+import os
 from datetime import timedelta, timezone
 
 from sqlalchemy import func, or_, select
@@ -34,8 +35,8 @@ from sqlalchemy import func, or_, select
 from omn import kollaboration
 from omn.extensions import db
 from omn.models import (
-    AdminAudit, Austausch, Beitrag, Bewerbung, ChatLog, Fehlerprotokoll, KontaktAntwort, Kontaktanfrage,
-    KontaktVersand, Nutzer,
+    AdminAudit, Austausch, Beitrag, Bewerbung, ChatLog, Fehlerprotokoll, Foerderer, KontaktAntwort,
+    Kontaktanfrage, KontaktVersand, Nutzer, SporistZahlung,
 )
 from omn.zeit import utcnow
 
@@ -142,6 +143,33 @@ def bereinigen(jetzt=None):
         anhang_pfade += themen._pfade_und_uebersetzungen([b])
         db.session.delete(b)
     ergebnis['Themenräume ausgeblendete Beiträge'] = len(faellig)
+    # Sporist-Anfragen, die nach der Annahme unbezahlt verfallen sind: 6 Monate nach dem
+    # Verfall loeschen, mit Logo + kleiner Logo-Fassung (Robby, 27.11.2026; so in der
+    # Datenschutzerklaerung Abschnitt 11). Zahlungen/Rechnungen gibt es dort keine.
+    # Seit der Folgeentscheidung (Robby 27.11.2026) auch abgelehnte Anfragen. Nie Eintraege mit
+    # Zahlung oder Rechnung (Alt-Weg: bezahlt, dann abgelehnt und erstattet) -- die bleiben als Beleg.
+    faellig = Foerderer.query.filter(
+        Foerderer.typ == 'foerderer', Foerderer.status.in_(('verfallen', 'rejected')),
+        Foerderer.status_geaendert_am < jetzt - timedelta(days=182),
+        or_(Foerderer.paypal_txn_id.is_(None), Foerderer.paypal_txn_id == ''),
+        or_(Foerderer.rechnung_nr.is_(None), Foerderer.rechnung_nr == ''),
+        ~Foerderer.id.in_(select(SporistZahlung.foerderer_id)),
+    ).all()
+    for f in faellig:
+        anhang_pfade += _logo_pfade(f.logo_datei)
+        db.session.delete(f)
+    ergebnis['abgelehnte/verfallene Sporist-Anfragen'] = len(faellig)
     db.session.commit()
     kollaboration.dateien_entfernen(anhang_pfade)
     return ergebnis
+
+
+def _logo_pfade(logo_datei):
+    """Logo-Datei eines Eintrags + ihre kleine Fassung (omn/bildgroessen.py), sofern vorhanden."""
+    if not logo_datei or '/' in logo_datei or '\\' in logo_datei:
+        return []
+    from flask import current_app
+    from omn.bildgroessen import _logo_name
+    ordner = os.path.join(current_app.config['UPLOAD_ROOT'], 'foerderer')
+    return [p for p in (os.path.join(ordner, logo_datei), os.path.join(ordner, _logo_name(logo_datei)))
+            if os.path.isfile(p)]

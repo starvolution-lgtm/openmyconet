@@ -1,0 +1,223 @@
+{
+  "_hinweis": "Zentrale Ablage der Forschungsfragen F1–F7. Verbindlicher Wortlaut = Seite „Was wir herausfinden möchten“ (Fassung Robby, freigegeben 26.11.2026). Startseite, Übersetzungen und alle Verweise innerhalb der Website lesen von hier. Kennungen F1–F7 nie ändern. Wortlaut nur hier ändern und alle fünf Sprachen nachziehen. „kurz“ = Kurzbezeichnung für Schema und Verweise.",
+  "stand": "2026-11-26",
+  "seite": "/was-wir-herausfinden",
+  "bereiche": [
+    {
+      "id": "beobachten",
+      "titel": {
+        "de": "Beobachten und verstehen",
+        "en": "Observing and understanding",
+        "nl": "Waarnemen en begrijpen",
+        "fr": "Observer et comprendre",
+        "es": "Observar y comprender"
+      },
+      "fragen": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "id": "reizen",
+      "titel": {
+        "de": "Reize und Reaktionen untersuchen",
+        "en": "Studying stimuli and responses",
+        "nl": "Prikkels en reacties onderzoeken",
+        "fr": "Étudier les stimuli et les réactions",
+        "es": "Investigar estímulos y reacciones"
+      },
+      "fragen": [
+        "F5",
+        "F6",
+        "F7"
+      ]
+    }
+  ],
+  "fragen": [
+    {
+      "kennung": "F1",
+      "anker": "f1",
+      "kurz": {
+        "de": "Herkunft der Signale",
+        "en": "Origin of the signals",
+        "nl": "Herkomst van de signalen",
+        "fr": "Origine des signaux",
+        "es": "Origen de las señales"
+      },
+      "frage": {
+        "de": "Woher kommen die elektrischen Signale?",
+        "en": "Where do the electrical signals come from?",
+        "nl": "Waar komen de elektrische signalen vandaan?",
+        "fr": "D’où viennent les signaux électriques ?",
+        "es": "¿De dónde proceden las señales eléctricas?"
+      },
+      "unterfrage": {
+        "de": "Welche Anteile der gemessenen elektrischen Aktivität lassen sich biologischen Vorgängen zuordnen, welche haben andere Ursachen?",
+        "en": "Which parts of the measured electrical activity can be attributed to biological processes, and which have other causes?",
+        "nl": "Welke delen van de gemeten elektrische activiteit zijn toe te schrijven aan biologische processen, en welke hebben andere oorzaken?",
+        "fr": "Quelles parts de l’activité électrique mesurée peuvent être attribuées à des processus biologiques, et lesquelles ont d’autres causes ?",
+        "es": "¿Qué parte de la actividad eléctrica medida puede atribuirse a procesos biológicos y qué parte tiene otras causas?"
+      }
+    },
+    {
+      "kennung": "F2",
+      "anker": "f2",
+      "kurz": {
+        "de": "Einfluss der Umwelt",
+        "en": "Influence of the environment",
+        "nl": "Invloed van de omgeving",
+        "fr": "Influence de l’environnement",
+        "es": "Influencia del entorno"
+      },
+      "frage": {
+        "de": "Wie beeinflusst die Umwelt die elektrische Aktivität?",
+        "en": "How does the environment influence electrical activity?",
+        "nl": "Hoe beïnvloedt de omgeving de elektrische activiteit?",
+        "fr": "Comment l’environnement influence-t-il l’activité électrique ?",
+        "es": "¿Cómo influye el entorno en la actividad eléctrica?"
+      },
+      "unterfrage": {
+        "de": "Welche Zusammenhänge zeigen sich bei Wärme, Kälte, Feuchtigkeit oder Trockenheit?",
+        "en": "What relationships emerge with warmth, cold, moisture or drought?",
+        "nl": "Welke verbanden zijn er te zien bij warmte, kou, vocht of droogte?",
+        "fr": "Quels liens apparaissent avec la chaleur, le froid, l’humidité ou la sécheresse ?",
+        "es": "¿Qué relaciones se observan con el calor, el frío, la humedad o la sequía?"
+      }
+    },
+    {
+      "kennung": "F3",
+      "anker": "f3",
+      "kurz": {
+        "de": "Wiederkehrende Muster",
+        "en": "Recurring patterns",
+        "nl": "Terugkerende patronen",
+        "fr": "Motifs récurrents",
+        "es": "Patrones recurrentes"
+      },
+      "frage": {
+        "de": "Gibt es wiederkehrende Muster?",
+        "en": "Are there recurring patterns?",
+        "nl": "Zijn er terugkerende patronen?",
+        "fr": "Existe-t-il des motifs récurrents ?",
+        "es": "¿Existen patrones recurrentes?"
+      },
+      "unterfrage": {
+        "de": "Lassen sich ähnliche Muster an unterschiedlichen Orten, in verschiedenen Böden und zu unterschiedlichen Zeiten beobachten?",
+        "en": "Can similar patterns be observed at different sites, in different soils and at different times?",
+        "nl": "Zijn vergelijkbare patronen waar te nemen op verschillende plaatsen, in verschillende bodems en op verschillende tijdstippen?",
+        "fr": "Peut-on observer des motifs similaires en différents lieux, dans différents sols et à différents moments ?",
+        "es": "¿Pueden observarse patrones similares en distintos lugares, en distintos suelos y en distintos momentos?"
+      }
+    },
+    {
+      "kennung": "F4",
+      "anker": "f4",
+      "kurz": {
+        "de": "Zusammenhänge zwischen Messstellen",
+        "en": "Links between measuring points",
+        "nl": "Verbanden tussen meetpunten",
+        "fr": "Liens entre points de mesure",
+        "es": "Relaciones entre puntos de medición"
+      },
+      "frage": {
+        "de": "Gibt es Zusammenhänge zwischen Signalen an verschiedenen Messstellen?",
+        "en": "Are signals at different measuring points related?",
+        "nl": "Is er een verband tussen signalen op verschillende meetpunten?",
+        "fr": "Existe-t-il des liens entre les signaux mesurés en différents points ?",
+        "es": "¿Existen relaciones entre las señales de distintos puntos de medición?"
+      },
+      "unterfrage": {
+        "de": "Lassen sich dabei möglicherweise auch Ausbreitungsvorgänge erkennen und nachweisen?",
+        "en": "Can propagation processes possibly also be recognised and demonstrated?",
+        "nl": "Zijn daarbij mogelijk ook verspreidingsprocessen te herkennen en aan te tonen?",
+        "fr": "Peut-on, le cas échéant, y reconnaître et démontrer aussi des phénomènes de propagation ?",
+        "es": "¿Pueden reconocerse y demostrarse también, en su caso, procesos de propagación?"
+      }
+    },
+    {
+      "kennung": "F5",
+      "anker": "f5",
+      "kurz": {
+        "de": "Reaktionen auf Reize",
+        "en": "Responses to stimuli",
+        "nl": "Reacties op prikkels",
+        "fr": "Réactions aux stimuli",
+        "es": "Reacciones a estímulos"
+      },
+      "frage": {
+        "de": "Wie reagieren Pilznetzwerke auf gezielte Reize?",
+        "en": "How do fungal networks respond to targeted stimuli?",
+        "nl": "Hoe reageren schimmelnetwerken op gerichte prikkels?",
+        "fr": "Comment les réseaux fongiques réagissent-ils à des stimuli ciblés ?",
+        "es": "¿Cómo reaccionan las redes fúngicas a estímulos específicos?"
+      },
+      "unterfrage": {
+        "de": "Lassen sich bei wiederholten Versuchen vergleichbare Reaktionen beobachten?",
+        "en": "Can comparable responses be observed in repeated experiments?",
+        "nl": "Zijn bij herhaalde proeven vergelijkbare reacties waar te nemen?",
+        "fr": "Observe-t-on des réactions comparables lors d’essais répétés ?",
+        "es": "¿Pueden observarse reacciones comparables en experimentos repetidos?"
+      }
+    },
+    {
+      "kennung": "F6",
+      "anker": "f6",
+      "kurz": {
+        "de": "Rolle der Vorgeschichte",
+        "en": "Role of previous history",
+        "nl": "Rol van de voorgeschiedenis",
+        "fr": "Rôle des antécédents",
+        "es": "Papel de los antecedentes"
+      },
+      "frage": {
+        "de": "Spielt die Vorgeschichte eine Rolle?",
+        "en": "Does previous history play a role?",
+        "nl": "Speelt de voorgeschiedenis een rol?",
+        "fr": "Les antécédents jouent-ils un rôle ?",
+        "es": "¿Influyen los antecedentes?"
+      },
+      "unterfrage": {
+        "de": "Hängt die Reaktion eines Pilzgeflechts davon ab, in welchem Zustand es sich befindet und welchen Einflüssen es zuvor ausgesetzt war?",
+        "en": "Does the response of a fungal network depend on its current state and on the influences it was previously exposed to?",
+        "nl": "Hangt de reactie van een schimmelnetwerk af van de toestand waarin het zich bevindt en van de invloeden waaraan het eerder blootstond?",
+        "fr": "La réaction d’un réseau fongique dépend-elle de l’état dans lequel il se trouve et des influences auxquelles il a été exposé auparavant ?",
+        "es": "¿Depende la reacción de una red fúngica del estado en que se encuentra y de las influencias a las que estuvo expuesta antes?"
+      }
+    },
+    {
+      "kennung": "F7",
+      "anker": "f7",
+      "kurz": {
+        "de": "Wechselseitige Interaktion",
+        "en": "Reciprocal interaction",
+        "nl": "Wederzijdse interactie",
+        "fr": "Interaction réciproque",
+        "es": "Interacción recíproca"
+      },
+      "weiterfuehrend": true,
+      "frage": {
+        "de": "Was geschieht bei einer wechselseitigen Interaktion?",
+        "en": "What happens during a reciprocal interaction?",
+        "nl": "Wat gebeurt er bij een wederzijdse interactie?",
+        "fr": "Que se passe-t-il lors d’une interaction réciproque ?",
+        "es": "¿Qué ocurre en una interacción recíproca?"
+      },
+      "unterfrage": {
+        "de": "Wie verändern sich die Reaktionen, wenn ein technisches System seine Reize an die zuvor gemessene elektrische Aktivität anpasst?",
+        "en": "How do the responses change when a technical system adapts its stimuli to the previously measured electrical activity?",
+        "nl": "Hoe veranderen de reacties wanneer een technisch systeem zijn prikkels aanpast aan de eerder gemeten elektrische activiteit?",
+        "fr": "Comment les réactions évoluent-elles lorsqu’un système technique adapte ses stimuli à l’activité électrique mesurée auparavant ?",
+        "es": "¿Cómo cambian las reacciones cuando un sistema técnico adapta sus estímulos a la actividad eléctrica medida previamente?"
+      },
+      "hinweis": {
+        "de": "Eine weiterführende Forschungsfrage, die auf den Ergebnissen der übrigen aufbaut.",
+        "en": "A further research question that builds on the results of the others.",
+        "nl": "Een vervolgvraag die voortbouwt op de resultaten van de andere vragen.",
+        "fr": "Une question de recherche complémentaire, qui s’appuie sur les résultats des autres.",
+        "es": "Una pregunta de investigación complementaria, que se basa en los resultados de las demás."
+      }
+    }
+  ]
+}

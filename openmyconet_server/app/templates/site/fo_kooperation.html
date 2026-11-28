@@ -1,0 +1,80 @@
+{#- Kooperationsanfrage (/foerderer/kooperation): Formular -> Vorschau -> eingereicht; Hyphist-Rolle erst nach
+    Freigabe im Admin. Einverständnis zur Nennung seit 27.11.2026. Zustand aus der Route: preview / eingereicht. -#}
+{% extends 'site/kombi_base.html' %}
+{% from 'site/_fo_rahmen.html' import fehlerliste, versteckt, css %}
+{%- set T = seitentexte('formulare') -%}
+{%- set zustand = 'eingereicht' if eingereicht else ('vorschau' if preview else 'formular') -%}
+{% block title %}{{ T('titel_kooperation') }} – OpenMycoNet{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block extra_css %}{{ css() }}{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf fo-kopf">
+    <p class="marke"><a href="/mitmachen#hyphist">{{ T('marke_hyphist') }}</a></p>
+    {% if zustand == 'eingereicht' %}
+    <h1 id="titel">{{ T('eingegangen_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('koop_eingegangen_lead') }}</p></div>
+    {% elif zustand == 'vorschau' %}
+    <h1 id="titel">{{ T('koop_vorschau_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('koop_vorschau_lead') }}</p></div>
+    {% else %}
+    <h1 id="titel">{{ T('titel_kooperation') }}</h1>
+    <div class="u-lead"><p>{{ T('koop_formular_lead') }}</p></div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="fo-rahmen">
+  {% if zustand == 'eingereicht' %}
+  <div class="fo-text">
+    <p>{{ T('koop_danach_1') }}</p>
+    <p>{{ T('koop_danach_2') }}</p>
+    <p class="wh-verweise"><a href="/mitmachen#hyphist">{{ T('zurueck_mitmachen') }}</a></p>
+  </div>
+
+  {% elif zustand == 'vorschau' %}
+  <dl class="fo-angaben fo-angaben-breit">
+    <div><dt>{{ T('koop_feld_firma') }}</dt><dd>{{ data.firma }}</dd></div>
+    <div><dt>{{ T('feld_ansprechpartner') }}</dt><dd>{{ data.ansprechpartner }}</dd></div>
+    <div><dt>{{ T('koop_feld_kategorie') }}</dt><dd>{{ data.kategorie }}</dd></div>
+    <div><dt>{{ T('koop_feld_beschreibung') }}</dt><dd>{{ data.beschreibung }}</dd></div>
+    {% if data.gegenleistung_erwartet %}<div><dt>{{ T('koop_kurz_wunsch') }}</dt><dd>{{ data.gegenleistung_erwartet }}</dd></div>{% endif %}
+    {% if data.website %}<div><dt>{{ T('feld_website') }}</dt><dd>{{ data.website }}</dd></div>{% endif %}
+    <div><dt>{{ T('kurz_email') }}</dt><dd>{{ data.email }}</dd></div>
+    <div><dt>{{ T('koop_kurz_nennen') }}</dt><dd>{{ T('koop_nennen_ja') if data.oeffentlich_nennen else T('koop_nennen_nein') }}</dd></div>
+  </dl>
+  <form class="fo-aktion" method="post" action="/foerderer/kooperation">
+    <input type="hidden" name="action" value="submit">
+    {{ versteckt(data, ['firma', 'ansprechpartner', 'beschreibung', 'gegenleistung_erwartet', 'website', 'kategorie', 'email']) }}
+    <input type="hidden" name="logo_datei" value="{{ data.logo or '' }}">
+    {% if data.oeffentlich_nennen %}<input type="hidden" name="oeffentlich_nennen" value="1">{% endif %}
+    <button type="submit" class="mm-knopf">{{ T('anfrage_senden') }}</button>
+    <a class="fo-zurueck" href="/foerderer/kooperation">{{ T('angaben_bearbeiten') }}</a>
+  </form>
+
+  {% else %}
+  {{ fehlerliste(fehler) }}
+  <form class="mm-formular fo-formular" method="post" action="/foerderer/kooperation" enctype="multipart/form-data">
+    <input type="hidden" name="action" value="preview">
+    <input type="text" name="website_url" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="mm-feld"><span>{{ T('koop_feld_firma') }}</span><input type="text" name="firma" required maxlength="120" value="{{ data.firma or '' }}"></label>
+    <label class="mm-feld"><span>{{ T('feld_ansprechpartner') }}</span><input type="text" name="ansprechpartner" required autocomplete="name" value="{{ data.ansprechpartner or '' }}"></label>
+    <label class="mm-feld"><span>{{ T('koop_feld_kategorie') }}</span><select name="kategorie" required>
+      <option value="">{{ T('bitte_waehlen') }}</option>
+      {% for k in kategorien %}<option{% if data.kategorie == k %} selected{% endif %}>{{ k }}</option>{% endfor %}
+    </select></label>
+    <label class="mm-feld"><span>{{ T('koop_feld_beschreibung') }} <i>({{ T('koop_feld_beschreibung_hinweis') }})</i></span><textarea name="beschreibung" rows="5" minlength="20" required>{{ data.beschreibung or '' }}</textarea></label>
+    <label class="mm-feld"><span>{{ T('koop_feld_wunsch') }} <i>({{ T('freiwillig') }})</i></span><textarea name="gegenleistung_erwartet" rows="3">{{ data.gegenleistung_erwartet or '' }}</textarea></label>
+    <label class="mm-feld"><span>{{ T('feld_website') }} <i>({{ T('freiwillig') }})</i></span><input type="url" name="website" placeholder="https://" autocomplete="url" value="{{ data.website or '' }}"></label>
+    <label class="mm-feld"><span>{{ T('feld_logo') }} <i>({{ T('feld_logo_hinweis_frei') }})</i></span><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"></label>
+    <label class="mm-feld"><span>{{ T('feld_email') }}</span><input type="email" name="email" required autocomplete="email" value="{{ data.email or '' }}"></label>
+    <label class="mm-haken"><input type="checkbox" name="oeffentlich_nennen" value="1"{% if data.oeffentlich_nennen %} checked{% endif %}><span>{{ T('koop_nennen') }}</span></label>
+    <p class="fo-hinweis">{{ T('datenschutz_hinweis')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</p>
+    <button type="submit" class="mm-knopf">{{ T('angaben_pruefen') }}</button>
+  </form>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

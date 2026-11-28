@@ -205,6 +205,11 @@ def _zu_gross(_e):
 # '/' + die Hauptseiten-Routen liegen in site_live.py.
 
 def neuen_nutzer_registrieren():
+    # GET: Anmeldung steht seit der Website-Neuordnung (Etappe 4, 28.11.2026) auf /mitmachen#mycelist.
+    # POST bleibt bis zur Entscheidung (Weiterleitungstabelle, Frage 3) unveraendert.
+    if request.method == 'GET':
+        from flask import redirect, url_for
+        return redirect(url_for('site_live.mitmachen', **request.args) + '#mycelist', code=301)
     nachricht = None
     fehler = None
     if request.method == 'POST':
@@ -385,12 +390,21 @@ def api_content_bulk():
     return {block.schluessel: block.inhalt for block in bloecke}
 
 
+def _zentrale_ablagen_bereitstellen():
+    """Forschungsfragen + Projektstand in allen Vorlagen: ``forschungsfragen(sprache)``, ``projektstand(sprache)``."""
+    from omn.forschungsfragen import forschungsfragen
+    from omn.projektstand import projektstand
+    from omn.seitentexte import seitentexte
+    return {"forschungsfragen": forschungsfragen, "projektstand": projektstand, "seitentexte": seitentexte}
+
+
 def register(app):
     """Bindet alle oeffentlichen Routen/Hooks/Jinja-Globals an die App.
     Wird von create_app als LETZTER Schritt gerufen -- damit _sicherheits_header
     (after_request) vor init_errors' Handler laeuft (Flask: reverse Reihenfolge)."""
     app.before_request(_csp_nonce_erzeugen)
     app.context_processor(_csp_nonce_bereitstellen)
+    app.context_processor(_zentrale_ablagen_bereitstellen)
     app.after_request(_sicherheits_header)
     app.register_error_handler(413, _zu_gross)
 
@@ -426,6 +440,10 @@ def register(app):
                   if app.config.get('OMN_ENV') == 'staging'
                   else 'https://www.openmyconet.de/')
     app.jinja_env.globals['live'] = lambda path: _live_host + path
+    from omn.seitentexte import mitq, platz, verlinke
+    app.jinja_env.filters['mitq'] = mitq
+    app.jinja_env.filters['platz'] = platz
+    app.jinja_env.filters['verlinke'] = verlinke
     app.jinja_env.globals['umgebung'] = lambda: app.config.get('OMN_ENV', 'prod')
     # translations.json liegt lokal in app/static/ -- bewusst NICHT ueber asset()
     # (die alte translations.js dort hat ein anderes Format).

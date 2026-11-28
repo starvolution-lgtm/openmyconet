@@ -1,0 +1,169 @@
+{
+ "_hinweis": "Zentrale Ablage des Projektstands (sechs Bereiche). Maßgeblich ist die Seite „Wo wir stehen“ (Textfassung 26.11.2026, Deutsch maßgeblich); die Startseite liest dieselben Einträge. Bei jedem wesentlichen Schritt hier ändern und 'stand' nachziehen. Zustand: da = erreicht/läuft, arbeit = in Vorbereitung, geplant = noch nicht begonnen. Abgleich mit Robbys Startseitenfassung 26.11.2026 (Konzepte, Infrastruktur, Messtechnik, Untersuchungen).",
+ "seite": "/wo-wir-stehen",
+ "stand": {
+  "de": "November 2026",
+  "en": "November 2026",
+  "nl": "november 2026",
+  "fr": "novembre 2026",
+  "es": "noviembre de 2026"
+ },
+ "bereiche": [
+  {
+   "id": "konzepte",
+   "anker": "konzepte",
+   "zustand": "da",
+   "titel": {
+    "de": "Konzepte",
+    "en": "Concepts",
+    "nl": "Concepten",
+    "fr": "Concepts",
+    "es": "Conceptos"
+   },
+   "status": {
+    "de": "ausgearbeitet",
+    "en": "worked out",
+    "nl": "uitgewerkt",
+    "fr": "élaborés",
+    "es": "elaborados"
+   },
+   "kurz": {
+    "de": "Unsere Forschungsfragen, methodischen Grundsätze und das Datenformat zwischen Messknoten und Datenplattform liegen vor.",
+    "en": "Our research questions, methodological principles and the data format between measurement nodes and the data platform are in place.",
+    "nl": "Onze onderzoeksvragen, methodologische uitgangspunten en het dataformaat tussen meetknooppunten en dataplatform liggen vast.",
+    "fr": "Nos questions de recherche, nos principes méthodologiques et le format de données entre les nœuds de mesure et la plateforme de données sont établis.",
+    "es": "Nuestras preguntas de investigación, nuestros principios metodológicos y el formato de datos entre los nodos de medición y la plataforma de datos están definidos."
+   }
+  },
+  {
+   "id": "infrastruktur",
+   "anker": "infrastruktur",
+   "zustand": "da",
+   "titel": {
+    "de": "Infrastruktur",
+    "en": "Infrastructure",
+    "nl": "Infrastructuur",
+    "fr": "Infrastructure",
+    "es": "Infraestructura"
+   },
+   "status": {
+    "de": "in Betrieb, bisher mit simulierten Daten",
+    "en": "running, so far with simulated data",
+    "nl": "in gebruik, tot nu toe met gesimuleerde data",
+    "fr": "en service, pour l’instant avec des données simulées",
+    "es": "en funcionamiento, por ahora con datos simulados"
+   },
+   "kurz": {
+    "de": "Die Datenplattform nimmt Messreihen entgegen, prüft und speichert sie. Im Datenlabor lässt sich nachvollziehen, wie simulierte Messdaten verarbeitet, aufbereitet und dargestellt werden.",
+    "en": "The data platform receives, checks and stores measurement series. In the data lab you can follow how simulated measurement data are processed, prepared and displayed.",
+    "nl": "Het dataplatform ontvangt, controleert en bewaart meetreeksen. In het datalab is te volgen hoe gesimuleerde meetdata worden verwerkt, voorbereid en weergegeven.",
+    "fr": "La plateforme de données reçoit, vérifie et enregistre des séries de mesures. Le laboratoire de données permet de suivre comment des données de mesure simulées sont traitées, préparées et affichées.",
+    "es": "La plataforma de datos recibe, comprueba y almacena series de medición. En el laboratorio de datos se puede seguir cómo se procesan, preparan y muestran datos de medición simulados."
+   }
+  },
+  {
+   "id": "auswertung",
+   "anker": "auswertung",
+   "zustand": "da",
+   "titel": {
+    "de": "Auswertung",
+    "en": "Analysis",
+    "nl": "Analyse",
+    "fr": "Analyse",
+    "es": "Análisis"
+   },
+   "status": {
+    "de": "laufend",
+    "en": "ongoing",
+    "nl": "lopend",
+    "fr": "en cours",
+    "es": "en curso"
+   },
+   "kurz": {
+    "de": "Wir prüfen Auswerteverfahren an simulierten Daten und an veröffentlichten Messdaten einer anderen Forschungsgruppe.",
+    "en": "We are testing analysis methods on simulated data and on published measurement data from another research group.",
+    "nl": "We toetsen analysemethoden aan gesimuleerde data en aan gepubliceerde meetdata van een andere onderzoeksgroep.",
+    "fr": "Nous testons des méthodes d’analyse sur des données simulées et sur des données de mesure publiées par un autre groupe de recherche.",
+    "es": "Ponemos a prueba métodos de análisis con datos simulados y con datos de medición publicados por otro grupo de investigación."
+   }
+  },
+  {
+   "id": "messtechnik",
+   "anker": "messtechnik",
+   "zustand": "arbeit",
+   "titel": {
+    "de": "Messtechnik",
+    "en": "Measurement hardware",
+    "nl": "Meettechniek",
+    "fr": "Matériel de mesure",
+    "es": "Equipos de medición"
+   },
+   "status": {
+    "de": "in Vorbereitung",
+    "en": "in preparation",
+    "nl": "in voorbereiding",
+    "fr": "en préparation",
+    "es": "en preparación"
+   },
+   "kurz": {
+    "de": "Die Platinen für Messknoten und Funkzentrale sind entworfen. Die aktuelle Fassung wird noch korrigiert und ist noch nicht zur Fertigung freigegeben. Auch die Herstellung der Bodensonden muss noch geklärt werden.",
+    "en": "The circuit boards for the measurement nodes and the radio hub have been designed. The current version is still being corrected and has not yet been released for production. How the soil probes will be manufactured also still needs to be settled.",
+    "nl": "De printplaten voor meetknooppunten en radiocentrale zijn ontworpen. De huidige versie wordt nog gecorrigeerd en is nog niet vrijgegeven voor productie. Ook de productie van de bodemsondes moet nog worden geregeld.",
+    "fr": "Les circuits imprimés des nœuds de mesure et de la centrale radio sont conçus. La version actuelle est encore en cours de correction et n’est pas encore validée pour la fabrication. La fabrication des sondes de sol reste elle aussi à régler.",
+    "es": "Las placas de circuito de los nodos de medición y de la central de radio están diseñadas. La versión actual aún se está corrigiendo y todavía no está aprobada para su fabricación. También queda por resolver la fabricación de las sondas de suelo."
+   }
+  },
+  {
+   "id": "untersuchungen",
+   "anker": "ausblick",
+   "zustand": "geplant",
+   "titel": {
+    "de": "Untersuchungen",
+    "en": "Studies",
+    "nl": "Onderzoeken",
+    "fr": "Études",
+    "es": "Estudios"
+   },
+   "status": {
+    "de": "geplant",
+    "en": "planned",
+    "nl": "gepland",
+    "fr": "prévues",
+    "es": "previstos"
+   },
+   "kurz": {
+    "de": "Messungen unter kontrollierten Bedingungen und im Freiland, sobald geeignete, einsatzbereite Prototypen zur Verfügung stehen.",
+    "en": "Measurements under controlled conditions and in the field, as soon as suitable, ready-to-use prototypes are available.",
+    "nl": "Metingen onder gecontroleerde omstandigheden en in het veld, zodra geschikte, gebruiksklare prototypes beschikbaar zijn.",
+    "fr": "Des mesures en conditions contrôlées et sur le terrain, dès que des prototypes adaptés et prêts à l’emploi seront disponibles.",
+    "es": "Mediciones en condiciones controladas y en campo, en cuanto haya prototipos adecuados y listos para usar."
+   }
+  },
+  {
+   "id": "erkenntnisse",
+   "anker": "",
+   "zustand": "geplant",
+   "titel": {
+    "de": "Eigene biologische Erkenntnisse",
+    "en": "Our own biological findings",
+    "nl": "Eigen biologische inzichten",
+    "fr": "Nos propres résultats biologiques",
+    "es": "Resultados biológicos propios"
+   },
+   "status": {
+    "de": "noch keine",
+    "en": "none yet",
+    "nl": "nog geen",
+    "fr": "aucun pour l’instant",
+    "es": "todavía ninguno"
+   },
+   "kurz": {
+    "de": "Eigene biologische Erkenntnisse aus Feldmessungen stehen noch aus.",
+    "en": "We do not yet have any biological findings of our own from field measurements.",
+    "nl": "Eigen biologische inzichten uit veldmetingen hebben we nog niet.",
+    "fr": "Nous n’avons pas encore de résultats biologiques propres issus de mesures sur le terrain.",
+    "es": "Aún no contamos con resultados biológicos propios procedentes de mediciones de campo."
+   }
+  }
+ ]
+}

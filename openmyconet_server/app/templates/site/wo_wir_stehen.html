@@ -1,0 +1,307 @@
+{#- wo_wir_stehen.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/wo_wir_stehen.json. -#}
+{#- Unterseite „Wo wir stehen“ – Gestaltungsentwurf 1 (26.11.2026). Text: Textentwurf 1 nach Robbys Durchsicht vom
+    26.11.2026 (Signaturen, gerätenahe Software, Platinen/Sondenkörper getrennt, Reize qualitativ, Messstandorte,
+    Grundlinie vor Reizversuchen, Datensatz als eigene Quelle). Belegtabelle: Wo_wir_stehen_Textentwurf_1.html.
+    Gestaltung nüchtern: kein Bildstreifen, keine Stufenleiter. Die sechs Bereiche kommen aus der zentralen Ablage
+    omn/daten/projektstand.json (dieselbe wie auf der Startseite). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('wo_wir_stehen') -%}
+{%- set lang = current_lang() -%}
+{%- macro q(n) -%}<sup class="q"><a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a></sup>{%- endmacro -%}
+{%- set ps = projektstand(lang) -%}
+{% block title %}Wo wir stehen – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, ohne Bild: bewusst nüchtern) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('einstieg') }}</p>
+      <p class="u-einladung">{{ T('kernsatz') }}</p>
+      <p class="ws-stand-zeile">{{ T('stand_zeile')|replace('{datum}', projektstand(lang).stand) }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_02')|safe }}</li>
+        <li>{{ T('v_03')|safe }}</li>
+        <li>{{ T('v_04')|safe }}</li>
+        <li>{{ T('v_05')|safe }}</li>
+        <li>{{ T('v_06')|safe }}</li>
+        <li>{{ T('v_07')|safe }}</li>
+        <li>{{ T('v_08')|safe }}</li>
+        <li>{{ T('v_09')|safe }}</li>
+        <li>{{ T('v_10')|safe }}</li>
+      </ol>
+      <p class="ww-inhalt-quellen">{{ T('v_11')|safe }}</p>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- Sechs Bereiche (zentrale Ablage) -->
+  <section class="kapitel u-kapitel" id="ueberblick">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('ueb_marke') }}</p>
+      <h2>{{ T('ueb_titel') }}</h2>
+      <p class="initial">{{ T('ueb_text') }}</p>
+    </div>
+    <ul class="ws-bereiche">
+      {% for b in ps.bereiche %}
+      <li class="ws-bereich ws-{{ b.zustand }}">
+        <p class="ws-status"><span class="ws-punkt" aria-hidden="true"></span>{{ b.status }}</p>
+        <h3>{% if b.link %}<a href="#{{ b.link.split('#')[1] }}">{{ b.titel }}</a>{% else %}{{ b.titel }}{% endif %}</h3>
+        <p>{{ b.kurz }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="wh-verweise ws-unter-bereichen">{{ T('v_12')|safe }}</p>
+  </section>
+
+  <!-- Konzepte -->
+  <section class="kapitel u-kapitel" id="konzepte">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('kon_marke') }}</p>
+      <h2>{{ T('kon_titel') }}</h2>
+      <p>{{ T('v_13')|safe }}</p>
+      <p>{{ T('kon_text2') }}</p>
+      <p class="ww-merksatz ws-merksatz-text">{{ T('kon_signatur') }}</p>
+      <p>{{ T('kon_reize') }}</p>
+    </div>
+  </section>
+
+  <!-- Infrastruktur -->
+  <section class="kapitel u-kapitel" id="infrastruktur">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('inf_marke') }}</p>
+      <h2>{{ T('inf_titel') }}</h2>
+      <aside class="wf-stand ws-simulation"><p class="wf-stand-marke">{{ T('inf_hinweis_marke') }}</p><p>{{ T('inf_hinweis') }}</p></aside>
+    </div>
+    <div class="ws-betrieb">
+      <div>
+        <h3>{{ T('plattform_titel') }}</h3>
+        <p>{{ T('plattform_text') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('labor_titel') }}</h3>
+        <p>{{ T('v_14')|safe }}</p>
+      </div>
+      <div>
+        <h3>{{ T('knoten_titel') }}</h3>
+        <p>{{ T('knoten_text1') }}</p>
+        <p>{{ T('knoten_text2') }}</p>
+      </div>
+      <div>
+        <h3>{{ T('austausch_titel') }}</h3>
+        <p>{{ T('austausch_text') }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auswertung -->
+  <section class="kapitel u-kapitel" id="auswertung">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('ausw_marke') }}</p>
+      <h2>{{ T('ausw_titel') }}</h2>
+      <p>{{ T('ausw_text1') }}</p>
+      <p>{{ T('ausw_text2') }}</p>
+    </div>
+    <div class="ws-pruefungen">
+      <div class="ws-pruefung">
+        <p class="ws-pruef-art">{{ T('p1_art') }}</p>
+        <h3>{{ T('p1_frage') }}</h3>
+        <dl>
+          <dt>{{ T('label_rahmen') }}</dt>
+          <dd>{{ T('p1_rahmen') }}</dd>
+          <dt>{{ T('label_ergebnis') }}</dt>
+          <dd>{{ T('p1_ergebnis') }}</dd>
+          <dt>{{ T('label_grenze') }}</dt>
+          <dd>{{ T('p1_grenze') }}</dd>
+        </dl>
+      </div>
+      <div class="ws-pruefung">
+        <p class="ws-pruef-art">{{ T('p2_art') }}</p>
+        <h3>{{ T('p2_frage') }}</h3>
+        <dl>
+          <dt>{{ T('label_rahmen') }}</dt>
+          <dd>{{ T('p2_rahmen') }}</dd>
+          <dt>{{ T('label_ergebnis') }}</dt>
+          <dd>{{ T('p2_ergebnis') }}</dd>
+          <dt>{{ T('label_grenze') }}</dt>
+          <dd>{{ T('p2_grenze') }}</dd>
+        </dl>
+      </div>
+      <div class="ws-pruefung">
+        <p class="ws-pruef-art">{{ T('p3_art') }}</p>
+        <h3>{{ T('p3_frage') }}</h3>
+        <dl>
+          <dt>{{ T('label_auftrag') }}</dt>
+          <dd>{{ T('p3_auftrag')|mitq(q(1) ~ ('<sup class="q">,</sup>'|safe) ~ q(2)) }}</dd>
+          <dt>{{ T('label_ergebnis') }}</dt>
+          <dd>{{ T('p3_ergebnis') }}</dd>
+          <dt>{{ T('label_grenze') }}</dt>
+          <dd>{{ T('p3_grenze') }}</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="ww-merksatz">{{ T('ausw_merksatz') }}</p>
+  </section>
+
+  <!-- Messtechnik -->
+  <section class="kapitel u-kapitel" id="messtechnik">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('mt_marke') }}</p>
+      <h2>{{ T('mt_titel') }}</h2>
+    </div>
+    <div class="wf-zwei-orte">
+      <div>
+        <p class="ww-debatte-marke">{{ T('platinen_titel') }}</p>
+        <p>{{ T('platinen_text') }}</p>
+      </div>
+      <div>
+        <p class="ww-debatte-marke">{{ T('sonde_titel') }}</p>
+        <p>{{ T('sonde_text') }}</p>
+      </div>
+    </div>
+    <div class="u-text ww-mitte">
+      <p>{{ T('mt_empfang') }}</p>
+    </div>
+  </section>
+
+  <!-- Offen -->
+  <section class="kapitel u-kapitel" id="offen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('off_marke') }}</p>
+      <h2>{{ T('off_titel') }}</h2>
+      <p>{{ T('off_text') }}</p>
+    </div>
+    <dl class="ws-offen">
+      <div class="ws-engpass">
+        <dt>{{ T('o1_titel') }}</dt>
+        <dd>{{ T('o1_text') }}</dd>
+      </div>
+      <div>
+        <dt>{{ T('o2_titel') }}</dt>
+        <dd>{{ T('o2_text') }}</dd>
+      </div>
+      <div>
+        <dt>{{ T('o3_titel') }}</dt>
+        <dd>{{ T('o3_text') }}</dd>
+      </div>
+      <div>
+        <dt>{{ T('o4_titel') }}</dt>
+        <dd>{{ T('o4_text') }}</dd>
+      </div>
+      <div>
+        <dt>{{ T('o5_titel') }}</dt>
+        <dd>{{ T('o5_text') }}</dd>
+      </div>
+      <div>
+        <dt>{{ T('o6_titel') }}</dt>
+        <dd>{{ T('o6_text') }}</dd>
+      </div>
+      <div>
+        <dt>{{ T('o7_titel') }}</dt>
+        <dd>{{ T('o7_text') }}</dd>
+      </div>
+      <div>
+        <dt>{{ T('ausw_marke') }}</dt>
+        <dd>{{ T('o8_text') }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Ausblick -->
+  <section class="kapitel u-kapitel" id="ausblick">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('ab_marke') }}</p>
+      <h2>{{ T('ab_titel') }}</h2>
+      <p>{{ T('ab_text') }}</p>
+    </div>
+    <div class="wf-folgen ws-naechste">
+      <div>
+        <p class="ww-debatte-marke">{{ T('ab_proto_titel') }}</p>
+        <ul>
+          <li>{{ T('ab_proto_1') }}</li>
+          <li>{{ T('ab_proto_2') }}</li>
+          <li>{{ T('ab_proto_3') }}</li>
+          <li>{{ T('ab_proto_4') }}</li>
+        </ul>
+      </div>
+      <div class="ws-unabhaengig">
+        <p class="ww-debatte-marke">{{ T('ab_unab_titel') }}</p>
+        <ul>
+          <li>{{ T('ab_unab_1') }}</li>
+          <li>{{ T('ab_unab_2') }}</li>
+          <li>{{ T('ab_unab_3') }}</li>
+          <li>{{ T('ab_unab_4') }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beteiligung -->
+  <section class="kapitel u-kapitel" id="messstandorte">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bet_marke') }}</p>
+      <h2>{{ T('bet_titel') }}</h2>
+      <p>{{ T('bet_text') }}</p>
+      <p class="wh-verweise">{{ T('v_16')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- Verlauf -->
+  <section class="kapitel u-kapitel" id="verlauf">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('ver_marke') }}</p>
+      <h2>{{ T('ver_titel') }}</h2>
+      <ol class="ws-verlauf">
+        <li><p class="ws-monat">{{ T('monat_2026_11') }}</p><p>{{ T('ver_2026_11') }}</p></li>
+        <li><p class="ws-monat">{{ T('monat_2026_10') }}</p><p>{{ T('ver_2026_10') }}</p></li>
+        <li><p class="ws-monat">{{ T('monat_2026_09') }}</p><p>{{ T('ver_2026_09') }}</p></li>
+      </ol>
+    </div>
+  </section>
+
+</article>
+</div>
+
+<!-- ===================== Weiter (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <a class="u-weiter-link" href="/mitmachen">
+      <span class="u-weiter-titel">{{ T('mitmachen') }}</span>
+      <span class="u-weiter-text">{{ T('weiter_frage') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_18')|safe }}</p>
+  </section>
+</div>
+
+<!-- ===================== Quellen (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel nach-dunkel zone-anhang">
+  <section class="kapitel u-quellen ww-anhang" id="quellen" aria-labelledby="quellen-titel">
+    <p class="marke">{{ T('v_19') }}</p>
+    <h2 id="quellen-titel">{{ T('v_20') }}</h2>
+    <p class="leise">{{ T('v_21')|replace('{datum}', projektstand(lang).stand)|safe }}</p>
+    <ol class="quellenliste ww-quellenliste">
+      {% for e in quellen %}
+      <li id="q{{ loop.index }}">{% if e.autoren and e.jahr %}{{ e.autoren }} ({{ e.jahr }}): {% endif %}{{ e.titel }}.{% if e.quelle %} <i>{{ e.quelle }}</i>.{% endif %}{% if e.art %} <span class="ww-art">{{ e.art }}</span>{% endif %} {% if e.doi %}<a href="https://doi.org/{{ e.doi }}">doi.org/{{ e.doi }}</a>{% else %}<a href="{{ e.url }}">{{ e.url | replace('https://', '') }}</a>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    <p class="leise">{{ T('quellen_alle') }} <a href="/quellen">{{ seitentexte('rahmen')('quellen') }}</a>.</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,201 @@
+/* BioComm-Bereich (Übersicht, Hardware) – Gestaltungsentwurf 1 (27.11.2026). Ergänzt startseite_neu.css, unterseite.css,
+   was_wir_wissen.css, was_wir_herausfinden.css, wie_wir_forschen.css, wo_wir_stehen.css und mitmachen.css.
+   Werkzeug, nicht Ziel: sachlich, technische Zeichnungen als HTML (übersetzbar), keine KI-Bilder. */
+
+.bc-f{font:600 .82em/1 'JetBrains Mono',monospace;color:var(--akzent);text-decoration:none;border-bottom:1px dotted currentColor}
+.bc-ziel{margin-top:1.4rem}
+.bc-offen{font-style:italic;color:var(--leise)}
+.bc-ort{margin:0 0 .25rem!important;font:500 .66rem/1.3 'JetBrains Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase;color:var(--leise)}
+
+/* ---------- Systemschaubild (Übersicht) ---------- */
+.bc-system{max-width:1140px;margin:1.6rem auto 1.4rem}
+.bc-stationen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.25fr .55fr 1fr .5fr 1.1fr .3fr 1.15fr;align-items:stretch}
+.bc-stationen>li{position:relative}
+.bc-feld,.bc-server,.bc-zwei>div{padding:.8rem .9rem .7rem;background:rgba(255,255,255,.6);border-top:2px solid #2b6a45}
+.bc-server{border-top-color:var(--akzent)}
+.bc-zwei{display:grid;gap:.6rem}
+.bc-zwei .bc-analyse{background:transparent;border:1.5px dashed var(--akzent);border-top-width:2px}
+.bc-stationen h3{margin:0 0 .3rem!important;font:italic 400 1.1rem/1.25 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.bc-stationen p:not(.bc-ort){margin:0;font-size:.86rem;line-height:1.5}
+.bc-pfeil{display:flex;align-items:center;justify-content:center}
+.bc-pfeil::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:1.5px;background:var(--akzent)}
+.bc-pfeil::after{content:"";position:absolute;right:6%;top:calc(50% - 5px);border:5px solid transparent;border-left:8px solid var(--akzent);border-right:0}
+.bc-pfeil span{position:relative;top:-1.4rem;padding:0 .3rem;font:500 .64rem/1.3 'JetBrains Mono',monospace;color:var(--akzent);text-align:center;background:var(--papier,#f5f0e4)}
+/* Gabelung: zwei getrennte Verbindungen Datenplattform → Datenlabor bzw. → Auswertung (Robby 27.11.) */
+.bc-stationen{grid-template-columns:1.25fr .55fr 1fr .5fr 1.1fr .45fr 1.15fr}
+.bc-gabel{position:relative}
+.bc-gabel::before{content:"";position:absolute;left:0;width:22%;top:50%;border-top:1.5px solid var(--akzent)}
+.bc-gabel::after{content:"";position:absolute;left:22%;top:25%;bottom:25%;border-left:1.5px solid var(--akzent)}
+.bc-ast{position:absolute;left:22%;right:8%;border-top:1.5px solid var(--akzent)}
+.bc-ast::after{content:"";position:absolute;right:-2px;top:-6px;border:5px solid transparent;border-left:8px solid var(--akzent);border-right:0}
+.bc-ast-oben{top:25%}
+.bc-ast-unten{top:75%}
+.bc-gabel-text{display:none}
+.bc-rohdaten{max-width:600px;margin:.9rem 0 0;padding-left:.8rem;border-left:2px dashed #2b6a45;font-size:.9rem;line-height:1.5;color:var(--leise)}
+.bc-teile{margin-top:1.4rem}
+.bc-teile .bc-breit{grid-column:1 / -1}
+.bc-orte dd p{margin:0 0 .5rem;font-size:1rem;line-height:1.62}
+.bc-stand{grid-template-columns:repeat(2,1fr);max-width:1000px}
+.bh-stand{grid-template-columns:1fr;max-width:var(--spalte)}
+.bc-wege{margin-top:1rem}
+.bc-wege a{padding-top:.9rem}
+.bc-schluss{margin-top:2rem}
+
+/* ---------- Stufen (Hardware) ---------- */
+.bh-stufen{list-style:none;max-width:1000px;margin:1rem auto .6rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.6rem}
+.bh-stufen li{padding:.8rem 0 .4rem;border-top:2px dashed var(--linie);color:var(--leise)}
+.bh-stufen li.bh-aktiv{border-top:2px solid #2b6a45;color:var(--text)}
+.bh-stufe{margin:0 0 .3rem!important;font:600 .72rem/1.3 'JetBrains Mono',monospace!important;letter-spacing:.07em;text-transform:uppercase}
+.bh-aktiv .bh-stufe{color:#2b6a45}
+.bh-stufen p:not(.bh-stufe){margin:0;font-size:.95rem;line-height:1.55}
+.bh-heute{font-style:italic}
+
+/* ---------- Blockschaltbild (Hardware) ---------- */
+.bh-block{max-width:1100px;margin:1.4rem auto 1.2rem;display:grid;grid-template-columns:1.1fr .45fr 1.6fr .45fr .9fr;align-items:center}
+.bh-sonde,.bh-knoten,.bh-zentrale{padding:.8rem .9rem;background:rgba(255,255,255,.6);border-top:2px solid #2b6a45}
+.bh-knoten{border-top-color:var(--akzent)}
+.bh-block h3{margin:0 0 .4rem!important;font:italic 400 1.1rem/1.25 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.bh-sonde ul{margin:0;padding-left:1rem;font-size:.84rem;line-height:1.5}
+.bh-module{display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem}
+.bh-module p{margin:0;padding:.3rem .45rem;border:1px solid var(--linie);font:500 .72rem/1.3 'JetBrains Mono',monospace;text-align:center;background:#fffdf8}
+.bh-zentrale p:not(.bc-ort){margin:0;font-size:.86rem;line-height:1.5}
+.bh-kabel{position:relative;height:3rem}
+.bh-kabel::before{content:"";position:absolute;left:6%;right:6%;top:50%;border-top:2px dotted var(--akzent)}
+.bh-kabel span{position:absolute;left:0;right:0;top:calc(50% - 1.5rem);text-align:center;font:500 .64rem/1.3 'JetBrains Mono',monospace;color:var(--akzent)}
+.bh-block .bildnachweis,.bh-block figcaption{grid-column:1 / -1}
+
+/* ---------- Platinenansichten ---------- */
+.bh-platinen{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:1100px;margin:1.4rem auto .4rem}
+.bh-platinen figure,.bh-platine-klein{margin:0}
+.bh-platinen img,.bh-platine-klein img{display:block;width:100%;height:auto;border:1px solid var(--linie);background:#dfe2ea}
+.bh-platinen figcaption,.bh-platine-klein figcaption{margin-top:.35rem;font:500 .72rem/1.4 'JetBrains Mono',monospace;color:var(--leise)}
+.bh-entwurf{max-width:1100px;margin:.2rem auto 0;padding:.45rem .7rem;border:1px dashed var(--akzent);font:500 .74rem/1.4 'JetBrains Mono',monospace;color:var(--akzent);text-align:center}
+.bh-platine-klein{max-width:560px;margin:1.2rem auto 0}
+
+/* ---------- Merkmale, Tabelle ---------- */
+.bh-merkmale{max-width:var(--spalte);margin:.6rem auto 1rem}
+.bh-merkmale>div{display:grid;grid-template-columns:9.5rem 1fr;gap:0 1.2rem;padding:.7rem 0;border-top:1px solid var(--linie)}
+.bh-merkmale>div:last-child{border-bottom:1px solid var(--linie)}
+.bh-merkmale dt{font:600 .72rem/1.5 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#2b6a45;padding-top:.15rem}
+.bh-merkmale dd{margin:0;font-size:1rem;line-height:1.62}
+.bh-tabelle{max-width:var(--spalte);width:100%;margin:.6rem auto 1rem;border-collapse:collapse;font-size:.98rem}
+.bh-tabelle th{text-align:left;padding:.45rem .6rem;font:600 .68rem/1.3 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--leise);border-bottom:2px solid #2b6a45}
+.bh-tabelle td{padding:.55rem .6rem;border-bottom:1px solid var(--linie);vertical-align:top;line-height:1.5}
+.bh-tabelle td:first-child{font-style:italic;font-family:'Playfair Display',Georgia,serif;color:var(--stark);width:42%}
+.bh-sonde-kapitel .wf-grundsaetze{margin-top:1rem}
+.bh-herstellung{margin-top:1.4rem}
+
+/* ---------- Schmal ---------- */
+@media (max-width:980px){
+  .bc-stationen{grid-template-columns:1fr;gap:0}
+  .bc-gabel{height:3rem}
+  .bc-gabel::before{left:50%;width:0;top:0;height:35%;border-top:0;border-left:1.5px solid var(--akzent)}
+  .bc-gabel::after{left:25%;right:25%;top:35%;bottom:auto;border-left:0;border-top:1.5px solid var(--akzent)}
+  .bc-ast{top:35%!important;bottom:8%;right:auto;border-top:0;border-left:1.5px solid var(--akzent)}
+  .bc-ast-oben{left:25%}
+  .bc-ast-unten{left:75%}
+  .bc-ast::after{right:auto;left:-6px;top:auto;bottom:-6px;border:5px solid transparent;border-top:8px solid var(--akzent);border-bottom:0}
+  .bc-gabel-text{display:block;position:absolute;left:calc(50% + .5rem);top:0;font:500 .64rem/1.3 'JetBrains Mono',monospace;color:var(--akzent)}
+  .bc-zwei{grid-template-columns:1fr 1fr}
+  .bc-pfeil{height:2.6rem}
+  .bc-pfeil::before{left:50%;right:auto;top:10%;bottom:10%;width:1.5px;height:auto}
+  .bc-pfeil::after{left:calc(50% - 5px);right:auto;top:auto;bottom:6%;border:5px solid transparent;border-top:8px solid var(--akzent);border-bottom:0}
+  .bc-pfeil span{top:0;left:.8rem;background:transparent;text-align:left;position:absolute;left:calc(50% + .6rem)}
+  .bh-block{grid-template-columns:1fr}
+  .bh-kabel{height:2.4rem}
+  .bh-kabel::before{left:50%;right:auto;top:8%;bottom:8%;border-top:0;border-left:2px dotted var(--akzent)}
+  .bh-kabel span{left:calc(50% + .6rem);right:auto;top:calc(50% - .5rem);text-align:left}
+  .bc-stand{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .bh-stufen{grid-template-columns:1fr;gap:.4rem}
+  .bh-platinen{grid-template-columns:1fr}
+  .bh-merkmale>div{grid-template-columns:1fr}
+  .bh-tabelle td:first-child{width:auto}
+  .bc-wege a{display:block}
+}
+
+/* ================= BioComm Software – Gestaltungsentwurf 1 (27.11.2026) ================= */
+.bs-zwei ul{margin:0 0 .6rem;padding-left:1.1rem}
+.bs-zwei li{margin:0 0 .35rem;font-size:1rem;line-height:1.58}
+.bs-zwei .bs-offen{color:var(--text)}
+.bs-zwei .bs-offen .ww-debatte-marke{color:var(--leise)}
+.bs-liste{margin:.2rem 0 .8rem;padding-left:1.2rem}
+.bs-liste li{margin:0 0 .25rem;line-height:1.55}
+.bs-nr{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;margin:0 0 .4rem!important;border:1.5px solid #2b6a45;border-radius:50%;font:600 .72rem/1 'JetBrains Mono',monospace!important;color:#2b6a45}
+
+/* Plattform: vier Aufgaben */
+.bs-schritte{list-style:none;max-width:1100px;margin:1.2rem auto 1rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem}
+.bs-schritte>li{padding:.9rem 1.1rem .5rem;background:rgba(255,255,255,.6);border-top:2px solid #2b6a45}
+.bs-schritte h3{margin:0 0 .5rem!important;font:italic 400 1.2rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.bs-schritte p:not(.bs-nr){margin:0 0 .55rem;font-size:.97rem;line-height:1.6}
+
+/* Prüfsumme, Signatur, Qualität */
+.bs-verfahren>div{grid-template-columns:11rem 1fr}
+.bs-verfahren dd p{margin:0 0 .5rem}
+
+/* ESOM-Ablauf */
+.bs-esom{list-style:none;max-width:1000px;margin:1rem auto 1.2rem;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.2rem}
+.bs-esom>li{position:relative;padding:.7rem .8rem .6rem;background:rgba(255,255,255,.6);border-top:2px solid var(--akzent)}
+.bs-esom>li p:not(.bs-nr){margin:0;font:italic 400 1.02rem/1.35 'Playfair Display',Georgia,serif;color:var(--stark)}
+.bs-esom .bs-nr{border-color:var(--akzent);color:var(--akzent)}
+.bs-esom>li:not(:last-child)::before{content:"";position:absolute;right:-1.85rem;top:50%;width:1.3rem;border-top:1.5px solid var(--akzent)}
+.bs-esom>li:not(:last-child)::after{content:"";position:absolute;right:-1.95rem;top:calc(50% - 5px);border:5px solid transparent;border-left:8px solid var(--akzent);border-right:0}
+
+/* U-Matrix */
+.bs-umatrix{max-width:900px;margin:1.4rem auto 1.2rem}
+.bs-umatrix img{display:block;width:100%;height:auto;border:1px solid var(--linie)}
+.bs-legende{display:flex;align-items:center;gap:.7rem;margin:.5rem 0 .2rem;font:500 .7rem/1.3 'JetBrains Mono',monospace;color:var(--leise)}
+.bs-verlauf{flex:1;height:.55rem;background:linear-gradient(90deg,#16402c 0%,#2b6a45 18%,#7fa26a 40%,#c9b98a 65%,#8a6a45 85%,#f4efe3 100%);border:1px solid var(--linie)}
+.bs-umatrix figcaption{margin-top:.4rem;font-size:.9rem;line-height:1.5;color:var(--leise)}
+
+/* Regelkreis */
+.bs-kreis{max-width:1000px;margin:1.4rem auto 1.2rem;padding:.9rem 1.2rem .6rem;border:1.5px dashed var(--akzent);background:rgba(255,255,255,.35)}
+.bs-kreis-marke{margin:0 0 .7rem!important;font:600 .7rem/1.3 'JetBrains Mono',monospace!important;letter-spacing:.1em;text-transform:uppercase;color:var(--akzent)}
+.bs-kreis-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0 1.8rem}
+.bs-kreis-schritte>li{position:relative;padding:.6rem .5rem;background:#fffdf8;border-top:2px solid #2b6a45;text-align:center;font:italic 400 1.02rem/1.3 'Playfair Display',Georgia,serif;color:var(--stark)}
+.bs-kreis-schritte>li:not(:last-child)::before{content:"";position:absolute;right:-1.5rem;top:50%;width:1.1rem;border-top:1.5px solid #2b6a45}
+.bs-kreis-schritte>li:not(:last-child)::after{content:"";position:absolute;right:-1.6rem;top:calc(50% - 5px);border:5px solid transparent;border-left:8px solid #2b6a45;border-right:0}
+.bs-kreis-rueck{position:relative;margin:0 10% .9rem!important;padding:1rem .5rem .45rem;border:1.5px solid #2b6a45;border-top:0;border-radius:0 0 16px 16px;text-align:center;font:500 .7rem/1.4 'JetBrains Mono',monospace;color:#2b6a45}
+.bs-kreis-rueck::before{content:"";position:absolute;left:-6px;top:-2px;border:5px solid transparent;border-bottom:8px solid #2b6a45;border-top:0}
+.bs-kreis-vergleich{margin:0 0 .5rem!important;padding-top:.6rem;border-top:1px dashed var(--linie);font-size:.92rem;line-height:1.5;color:var(--leise)}
+.bs-kreis figcaption{font-size:.88rem;color:var(--leise)}
+.bs-fragen{margin:.2rem 0 1rem;padding-left:1.2rem}
+.bs-fragen li{margin:0 0 .5rem;font:italic 400 1.08rem/1.5 'Playfair Display',Georgia,serif;color:var(--stark)}
+
+@media (max-width:980px){
+  .bs-esom{grid-template-columns:1fr 1fr;gap:1.2rem 2.2rem}
+  .bs-esom>li:nth-child(2)::before,.bs-esom>li:nth-child(2)::after{display:none}
+}
+@media (max-width:760px){
+  .bs-schritte{grid-template-columns:1fr}
+  .bs-verfahren>div{grid-template-columns:1fr}
+  .bs-esom{grid-template-columns:1fr;gap:1.4rem}
+  .bs-esom>li:not(:last-child)::before{right:auto;left:50%;top:auto;bottom:-1.2rem;width:0;height:.9rem;border-top:0;border-left:1.5px solid var(--akzent)}
+  .bs-esom>li:not(:last-child)::after{right:auto;left:calc(50% - 4px);top:auto;bottom:-1.4rem;border:5px solid transparent;border-top:8px solid var(--akzent);border-bottom:0}
+  .bs-esom>li:nth-child(2)::before,.bs-esom>li:nth-child(2)::after{display:block}
+  .bs-kreis-schritte{grid-template-columns:1fr;gap:1.3rem;margin-left:1.4rem}
+  .bs-kreis-schritte>li:not(:last-child)::before{right:auto;left:50%;top:auto;bottom:-1.15rem;width:0;height:.9rem;border-top:0;border-left:1.5px solid #2b6a45}
+  .bs-kreis-schritte>li:not(:last-child)::after{right:auto;left:calc(50% - 4px);top:auto;bottom:-1.35rem;border:5px solid transparent;border-top:8px solid #2b6a45;border-bottom:0}
+  .bs-kreis-rueck{margin:.6rem 0 .9rem!important;border:0;border-left:1.5px solid #2b6a45;border-radius:0;text-align:left;padding:.2rem 0 .2rem .7rem}
+  .bs-kreis-rueck::before{display:none}
+}
+
+/* Bildergalerie Versuchssoftware (Robby 27.11.) */
+.bs-galerie{max-width:1100px;margin:2rem auto 1rem}
+.bs-galerie ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.bs-galerie li p{margin:.4rem 0 0;font-size:.88rem;line-height:1.45;color:var(--leise)}
+.bs-bild{display:block;width:100%;aspect-ratio:16/10;padding:0;border:1px solid var(--linie);background:#0f1216;cursor:zoom-in}
+.bs-bild img{display:block;width:100%;height:100%;object-fit:contain}
+.bs-bild:hover,.bs-bild:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.bs-galerie figcaption.bh-entwurf{margin-top:.9rem}
+.bs-gross{max-width:min(1400px,96vw);width:auto;padding:0;border:0;background:#0f1512;color:#e9e4d6}
+.bs-gross::backdrop{background:rgba(8,12,10,.82)}
+.bs-gross img{display:block;max-width:100%;max-height:82vh;width:auto;height:auto;margin:0 auto}
+.bs-gross-text{margin:0;padding:.6rem 3rem .7rem .9rem;font-size:.9rem;line-height:1.45}
+.bs-zu{position:absolute;right:.4rem;bottom:.3rem;width:2.2rem;height:2.2rem;border:1px solid rgba(233,228,214,.4);background:transparent;color:#e9e4d6;font-size:1.3rem;line-height:1;cursor:pointer}
+@media (max-width:760px){
+  .bs-galerie ul{grid-template-columns:1fr}
+  .bs-bild{aspect-ratio:auto}
+  .bs-bild img{height:auto}
+}

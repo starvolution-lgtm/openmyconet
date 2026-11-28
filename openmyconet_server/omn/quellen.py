@@ -30,14 +30,16 @@ FELDER_KORREKTUR = frozenset({"doi", "art"})
 FELDER_OBEN = frozenset({"_hinweis", "stand", "quellen", "seiten", "aenderungen", "alte_anker"})
 
 ARTEN = frozenset({"primaerstudie", "review", "systematische-uebersicht", "metaanalyse", "kommentar", "meinungsbeitrag",
-                   "perspective", "editorial", "preprint", "buch", "vortrag-gespraech", "journalismus", "projekt"})
+                   "perspective", "editorial", "preprint", "buch", "vortrag-gespraech", "journalismus", "projekt",
+                   "datensatz"})
 STATUS = frozenset({"veroeffentlicht", "preprint", "korrigiert", "zurueckgezogen"})
 ZUGANG = frozenset({"verlag_frei", "autorenfassung_frei", "nur_abstract", "frei_abrufbar", "im_handel", "ungeprueft"})
 THEMEN = frozenset({"leben-im-boden", "netzwerke", "elektrische-aktivitaet", "wie-wir-forschen", "weiterlesen"})
-# Farbklasse des Einordnungs-Kennzeichens auf der Quellenseite (page-quellennachweise.css: p, r, c, b, pre, pop)
+# Farbklasse des Einordnungs-Kennzeichens auf der Quellenseite (seiten/quellen.css: p, r, c, b, pre, pop; vorher page-quellennachweise.css)
 BADGE_KLASSE = {"primaerstudie": "p", "review": "r", "systematische-uebersicht": "r", "metaanalyse": "r",
                 "kommentar": "c", "meinungsbeitrag": "c", "perspective": "c", "editorial": "c", "preprint": "pre",
-                "buch": "pop", "vortrag-gespraech": "pop", "journalismus": "pop", "projekt": "b"}
+                "buch": "pop", "vortrag-gespraech": "pop", "journalismus": "pop", "projekt": "b",
+                "datensatz": "p"}
 BEZIEHUNGSTYPEN = frozenset({"kommentiert", "erwidert_auf", "korrigiert", "neue_fassung_von", "nimmt_bezug_auf",
                              "thematisch_verwandt"})
 

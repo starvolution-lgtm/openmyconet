@@ -1,8 +1,11 @@
-{% extends "site/base.html" %}
-
+{#- News-Artikel (/news/<slug>, Route omn/public.py news_detail; auch Admin-Vorschau omn/admin/news.py).
+    Seit 28.11.2026 (Etappe 5) im Kombi-Stil: Gestaltungsentwurf 1 vom 27.11.2026 (Unterseiten/news_detail.html im
+    Kontrollzentrum), freigegeben von Robby 27.11.; Beitrag unverändert. SEO-Kopf (canonical, og, JSON-LD) wie bisher.
+    Bedienelemente in 5 Sprachen (omn/daten/seiten/news.json); der Beitrag trägt seine eigene Sprache (lang). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('news') -%}
 {% block title %}{{ artikel.titel }} — OpenMycoNet News{% endblock %}
 {% block meta_description %}{{ beschreibung }}{% endblock %}
-
 {% block extra_meta %}
 <link rel="canonical" href="{{ url_for('news_detail', slug=artikel.slug, _external=True) }}">
 <meta property="og:type" content="article">
@@ -32,45 +35,45 @@
 }
 </script>
 {% endblock %}
-
-{% block mobile_menu_self_link %}
-<a class="nd-1" href="{{ live('news') }}" data-i18n="nav_news">{{ t('nav_news') }}</a>
-{% endblock %}
-
 {% block extra_css %}
-<link rel="stylesheet" href="{{ asset('page-news-detail.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/news_seite.css') }}">
 {% endblock %}
-
+{% block body_class %} unterseite seite-news{% endblock %}
 {% block content %}
-<div class="page-header">
-  <div class="inner">
-    <p class="section-label">News</p>
-    <h1 class="nd-2">{{ artikel.titel }}</h1>
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf nw-kopf nd-kopf">
+    <p class="marke"><a href="{{ url_for('news') }}">{{ T('marke') }}</a></p>
+    <h1 id="titel" lang="{{ artikel.sprache }}">{{ artikel.titel }}</h1>
+    {% if artikel.untertitel %}<div class="u-lead" lang="{{ artikel.sprache }}"><p>{{ artikel.untertitel }}</p></div>{% endif %}
+    <p class="nd-datum">{{ artikel.veroeffentlicht.strftime('%d.%m.%Y') }} · {{ artikel.sprache }}</p>
   </div>
 </div>
 
-<section class="nd-3">
-  <div class="inner">
-    <p class="ki-hinweis">ℹ️ Hinweis: Die Bilder in diesen Beiträgen sind KI-generiert.</p>
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="nd-artikel">
+  <p class="nd-zurueck"><a href="{{ url_for('news') }}">← {{ T('alle_news') }}</a></p>
+  {% if artikel.bild_dateiname %}
+  {%- set bild = news_bild(artikel.bild_dateiname) %}
+  <figure class="nd-bild">
+    <img src="{{ bild.src }}"{% if bild.srcset %} srcset="{{ bild.srcset }}" sizes="(max-width: 900px) calc(100vw - 2.5rem), 860px"{% endif %}{% if bild.width %} width="{{ bild.width }}" height="{{ bild.height }}"{% endif %} alt="" fetchpriority="high">
+    <figcaption class="nw-ki">{{ T('ki_hinweis') }}</figcaption>
+  </figure>
+  {% endif %}
+  <div class="nd-inhalt" lang="{{ artikel.sprache }}">{{ artikel.inhalt | safe }}</div>
+  {% if artikel.tags %}
+  <p class="nw-tags nd-tags">{% for tag in artikel.tags.split(',') %}<a href="{{ url_for('news', tag=tag) }}">#{{ tag }}</a>{% endfor %}</p>
+  {% endif %}
+</article>
+</div>
 
-    <a class="alle-news-link" href="{{ live('news') }}">← Alle News</a>
-
-    <div class="artikel">
-      {% if artikel.untertitel %}<p class="untertitel">{{ artikel.untertitel }}</p>{% endif %}
-      <p class="datum">{{ artikel.veroeffentlicht.strftime('%d.%m.%Y') }} · {{ artikel.sprache }}</p>
-      {% if artikel.bild_dateiname %}
-      {% set bild = news_bild(artikel.bild_dateiname) %}
-      <img src="{{ bild.src }}"{% if bild.srcset %} srcset="{{ bild.srcset }}" sizes="(max-width: 900px) calc(100vw - 4rem), 812px"{% endif %}{% if bild.width %} width="{{ bild.width }}" height="{{ bild.height }}"{% endif %} alt="" fetchpriority="high">
-      {% endif %}
-      <div class="inhalt">{{ artikel.inhalt | safe }}</div>
-      {% if artikel.tags %}
-      <p class="tags">
-        {% for tag in artikel.tags.split(',') %}
-        <a href="{{ url_for('news', tag=tag) }}">#{{ tag }}</a>
-        {% endfor %}
-      </p>
-      {% endif %}
-    </div>
-  </div>
-</section>
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <a class="u-weiter-link" href="{{ url_for('news') }}">
+      <span class="u-weiter-titel">{{ T('alle_news') }}</span>
+    </a>
+    <p class="u-zurueck"><a href="#titel">{{ T('zum_seitenanfang') }}</a></p>
+  </section>
+</div>
 {% endblock %}

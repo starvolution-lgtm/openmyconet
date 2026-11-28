@@ -1,0 +1,99 @@
+/* „Mitmachen“ + „Sporist werden“ – Gestaltungsentwurf 1 (26.11.2026). Ergänzt startseite_neu.css, unterseite.css,
+   was_wir_wissen.css, was_wir_herausfinden.css, wie_wir_forschen.css und wo_wir_stehen.css.
+   Grundsatz (Robby 26.11.): Rollen unterscheiden sich durch die Art des Beitrags, nicht durch dessen Wert →
+   drei gleich große, gleich gefärbte Spalten, keine Hervorhebung. Einladen, nicht werben: ruhige Formulare,
+   ein Knopf je Weg, keine Signalfarben. */
+
+.mm-streifen-bild{object-position:50% 45%}
+
+/* ---------- Rollen ---------- */
+.mm-rollen{list-style:none;max-width:1060px;margin:1.6rem auto 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 2rem}
+.mm-rollen li{border-top:2px solid #2b6a45}
+.mm-rollen a{display:block;height:100%;padding:1rem 0 .6rem;color:inherit;text-decoration:none}
+.mm-rollen img{display:block;width:56px;height:56px;margin:0 0 .6rem}
+.mm-rolle-name{display:block;font:italic 400 1.5rem/1.2 'Playfair Display',Georgia,serif;color:var(--stark)}
+.mm-rolle-name::after{content:"\00a0→";font-style:normal;font-size:1.1rem;color:var(--akzent)}
+.mm-rolle-text{display:block;margin-top:.45rem;font-size:1rem;line-height:1.6}
+.mm-rollen a:hover .mm-rolle-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.mm-quer{max-width:1060px;margin:.6rem auto 0;padding:.9rem 0 0;border-top:1px solid var(--linie);font-size:1.02rem;line-height:1.65}
+
+/* ---------- Listen, Fragen ---------- */
+.mm-liste{margin:.3rem 0 1rem;padding-left:1.1rem}
+.mm-liste li{margin:.45rem 0;line-height:1.62}
+.mm-fragen{max-width:var(--spalte);margin:.4rem auto .8rem}
+.mm-betont{font-style:italic}
+.mm-aktion{margin:1.4rem 0 1.2rem!important}
+
+/* ---------- Text + Formular nebeneinander ---------- */
+.mm-weg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:0 3rem;max-width:1060px;margin:1rem auto 0;align-items:start}
+.mm-weg-text h3:first-child,.mm-weg-text .marke:first-child{margin-top:0!important}
+.mm-weg-text h2{margin-top:.2rem}
+
+/* ---------- Formulare: ruhig, ohne Signalfarben ---------- */
+.mm-formular{display:flex;flex-direction:column;gap:.85rem;padding:1.2rem 1.3rem 1.3rem;background:rgba(255,255,255,.6);border-top:2px solid var(--akzent)}
+.mm-formular-titel{margin:0 0 .2rem!important;font:italic 400 1.25rem/1.3 'Playfair Display',Georgia,serif;color:var(--stark)}
+.mm-feld{display:flex;flex-direction:column;gap:.3rem}
+.mm-feld span{font:500 .74rem/1.3 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--leise)}
+.mm-feld span i{font-style:normal;text-transform:none;letter-spacing:0}
+.mm-feld input,.mm-feld textarea{width:100%;padding:.55rem .65rem;border:1px solid var(--linie);border-radius:3px;background:#fffdf8;font:1rem/1.4 'Lora',Georgia,serif;color:var(--text)}
+.mm-feld input:focus,.mm-feld textarea:focus{outline:2px solid #2b6a45;outline-offset:1px;border-color:#2b6a45}
+.mm-feld textarea{resize:vertical;min-height:6rem}
+.mm-haken{display:grid;grid-template-columns:1.2rem 1fr;gap:.6rem;align-items:start;font-size:.94rem;line-height:1.5}
+.mm-haken input{width:1.05rem;height:1.05rem;margin:.2rem 0 0;accent-color:#2b6a45}
+.mm-knopf{align-self:flex-start;display:inline-block;padding:.6rem 1.2rem;border:0;border-radius:3px;background:#2b6a45;color:#fff!important;font:500 .9rem/1.2 'JetBrains Mono',monospace;letter-spacing:.03em;text-decoration:none!important;cursor:pointer}
+.mm-knopf[disabled]{opacity:.85;cursor:not-allowed}
+.mm-knopf::after{content:" →"}
+.mm-knopf-leise{align-self:flex-start;padding:.35rem .7rem;border:1px solid var(--linie);border-radius:3px;background:transparent;color:var(--leise);font:.78rem/1.3 'JetBrains Mono',monospace;cursor:not-allowed}
+.mm-daten{margin-top:1.2rem}
+
+/* ---------- Betrag ---------- */
+.mm-betraege{display:flex;flex-wrap:wrap;gap:.5rem}
+.mm-betraege label{position:relative}
+.mm-betraege input{position:absolute;opacity:0;inset:0}
+.mm-betraege span{display:inline-block;min-width:4.2rem;padding:.5rem .7rem;border:1px solid var(--linie);border-radius:3px;background:#fffdf8;text-align:center;font:500 .95rem/1 'JetBrains Mono',monospace}
+.mm-betraege input:checked+span{border-color:#2b6a45;background:rgba(43,106,69,.1);color:#2b6a45}
+.mm-betraege input:focus-visible+span{outline:2px solid #2b6a45;outline-offset:1px}
+
+/* ---------- Was danach geschieht ---------- */
+.mm-danach{margin-top:.4rem}
+
+/* ---------- Sporist werden ---------- */
+.sw-schritte{list-style:none;max-width:var(--spalte);margin:1rem auto 0;padding:0;counter-reset:sw}
+.sw-schritte li{position:relative;padding:.9rem 0 .5rem 3.2rem;border-top:1px solid var(--linie);counter-increment:sw}
+.sw-schritte li:last-child{border-bottom:1px solid var(--linie)}
+.sw-schritte li::before{content:counter(sw);position:absolute;left:0;top:.7rem;font:400 2rem/1 'Playfair Display',Georgia,serif;color:var(--akzent)}
+.sw-schritte h3{margin:0 0 .35rem!important;font:italic 400 1.2rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.sw-schritte p{margin:0 0 .45rem;font-size:1rem;line-height:1.62}
+.sw-eintrag{max-width:var(--spalte);margin:.3rem auto 0;padding-left:1.1rem}
+.sw-eintrag li{margin:.25rem 0}
+.sw-liste{list-style:none;max-width:1060px;margin:1rem auto 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.sw-liste li{padding:1rem 0;border-top:1px solid var(--linie)}
+.sw-leer{max-width:var(--spalte);margin:.6rem auto 0;color:var(--leise);font-style:italic}
+
+/* ---------- Schmal ---------- */
+@media (max-width:980px){
+  .mm-weg{grid-template-columns:1fr;max-width:var(--spalte)}
+  .mm-formular{margin-top:1rem}
+  .sw-liste{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .mm-rollen{grid-template-columns:1fr;gap:0}
+  .mm-rollen a{display:grid;grid-template-columns:56px 1fr;gap:0 1rem;align-items:start}
+  .mm-rollen img{grid-row:1 / span 2;margin:0}
+  .mm-formular{padding:1rem .9rem 1.1rem}
+  .sw-liste{grid-template-columns:1fr}
+}
+.ww-merksatz+.u-text{margin-top:1.2rem}
+.sw-eintrag+.u-text{margin-top:1rem}
+
+/* Formulare mit Funktion (Einbau Etappe 4, 28.11.2026) */
+.mm-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mm-meldung{margin:.6rem 0 0;font-size:.95rem;line-height:1.5}
+.mm-meldung.ok{color:#2b6a45}
+.mm-meldung.fehler{color:#9a2a12}
+.mm-fehlt{outline:2px solid #9a2a12;outline-offset:2px}
+.mm-osm{margin:.4rem 0 1rem}
+.mm-osm-text{font-size:.85rem;line-height:1.5;color:#6b6453;margin:0 0 .5rem}
+.mm-karte{height:260px;margin-top:.6rem;border:1px solid #d6cbb2}
+a.mm-knopf{display:inline-block;text-decoration:none;text-align:center}
+.mm-knopf:disabled{opacity:.6;cursor:default}

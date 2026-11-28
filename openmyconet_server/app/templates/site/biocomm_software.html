@@ -1,0 +1,379 @@
+{#- biocomm_software.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/biocomm.json. -#}
+{#- BioComm Software – Gestaltungsentwurf 1 (27.11.2026). Text: Fassung Robby 27.11.2026 (U-Matrix statt Projektname bis zur Freigabe). Kein KI-Bild; Schaubilder als HTML, U-Matrix aus gespeicherten A3-Ergebnissen gezeichnet. -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('biocomm') -%}
+{%- set lang = current_lang() -%}
+{%- macro fk(k) -%}<a class="bc-f" href="{{ ff[k].link }}" title="{{ ff[k].frage }}">{{ k }}</a>{%- endmacro -%}
+{%- set ff = forschungsfragen(lang).nach_kennung -%}
+{% block title %}BioComm Software – OpenMycoNet{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/was_wir_herausfinden.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wie_wir_forschen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/biocomm.css') }}">
+{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+
+<!-- ===================== Einstieg (Waldgrün, ohne Bild) ===================== -->
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('bcs_001') }}</p>
+    <h1 id="titel">{{ T('bch_weiter_titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('bcs_003') }}</p>
+      <p>{{ T('bcs_004') }}</p>
+      <p class="u-einladung">{{ T('bcs_005') }}</p>
+    </div>
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        <li>{{ T('v_22')|safe }}</li>
+        <li>{{ T('v_23')|safe }}</li>
+        <li>{{ T('v_24')|safe }}</li>
+        <li>{{ T('v_25')|safe }}</li>
+        <li>{{ T('v_26')|safe }}</li>
+        <li>{{ T('v_27')|safe }}</li>
+        <li>{{ T('v_28')|safe }}</li>
+        <li>{{ T('v_29')|safe }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== Artikel (Papier) ===================== -->
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="artikel">
+
+  <!-- 1 Messknoten -->
+  <section class="kapitel u-kapitel" id="messknoten">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_015') }}</p>
+      <h2>{{ T('bcs_007') }}</h2>
+      <p>{{ T('bcs_016') }}</p>
+    </div>
+    <div class="wf-zwei-orte bs-zwei">
+      <div class="bs-umgesetzt">
+        <p class="ww-debatte-marke">{{ T('bcs_017') }}</p>
+        <ul>
+          <li>{{ T('bcs_018') }}</li>
+          <li>{{ T('bcs_019') }}</li>
+          <li>{{ T('bcs_020') }}</li>
+          <li>{{ T('bcs_021') }}</li>
+          <li>{{ T('bcs_022') }}</li>
+        </ul>
+      </div>
+      <div class="bs-offen">
+        <p class="ww-debatte-marke">{{ T('bcs_023') }}</p>
+        <p>{{ T('bcs_024') }}</p>
+        <ul>
+          <li>{{ T('bcs_025') }}</li>
+          <li>{{ T('bcs_026') }}</li>
+          <li>{{ T('bcs_027') }}</li>
+          <li>{{ T('bcs_028') }}</li>
+          <li>{{ T('bcs_029') }}</li>
+          <li>{{ T('bcs_030') }}</li>
+        </ul>
+        <p>{{ T('bcs_031') }}</p>
+      </div>
+    </div>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bcs_032') }}</p>
+      <p>{{ T('bcs_033') }}</p>
+      <p>{{ T('bcs_034') }}</p>
+    </div>
+  </section>
+
+  <!-- 2 Plattform -->
+  <section class="kapitel u-kapitel" id="plattform">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_035') }}</p>
+      <h2>{{ T('datenplattform') }}</h2>
+      <p>{{ T('bcs_036') }}</p>
+      <p class="mm-betont">{{ T('bcs_037') }}</p>
+    </div>
+    <ol class="bs-schritte">
+      <li>
+        <p class="bs-nr">1</p>
+        <h3>{{ T('v_30') }}</h3>
+        <p>{{ T('v_31') }}</p>
+        <p>{{ T('v_32') }}</p>
+      </li>
+      <li>
+        <p class="bs-nr">2</p>
+        <h3>{{ T('v_33') }}</h3>
+        <p>{{ T('v_34') }}</p>
+        <p>{{ T('v_35') }}</p>
+        <p>{{ T('v_36') }}</p>
+        <p>{{ T('v_37') }}</p>
+        <p>{{ T('v_38') }}</p>
+      </li>
+      <li>
+        <p class="bs-nr">3</p>
+        <h3>{{ T('v_39') }}</h3>
+        <p>{{ T('v_40') }}</p>
+        <p>{{ T('v_41') }}</p>
+        <p>{{ T('v_42') }}</p>
+        <p>{{ T('v_43') }}</p>
+        <p>{{ T('v_44')|safe }}</p>
+      </li>
+      <li>
+        <p class="bs-nr">4</p>
+        <h3>{{ T('v_45') }}</h3>
+        <p>{{ T('v_46') }}</p>
+        <p>{{ T('v_47') }}</p>
+        <p>{{ T('v_48') }}</p>
+      </li>
+    </ol>
+    <div class="u-text ww-mitte">
+      <aside class="wf-stand"><p class="wf-stand-marke">{{ T('bcs_038') }}</p>
+        <p>{{ T('bcs_039') }}</p>
+        <p>{{ T('bcs_040') }}</p>
+        <p>{{ T('bcs_041') }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3 Integrität vs. Qualität -->
+  <section class="kapitel u-kapitel" id="integritaet">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_042') }}</p>
+      <h2>{{ T('bcs_009') }}</h2>
+      <p>{{ T('bcs_043') }}</p>
+      <p>{{ T('bcs_044') }}</p>
+    </div>
+    <dl class="bh-merkmale bs-verfahren">
+      <div><dt>{{ T('bcs_045') }}</dt><dd>
+        <p>{{ T('bcs_046') }}</p>
+        <p>{{ T('bcs_047') }}</p></dd></div>
+      <div><dt>{{ T('bcs_048') }}</dt><dd>
+        <p>{{ T('bcs_049') }}</p>
+        <p>{{ T('bcs_050') }}</p>
+        <p>{{ T('bcs_051') }}</p></dd></div>
+      <div><dt>{{ T('v_49')|safe }}</dt><dd>
+        <p>{{ T('bcs_053') }}</p>
+        <p>{{ T('bcs_054') }}</p>
+        <ul class="bs-liste">
+          <li>{{ T('bcs_055') }}</li>
+          <li>{{ T('bcs_056') }}</li>
+          <li>{{ T('bcs_057') }}</li>
+          <li>{{ T('bcs_058') }}</li>
+          <li>{{ T('bcs_059') }}</li>
+        </ul>
+        <p>{{ T('bcs_060') }}</p>
+        <p>{{ T('bcs_061') }}</p></dd></div>
+    </dl>
+    <p class="ww-merksatz">{{ T('bcs_062') }}</p>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bcs_063') }}</p>
+    </div>
+  </section>
+
+  <!-- 4 Versuchssoftware -->
+  <section class="kapitel u-kapitel" id="versuch">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_064') }}</p>
+      <h2>{{ T('bcs_010') }}</h2>
+      <p>{{ T('bcs_065') }}</p>
+      <p>{{ T('bcs_066') }}</p>
+      <h3>{{ T('bcs_067') }}</h3>
+      <p>{{ T('bcs_068') }}</p>
+      <ul class="bs-liste">
+        <li>{{ T('bcs_069') }}</li>
+        <li>{{ T('bcs_070') }}</li>
+        <li>{{ T('bcs_071') }}</li>
+        <li>{{ T('bcs_072') }}</li>
+        <li>{{ T('bcs_073') }}</li>
+      </ul>
+      <p>{{ T('bcs_074') }}</p>
+      <p>{{ T('bcs_075') }}</p>
+      <p>{{ T('bcs_076') }}</p>
+      <aside class="wf-stand"><p class="wf-stand-marke">{{ T('bcs_077') }}</p>
+        <p class="mm-betont">{{ T('bcs_078') }}</p>
+        <p>{{ T('bcs_079') }}</p>
+        <p>{{ T('bcs_080') }}</p>
+        <p>{{ T('bcs_081') }}</p>
+        <p>{{ T('bcs_082') }}</p>
+      </aside>
+    </div>
+    {#- Bildschirmfotos der Versuchssoftware (Robby 27.11.): Live-Monitor neu aufgenommen 27.11. nach Filterkorrektur (Simulationsbetrieb), Signal-Tagebuch + Stimulation von der bisherigen Softwareseite; Großansicht per Dialog -#}
+    <figure class="bs-galerie" aria-labelledby="bs-galerie-titel">
+      <ul>
+        <li><button type="button" class="bs-bild" data-gross="{{ asset('seiten/bilder/sw_live_monitor_2026-11-27.webp') }}" data-breite="1434" data-hoehe="904" aria-label="{{ T('v_58') }}"><img src="{{ asset('seiten/bilder/sw_live_monitor_2026-11-27-800.webp') }}" width="800" height="504" alt="{{ T('bcs_gal_1_alt') }}" loading="lazy"></button>
+          <p>{{ T('bcs_gal_1') }}</p></li>
+        <li><button type="button" class="bs-bild" data-gross="{{ asset('sw_document.webp') }}" data-breite="960" data-hoehe="280" aria-label="{{ T('v_59') }}"><img src="{{ asset('sw_document-800.webp') }}" width="800" height="233" alt="{{ T('bcs_gal_2_alt') }}" loading="lazy"></button>
+          <p>{{ T('bcs_gal_2') }}</p></li>
+        <li><button type="button" class="bs-bild" data-gross="{{ asset('sw_stimulate_electrical.webp') }}" data-breite="1212" data-hoehe="403" aria-label="{{ T('v_60') }}"><img src="{{ asset('sw_stimulate_electrical-800.webp') }}" width="800" height="266" alt="{{ T('bcs_gal_3_alt') }}" loading="lazy"></button>
+          <p>{{ T('bcs_gal_3') }}</p></li>
+      </ul>
+      <figcaption id="bs-galerie-titel" class="bh-entwurf">{{ T('bcs_gal_marke') }}</figcaption>
+    </figure>
+    <dialog class="bs-gross" id="bs-gross" aria-label="{{ T('bcs_grossansicht') }}">
+      <button type="button" class="bs-zu" aria-label="{{ T('bcs_schliessen') }}">{{ T('v_50')|safe }}</button>
+      <img src="" alt="">
+      <p class="bs-gross-text"></p>
+    </dialog>
+  </section>
+
+  <!-- 5 Analyse -->
+  <section class="kapitel u-kapitel" id="analyse">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_083') }}</p>
+      <h2>{{ T('bcs_011') }}</h2>
+      <p>{{ T('bcs_084') }}</p>
+      <p>{{ T('bcs_085') }}</p>
+      <p>{{ T('bcs_086') }}</p>
+      <p>{{ T('bcs_087') }}</p>
+      <p>{{ T('bcs_088') }}</p>
+
+      <h3>{{ T('bcs_089') }}</h3>
+      <p>{{ T('bcs_090') }}</p>
+      <p>{{ T('bcs_091') }}</p>
+      <p>{{ T('bcs_092') }}</p>
+      <p>{{ T('bcs_093') }}</p>
+
+      <h3>{{ T('bcs_094') }}</h3>
+    </div>
+    {#- Ablauf als HTML (übersetzbar), eigene Darstellung -#}
+    <ol class="bs-esom" aria-label="{{ T('bcs_esom_aria') }}">
+      <li><p class="bs-nr">1</p><p>{{ T('bcs_esom_1') }}</p></li>
+      <li><p class="bs-nr">2</p><p>{{ T('bcs_esom_2') }}</p></li>
+      <li><p class="bs-nr">3</p><p>{{ T('bcs_esom_3') }}</p></li>
+      <li><p class="bs-nr">4</p><p>{{ T('bcs_esom_4') }}</p></li>
+    </ol>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bcs_095') }}</p>
+      <p>{{ T('bcs_096') }}</p>
+      <p>{{ T('bcs_097') }}</p>
+      <p>{{ T('bcs_098') }}</p>
+      <p>{{ T('bcs_099') }}</p>
+
+      <h3>{{ T('bcs_100') }}</h3>
+      <p>{{ T('bcs_101') }}</p>
+      <p>{{ T('bcs_102') }}</p>
+      <p>{{ T('bcs_103') }}</p>
+    </div>
+    <figure class="bs-umatrix">
+      <img src="{{ asset('seiten/bilder/umatrix_simulation-1200.webp') }}" width="1200" height="800" alt="{{ T('bcs_umatrix_alt') }}" loading="lazy">
+      <div class="bs-legende" aria-hidden="true"><span class="bs-tal">{{ T('bcs_104') }}</span><span class="bs-verlauf"></span><span class="bs-hoehe">{{ T('bcs_105') }}</span></div>
+      <figcaption>{{ T('bcs_106') }}</figcaption>
+      <p class="bildnachweis">{{ T('eigene_darstellung') }}</p>
+    </figure>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bcs_108') }}</p>
+      <p>{{ T('bcs_109') }}</p>
+
+      <h3>{{ T('bcs_110') }}</h3>
+      <p>{{ T('bcs_111') }}</p>
+      <p class="mm-betont">{{ T('bcs_112') }}</p>
+      <p>{{ T('bcs_113') }}</p>
+      <p>{{ T('bcs_114') }}</p>
+      <p>{{ T('bcs_115') }}</p>
+      <p>{{ T('bcs_116') }}</p>
+      <p class="wh-verweise">{{ T('v_51')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- 6 Regelkreis -->
+  <section class="kapitel u-kapitel" id="regelkreis">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_118') }}</p>
+      <h2>{{ T('bcs_012') }}</h2>
+      <p>{{ T('bcs_119') }}</p>
+      <p>{{ T('bcs_120') }}</p>
+    </div>
+    {#- Regelkreis als HTML (übersetzbar), eigene Darstellung -#}
+    <figure class="bs-kreis" aria-labelledby="bs-kreis-titel">
+      <p class="bs-kreis-marke">{{ T('bcs_121') }}</p>
+      <ol class="bs-kreis-schritte">
+        <li>{{ T('bcs_122') }}</li>
+        <li>{{ T('bcs_123') }}</li>
+        <li>{{ T('bcs_124') }}</li>
+        <li>{{ T('bcs_125') }}</li>
+        <li>{{ T('bcs_126') }}</li>
+      </ol>
+      <p class="bs-kreis-rueck">{{ T('bcs_127') }}</p>
+      <p class="bs-kreis-vergleich">{{ T('v_52')|safe }}</p>
+      <figcaption id="bs-kreis-titel">{{ T('bcs_129') }}</figcaption>
+      <p class="bildnachweis">{{ T('eigene_darstellung') }}</p>
+    </figure>
+    <div class="u-text ww-mitte">
+      <p>{{ T('bcs_130') }}</p>
+      <ul class="bs-fragen">
+        <li>{{ T('bcs_131') }}</li>
+        <li>{{ T('bcs_132') }}</li>
+      </ul>
+      <p>{{ T('bcs_zusammenwirken') }}</p>
+      <p>{{ T('bcs_133') }}</p>
+      <p>{{ T('bcs_134') }}</p>
+      <aside class="wf-stand"><p class="wf-stand-marke">{{ T('bcu_stand_marke') }}</p>
+        <p class="mm-betont">{{ T('v_53') }} {{ fk('F7') }}.</p>
+        <p>{{ T('bcs_137') }}</p>
+      </aside>
+      <p class="wh-verweise"><a href="{{ ff['F7'].link }}">{{ T('v_57') }}</a></p>
+    </div>
+  </section>
+
+  <!-- 7 Quellcode -->
+  <section class="kapitel u-kapitel" id="quellcode">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcs_139') }}</p>
+      <h2>{{ T('bcs_013') }}</h2>
+      <p>{{ T('bcs_140') }}</p>
+      <p>{{ T('bcs_141') }}</p>
+      <p>{{ T('bcs_142') }}</p>
+      <p class="mm-betont">{{ T('bcs_143') }}</p>
+      <p>{{ T('bcs_144') }}</p>
+      <p class="wh-verweise">{{ T('v_54')|safe }}</p>
+    </div>
+  </section>
+
+  <!-- 8 Grenzen -->
+  <section class="kapitel u-kapitel" id="grenzen">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bch_gr_marke') }}</p>
+      <h2>{{ T('bcs_147') }}</h2>
+      <p>{{ T('bcs_148') }}</p>
+      <p>{{ T('bcs_149') }}</p>
+      <p>{{ T('bcs_150') }}</p>
+    </div>
+    <p class="ww-merksatz">{{ T('bcs_151') }}</p>
+  </section>
+
+  <!-- 9 Stand -->
+  <section class="kapitel u-kapitel" id="stand">
+    <div class="u-text ww-mitte">
+      <p class="marke">{{ T('bcu_stand_marke') }}</p>
+      <h2>{{ T('bcs_014') }}</h2>
+    </div>
+    {%- set ps = projektstand(lang) %}
+    <ul class="ws-bereiche bc-stand bh-stand">
+      {%- for b in ps.bereiche if b.id == 'infrastruktur' %}
+      <li class="ws-bereich ws-{{ b.zustand }}">
+        <p class="ws-status"><span class="ws-punkt" aria-hidden="true"></span>{{ b.status }}</p>
+        <h3>{{ b.titel }}</h3>
+        <p>{{ b.kurz }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="u-text ww-mitte">
+      <p class="wh-verweise">{{ T('v_55')|safe }}</p>
+    </div>
+  </section>
+</article>
+</div>
+
+<!-- ===================== Weiter (Waldgrün) ===================== -->
+<div class="zone ton-dunkel von-papier wechsel zone-weiter">
+  <section class="u-weiter">
+    <a class="u-weiter-link" href="/biocomm/datenlabor">
+      <span class="u-weiter-titel">{{ T('datenlabor') }}</span>
+      <span class="u-weiter-text">{{ T('bcs_154') }}</span>
+    </a>
+    <p class="u-zurueck">{{ T('v_56')|safe }}</p>
+  </section>
+</div>
+{% endblock %}

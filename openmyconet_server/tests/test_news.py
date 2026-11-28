@@ -24,12 +24,14 @@ def test_news_wird_seitenweise_angezeigt(client, app):
     _news(app, 15)
     r = client.get('/news')
     html = r.get_data(as_text=True)
-    assert html.count('class="artikel"') == 12
+    assert html.count('<li class="nw-eintrag') == 12          # Kombi-Stil seit 28.11.2026
     assert 'Seite 1 von 2' in html
     assert 'Älter' in html
 
     r2 = client.get('/news?page=2')
-    assert r2.get_data(as_text=True).count('class="artikel"') == 3
+    html2 = r2.get_data(as_text=True)
+    assert html2.count('<li class="nw-eintrag') == 3
+    assert 'nw-erster' not in html2                              # breit nur der neueste auf Seite 1
 
 
 def test_neueste_zuerst(client, app):
@@ -79,3 +81,18 @@ def test_leere_liste_ohne_fehler(client):
     r = client.get('/news')
     assert r.status_code == 200
     assert 'Noch keine News vorhanden' in r.get_data(as_text=True)
+
+
+def test_news_bedienung_in_jeder_sprache(client, app):
+    """Bedienelemente seit 28.11.2026 in 5 Sprachen; die Sprachwahl im Kopf setzt auch den Filter."""
+    _news(app, 15)
+    html = client.get('/news?lang=en&sprache=alle').get_data(as_text=True)
+    assert 'Page 1 of 2' in html and 'Older' in html and 'Read more' in html and 'Seite 1' not in html
+    html = client.get('/news?lang=fr').get_data(as_text=True)    # ohne ?sprache= -> Filter = Seitensprache
+    assert '<option value="fr" lang="fr" selected>' in html
+
+
+def test_news_tagfilter_bleibt_beim_sprachwechsel(client, app):
+    _news(app, 2)
+    html = client.get('/news?tag=myco&sprache=de').get_data(as_text=True)
+    assert '<input type="hidden" name="tag" value="myco">' in html

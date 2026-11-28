@@ -1,0 +1,87 @@
+{#- Sporist-Antrag (/foerderer/antrag): Formular -> Vorschau -> eingereicht. Ablauf seit 27.11.2026 ohne Zahlung
+    beim Einreichen (omn/foerderer.py antrag, omn/sporist.py). Zustand aus der Route: preview / eingereicht. -#}
+{% extends 'site/kombi_base.html' %}
+{% from 'site/_fo_rahmen.html' import schritte, karte, fehlerliste, versteckt, css %}
+{%- set T = seitentexte('formulare') -%}
+{%- set zustand = 'eingereicht' if eingereicht else ('vorschau' if preview else 'formular') -%}
+{% block title %}{{ T('titel_antrag') }} – OpenMycoNet{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block extra_css %}{{ css() }}{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf fo-kopf">
+    <p class="marke"><a href="/mitmachen#sporist">{{ T('marke_sporist') }}</a></p>
+    {% if zustand == 'eingereicht' %}
+    <h1 id="titel">{{ T('eingegangen_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('antrag_eingegangen_lead') }}</p></div>
+    {% elif zustand == 'vorschau' %}
+    <h1 id="titel">{{ T('antrag_vorschau_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('antrag_vorschau_lead') }}</p></div>
+    {% else %}
+    <h1 id="titel">{{ T('antrag_formular_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('antrag_formular_lead') }}</p></div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="fo-rahmen">
+  {% if zustand == 'eingereicht' %}
+  {{ schritte(T, 2) }}
+  <div class="fo-text">
+    <p>{{ T('antrag_danach_1') }}</p>
+    <p class="mm-betont">{{ T('antrag_danach_2') }}</p>
+    <p>{{ T('antrag_danach_3') }}</p>
+    <p class="wh-verweise"><a href="/sporist-werden">{{ T('zurueck_sporist_werden') }}</a></p>
+  </div>
+
+  {% elif zustand == 'vorschau' %}
+  {{ schritte(T, 1) }}
+  {{ karte(data) }}
+  <dl class="fo-angaben">
+    <div><dt>{{ T('feld_jahresbeitrag') }}</dt><dd>{{ ('%.2f'|format(data.betrag))|replace('.', ',') }} €</dd></div>
+    <div><dt>{{ T('kurz_email') }}</dt><dd>{{ data.email }}</dd></div>
+    {% if data.ansprechpartner %}<div><dt>{{ T('feld_ansprechpartner') }}</dt><dd>{{ data.ansprechpartner }}</dd></div>{% endif %}
+  </dl>
+  <form class="fo-aktion" method="post" action="/foerderer/antrag">
+    <input type="hidden" name="action" value="submit">
+    {{ versteckt(data, ['firma', 'ansprechpartner', 'beschreibung', 'website', 'kategorie', 'email', 'betrag']) }}
+    <input type="hidden" name="logo_datei" value="{{ data.logo or '' }}">
+    <button type="submit" class="mm-knopf">{{ T('anfrage_senden') }}</button>
+    <a class="fo-zurueck" href="/foerderer/antrag">{{ T('eintrag_bearbeiten') }}</a>
+  </form>
+  <p class="fo-hinweis">{{ T('antrag_senden_hinweis') }}</p>
+
+  {% else %}
+  {{ schritte(T, 1) }}
+  {{ fehlerliste(fehler) }}
+  <form class="mm-formular fo-formular" method="post" action="/foerderer/antrag" enctype="multipart/form-data">
+    <input type="hidden" name="action" value="preview">
+    <input type="text" name="website_url" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="mm-feld"><span>{{ T('feld_firma') }}</span><input type="text" name="firma" required maxlength="120" value="{{ data.firma or '' }}"></label>
+    <label class="mm-feld"><span>{{ T('feld_ansprechpartner') }} <i>({{ T('freiwillig') }})</i></span><input type="text" name="ansprechpartner" autocomplete="name" value="{{ data.ansprechpartner or '' }}"></label>
+    <label class="mm-feld"><span>{{ T('feld_beschreibung') }} <i>({{ T('feld_beschreibung_hinweis') }})</i></span><textarea name="beschreibung" rows="4" minlength="20" maxlength="300" required>{{ data.beschreibung or '' }}</textarea></label>
+    <label class="mm-feld"><span>{{ T('feld_website') }} <i>({{ T('freiwillig') }})</i></span><input type="url" name="website" placeholder="https://" autocomplete="url" value="{{ data.website or '' }}"></label>
+    <label class="mm-feld"><span>{{ T('feld_kategorie') }}</span><select name="kategorie" required>
+      <option value="">{{ T('bitte_waehlen') }}</option>
+      {% for k in kategorien %}<option{% if data.kategorie == k %} selected{% endif %}>{{ k }}</option>{% endfor %}
+    </select></label>
+    <label class="mm-feld"><span>{{ T('feld_logo') }} <i>({{ T('feld_logo_hinweis') }})</i></span><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"></label>
+    <fieldset class="fo-betrag">
+      <legend>{{ T('feld_jahresbeitrag') }} <i>({{ T('feld_jahresbeitrag_hinweis') }})</i></legend>
+      {#- ungültige Beträge (nan, inf, Text) aus einem abgelehnten Absenden nicht wieder anzeigen #}
+      {%- set betrag = (data.betrag|int) if (data.betrag is number and data.betrag == data.betrag and 50 <= data.betrag <= 100000) else 50 %}
+      <div class="fo-betrag-wahl">
+        {% for b in betrag_optionen %}<label><input type="radio" name="betrag_wahl" value="{{ b }}"{% if b == betrag %} checked{% endif %}><span>{{ b }} €</span></label>{% endfor %}
+      </div>
+      <label class="mm-feld fo-betrag-frei"><span>{{ T('feld_eigener_betrag') }}</span><input type="number" name="betrag" min="50" step="1" value="{{ betrag }}"></label>
+    </fieldset>
+    <label class="mm-feld"><span>{{ T('feld_email_antrag') }} <i>({{ T('feld_email_antrag_hinweis') }})</i></span><input type="email" name="email" required autocomplete="email" value="{{ data.email or '' }}"></label>
+    <p class="fo-hinweis">{{ T('antrag_gleichwertig')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</p>
+    <button type="submit" class="mm-knopf">{{ T('vorschau_ansehen') }}</button>
+  </form>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

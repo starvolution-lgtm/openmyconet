@@ -20,7 +20,6 @@ import uuid
 import defusedxml.ElementTree as ET
 import xml.etree.ElementTree as _stdET  # nur fuers Serialisieren (tostring), kein Parsen
 from defusedxml.common import DefusedXmlException
-from datetime import timedelta
 from urllib.parse import urlencode, quote
 
 import requests
@@ -28,6 +27,7 @@ from flask import Blueprint, request, render_template, redirect, current_app, se
 from flask_mail import Message
 from PIL import Image, UnidentifiedImageError
 
+from omn import sporist
 from omn.bildgroessen import logo_fassung_erzeugen
 from omn.extensions import db, mail
 from omn.models import Foerderer, RechnungsZaehler
@@ -204,11 +204,11 @@ def antrag():
 
     action = request.form.get('action') if request.method == 'POST' else None
 
-    if action in ('preview', 'checkout'):
+    if action in ('preview', 'submit', 'checkout'):
         if request.form.get('website_url'):
             # Honeypot getroffen — stiller Leerlauf, kein Fehler, keine Speicherung.
             return render_template(
-                'site/foerderer_antrag.html', fehler=[], preview=False, data={},
+                'site/fo_antrag.html', fehler=[], preview=False, data={},
                 betrag_optionen=BETRAG_OPTIONEN, kategorien=KATEGORIEN, current_page='foerderer',
             )
         ip = request.remote_addr
@@ -254,7 +254,10 @@ def antrag():
             preview = True
             data['logo'] = logo_datei
 
-    elif action == 'checkout' and not fehler:
+    elif action in ('submit', 'checkout') and not fehler:
+        # Seit 27.11.2026 (Robby, „Sporist werden“): Anfrage OHNE Zahlung. Gezahlt wird erst nach
+        # der Annahme auf der Zahlungsseite (omn/sporist.py). 'checkout' bleibt als Alias fuer
+        # Formulare, die vor dem Deploy geoeffnet wurden.
         data = {
             'firma': (request.form.get('firma') or '').strip(),
             'ansprechpartner': (request.form.get('ansprechpartner') or '').strip(),
@@ -265,22 +268,21 @@ def antrag():
             'betrag': _parse_float(request.form.get('betrag'), 50),
             'logo': (request.form.get('logo_datei') or '').strip(),
         }
-        # Der Checkout-POST laesst sich ohne die Vorschau direkt abschicken --
-        # deshalb hier dieselben Pruefungen wie dort, nicht dem Formular vertrauen.
+        # Das Absenden laesst sich ohne die Vorschau direkt schicken -- deshalb hier
+        # dieselben Pruefungen wie dort, nicht dem Formular vertrauen.
         fehler.extend(_antrag_pruefen(data))
         if data['logo'] and not _LOGO_VORSCHAU.fullmatch(data['logo']):
             fehler.append('Logo: ungültige Angabe — bitte die Vorschau neu erzeugen.')
         if fehler:
             return render_template(
-                'site/foerderer_antrag.html', fehler=fehler, preview=False, data=data,
+                'site/fo_antrag.html', fehler=fehler, preview=False, data=data, eingereicht=False,
                 betrag_optionen=BETRAG_OPTIONEN, kategorien=KATEGORIEN, current_page='foerderer',
             )
 
-        token = secrets.token_hex(32)
-        laeuft_ab = (utcnow() + timedelta(days=365)).date()
-
         foerderer = Foerderer(
-            token=token,
+            token=secrets.token_hex(32),
+            status='eingereicht',
+            typ='foerderer',
             firma=data['firma'],
             ansprechpartner=data['ansprechpartner'],
             beschreibung=data['beschreibung'],
@@ -289,42 +291,93 @@ def antrag():
             email=data['email'],
             betrag=data['betrag'],
             logo_datei=data['logo'],
-            laeuft_ab_am=laeuft_ab,
         )
         db.session.add(foerderer)
         db.session.commit()
-        session['foerderer_token'] = token
-
-        paypal_base = (
-            'https://www.sandbox.paypal.com/cgi-bin/webscr' if _paypal_sandbox()
-            else 'https://www.paypal.com/cgi-bin/webscr'
+        # Konto jetzt anlegen/verknuepfen (wie bei Kooperationen); Sporist erst mit der Zahlung.
+        nutzer_finden_oder_anlegen(data['ansprechpartner'] or data['firma'], data['email'], sprache=_seitensprache(), ip=ip)
+        sporist.mail_anfrage_eingegangen(foerderer)
+        return render_template(
+            'site/fo_antrag.html', fehler=[], preview=False, data={}, eingereicht=True,
+            betrag_optionen=BETRAG_OPTIONEN, kategorien=KATEGORIEN, current_page='foerderer',
         )
-        params = {
-            'cmd': '_xclick',
-            'business': os.getenv('PAYPAL_EMAIL', ''),
-            'item_name': f"OpenMycoNet Förderer-Eintrag: {data['firma']}",
-            'item_number': f'FOERDERER-{foerderer.id}',
-            'amount': f"{data['betrag']:.2f}",
-            'currency_code': 'EUR',
-            'no_shipping': '1',
-            'notify_url': f'{_base_url()}/foerderer/ipn',
-            # Token NICHT in die Ruecksprung-URL (Browserverlauf, Logs, Referer): die
-            # Danke-Seite findet den Antrag ueber die Session. Antrag und Danke-Seite
-            # liegen beide auf BASE_URL, das Cookie (SameSite=Lax) kommt beim
-            # Ruecksprung von PayPal (Top-Level-GET) mit.
-            'return': f'{_base_url()}/foerderer/danke',
-            'cancel_return': LIVE_FOERDERER_URL,
-            'custom': token,
-            'charset': 'UTF-8',
-            'lc': 'DE',
-        }
-        return redirect(f'{paypal_base}?{urlencode(params)}')
 
     return render_template(
-        'site/foerderer_antrag.html',
-        fehler=fehler, preview=preview, data=data,
+        'site/fo_antrag.html',
+        fehler=fehler, preview=preview, data=data, eingereicht=False,
         betrag_optionen=BETRAG_OPTIONEN, kategorien=KATEGORIEN, current_page='foerderer',
     )
+
+
+def _paypal_weiterleitung(eintrag, betrag):
+    """PayPal-Checkout fuer einen angenommenen bzw. zu verlaengernden Sporist-Eintrag."""
+    paypal_base = (
+        'https://www.sandbox.paypal.com/cgi-bin/webscr' if _paypal_sandbox()
+        else 'https://www.paypal.com/cgi-bin/webscr'
+    )
+    params = {
+        'cmd': '_xclick',
+        'business': os.getenv('PAYPAL_EMAIL', ''),
+        'item_name': f'OpenMycoNet Sporist-Eintrag: {eintrag.firma}',
+        'item_number': f'SPORIST-{eintrag.id}',
+        'amount': f'{betrag:.2f}',
+        'currency_code': 'EUR',
+        'no_shipping': '1',
+        'notify_url': f'{_base_url()}/foerderer/ipn',
+        # Token NICHT in die Ruecksprung-URL (Browserverlauf, Logs, Referer): die
+        # Danke-Seite findet den Eintrag ueber die Session (SameSite=Lax, Top-Level-GET).
+        'return': f'{_base_url()}/foerderer/danke',
+        'cancel_return': sporist.zahlungsseite_url(eintrag),
+        'custom': eintrag.token,
+        'charset': 'UTF-8',
+        'lc': 'DE',
+    }
+    return redirect(f'{paypal_base}?{urlencode(params)}')
+
+
+@foerderer_bp.route('/foerderer/zahlung/<schluessel>', methods=['GET', 'POST'])
+def zahlung(schluessel):
+    """Zahlungsseite nach der Annahme bzw. zur Verlaengerung (Link aus der Mail). Erste Zahlung:
+    Betrag aus der Anfrage, fest. Verlaengerung: Betrag waehlbar ab 50 EUR, ohne neue Pruefung."""
+    eintrag = Foerderer.query.filter_by(zahlung_schluessel=schluessel, typ='foerderer').first() \
+        if schluessel else None
+    if not eintrag or not sporist.zahlung_erwartet(eintrag):
+        return render_template('site/fo_zahlung.html', zustand='ungueltig', e={}, fehler=[]), 404
+    verlaengerung = sporist.ist_verlaengerung(eintrag)
+    fehler = []
+    if request.method == 'POST':
+        if not ip_erlaubt(request.remote_addr, 'sporist_zahlung', limit=20, window=3600):
+            fehler.append('Zu viele Anfragen — bitte später erneut versuchen.')
+        betrag = eintrag.betrag
+        if verlaengerung and not fehler:
+            betrag = _parse_float(request.form.get('betrag'), 0)
+            if not (sporist.MIN_BETRAG <= betrag <= sporist.MAX_BETRAG):
+                fehler.append(f'Der Jahresbeitrag beginnt bei {sporist.MIN_BETRAG} Euro.')
+            else:
+                eintrag.betrag = betrag       # IPN prueft gegen diesen Betrag
+                db.session.commit()
+        if not fehler:
+            session['foerderer_token'] = eintrag.token
+            return _paypal_weiterleitung(eintrag, betrag)
+    return render_template('site/fo_zahlung.html', zustand='verlaengerung' if verlaengerung else 'erste',
+                           e=_zahlung_angaben(eintrag), bank=sporist.bankdaten(),
+                           zweck=sporist.verwendungszweck(eintrag), fehler=fehler, min_betrag=sporist.MIN_BETRAG)
+
+
+def _zahlung_angaben(eintrag, rechnung=None):
+    """Angaben für site/fo_zahlung.html (Betrag und Datum vorformatiert)."""
+    heute = utcnow().date()
+    bis = eintrag.laeuft_ab_am
+    return {'firma': eintrag.firma, 'betrag': f'{(eintrag.betrag or 0):.2f}'.replace('.', ',') + ' €',
+            'betrag_zahl': int(eintrag.betrag or sporist.MIN_BETRAG),
+            'bis': bis.strftime('%d.%m.%Y') if bis else '', 'aktiv': bool(bis and bis >= heute),
+            'rechnung': bool(rechnung or eintrag.rechnung_nr)}
+
+
+def _seitensprache():
+    """Sprache der Seite, auf der das Formular abgeschickt wurde (für das neue Konto)."""
+    from flask import g
+    return getattr(g, 'lang', 'de')
 
 
 # --- Kooperationsanfrage: ohne PayPal, landet als 'pending' zur manuellen Freigabe ---
@@ -342,7 +395,7 @@ def kooperation():
         if request.form.get('website_url'):
             # Honeypot getroffen — stiller Leerlauf, kein Fehler, keine Speicherung.
             return render_template(
-                'site/foerderer_kooperation.html', fehler=[], preview=False, eingereicht=False,
+                'site/fo_kooperation.html', fehler=[], preview=False, eingereicht=False,
                 data={}, kategorien=KATEGORIEN, current_page='foerderer',
             )
         ip = request.remote_addr
@@ -358,6 +411,8 @@ def kooperation():
             'website': (request.form.get('website') or '').strip(),
             'kategorie': (request.form.get('kategorie') or '').strip(),
             'email': (request.form.get('email') or '').strip(),
+            # Einverstaendnis zur Nennung auf der Webseite (seit 27.11.2026, Robby)
+            'oeffentlich_nennen': bool(request.form.get('oeffentlich_nennen')),
         }
         if len(data['firma']) < 2:
             fehler.append('Firmenname ist zu kurz.')
@@ -405,12 +460,14 @@ def kooperation():
             'kategorie': (request.form.get('kategorie') or '').strip(),
             'email': (request.form.get('email') or '').strip(),
             'logo': (request.form.get('logo_datei') or '').strip(),
+            'oeffentlich_nennen': bool(request.form.get('oeffentlich_nennen')),
         }
 
         foerderer = Foerderer(
             token=secrets.token_hex(32),
             status='pending',
             typ='kooperation',
+            oeffentlich_nennen=data['oeffentlich_nennen'],
             firma=data['firma'],
             ansprechpartner=data['ansprechpartner'],
             beschreibung=data['beschreibung'],
@@ -427,14 +484,14 @@ def kooperation():
         # Nutzer-Account bereits jetzt anlegen/verknuepfen (E-Mail-Abgleich) --
         # rolle bleibt bewusst mycelist, das Hyphist-Upgrade erfolgt erst bei
         # manueller Freigabe im Admin-Panel (siehe admin.py, action='activate').
-        nutzer_finden_oder_anlegen(data['ansprechpartner'], data['email'], sprache='de', ip=ip)
+        nutzer_finden_oder_anlegen(data['ansprechpartner'], data['email'], sprache=_seitensprache(), ip=ip)
 
         _mail_kooperationsanfrage_admin(foerderer)
         eingereicht = True
         data = {}
 
     return render_template(
-        'site/foerderer_kooperation.html',
+        'site/fo_kooperation.html',
         fehler=fehler, preview=preview, eingereicht=eingereicht, data=data,
         kategorien=KATEGORIEN, current_page='foerderer',
     )
@@ -524,6 +581,22 @@ def ipn():
     if not token or not txn_id:
         return '', 200
 
+    # Neuer Ablauf (27.11.2026): angenommene Anfrage oder Verlaengerung -> sofort verbuchen,
+    # die inhaltliche Pruefung war vorher (Robby). Doppelte IPN derselben Transaktion: ignorieren.
+    from omn.models import SporistZahlung
+    neu = Foerderer.query.filter(Foerderer.token == token, Foerderer.typ == 'foerderer',
+                                 Foerderer.status.in_(['angenommen', 'active', 'abgelaufen'])).first()
+    if neu:
+        if SporistZahlung.query.filter_by(paypal_txn_id=txn_id).first():
+            return '', 200
+        if request.form.get('mc_currency', '') != 'EUR' or betrag < (neu.betrag or MIN_BETRAG) - 0.005:
+            logger.error("PayPal-IPN: Zahlung passt nicht zum Sporist-Eintrag (%s, erwartet %s EUR, erhalten "
+                         "%s %s, txn %s)", neu.id, neu.betrag, betrag, request.form.get('mc_currency', ''), txn_id)
+            return '', 200
+        sporist.zahlung_verbuchen(neu, betrag, 'paypal', txn_id)
+        return '', 200
+
+    # Alt-Weg (Antraege von vor dem 27.11.2026, Status 'pending'): wie bisher.
     foerderer = Foerderer.query.filter_by(token=token, status='pending').first()
     if not foerderer:
         return '', 200  # bereits verarbeitet oder ungültig
@@ -590,7 +663,10 @@ def _rechnung_pdf_pfad(nr):
     return os.path.join(directory, f'{nr}.pdf')
 
 
-def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id):
+def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id, leistung=None, bezahlt_text=None, schluss=None):
+    """Rechnungs-PDF. Ohne die Schluesselwoerter der alte Wortlaut (Foerderer-Rechnungen vor dem
+    27.11.2026); der neue Sporist-Ablauf (omn/sporist.py) uebergibt Leistung mit Zeitraum, Zahlungsweg
+    und Schlusstext. txn_id leer -> Zeile 'PayPal Transakt.-ID' entfaellt (Ueberweisung)."""
     from fpdf import FPDF
 
     pfad = _rechnung_pdf_pfad(nr)
@@ -620,8 +696,9 @@ def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id):
     felder = [
         ('Rechnungsnummer', nr),
         ('Datum', utcnow().strftime('%d.%m.%Y')),
-        ('PayPal Transakt.-ID', txn_id),
     ]
+    if txn_id:
+        felder.append(('PayPal Transakt.-ID', txn_id))
     for lbl, val in felder:
         pdf.set_font('Helvetica', 'B', 10)
         pdf.cell(60, 7, f'{lbl}:', ln=0)
@@ -645,7 +722,7 @@ def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id):
 
     betrag_str = f'{betrag:.2f}'.replace('.', ',') + ' EUR'
     pdf.set_font('Helvetica', '', 10)
-    pdf.cell(120, 8, 'Förderer-Partnerschaft OpenMycoNet (1 Jahr)', border=1)
+    pdf.cell(120, 8, leistung or 'Förderer-Partnerschaft OpenMycoNet (1 Jahr)', border=1)
     pdf.cell(0, 8, betrag_str, border=1, ln=1, align='R')
 
     pdf.ln(2)
@@ -659,15 +736,15 @@ def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id):
     pdf.multi_cell(
         0, 5,
         'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).\n'
-        + (f'Bezahlt via PayPal am {foerderer.bezahlt_am.strftime("%d.%m.%Y")}.' if foerderer.bezahlt_am
-           else 'Bezahlt via PayPal.'),
+        + (bezahlt_text or (f'Bezahlt via PayPal am {foerderer.bezahlt_am.strftime("%d.%m.%Y")}.'
+                            if foerderer.bezahlt_am else 'Bezahlt via PayPal.')),
     )
     pdf.ln(4)
     pdf.set_font('Helvetica', '', 9)
     pdf.multi_cell(
         0, 5,
-        'Vielen Dank für Ihre Unterstützung von OpenMycoNet!\n'
-        'Ihr Eintrag ist jetzt in der Fördererliste sichtbar.',
+        schluss or ('Vielen Dank für Ihre Unterstützung von OpenMycoNet!\n'
+                    'Ihr Eintrag ist jetzt in der Fördererliste sichtbar.'),
     )
 
     pdf.output(pfad)
@@ -809,7 +886,22 @@ def danke():
         return redirect(url_for('foerderer.danke'))
     token = session.get('foerderer_token')
     foerderer = Foerderer.query.filter_by(token=token).first() if token else None
-    return render_template('foerderer_danke.html', foerderer=foerderer)
+    # Neuer Ablauf: Rechnung haengt an der juengsten Zahlung -> Download-Schluessel in die Session.
+    neue_rechnung = None
+    if foerderer:
+        from omn.models import SporistZahlung
+        neue_rechnung = (SporistZahlung.query.filter_by(foerderer_id=foerderer.id)
+                         .order_by(SporistZahlung.id.desc()).first())
+        if neue_rechnung and neue_rechnung.rechnung_token:
+            session['rechnung_token'] = neue_rechnung.rechnung_token
+    if foerderer and foerderer.status == 'active':
+        zustand = 'danke'
+    elif foerderer and foerderer.status in ('angenommen', 'abgelaufen', 'pending'):
+        zustand = 'wartet'            # PayPal-IPN steht noch aus (pending: Antraege vor dem 27.11.2026)
+    else:
+        zustand = 'danke_allgemein'   # u. a. zahlung_eingegangen (alter Ablauf) oder ohne Sitzung
+    return render_template('site/fo_zahlung.html', zustand=zustand,
+                           e=_zahlung_angaben(foerderer, neue_rechnung) if foerderer else {})
 
 
 def _rechnung_foerderer():
@@ -843,6 +935,22 @@ def rechnung():
             abort(403)
         session['rechnung_token'] = f.rechnung_token
         return redirect(url_for('foerderer.rechnung'))
+
+    # Rechnungen je Jahresbeitrag (seit 27.11.2026, Tabelle sporist_zahlung) zuerst.
+    from omn.models import SporistZahlung
+    rt = session.get('rechnung_token')
+    zahlung = SporistZahlung.query.filter_by(rechnung_token=rt).first() if rt else None
+    if zahlung and zahlung.rechnung_nr:
+        eintrag = Foerderer.query.get(zahlung.foerderer_id)
+        pfad = _rechnung_pdf_pfad(zahlung.rechnung_nr)
+        if not os.path.exists(pfad) and eintrag:
+            sporist.rechnung_pdf(zahlung, eintrag)
+        if not os.path.exists(pfad):
+            abort(500)
+        antwort = send_file(pfad, mimetype='application/pdf', as_attachment=True,
+                            download_name=f'Rechnung_{zahlung.rechnung_nr}.pdf')
+        antwort.headers['Cache-Control'] = 'no-store'
+        return antwort
 
     foerderer = _rechnung_foerderer()
     if not foerderer or not foerderer.rechnung_nr:

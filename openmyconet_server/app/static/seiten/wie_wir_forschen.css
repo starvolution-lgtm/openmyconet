@@ -1,0 +1,97 @@
+/* „Wie wir forschen“ – Gestaltungsentwurf 1 (26.11.2026). Ergänzt startseite_neu.css, unterseite.css,
+   was_wir_wissen.css und was_wir_herausfinden.css (Bildstreifen, Kennzeilen, Quellen, Handy-Regeln).
+   Neu: Weg einer Messung, „Wo wir heute stehen“, Labor/Freiland, Reizgrundsätze, vier Datenebenen. */
+
+.wf-bild-platzhalter{height:clamp(150px,22vh,220px);display:flex;align-items:center;justify-content:center;padding:1rem;border:1px dashed rgba(255,255,255,.35);color:rgba(255,255,255,.7);font:500 .8rem/1.4 'JetBrains Mono',monospace;text-align:center}
+.wf-h3{margin:2rem 0 .5rem!important;font:italic 400 1.35rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.wf-betont{font:italic 1.2rem/1.5 'Playfair Display',Georgia,serif;color:var(--stark)}
+
+/* ---------- Der Weg einer Messung ---------- */
+.wf-weg{max-width:1100px;margin:1.6rem auto 2rem}
+.wf-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr 1fr;gap:0 1.6rem;counter-reset:none}
+.wf-schritte li{position:relative;padding:.8rem 0 .4rem;border-top:2px solid var(--akzent)}
+.wf-schritte li+li::before{content:"→";position:absolute;left:-1.25rem;top:.55rem;font:400 1.1rem/1 'Playfair Display',serif;color:var(--akzent)}
+.wf-schritte .wf-gleichzeitig{background:rgba(43,106,69,.07);border-top-color:#2b6a45;padding-left:.9rem;padding-right:.9rem}
+.wf-nr{margin:0;font:400 2rem/1 'Playfair Display',Georgia,serif;color:var(--akzent)}
+.wf-gleichzeitig .wf-nr{color:#2b6a45}
+.wf-schritte h3{margin:.4rem 0 .4rem!important;font:italic 400 1.15rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.wf-schritte p{font-size:.96rem;line-height:1.6;margin:0 0 .5rem}
+.wf-zusatz{font:500 .72rem/1.3 'JetBrains Mono',monospace!important;letter-spacing:.06em;text-transform:uppercase;color:#2b6a45}
+.wf-ruecklauf{position:relative;margin:.6rem 0 1rem;height:2.2rem;border:1.5px dashed var(--akzent);border-top:0;border-radius:0 0 10px 10px}
+.wf-ruecklauf span{position:absolute;left:50%;bottom:-.75rem;transform:translateX(-50%);padding:0 .7rem;background:var(--papier,#f5f0e4);font:italic .95rem/1.4 'Playfair Display',Georgia,serif;color:var(--akzent)}
+.wf-ruecklauf::before{content:"↑";position:absolute;left:-.42rem;top:-.55rem;font:1rem/1 sans-serif;color:var(--akzent)}
+
+/* ---------- Labor und Freiland ---------- */
+.wf-zwei-orte{display:grid;grid-template-columns:1fr 1fr;max-width:1000px;margin:.6rem auto 1.4rem;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.wf-zwei-orte>div{padding:1.1rem 1.8rem .8rem}
+.wf-zwei-orte>div:first-child{padding-left:0}
+.wf-zwei-orte>div+div{border-left:1px solid var(--linie);padding-right:0}
+.wf-zwei-orte p{font-size:1.04rem;line-height:1.68}
+
+/* ---------- „Wo wir heute stehen“ ---------- */
+.wf-stand{margin:1.6rem 0 1.2rem;padding:.9rem 1.2rem .4rem;border-left:3px solid #2b6a45;background:rgba(255,255,255,.55)}
+.wf-stand-marke{margin:0 0 .45rem!important;font:500 .74rem/1.4 'JetBrains Mono',monospace!important;letter-spacing:.1em;text-transform:uppercase;color:#2b6a45}
+.wf-stand p:not(.wf-stand-marke){font-size:1rem;line-height:1.62}
+.ton-dunkel .wf-stand{background:rgba(255,255,255,.06);border-left-color:#d9a63c}
+.ton-dunkel .wf-stand-marke{color:#d9a63c}
+
+/* ---------- Wiederholungen ---------- */
+.wf-wiederholung{margin-top:1rem!important;margin-bottom:1.4rem!important}
+.wf-frage{font:italic 1rem/1.5 'Playfair Display',Georgia,serif!important;color:var(--stark)}
+
+/* ---------- Reizgrundsätze ---------- */
+.wf-reize-kapitel{padding-top:2.6rem!important}
+.wf-grundsaetze{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;max-width:1000px;margin:0 auto}
+.wf-grundsaetze>div{border-top:1px solid var(--linie);padding:1.1rem 0 .6rem}
+.wf-grundsaetze .wf-breit{grid-column:1 / -1}
+.wf-grundsaetze h3{margin:0 0 .5rem!important;font:italic 400 1.3rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.wf-grundsaetze h3+p{margin-top:0}
+.wf-grundsaetze p+h3{margin-top:1.4rem!important}
+.wf-grundsaetze p{font-size:1.02rem;line-height:1.66}
+.wf-folgen{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-top:.6rem}
+.wf-folgen>div{padding:.9rem 1.2rem .4rem;background:rgba(255,255,255,.5);border-top:2px solid var(--akzent)}
+
+/* ---------- Auswerten ---------- */
+.wf-fragenliste{font-style:italic;color:var(--leise)}
+
+/* ---------- Gemeinsam messen ---------- */
+.wf-ortskenntnis ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
+.wf-ortskenntnis li{margin:.3rem 0;font:italic 1.1rem/1.45 'Playfair Display',Georgia,serif;color:var(--stark)}
+.wf-verweis{margin-top:1.4rem}
+
+/* ---------- Vier Datenebenen ---------- */
+/* Keine Pfeile: Ebenen kommen hinzu („+“), die Rohdaten bleiben als durchgehende Grundlage (Robby 26.11.) */
+.wf-ebenen-rahmen{max-width:1100px;margin:1.2rem auto 1.6rem}
+.wf-ebenen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.6rem}
+.wf-ebenen li{position:relative;padding:.8rem 0 .6rem;border-top:2px solid var(--akzent)}
+.wf-ebenen li+li::before{content:"+";position:absolute;left:-1.18rem;top:.45rem;font:400 1.3rem/1 'Playfair Display',serif;color:var(--akzent)}
+.wf-ebenen .wf-roh{border-top-color:#2b6a45}
+.wf-ebene-nr{margin:0;font:400 2rem/1 'Playfair Display',Georgia,serif;color:var(--akzent)}
+.wf-roh .wf-ebene-nr{color:#2b6a45}
+.wf-ebene-art{margin:.3rem 0 0!important;font:500 .7rem/1.3 'JetBrains Mono',monospace!important;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}
+.wf-roh .wf-ebene-art{color:#2b6a45}
+.wf-ebenen-basis{margin:.4rem 0 0;padding:.65rem 1rem;background:rgba(43,106,69,.1);border-top:2px solid #2b6a45;font:italic 1rem/1.5 'Playfair Display',Georgia,serif;color:var(--stark);text-align:center}
+.wf-ebenen h3{margin:.4rem 0 .4rem!important;font:italic 400 1.15rem/1.3 'Playfair Display',Georgia,serif!important;color:var(--stark)!important}
+.wf-ebenen p{font-size:.96rem;line-height:1.6;margin:0 0 .5rem}
+
+/* ---------- Schmal ---------- */
+@media (max-width:980px){
+  .wf-schritte,.wf-ebenen{grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem}
+  .wf-schritte li+li::before,.wf-ebenen li+li::before{display:none}
+  .wf-ruecklauf{display:none}
+  .wf-grundsaetze,.wf-folgen{grid-template-columns:1fr}
+  .wf-folgen{gap:1rem}
+}
+@media (max-width:760px){
+  .wf-schritte,.wf-ebenen,.wf-zwei-orte{grid-template-columns:1fr}
+  .wf-schritte{gap:0}
+  .wf-schritte li{padding-left:3rem;border-top:0;border-left:2px solid var(--akzent);padding-bottom:1rem;margin-left:.6rem}
+  .wf-schritte .wf-gleichzeitig{border-left-color:#2b6a45;padding-left:3rem}
+  .wf-schritte .wf-nr{position:absolute;left:.7rem;top:.75rem;font-size:1.5rem}
+  .wf-schritte li::after{content:"";position:absolute;left:-6px;top:1rem;width:10px;height:10px;border-radius:50%;background:var(--akzent)}
+  .wf-schritte .wf-gleichzeitig::after{background:#2b6a45}
+  .wf-zwei-orte>div{padding:1rem 0!important}
+  .wf-zwei-orte>div+div{border-left:0;border-top:1px solid var(--linie)}
+  .wf-ebenen{gap:1rem}
+  .wf-stand{padding:.8rem .9rem .3rem}
+}

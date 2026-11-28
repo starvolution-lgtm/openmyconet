@@ -1,6 +1,6 @@
 {
  "_hinweis": "Öffentliches Quellenverzeichnis von OpenMycoNet. Erzeugt aus dem internen Arbeitsbestand; nur freigegebene Inhalte.",
- "stand": "2026-11-25",
+ "stand": "2026-11-26",
  "quellen": [
   {
    "id": "Q0001",
@@ -199,7 +199,8 @@
    "doi": "10.1111/j.1469-8137.2009.03069.x",
    "url": "https://doi.org/10.1111/j.1469-8137.2009.03069.x",
    "pmid": "19878460",
-   "zugang": "ungeprueft",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/j.1469-8137.2009.03069.x",
    "themen": [
     "netzwerke"
    ],
@@ -829,7 +830,8 @@
    "url": "https://doi.org/10.1038/s41467-026-69301-7",
    "pmid": "41741418",
    "pmcid": "PMC13046925",
-   "zugang": "ungeprueft",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://www.nature.com/articles/s41467-026-69301-7",
    "themen": [
     "leben-im-boden"
    ],
@@ -958,7 +960,8 @@
    "doi": "10.1016/j.cub.2023.02.027",
    "url": "https://doi.org/10.1016/j.cub.2023.02.027",
    "pmid": "37279689",
-   "zugang": "ungeprueft",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://www.sciencedirect.com/science/article/pii/S0960982223001677",
    "themen": [
     "leben-im-boden"
    ],
@@ -1833,11 +1836,11 @@
    ],
    "texte": {
     "zeigt": {
-     "de": "Zwei Roboter wurden über die elektrische Aktivität von lebendem Myzel gesteuert; eine abgeschirmte Schnittstelle erlaubte nach Angaben der Autoren stabile Langzeitaufzeichnungen. Zeigt, dass sich solche Signale unter den Versuchsbedingungen technisch nutzen lassen – über ihre Bedeutung für den Pilz sagt das nichts.",
-     "en": "Two robots were controlled via the electrical activity of living mycelium; according to the authors, a shielded interface allowed stable long-term recordings. Shows that such signals can be used technically under the experimental conditions – it says nothing about their significance for the fungus.",
-     "nl": "Twee robots werden aangestuurd via de elektrische activiteit van levend mycelium; volgens de auteurs maakte een afgeschermde interface stabiele langetermijnregistraties mogelijk. Laat zien dat zulke signalen onder de proefomstandigheden technisch bruikbaar zijn – over hun betekenis voor de schimmel zegt dat niets.",
-     "fr": "Deux robots ont été pilotés par l’activité électrique de mycélium vivant ; selon les auteurs, une interface blindée a permis des enregistrements stables de longue durée. Montre que de tels signaux peuvent être exploités techniquement dans les conditions de l’expérience – cela ne dit rien de leur signification pour le champignon.",
-     "es": "Dos robots se controlaron mediante la actividad eléctrica de micelio vivo; según los autores, una interfaz apantallada permitió registros estables de larga duración. Muestra que tales señales pueden aprovecharse técnicamente en las condiciones del experimento; no dice nada sobre su significado para el hongo."
+     "de": "Zwei Roboter wurden über die elektrische Aktivität von lebendem Myzel gesteuert; gezielte UV-Licht-Reize auf das Myzel veränderten dabei ihren Bewegungsablauf. Eine abgeschirmte Schnittstelle erlaubte nach Angaben der Autoren stabile Langzeitaufzeichnungen. Zeigt, dass sich solche Signale unter den Versuchsbedingungen technisch nutzen lassen – über ihre Bedeutung für den Pilz sagt das nichts.",
+     "en": "Two robots were controlled via the electrical activity of living mycelium; targeted UV light stimulation of the mycelium altered their gaits. According to the authors, a shielded interface allowed stable long-term recordings. Shows that such signals can be used technically under the experimental conditions – it says nothing about their significance for the fungus.",
+     "nl": "Twee robots werden aangestuurd via de elektrische activiteit van levend mycelium; gerichte uv-lichtprikkels op het mycelium veranderden daarbij hun bewegingspatroon. Volgens de auteurs maakte een afgeschermde interface stabiele langetermijnregistraties mogelijk. Laat zien dat zulke signalen onder de proefomstandigheden technisch bruikbaar zijn – over hun betekenis voor de schimmel zegt dat niets.",
+     "fr": "Deux robots ont été pilotés par l’activité électrique de mycélium vivant ; des stimulations ciblées du mycélium par lumière UV ont modifié leur démarche. Selon les auteurs, une interface blindée a permis des enregistrements stables de longue durée. Montre que de tels signaux peuvent être exploités techniquement dans les conditions de l’expérience – cela ne dit rien de leur signification pour le champignon.",
+     "es": "Dos robots se controlaron mediante la actividad eléctrica de micelio vivo; la estimulación dirigida del micelio con luz UV modificó su forma de desplazarse. Según los autores, una interfaz apantallada permitió registros estables de larga duración. Muestra que tales señales pueden aprovecharse técnicamente en las condiciones del experimento; no dice nada sobre su significado para el hongo."
     }
    },
    "im_chatbot": true,
@@ -2131,7 +2134,7 @@
    },
    "doi": "10.1007/bf01167867",
    "url": "https://doi.org/10.1007/BF01167867",
-   "zugang": "ungeprueft",
+   "zugang": "nur_abstract",
    "themen": [
     "elektrische-aktivitaet"
    ],
@@ -2449,7 +2452,8 @@
    "url": "https://doi.org/10.1038/s41598-024-66223-6",
    "pmid": "38971913",
    "pmcid": "PMC11227530",
-   "zugang": "ungeprueft",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://www.nature.com/articles/s41598-024-66223-6",
    "themen": [
     "elektrische-aktivitaet"
    ],
@@ -2788,7 +2792,8 @@
    "doi": "10.1111/nph.14976",
    "url": "https://doi.org/10.1111/nph.14976",
    "pmid": "29355963",
-   "zugang": "ungeprueft",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.14976",
    "themen": [
     "leben-im-boden"
    ],
@@ -3021,7 +3026,8 @@
    },
    "doi": "10.1111/j.1469-8137.2004.01159.x",
    "url": "https://doi.org/10.1111/j.1469-8137.2004.01159.x",
-   "zugang": "ungeprueft",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/j.1469-8137.2004.01159.x",
    "themen": [
     "leben-im-boden"
    ],
@@ -3073,7 +3079,8 @@
    },
    "doi": "10.1111/1365-2664.12815",
    "url": "https://doi.org/10.1111/1365-2664.12815",
-   "zugang": "ungeprueft",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2664.12815",
    "themen": [
     "leben-im-boden"
    ],
@@ -3089,6 +3096,138 @@
    "im_chatbot": true,
    "aufgenommen": "2026-11-25",
    "freigegeben": "2026-11-25"
+  },
+  {
+   "id": "Q0053",
+   "kennung": "jayne-quigley-2014",
+   "art": "metaanalyse",
+   "status": "veroeffentlicht",
+   "autoren": [
+    {
+     "nachname": "Jayne",
+     "vorname": "Benjamin"
+    },
+    {
+     "nachname": "Quigley",
+     "vorname": "Martin"
+    }
+   ],
+   "jahr": 2014,
+   "jahr_druck": 2014,
+   "jahr_online": 2013,
+   "titel": "Influence of arbuscular mycorrhiza on growth and reproductive response of plants under water deficit: a meta-analysis",
+   "erschienen_in": {
+    "zeitschrift": "Mycorrhiza",
+    "band": "24",
+    "heft": "2",
+    "seiten": "109-119"
+   },
+   "doi": "10.1007/s00572-013-0515-x",
+   "url": "https://doi.org/10.1007/s00572-013-0515-x",
+   "zugang": "nur_abstract",
+   "themen": [
+    "leben-im-boden"
+   ],
+   "texte": {
+    "zeigt": {
+     "de": "Metaanalyse von Gewächshaus- und Feldversuchen: Unter Wassermangel wuchsen Pflanzen mit arbuskulärer Mykorrhiza im Mittel besser und bildeten mehr Ertrag als Pflanzen ohne; mehrjährige Pflanzen profitierten stärker als einjährige.",
+     "en": "Meta-analysis of greenhouse and field experiments: under water deficit, plants with arbuscular mycorrhiza grew better on average and produced more yield than plants without; perennial plants benefited more than annuals.",
+     "nl": "Meta-analyse van kas- en veldproeven: bij watertekort groeiden planten met arbusculaire mycorrhiza gemiddeld beter en leverden ze meer opbrengst dan planten zonder; meerjarige planten profiteerden meer dan eenjarige.",
+     "fr": "Méta-analyse d’essais en serre et au champ : en situation de manque d’eau, les plantes avec mycorhizes arbusculaires ont en moyenne mieux poussé et donné un meilleur rendement que les plantes sans ; les plantes vivaces en ont davantage profité que les annuelles.",
+     "es": "Metaanálisis de ensayos en invernadero y en campo: con déficit hídrico, las plantas con micorriza arbuscular crecieron en promedio mejor y dieron más rendimiento que las plantas sin ella; las plantas perennes se beneficiaron más que las anuales."
+    }
+   },
+   "im_chatbot": true,
+   "aufgenommen": "2026-11-25",
+   "freigegeben": "2026-11-25"
+  },
+  {
+   "id": "Q0054",
+   "kennung": "pena-tibbett-2024",
+   "art": "review",
+   "status": "veroeffentlicht",
+   "autoren": [
+    {
+     "nachname": "Pena",
+     "vorname": "Rodica"
+    },
+    {
+     "nachname": "Tibbett",
+     "vorname": "Mark"
+    }
+   ],
+   "jahr": 2024,
+   "jahr_druck": 2024,
+   "jahr_online": 2024,
+   "titel": "Mycorrhizal symbiosis and the nitrogen nutrition of forest trees",
+   "erschienen_in": {
+    "zeitschrift": "Applied Microbiology and Biotechnology",
+    "band": "108",
+    "heft": "1",
+    "seiten": "461"
+   },
+   "doi": "10.1007/s00253-024-13298-w",
+   "url": "https://doi.org/10.1007/s00253-024-13298-w",
+   "zugang": "verlag_frei",
+   "zugang_link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384646/",
+   "themen": [
+    "leben-im-boden"
+   ],
+   "texte": {
+    "zeigt": {
+     "de": "Übersichtsarbeit zur Stickstoffversorgung von Waldbäumen über Mykorrhiza. Beschreibt unter anderem den Aufbau der Ektomykorrhiza mit Pilzmantel und Hartigschem Netz; das Netz ist nach Theodor Hartig benannt, der es 1842 beschrieb, aber für Pflanzengewebe hielt.",
+     "en": "Review of the nitrogen supply of forest trees via mycorrhiza. Among other things, it describes the structure of ectomycorrhiza with fungal mantle and Hartig net; the net is named after Theodor Hartig, who described it in 1842 but took it for plant tissue.",
+     "nl": "Overzichtsartikel over de stikstofvoorziening van bosbomen via mycorrhiza. Beschrijft onder meer de opbouw van de ectomycorrhiza met schimmelmantel en Hartignet; het net is genoemd naar Theodor Hartig, die het in 1842 beschreef maar voor plantenweefsel hield.",
+     "fr": "Synthèse sur l’approvisionnement en azote des arbres forestiers par les mycorhizes. Décrit notamment la structure de l’ectomycorhize, avec son manteau fongique et son réseau de Hartig ; ce réseau porte le nom de Theodor Hartig, qui l’a décrit en 1842 mais l’a pris pour un tissu végétal.",
+     "es": "Revisión sobre el suministro de nitrógeno de los árboles forestales a través de la micorriza. Describe, entre otras cosas, la estructura de la ectomicorriza con su manto fúngico y la red de Hartig; la red lleva el nombre de Theodor Hartig, que la describió en 1842 pero la tomó por tejido vegetal."
+    }
+   },
+   "im_chatbot": true,
+   "aufgenommen": "2026-11-25",
+   "freigegeben": "2026-11-25"
+  },
+  {
+   "id": "Q0055",
+   "kennung": "buffi-2025-daten",
+   "art": "datensatz",
+   "status": "veroeffentlicht",
+   "autoren": [
+    {
+     "nachname": "Buffi",
+     "vorname": "Matteo"
+    }
+   ],
+   "jahr": 2025,
+   "titel": "Detection of electrical signals in fungal mycelia in response to external stimuli; Buffi et al.",
+   "erschienen_in": {
+    "verlag": "Mendeley Data"
+   },
+   "doi": "10.17632/srkxbkh6sp.1",
+   "url": "https://doi.org/10.17632/srkxbkh6sp.1",
+   "zugang": "frei_abrufbar",
+   "zugang_link": "https://data.mendeley.com/datasets/srkxbkh6sp/1",
+   "themen": [
+    "elektrische-aktivitaet"
+   ],
+   "texte": {
+    "zeigt": {
+     "de": "Frei veröffentlichte Messdaten (CC BY 4.0) zur Laborstudie von Buffi et al. (2025): Aufzeichnungen der elektrischen Aktivität eines Bodenpilzes über mehrere Kanäle, darunter Kanäle ohne Pilz als Kontrolle, auch bei der Zugabe von Hemmstoffen.",
+     "en": "Openly published measurement data (CC BY 4.0) from the laboratory study by Buffi et al. (2025): recordings of the electrical activity of a soil fungus across several channels, including channels without fungus as controls, also during the addition of inhibitors.",
+     "nl": "Vrij gepubliceerde meetgegevens (CC BY 4.0) bij het laboratoriumonderzoek van Buffi et al. (2025): registraties van de elektrische activiteit van een bodemschimmel via meerdere kanalen, waaronder kanalen zonder schimmel als controle, ook bij toevoeging van remmers.",
+     "fr": "Données de mesure publiées en libre accès (CC BY 4.0) issues de l’étude de laboratoire de Buffi et al. (2025) : enregistrements de l’activité électrique d’un champignon du sol sur plusieurs canaux, dont des canaux sans champignon servant de témoins, y compris lors de l’ajout d’inhibiteurs.",
+     "es": "Datos de medición publicados en abierto (CC BY 4.0) del estudio de laboratorio de Buffi et al. (2025): registros de la actividad eléctrica de un hongo del suelo en varios canales, entre ellos canales sin hongo como control, también al añadir inhibidores."
+    },
+    "heranziehen": {
+     "de": "Grundlage unserer Prüfung eines Auswerteverfahrens an veröffentlichten Messdaten (Seite „Wo wir stehen“).",
+     "en": "Basis of our test of an analysis method on published measurement data (page “Where we stand”).",
+     "nl": "Basis van onze toetsing van een analysemethode op gepubliceerde meetgegevens (pagina ‘Waar we staan’).",
+     "fr": "Base de notre test d’une méthode d’analyse sur des données de mesure publiées (page « Où nous en sommes »).",
+     "es": "Base de nuestra prueba de un método de análisis con datos de medición publicados (página «Dónde estamos»)."
+    }
+   },
+   "im_chatbot": true,
+   "aufgenommen": "2026-11-26",
+   "freigegeben": "2026-11-26"
   }
  ],
  "seiten": {
@@ -3129,14 +3268,53 @@
    "Q0049",
    "Q0046",
    "Q0047",
+   "Q0054",
+   "Q0053",
    "Q0050",
    "Q0014",
    "Q0021",
    "Q0051",
    "Q0012",
    "Q0052",
+   "Q0040",
    "Q0039",
    "Q0041"
+  ],
+  "was-wir-herausfinden": [
+   "Q0023",
+   "Q0025",
+   "Q0030",
+   "Q0027",
+   "Q0039",
+   "Q0041",
+   "Q0026",
+   "Q0032",
+   "Q0021",
+   "Q0034",
+   "Q0038",
+   "Q0035",
+   "Q0037",
+   "Q0040",
+   "Q0036",
+   "Q0028",
+   "Q0053",
+   "Q0014"
+  ],
+  "wie-wir-forschen": [
+   "Q0020",
+   "Q0021",
+   "Q0039",
+   "Q0025",
+   "Q0030",
+   "Q0036",
+   "Q0035",
+   "Q0045",
+   "Q0044",
+   "Q0043"
+  ],
+  "wo-wir-stehen": [
+   "Q0025",
+   "Q0055"
   ]
  },
  "aenderungen": [],

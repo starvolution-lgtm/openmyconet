@@ -1,0 +1,950 @@
+{
+ "_hinweis": "Startseite (Website-Neuordnung). Wortlaut = Vorschau Startseite_Vorschau/startseite_neu.html (Fassung Robby 26.11.2026, abgeglichen mit den Unterseiten), Deutsch maßgeblich. Übersetzt en/nl/fr/es am 28.11.2026 (du-Anrede, Begriffe wie auf den übrigen Seiten; Leitsatz = FAQ Frage 22). Forschungsfragen + Projektstand kommen aus den zentralen Ablagen, nicht aus dieser Datei. Eingebaut 28.11.2026.",
+ "texte": {
+  "titel_seite": {
+   "de": "OpenMycoNet – Wir verändern die Natur jeden Tag. Wir sollten sie besser verstehen.",
+   "en": "OpenMycoNet – We change nature every day. We should understand it better.",
+   "nl": "OpenMycoNet – We veranderen de natuur elke dag. We zouden haar beter moeten begrijpen.",
+   "fr": "OpenMycoNet – Nous transformons la nature chaque jour. Nous devrions mieux la comprendre.",
+   "es": "OpenMycoNet – Cambiamos la naturaleza cada día. Deberíamos comprenderla mejor."
+  },
+  "meta_beschreibung": {
+   "de": "OpenMycoNet ist ein unabhängiges, bürgerwissenschaftliches Forschungsprojekt zur Untersuchung der elektrischen Aktivität von Pilzgeflechten im Boden.",
+   "en": "OpenMycoNet is an independent citizen science research project studying the electrical activity of fungal mycelia in the soil.",
+   "nl": "OpenMycoNet is een onafhankelijk burgerwetenschappelijk onderzoeksproject naar de elektrische activiteit van schimmelnetwerken in de bodem.",
+   "fr": "OpenMycoNet est un projet de recherche participative indépendant consacré à l’étude de l’activité électrique des mycéliums dans le sol.",
+   "es": "OpenMycoNet es un proyecto independiente de ciencia ciudadana que estudia la actividad eléctrica de los micelios de hongos en el suelo."
+  },
+  "hero_alt": {
+   "de": "Waldboden im Morgenlicht: Moos an einem Baumfuß, zwei kleine Pilze, Laub und freiliegende Wurzeln",
+   "en": "Forest floor in morning light: moss at the foot of a tree, two small mushrooms, leaves and exposed roots",
+   "nl": "Bosbodem in het ochtendlicht: mos aan de voet van een boom, twee kleine paddenstoelen, bladeren en blootliggende wortels",
+   "fr": "Sol forestier dans la lumière du matin : mousse au pied d’un arbre, deux petits champignons, feuilles et racines à nu",
+   "es": "Suelo del bosque a la luz de la mañana: musgo al pie de un árbol, dos pequeñas setas, hojas y raíces al descubierto"
+  },
+  "leitsatz_html": {
+   "de": "Wir verändern die Natur jeden Tag.<br>Wir sollten sie besser verstehen.",
+   "en": "We change nature every day.<br>We should understand it better.",
+   "nl": "We veranderen de natuur elke dag.<br>We zouden haar beter moeten begrijpen.",
+   "fr": "Nous transformons la nature chaque jour.<br>Nous devrions mieux la comprendre.",
+   "es": "Cambiamos la naturaleza cada día.<br>Deberíamos comprenderla mejor."
+  },
+  "ki_illustration": {
+   "de": "KI-generierte Illustration",
+   "en": "AI-generated illustration",
+   "nl": "Door AI gegenereerde illustratie",
+   "fr": "Illustration générée par IA",
+   "es": "Ilustración generada por IA"
+  },
+  "eigene_zeichnung": {
+   "de": "Eigene Zeichnung",
+   "en": "Our own drawing",
+   "nl": "Eigen tekening",
+   "fr": "Dessin réalisé par nos soins",
+   "es": "Dibujo propio"
+  },
+  "einleitung_1": {
+   "de": "Unter unseren Füßen erstreckt sich eine Welt, von der wir nur einen kleinen Teil wahrnehmen. Pilzgeflechte durchziehen unsere Böden und stehen in enger Wechselwirkung mit Pflanzen und ihrer Umwelt.",
+   "en": "Beneath our feet lies a world of which we perceive only a small part. Fungal mycelia run through our soils and interact closely with plants and their environment.",
+   "nl": "Onder onze voeten strekt zich een wereld uit waarvan we maar een klein deel waarnemen. Schimmelnetwerken lopen door onze bodems en staan in nauwe wisselwerking met planten en hun omgeving.",
+   "fr": "Sous nos pieds s’étend un monde dont nous ne percevons qu’une petite partie. Les mycéliums traversent nos sols et interagissent étroitement avec les plantes et leur environnement.",
+   "es": "Bajo nuestros pies se extiende un mundo del que solo percibimos una pequeña parte. Los micelios de los hongos atraviesan nuestros suelos y mantienen una estrecha interacción con las plantas y su entorno."
+  },
+  "einleitung_2": {
+   "de": "In diesen Geflechten lässt sich elektrische Aktivität messen. Welche Bedeutung sie hat, ist bisher nur teilweise verstanden.",
+   "en": "Electrical activity can be measured in these mycelia. What it means is so far only partly understood.",
+   "nl": "In deze netwerken is elektrische activiteit meetbaar. Wat die betekent, begrijpen we tot nu toe maar gedeeltelijk.",
+   "fr": "Une activité électrique peut être mesurée dans ces mycéliums. Sa signification n’est encore que partiellement comprise.",
+   "es": "En estos micelios puede medirse actividad eléctrica. Su significado solo se comprende en parte hasta ahora."
+  },
+  "einleitung_3": {
+   "de": "Mit OpenMycoNet wollen wir mehr darüber herausfinden – dort, wo die Pilze leben, gemeinsam mit anderen Menschen und offen für das, was wir entdecken.",
+   "en": "With OpenMycoNet we want to find out more – where the fungi live, together with other people and open to whatever we discover.",
+   "nl": "Met OpenMycoNet willen we daar meer over te weten komen – daar waar de schimmels leven, samen met andere mensen en open voor wat we ontdekken.",
+   "fr": "Avec OpenMycoNet, nous voulons en savoir plus – là où vivent les champignons, avec d’autres personnes et en restant ouverts à ce que nous découvrirons.",
+   "es": "Con OpenMycoNet queremos averiguar más: allí donde viven los hongos, junto con otras personas y abiertos a lo que descubramos."
+  },
+  "weiterlesen": {
+   "de": "Weiterlesen",
+   "en": "Read on",
+   "nl": "Verder lezen",
+   "fr": "Lire la suite",
+   "es": "Seguir leyendo"
+  },
+  "natur_marke": {
+   "de": "Die Natur",
+   "en": "Nature",
+   "nl": "De natuur",
+   "fr": "La nature",
+   "es": "La naturaleza"
+  },
+  "natur_titel": {
+   "de": "Unter unseren Füßen",
+   "en": "Beneath our feet",
+   "nl": "Onder onze voeten",
+   "fr": "Sous nos pieds",
+   "es": "Bajo nuestros pies"
+  },
+  "natur_1": {
+   "de": "Wenn wir im Wald einen Pilz entdecken, sehen wir meist nur einen kleinen Teil von ihm. Vieles von dem, was einen Pilz ausmacht, bleibt uns verborgen: ein Geflecht aus feinsten Fäden, das sich durch Erde, Laub und Holz ziehen kann. Dieses Geflecht nennt man Myzel.",
+   "en": "When we spot a mushroom in the forest, we usually see only a small part of it. Much of what makes up a fungus stays hidden from us: a network of the finest threads that can extend through soil, leaves and wood. This network is called mycelium.",
+   "nl": "Als we in het bos een paddenstoel ontdekken, zien we meestal maar een klein deel ervan. Veel van wat een schimmel uitmaakt, blijft voor ons verborgen: een netwerk van de fijnste draden dat zich door aarde, bladeren en hout kan uitstrekken. Dit netwerk noemen we mycelium.",
+   "fr": "Lorsque nous découvrons un champignon en forêt, nous n’en voyons généralement qu’une petite partie. Une grande part de ce qui constitue un champignon nous reste cachée : un réseau de filaments très fins qui peut s’étendre à travers la terre, les feuilles et le bois. Ce réseau s’appelle le mycélium.",
+   "es": "Cuando descubrimos una seta en el bosque, normalmente solo vemos una pequeña parte del hongo. Mucho de lo que lo constituye permanece oculto: una red de hilos finísimos que puede extenderse por la tierra, las hojas y la madera. Esta red se llama micelio."
+  },
+  "natur_2": {
+   "de": "Viele Pilze gehen eine enge Partnerschaft mit Pflanzen ein. Ihre feinen Fäden verbinden sich mit den Wurzeln und erschließen Bereiche des Bodens, die für die Pflanze allein schwer erreichbar wären. Pilz und Pflanze tauschen dabei Stoffe aus. Diese Form des Zusammenlebens nennen wir Mykorrhiza.",
+   "en": "Many fungi form a close partnership with plants. Their fine threads connect with the roots and open up parts of the soil that would be hard for the plant to reach on its own. Fungus and plant exchange substances in the process. We call this form of living together mycorrhiza.",
+   "nl": "Veel schimmels gaan een nauw partnerschap aan met planten. Hun fijne draden verbinden zich met de wortels en ontsluiten delen van de bodem die de plant alleen moeilijk zou bereiken. Schimmel en plant wisselen daarbij stoffen uit. Deze vorm van samenleven noemen we mycorrhiza.",
+   "fr": "De nombreux champignons forment un partenariat étroit avec les plantes. Leurs filaments fins se lient aux racines et explorent des zones du sol que la plante aurait du mal à atteindre seule. Champignon et plante échangent alors des substances. Nous appelons cette forme de vie commune la mycorhize.",
+   "es": "Muchos hongos establecen una estrecha asociación con las plantas. Sus finos hilos se unen a las raíces y acceden a zonas del suelo que a la planta le resultarían difíciles de alcanzar por sí sola. Hongo y planta intercambian sustancias. A esta forma de convivencia la llamamos micorriza."
+  },
+  "natur_3": {
+   "de": "Solche Beziehungen beeinflussen das Wachstum von Pflanzen und zahlreiche Vorgänge im Boden. Vieles davon geschieht, ohne dass wir es unmittelbar wahrnehmen.",
+   "en": "Such relationships influence plant growth and many processes in the soil. Much of this happens without us noticing it directly.",
+   "nl": "Zulke relaties beïnvloeden de groei van planten en talrijke processen in de bodem. Veel daarvan gebeurt zonder dat we het direct waarnemen.",
+   "fr": "Ces relations influencent la croissance des plantes et de nombreux processus dans le sol. Une grande partie se déroule sans que nous la percevions directement.",
+   "es": "Estas relaciones influyen en el crecimiento de las plantas y en numerosos procesos del suelo. Gran parte de ello ocurre sin que lo percibamos directamente."
+  },
+  "natur_verweis": {
+   "de": "Mehr über das Leben im Boden",
+   "en": "More about life in the soil",
+   "nl": "Meer over het leven in de bodem",
+   "fr": "En savoir plus sur la vie dans le sol",
+   "es": "Más sobre la vida en el suelo"
+  },
+  "natur_bild_alt": {
+   "de": "Querschnitt durch den Boden: eine Pflanzenwurzel, umgeben von feinen weißen Pilzfäden",
+   "en": "Cross-section through the soil: a plant root surrounded by fine white fungal threads",
+   "nl": "Doorsnede door de bodem: een plantenwortel, omgeven door fijne witte schimmeldraden",
+   "fr": "Coupe du sol : une racine de plante entourée de fins filaments fongiques blancs",
+   "es": "Corte del suelo: una raíz rodeada de finos hilos blancos de hongo"
+  },
+  "natur_bild_text": {
+   "de": "Pilzfäden an den Wurzeln einer Pflanze.",
+   "en": "Fungal threads on the roots of a plant.",
+   "nl": "Schimmeldraden aan de wortels van een plant.",
+   "fr": "Filaments fongiques sur les racines d’une plante.",
+   "es": "Hilos de hongo en las raíces de una planta."
+  },
+  "wissen_marke": {
+   "de": "Die Wissenslücke",
+   "en": "The knowledge gap",
+   "nl": "De kennislacune",
+   "fr": "Les lacunes du savoir",
+   "es": "La laguna de conocimiento"
+  },
+  "wissen_titel": {
+   "de": "Was wir wissen – und was nicht",
+   "en": "What we know – and what we don’t",
+   "nl": "Wat we weten – en wat niet",
+   "fr": "Ce que nous savons – et ce que nous ignorons",
+   "es": "Lo que sabemos y lo que no"
+  },
+  "wissen_1": {
+   "de": "Pilznetzwerke haben in den vergangenen Jahren zunehmend öffentliche Aufmerksamkeit erfahren. Dabei ist ein faszinierendes Bild vom Leben unter unseren Füßen entstanden. Nicht alles, was darüber erzählt wird, ist jedoch wissenschaftlich gleichermaßen gut belegt.",
+   "en": "Fungal networks have attracted growing public attention in recent years. A fascinating picture of life beneath our feet has emerged. Not everything that is said about it, however, is equally well supported by science.",
+   "nl": "Schimmelnetwerken hebben de afgelopen jaren steeds meer publieke aandacht gekregen. Daarbij is een fascinerend beeld ontstaan van het leven onder onze voeten. Niet alles wat erover verteld wordt, is echter wetenschappelijk even goed onderbouwd.",
+   "fr": "Les réseaux fongiques suscitent depuis quelques années un intérêt public croissant. Une image fascinante de la vie sous nos pieds en est née. Mais tout ce qui se raconte à leur sujet n’est pas aussi bien établi scientifiquement.",
+   "es": "En los últimos años, las redes fúngicas han atraído cada vez más atención pública. Ha surgido así una imagen fascinante de la vida bajo nuestros pies. Sin embargo, no todo lo que se cuenta sobre ellas está igual de bien respaldado por la ciencia."
+  },
+  "wissen_2": {
+   "de": "Deshalb möchten wir unterscheiden zwischen dem, was wir bereits wissen, dem, was noch diskutiert wird, und den Fragen, auf die wir selbst Antworten suchen.",
+   "en": "That is why we want to distinguish between what we already know, what is still being debated, and the questions to which we ourselves are seeking answers.",
+   "nl": "Daarom willen we onderscheid maken tussen wat we al weten, wat nog ter discussie staat en de vragen waarop we zelf antwoorden zoeken.",
+   "fr": "C’est pourquoi nous voulons distinguer ce que nous savons déjà, ce qui est encore débattu et les questions auxquelles nous cherchons nous-mêmes des réponses.",
+   "es": "Por eso queremos distinguir entre lo que ya sabemos, lo que aún se debate y las preguntas para las que buscamos respuestas nosotros mismos."
+  },
+  "wissen_bild_alt": {
+   "de": "Weißes Pilzgeflecht zwischen feuchtem Laub, Moos und Erde",
+   "en": "White fungal mycelium among damp leaves, moss and soil",
+   "nl": "Wit schimmelnetwerk tussen vochtige bladeren, mos en aarde",
+   "fr": "Mycélium blanc parmi des feuilles humides, de la mousse et de la terre",
+   "es": "Micelio blanco entre hojas húmedas, musgo y tierra"
+  },
+  "wissen_bild_text": {
+   "de": "Pilzgeflecht unter Laub.",
+   "en": "Mycelium beneath leaves.",
+   "nl": "Schimmelnetwerk onder bladeren.",
+   "fr": "Mycélium sous les feuilles.",
+   "es": "Micelio bajo la hojarasca."
+  },
+  "bekannt_titel": {
+   "de": "Was wir bereits wissen",
+   "en": "What we already know",
+   "nl": "Wat we al weten",
+   "fr": "Ce que nous savons déjà",
+   "es": "Lo que ya sabemos"
+  },
+  "bekannt_1": {
+   "de": "Pilze erzeugen elektrische Aktivität. Schon in den 1990er-Jahren wurden in Pilzgeflechten elektrische Impulse gemessen, die sich bei Reizen veränderten. Neuere Untersuchungen befassen sich unter anderem mit der Frage, wie sich solche Signale zuverlässig von Messstörungen unterscheiden lassen.",
+   "en": "Fungi produce electrical activity. As early as the 1990s, electrical impulses were measured in fungal mycelia that changed in response to stimuli. More recent studies address, among other things, how such signals can be reliably distinguished from measurement interference.",
+   "nl": "Schimmels wekken elektrische activiteit op. Al in de jaren 1990 werden in schimmelnetwerken elektrische impulsen gemeten die bij prikkels veranderden. Recenter onderzoek gaat onder meer over de vraag hoe zulke signalen betrouwbaar van meetstoringen te onderscheiden zijn.",
+   "fr": "Les champignons produisent une activité électrique. Dès les années 1990, des impulsions électriques qui variaient en réponse à des stimuli ont été mesurées dans des mycéliums. Des études plus récentes cherchent notamment à savoir comment distinguer de manière fiable ces signaux des perturbations de mesure.",
+   "es": "Los hongos generan actividad eléctrica. Ya en la década de 1990 se midieron en micelios impulsos eléctricos que cambiaban ante estímulos. Estudios más recientes abordan, entre otras cosas, cómo distinguir de forma fiable estas señales de las interferencias de medición."
+  },
+  "bekannt_2": {
+   "de": "Gezeigt wurde auch, dass ein Mykorrhizapilz die Wurzeln mehrerer Pflanzen zugleich besiedeln und diese dadurch miteinander verbinden kann.",
+   "en": "It has also been shown that a mycorrhizal fungus can colonise the roots of several plants at once and thereby connect them with one another.",
+   "nl": "Ook is aangetoond dat een mycorrhizaschimmel de wortels van meerdere planten tegelijk kan koloniseren en ze daardoor met elkaar kan verbinden.",
+   "fr": "Il a aussi été montré qu’un champignon mycorhizien peut coloniser simultanément les racines de plusieurs plantes et les relier ainsi entre elles.",
+   "es": "También se ha demostrado que un hongo micorrícico puede colonizar a la vez las raíces de varias plantas y conectarlas así entre sí."
+  },
+  "diskutiert_titel": {
+   "de": "Was noch diskutiert wird",
+   "en": "What is still being debated",
+   "nl": "Wat nog ter discussie staat",
+   "fr": "Ce qui est encore débattu",
+   "es": "Lo que aún se debate"
+  },
+  "diskutiert_1": {
+   "de": "Welche Bedeutung haben diese elektrischen Signale? Manche Forschende vergleichen ihre Muster mit Nervenimpulsen oder Sprache, andere halten weitergehende Deutungen für verfrüht.",
+   "en": "What do these electrical signals mean? Some researchers compare their patterns with nerve impulses or language; others consider further-reaching interpretations premature.",
+   "nl": "Wat betekenen deze elektrische signalen? Sommige onderzoekers vergelijken hun patronen met zenuwimpulsen of taal, anderen vinden verdergaande interpretaties voorbarig.",
+   "fr": "Que signifient ces signaux électriques ? Certains chercheurs comparent leurs motifs à des influx nerveux ou à un langage, d’autres jugent ces interprétations prématurées.",
+   "es": "¿Qué significan estas señales eléctricas? Algunos investigadores comparan sus patrones con impulsos nerviosos o con un lenguaje; otros consideran prematuras las interpretaciones de mayor alcance."
+  },
+  "diskutiert_2": {
+   "de": "Offen ist auch, wie verbreitet gemeinsame Pilznetzwerke im Freiland sind, ob und in welchem Umfang Pflanzen über sie Stoffe oder Signale austauschen und welche Bedeutung das für die beteiligten Pflanzen hat.",
+   "en": "It is also open how widespread common fungal networks are in the field, whether and to what extent plants exchange substances or signals through them, and what this means for the plants involved.",
+   "nl": "Open is ook hoe wijdverbreid gemeenschappelijke schimmelnetwerken in het veld zijn, of en in welke mate planten via die netwerken stoffen of signalen uitwisselen en wat dat betekent voor de betrokken planten.",
+   "fr": "Reste aussi ouverte la question de la fréquence des réseaux fongiques communs sur le terrain, de savoir si et dans quelle mesure les plantes échangent par eux des substances ou des signaux, et ce que cela signifie pour les plantes concernées.",
+   "es": "También está abierto cuán extendidas están las redes fúngicas comunes en el campo, si las plantas intercambian a través de ellas sustancias o señales y en qué medida, y qué significa eso para las plantas implicadas."
+  },
+  "diskutiert_3": {
+   "de": "Eine kritische Übersichtsarbeit kam 2023 zu dem Schluss, dass manche populären Aussagen über das „Wood Wide Web“ über das hinausgehen, was bisher durch die Feldforschung belegt ist.",
+   "en": "A critical review in 2023 concluded that some popular claims about the “Wood Wide Web” go beyond what field research has shown so far.",
+   "nl": "Een kritisch overzichtsartikel kwam in 2023 tot de conclusie dat sommige populaire beweringen over het “Wood Wide Web” verder gaan dan wat veldonderzoek tot nu toe heeft aangetoond.",
+   "fr": "Une revue critique a conclu en 2023 que certaines affirmations populaires sur le « Wood Wide Web » vont au-delà de ce que la recherche de terrain a établi jusqu’ici.",
+   "es": "Una revisión crítica concluyó en 2023 que algunas afirmaciones populares sobre la «Wood Wide Web» van más allá de lo que la investigación de campo ha demostrado hasta ahora."
+  },
+  "herausfinden_titel": {
+   "de": "Was wir herausfinden möchten",
+   "en": "What we want to find out",
+   "nl": "Wat we willen ontdekken",
+   "fr": "Ce que nous voulons découvrir",
+   "es": "Lo que queremos averiguar"
+  },
+  "herausfinden_1": {
+   "de": "Uns interessiert, wie sich die elektrische Aktivität von Pilzgeflechten unter natürlichen Bedingungen verhält: über Wochen und Jahreszeiten, an vielen verschiedenen Orten, im Boden und nicht nur im Labor.",
+   "en": "We are interested in how the electrical activity of fungal mycelia behaves under natural conditions: over weeks and seasons, at many different sites, in the soil and not only in the laboratory.",
+   "nl": "We willen weten hoe de elektrische activiteit van schimmelnetwerken zich onder natuurlijke omstandigheden gedraagt: over weken en seizoenen, op veel verschillende plaatsen, in de bodem en niet alleen in het laboratorium.",
+   "fr": "Nous voulons savoir comment se comporte l’activité électrique des mycéliums dans des conditions naturelles : sur des semaines et des saisons, en de nombreux endroits différents, dans le sol et pas seulement en laboratoire.",
+   "es": "Nos interesa cómo se comporta la actividad eléctrica de los micelios en condiciones naturales: a lo largo de semanas y estaciones, en muchos lugares distintos, en el suelo y no solo en el laboratorio."
+  },
+  "verweis_was_wir_wissen": {
+   "de": "Was wir wissen – und was nicht",
+   "en": "What we know – and what we don’t",
+   "nl": "Wat we weten – en wat niet",
+   "fr": "Ce que nous savons – et ce que nous ignorons",
+   "es": "Lo que sabemos y lo que no"
+  },
+  "verweis_quellen": {
+   "de": "Quellen",
+   "en": "References",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "motivation_marke": {
+   "de": "Die Motivation",
+   "en": "Our motivation",
+   "nl": "De motivatie",
+   "fr": "La motivation",
+   "es": "La motivación"
+  },
+  "motivation_titel": {
+   "de": "Warum uns das nicht loslässt",
+   "en": "Why this won’t let us go",
+   "nl": "Waarom dit ons niet loslaat",
+   "fr": "Pourquoi cela ne nous lâche pas",
+   "es": "Por qué esto no nos suelta"
+  },
+  "zitat_1": {
+   "de": "Ich war schon immer neugierig. Wenn ich etwas nicht verstehe, versuche ich herauszufinden, wie es funktioniert. Manchmal bekomme ich eine Antwort, manchmal entstehen daraus nur noch mehr Fragen.",
+   "en": "I have always been curious. When I don’t understand something, I try to find out how it works. Sometimes I get an answer, sometimes it only leads to more questions.",
+   "nl": "Ik ben altijd nieuwsgierig geweest. Als ik iets niet begrijp, probeer ik uit te zoeken hoe het werkt. Soms krijg ik een antwoord, soms leidt het alleen tot nog meer vragen.",
+   "fr": "J’ai toujours été curieux. Quand je ne comprends pas quelque chose, j’essaie de découvrir comment cela fonctionne. Parfois j’obtiens une réponse, parfois cela ne fait que soulever d’autres questions.",
+   "es": "Siempre he sido curioso. Cuando no entiendo algo, intento averiguar cómo funciona. A veces obtengo una respuesta; a veces solo surgen más preguntas."
+  },
+  "zitat_2": {
+   "de": "So ist auch OpenMycoNet entstanden.",
+   "en": "That is also how OpenMycoNet came about.",
+   "nl": "Zo is ook OpenMycoNet ontstaan.",
+   "fr": "C’est ainsi qu’est né OpenMycoNet.",
+   "es": "Así surgió también OpenMycoNet."
+  },
+  "zitat_rolle": {
+   "de": "Initiator von OpenMycoNet",
+   "en": "initiator of OpenMycoNet",
+   "nl": "initiatiefnemer van OpenMycoNet",
+   "fr": "initiateur d’OpenMycoNet",
+   "es": "iniciador de OpenMycoNet"
+  },
+  "zitat_verweis": {
+   "de": "Ein paar persönliche Worte",
+   "en": "A few personal words",
+   "nl": "Een paar persoonlijke woorden",
+   "fr": "Quelques mots personnels",
+   "es": "Unas palabras personales"
+  },
+  "motivation_bild_alt": {
+   "de": "Trockener, rissiger Waldweg am Waldrand, dahinter Wiesen und Felder",
+   "en": "Dry, cracked forest path at the edge of a wood, with meadows and fields behind",
+   "nl": "Droog, gebarsten bospad aan de bosrand, daarachter weiden en akkers",
+   "fr": "Chemin forestier sec et craquelé en lisière, avec des prés et des champs en arrière-plan",
+   "es": "Camino forestal seco y agrietado en el linde del bosque, con prados y campos al fondo"
+  },
+  "motivation_bild_text": {
+   "de": "Trockener Waldboden am Feldrand.",
+   "en": "Dry forest soil at the edge of a field.",
+   "nl": "Droge bosbodem aan de rand van een akker.",
+   "fr": "Sol forestier sec en bordure de champ.",
+   "es": "Suelo forestal seco al borde de un campo."
+  },
+  "motivation_1": {
+   "de": "Wir verändern unsere Böden durch Landwirtschaft, Forstwirtschaft und Bebauung. Gleichzeitig verändern sich die natürlichen Bedingungen, unter denen Pflanzen und Pilze leben.",
+   "en": "We change our soils through agriculture, forestry and construction. At the same time, the natural conditions under which plants and fungi live are changing.",
+   "nl": "We veranderen onze bodems door landbouw, bosbouw en bebouwing. Tegelijk veranderen de natuurlijke omstandigheden waaronder planten en schimmels leven.",
+   "fr": "Nous transformons nos sols par l’agriculture, la sylviculture et la construction. Dans le même temps, les conditions naturelles dans lesquelles vivent plantes et champignons évoluent.",
+   "es": "Transformamos nuestros suelos con la agricultura, la silvicultura y la construcción. Al mismo tiempo, cambian las condiciones naturales en las que viven plantas y hongos."
+  },
+  "motivation_2_html": {
+   "de": "Könnte uns die elektrische Aktivität von Pilzen helfen, manche dieser Veränderungen besser zu verstehen? Vielleicht lässt sich darin erkennen, wie Pilznetzwerke auf Trockenheit, Wärme oder andere Einflüsse reagieren. <em>Vielleicht auch nicht.</em>",
+   "en": "Could the electrical activity of fungi help us understand some of these changes better? Perhaps it reveals how fungal networks respond to drought, heat or other influences. <em>Perhaps not.</em>",
+   "nl": "Zou de elektrische activiteit van schimmels ons kunnen helpen sommige van deze veranderingen beter te begrijpen? Misschien valt eraan af te lezen hoe schimmelnetwerken reageren op droogte, warmte of andere invloeden. <em>Misschien ook niet.</em>",
+   "fr": "L’activité électrique des champignons pourrait-elle nous aider à mieux comprendre certains de ces changements ? Peut-être y reconnaîtra-t-on comment les réseaux fongiques réagissent à la sécheresse, à la chaleur ou à d’autres influences. <em>Peut-être pas.</em>",
+   "es": "¿Podría la actividad eléctrica de los hongos ayudarnos a comprender mejor algunos de estos cambios? Quizá permita reconocer cómo reaccionan las redes fúngicas a la sequía, al calor o a otras influencias. <em>Quizá no.</em>"
+  },
+  "motivation_3": {
+   "de": "Genau das möchten wir herausfinden, und zwar nicht nur im Labor, sondern auch dort, wo die Pilze tatsächlich leben.",
+   "en": "That is exactly what we want to find out – not only in the laboratory, but also where the fungi actually live.",
+   "nl": "Precies dat willen we uitzoeken, en wel niet alleen in het laboratorium, maar ook daar waar de schimmels werkelijk leven.",
+   "fr": "C’est précisément ce que nous voulons découvrir, non seulement en laboratoire, mais aussi là où vivent réellement les champignons.",
+   "es": "Eso es exactamente lo que queremos averiguar, y no solo en el laboratorio, sino también allí donde viven realmente los hongos."
+  },
+  "motivation_4": {
+   "de": "Ein einzelner Messstandort kann uns dabei nur einen kleinen Ausschnitt zeigen. Viele Menschen, die an unterschiedlichen Orten über längere Zeit nach vergleichbaren Verfahren messen, könnten gemeinsam etwas ermöglichen, das für Einzelne nur schwer zu realisieren wäre.",
+   "en": "A single measurement site can only show us a small section. Many people measuring at different places over longer periods using comparable methods could together make possible something that would be hard for individuals to achieve.",
+   "nl": "Eén enkele meetlocatie kan ons daarbij maar een klein deel laten zien. Veel mensen die op verschillende plaatsen langere tijd volgens vergelijkbare methoden meten, kunnen samen iets mogelijk maken wat voor afzonderlijke personen moeilijk te realiseren zou zijn.",
+   "fr": "Un seul site de mesure ne peut nous en montrer qu’un petit fragment. De nombreuses personnes mesurant en différents lieux, sur de longues périodes et selon des méthodes comparables, pourraient ensemble rendre possible ce qui serait difficile à réaliser seul.",
+   "es": "Un único punto de medición solo puede mostrarnos un pequeño fragmento. Muchas personas que midan en distintos lugares durante largos periodos con métodos comparables podrían hacer posible juntas algo que difícilmente lograría una sola."
+  },
+  "motivation_5": {
+   "de": "Was wir dabei lernen, soll allen zugänglich sein – den Menschen, die daran mitarbeiten, ebenso wie denen, die einfach mehr über das Leben im Boden erfahren möchten.",
+   "en": "What we learn should be accessible to everyone – to the people who work on it as well as to those who simply want to learn more about life in the soil.",
+   "nl": "Wat we daarbij leren, moet voor iedereen toegankelijk zijn – voor de mensen die eraan meewerken en evengoed voor wie gewoon meer wil weten over het leven in de bodem.",
+   "fr": "Ce que nous apprendrons doit être accessible à tous – aux personnes qui y contribuent comme à celles qui veulent simplement en savoir plus sur la vie dans le sol.",
+   "es": "Lo que aprendamos debe ser accesible para todos: para las personas que colaboran y también para quienes simplemente quieren saber más sobre la vida en el suelo."
+  },
+  "motivation_6": {
+   "de": "Langfristig hoffen wir, dass ein besseres Verständnis dieser Zusammenhänge zu einem bewussteren Umgang mit unseren Böden und natürlichen Lebensräumen beiträgt.",
+   "en": "In the long term, we hope that a better understanding of these relationships will contribute to a more conscious handling of our soils and natural habitats.",
+   "nl": "Op lange termijn hopen we dat een beter begrip van deze samenhangen bijdraagt aan een bewustere omgang met onze bodems en natuurlijke leefgebieden.",
+   "fr": "À long terme, nous espérons qu’une meilleure compréhension de ces relations contribuera à une gestion plus consciente de nos sols et de nos milieux naturels.",
+   "es": "A largo plazo, esperamos que una mejor comprensión de estas relaciones contribuya a un trato más consciente de nuestros suelos y hábitats naturales."
+  },
+  "vision_titel": {
+   "de": "Wohin das führen könnte",
+   "en": "Where this could lead",
+   "nl": "Waartoe dit zou kunnen leiden",
+   "fr": "Où cela pourrait mener",
+   "es": "Adónde podría llevar esto"
+  },
+  "vision_landwirtschaft_titel": {
+   "de": "Landwirtschaft",
+   "en": "Agriculture",
+   "nl": "Landbouw",
+   "fr": "Agriculture",
+   "es": "Agricultura"
+  },
+  "vision_landwirtschaft": {
+   "de": "Falls sich Muster zeigen, die mit Trockenstress oder Nährstoffmangel zusammenhängen, könnten bioelektrische Messungen eines Tages bestehende Untersuchungsmethoden ergänzen.",
+   "en": "If patterns emerge that are linked to drought stress or nutrient deficiency, bioelectrical measurements might one day complement existing methods of investigation.",
+   "nl": "Als er patronen zichtbaar worden die samenhangen met droogtestress of voedingstekort, zouden bio-elektrische metingen ooit bestaande onderzoeksmethoden kunnen aanvullen.",
+   "fr": "Si des motifs liés au stress hydrique ou aux carences en nutriments apparaissaient, des mesures bioélectriques pourraient un jour compléter les méthodes d’analyse existantes.",
+   "es": "Si aparecieran patrones relacionados con el estrés hídrico o la carencia de nutrientes, las mediciones bioeléctricas podrían complementar algún día los métodos de análisis existentes."
+  },
+  "vision_wald_titel": {
+   "de": "Wald",
+   "en": "Forest",
+   "nl": "Bos",
+   "fr": "Forêt",
+   "es": "Bosque"
+  },
+  "vision_wald": {
+   "de": "Langzeitmessungen an vielen Standorten könnten zeigen, ob sich Trockenheit, Hitze oder andere Belastungen in der elektrischen Aktivität von Pilznetzwerken widerspiegeln.",
+   "en": "Long-term measurements at many sites could show whether drought, heat or other stresses are reflected in the electrical activity of fungal networks.",
+   "nl": "Langetermijnmetingen op veel locaties zouden kunnen laten zien of droogte, hitte of andere belastingen terug te zien zijn in de elektrische activiteit van schimmelnetwerken.",
+   "fr": "Des mesures à long terme sur de nombreux sites pourraient montrer si la sécheresse, la chaleur ou d’autres contraintes se reflètent dans l’activité électrique des réseaux fongiques.",
+   "es": "Mediciones a largo plazo en muchos lugares podrían mostrar si la sequía, el calor u otras presiones se reflejan en la actividad eléctrica de las redes fúngicas."
+  },
+  "vision_klima_titel": {
+   "de": "Boden und Klima",
+   "en": "Soil and climate",
+   "nl": "Bodem en klimaat",
+   "fr": "Sol et climat",
+   "es": "Suelo y clima"
+  },
+  "vision_klima": {
+   "de": "Pilzgeflechte sind daran beteiligt, wie Kohlenstoff in den Boden gelangt. Ob bioelektrische Messungen helfen können, solche Vorgänge besser zu beobachten, ist offen.",
+   "en": "Fungal mycelia are involved in how carbon gets into the soil. Whether bioelectrical measurements can help to observe such processes better is an open question.",
+   "nl": "Schimmelnetwerken zijn betrokken bij de manier waarop koolstof in de bodem terechtkomt. Of bio-elektrische metingen kunnen helpen zulke processen beter te observeren, is open.",
+   "fr": "Les mycéliums participent à la manière dont le carbone pénètre dans le sol. On ignore encore si des mesures bioélectriques peuvent aider à mieux observer ces processus.",
+   "es": "Los micelios intervienen en la forma en que el carbono llega al suelo. Está abierto si las mediciones bioeléctricas pueden ayudar a observar mejor estos procesos."
+  },
+  "vision_grundlagen_titel": {
+   "de": "Grundlagen",
+   "en": "Fundamentals",
+   "nl": "Fundamenteel inzicht",
+   "fr": "Recherche fondamentale",
+   "es": "Fundamentos"
+  },
+  "vision_grundlagen": {
+   "de": "Zu verstehen, welche Rolle elektrische Aktivität für das Leben von Pilzen überhaupt spielt, wäre für sich schon ein Gewinn.",
+   "en": "Understanding what role electrical activity plays in the life of fungi at all would be a gain in itself.",
+   "nl": "Begrijpen welke rol elektrische activiteit überhaupt speelt in het leven van schimmels, zou op zich al winst zijn.",
+   "fr": "Comprendre quel rôle l’activité électrique joue tout simplement dans la vie des champignons serait déjà un gain en soi.",
+   "es": "Comprender qué papel desempeña la actividad eléctrica en la vida de los hongos ya sería un logro en sí mismo."
+  },
+  "vision_unerwartet_titel": {
+   "de": "Das Unerwartete",
+   "en": "The unexpected",
+   "nl": "Het onverwachte",
+   "fr": "L’inattendu",
+   "es": "Lo inesperado"
+  },
+  "vision_unerwartet": {
+   "de": "Vielleicht sind die wertvollsten Beobachtungen eines Tages diejenigen, nach denen wir heute noch gar nicht suchen.",
+   "en": "Perhaps the most valuable observations will one day be those we are not even looking for today.",
+   "nl": "Misschien zijn de waardevolste waarnemingen ooit juist die waarnaar we vandaag nog helemaal niet zoeken.",
+   "fr": "Peut-être que les observations les plus précieuses seront un jour celles que nous ne cherchons même pas aujourd’hui.",
+   "es": "Quizá las observaciones más valiosas sean algún día aquellas que hoy ni siquiera buscamos."
+  },
+  "vision_schluss": {
+   "de": "Das sind Möglichkeiten, keine Ergebnisse. Ob sie tragen, entscheiden die Daten.",
+   "en": "These are possibilities, not results. Whether they hold up will be decided by the data.",
+   "nl": "Dit zijn mogelijkheden, geen resultaten. Of ze standhouden, bepalen de gegevens.",
+   "fr": "Ce sont des possibilités, pas des résultats. Ce sont les données qui diront si elles tiennent.",
+   "es": "Son posibilidades, no resultados. Si se sostienen, lo decidirán los datos."
+  },
+  "fragen_marke": {
+   "de": "Das Forschungsprojekt",
+   "en": "The research project",
+   "nl": "Het onderzoeksproject",
+   "fr": "Le projet de recherche",
+   "es": "El proyecto de investigación"
+  },
+  "fragen_titel": {
+   "de": "Was wir herausfinden möchten",
+   "en": "What we want to find out",
+   "nl": "Wat we willen ontdekken",
+   "fr": "Ce que nous voulons découvrir",
+   "es": "Lo que queremos averiguar"
+  },
+  "fragen_1": {
+   "de": "Diese Fragen geben unserer Forschung eine Richtung. Bevor wir mit einer Untersuchung beginnen, legen wir fest, wie wir die jeweilige Frage prüfen, wie wir die Daten auswerten und welche Ergebnisse für oder gegen eine mögliche Erklärung sprechen würden.",
+   "en": "These questions give our research a direction. Before we begin a study, we decide how we will test the question in hand, how we will analyse the data and which results would speak for or against a possible explanation.",
+   "nl": "Deze vragen geven ons onderzoek richting. Voordat we aan een onderzoek beginnen, leggen we vast hoe we de betreffende vraag toetsen, hoe we de gegevens analyseren en welke resultaten voor of tegen een mogelijke verklaring zouden pleiten.",
+   "fr": "Ces questions orientent notre recherche. Avant de commencer une étude, nous définissons comment tester la question posée, comment analyser les données et quels résultats plaideraient pour ou contre une explication possible.",
+   "es": "Estas preguntas dan una dirección a nuestra investigación. Antes de empezar un estudio, fijamos cómo comprobaremos la pregunta en cuestión, cómo analizaremos los datos y qué resultados hablarían a favor o en contra de una posible explicación."
+  },
+  "fragen_verweis": {
+   "de": "Alle Fragen im Detail",
+   "en": "All questions in detail",
+   "nl": "Alle vragen in detail",
+   "fr": "Toutes les questions en détail",
+   "es": "Todas las preguntas en detalle"
+  },
+  "vorgehen_marke": {
+   "de": "Der Lösungsansatz",
+   "en": "Our approach",
+   "nl": "De aanpak",
+   "fr": "Notre démarche",
+   "es": "Nuestro enfoque"
+  },
+  "vorgehen_titel": {
+   "de": "Wie wir vorgehen",
+   "en": "How we go about it",
+   "nl": "Hoe we te werk gaan",
+   "fr": "Comment nous procédons",
+   "es": "Cómo procedemos"
+  },
+  "vorgehen_1": {
+   "de": "Um diesen Fragen nachzugehen, entwickeln wir ein Messsystem, das wir BioComm nennen.",
+   "en": "To pursue these questions, we are developing a measurement system we call BioComm.",
+   "nl": "Om deze vragen te onderzoeken, ontwikkelen we een meetsysteem dat we BioComm noemen.",
+   "fr": "Pour explorer ces questions, nous développons un système de mesure que nous appelons BioComm.",
+   "es": "Para abordar estas preguntas, desarrollamos un sistema de medición al que llamamos BioComm."
+  },
+  "vorgehen_2": {
+   "de": "Kleine Messstationen sollen an unterschiedlichen Orten die elektrische Aktivität im Boden erfassen. Gleichzeitig werden Umweltbedingungen wie Temperatur und Feuchtigkeit aufgezeichnet. So können wir untersuchen, welche Zusammenhänge zwischen der gemessenen elektrischen Aktivität und den Umweltbedingungen bestehen.",
+   "en": "Small measuring stations are intended to record the electrical activity in the soil at different places. At the same time, environmental conditions such as temperature and moisture are recorded. This allows us to study which relationships exist between the measured electrical activity and the environmental conditions.",
+   "nl": "Kleine meetstations moeten op verschillende plaatsen de elektrische activiteit in de bodem vastleggen. Tegelijk worden omgevingsomstandigheden zoals temperatuur en vochtigheid geregistreerd. Zo kunnen we onderzoeken welke samenhang er bestaat tussen de gemeten elektrische activiteit en de omgevingsomstandigheden.",
+   "fr": "De petites stations de mesure doivent relever l’activité électrique dans le sol en différents lieux. Les conditions environnementales, comme la température et l’humidité, sont enregistrées en même temps. Nous pouvons ainsi étudier quels liens existent entre l’activité électrique mesurée et ces conditions.",
+   "es": "Pequeñas estaciones de medición registrarán la actividad eléctrica del suelo en distintos lugares. Al mismo tiempo se registran condiciones ambientales como la temperatura y la humedad. Así podemos estudiar qué relaciones existen entre la actividad eléctrica medida y las condiciones ambientales."
+  },
+  "vorgehen_3": {
+   "de": "Neben der Beobachtung wollen wir auch untersuchen, wie sich die Aktivität nach gezielten elektrischen oder optischen Reizen verändert. Wiederholungen, Kontrollmessungen und vergleichbare Versuchsbedingungen sollen uns dabei helfen, biologische Reaktionen von anderen Einflüssen zu unterscheiden.",
+   "en": "Besides observation, we also want to study how the activity changes after targeted electrical or optical stimuli. Repetitions, control measurements and comparable experimental conditions are intended to help us distinguish biological responses from other influences.",
+   "nl": "Naast observatie willen we ook onderzoeken hoe de activiteit verandert na gerichte elektrische of optische prikkels. Herhalingen, controlemetingen en vergelijkbare proefomstandigheden moeten ons helpen biologische reacties te onderscheiden van andere invloeden.",
+   "fr": "Outre l’observation, nous voulons aussi étudier comment l’activité évolue après des stimuli électriques ou optiques ciblés. Des répétitions, des mesures de contrôle et des conditions expérimentales comparables doivent nous aider à distinguer les réactions biologiques d’autres influences.",
+   "es": "Además de observar, queremos estudiar cómo cambia la actividad tras estímulos eléctricos u ópticos específicos. Las repeticiones, las mediciones de control y unas condiciones experimentales comparables deben ayudarnos a distinguir las reacciones biológicas de otras influencias."
+  },
+  "vorgehen_4": {
+   "de": "Künstliche Intelligenz und andere Analyseverfahren können uns dabei unterstützen, in großen Datenmengen Auffälligkeiten, wiederkehrende Muster und mögliche Zusammenhänge zu entdecken.",
+   "en": "Artificial intelligence and other analysis methods can help us discover anomalies, recurring patterns and possible relationships in large amounts of data.",
+   "nl": "Kunstmatige intelligentie en andere analysemethoden kunnen ons helpen in grote hoeveelheden gegevens afwijkingen, terugkerende patronen en mogelijke verbanden te ontdekken.",
+   "fr": "L’intelligence artificielle et d’autres méthodes d’analyse peuvent nous aider à repérer, dans de grandes quantités de données, des anomalies, des motifs récurrents et des liens possibles.",
+   "es": "La inteligencia artificial y otros métodos de análisis pueden ayudarnos a descubrir en grandes volúmenes de datos anomalías, patrones recurrentes y posibles relaciones."
+  },
+  "schema_titel": {
+   "de": "Schema: Eine Messstation im Boden misst mit Elektroden die elektrische Aktivität sowie Temperatur und Feuchte und sendet per Funk an eine Zentrale, von dort gehen die Daten zur Datenplattform",
+   "en": "Diagram: a measuring station in the soil uses electrodes to measure electrical activity as well as temperature and moisture and sends the data by radio to a hub, from where they go to the data platform",
+   "nl": "Schema: een meetstation in de bodem meet met elektroden de elektrische activiteit en daarnaast temperatuur en vochtigheid, en zendt draadloos naar een centrale, vanwaar de gegevens naar het dataplatform gaan",
+   "fr": "Schéma : une station de mesure dans le sol mesure l’activité électrique avec des électrodes ainsi que la température et l’humidité, et transmet par radio à une centrale, d’où les données vont vers la plateforme de données",
+   "es": "Esquema: una estación de medición en el suelo mide con electrodos la actividad eléctrica, así como la temperatura y la humedad, y transmite por radio a una central, desde donde los datos van a la plataforma de datos"
+  },
+  "schema_messstation": {
+   "de": "Messstation",
+   "en": "Measuring station",
+   "nl": "Meetstation",
+   "fr": "Station de mesure",
+   "es": "Estación de medición"
+  },
+  "schema_elektroden": {
+   "de": "Elektroden: elektrische Aktivität",
+   "en": "Electrodes: electrical activity",
+   "nl": "Elektroden: elektrische activiteit",
+   "fr": "Électrodes : activité électrique",
+   "es": "Electrodos: actividad eléctrica"
+  },
+  "schema_umwelt": {
+   "de": "Temperatur, Feuchte",
+   "en": "Temperature, moisture",
+   "nl": "Temperatuur, vocht",
+   "fr": "Température, humidité",
+   "es": "Temperatura, humedad"
+  },
+  "schema_zentrale": {
+   "de": "Zentrale",
+   "en": "Hub",
+   "nl": "Centrale",
+   "fr": "Centrale",
+   "es": "Central"
+  },
+  "schema_plattform_1": {
+   "de": "Daten-",
+   "en": "Data",
+   "nl": "Data-",
+   "fr": "Plateforme",
+   "es": "Plataforma"
+  },
+  "schema_plattform_2": {
+   "de": "plattform",
+   "en": "platform",
+   "nl": "platform",
+   "fr": "de données",
+   "es": "de datos"
+  },
+  "schema_text": {
+   "de": "Schema einer Messstation. Die Messstation befindet sich in Entwicklung, Form und Details können sich noch ändern.",
+   "en": "Diagram of a measuring station. The station is under development; its form and details may still change.",
+   "nl": "Schema van een meetstation. Het meetstation is in ontwikkeling; vorm en details kunnen nog veranderen.",
+   "fr": "Schéma d’une station de mesure. La station est en cours de développement ; sa forme et ses détails peuvent encore changer.",
+   "es": "Esquema de una estación de medición. La estación está en desarrollo; su forma y sus detalles aún pueden cambiar."
+  },
+  "weg_titel": {
+   "de": "Der Weg einer Messung",
+   "en": "The path of a measurement",
+   "nl": "De weg van een meting",
+   "fr": "Le parcours d’une mesure",
+   "es": "El recorrido de una medición"
+  },
+  "weg_1_titel": {
+   "de": "Vorbereiten",
+   "en": "Prepare",
+   "nl": "Voorbereiden",
+   "fr": "Préparer",
+   "es": "Preparar"
+  },
+  "weg_1": {
+   "de": "Fragestellung, Messbedingungen und Prüfkriterien festlegen.",
+   "en": "Define the question, the measurement conditions and the test criteria.",
+   "nl": "Vraagstelling, meetomstandigheden en toetsingscriteria vastleggen.",
+   "fr": "Définir la question, les conditions de mesure et les critères de vérification.",
+   "es": "Fijar la pregunta, las condiciones de medición y los criterios de comprobación."
+  },
+  "weg_2_titel": {
+   "de": "Messen, Umgebung erfassen und dokumentieren",
+   "en": "Measure, record the surroundings and document",
+   "nl": "Meten, omgeving vastleggen en documenteren",
+   "fr": "Mesurer, enregistrer l’environnement et documenter",
+   "es": "Medir, registrar el entorno y documentar"
+  },
+  "weg_2": {
+   "de": "Elektrische Aktivität und Umweltgrößen aufzeichnen, Messbedingungen und besondere Ereignisse festhalten.",
+   "en": "Record electrical activity and environmental variables, note the measurement conditions and special events.",
+   "nl": "Elektrische activiteit en omgevingsgrootheden registreren, meetomstandigheden en bijzondere gebeurtenissen vastleggen.",
+   "fr": "Enregistrer l’activité électrique et les grandeurs environnementales, consigner les conditions de mesure et les événements particuliers.",
+   "es": "Registrar la actividad eléctrica y las magnitudes ambientales, anotar las condiciones de medición y los acontecimientos especiales."
+  },
+  "weg_3_titel": {
+   "de": "Vergleichen",
+   "en": "Compare",
+   "nl": "Vergelijken",
+   "fr": "Comparer",
+   "es": "Comparar"
+  },
+  "weg_3": {
+   "de": "Messreihen unterschiedlicher Standorte, Zeiträume und Geräte miteinander vergleichen.",
+   "en": "Compare measurement series from different sites, periods and devices.",
+   "nl": "Meetreeksen van verschillende locaties, perioden en apparaten met elkaar vergelijken.",
+   "fr": "Comparer des séries de mesures issues de sites, de périodes et d’appareils différents.",
+   "es": "Comparar series de medición de distintos lugares, periodos y equipos."
+  },
+  "weg_4_titel": {
+   "de": "Prüfen",
+   "en": "Check",
+   "nl": "Toetsen",
+   "fr": "Vérifier",
+   "es": "Comprobar"
+  },
+  "weg_4": {
+   "de": "Beobachtungen durch Kontrollmessungen, Wiederholungen und zuvor festgelegte Kriterien überprüfen.",
+   "en": "Test observations through control measurements, repetitions and criteria set in advance.",
+   "nl": "Waarnemingen toetsen met controlemetingen, herhalingen en vooraf vastgelegde criteria.",
+   "fr": "Vérifier les observations par des mesures de contrôle, des répétitions et des critères fixés à l’avance.",
+   "es": "Comprobar las observaciones mediante mediciones de control, repeticiones y criterios fijados de antemano."
+  },
+  "weg_5_titel": {
+   "de": "Teilen",
+   "en": "Share",
+   "nl": "Delen",
+   "fr": "Partager",
+   "es": "Compartir"
+  },
+  "weg_5": {
+   "de": "Daten, Methoden und Ergebnisse zugänglich machen und zur Diskussion stellen.",
+   "en": "Make data, methods and results accessible and open them up for discussion.",
+   "nl": "Gegevens, methoden en resultaten toegankelijk maken en ter discussie stellen.",
+   "fr": "Rendre accessibles les données, les méthodes et les résultats et les soumettre à la discussion.",
+   "es": "Hacer accesibles los datos, los métodos y los resultados y someterlos a debate."
+  },
+  "weg_rueck": {
+   "de": "Neue Erkenntnisse können uns zurück zum Anfang führen.",
+   "en": "New insights can take us back to the beginning.",
+   "nl": "Nieuwe inzichten kunnen ons terugvoeren naar het begin.",
+   "fr": "De nouvelles connaissances peuvent nous ramener au point de départ.",
+   "es": "Nuevos conocimientos pueden llevarnos de vuelta al principio."
+  },
+  "kernsatz": {
+   "de": "Doch ein Muster ist noch keine Erklärung.",
+   "en": "But a pattern is not yet an explanation.",
+   "nl": "Maar een patroon is nog geen verklaring.",
+   "fr": "Mais un motif n’est pas encore une explication.",
+   "es": "Pero un patrón no es todavía una explicación."
+  },
+  "kernsatz_text": {
+   "de": "Deshalb legen wir Wert auf nachvollziehbare Messverfahren, offene Forschungsdaten und den kritischen Austausch mit anderen Forschenden.",
+   "en": "That is why we value traceable measurement methods, open research data and critical exchange with other researchers.",
+   "nl": "Daarom hechten we aan navolgbare meetmethoden, open onderzoeksgegevens en de kritische uitwisseling met andere onderzoekers.",
+   "fr": "C’est pourquoi nous accordons de l’importance à des méthodes de mesure traçables, à des données de recherche ouvertes et à l’échange critique avec d’autres chercheurs.",
+   "es": "Por eso damos importancia a métodos de medición trazables, a datos de investigación abiertos y al intercambio crítico con otros investigadores."
+  },
+  "verweis_wie_wir_forschen": {
+   "de": "Wie wir forschen",
+   "en": "How we do research",
+   "nl": "Hoe we onderzoek doen",
+   "fr": "Notre façon de chercher",
+   "es": "Cómo investigamos"
+  },
+  "verweis_biocomm": {
+   "de": "BioComm kennenlernen",
+   "en": "Get to know BioComm",
+   "nl": "Maak kennis met BioComm",
+   "fr": "Découvrir BioComm",
+   "es": "Conoce BioComm"
+  },
+  "stand_marke": {
+   "de": "Der Projektstatus · Stand:",
+   "en": "Project status · as of:",
+   "nl": "Projectstand · stand:",
+   "fr": "État du projet · au :",
+   "es": "Estado del proyecto · a fecha de:"
+  },
+  "stand_titel": {
+   "de": "Wo wir heute stehen",
+   "en": "Where we stand today",
+   "nl": "Waar we vandaag staan",
+   "fr": "Où nous en sommes aujourd’hui",
+   "es": "Dónde estamos hoy"
+  },
+  "stand_1": {
+   "de": "Wir möchten ehrlich zeigen, was schon da ist und was noch fehlt.",
+   "en": "We want to show honestly what is already there and what is still missing.",
+   "nl": "We willen eerlijk laten zien wat er al is en wat nog ontbreekt.",
+   "fr": "Nous voulons montrer honnêtement ce qui existe déjà et ce qui manque encore.",
+   "es": "Queremos mostrar con honestidad lo que ya existe y lo que aún falta."
+  },
+  "vorschau_titel": {
+   "de": "Ein Einblick in unsere Datenplattform",
+   "en": "A glimpse into our data platform",
+   "nl": "Een kijkje in ons dataplatform",
+   "fr": "Un aperçu de notre plateforme de données",
+   "es": "Un vistazo a nuestra plataforma de datos"
+  },
+  "vorschau_hinweis_html": {
+   "de": "Ein <b>simulierter</b> Tag im Zeitraffer, berechnet in unserer Datenplattform. Keine real erhobenen Messwerte.",
+   "en": "A <b>simulated</b> day in time-lapse, calculated in our data platform. No actually recorded measurements.",
+   "nl": "Een <b>gesimuleerde</b> dag in versneld tempo, berekend in ons dataplatform. Geen werkelijk verzamelde meetwaarden.",
+   "fr": "Une journée <b>simulée</b> en accéléré, calculée dans notre plateforme de données. Aucune valeur réellement mesurée.",
+   "es": "Un día <b>simulado</b> a cámara rápida, calculado en nuestra plataforma de datos. No son mediciones reales."
+  },
+  "warum_frage": {
+   "de": "Warum prüfen wir unsere Auswerteverfahren, bevor wir eigene Messdaten aus dem Feld haben?",
+   "en": "Why do we test our analysis methods before we have our own field data?",
+   "nl": "Waarom toetsen we onze analysemethoden voordat we eigen meetgegevens uit het veld hebben?",
+   "fr": "Pourquoi vérifions-nous nos méthodes d’analyse avant d’avoir nos propres données de terrain ?",
+   "es": "¿Por qué comprobamos nuestros métodos de análisis antes de tener datos de campo propios?"
+  },
+  "warum_1": {
+   "de": "Weil ein Verfahren auch dort vermeintliche Muster erkennen kann, wo keine belastbaren Zusammenhänge bestehen.",
+   "en": "Because a method can detect supposed patterns even where no robust relationships exist.",
+   "nl": "Omdat een methode ook vermeende patronen kan herkennen waar geen betrouwbare verbanden bestaan.",
+   "fr": "Parce qu’une méthode peut détecter des motifs apparents même là où il n’existe aucun lien solide.",
+   "es": "Porque un método puede detectar supuestos patrones incluso donde no existen relaciones sólidas."
+  },
+  "warum_2": {
+   "de": "Deshalb erproben wir unsere Werkzeuge unter anderem an künstlich erzeugten Daten, deren vorgegebene Eigenschaften wir kennen. Die Kriterien, anhand derer wir die Verfahren beurteilen, legen wir vorher fest.",
+   "en": "That is why we test our tools, among other things, on artificially generated data whose given properties we know. We set the criteria by which we assess the methods in advance.",
+   "nl": "Daarom beproeven we onze hulpmiddelen onder meer op kunstmatig gegenereerde gegevens waarvan we de vooraf bepaalde eigenschappen kennen. De criteria waarmee we de methoden beoordelen, leggen we vooraf vast.",
+   "fr": "C’est pourquoi nous testons nos outils, entre autres, sur des données générées artificiellement dont nous connaissons les propriétés prédéfinies. Nous fixons à l’avance les critères selon lesquels nous évaluons les méthodes.",
+   "es": "Por eso probamos nuestras herramientas, entre otras cosas, con datos generados artificialmente cuyas propiedades predefinidas conocemos. Los criterios con los que evaluamos los métodos los fijamos de antemano."
+  },
+  "warum_3": {
+   "de": "Nicht jedes Verfahren hat diese Prüfungen bestanden. Auch das ist ein Ergebnis. Es hilft uns, die Grenzen unserer Werkzeuge zu verstehen und später keine voreiligen Schlüsse aus vermeintlichen Mustern zu ziehen.",
+   "en": "Not every method has passed these tests. That, too, is a result. It helps us understand the limits of our tools and avoid drawing hasty conclusions from supposed patterns later on.",
+   "nl": "Niet elke methode heeft deze toetsen doorstaan. Ook dat is een resultaat. Het helpt ons de grenzen van onze hulpmiddelen te begrijpen en later geen voorbarige conclusies te trekken uit vermeende patronen.",
+   "fr": "Toutes les méthodes n’ont pas passé ces épreuves. C’est aussi un résultat. Cela nous aide à comprendre les limites de nos outils et à ne pas tirer plus tard de conclusions hâtives de motifs apparents.",
+   "es": "No todos los métodos han superado estas pruebas. También eso es un resultado. Nos ayuda a comprender los límites de nuestras herramientas y a no sacar más adelante conclusiones precipitadas de supuestos patrones."
+  },
+  "verweis_wo_wir_stehen": {
+   "de": "Wo wir stehen, im Detail",
+   "en": "Where we stand, in detail",
+   "nl": "Waar we staan, in detail",
+   "fr": "Où nous en sommes, en détail",
+   "es": "Dónde estamos, en detalle"
+  },
+  "verweis_datenlabor": {
+   "de": "Datenlabor ansehen",
+   "en": "View the data lab",
+   "nl": "Het datalab bekijken",
+   "fr": "Voir le laboratoire de données",
+   "es": "Ver el laboratorio de datos"
+  },
+  "verweis_steckbrief": {
+   "de": "Projektsteckbrief (PDF)",
+   "en": "Project profile (PDF)",
+   "nl": "Projectprofiel (PDF)",
+   "fr": "Fiche du projet (PDF)",
+   "es": "Ficha del proyecto (PDF)"
+  },
+  "beteiligung_marke": {
+   "de": "Die Beteiligung",
+   "en": "Getting involved",
+   "nl": "Betrokkenheid",
+   "fr": "La participation",
+   "es": "La participación"
+  },
+  "beteiligung_titel": {
+   "de": "Wenn du mehr beitragen möchtest",
+   "en": "If you want to contribute more",
+   "nl": "Als je meer wilt bijdragen",
+   "fr": "Si tu veux contribuer davantage",
+   "es": "Si quieres aportar más"
+  },
+  "beteiligung_1": {
+   "de": "Vielleicht hast du beim Lesen schon etwas über das Leben im Boden erfahren, das du vorher nicht wusstest. Dann hat OpenMycoNet bereits einen Teil seiner Aufgabe erfüllt.",
+   "en": "Perhaps while reading you have already learned something about life in the soil that you didn’t know before. Then OpenMycoNet has already fulfilled part of its purpose.",
+   "nl": "Misschien heb je tijdens het lezen al iets over het leven in de bodem geleerd dat je nog niet wist. Dan heeft OpenMycoNet al een deel van zijn taak vervuld.",
+   "fr": "Peut-être as-tu déjà appris en lisant quelque chose sur la vie dans le sol que tu ne savais pas. Alors OpenMycoNet a déjà rempli une partie de sa mission.",
+   "es": "Quizá al leer ya hayas aprendido algo sobre la vida en el suelo que no sabías. Entonces OpenMycoNet ya ha cumplido parte de su cometido."
+  },
+  "beteiligung_2": {
+   "de": "Lesen, Fragen stellen, weitererzählen: Auch das gehört für uns zu OpenMycoNet.",
+   "en": "Reading, asking questions, telling others: for us, that is part of OpenMycoNet too.",
+   "nl": "Lezen, vragen stellen, het verder vertellen: ook dat hoort voor ons bij OpenMycoNet.",
+   "fr": "Lire, poser des questions, en parler autour de soi : cela aussi fait partie d’OpenMycoNet.",
+   "es": "Leer, hacer preguntas, contarlo a otros: también eso forma parte de OpenMycoNet."
+  },
+  "beteiligung_3": {
+   "de": "Wenn du darüber hinaus etwas beitragen möchtest, gibt es verschiedene Möglichkeiten, dich einzubringen.",
+   "en": "If you would like to contribute beyond that, there are various ways to get involved.",
+   "nl": "Als je daarnaast iets wilt bijdragen, zijn er verschillende manieren om mee te doen.",
+   "fr": "Si tu souhaites aller plus loin, il existe plusieurs façons de t’impliquer.",
+   "es": "Si además quieres aportar algo, hay distintas formas de participar."
+  },
+  "beteiligung_bild_alt": {
+   "de": "Zwei Hände greifen in lockeren Waldboden zwischen Laub, Farn und Moos",
+   "en": "Two hands reaching into loose forest soil among leaves, ferns and moss",
+   "nl": "Twee handen grijpen in losse bosgrond tussen bladeren, varens en mos",
+   "fr": "Deux mains plongées dans un sol forestier meuble, parmi les feuilles, les fougères et la mousse",
+   "es": "Dos manos hundidas en suelo forestal suelto entre hojas, helechos y musgo"
+  },
+  "beteiligung_bild_text": {
+   "de": "Hände im Waldboden.",
+   "en": "Hands in forest soil.",
+   "nl": "Handen in de bosgrond.",
+   "fr": "Des mains dans le sol forestier.",
+   "es": "Manos en el suelo del bosque."
+  },
+  "mycelist_text": {
+   "de": "Du bist kostenlos dabei. Du kannst das Datenlabor nutzen, dich in den wissenschaftlichen Themenräumen mit Fachleuten und anderen Interessierten austauschen und, wenn du möchtest, unsere Neuigkeiten per E-Mail erhalten.",
+   "en": "You take part free of charge. You can use the data lab, exchange ideas with experts and other interested people in the scientific topic rooms and, if you like, receive our news by email.",
+   "nl": "Je doet gratis mee. Je kunt het datalab gebruiken, in de wetenschappelijke themaruimtes van gedachten wisselen met vakmensen en andere geïnteresseerden en, als je wilt, ons nieuws per e-mail ontvangen.",
+   "fr": "Tu participes gratuitement. Tu peux utiliser le laboratoire de données, échanger avec des spécialistes et d’autres personnes intéressées dans les espaces thématiques scientifiques et, si tu le souhaites, recevoir nos actualités par e-mail.",
+   "es": "Participas gratis. Puedes usar el laboratorio de datos, intercambiar ideas con especialistas y otras personas interesadas en las salas temáticas científicas y, si quieres, recibir nuestras novedades por correo electrónico."
+  },
+  "mycelist_weiter": {
+   "de": "Mycelist werden",
+   "en": "Become a Mycelist",
+   "nl": "Mycelist worden",
+   "fr": "Devenir Mycelist",
+   "es": "Hazte Mycelist"
+  },
+  "hyphist_text": {
+   "de": "Du möchtest deine Kenntnisse, Erfahrungen oder andere Möglichkeiten im Rahmen einer Zusammenarbeit einbringen – als Einzelperson oder im Rahmen einer Organisation.",
+   "en": "You would like to contribute your knowledge, experience or other resources as part of a collaboration – as an individual or within an organisation.",
+   "nl": "Je wilt je kennis, ervaring of andere mogelijkheden inbrengen in een samenwerking – als individu of binnen een organisatie.",
+   "fr": "Tu souhaites apporter tes connaissances, ton expérience ou d’autres moyens dans le cadre d’une collaboration – à titre individuel ou au sein d’une organisation.",
+   "es": "Quieres aportar tus conocimientos, tu experiencia u otros recursos en el marco de una colaboración, como persona individual o dentro de una organización."
+  },
+  "hyphist_weiter": {
+   "de": "Hyphist werden",
+   "en": "Become a Hyphist",
+   "nl": "Hyphist worden",
+   "fr": "Devenir Hyphist",
+   "es": "Hazte Hyphist"
+  },
+  "sporist_text": {
+   "de": "Dein Unternehmen unterstützt die Entwicklung von OpenMycoNet mit einem Jahresbeitrag und wird dafür auf unserer Webseite vorgestellt.",
+   "en": "Your company supports the development of OpenMycoNet with an annual contribution and is presented on our website in return.",
+   "nl": "Je bedrijf steunt de ontwikkeling van OpenMycoNet met een jaarbijdrage en wordt daarvoor op onze website voorgesteld.",
+   "fr": "Ton entreprise soutient le développement d’OpenMycoNet par une contribution annuelle et est présentée en retour sur notre site.",
+   "es": "Tu empresa apoya el desarrollo de OpenMycoNet con una cuota anual y, a cambio, se presenta en nuestro sitio web."
+  },
+  "sporist_weiter": {
+   "de": "Sporist werden",
+   "en": "Become a Sporist",
+   "nl": "Sporist worden",
+   "fr": "Devenir Sporist",
+   "es": "Hazte Sporist"
+  },
+  "rollen_nach_1": {
+   "de": "Die drei Rollen unterscheiden sich durch die Art des Beitrags, nicht durch dessen Wert. Hyphists und Sporists haben auch alle Möglichkeiten eines Mycelists.",
+   "en": "The three roles differ in the kind of contribution, not in its value. Hyphists and Sporists also have all the options of a Mycelist.",
+   "nl": "De drie rollen verschillen in het soort bijdrage, niet in de waarde ervan. Hyphists en Sporists hebben ook alle mogelijkheden van een Mycelist.",
+   "fr": "Les trois rôles se distinguent par la nature de la contribution, non par sa valeur. Les Hyphists et les Sporists ont aussi toutes les possibilités d’un Mycelist.",
+   "es": "Los tres roles se diferencian por el tipo de aportación, no por su valor. Los Hyphists y los Sporists también tienen todas las posibilidades de un Mycelist."
+  },
+  "rollen_nach_2": {
+   "de": "Unabhängig von deiner Rolle kannst du dich um eine eigene Messstation bewerben. Du kannst OpenMycoNet auch finanziell unterstützen, ohne dich dafür registrieren zu müssen.",
+   "en": "Regardless of your role, you can apply for your own measuring station. You can also support OpenMycoNet financially without having to register.",
+   "nl": "Los van je rol kun je solliciteren naar een eigen meetstation. Je kunt OpenMycoNet ook financieel steunen zonder je te registreren.",
+   "fr": "Quel que soit ton rôle, tu peux poser ta candidature pour ta propre station de mesure. Tu peux aussi soutenir OpenMycoNet financièrement sans t’inscrire.",
+   "es": "Independientemente de tu rol, puedes solicitar tu propia estación de medición. También puedes apoyar económicamente a OpenMycoNet sin necesidad de registrarte."
+  },
+  "verweis_messstation": {
+   "de": "Eigene Messstation",
+   "en": "Your own measuring station",
+   "nl": "Eigen meetstation",
+   "fr": "Ta propre station de mesure",
+   "es": "Tu propia estación de medición"
+  },
+  "verweis_unterstuetzen": {
+   "de": "OpenMycoNet unterstützen",
+   "en": "Support OpenMycoNet",
+   "nl": "OpenMycoNet steunen",
+   "fr": "Soutenir OpenMycoNet",
+   "es": "Apoyar a OpenMycoNet"
+  },
+  "unabhaengig": {
+   "de": "Unterstützung macht OpenMycoNet möglich. Anregungen, Kritik und unterschiedliche Sichtweisen sind ausdrücklich willkommen. Die wissenschaftliche Bewertung unserer Ergebnisse und deren Veröffentlichung bleiben unabhängig von den Interessen der Beteiligten.",
+   "en": "Support makes OpenMycoNet possible. Suggestions, criticism and different points of view are expressly welcome. The scientific assessment of our results and their publication remain independent of the interests of those involved.",
+   "nl": "Steun maakt OpenMycoNet mogelijk. Suggesties, kritiek en uiteenlopende standpunten zijn uitdrukkelijk welkom. De wetenschappelijke beoordeling van onze resultaten en de publicatie ervan blijven onafhankelijk van de belangen van de betrokkenen.",
+   "fr": "Le soutien rend OpenMycoNet possible. Les suggestions, les critiques et les points de vue différents sont expressément bienvenus. L’évaluation scientifique de nos résultats et leur publication restent indépendantes des intérêts des personnes impliquées.",
+   "es": "El apoyo hace posible OpenMycoNet. Las sugerencias, las críticas y los distintos puntos de vista son expresamente bienvenidos. La evaluación científica de nuestros resultados y su publicación siguen siendo independientes de los intereses de los participantes."
+  },
+  "dahinter_marke": {
+   "de": "Wer dahinter steht",
+   "en": "Who is behind it",
+   "nl": "Wie erachter zit",
+   "fr": "Qui est derrière",
+   "es": "Quién está detrás"
+  },
+  "dahinter_titel": {
+   "de": "Über OpenMycoNet",
+   "en": "About OpenMycoNet",
+   "nl": "Over OpenMycoNet",
+   "fr": "À propos d’OpenMycoNet",
+   "es": "Sobre OpenMycoNet"
+  },
+  "dahinter_1": {
+   "de": "OpenMycoNet ist ein unabhängiges Forschungsprojekt, angestoßen von Robert Jank aus Maintal bei Frankfurt und bisher ohne institutionelle Forschungsförderung entwickelt.",
+   "en": "OpenMycoNet is an independent research project, initiated by Robert Jank from Maintal near Frankfurt and developed so far without institutional research funding.",
+   "nl": "OpenMycoNet is een onafhankelijk onderzoeksproject, op gang gebracht door Robert Jank uit Maintal bij Frankfurt en tot nu toe ontwikkeld zonder institutionele onderzoeksfinanciering.",
+   "fr": "OpenMycoNet est un projet de recherche indépendant, lancé par Robert Jank, de Maintal près de Francfort, et développé jusqu’ici sans financement institutionnel de la recherche.",
+   "es": "OpenMycoNet es un proyecto de investigación independiente, impulsado por Robert Jank, de Maintal, cerca de Fráncfort, y desarrollado hasta ahora sin financiación institucional para la investigación."
+  },
+  "dahinter_2": {
+   "de": "Es lebt von Menschen, die ihr Wissen, ihre Erfahrungen und ihre Zeit einbringen.",
+   "en": "It thrives on people who contribute their knowledge, experience and time.",
+   "nl": "Het leeft van mensen die hun kennis, ervaring en tijd inbrengen.",
+   "fr": "Il vit grâce aux personnes qui y apportent leurs connaissances, leur expérience et leur temps.",
+   "es": "Vive de las personas que aportan sus conocimientos, su experiencia y su tiempo."
+  },
+  "dahinter_3": {
+   "de": "Für Teile der entwickelten Technik wurden Gebrauchsmuster eingetragen. Die erhobenen Forschungsdaten sollen offen zugänglich sein.",
+   "en": "Utility models have been registered for parts of the technology developed. The research data collected are to be openly accessible.",
+   "nl": "Voor delen van de ontwikkelde techniek zijn gebruiksmodellen ingeschreven. De verzamelde onderzoeksgegevens moeten openlijk toegankelijk zijn.",
+   "fr": "Des modèles d’utilité ont été enregistrés pour certaines parties de la technique développée. Les données de recherche collectées doivent être librement accessibles.",
+   "es": "Se han registrado modelos de utilidad para partes de la tecnología desarrollada. Los datos de investigación obtenidos deben ser de libre acceso."
+  },
+  "dahinter_4": {
+   "de": "Wo Beteiligte eigene Interessen haben, machen wir diese transparent. Unsere wissenschaftlichen Schlussfolgerungen bleiben unabhängig von den persönlichen oder wirtschaftlichen Interessen der Beteiligten.",
+   "en": "Where those involved have interests of their own, we make them transparent. Our scientific conclusions remain independent of the personal or economic interests of those involved.",
+   "nl": "Waar betrokkenen eigen belangen hebben, maken we die transparant. Onze wetenschappelijke conclusies blijven onafhankelijk van de persoonlijke of economische belangen van de betrokkenen.",
+   "fr": "Lorsque des personnes impliquées ont leurs propres intérêts, nous les rendons transparents. Nos conclusions scientifiques restent indépendantes des intérêts personnels ou économiques des personnes impliquées.",
+   "es": "Cuando los participantes tienen intereses propios, los hacemos transparentes. Nuestras conclusiones científicas siguen siendo independientes de los intereses personales o económicos de los participantes."
+  },
+  "verweis_ueber": {
+   "de": "Über OpenMycoNet",
+   "en": "About OpenMycoNet",
+   "nl": "Over OpenMycoNet",
+   "fr": "À propos d’OpenMycoNet",
+   "es": "Sobre OpenMycoNet"
+  },
+  "neues_marke": {
+   "de": "Neuigkeiten",
+   "en": "News",
+   "nl": "Nieuws",
+   "fr": "Actualités",
+   "es": "Novedades"
+  },
+  "neues_leer": {
+   "de": "Noch keine Neuigkeiten.",
+   "en": "No news yet.",
+   "nl": "Nog geen nieuws.",
+   "fr": "Pas encore d’actualités.",
+   "es": "Todavía no hay novedades."
+  },
+  "verweis_alle_news": {
+   "de": "Alle Neuigkeiten",
+   "en": "All news",
+   "nl": "Alle nieuws",
+   "fr": "Toutes les actualités",
+   "es": "Todas las novedades"
+  }
+ }
+}
