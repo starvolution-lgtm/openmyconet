@@ -170,14 +170,24 @@ def test_keine_platzhalter(client, pfad):
         assert spur not in html, (pfad, spur)
 
 
-def test_datenlabor_galerie_erst_mit_bildern(client, monkeypatch):
+def test_datenlabor_galerie_nur_mit_allen_bildern(client, monkeypatch):
+    """Seit 28.11.2026 liegen die Aufnahmen im Repo -> Galerie mit 4 Bildern; fehlt eine Datei, keine Galerie."""
+    from pathlib import Path
+
+    from PIL import Image
+
     from omn import site_live
-    assert 'class="bs-galerie dl-galerie"' not in client.get("/biocomm/datenlabor").get_data(as_text=True)
-    vorhanden = [{"datei": "datenlabor_vorschau.webp", "breite": 1400, "hoehe": 1064, "text": t}
-                 for t in ("bdl2_gal_1", "bdl2_gal_2", "bdl2_gal_3", "bdl2_sz_f_h")]
-    monkeypatch.setattr(site_live, "DATENLABOR_GALERIE", vorhanden)
+    static = Path(client.application.static_folder)
+    for b in site_live.DATENLABOR_GALERIE:
+        for k, bk, hk in (("datei", "breite", "hoehe"), ("klein", "klein_breite", "klein_hoehe")):
+            with Image.open(static / b[k]) as im:
+                assert im.size == (b[bk], b[hk]), b[k]
     html = client.get("/biocomm/datenlabor").get_data(as_text=True)
     assert 'class="bs-galerie dl-galerie"' in html and html.count('class="bs-bild"') == 4
+    kaputt = [dict(b) for b in site_live.DATENLABOR_GALERIE]
+    kaputt[2]["klein"] = "seiten/bilder/gibt-es-nicht.webp"
+    monkeypatch.setattr(site_live, "DATENLABOR_GALERIE", kaputt)
+    assert 'class="bs-galerie dl-galerie"' not in client.get("/biocomm/datenlabor").get_data(as_text=True)
 
 
 def test_steckbrief_links_erst_mit_pdfs(client, monkeypatch):

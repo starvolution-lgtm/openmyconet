@@ -282,13 +282,20 @@ def biocomm_datenlabor():
                            galerie=_vorhandene_bilder(DATENLABOR_GALERIE))
 
 
-# Bildschirmansichten des Datenlabors (Aufnahme nach dem Staging-Deploy, Robby 28.11.2026). Die Galerie erscheint
-# erst, wenn ALLE Dateien da sind -- vorher keine Platzhalter auf der öffentlichen Seite.
+# Bildschirmansichten des Datenlabors (aufgenommen von Robby auf Staging, freigegeben 28.11.2026; Ablesezeile,
+# Mauslinie und aufgeklappte Details entfernt). Die Galerie erscheint nur, wenn ALLE Dateien da sind -- nie
+# Platzhalter auf der öffentlichen Seite. klein = Vorschaubild 800 px, datei = Großansicht.
+def _ansicht(nr, breite, hoehe, kb, kh, text):
+    return {'datei': f'seiten/bilder/datenlabor_ansicht_{nr}.webp', 'breite': breite, 'hoehe': hoehe,
+            'klein': f'seiten/bilder/datenlabor_ansicht_{nr}-800.webp', 'klein_breite': kb, 'klein_hoehe': kh,
+            'text': text}
+
+
 DATENLABOR_GALERIE = [
-    {'datei': 'seiten/bilder/datenlabor_ansicht_1.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_gal_1'},
-    {'datei': 'seiten/bilder/datenlabor_ansicht_2.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_gal_2'},
-    {'datei': 'seiten/bilder/datenlabor_ansicht_3.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_gal_3'},
-    {'datei': 'seiten/bilder/datenlabor_ansicht_4.webp', 'breite': 1400, 'hoehe': 1064, 'text': 'bdl2_sz_f_h'},
+    _ansicht(1, 1127, 873, 800, 620, 'bdl2_gal_1'),       # Jahresverlauf (Bodentemperatur, Baseline)
+    _ansicht(2, 1127, 881, 800, 625, 'bdl2_gal_2'),       # Stimulations- und Kontrollreihe (7 Tage)
+    _ansicht(3, 1120, 660, 800, 471, 'bdl2_gal_3'),       # Rohdatenansicht (10 s, 250 Werte/s)
+    _ansicht(4, 1129, 880, 800, 624, 'bdl2_sz_f_h'),      # Technische Datenqualität (Woche mit Vermerk)
 ]
 # Projektsteckbrief als PDF (Text wird noch abgestimmt); Links erst, wenn beide Dateien da sind (Robby 28.11.2026).
 STECKBRIEF_PDF = ['OpenMycoNet_Projektsteckbrief_DE.pdf', 'OpenMycoNet_Projektsteckbrief_EN.pdf']
@@ -297,7 +304,7 @@ STECKBRIEF_PDF = ['OpenMycoNet_Projektsteckbrief_DE.pdf', 'OpenMycoNet_Projektst
 def _vorhandene_bilder(liste):
     import os
     ordner = current_app.static_folder
-    return liste if all(os.path.exists(os.path.join(ordner, b['datei'])) for b in liste) else []
+    return liste if all(os.path.exists(os.path.join(ordner, b[k])) for b in liste for k in ('datei', 'klein')) else []
 
 
 def _steckbrief_da():

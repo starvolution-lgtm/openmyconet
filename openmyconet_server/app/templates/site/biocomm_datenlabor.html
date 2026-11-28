@@ -33,7 +33,7 @@
     </div>
     <p class="dl-knoepfe">{{ T('v_61')|safe }}</p>
     <figure class="dl-hauptbild">
-      <img src="{{ asset('datenlabor_vorschau.webp') }}" width="1400" height="1064" alt="{{ T('bdl2_hauptbild_alt') }}">
+      <img src="{{ asset('datenlabor_vorschau.webp') }}" width="1129" height="871" alt="{{ T('bdl2_hauptbild_alt') }}">
       <figcaption>{{ T('bdl2_hauptbild_text') }}</figcaption>
     </figure>
   </div>
@@ -175,7 +175,7 @@
     <figure class="bs-galerie dl-galerie" aria-labelledby="bs-galerie-titel">
       <ul>
         {% for b in galerie %}
-        <li><button type="button" class="bs-bild" data-gross="{{ asset(b.datei) }}" data-breite="{{ b.breite }}" data-hoehe="{{ b.hoehe }}" aria-label="{{ T(b.text) }}"><img src="{{ asset(b.datei) }}" width="{{ b.breite }}" height="{{ b.hoehe }}" alt="{{ T(b.text) }}" loading="lazy" decoding="async"></button>
+        <li><button type="button" class="bs-bild" data-gross="{{ asset(b.datei) }}" data-breite="{{ b.breite }}" data-hoehe="{{ b.hoehe }}" aria-label="{{ T(b.text) }}"><img src="{{ asset(b.klein) }}" width="{{ b.klein_breite }}" height="{{ b.klein_hoehe }}" alt="{{ T(b.text) }}" loading="lazy" decoding="async"></button>
           <p>{{ T(b.text) }}</p></li>
         {% endfor %}
       </ul>
