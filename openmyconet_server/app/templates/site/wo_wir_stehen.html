@@ -10,6 +10,7 @@
 {%- macro q(n) -%}<sup class="q"><a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a></sup>{%- endmacro -%}
 {%- set ps = projektstand(lang) -%}
 {% block title %}Wo wir stehen – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('einstieg')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

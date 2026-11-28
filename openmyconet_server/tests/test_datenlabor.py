@@ -245,7 +245,9 @@ def test_datengrundlage_zaehlung(labor):
     assert live['roh'] == live['verdichtet'] == live['knoten'] == 0 and 'szenarien' not in live
     assert gespeichert['roh'] == d['roh'] and 'Datengrundlage sandbox: 6 Szenarien' in erg.output
     html = labor.get('/biocomm/datenlabor').get_data(as_text=True)
-    assert 'Datengrundlage der Simulation' in html and '(250 Werte pro Sekunde' in html
+    # neue Erklaerseite (Website-Neuordnung, Etappe 3): Kasten nur mit Zaehlung, Zahlen in der Seitensprache
+    assert 'Die Datengrundlage unserer Simulation' in html and '6 Szenarien · 13 Messreihen · 4 fiktive Standorte' in html
+    assert ' 250 Werte pro Sekunde' in html
 
 
 @nur_pg

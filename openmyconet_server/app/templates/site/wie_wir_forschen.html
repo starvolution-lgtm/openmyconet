@@ -9,6 +9,7 @@
 {%- macro q(n) -%}<sup class="q"><a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a></sup>{%- endmacro -%}
 {%- macro stand() -%}<aside class="wf-stand"><p class="wf-stand-marke">{{ T('stand_marke') }}</p>{{ caller() }}</aside>{%- endmacro -%}
 {% block title %}Wie wir forschen – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('lead1')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

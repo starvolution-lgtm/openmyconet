@@ -10,6 +10,7 @@
 {%- macro qs() -%}<sup class="q">{% for n in varargs %}<a href="#q{{ n }}" aria-label="{{ seitentexte('rahmen')('quelle') }} {{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</sup>{%- endmacro -%}
 {%- macro rn() -%}{% for n in varargs %}{{ n }} · {{ quellen[n-1].kurz }}{% if quellen[n-1].vorschlag %} <span class="beleg-fehlt" title="Vorschlag, noch nicht im Quellenverzeichnis">Vorschlag</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}{%- endmacro -%}
 {% block title %}Leben im Boden – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('lead1')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 {% endblock %}

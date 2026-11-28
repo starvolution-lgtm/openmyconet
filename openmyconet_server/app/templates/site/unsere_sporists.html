@@ -4,6 +4,7 @@
 {% extends 'site/kombi_base.html' %}
 {%- set T = seitentexte('unterstuetzer') -%}
 {% block title %}{{ T('sp_titel') }} – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('sp_1')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">

@@ -1,7 +1,7 @@
 {#- Teilvorlage _schema_forschungsfragen.html -> eingebaut 28.11.2026 (Etappe 2). Texte: omn/daten/seiten/was_wir_herausfinden.json. -#}
 {#- Schema F1–F7: inhaltlicher Aufbau der Forschungsfragen (eigene Zeichnung, 26.11.2026).
     Beschriftungen aus der zentralen Ablage (forschungsfragen), jede Kachel springt zur Frage.
-    Kein Zeitplan: keine Pfeile, nur Schichtung. -#}
+    Kein Zeitplan: keine Pfeile, nur Schichtung. role="group" statt "img": die Kacheln sind Links (axe nested-interactive). -#}
 {%- set T = seitentexte('was_wir_herausfinden') -%}
 {%- set lang = current_lang() -%}
 {%- macro kachel(k, x, y, b, h, klasse='') -%}
@@ -15,7 +15,7 @@
 {%- set ffa = forschungsfragen(lang) -%}{%- set ff = ffa.nach_kennung -%}
 {%- set ber_beob = ffa.bereiche[0].titel -%}{%- set ber_reiz = ffa.bereiche[1].titel -%}
 
-<svg class="wh-ill" viewBox="0 0 900 372" role="img" aria-labelledby="wh-schema-titel wh-schema-text">
+<svg class="wh-ill" viewBox="0 0 900 372" role="group" aria-labelledby="wh-schema-titel" aria-describedby="wh-schema-text">
   <title id="wh-schema-titel">{{ T('schema_titel') }}</title>
   <desc id="wh-schema-text">{{ T('schema_beschreibung') }}</desc>
 

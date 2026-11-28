@@ -7,6 +7,7 @@
 {%- set T = seitentexte('ueber_openmyconet') -%}
 {%- set lang = current_lang() -%}
 {% block title %}Über OpenMycoNet – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('uo_einstieg_1')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

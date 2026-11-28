@@ -18,6 +18,7 @@
 {%- set ff = forschungsfragen(lang) -%}
 {%- set F = ff.nach_kennung -%}
 {% block title %}Was wir herausfinden möchten – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('lead1')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

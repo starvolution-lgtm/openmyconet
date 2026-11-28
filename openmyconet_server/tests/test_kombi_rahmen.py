@@ -185,3 +185,12 @@ def test_steckbrief_links_erst_mit_pdfs(client, monkeypatch):
     assert "Projektsteckbrief_DE.pdf" not in client.get("/ueber-openmyconet").get_data(as_text=True)
     monkeypatch.setattr(site_live, "STECKBRIEF_PDF", ["favicon.ico"])
     assert 'href="/OpenMycoNet_Projektsteckbrief_DE.pdf"' in client.get("/ueber-openmyconet").get_data(as_text=True)
+
+
+@pytest.mark.parametrize("pfad", ["/", *NEUE_SEITEN, *ETAPPE5_SEITEN, "/unsere-sporists", "/unsere-hyphists"])
+def test_seitenbeschreibung_fuer_suchmaschinen(client, pfad):
+    """CI 28.11.2026: Lighthouse-SEO fiel auf 0.92, weil 14 neue Seiten keine meta description hatten."""
+    html = client.get(pfad).get_data(as_text=True)
+    m = re.search(r'<meta id="meta-description" name="description" content="([^"]*)"', html)
+    assert m and len(m.group(1).strip()) > 40, pfad
+    assert "<" not in m.group(1)

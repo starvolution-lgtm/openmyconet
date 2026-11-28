@@ -56,7 +56,8 @@ def verlinke(text, teil, href):
     t, s = escape(text), escape(teil)
     if not teil or s not in t:
         return t
-    return Markup(t.replace(s, Markup(f'<a href="{escape(href)}">{s}</a>'), 1))
+    # Text, Teil und Ziel sind oben maskiert; zusammengesetzt wird nur das <a>-Gerüst.
+    return Markup(t.replace(s, Markup(f'<a href="{escape(href)}">{s}</a>'), 1))  # nosec B704
 
 
 def platz(text, **werte):
@@ -66,7 +67,8 @@ def platz(text, **werte):
     aus = str(escape(text))
     for name, wert in werte.items():
         aus = aus.replace("{" + name + "}", str(escape(wert)))
-    return Markup(aus)
+    # Text und Werte maskiert (Markup-Werte aus Makros bleiben, was sie sind)
+    return Markup(aus)  # nosec B704
 
 
 def mitq(text, *marken):
@@ -82,4 +84,5 @@ def mitq(text, *marken):
     aus = teile[0]
     for marke, teil in zip(marken, teile[1:], strict=True):
         aus += str(marke) + teil
-    return Markup(aus)
+    # nur eigene, geprüfte Seitentexte aus omn/daten/seiten/ (nie Eingaben) + Quellenziffern aus Makros
+    return Markup(aus)  # nosec B704

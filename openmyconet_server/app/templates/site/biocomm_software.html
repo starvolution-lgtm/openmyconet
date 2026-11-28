@@ -6,6 +6,7 @@
 {%- macro fk(k) -%}<a class="bc-f" href="{{ ff[k].link }}" title="{{ ff[k].frage }}">{{ k }}</a>{%- endmacro -%}
 {%- set ff = forschungsfragen(lang).nach_kennung -%}
 {% block title %}BioComm Software – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('bcs_003')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

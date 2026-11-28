@@ -10,6 +10,7 @@
 {%- macro qq(a, b) -%}<sup class="q"><a href="#q{{ a }}" title="{{ quellen[a-1].kurz }}">{{ a }}</a>, <a href="#q{{ b }}" title="{{ quellen[b-1].kurz }}">{{ b }}</a></sup>{%- endmacro -%}
 {%- macro qs() -%}<sup class="q">{% for n in varargs %}<a href="#q{{ n }}" title="{{ quellen[n-1].kurz }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</sup>{%- endmacro -%}
 {% block title %}Was wir wissen – und was nicht – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('lead1')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

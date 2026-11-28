@@ -5,6 +5,7 @@
 {%- set T = seitentexte('formulare') -%}
 {%- set zustand = 'eingereicht' if eingereicht else ('vorschau' if preview else 'formular') -%}
 {% block title %}{{ T('titel_kooperation') }} – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('koop_formular_lead')|striptags }}{% endblock %}
 {% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block extra_css %}{{ css() }}{% endblock %}
 {% block body_class %} unterseite{% endblock %}
