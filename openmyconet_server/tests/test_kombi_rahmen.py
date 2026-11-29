@@ -238,3 +238,12 @@ def test_medienseite_beschreibung_in_seitensprache(client):
     assert f'name="description" content="{beschreibung}"' in en
     assert 'content="en_US"' in en and 'hreflang="fr"' in en
     assert "Broschüre, Musik und Roman" not in en
+
+
+def test_handy_menue_scrollt_selbst():
+    """29.11.2026: Kopfleiste sticky, Menü hängt daran -> war es höher als der Bildschirm, waren Medien/Kontakt
+    unerreichbar. Das aufgeklappte Menü ist jetzt höchstens bildschirmhoch und scrollt selbst."""
+    from pathlib import Path
+    css = Path("app/static/kombi-rahmen.css").read_text(encoding="utf-8")
+    teil = css[css.index("Menü scrollt selbst"):]
+    assert "max-height:calc(100dvh" in teil and "overflow-y:auto" in teil

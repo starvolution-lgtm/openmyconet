@@ -89,3 +89,9 @@ body.menue-offen .omn-audio-fab,body.menue-offen #omn-fab,body.menue-offen #omn-
   .werkzeuge .sprachwahl{display:none}
 }
 @media (max-width:360px){.kopf{gap:.75rem}}   /* sehr schmale Handys: Logo, Sprache, Menü passen nebeneinander */
+/* Handy-Menü: Die Kopfleiste bleibt stehen (sticky), das Menü hängt an ihr. War es höher als der Bildschirm,
+   ließen sich die unteren Einträge (Medien, Kontakt) nicht erreichen (Robby 29.11.2026) -> Menü scrollt selbst. */
+@media (max-width:980px){
+  .hauptmenue.offen{max-height:calc(100vh - var(--kopf-hoehe,3.9rem));max-height:calc(100dvh - var(--kopf-hoehe,3.9rem));
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
