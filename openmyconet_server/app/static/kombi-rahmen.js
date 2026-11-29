@@ -38,8 +38,8 @@
     });
   }
 
-  var sprachwahl = document.getElementById('sprachwahl');
-  if (sprachwahl) {
+  // zwei Sprachwahlen: in den Werkzeugen (Desktop) und im Kopf (Handy/Tablet, seit 29.11.2026)
+  document.querySelectorAll('details.sprachwahl').forEach(function (sprachwahl) {
     sprachwahl.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-lang]');
       if (a) merkeSprache(a.getAttribute('data-lang'));
@@ -48,7 +48,7 @@
     document.addEventListener('click', function (e) {
       if (sprachwahl.open && !sprachwahl.contains(e.target)) sprachwahl.open = false;
     });
-  }
+  });
 
   var fragen = document.getElementById('fragen-knopf');
   if (fragen) {

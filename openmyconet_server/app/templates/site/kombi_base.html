@@ -54,8 +54,20 @@
 
 <a class="zum-inhalt" href="#inhalt">{{ R('zum_inhalt') }}</a>
 
+{%- macro sprachliste() -%}
+        <ul>
+          {%- for l in ['de', 'en', 'nl', 'fr', 'es'] %}
+          <li><a href="?lang={{ l }}" hreflang="{{ l }}" lang="{{ l }}" data-lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ SPRACHNAMEN[l] }}</a></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
 <header class="kopf">
   <a class="logo" href="/"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="170" height="53" alt="OpenMycoNet"></a>
+  {#- Handy/Tablet: Sprachwahl gleich neben „Menü“ (Robby 29.11.2026); am Desktop steht sie in den Werkzeugen #}
+  <details class="sprachwahl sprachwahl-kopf" id="sprachwahl-kopf">
+    <summary aria-label="{{ R('sprache_aria') }}">{{ lang|upper }}</summary>
+    {{ sprachliste() }}
+  </details>
   <button class="menue-knopf" id="menue-knopf" aria-expanded="false" aria-controls="hauptmenue">{{ R('menue') }}</button>
   <nav class="hauptmenue" id="hauptmenue" aria-label="{{ R('hauptmenue') }}">
     <ul>
@@ -102,11 +114,7 @@
       <a class="einloggen" href="/dashboard/login">{{ R('einloggen') }}</a>
       <details class="sprachwahl" id="sprachwahl">
         <summary aria-label="{{ R('sprache_aria') }}">{{ lang|upper }}</summary>
-        <ul>
-          {%- for l in ['de', 'en', 'nl', 'fr', 'es'] %}
-          <li><a href="?lang={{ l }}" hreflang="{{ l }}" lang="{{ l }}" data-lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ SPRACHNAMEN[l] }}</a></li>
-          {%- endfor %}
-        </ul>
+        {{ sprachliste() }}
       </details>
       <button type="button" class="fragen-knopf" id="fragen-knopf" aria-label="{{ R('fragen_aria') }}">{{ R('fragen') }}</button>
     </div>

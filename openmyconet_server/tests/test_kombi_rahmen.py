@@ -220,3 +220,12 @@ def test_seitentitel_in_seitensprache(client, pfad, titel_en):
 def test_nach_oben_knopf(client):
     html = client.get("/wo-wir-stehen?lang=fr").get_data(as_text=True)
     assert 'id="nach-oben"' in html and 'aria-label="Haut de page"' in html
+
+
+def test_sprachwahl_zweimal_mit_allen_sprachen(client):
+    """Seit 29.11.2026: Sprachwahl zusätzlich im Kopf (Handy), Inhalt identisch zur Werkzeug-Fassung."""
+    html = client.get("/mitmachen?lang=nl").get_data(as_text=True)
+    assert 'id="sprachwahl-kopf"' in html and 'id="sprachwahl"' in html
+    for l in ("de", "en", "nl", "fr", "es"):
+        assert html.count(f'data-lang="{l}"') == 2
+    assert html.count('aria-current="true">Nederlands') == 2

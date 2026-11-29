@@ -79,3 +79,13 @@ body.menue-offen .omn-audio-fab,body.menue-offen #omn-fab,body.menue-offen #omn-
    lag „Nach oben“ auf dem Chat-Knopf (Robby 29.11.2026) */
 @media (max-width:480px){.nach-oben{right:18px;bottom:132px;width:38px;height:38px}}
 @media (prefers-reduced-motion:reduce){.nach-oben{transition:none}}
+
+/* ---------- Sprachwahl im Kopf (nur Handy/Tablet, Robby 29.11.2026) ---------- */
+.sprachwahl-kopf{display:none}
+@media (max-width:980px){
+  .sprachwahl-kopf{display:block;margin-left:auto;border:1px solid rgba(217,166,60,.6);color:#f0c870;font:500 .8rem/1 'JetBrains Mono',monospace}
+  .sprachwahl-kopf>summary{padding:.55rem .7rem;white-space:nowrap}
+  .kopf .menue-knopf{margin-left:0}
+  .werkzeuge .sprachwahl{display:none}
+}
+@media (max-width:360px){.kopf{gap:.75rem}}   /* sehr schmale Handys: Logo, Sprache, Menü passen nebeneinander */
