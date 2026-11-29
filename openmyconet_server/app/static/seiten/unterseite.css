@@ -128,3 +128,19 @@ dfn{font-style:normal;border-bottom:1px dotted var(--leise);cursor:help}
   .u-lead p{font-size:1.08rem}
   .u-einschub-innen{padding:1rem 1.1rem}
 }
+
+/* ---------- Gemeinsame linke Kante wie auf der Startseite (Robby 29.11.2026, Entwurf) ----------
+   Vorher stand jeder Block für sich mittig, aber in eigener Breite (680/820/930/1000/1100 px), die
+   Textspalte zusätzlich um 140 px verschoben -> „Was wir wissen“ hatte 22 linke Kanten. Jetzt beginnen
+   Text, Schaubilder, Kästen und Tabellen an der Kante des 1180er-Rasters; Breiten bleiben, die
+   Randnotizen stehen weiter rechts neben der Textspalte. Handy/Tablet (<= 980 px) unverändert. */
+@media (min-width:981px){
+  .unterseite .zone-artikel .kapitel > *:not(.rn),
+  .unterseite .zone-artikel .kapitel > .u-text > *:not(.rn),
+  .unterseite .zone-artikel .ww-mitte,
+  .unterseite .zone-artikel .u-mitte,
+  .unterseite .zone-artikel .u-zwischen,
+  .unterseite .zone-artikel .u-zwischen-text{margin-left:0!important;margin-right:auto!important;transform:none!important}
+  .unterseite .zone-artikel .ww-merksatz,
+  .unterseite .zone-artikel .u-kernsatz{text-align:left}
+}
