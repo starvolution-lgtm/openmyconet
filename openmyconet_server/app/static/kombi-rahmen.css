@@ -95,3 +95,17 @@ body.menue-offen .omn-audio-fab,body.menue-offen #omn-fab,body.menue-offen #omn-
   .hauptmenue.offen{max-height:calc(100vh - var(--kopf-hoehe,3.9rem));max-height:calc(100dvh - var(--kopf-hoehe,3.9rem));
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 }
+
+/* ---------- Einheitliche Innenabstände der Kästen auf den Unterseiten (Robby 29.11.2026) ----------
+   Vorher gemessen (Abstand Kastenrand -> Text): oben 14–30 px, unten 10–38 px, links 19–35 px, je nach Seite.
+   Jetzt zwei feste Größen: Hinweiskästen 18/22 px, große Einschübe 26/32 px; auf dem Handy etwas knapper.
+   Erstes/letztes Kind ohne Außenabstand, sonst addieren sich Absatzabstände zum Innenabstand. */
+body.unterseite :is(.wf-stand,.ws-pruefung,.ws-engpass,.ws-unabhaengig,.dl-grundlage,.wh-antwort,.kl-karte){padding:18px 22px}
+body.unterseite :is(.ww-freiland,.u-einschub-innen,.ww-einschub-innen){padding:26px 32px}
+body.unterseite :is(.wf-stand,.ws-pruefung,.ws-engpass,.ws-unabhaengig,.dl-grundlage,.wh-antwort,.kl-karte,.ww-freiland,.u-einschub-innen,.ww-einschub-innen) > :first-child{margin-top:0!important}
+body.unterseite :is(.wf-stand,.ws-pruefung,.ws-engpass,.ws-unabhaengig,.dl-grundlage,.wh-antwort,.kl-karte,.ww-freiland,.u-einschub-innen,.ww-einschub-innen) > :last-child{margin-bottom:0!important}
+body.unterseite .kl-gesamt{padding:14px 22px}
+@media (max-width:600px){
+  body.unterseite :is(.wf-stand,.ws-pruefung,.ws-engpass,.ws-unabhaengig,.dl-grundlage,.wh-antwort,.kl-karte){padding:16px 16px}
+  body.unterseite :is(.ww-freiland,.u-einschub-innen,.ww-einschub-innen){padding:20px 18px}
+}

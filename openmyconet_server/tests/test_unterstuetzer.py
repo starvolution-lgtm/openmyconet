@@ -76,7 +76,7 @@ def test_hyphist_seite_nur_mit_einverstaendnis(app, client):
     _eintrag(app, 'Labor Still', typ='kooperation', oeffentlich_nennen=False)
     _eintrag(app, 'Sporist GmbH')
     html = client.get('/unsere-hyphists?lang=en').get_data(as_text=True)
-    assert '<a href="https://labor.example" rel="noopener">Labor Nord</a>' in html
+    assert '<h2>Labor Nord</h2>' in html and '<a href="https://labor.example" rel="noopener">labor.example</a>' in html
     assert 'Labor Still' not in html and 'Sporist GmbH' not in html.split('<main')[1].split('</main>')[0]
 
 
@@ -104,3 +104,26 @@ def test_menue_und_sporist_werden_verweis(client):
     html = client.get('/sporist-werden').get_data(as_text=True)
     assert 'href="/unsere-sporists"' in html and 'href="/unsere-hyphists"' in html
     assert 'eigenen Seite vor' in html
+
+
+def test_hyphist_eintrag_mit_logo_und_fachgebiet(app, client):
+    """29.11.2026 (Robby): Hyphists wie Sporists mit Logo + Fachgebiet + Beschreibung + Link."""
+    _eintrag(app, 'KleingartenLAN', typ='kooperation', website='kleingartenlan.example', kategorie='Technologie & Software',
+             logo_datei='logo-test.png')
+    _eintrag(app, 'Verein Sonst', typ='kooperation', kategorie='Sonstiges')
+    html = client.get('/unsere-hyphists?lang=fr').get_data(as_text=True)
+    assert '<p class="us-fach">Technologie &amp; logiciels</p>' in html and '<h2>KleingartenLAN</h2>' in html
+    assert 'logo-test.png' in html and 'alt="KleingartenLAN"' in html
+    assert '<p>Beschreibung KleingartenLAN</p>' in html   # erklärt, warum unterstützt wird (Robby 29.11.)
+    assert 'Sonstiges' not in html                     # Fachgebiet „Sonstiges“ wird nicht angezeigt
+
+
+def test_alle_fachgebiete_uebersetzt():
+    import json
+
+    from omn.foerderer import KATEGORIEN
+    from pathlib import Path
+    texte = json.loads(Path('omn/daten/seiten/unterstuetzer.json').read_text(encoding='utf-8'))['texte']
+    for k in KATEGORIEN:
+        if k != 'Sonstiges':
+            assert set(texte['kat_' + k]) == {'de', 'en', 'nl', 'fr', 'es'}, k

@@ -1,6 +1,9 @@
 {#- Seite „Unsere Hyphists“ (/unsere-hyphists, seit 28.11.2026). Text: Unterstuetzer_Textentwurf_1.md im
     Kontrollzentrum, freigegeben von Robby 28.11.2026. Texte: omn/daten/seiten/unterstuetzer.json.
-    Nur Kooperationen mit Einverständnis zur Nennung, nur Name + Link, zufällige Reihenfolge (omn/unterstuetzer.py). -#}
+    Nur Kooperationen mit Einverständnis zur Nennung, zufällige Reihenfolge (omn/unterstuetzer.py). Seit 29.11.2026
+    (Robby) wie bei den Sporists mit Logo + Fachgebiet + Beschreibung + Link: Die Beschreibung erklärt, warum jemand
+    unterstützt (wie auf der alten Förderer-Seite). Einwilligungstext im Formular + Datenschutz nennen das. Fachgebiet
+    „Sonstiges“ entfällt. -#}
 {% extends 'site/kombi_base.html' %}
 {%- set T = seitentexte('unterstuetzer') -%}
 {% block title %}{{ T('hy_titel') }} – OpenMycoNet{% endblock %}
@@ -27,10 +30,19 @@
 <div class="zone ton-papier von-dunkel wechsel zone-artikel">
 <section class="us-rahmen" aria-labelledby="titel">
   {% if eintraege %}
-  <ul class="us-namen">
+  <ul class="us-liste">
     {% for f in eintraege %}
     {%- set url = f.website|sichere_url %}
-    <li>{% if url %}<a href="{{ url }}" rel="noopener">{{ f.firma }}</a>{% else %}{{ f.firma }}{% endif %}</li>
+    {%- set fach = T.texte.get('kat_' ~ (f.kategorie or '')) %}
+    <li class="us-eintrag">
+      <div class="us-logo">{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="{{ f.firma }}" width="160" height="100" loading="lazy" decoding="async">{% endif %}</div>
+      <div class="us-text">
+        {% if fach %}<p class="us-fach">{{ fach[current_lang()] or fach.de }}</p>{% endif %}
+        <h2>{{ f.firma }}</h2>
+        {% if f.beschreibung %}<p>{{ f.beschreibung }}</p>{% endif %}
+        {% if url %}<a href="{{ url }}" rel="noopener">{{ url|anzeige_url }}</a>{% endif %}
+      </div>
+    </li>
     {% endfor %}
   </ul>
   {% if eintraege|length <= 2 %}<p class="us-einladung">{{ T('hy_kurz') }} <a href="/foerderer/kooperation">{{ T('zusammenarbeit') }} →</a></p>{% endif %}

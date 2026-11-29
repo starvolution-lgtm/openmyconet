@@ -17,3 +17,12 @@
 .us-verweise{margin:2.4rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);font-size:.92rem;color:var(--leise)}
 .us-verweise a{color:var(--link)}
 @media (max-width:600px){.us-eintrag{grid-template-columns:1fr;gap:.6rem}}
+/* Hyphists seit 29.11.2026 wie Sporists (Logo + Fachgebiet + Link) */
+.us-fach{margin:0 0 .25rem!important;font:600 .7rem/1.3 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--akzent)}
+/* Gleiche linke Kante wie Seitenkopf und übrige Unterseiten (1180er-Raster), Inhalt bleibt 980 px breit */
+.us-rahmen{max-width:var(--breit)}
+.us-rahmen > *{max-width:980px}
+/* Abstand über der Seitenmarke wie auf den übrigen Unterseiten (stand bisher nur in wo_wir_stehen.css,
+   die diese beiden Seiten nicht laden -> „Über uns · …“ klebte an der Kopfleiste) */
+.ws-kopf{padding-top:clamp(2.4rem,6vh,4rem)}
+@media (max-width:600px){.us-logo:empty{display:none}}
