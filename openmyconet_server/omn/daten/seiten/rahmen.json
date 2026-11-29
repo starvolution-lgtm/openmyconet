@@ -287,6 +287,13 @@
    "nl": "Naar boven",
    "fr": "Haut de page",
    "es": "Volver arriba"
+  },
+  "presse": {
+   "de": "Presse",
+   "en": "Press",
+   "nl": "Pers",
+   "fr": "Presse",
+   "es": "Prensa"
   }
  }
 }

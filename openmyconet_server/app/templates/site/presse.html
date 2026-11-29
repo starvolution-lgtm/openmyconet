@@ -1,69 +1,81 @@
-{% extends "site/base.html" %}
-
-{% block title %}OpenMycoNet — Presse{% endblock %}
-{% block meta_description %}Presseberichte und journalistische Beiträge Dritter zum Thema Mykorrhiza-Netzwerke und Pilzkommunikation.{% endblock %}
-
+{#- Presse (/presse). Seit 29.11.2026 im neuen Grundgerüst (Robby: neu gestalten + verlinken; vorher letzte Seite auf
+    site/base.html). Texte: omn/daten/seiten/presse.json (5 Sprachen). Einträge aus der Tabelle presseeintrag (Admin
+    /admin/presse, nie automatisch veröffentlicht); Titel und Quelle stehen in der Sprache des Artikels, der Anreißer
+    ist unsere eigene Einordnung. Sprachfilter als Links (kein Skript nötig). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('presse') -%}
+{%- set lang = current_lang() -%}
+{%- set mit_lang = '' if lang == 'de' else '&lang=' ~ lang -%}
+{% block title %}{{ T('seitentitel') }}{% endblock %}
+{% block meta_description %}{{ T('beschreibung') }}{% endblock %}
 {% block hreflang %}
-<link rel="canonical" href="https://www.openmyconet.de/presse">
+<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/presse">
+{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="https://www.openmyconet.de/presse?lang={{ l }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/presse">
+<link id="canonical" rel="canonical" href="https://www.openmyconet.de/presse{% if lang != 'de' %}?lang={{ lang }}{% endif %}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.openmyconet.de/presse">
-<meta property="og:title" content="OpenMycoNet — Presse">
-<meta property="og:description" content="Presseberichte und journalistische Beiträge Dritter zum Thema Mykorrhiza-Netzwerke und Pilzkommunikation.">
+<meta property="og:title" content="{{ T('seitentitel') }}">
+<meta property="og:description" content="{{ T('beschreibung') }}">
 <meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenMycoNet — Citizen Science für Mykorrhiza-Netzwerke">
-<meta property="og:locale" content="de_DE">
+<meta property="og:locale" content="{{ {'de':'de_DE','en':'en_US','nl':'nl_NL','fr':'fr_FR','es':'es_ES'}[lang] }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OpenMycoNet — Presse">
-<meta name="twitter:description" content="Presseberichte und journalistische Beiträge Dritter zum Thema Mykorrhiza-Netzwerke und Pilzkommunikation.">
+<meta name="twitter:title" content="{{ T('seitentitel') }}">
+<meta name="twitter:description" content="{{ T('beschreibung') }}">
 <meta name="twitter:image" content="https://www.openmyconet.de/og-image.jpg">
 {% endblock %}
-
 {% block extra_css %}
-<link rel="stylesheet" href="{{ asset('page-presse.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">
 {% endblock %}
-
+{% block body_class %} unterseite seite-klein{% endblock %}
 {% block content %}
-<div class="page-header">
-  <div class="inner">
-    <p class="section-label">Presse</p>
-    <h1>Presse zum Thema Mykorrhiza-Netzwerke</h1>
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf kl-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
+    <div class="u-lead">
+      <p>{{ T('lead1') }}</p>
+      <p>{{ T('lead2')|verlinke(T('quellen_link'), '/quellen') }}</p>
+    </div>
   </div>
 </div>
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="kl-rahmen pr-rahmen">
+  <nav class="pr-filter" aria-label="{{ T('filter_label') }}">
+    <p class="kl-marke" id="pr-filter-titel">{{ T('filter_label') }}</p>
+    <ul aria-labelledby="pr-filter-titel">
+      <li><a href="/presse{% if lang != 'de' %}?lang={{ lang }}{% endif %}"{% if not filter_sprache %} aria-current="true"{% endif %}>{{ T('filter_alle') }}</a></li>
+      {%- for code, name in sprachen %}
+      <li><a href="/presse?sprache={{ code }}{{ mit_lang }}" lang="{{ code }}"{% if filter_sprache == code %} aria-current="true"{% endif %}>{{ name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
 
-<section class="u-bg-b">
-  <div class="inner">
+  {% if presse_liste %}
+  <ol class="pr-liste">
+    {%- for e in presse_liste %}
+    <li class="pr-artikel">
+      <p class="pr-meta"><span lang="{{ e.sprache }}">{{ e.quelle }}</span>{% if e.datum %} · <time datetime="{{ e.datum.isoformat() }}">{{ e.datum.strftime(datumsformat) }}</time>{% endif %} · {{ e.sprache|upper }}</p>
+      <h2 lang="{{ e.sprache }}"><a href="{{ e.url|sichere_url }}" target="_blank" rel="noopener">{{ e.titel }}</a></h2>
+      <p class="pr-einordnung"><span class="kl-marke">{{ T('einordnung') }}</span> {{ e.anreissertext }}</p>
+      <p class="pr-link"><a href="{{ e.url|sichere_url }}" target="_blank" rel="noopener">{{ T('zum_artikel') }} →<span class="pr-vorleser"> ({{ T('neuer_tab') }})</span></a></p>
+    </li>
+    {%- endfor %}
+  </ol>
+  {% else %}
+  <p class="pr-leer">{{ T('leer_filter') if filter_sprache else T('leer') }}</p>
+  {% endif %}
 
-    <p class="presse-disclaimer">
-      ℹ️ Diese Presseübersicht sammelt journalistische Berichte Dritter zum Thema Mykorrhiza-Netzwerke und Pilzkommunikation — sie ist <strong>keine wissenschaftliche Validierung</strong> unserer Forschung und erwähnt OpenMycoNet nicht zwangsläufig. Wissenschaftlich geprüfte Quellen und Studien findest du unter <a href="{{ live('quellennachweise.html') }}">Quellennachweise</a>.
-    </p>
-
-    <form method="GET" class="sprache-filter">
-      <label for="sprache-filter">Sprache: </label>
-      <select id="sprache-filter" name="sprache" class="js-autosubmit">
-        <option value="">Alle</option>
-        <option value="de" {% if filter_sprache == 'de' %}selected{% endif %}>Deutsch</option>
-        <option value="en" {% if filter_sprache == 'en' %}selected{% endif %}>English</option>
-        <option value="nl" {% if filter_sprache == 'nl' %}selected{% endif %}>Nederlands</option>
-        <option value="fr" {% if filter_sprache == 'fr' %}selected{% endif %}>Français</option>
-        <option value="es" {% if filter_sprache == 'es' %}selected{% endif %}>Español</option>
-      </select>
-    </form>
-
-    {% if presse_liste %}
-      {% for eintrag in presse_liste %}
-      <div class="artikel">
-        <h2><a href="{{ eintrag.url }}" target="_blank" rel="noopener">{{ eintrag.titel }}</a></h2>
-        <p class="p-meta">{{ eintrag.quelle }}{% if eintrag.datum %} · {{ eintrag.datum.strftime('%d.%m.%Y') }}{% endif %} · {{ eintrag.sprache }}</p>
-        <p class="p-text">{{ eintrag.anreissertext }}</p>
-        <a class="p-link" href="{{ eintrag.url }}" target="_blank" rel="noopener">Zum Originalartikel →</a>
-      </div>
-      {% endfor %}
-    {% else %}
-      <p class="leer">Noch keine Presseeinträge vorhanden.</p>
-    {% endif %}
-  </div>
-</section>
+  <section class="pr-anfrage" aria-labelledby="pr-anfrage-titel">
+    <h2 class="kl-h2" id="pr-anfrage-titel">{{ T('anfrage_titel') }}</h2>
+    <p>{{ T('anfrage_text')|verlinke(T('kontakt_link'), '/kontakt?anliegen=presse' ~ mit_lang ~ '#kontakt-form') }}</p>
+  </section>
+</div>
+</div>
 {% endblock %}

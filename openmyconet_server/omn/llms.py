@@ -81,6 +81,7 @@ SEITEN_GRUPPEN = [
         ('/impressum.html', {'de': 'Impressum', 'en': 'Legal notice'}, None),
         ('/medien.html', 'h1_medien', 'desc_medien'),
         ('/news', {'de': 'Neuigkeiten', 'en': 'News'}, None),
+        ('/presse', {'de': 'Presse', 'en': 'Press'}, ('presse', 'beschreibung')),
         ('/status', 'status_page_title', 'status_meta_desc'),
         ('/ueber-den-initiator', 'footer_initiator', 'vorwort_meta_desc'),
     ]),

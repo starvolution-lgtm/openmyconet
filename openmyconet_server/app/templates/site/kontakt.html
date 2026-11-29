@@ -60,7 +60,7 @@
     <label class="mm-feld" for="k-inp-email"><span>{{ t('kontakt_lbl_email') }} *</span><input type="email" id="k-inp-email" required autocomplete="email" name="email" maxlength="150" placeholder="{{ t('kontakt_ph_email') }}"></label>
     <label class="mm-feld" for="k-inp-telefon"><span>{{ t('kontakt_lbl_telefon') }}</span><input type="tel" id="k-inp-telefon" autocomplete="tel" name="telefon" maxlength="30" placeholder="{{ t('kontakt_ph_telefon') }}"></label>
     <label class="mm-feld" for="k-anliegen"><span>{{ t('kontakt_lbl_anliegen') }} *</span><select name="anliegen" id="k-anliegen" required>
-      {% for opt_val, opt_key in [('allgemein','kontakt_opt_allgemein'), ('presse','kontakt_opt_presse'), ('foerderung','kontakt_opt_foerderung'), ('technik','kontakt_opt_technik'), ('sonstiges','kontakt_opt_sonstiges')] %}<option value="{{ opt_val }}">{{ t(opt_key) }}</option>{% endfor %}
+      {% for opt_val, opt_key in [('allgemein','kontakt_opt_allgemein'), ('presse','kontakt_opt_presse'), ('foerderung','kontakt_opt_foerderung'), ('technik','kontakt_opt_technik'), ('sonstiges','kontakt_opt_sonstiges')] %}<option value="{{ opt_val }}"{% if request.args.get('anliegen') == opt_val %} selected{% endif %}>{{ t(opt_key) }}</option>{% endfor %}
     </select></label>
     <label class="mm-feld" for="k-inp-nachricht"><span>{{ t('kontakt_lbl_nachricht') }} *</span><textarea id="k-inp-nachricht" required name="nachricht" rows="6" maxlength="5000" placeholder="{{ t('kontakt_ph_nachricht') }}"></textarea></label>
     <label class="mm-haken"><input type="checkbox" name="privacy" id="k-inp-privacy" required>

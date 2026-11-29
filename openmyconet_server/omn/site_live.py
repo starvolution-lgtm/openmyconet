@@ -322,10 +322,20 @@ def _grundlage_fuellen(text, werte):
 
 @site_live_bp.route('/presse')
 def presse():
+    from flask import g
     filter_sprache = request.args.get('sprache', '')
+    if filter_sprache not in PRESSE_SPRACHEN:
+        filter_sprache = ''
     query = Presseeintrag.query.filter_by(veroeffentlicht=True)
     if filter_sprache:
         query = query.filter_by(sprache=filter_sprache)
     presse_liste = query.order_by(Presseeintrag.datum.desc().nullslast(), Presseeintrag.erstellt_am.desc()).all()
     return render_template('site/presse.html', current_page='presse',
-                            presse_liste=presse_liste, filter_sprache=filter_sprache)
+                           presse_liste=presse_liste, filter_sprache=filter_sprache,
+                           sprachen=list(PRESSE_SPRACHEN.items()),
+                           datumsformat=PRESSE_DATUM.get(getattr(g, 'lang', 'de'), '%d.%m.%Y'))
+
+
+# Sprachfilter der Presseseite (Sprache des Artikels, Namen in der eigenen Sprache) + Datumsform je Seitensprache
+PRESSE_SPRACHEN = {'de': 'Deutsch', 'en': 'English', 'nl': 'Nederlands', 'fr': 'Français', 'es': 'Español'}
+PRESSE_DATUM = {'de': '%d.%m.%Y', 'en': '%Y-%m-%d', 'nl': '%d-%m-%Y', 'fr': '%d/%m/%Y', 'es': '%d/%m/%Y'}

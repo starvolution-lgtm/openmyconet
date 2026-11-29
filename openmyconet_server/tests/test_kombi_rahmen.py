@@ -158,7 +158,6 @@ def test_player_hilfsfunktion_im_neuen_rahmen(client):
     html = client.get("/medien.html").get_data(as_text=True)
     assert html.count("window.omnSetDynStyle = ") == 1
     assert html.index("window.omnSetDynStyle = ") < html.index("omnSetDynStyle('audioBar'")
-    assert client.get("/presse").get_data(as_text=True).count("window.omnSetDynStyle = ") == 1   # altes Grundgerüst
 
 
 # --- Etappe 6 (28.11.2026): keine Platzhalter/Vorschauhinweise auf öffentlichen Seiten (Entscheidungen Robby)

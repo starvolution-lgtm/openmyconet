@@ -372,6 +372,12 @@ Listen to the Forest.</div>
       </div>
     </div>
   </section>
+
+  {#- Verweis auf die Presseseite (Robby 29.11.2026: Presseseite neu gestalten + verlinken) #}
+  {%- set P = seitentexte('presse') %}
+  <section class="kapitel u-kapitel me-presse" aria-label="{{ P('marke') }}">
+    <p class="me-hinweis">{{ P('medien_verweis')|verlinke(P('medien_link'), '/presse') }}</p>
+  </section>
 </article>
 </div>
 {% endblock %}

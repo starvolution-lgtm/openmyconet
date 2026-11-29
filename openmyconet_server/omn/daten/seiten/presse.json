@@ -1,0 +1,138 @@
+{
+ "_hinweis": "Seite „Presse“ (/presse): seit 29.11.2026 im neuen Grundgerüst (Robby: neu gestalten + verlinken). Einordnung wie bisher (keine wissenschaftliche Bestätigung, OpenMycoNet nicht zwangsläufig erwähnt), Deutsch maßgeblich, übersetzt am 29.11.2026. Einträge selbst kommen aus der Tabelle presseeintrag (Admin /admin/presse, nie automatisch veröffentlicht).",
+ "texte": {
+  "seitentitel": {
+   "de": "Presse – OpenMycoNet",
+   "en": "Press – OpenMycoNet",
+   "nl": "Pers – OpenMycoNet",
+   "fr": "Presse – OpenMycoNet",
+   "es": "Prensa – OpenMycoNet"
+  },
+  "beschreibung": {
+   "de": "Presseberichte und journalistische Beiträge Dritter zu Mykorrhiza-Netzwerken und zur elektrischen Aktivität von Pilzen, gesammelt und eingeordnet von OpenMycoNet.",
+   "en": "Press reports and journalistic articles by third parties on mycorrhizal networks and the electrical activity of fungi, collected and put into context by OpenMycoNet.",
+   "nl": "Persberichten en journalistieke bijdragen van derden over mycorrhizanetwerken en de elektrische activiteit van schimmels, verzameld en geduid door OpenMycoNet.",
+   "fr": "Articles de presse et contributions journalistiques de tiers sur les réseaux mycorhiziens et l’activité électrique des champignons, rassemblés et mis en perspective par OpenMycoNet.",
+   "es": "Artículos de prensa y contribuciones periodísticas de terceros sobre las redes de micorrizas y la actividad eléctrica de los hongos, recopilados y contextualizados por OpenMycoNet."
+  },
+  "marke": {
+   "de": "Presse",
+   "en": "Press",
+   "nl": "Pers",
+   "fr": "Presse",
+   "es": "Prensa"
+  },
+  "titel": {
+   "de": "Presse zum Thema Mykorrhiza-Netzwerke",
+   "en": "Press coverage of mycorrhizal networks",
+   "nl": "Pers over mycorrhizanetwerken",
+   "fr": "La presse sur les réseaux mycorhiziens",
+   "es": "La prensa sobre las redes de micorrizas"
+  },
+  "lead1": {
+   "de": "Hier sammeln wir journalistische Berichte Dritter über Mykorrhiza-Netzwerke und die elektrische Aktivität von Pilzen. Sie sind keine wissenschaftliche Bestätigung unserer Forschung und erwähnen OpenMycoNet nicht zwangsläufig.",
+   "en": "Here we collect journalistic reports by third parties on mycorrhizal networks and the electrical activity of fungi. They are not a scientific confirmation of our research and do not necessarily mention OpenMycoNet.",
+   "nl": "Hier verzamelen we journalistieke berichten van derden over mycorrhizanetwerken en de elektrische activiteit van schimmels. Ze zijn geen wetenschappelijke bevestiging van ons onderzoek en noemen OpenMycoNet niet noodzakelijk.",
+   "fr": "Nous rassemblons ici des articles journalistiques de tiers sur les réseaux mycorhiziens et l’activité électrique des champignons. Ils ne constituent pas une confirmation scientifique de nos recherches et ne mentionnent pas nécessairement OpenMycoNet.",
+   "es": "Aquí reunimos informaciones periodísticas de terceros sobre las redes de micorrizas y la actividad eléctrica de los hongos. No son una confirmación científica de nuestra investigación y no mencionan necesariamente OpenMycoNet."
+  },
+  "lead2": {
+   "de": "Wissenschaftlich geprüfte Studien findest du unter Quellen.",
+   "en": "You will find peer-reviewed studies under References.",
+   "nl": "Wetenschappelijk getoetste studies vind je onder Bronnen.",
+   "fr": "Tu trouveras les études scientifiquement évaluées sous Sources.",
+   "es": "Encontrarás los estudios con revisión científica en Fuentes."
+  },
+  "quellen_link": {
+   "de": "Quellen",
+   "en": "References",
+   "nl": "Bronnen",
+   "fr": "Sources",
+   "es": "Fuentes"
+  },
+  "filter_label": {
+   "de": "Sprache der Artikel",
+   "en": "Language of the articles",
+   "nl": "Taal van de artikelen",
+   "fr": "Langue des articles",
+   "es": "Idioma de los artículos"
+  },
+  "filter_alle": {
+   "de": "Alle",
+   "en": "All",
+   "nl": "Alle",
+   "fr": "Toutes",
+   "es": "Todos"
+  },
+  "zum_artikel": {
+   "de": "Zum Originalartikel",
+   "en": "Read the original article",
+   "nl": "Naar het oorspronkelijke artikel",
+   "fr": "Lire l’article original",
+   "es": "Ir al artículo original"
+  },
+  "neuer_tab": {
+   "de": "öffnet in einem neuen Tab",
+   "en": "opens in a new tab",
+   "nl": "opent in een nieuw tabblad",
+   "fr": "s’ouvre dans un nouvel onglet",
+   "es": "se abre en una pestaña nueva"
+  },
+  "einordnung": {
+   "de": "Unsere Einordnung",
+   "en": "Our assessment",
+   "nl": "Onze duiding",
+   "fr": "Notre mise en perspective",
+   "es": "Nuestra valoración"
+  },
+  "leer": {
+   "de": "Noch haben wir keine Presseberichte aufgenommen. Wir nehmen nur Beiträge auf, die wir selbst gelesen und eingeordnet haben.",
+   "en": "We have not added any press reports yet. We only include articles that we have read and put into context ourselves.",
+   "nl": "We hebben nog geen persberichten opgenomen. We nemen alleen bijdragen op die we zelf hebben gelezen en geduid.",
+   "fr": "Nous n’avons encore ajouté aucun article de presse. Nous n’ajoutons que des articles que nous avons lus et mis en perspective nous-mêmes.",
+   "es": "Todavía no hemos incluido ninguna información de prensa. Solo incluimos artículos que hemos leído y valorado nosotros mismos."
+  },
+  "leer_filter": {
+   "de": "In dieser Sprache gibt es noch keine Presseberichte.",
+   "en": "There are no press reports in this language yet.",
+   "nl": "In deze taal zijn er nog geen persberichten.",
+   "fr": "Il n’y a pas encore d’articles de presse dans cette langue.",
+   "es": "Todavía no hay informaciones de prensa en este idioma."
+  },
+  "anfrage_titel": {
+   "de": "Presseanfragen",
+   "en": "Press enquiries",
+   "nl": "Persvragen",
+   "fr": "Demandes de la presse",
+   "es": "Consultas de prensa"
+  },
+  "anfrage_text": {
+   "de": "Du schreibst selbst über OpenMycoNet oder hast eine Presseanfrage? Schreib uns über das Kontaktformular und wähle dort das Anliegen „Presse“.",
+   "en": "Are you writing about OpenMycoNet yourself or do you have a press enquiry? Write to us via the contact form and choose the topic “Press”.",
+   "nl": "Schrijf je zelf over OpenMycoNet of heb je een persvraag? Schrijf ons via het contactformulier en kies daar het onderwerp „Pers”.",
+   "fr": "Tu écris toi-même sur OpenMycoNet ou tu as une demande de presse ? Écris-nous via le formulaire de contact et choisis-y le motif « Presse ».",
+   "es": "¿Escribes sobre OpenMycoNet o tienes una consulta de prensa? Escríbenos a través del formulario de contacto y elige allí el motivo «Prensa»."
+  },
+  "kontakt_link": {
+   "de": "Kontaktformular",
+   "en": "contact form",
+   "nl": "contactformulier",
+   "fr": "formulaire de contact",
+   "es": "formulario de contacto"
+  },
+  "medien_verweis": {
+   "de": "Was andere über Pilznetzwerke berichten, sammeln wir auf der Seite Presse.",
+   "en": "What others report about fungal networks is collected on our Press page.",
+   "nl": "Wat anderen over schimmelnetwerken berichten, verzamelen we op de pagina Pers.",
+   "fr": "Ce que d’autres écrivent sur les réseaux fongiques est rassemblé sur notre page Presse.",
+   "es": "Lo que otros cuentan sobre las redes de hongos lo reunimos en la página Prensa."
+  },
+  "medien_link": {
+   "de": "Presse",
+   "en": "Press",
+   "nl": "Pers",
+   "fr": "Presse",
+   "es": "Prensa"
+  }
+ }
+}

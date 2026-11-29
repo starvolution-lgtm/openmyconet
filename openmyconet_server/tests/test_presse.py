@@ -62,7 +62,35 @@ def test_presse_seite_sprachfilter(client, app):
 def test_presse_seite_zeigt_disclaimer(client):
     resp = client.get('/presse')
     html = resp.get_data(as_text=True)
-    assert 'keine wissenschaftliche Validierung' in html
+    assert 'keine wissenschaftliche Bestätigung' in html
+
+
+def test_presse_seite_im_neuen_grundgeruest_und_verlinkt(client):
+    """29.11.2026: letzte Seite vom alten Grundgerüst (site/base.html) umgezogen, jetzt verlinkt (Fuß + Medienseite)."""
+    html = client.get('/presse').get_data(as_text=True)
+    assert 'class="stil-kombi' in html and 'id="hauptmenue"' in html
+    assert 'Noch haben wir keine Presseberichte aufgenommen' in html
+    assert '/kontakt?anliegen=presse#kontakt-form' in html
+    assert 'href="/presse"' in client.get('/kontakt').get_data(as_text=True)      # Fußzeile
+    assert 'href="/presse"' in client.get('/medien.html').get_data(as_text=True)
+    en = client.get('/presse?lang=en').get_data(as_text=True)
+    assert 'Press coverage of mycorrhizal networks' in en and 'href="/quellen">References</a>' in en
+    assert '/kontakt?anliegen=presse&amp;lang=en#kontakt-form' in en
+
+
+def test_presse_sprachfilter_nur_bekannte_sprachen(client, app):
+    _presseeintrag(app, titel='Deutscher Artikel', sprache='de')
+    html = client.get('/presse', query_string={'sprache': "x' or 1=1"}).get_data(as_text=True)
+    assert 'Deutscher Artikel' in html                     # unbekannter Filter = alle
+    html = client.get('/presse', query_string={'sprache': 'fr'}).get_data(as_text=True)
+    assert 'In dieser Sprache gibt es noch keine Presseberichte.' in html
+    assert 'aria-current="true">Français' in html
+
+
+def test_kontaktformular_waehlt_anliegen_presse_vor(client):
+    html = client.get('/kontakt?anliegen=presse').get_data(as_text=True)
+    assert '<option value="presse" selected>' in html
+    assert 'selected' not in client.get('/kontakt').get_data(as_text=True).split('k-anliegen')[1].split('</select>')[0]
 
 
 # --- Admin-CRUD ---
