@@ -75,5 +75,7 @@ body.menue-offen .omn-audio-fab,body.menue-offen #omn-fab,body.menue-offen #omn-
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
 .nach-oben.sichtbar{opacity:1;visibility:visible;transform:none}
 .nach-oben:hover,.nach-oben:focus-visible{border-color:#f0c870;color:#fff}
-@media (max-width:600px){.nach-oben{right:18px;bottom:132px;width:38px;height:38px}}
+/* gleiche Schwelle wie der Chat-Knopf (biocomm-chat.css, 480 px) -- vorher 600 px: zwischen 481 und 600 px
+   lag „Nach oben“ auf dem Chat-Knopf (Robby 29.11.2026) */
+@media (max-width:480px){.nach-oben{right:18px;bottom:132px;width:38px;height:38px}}
 @media (prefers-reduced-motion:reduce){.nach-oben{transition:none}}
