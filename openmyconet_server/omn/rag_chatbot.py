@@ -98,6 +98,9 @@ def detect_language(text: str) -> str:
 # Chunk-Retrieval (keyword-basiert)
 # ---------------------------------------------------------------------------
 
+_LIZENZ = ["urheberrecht", "lizenz", "cc by", "creative commons", "forschungsdaten", "license", "licence",
+           "licentie", "licencia", "copyright"]
+
 SYNONYMS = {
     # DE
     "verfügbar": ["hardware", "zeitplan", "verfügbar", "gerät", "knoten", "wann", "lieferung", "pcb", "prototyp"],
@@ -177,6 +180,9 @@ SYNONYMS = {
     "knoten": ["messknoten", "messstation", "selbst messen", "bewerb", "node"],
     "messstation": ["messknoten", "messstation", "selbst messen", "bewerb"],
     "node": ["measuring node", "measuring station", "measure yourself", "apply"],
+    # Urheberrecht/Lizenz (29.11.2026): „Urheberrecht“ kam in keinem Chunk vor, CC BY wurde nicht gefunden
+    "urheber": _LIZENZ, "lizenz": _LIZENZ, "copyright": _LIZENZ, "licen": _LIZENZ, "auteursrecht": _LIZENZ,
+    "droit": _LIZENZ, "derecho": _LIZENZ,
 }
 
 # Kurzabkuerzungen, die als eigenstaendiges Wort nie die Mindestlaenge fuer

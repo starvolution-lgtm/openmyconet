@@ -168,3 +168,13 @@ def test_projektstand_immer_im_kontext_und_satzzeichen_stoeren_nicht():
     titel = [c["title"] for c in find_chunks("Wer steht hinter OpenMycoNet?", "de")]
     assert any(t.startswith("Über OpenMycoNet") for t in titel)
     assert any(t.startswith("Wo wir stehen (") for t in titel)
+
+
+def test_urheberrecht_und_lizenz_finden_den_impressum_abschnitt():
+    """29.11.2026: Auf „Wie verhält es sich mit dem Urheberrecht?“ sagte der Bot, dazu wisse er nichts."""
+    for frage, lang, titel in (("wie verhält es sich mit dem Urheberrecht?", "de", "Impressum – Urheberrecht"),
+                               ("Unter welcher Lizenz stehen eure Daten?", "de", "Impressum – Urheberrecht"),
+                               ("what about copyright?", "en", "Legal notice – Copyright")):
+        gefunden = find_chunks(frage, lang)
+        assert titel in [c["title"] for c in gefunden], frage
+        assert any("CC BY 4.0" in c["text"] for c in gefunden), frage

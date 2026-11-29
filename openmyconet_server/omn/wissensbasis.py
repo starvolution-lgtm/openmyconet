@@ -431,4 +431,16 @@ def chunks(tr):
                 "title": titel,
                 "text": body,
             })
+        # Urheberrecht + Lizenz der Forschungsdaten aus dem Impressum (29.11.2026): ohne diesen Abschnitt
+        # antwortete der Chatbot auf „Wie ist das mit dem Urheberrecht?“, dazu wisse er nichts.
+        from omn.rechtstexte import abschnitt, seite
+        ui = seite("impressum", lang)[0]
+        urh = next(a for a in ui["abschnitte"] if a["id"] == "urheberrecht")
+        ergebnis.append({
+            "id": len(ergebnis) + 1,
+            "lang": lang,
+            "slug": "impressum-urheberrecht",
+            "title": f"{clean(ui.get('h1', 'Impressum'))} – {clean(urh['h'])}",
+            "text": clean(abschnitt("impressum", "urheberrecht", lang)),
+        })
     return ergebnis

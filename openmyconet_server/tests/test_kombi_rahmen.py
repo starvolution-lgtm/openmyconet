@@ -229,3 +229,13 @@ def test_sprachwahl_zweimal_mit_allen_sprachen(client):
     for l in ("de", "en", "nl", "fr", "es"):
         assert html.count(f'data-lang="{l}"') == 2
     assert html.count('aria-current="true">Nederlands') == 2
+
+
+def test_medienseite_beschreibung_in_seitensprache(client):
+    """Seit 29.11.2026: Beschreibung + Vorschau-Angaben der Medienseite nicht mehr fest deutsch."""
+    from omn.i18n import TRANSLATIONS
+    en = client.get("/medien.html?lang=en").get_data(as_text=True)
+    beschreibung = TRANSLATIONS["en"]["desc_medien"].replace('"', "&#34;").replace("'", "&#39;")
+    assert f'name="description" content="{beschreibung}"' in en
+    assert 'content="en_US"' in en and 'hreflang="fr"' in en
+    assert "Broschüre, Musik und Roman" not in en

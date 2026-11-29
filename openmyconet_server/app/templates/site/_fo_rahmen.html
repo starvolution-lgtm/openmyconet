@@ -20,8 +20,9 @@
 </div>
 {%- endmacro -%}
 
-{%- macro fehlerliste(fehler) -%}
-{% if fehler %}<div class="fo-fehler" role="alert"><ul>{% for f in fehler %}<li>{{ f }}</li>{% endfor %}</ul></div>{% endif %}
+{%- macro fehlerliste(fehler, T) -%}
+{#- Einträge aus omn/foerderer.py::_fehler (Kennung + Werte), Text in der Seitensprache -#}
+{% if fehler %}<div class="fo-fehler" role="alert"><ul>{% for f in fehler %}<li>{% if f.kennung is defined %}{{ T(f.kennung)|platz(**f.werte) }}{% else %}{{ f }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
 {%- endmacro -%}
 
 {%- macro versteckt(data, felder) -%}

@@ -93,10 +93,12 @@ def test_impressum_angaben():
     assert imp['anbieter'] == 'Robert Jank, Maintal, Deutschland'
     assert imp['mail'] == 'kontakt@openmyconet.de'
     assert 'Gebrauchsmuster' in imp['schutzrechte'] and 'DPMA' in imp['schutzrechte']
-    assert 'CC BY 4.0' in imp['lizenz'] and 'Messdaten' in imp['lizenz']
+    assert 'CC BY 4.0' in imp['lizenz'] and 'Rohmessdaten' in imp['lizenz']
+    # Robby 29.11.2026: Lizenz nur für freigegebene Rohmessdaten, Abgrenzung steht dabei
+    assert 'simulierte Messdaten' in imp['lizenz'] and 'nicht automatisch erfasst' in imp['lizenz']
     en = impressum('en')
     assert en['anbieter'] == 'Robert Jank, Maintal, Germany'
-    assert 'CC BY 4.0' in en['lizenz'] and 'Measurement data' in en['lizenz']
+    assert 'CC BY 4.0' in en['lizenz'] and 'raw measurement data' in en['lizenz']
 
 
 @pytest.mark.parametrize('url', URLS)

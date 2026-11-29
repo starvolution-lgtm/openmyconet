@@ -14,23 +14,27 @@
 {% set broschuere_other_lang = {'de': 'Andere Sprache:', 'en': 'Other language:', 'nl': 'Andere taal:', 'fr': 'Autre langue :', 'es': 'Otro idioma:'} %}
 
 {% block title %}{{ t('h1_medien')|striptags }} – OpenMycoNet{% endblock %}
-{% block meta_description %}Broschüre, Musik und Roman zum OpenMycoNet-Projekt — gebündelt zum Anhören, Lesen und Herunterladen.{% endblock %}
+{% block meta_description %}{{ t('desc_medien') }}{% endblock %}
 
+{#- Beschreibung, Vorschau-Angaben und Sprachvarianten in der Seitensprache (29.11.2026; vorher fest deutsch) #}
 {% block hreflang %}
+<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/medien.html">
+{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="https://www.openmyconet.de/medien.html?lang={{ l }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/medien.html">
 <link rel="canonical" href="https://www.openmyconet.de/medien.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.openmyconet.de/medien.html">
-<meta property="og:title" content="Medien – OpenMycoNet">
-<meta property="og:description" content="Broschüre, Musik und Roman zum OpenMycoNet-Projekt — gebündelt zum Anhören, Lesen und Herunterladen.">
+<meta property="og:title" content="{{ t('h1_medien')|striptags }} – OpenMycoNet">
+<meta property="og:description" content="{{ t('desc_medien') }}">
 <meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenMycoNet — Citizen Science für Mykorrhiza-Netzwerke">
-<meta property="og:locale" content="de_DE">
+<meta property="og:locale" content="{{ {'de':'de_DE','en':'en_US','nl':'nl_NL','fr':'fr_FR','es':'es_ES'}[current_lang()] }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Medien – OpenMycoNet">
-<meta name="twitter:description" content="Broschüre, Musik und Roman zum OpenMycoNet-Projekt — gebündelt zum Anhören, Lesen und Herunterladen.">
+<meta name="twitter:title" content="{{ t('h1_medien')|striptags }} – OpenMycoNet">
+<meta name="twitter:description" content="{{ t('desc_medien') }}">
 <meta name="twitter:image" content="https://www.openmyconet.de/og-image.jpg">
 {% endblock %}
 

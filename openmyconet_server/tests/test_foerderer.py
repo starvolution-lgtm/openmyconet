@@ -304,3 +304,31 @@ def test_alter_mail_link_mit_nr_und_token_geht_weiter(client, app):
     r = client.get('/foerderer/rechnung', query_string={'nr': 'OMN-2026-0010', 'token': 'tok-altmail'})
     assert r.status_code == 302 and r.headers['Location'].endswith('/foerderer/rechnung')
     assert client.get('/foerderer/rechnung').status_code == 200
+
+
+def test_fehlermeldungen_in_der_seitensprache(client):
+    """Seit 29.11.2026: Fehler kommen als Kennung und erscheinen in der Seitensprache (vorher immer deutsch)."""
+    daten = {
+        'action': 'preview', 'firma': 'K', 'ansprechpartner': '',
+        'beschreibung': 'zu kurz', 'kategorie': 'Sonstiges', 'email': 'keine-adresse',
+    }
+    html = client.post('/foerderer/kooperation?lang=en', data=daten).get_data(as_text=True)
+    for text in ('The company name is too short.', 'Contact person is missing.',
+                 'Description too short (at least 20 characters).', 'Invalid email address.'):
+        assert text in html
+    assert 'Ansprechpartner fehlt' not in html
+
+
+def test_alle_fehlerkennungen_haben_texte():
+    import re
+    from pathlib import Path
+
+    from omn import seitentexte
+    quelle = (Path(__file__).parent.parent / 'omn' / 'foerderer.py').read_text(encoding='utf-8')
+    kennungen = set(re.findall(r"_fehler\('([a-z_]+)'", quelle))
+    texte = seitentexte.laden('formulare')
+    assert kennungen and kennungen <= set(texte), kennungen - set(texte)
+    # Platzhalter in jeder Sprache vorhanden
+    for k in kennungen:
+        for lang, t in texte[k].items():
+            assert t.count('{') == texte[k]['de'].count('{'), (k, lang)

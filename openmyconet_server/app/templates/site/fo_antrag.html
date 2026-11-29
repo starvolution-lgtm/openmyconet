@@ -56,7 +56,7 @@
 
   {% else %}
   {{ schritte(T, 1) }}
-  {{ fehlerliste(fehler) }}
+  {{ fehlerliste(fehler, T) }}
   <form class="mm-formular fo-formular" method="post" action="/foerderer/antrag" enctype="multipart/form-data">
     <input type="hidden" name="action" value="preview">
     <input type="text" name="website_url" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">

@@ -1,5 +1,5 @@
 {
- "_hinweis": "Zentrale Ablage des Projektstands (sechs Bereiche). Maßgeblich ist die Seite „Wo wir stehen“ (Textfassung 26.11.2026, Deutsch maßgeblich); die Startseite liest dieselben Einträge. Bei jedem wesentlichen Schritt hier ändern und 'stand' nachziehen. Zustand: da = erreicht/läuft, arbeit = in Vorbereitung, geplant = noch nicht begonnen. Abgleich mit Robbys Startseitenfassung 26.11.2026 (Konzepte, Infrastruktur, Messtechnik, Untersuchungen).",
+ "_hinweis": "Zentrale Ablage des Projektstands (sechs Bereiche). Maßgeblich ist die Seite „Wo wir stehen“ (Textfassung 26.11.2026, Deutsch maßgeblich); die Startseite liest dieselben Einträge. Bei jedem wesentlichen Schritt hier ändern und 'stand' nachziehen. Zustand: da = erreicht/läuft, arbeit = in Vorbereitung, geplant = noch nicht begonnen. Abgleich mit Robbys Startseitenfassung 26.11.2026 (Konzepte, Infrastruktur, Messtechnik, Untersuchungen). Feld steckbrief (seit 29.11.2026, Robby): kürzere Fassung von kurz für die Tabelle im Projektsteckbrief; bei Änderungen beide Felder nachziehen.",
  "seite": "/wo-wir-stehen",
  "stand": {
   "de": "November 2026",
@@ -33,6 +33,13 @@
     "nl": "Onze onderzoeksvragen, methodologische uitgangspunten en het dataformaat tussen meetknooppunten en dataplatform liggen vast.",
     "fr": "Nos questions de recherche, nos principes méthodologiques et le format de données entre les nœuds de mesure et la plateforme de données sont établis.",
     "es": "Nuestras preguntas de investigación, nuestros principios metodológicos y el formato de datos entre los nodos de medición y la plataforma de datos están definidos."
+   },
+   "steckbrief": {
+    "de": "Forschungsfragen, methodische Grundsätze und Datenformat liegen vor.",
+    "en": "Research questions, methodological principles and data format are in place.",
+    "nl": "Onderzoeksvragen, methodologische uitgangspunten en dataformaat liggen vast.",
+    "fr": "Questions de recherche, principes méthodologiques et format de données sont établis.",
+    "es": "Las preguntas de investigación, los principios metodológicos y el formato de datos están definidos."
    }
   },
   {
@@ -59,6 +66,13 @@
     "nl": "Het dataplatform ontvangt, controleert en bewaart meetreeksen. In het datalab is te volgen hoe gesimuleerde meetdata worden verwerkt, voorbereid en weergegeven.",
     "fr": "La plateforme de données reçoit, vérifie et enregistre des séries de mesures. Le laboratoire de données permet de suivre comment des données de mesure simulées sont traitées, préparées et affichées.",
     "es": "La plataforma de datos recibe, comprueba y almacena series de medición. En el laboratorio de datos se puede seguir cómo se procesan, preparan y muestran datos de medición simulados."
+   },
+   "steckbrief": {
+    "de": "Datenplattform und Datenlabor arbeiten mit simulierten Messreihen.",
+    "en": "Data platform and data lab work with simulated measurement series.",
+    "nl": "Dataplatform en datalab werken met gesimuleerde meetreeksen.",
+    "fr": "La plateforme de données et le laboratoire de données fonctionnent avec des séries de mesures simulées.",
+    "es": "La plataforma de datos y el laboratorio de datos funcionan con series de medición simuladas."
    }
   },
   {
@@ -85,6 +99,13 @@
     "nl": "We toetsen analysemethoden aan gesimuleerde data en aan gepubliceerde meetdata van een andere onderzoeksgroep.",
     "fr": "Nous testons des méthodes d’analyse sur des données simulées et sur des données de mesure publiées par un autre groupe de recherche.",
     "es": "Ponemos a prueba métodos de análisis con datos simulados y con datos de medición publicados por otro grupo de investigación."
+   },
+   "steckbrief": {
+    "de": "Prüfung von Auswerteverfahren an simulierten und veröffentlichten Messdaten.",
+    "en": "Testing analysis methods on simulated and published measurement data.",
+    "nl": "Toetsing van analysemethoden aan gesimuleerde en gepubliceerde meetgegevens.",
+    "fr": "Vérification de méthodes d’analyse sur des données de mesure simulées et publiées.",
+    "es": "Comprobación de métodos de análisis con datos de medición simulados y publicados."
    }
   },
   {
@@ -111,6 +132,13 @@
     "nl": "De printplaten voor meetknooppunten en radiocentrale zijn ontworpen. De huidige versie wordt nog gecorrigeerd en is nog niet vrijgegeven voor productie. Ook de productie van de bodemsondes moet nog worden geregeld.",
     "fr": "Les circuits imprimés des nœuds de mesure et de la centrale radio sont conçus. La version actuelle est encore en cours de correction et n’est pas encore validée pour la fabrication. La fabrication des sondes de sol reste elle aussi à régler.",
     "es": "Las placas de circuito de los nodos de medición y de la central de radio están diseñadas. La versión actual aún se está corrigiendo y todavía no está aprobada para su fabricación. También queda por resolver la fabricación de las sondas de suelo."
+   },
+   "steckbrief": {
+    "de": "Platinen entworfen und mehrfach geprüft, Korrekturen laufen; noch nicht zur Fertigung freigegeben.",
+    "en": "Circuit boards designed and reviewed several times, corrections under way; not yet released for production.",
+    "nl": "Printplaten ontworpen en meermaals gecontroleerd, correcties lopen; nog niet vrijgegeven voor productie.",
+    "fr": "Circuits imprimés conçus et vérifiés à plusieurs reprises, corrections en cours ; pas encore validés pour la fabrication.",
+    "es": "Placas diseñadas y revisadas varias veces, correcciones en curso; aún no aprobadas para la fabricación."
    }
   },
   {
@@ -137,6 +165,13 @@
     "nl": "Metingen onder gecontroleerde omstandigheden en in het veld, zodra geschikte, gebruiksklare prototypes beschikbaar zijn.",
     "fr": "Des mesures en conditions contrôlées et sur le terrain, dès que des prototypes adaptés et prêts à l’emploi seront disponibles.",
     "es": "Mediciones en condiciones controladas y en campo, en cuanto haya prototipos adecuados y listos para usar."
+   },
+   "steckbrief": {
+    "de": "Labor und Freiland, sobald einsatzbereite Prototypen vorliegen.",
+    "en": "Laboratory and field, as soon as ready-to-use prototypes are available.",
+    "nl": "Laboratorium en veld, zodra gebruiksklare prototypes beschikbaar zijn.",
+    "fr": "En laboratoire et sur le terrain, dès que des prototypes prêts à l’emploi seront disponibles.",
+    "es": "En laboratorio y en campo, en cuanto haya prototipos listos para usar."
    }
   },
   {
@@ -163,6 +198,13 @@
     "nl": "Eigen biologische inzichten uit veldmetingen hebben we nog niet.",
     "fr": "Nous n’avons pas encore de résultats biologiques propres issus de mesures sur le terrain.",
     "es": "Aún no contamos con resultados biológicos propios procedentes de mediciones de campo."
+   },
+   "steckbrief": {
+    "de": "Eigene biologische Erkenntnisse aus Feldmessungen stehen noch aus.",
+    "en": "Our own biological findings from field measurements are still pending.",
+    "nl": "Eigen biologische inzichten uit veldmetingen ontbreken nog.",
+    "fr": "Nos propres connaissances biologiques issues de mesures sur le terrain restent à venir.",
+    "es": "Aún no disponemos de conocimientos biológicos propios a partir de mediciones de campo."
    }
   }
  ]

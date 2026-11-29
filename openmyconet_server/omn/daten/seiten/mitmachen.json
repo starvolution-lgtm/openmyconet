@@ -541,11 +541,11 @@
    "es": "Si más adelante se mide en tu emplazamiento, no publicaremos coordenadas exactas. La asignación geográfica pública se hace mediante una cuadrícula de diez por diez kilómetros."
   },
   "mm_bew_daten_5": {
-   "de": "Unser Ziel ist es, die erhobenen Messdaten als offenen wissenschaftlichen Datensatz zur Verfügung zu stellen. Über die Bedingungen der Datenbereitstellung und die verwendete Lizenz informieren wir dich vor Beginn der Messungen.",
-   "en": "Our aim is to make the collected measurement data available as an open scientific dataset. We will inform you about the terms of data provision and the licence used before measurements begin.",
-   "nl": "Ons doel is de verzamelde meetdata als open wetenschappelijke dataset beschikbaar te stellen. Over de voorwaarden van de terbeschikkingstelling en de gebruikte licentie informeren we je vóór het begin van de metingen.",
-   "fr": "Notre objectif est de mettre les données de mesure recueillies à disposition sous forme de jeu de données scientifique ouvert. Nous t’informerons des conditions de mise à disposition et de la licence utilisée avant le début des mesures.",
-   "es": "Nuestro objetivo es poner los datos de medición recogidos a disposición como conjunto de datos científico abierto. Te informaremos de las condiciones de publicación y de la licencia utilizada antes de que empiecen las mediciones."
+   "de": "Unser Ziel ist es, die erhobenen Rohmessdaten als offenen wissenschaftlichen Datensatz zur Verfügung zu stellen. Über die Bedingungen der Datenbereitstellung und die verwendete Lizenz informieren wir dich vor Beginn der Messungen.",
+   "en": "Our aim is to make the collected raw measurement data available as an open scientific dataset. We will inform you about the terms of data provision and the licence used before measurements begin.",
+   "nl": "Ons doel is de verzamelde ruwe meetdata als open wetenschappelijke dataset beschikbaar te stellen. Over de voorwaarden van de terbeschikkingstelling en de gebruikte licentie informeren we je vóór het begin van de metingen.",
+   "fr": "Notre objectif est de mettre les données de mesure brutes recueillies à disposition sous forme de jeu de données scientifique ouvert. Nous t’informerons des conditions de mise à disposition et de la licence utilisée avant le début des mesures.",
+   "es": "Nuestro objetivo es poner los datos de medición brutos recogidos a disposición como conjunto de datos científico abierto. Te informaremos de las condiciones de publicación y de la licencia utilizada antes de que empiecen las mediciones."
   },
   "mm_unt_marke": {
    "de": "Unterstützen",

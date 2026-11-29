@@ -216,7 +216,7 @@
       },
       {
         "h": "Offene Daten",
-        "p": "Messdaten sollen unter Creative Commons CC BY 4.0 für unabhängige Analyse und weitere Forschung bereitgestellt werden. Offene Daten, unabhängig überprüfbare Schlussfolgerungen."
+        "p": "Freigegebene Rohmessdaten sollen unter Creative Commons CC BY 4.0 für unabhängige Analyse und weitere Forschung bereitgestellt werden. Offene Daten, unabhängig überprüfbare Schlussfolgerungen."
       },
       {
         "h": "Geringer Aufwand",
@@ -264,7 +264,7 @@
       },
       {
         "h": "Open Data",
-        "p": "Zur Veröffentlichung vorgesehene Messdaten und Kontextinformationen stehen unter CC BY 4.0 offen zur Verfügung."
+        "p": "Zur Veröffentlichung freigegebene Rohmessdaten sollen unter CC BY 4.0 offen zur Verfügung stehen."
       },
       {
         "h": "Analyse",
@@ -1385,7 +1385,7 @@
       },
       {
         "h": "Open data",
-        "p": "Measurement data are intended to be made available under Creative Commons CC BY 4.0 for independent analysis and further research. Open data, independently testable conclusions."
+        "p": "Released raw measurement data are intended to be made available under Creative Commons CC BY 4.0 for independent analysis and further research. Open data, independently testable conclusions."
       },
       {
         "h": "Minimal effort",
@@ -1433,7 +1433,7 @@
       },
       {
         "h": "Open Data",
-        "p": "Measurement data and context information intended for publication are made openly available under CC BY 4.0."
+        "p": "Raw measurement data released for publication are to be made openly available under CC BY 4.0."
       },
       {
         "h": "Analysis",
@@ -2554,7 +2554,7 @@
       },
       {
         "h": "Open data",
-        "p": "Meetdata worden bedoeld om beschikbaar te worden gesteld onder Creative Commons CC BY 4.0 voor onafhankelijke analyse en verder onderzoek. Open data, onafhankelijk toetsbare conclusies."
+        "p": "Vrijgegeven ruwe meetdata worden bedoeld om beschikbaar te worden gesteld onder Creative Commons CC BY 4.0 voor onafhankelijke analyse en verder onderzoek. Open data, onafhankelijk toetsbare conclusies."
       },
       {
         "h": "Minimale inspanning",
@@ -2602,7 +2602,7 @@
       },
       {
         "h": "Open Data",
-        "p": "Meetdata en contextinformatie bestemd voor publicatie worden openbaar beschikbaar gesteld onder CC BY 4.0."
+        "p": "Voor publicatie vrijgegeven ruwe meetdata moeten openbaar beschikbaar worden gesteld onder CC BY 4.0."
       },
       {
         "h": "Analyse",
@@ -3723,7 +3723,7 @@
       },
       {
         "h": "Données ouvertes",
-        "p": "Les données de mesure ont vocation à être mises à disposition sous licence Creative Commons CC BY 4.0 pour une analyse indépendante et des recherches complémentaires. Données ouvertes, conclusions vérifiables de manière indépendante."
+        "p": "Les données de mesure brutes dont la publication est autorisée ont vocation à être mises à disposition sous licence Creative Commons CC BY 4.0 pour une analyse indépendante et des recherches complémentaires. Données ouvertes, conclusions vérifiables de manière indépendante."
       },
       {
         "h": "Effort minimal",
@@ -3771,7 +3771,7 @@
       },
       {
         "h": "Open Data",
-        "p": "Les données de mesure et informations de contexte destinées à la publication sont mises à disposition sous CC BY 4.0."
+        "p": "Les données de mesure brutes dont la publication est autorisée ont vocation à être mises à disposition sous CC BY 4.0."
       },
       {
         "h": "Analyse",
@@ -4892,7 +4892,7 @@
       },
       {
         "h": "Datos abiertos",
-        "p": "Los datos de medición están destinados a ponerse a disposición bajo Creative Commons CC BY 4.0 para análisis independiente e investigación adicional. Datos abiertos, conclusiones verificables de forma independiente."
+        "p": "Los datos de medición brutos cuya publicación se autorice están destinados a ponerse a disposición bajo Creative Commons CC BY 4.0 para análisis independiente e investigación adicional. Datos abiertos, conclusiones verificables de forma independiente."
       },
       {
         "h": "Esfuerzo mínimo",
@@ -4940,7 +4940,7 @@
       },
       {
         "h": "Open Data",
-        "p": "Los datos de medición e información de contexto destinados a publicación se ponen a disposición bajo CC BY 4.0."
+        "p": "Los datos de medición brutos cuya publicación se autorice están destinados a ponerse a disposición bajo CC BY 4.0."
       },
       {
         "h": "Análisis",

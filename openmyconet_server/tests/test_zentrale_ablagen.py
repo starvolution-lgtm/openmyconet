@@ -43,7 +43,7 @@ def test_projektstand_vollstaendig_in_allen_sprachen():
     assert len(ids) == 6 and len(set(ids)) == 6
     for b in daten["bereiche"]:
         assert b["zustand"] in ps.ZUSTAENDE, b["id"]
-        for feld in ("titel", "status", "kurz"):
+        for feld in ("titel", "status", "kurz", "steckbrief"):
             assert all(b[feld].get(s, "").strip() for s in ps.SPRACHEN), (b["id"], feld)
 
 

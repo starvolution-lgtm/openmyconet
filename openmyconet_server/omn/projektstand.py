@@ -32,7 +32,8 @@ def _text(feld, sprache):
 def projektstand(sprache="de"):
     """Projektstand für eine Sprache aufgelöst.
 
-    Rückgabe: ``{"stand", "seite", "bereiche": [{"id", "zustand", "titel", "status", "kurz", "link"}]}``;
+    Rückgabe: ``{"stand", "seite", "bereiche": [{"id", "zustand", "titel", "status", "kurz", "steckbrief", "link"}]}``;
+    ``steckbrief`` = kürzere Fassung für die Tabelle im Projektsteckbrief (fehlt sie, gilt ``kurz``);
     ``link`` ist leer, wenn der Bereich keinen Anker auf der Seite hat.
     """
     daten = laden()
@@ -46,6 +47,7 @@ def projektstand(sprache="de"):
                 "titel": _text(b["titel"], sprache),
                 "status": _text(b["status"], sprache),
                 "kurz": _text(b["kurz"], sprache),
+                "steckbrief": _text(b.get("steckbrief"), sprache) or _text(b["kurz"], sprache),
                 "link": f"{daten['seite']}#{b['anker']}" if b.get("anker") else "",
             }
             for b in daten["bereiche"]

@@ -548,11 +548,11 @@
    "es": "Los miembros registrados ya pueden acceder hoy en el laboratorio de datos a series de medición simuladas y seguir su procesamiento y visualización."
   },
   "bcu_ort_zugang_2": {
-   "de": "Die im Rahmen unserer späteren Untersuchungen erhobenen Forschungsdaten sollen offen zugänglich gemacht werden. Dafür streben wir eine Veröffentlichung unter der Lizenz CC BY 4.0 an.",
-   "en": "The research data collected in our later studies are to be made openly accessible. To this end, we aim to publish them under the CC BY 4.0 licence.",
-   "nl": "De onderzoeksdata die we bij onze latere onderzoeken verzamelen, moeten openlijk toegankelijk worden. Daarvoor streven we naar publicatie onder de licentie CC BY 4.0.",
-   "fr": "Les données de recherche recueillies lors de nos futures études doivent être rendues librement accessibles. Nous visons pour cela une publication sous licence CC BY 4.0.",
-   "es": "Los datos de investigación recogidos en nuestros futuros estudios deben ser de libre acceso. Para ello aspiramos a publicarlos bajo la licencia CC BY 4.0."
+   "de": "Die im Rahmen unserer späteren Untersuchungen erhobenen Rohmessdaten sollen offen zugänglich gemacht werden. Für die von OpenMycoNet zur Veröffentlichung freigegebenen Rohmessdaten streben wir eine Veröffentlichung unter der Lizenz CC BY 4.0 an. Aufbereitete Daten, Auswertungen, Analyseergebnisse, Software, technische Entwicklungen, Dokumentationen und simulierte Messdaten sind von dieser Lizenzierung nicht automatisch erfasst; für sie gelten gegebenenfalls gesonderte Lizenzbestimmungen.",
+   "en": "The raw measurement data collected in our later studies are to be made openly accessible. For the raw measurement data released for publication by OpenMycoNet, we aim for publication under the CC BY 4.0 licence. Processed data, evaluations, analysis results, software, technical developments, documentation and simulated measurement data are not automatically covered by this licence; separate licence terms may apply to them.",
+   "nl": "De ruwe meetdata die we bij onze latere onderzoeken verzamelen, moeten openlijk toegankelijk worden. Voor de door OpenMycoNet voor publicatie vrijgegeven ruwe meetdata streven we naar publicatie onder de licentie CC BY 4.0. Bewerkte data, evaluaties, analyseresultaten, software, technische ontwikkelingen, documentatie en gesimuleerde meetdata vallen niet automatisch onder deze licentie; daarvoor kunnen afzonderlijke licentievoorwaarden gelden.",
+   "fr": "Les données de mesure brutes recueillies lors de nos futures études doivent être rendues librement accessibles. Pour les données de mesure brutes dont OpenMycoNet autorise la publication, nous visons une publication sous licence CC BY 4.0. Les données traitées, les évaluations, les résultats d’analyse, les logiciels, les développements techniques, la documentation et les données de mesure simulées ne sont pas automatiquement couverts par cette licence ; des conditions de licence distinctes peuvent s’y appliquer.",
+   "es": "Los datos de medición brutos recogidos en nuestros futuros estudios deben ser de libre acceso. Para los datos de medición brutos cuya publicación autorice OpenMycoNet, aspiramos a publicarlos bajo la licencia CC BY 4.0. Los datos procesados, las evaluaciones, los resultados de análisis, el software, los desarrollos técnicos, la documentación y los datos de medición simulados no quedan cubiertos automáticamente por esta licencia; a ellos pueden aplicarse condiciones de licencia distintas."
   },
   "bcu_ort_zugang_3": {
    "de": "Zum Schutz der Beteiligten erfolgt die öffentliche geografische Zuordnung der Messstandorte lediglich über ein Rasterfeld von zehn mal zehn Kilometern.",
@@ -4067,6 +4067,27 @@
    "nl": "via radio<br>samengevatte waarden",
    "fr": "par radio<br>valeurs agrégées",
    "es": "por radio<br>valores resumidos"
+  },
+  "bdl2_faq_5_q": {
+   "de": "Unter welcher Lizenz stehen die Daten im Datenlabor?",
+   "en": "Which licence applies to the data in the data lab?",
+   "nl": "Onder welke licentie vallen de data in het datalab?",
+   "fr": "Sous quelle licence sont les données du laboratoire de données ?",
+   "es": "¿Bajo qué licencia están los datos del laboratorio de datos?"
+  },
+  "bdl2_faq_5_a1": {
+   "de": "Die simulierten Messreihen im Datenlabor sind von der Lizenz CC BY 4.0 nicht automatisch erfasst. Diese Lizenz streben wir ausschließlich für die von OpenMycoNet zur Veröffentlichung freigegebenen Rohmessdaten an.",
+   "en": "The simulated measurement series in the data lab are not automatically covered by the CC BY 4.0 licence. We intend this licence exclusively for the raw measurement data released for publication by OpenMycoNet.",
+   "nl": "De gesimuleerde meetreeksen in het datalab vallen niet automatisch onder de licentie CC BY 4.0. Die licentie streven we uitsluitend na voor de door OpenMycoNet voor publicatie vrijgegeven ruwe meetdata.",
+   "fr": "Les séries de mesure simulées du laboratoire de données ne sont pas automatiquement couvertes par la licence CC BY 4.0. Nous visons cette licence exclusivement pour les données de mesure brutes dont OpenMycoNet autorise la publication.",
+   "es": "Las series de medición simuladas del laboratorio de datos no quedan cubiertas automáticamente por la licencia CC BY 4.0. Prevemos esta licencia exclusivamente para los datos de medición brutos cuya publicación autorice OpenMycoNet."
+  },
+  "bdl2_faq_5_a2": {
+   "de": "Aufbereitete Daten, Auswertungen, Analyseergebnisse, Software, technische Entwicklungen, Dokumentationen und simulierte Messdaten sind von dieser Lizenzierung nicht automatisch erfasst; für sie gelten gegebenenfalls gesonderte Lizenzbestimmungen.",
+   "en": "Processed data, evaluations, analysis results, software, technical developments, documentation and simulated measurement data are not automatically covered by this licence; separate licence terms may apply to them.",
+   "nl": "Bewerkte data, evaluaties, analyseresultaten, software, technische ontwikkelingen, documentatie en gesimuleerde meetdata vallen niet automatisch onder deze licentie; daarvoor kunnen afzonderlijke licentievoorwaarden gelden.",
+   "fr": "Les données traitées, les évaluations, les résultats d’analyse, les logiciels, les développements techniques, la documentation et les données de mesure simulées ne sont pas automatiquement couverts par cette licence ; des conditions de licence distinctes peuvent s’y appliquer.",
+   "es": "Los datos procesados, las evaluaciones, los resultados de análisis, el software, los desarrollos técnicos, la documentación y los datos de medición simulados no quedan cubiertos automáticamente por esta licencia; a ellos pueden aplicarse condiciones de licencia distintas."
   }
  }
 }

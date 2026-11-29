@@ -74,18 +74,25 @@ def _parse_float(value, default):
         return default
 
 
+def _fehler(kennung, **werte):
+    """Fehlermeldung als Kennung + Werte; die Formularvorlage (site/_fo_rahmen.html, fehlerliste)
+    zeigt den Text aus omn/daten/seiten/formulare.json in der Seitensprache (seit 29.11.2026,
+    vorher feste deutsche Sätze auch auf den Seiten in anderen Sprachen)."""
+    return {'kennung': kennung, 'werte': {k: str(v) for k, v in werte.items()}}
+
+
 def _antrag_pruefen(data):
     """Fehlertexte fuer die Felder eines Foerderer-Antrags (Vorschau UND Checkout).
     `not (a <= x <= b)` statt `x < a`: so faellt auch NaN durch."""
     fehler = []
     if len(data['firma']) < 2:
-        fehler.append('Firmenname ist zu kurz.')
+        fehler.append(_fehler('fehler_firma'))
     if len(data['beschreibung']) < 20:
-        fehler.append('Beschreibung zu kurz (min. 20 Zeichen).')
+        fehler.append(_fehler('fehler_beschreibung'))
     if not _email_gueltig(data['email']):
-        fehler.append('E-Mail-Adresse ungültig.')
+        fehler.append(_fehler('fehler_email'))
     if not (MIN_BETRAG <= data['betrag'] <= MAX_BETRAG):
-        fehler.append(f'Der Betrag muss zwischen {MIN_BETRAG} € und {MAX_BETRAG} € liegen.')
+        fehler.append(_fehler('fehler_betrag', min=MIN_BETRAG, max=MAX_BETRAG))
     return fehler
 
 
@@ -161,7 +168,7 @@ def _logo_inhalt_gueltig(logo_file, ext):
         logo_file.seek(0)
         sauber = _svg_bereinigen(roh)
         if sauber is None:
-            return False, 'Logo: Datei ist kein gueltiges SVG (beschaedigt, kein XML oder unerlaubte Konstrukte).'
+            return False, _fehler('fehler_logo_svg')
         # bereinigte Fassung fuer den nachfolgenden .save()-Aufruf hinterlegen
         logo_file.stream.seek(0)
         logo_file.stream.truncate(0)
@@ -173,7 +180,7 @@ def _logo_inhalt_gueltig(logo_file, ext):
         img = Image.open(logo_file)
         img.verify()  # wirft bei beschaedigten/keinen Bilddaten
     except (UnidentifiedImageError, OSError):
-        return False, 'Logo: Datei ist kein gueltiges oder ist ein beschaedigtes Bild.'
+        return False, _fehler('fehler_logo_bild')
     finally:
         logo_file.seek(0)
 
@@ -213,7 +220,7 @@ def antrag():
             )
         ip = request.remote_addr
         if not ip_erlaubt(ip, 'foerderer_antrag', limit=10, window=3600):
-            fehler.append('Zu viele Anfragen — bitte später erneut versuchen.')
+            fehler.append(_fehler('fehler_zu_viele'))
 
     if action == 'preview' and not fehler:
         data = {
@@ -232,13 +239,13 @@ def antrag():
         if logo_file and logo_file.filename:
             ext = logo_file.filename.rsplit('.', 1)[-1].lower() if '.' in logo_file.filename else ''
             if ext not in ALLOWED_LOGO_EXT:
-                fehler.append('Logo: nur JPG, PNG, WebP, GIF oder SVG erlaubt.')
+                fehler.append(_fehler('fehler_logo_typ'))
             else:
                 logo_file.seek(0, os.SEEK_END)
                 size = logo_file.tell()
                 logo_file.seek(0)
                 if size > MAX_LOGO_BYTES:
-                    fehler.append('Logo: max. 5 MB.')
+                    fehler.append(_fehler('fehler_logo_gross'))
                 else:
                     gueltig, fehlermeldung = _logo_inhalt_gueltig(logo_file, ext)
                     if not gueltig:
@@ -272,7 +279,7 @@ def antrag():
         # dieselben Pruefungen wie dort, nicht dem Formular vertrauen.
         fehler.extend(_antrag_pruefen(data))
         if data['logo'] and not _LOGO_VORSCHAU.fullmatch(data['logo']):
-            fehler.append('Logo: ungültige Angabe — bitte die Vorschau neu erzeugen.')
+            fehler.append(_fehler('fehler_logo_vorschau'))
         if fehler:
             return render_template(
                 'site/fo_antrag.html', fehler=fehler, preview=False, data=data, eingereicht=False,
@@ -347,12 +354,12 @@ def zahlung(schluessel):
     fehler = []
     if request.method == 'POST':
         if not ip_erlaubt(request.remote_addr, 'sporist_zahlung', limit=20, window=3600):
-            fehler.append('Zu viele Anfragen — bitte später erneut versuchen.')
+            fehler.append(_fehler('fehler_zu_viele'))
         betrag = eintrag.betrag
         if verlaengerung and not fehler:
             betrag = _parse_float(request.form.get('betrag'), 0)
             if not (sporist.MIN_BETRAG <= betrag <= sporist.MAX_BETRAG):
-                fehler.append(f'Der Jahresbeitrag beginnt bei {sporist.MIN_BETRAG} Euro.')
+                fehler.append(_fehler('fehler_jahresbeitrag', min=sporist.MIN_BETRAG))
             else:
                 eintrag.betrag = betrag       # IPN prueft gegen diesen Betrag
                 db.session.commit()
@@ -400,7 +407,7 @@ def kooperation():
             )
         ip = request.remote_addr
         if not ip_erlaubt(ip, 'foerderer_kooperation', limit=10, window=3600):
-            fehler.append('Zu viele Anfragen — bitte später erneut versuchen.')
+            fehler.append(_fehler('fehler_zu_viele'))
 
     if action == 'preview' and not fehler:
         data = {
@@ -415,26 +422,26 @@ def kooperation():
             'oeffentlich_nennen': bool(request.form.get('oeffentlich_nennen')),
         }
         if len(data['firma']) < 2:
-            fehler.append('Firmenname ist zu kurz.')
+            fehler.append(_fehler('fehler_firma'))
         if not data['ansprechpartner']:
-            fehler.append('Ansprechpartner fehlt.')
+            fehler.append(_fehler('fehler_ansprechpartner'))
         if len(data['beschreibung']) < 20:
-            fehler.append('Beschreibung zu kurz (min. 20 Zeichen).')
+            fehler.append(_fehler('fehler_beschreibung'))
         if not _email_gueltig(data['email']):
-            fehler.append('E-Mail-Adresse ungültig.')
+            fehler.append(_fehler('fehler_email'))
 
         logo_datei = ''
         logo_file = request.files.get('logo')
         if logo_file and logo_file.filename:
             ext = logo_file.filename.rsplit('.', 1)[-1].lower() if '.' in logo_file.filename else ''
             if ext not in ALLOWED_LOGO_EXT:
-                fehler.append('Logo: nur JPG, PNG, WebP, GIF oder SVG erlaubt.')
+                fehler.append(_fehler('fehler_logo_typ'))
             else:
                 logo_file.seek(0, os.SEEK_END)
                 size = logo_file.tell()
                 logo_file.seek(0)
                 if size > MAX_LOGO_BYTES:
-                    fehler.append('Logo: max. 5 MB.')
+                    fehler.append(_fehler('fehler_logo_gross'))
                 else:
                     gueltig, fehlermeldung = _logo_inhalt_gueltig(logo_file, ext)
                     if not gueltig:

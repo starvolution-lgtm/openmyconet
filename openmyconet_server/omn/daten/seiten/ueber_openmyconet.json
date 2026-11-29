@@ -541,18 +541,18 @@
    "es": "Datos de investigación"
   },
   "uo_daten_1": {
-   "de": "Die im Rahmen von OpenMycoNet erhobenen Forschungsdaten sollen offen zugänglich sein.",
-   "en": "The research data collected within OpenMycoNet are to be openly accessible.",
-   "nl": "De binnen OpenMycoNet verzamelde onderzoeksdata moeten openlijk toegankelijk zijn.",
-   "fr": "Les données de recherche recueillies dans le cadre d’OpenMycoNet doivent être librement accessibles.",
-   "es": "Los datos de investigación recogidos en el marco de OpenMycoNet deben ser de libre acceso."
+   "de": "Die im Rahmen von OpenMycoNet erhobenen Rohmessdaten sollen offen zugänglich sein.",
+   "en": "The raw measurement data collected within OpenMycoNet are to be openly accessible.",
+   "nl": "De binnen OpenMycoNet verzamelde ruwe meetdata moeten openlijk toegankelijk zijn.",
+   "fr": "Les données de mesure brutes recueillies dans le cadre d’OpenMycoNet doivent être librement accessibles.",
+   "es": "Los datos de medición brutos recogidos en el marco de OpenMycoNet deben ser de libre acceso."
   },
   "uo_daten_2": {
-   "de": "Dafür streben wir eine Veröffentlichung unter der Lizenz Creative Commons Attribution 4.0 International (CC BY 4.0) an. Sie ermöglicht die Nutzung und Weiterverarbeitung der entsprechend lizenzierten Daten unter Angabe ihrer Herkunft und unter Einhaltung der weiteren Lizenzbedingungen.",
-   "en": "To this end, we aim to publish them under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). It allows the data licensed in this way to be used and processed further, provided their source is credited and the other licence terms are observed.",
-   "nl": "Daarvoor streven we naar publicatie onder de licentie Creative Commons Attribution 4.0 International (CC BY 4.0). Die maakt het gebruik en de verdere verwerking van de zo gelicentieerde data mogelijk, met vermelding van de herkomst en met inachtneming van de overige licentievoorwaarden.",
-   "fr": "Nous visons pour cela une publication sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Elle permet d’utiliser et de retraiter les données ainsi licenciées, à condition d’en citer la source et de respecter les autres conditions de la licence.",
-   "es": "Para ello aspiramos a publicarlos bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0). Permite usar y reelaborar los datos con esa licencia, indicando su procedencia y cumpliendo las demás condiciones de la licencia."
+   "de": "Für die von OpenMycoNet zur Veröffentlichung freigegebenen Rohmessdaten streben wir eine Veröffentlichung unter der Lizenz Creative Commons Attribution 4.0 International (CC BY 4.0) an. Sie ermöglicht die Nutzung und Weiterverarbeitung der entsprechend lizenzierten Daten unter Angabe ihrer Herkunft und unter Einhaltung der weiteren Lizenzbedingungen.",
+   "en": "For the raw measurement data released for publication by OpenMycoNet, we aim for publication under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). It allows the data licensed in this way to be used and processed further, provided their source is credited and the other licence terms are observed.",
+   "nl": "Voor de door OpenMycoNet voor publicatie vrijgegeven ruwe meetdata streven we naar publicatie onder de licentie Creative Commons Attribution 4.0 International (CC BY 4.0). Die maakt het gebruik en de verdere verwerking van de zo gelicentieerde data mogelijk, met vermelding van de herkomst en met inachtneming van de overige licentievoorwaarden.",
+   "fr": "Pour les données de mesure brutes dont OpenMycoNet autorise la publication, nous visons une publication sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Elle permet d’utiliser et de retraiter les données ainsi licenciées, à condition d’en citer la source et de respecter les autres conditions de la licence.",
+   "es": "Para los datos de medición brutos cuya publicación autorice OpenMycoNet, aspiramos a publicarlos bajo la licencia Creative Commons Attribution 4.0 International (CC BY 4.0). Permite usar y reelaborar los datos con esa licencia, indicando su procedencia y cumpliendo las demás condiciones de la licencia."
   },
   "uo_daten_3": {
    "de": "Die genauen Bedingungen der Datenbereitstellung legen wir vor Beginn der Messungen fest.",
@@ -562,11 +562,11 @@
    "es": "Fijaremos las condiciones exactas de puesta a disposición de los datos antes de que empiecen las mediciones."
   },
   "uo_daten_4": {
-   "de": "Der Schutz unserer technischen Entwicklungen ändert nichts an unserem Ziel, die damit gewonnenen Forschungsdaten offen zugänglich zu machen.",
-   "en": "The protection of our technical developments does not change our aim of making the research data obtained with them openly accessible.",
-   "nl": "De bescherming van onze technische ontwikkelingen verandert niets aan ons doel om de daarmee verkregen onderzoeksdata openlijk toegankelijk te maken.",
-   "fr": "La protection de nos développements techniques ne change rien à notre objectif de rendre librement accessibles les données de recherche obtenues grâce à eux.",
-   "es": "La protección de nuestros desarrollos técnicos no cambia nuestro objetivo de hacer de libre acceso los datos de investigación obtenidos con ellos."
+   "de": "Der Schutz unserer technischen Entwicklungen ändert nichts an unserem Ziel, die damit gewonnenen Rohmessdaten offen zugänglich zu machen.",
+   "en": "The protection of our technical developments does not change our aim of making the raw measurement data obtained with them openly accessible.",
+   "nl": "De bescherming van onze technische ontwikkelingen verandert niets aan ons doel om de daarmee verkregen ruwe meetdata openlijk toegankelijk te maken.",
+   "fr": "La protection de nos développements techniques ne change rien à notre objectif de rendre librement accessibles les données de mesure brutes obtenues grâce à eux.",
+   "es": "La protección de nuestros desarrollos técnicos no cambia nuestro objetivo de hacer de libre acceso los datos de medición brutos obtenidos con ellos."
   },
   "uo_sw_titel": {
    "de": "Software und Firmware",
@@ -744,18 +744,18 @@
    "es": "Otros deben poder entender cómo se obtuvieron nuestros resultados."
   },
   "uo_u_p3_titel": {
-   "de": "Offene Forschungsdaten",
-   "en": "Open research data",
-   "nl": "Open onderzoeksdata",
-   "fr": "Des données de recherche ouvertes",
-   "es": "Datos de investigación abiertos"
+   "de": "Offene Rohmessdaten",
+   "en": "Open raw measurement data",
+   "nl": "Open ruwe meetdata",
+   "fr": "Des données de mesure brutes ouvertes",
+   "es": "Datos de medición brutos abiertos"
   },
   "uo_u_p3_1": {
-   "de": "Die erhobenen Messdaten sollen zusammen mit den für ihre Einordnung erforderlichen Informationen auch anderen Forschenden für eigene Untersuchungen zur Verfügung stehen.",
-   "en": "The measurement data collected, together with the information needed to interpret them, are to be available to other researchers for their own studies.",
-   "nl": "De verzamelde meetdata moeten, samen met de informatie die nodig is om ze te duiden, ook voor andere onderzoekers beschikbaar zijn voor eigen onderzoek.",
-   "fr": "Les données de mesure recueillies, accompagnées des informations nécessaires à leur interprétation, doivent être mises à la disposition d’autres chercheurs pour leurs propres études.",
-   "es": "Los datos de medición recogidos, junto con la información necesaria para interpretarlos, deben estar a disposición de otros investigadores para sus propios estudios."
+   "de": "Die erhobenen Rohmessdaten sollen zusammen mit den für ihre Einordnung erforderlichen Informationen auch anderen Forschenden für eigene Untersuchungen zur Verfügung stehen.",
+   "en": "The raw measurement data collected, together with the information needed to interpret them, are to be available to other researchers for their own studies.",
+   "nl": "De verzamelde ruwe meetdata moeten, samen met de informatie die nodig is om ze te duiden, ook voor andere onderzoekers beschikbaar zijn voor eigen onderzoek.",
+   "fr": "Les données de mesure brutes recueillies, accompagnées des informations nécessaires à leur interprétation, doivent être mises à la disposition d’autres chercheurs pour leurs propres études.",
+   "es": "Los datos de medición brutos recogidos, junto con la información necesaria para interpretarlos, deben estar a disposición de otros investigadores para sus propios estudios."
   },
   "uo_u_p4_titel": {
    "de": "Auch negative Ergebnisse veröffentlichen",
@@ -1050,6 +1050,13 @@
    "nl": "Eerste voorbeelden daarvan zijn al te vinden in ons <a href=\"/wo-wir-stehen#auswertung\">methodologisch voorwerk</a>.",
    "fr": "On en trouve déjà de premiers exemples dans nos <a href=\"/wo-wir-stehen#auswertung\">travaux méthodologiques préparatoires</a>.",
    "es": "Ya pueden encontrarse los primeros ejemplos en nuestro <a href=\"/wo-wir-stehen#auswertung\">trabajo metodológico previo</a>."
+  },
+  "uo_daten_5": {
+   "de": "Aufbereitete Daten, Auswertungen, Analyseergebnisse, Software, technische Entwicklungen, Dokumentationen und simulierte Messdaten sind von dieser Lizenzierung nicht automatisch erfasst; für sie gelten gegebenenfalls gesonderte Lizenzbestimmungen.",
+   "en": "Processed data, evaluations, analysis results, software, technical developments, documentation and simulated measurement data are not automatically covered by this licence; separate licence terms may apply to them.",
+   "nl": "Bewerkte data, evaluaties, analyseresultaten, software, technische ontwikkelingen, documentatie en gesimuleerde meetdata vallen niet automatisch onder deze licentie; daarvoor kunnen afzonderlijke licentievoorwaarden gelden.",
+   "fr": "Les données traitées, les évaluations, les résultats d’analyse, les logiciels, les développements techniques, la documentation et les données de mesure simulées ne sont pas automatiquement couverts par cette licence ; des conditions de licence distinctes peuvent s’y appliquer.",
+   "es": "Los datos procesados, las evaluaciones, los resultados de análisis, el software, los desarrollos técnicos, la documentación y los datos de medición simulados no quedan cubiertos automáticamente por esta licencia; a ellos pueden aplicarse condiciones de licencia distintas."
   }
  }
 }
