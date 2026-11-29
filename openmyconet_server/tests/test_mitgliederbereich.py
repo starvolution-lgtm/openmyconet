@@ -58,3 +58,37 @@ def test_alle_mitglieder_texte_fuenfsprachig():
         assert set(werte) == {'de', 'en', 'nl', 'fr', 'es'}, key
         if '{name}' in werte['de']:
             assert all(w.endswith('{name}') for w in werte.values()), key   # Name wird hinten kursiv angefügt
+
+
+def test_messknoten_seite_fuenfsprachig_mit_uebersetzten_meldungen(app, client):
+    from omn.models import Knoten
+    nid = _nutzer(app)
+    with app.app_context():
+        k = Knoten(knoten_id='OMN-T-1', nutzer_id=nid, substrat='Laubwald')
+        db.session.add(k)
+        db.session.commit()
+        kpk = k.id
+    _einloggen(client, nid)
+    html = client.get('/dashboard/knotenbetreiber?lang=nl').get_data(as_text=True)
+    assert '<html lang="nl">' in html and 'Je meetknooppunten' in html and 'Knooppunt OMN-T-1 – werking &amp; techniek' in html
+    assert 'Willkommen' not in html and 'Nachricht senden' not in html
+    antwort = client.post('/dashboard/knotenbetreiber?lang=en', data={'knoten_pk': kpk, 'action': 'aufgabe_neu', 'titel': ''})
+    assert 'The task needs a title.' in antwort.get_data(as_text=True)
+    # Reiter „Übersicht“ führt zur Übersicht, nicht per Rollen-Umleitung zurück zum Messknoten
+    assert 'href="/dashboard/basis"' in html
+
+
+def test_kooperationsseite_fuenfsprachig(app, client):
+    from omn.models import Foerderer
+    nid = _nutzer(app, ist_hyphist=True)
+    with app.app_context():
+        n = db.session.get(Nutzer, nid)
+        db.session.add(Foerderer(token=uuid.uuid4().hex, firma='Labor Nord', typ='kooperation', status='active',
+                                 email=n.email, nutzer_id=nid, beschreibung='Wir bringen Bodenproben ein.',
+                                 gegenleistung_erwartet='Austausch', website='labor.example'))
+        db.session.commit()
+    _einloggen(client, nid)
+    html = client.get('/dashboard/hyphist?lang=fr').get_data(as_text=True)
+    assert '<html lang="fr">' in html and 'Coopération' in html and 'Vos attentes : Austausch' not in html
+    assert 'Vos attentes: Austausch' in html and 'href="https://labor.example"' in html
+    assert 'Kooperationsbereich' not in html and 'Ansprechpartner' not in html

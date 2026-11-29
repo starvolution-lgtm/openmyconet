@@ -51,6 +51,13 @@ def _aktueller_nutzer():
     return nutzer
 
 
+def _meldungen(nutzer):
+    """Rückmeldungen nach Aufgabe/Nachricht in der Sprache der Seite (seit 29.11.2026, wie im Austausch)."""
+    from omn.austausch import _meldungen as austausch_meldungen
+    from omn.datenlabor import seiten_sprache
+    return austausch_meldungen(seiten_sprache(nutzer))
+
+
 # --- Login / Logout ---
 
 @dashboard_bp.app_context_processor
@@ -231,7 +238,9 @@ def basis():
     nutzer = _aktueller_nutzer()
     if not nutzer:
         return redirect(url_for('dashboard.login'))
-    return render_template('dashboard_uebersicht.html', nutzer=nutzer, bewerbung=None)
+    # Seit 29.11.2026 die gemeinsame Übersicht (Reiter „Übersicht“), mit Bewerbungsstatus, falls vorhanden
+    bewerbung = Bewerbung.query.filter_by(nutzer_id=nutzer.id).order_by(Bewerbung.erstellt_am.desc()).first()
+    return render_template('dashboard_uebersicht.html', nutzer=nutzer, bewerbung=bewerbung)
 
 
 @dashboard_bp.route('/dashboard/bewerber')
@@ -260,7 +269,8 @@ def knotenbetreiber():
         if knoten_pk not in erlaubte_ids:
             abort(403)
         kontext = next(k for k in knoten_liste if k.id == knoten_pk)
-        nachricht, fehler = kollaboration.post_verarbeiten(kontext, 'partner', request.form, request.files)
+        nachricht, fehler = kollaboration.post_verarbeiten(kontext, 'partner', request.form, request.files,
+                                                           meldungen=_meldungen(nutzer))
 
     bereiche = [{
         'knoten': k,
@@ -295,7 +305,8 @@ def hyphist():
         if foerderer_id not in erlaubte_ids:
             abort(403)
         kontext = next(k for k in kooperationen if k.id == foerderer_id)
-        nachricht, fehler = kollaboration.post_verarbeiten(kontext, 'partner', request.form, request.files)
+        nachricht, fehler = kollaboration.post_verarbeiten(kontext, 'partner', request.form, request.files,
+                                                           meldungen=_meldungen(nutzer))
 
     bereiche = [{
         'koop': k,

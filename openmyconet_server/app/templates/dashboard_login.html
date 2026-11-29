@@ -3,7 +3,7 @@
 {% block html_lang %}{{ lang }}{% endblock %}
 {% block title %}OpenMycoNet — {{ t('login_titel', lang) }}{% endblock %}
 {% block content %}
-    <p class="eyebrow">OpenMycoNet</p>
+    <p class="eyebrow">{{ mitglieder_rahmen(None).M('bereich') }}</p>
     <h1>{{ t('login_titel', lang) }}</h1>
     <p class="label">{{ t('login_text', lang) }}</p>
 

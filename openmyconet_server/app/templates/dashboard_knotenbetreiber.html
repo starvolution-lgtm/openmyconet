@@ -1,62 +1,62 @@
+{#- Messknoten im Mitgliederbereich. Seit 29.11.2026 in 5 Sprachen: eigene Texte in omn/daten/seiten/mitglieder.json
+    (kn_*, b_*), die gemeinsamen Aufgaben-/Nachrichten-Texte wie im Fachlichen Austausch (translations.json). -#}
 {% extends "dashboard_base.html" %}
-{% block title %}OpenMycoNet — Mein Dashboard{% endblock %}
+{% set MR = mitglieder_rahmen(nutzer) %}{% set M = MR.M %}{% set mlang = MR.lang %}
+{% block html_lang %}{{ mlang }}{% endblock %}
+{% block title %}{{ M('kn_titel') }} – OpenMycoNet{% endblock %}
 {% from "_bereich_makros.html" import vertraulich, leiste, nachrichten, aufgaben %}
 {% block head %}<link rel="stylesheet" href="{{ asset('dashboard-bereiche.css') }}">{% endblock %}
 {% block content %}
-    <p class="eyebrow">OpenMycoNet · Knotenbetrieb</p>
-    <h1>Willkommen, <em>{{ nutzer.name }}</em></h1>
-    <div class="card">
-        <p><span class="label">E-Mail:</span> {{ nutzer.email }}</p>
-        {% if nutzer.fachrolle %}<p><span class="label">Fachrolle:</span> {{ nutzer.fachrolle }}</p>{% endif %}
-    </div>
+    <p class="eyebrow">{{ M('bereich') }} · {{ M('messknoten') }}</p>
+    <h1>{{ M('kn_titel') }}</h1>
 
     {% if nachricht %}<p class="msg">{{ nachricht }}</p>{% endif %}
     {% if fehler %}<p class="err">{{ fehler }}</p>{% endif %}
 
-    <h2>Deine Knoten</h2>
     <table>
-        <tr><th>Knoten-ID</th><th>Substrat</th><th>Status</th><th>Seit</th></tr>
+        <tr><th>{{ M('kn_id') }}</th><th>{{ M('kn_substrat') }}</th><th>{{ M('kn_status') }}</th><th>{{ M('kn_seit') }}</th></tr>
         {% for knoten in knoten_liste %}
         <tr>
             <td>{{ knoten.knoten_id }}</td>
             <td>{{ knoten.substrat }}</td>
-            <td><span class="br-status {{ 'br-status-an' if knoten.aktiv else 'br-status-aus' }}">● {{ 'Aktiv' if knoten.aktiv else 'Inaktiv' }}</span></td>
+            <td><span class="br-status {{ 'br-status-an' if knoten.aktiv else 'br-status-aus' }}">● {{ M('kn_aktiv') if knoten.aktiv else M('kn_inaktiv') }}</span></td>
             <td>{{ knoten.erstellt_am.strftime('%d.%m.%Y') }}</td>
         </tr>
         {% endfor %}
     </table>
 
+    {% set tb = {'schreiben': t('austausch_nachricht_schreiben', mlang), 'offen_eins': t('austausch_offen_eins', mlang),
+                 'offen_n': t('austausch_offen_n', mlang), 'neu': t('austausch_neu_vom_team', mlang),
+                 'team': t('austausch_von_team', mlang), 'ich': M('b_du'), 'keine': t('austausch_keine_kommentare', mlang),
+                 'umschalten': t('austausch_status_umschalten', mlang), 'keine_aufgaben': t('austausch_keine_aufgaben', mlang)} %}
     {% for b in bereiche %}
     {% set knoten = b.knoten %}
-    {% set t = {'schreiben': 'Nachricht schreiben', 'offen_eins': '1 offene Aufgabe', 'offen_n': '{n} offene Aufgaben',
-             'neu': 'Neu vom Team', 'team': 'OpenMycoNet-Team', 'ich': 'Du', 'keine': 'Noch keine Nachrichten.',
-             'umschalten': 'Erledigt / offen umschalten', 'keine_aufgaben': 'Noch keine Aufgaben.'} %}
-    <h2 class="dk-1">Knoten {{ knoten.knoten_id }} — Betrieb &amp; Technik</h2>
-    {{ vertraulich('Inbetriebnahme, Wartung, Fehlermeldungen, Firmware — nur zwischen dir und dem OpenMycoNet-Team sichtbar.') }}
-    {{ leiste('knoten-' ~ knoten.id, t, b.aufgaben|selectattr('status', 'ne', 'erledigt')|list|length) }}
+    <h2 class="dk-1">{{ M('kn_betrieb')|replace('{id}', knoten.knoten_id) }}</h2>
+    {{ vertraulich(M('kn_vertraulich')) }}
+    {{ leiste('knoten-' ~ knoten.id, tb, b.aufgaben|selectattr('status', 'ne', 'erledigt')|list|length) }}
 
     <div class="card" id="knoten-{{ knoten.id }}-aufgaben">
-        <h2>Aufgaben</h2>
-        {{ aufgaben(b.aufgaben, t, {'knoten_pk': knoten.id}) }}
+        <h2>{{ t('austausch_aufgaben', mlang) }}</h2>
+        {{ aufgaben(b.aufgaben, tb, {'knoten_pk': knoten.id}) }}
         <form class="u-mt-16" method="post">
             <input type="hidden" name="knoten_pk" value="{{ knoten.id }}">
             <input type="hidden" name="action" value="aufgabe_neu">
-            <input type="text" name="titel" placeholder="Neue Aufgabe" required>
-            <input type="text" name="beschreibung" placeholder="Details (optional)">
-            <button type="submit" class="br-zweitrangig">Aufgabe hinzufügen</button>
+            <input type="text" name="titel" placeholder="{{ t('austausch_neue_aufgabe', mlang) }}" aria-label="{{ t('austausch_neue_aufgabe', mlang) }}" required>
+            <input type="text" name="beschreibung" placeholder="{{ t('austausch_details', mlang) }}" aria-label="{{ t('austausch_details', mlang) }}">
+            <button type="submit" class="br-zweitrangig">{{ t('austausch_aufgabe_knopf', mlang) }}</button>
         </form>
     </div>
 
     <div class="card">
-        <h2>Nachrichten</h2>
-        {{ nachrichten(b.kommentare, t) }}
+        <h2>{{ M('b_nachrichten') }}</h2>
+        {{ nachrichten(b.kommentare, tb) }}
         <form class="u-mt-16 br-schreiben" method="post" enctype="multipart/form-data" id="knoten-{{ knoten.id }}">
             <input type="hidden" name="knoten_pk" value="{{ knoten.id }}">
             <input type="hidden" name="action" value="kommentar_neu">
-            <textarea class="dk-3" name="text" rows="3" placeholder="Nachricht schreiben…" required></textarea>
+            <textarea class="dk-3" name="text" rows="3" placeholder="{{ t('austausch_kommentar_platzhalter', mlang) }}" aria-label="{{ M('b_nachrichten') }}" required></textarea>
             <input type="file" name="dateien" multiple>
-            <p class="label">Erlaubt: Bilder, PDF, TXT/LOG/CSV/JSON, ZIP — max. 5 MB pro Datei.</p>
-            <button type="submit">Nachricht senden</button>
+            <p class="label">{{ M('b_anhang') }}</p>
+            <button type="submit">{{ t('austausch_kommentar_knopf', mlang) }}</button>
         </form>
     </div>
     {% endfor %}

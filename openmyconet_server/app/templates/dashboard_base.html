@@ -30,13 +30,13 @@
         </div>
         {% if nutzer %}
         <nav class="mg-reiter" aria-label="{{ M('bereiche_aria') }}">
-            <a href="{{ url_for('dashboard.home') }}"{% if ep in ('dashboard.basis', 'dashboard.bewerber') %} aria-current="page"{% endif %}>{{ M('uebersicht') }}</a>
+            <a href="{{ url_for('dashboard.basis') }}"{% if ep in ('dashboard.basis', 'dashboard.bewerber') %} aria-current="page"{% endif %}>{{ M('uebersicht') }}</a>
             <a href="{{ url_for('datenlabor.seite') }}"{% if ep.startswith('datenlabor.') %} aria-current="page"{% endif %}>{{ M('datenlabor') }}</a>
             {% if themen_zugang(nutzer) %}
             <a href="{{ url_for('themen.uebersicht') }}"{% if ep.startswith('themen.') %} aria-current="page"{% endif %}>{{ t('themen_titel', mlang) }}</a>
             {% endif %}
             {% if nutzer.knoten %}
-            <a href="{{ url_for('dashboard.knotenbetreiber') }}"{% if ep == 'dashboard.knotenbetreiber' %} aria-current="page"{% endif %}>{{ t('nav_messknoten', mlang) }}</a>
+            <a href="{{ url_for('dashboard.knotenbetreiber') }}"{% if ep == 'dashboard.knotenbetreiber' %} aria-current="page"{% endif %}>{{ M('messknoten') }}</a>
             {% endif %}
             {% if kooperation_zugang(nutzer) %}
             <a href="{{ url_for('dashboard.hyphist') }}"{% if ep == 'dashboard.hyphist' %} aria-current="page"{% endif %}>{{ t('nav_kooperation', mlang) }}</a>
