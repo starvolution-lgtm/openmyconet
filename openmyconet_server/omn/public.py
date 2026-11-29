@@ -99,9 +99,10 @@ _CSP_BERICHT_MAX = 8 * 1024   # Berichte sind wenige hundert Byte; alles daruebe
 _PERMISSIONS_POLICY = (
     "geolocation=(), camera=(), microphone=(), payment=(), usb=(), "
     "bluetooth=(), serial=(), hid=(), midi=(), magnetometer=(), gyroscope=(), "
-    "accelerometer=(), autoplay=(self), fullscreen=(self), "
-    "interest-cohort=()"
+    "accelerometer=(), autoplay=(self), fullscreen=(self)"
 )
+# interest-cohort (FLoC) am 29.11.2026 entfernt: Google hat FLoC eingestellt, Browser melden das Feld
+# als unbekannt („Error with Permissions-Policy header: Unrecognized feature“).
 
 
 def _csp_nonce_erzeugen():

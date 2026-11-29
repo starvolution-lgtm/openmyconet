@@ -71,7 +71,9 @@
 .pr-anfrage{padding-top:1.4rem;border-top:1px solid var(--linie)}
 .pr-anfrage p{margin:0!important;line-height:1.6}
 .pr-vorleser{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* Presse: gleiche linke Kante wie Kopf und übrige Unterseiten (1180er-Raster), Textspalte bleibt 760 px */
-.kl-rahmen.pr-rahmen{max-width:var(--breit)}
-.pr-rahmen > *{max-width:760px}
+/* Gleiche linke Kante wie Kopf und übrige Unterseiten (1180er-Raster), Textspalte bleibt 760 px.
+   Erst Presse, seit 29.11.2026 für alle kleinen Seiten (Kontakt, Systemstatus, Persönliche Worte). */
+.kl-rahmen{max-width:var(--breit)}
+.kl-rahmen > *{max-width:760px}
 .pr-liste + .pr-anfrage{border-top:0;padding-top:.6rem}
+.kl-rahmen.kl-vorwort > *{max-width:var(--spalte)}   /* Persönliche Worte: Lesespalte bleibt 680 px */

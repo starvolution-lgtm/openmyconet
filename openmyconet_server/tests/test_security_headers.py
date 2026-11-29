@@ -56,3 +56,8 @@ def test_csp_bericht_muell_und_zu_gross(client, monkeypatch):
     assert client.post('/api/csp-bericht', data='kein json', content_type='application/csp-report').status_code == 204
     assert client.post('/api/csp-bericht', data='x' * 20000, content_type='application/csp-report').status_code == 204
     assert log.zeilen == []
+
+
+def test_permissions_policy_ohne_veraltetes_interest_cohort(client):
+    """29.11.2026: Browser meldeten „Unrecognized feature: 'interest-cohort'“ (FLoC ist eingestellt)."""
+    assert 'interest-cohort' not in client.get('/').headers['Permissions-Policy']
