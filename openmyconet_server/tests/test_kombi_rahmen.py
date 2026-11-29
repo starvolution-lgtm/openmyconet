@@ -204,3 +204,19 @@ def test_seitenbeschreibung_fuer_suchmaschinen(client, pfad):
     m = re.search(r'<meta id="meta-description" name="description" content="([^"]*)"', html)
     assert m and len(m.group(1).strip()) > 40, pfad
     assert "<" not in m.group(1)
+
+
+# --- Robby 29.11.2026: Seitentitel übersetzt, Knopf „Nach oben“
+@pytest.mark.parametrize("pfad, titel_en", [("/mitmachen", "Get involved"), ("/leben-im-boden", None),
+                                            ("/biocomm/datenlabor", None), ("/medien.html", None)])
+def test_seitentitel_in_seitensprache(client, pfad, titel_en):
+    de = re.search(r"<title[^>]*>([^<]+)</title>", client.get(f"{pfad}?lang=de").get_data(as_text=True)).group(1)
+    en = re.search(r"<title[^>]*>([^<]+)</title>", client.get(f"{pfad}?lang=en").get_data(as_text=True)).group(1)
+    assert de != en and en.endswith("– OpenMycoNet") and "<" not in en
+    if titel_en:
+        assert en.startswith(titel_en)
+
+
+def test_nach_oben_knopf(client):
+    html = client.get("/wo-wir-stehen?lang=fr").get_data(as_text=True)
+    assert 'id="nach-oben"' in html and 'aria-label="Haut de page"' in html

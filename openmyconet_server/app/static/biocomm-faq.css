@@ -29,12 +29,18 @@
 #omn-faq-overlay.open { display: flex; }
 #omn-faq-panel { width: 100%; padding: 0 0 1.25rem; margin: 0; }
 
+/* ✕ bleibt beim Scrollen im Fenster oben stehen (Robby 29.11.2026: auf dem Handy war es weggescrollt) */
 #omn-faq-close {
-  position: absolute; top: .7rem; right: .8rem; z-index: 2;
-  background: none; border: none; cursor: pointer;
-  color: var(--cw-leise-d, #b9cfbd); font: 300 1.4rem/1 'Lora', Georgia, serif;
+  position: sticky; top: .5rem; z-index: 3; align-self: flex-end; flex: none;
+  margin: .5rem .6rem -2.75rem auto; width: 2.25rem; height: 2.25rem; padding: 0;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(8,35,26,.72); border: 1px solid rgba(255,255,255,.18); cursor: pointer;
+  color: var(--cw-text-d, #e8f0e7); font: 300 1.35rem/1 'Lora', Georgia, serif;
 }
-#omn-faq-close:hover, #omn-faq-close:focus-visible { color: #fff; }
+#omn-faq-close:hover, #omn-faq-close:focus-visible { color: #fff; border-color: var(--cw-gold-hell, #f0c870); }
+/* geöffnet zeigt der runde Knopf ein ✕ und schließt beim nächsten Klick */
+#omn-faq-fab.offen svg { display: none; }
+#omn-faq-fab.offen::after { content: "\00d7"; color: var(--cw-gold-hell, #f0c870); font: 300 1.7rem/1 'Lora', Georgia, serif; }
 
 /* Kopf waldgrün */
 .faq-header {

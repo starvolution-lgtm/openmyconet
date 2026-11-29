@@ -60,3 +60,20 @@
 .gefoerdert img{display:block;max-height:40px;max-width:110px;width:auto;height:auto;object-fit:contain;background:#f5f0e4;padding:4px 6px;border-radius:2px}
 .gefoerdert-alle{margin-left:auto;font:500 .78rem/1 'JetBrains Mono',monospace;color:#93ab98;text-decoration:none}
 .gefoerdert-alle:hover,.gefoerdert li a:hover span{color:#fff}
+
+/* ---------- Player-Knöpfe unten links verdecken nichts (Robby 29.11.2026) ----------
+   Die drei Knöpfe stehen fest links unten. Bis der Fuß-Inhalt rechts davon beginnt (Fensterbreite < ~1320 px),
+   rückt er ein; im aufgeklappten Handy-Menü sind die Knöpfe ausgeblendet. */
+@media (max-width:1320px){.fuss-innen,.gefoerdert-innen{padding-left:4.75rem}}
+body.menue-offen .omn-audio-fab,body.menue-offen #omn-fab,body.menue-offen #omn-faq-fab,body.menue-offen .nach-oben{display:none}
+.hauptmenue.offen{padding-bottom:2.5rem}   /* Luft unter dem letzten Eintrag (Robby 29.11.2026) */
+
+/* ---------- Knopf „Nach oben“ (Robby 29.11.2026): rechts über Chat- und FAQ-Knopf, erst nach etwas Scrollen ---------- */
+.nach-oben{position:fixed;right:26px;bottom:160px;z-index:9997;width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:#08231a;border:1px solid rgba(217,166,60,.6);
+  color:#f0c870;font:400 1.2rem/1 'JetBrains Mono',monospace;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28);
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.nach-oben.sichtbar{opacity:1;visibility:visible;transform:none}
+.nach-oben:hover,.nach-oben:focus-visible{border-color:#f0c870;color:#fff}
+@media (max-width:600px){.nach-oben{right:18px;bottom:132px;width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.nach-oben{transition:none}}

@@ -34,6 +34,7 @@
     knopf.addEventListener('click', function () {
       var offen = menue.classList.toggle('offen');
       knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+      document.body.classList.toggle('menue-offen', offen);   // Player-Knöpfe ausblenden (verdecken sonst Einträge)
     });
   }
 
@@ -60,4 +61,19 @@
   document.querySelectorAll('select.js-autosubmit').forEach(function (sel) {
     sel.addEventListener('change', function () { if (sel.form) sel.form.submit(); });
   });
+
+  // Knopf „Nach oben“ (29.11.2026): erscheint nach gut einer Bildschirmhöhe, springt an den Seitenanfang
+  var hoch = document.getElementById('nach-oben');
+  if (hoch) {
+    var pruefen = function () { hoch.classList.toggle('sichtbar', window.scrollY > window.innerHeight * 1.2); };
+    window.addEventListener('scroll', pruefen, { passive: true });
+    pruefen();
+    hoch.addEventListener('click', function (e) {
+      e.preventDefault();
+      var sanft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: sanft ? 'smooth' : 'auto' });
+      var ziel = document.getElementById('inhalt');
+      if (ziel) { ziel.setAttribute('tabindex', '-1'); ziel.focus({ preventScroll: true }); }
+    });
+  }
 })();

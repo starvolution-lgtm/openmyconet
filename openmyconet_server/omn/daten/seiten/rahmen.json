@@ -280,6 +280,13 @@
    "nl": "privacyverklaring",
    "fr": "politique de confidentialité",
    "es": "política de privacidad"
+  },
+  "nach_oben": {
+   "de": "Nach oben",
+   "en": "Back to top",
+   "nl": "Naar boven",
+   "fr": "Haut de page",
+   "es": "Volver arriba"
   }
  }
 }

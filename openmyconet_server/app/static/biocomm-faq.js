@@ -982,7 +982,17 @@ function injectFaqSchema(lang) {
 injectFaqSchema(getFaqLang());
 
 // ── Events ───────────────────────────────────────────────────────────────
+// Schliessen an einer Stelle: Fenster zu, Seite wieder scrollbar, runder Knopf wieder „?“ (29.11.2026)
+function faqZu() {
+  overlay.classList.remove('open');
+  document.body.classList.remove('u-no-scroll');
+  fab.classList.remove('offen');
+  fab.setAttribute('aria-expanded', 'false');
+}
+
 fab.addEventListener('click', function() {
+  // Ist das FAQ schon offen, schliesst derselbe Knopf es wieder (Robby 29.11.2026, v. a. fuers Handy)
+  if (overlay.classList.contains('open')) { faqZu(); return; }
   // Chat-Widget schliessen, falls offen -- beide teilen sich Bildschirmbereich
   // und z-index; nie beide gleichzeitig offen.
   var chatWidget = document.getElementById('omn-widget');
@@ -993,6 +1003,8 @@ fab.addEventListener('click', function() {
   renderFaqPanel(getFaqLang());
   overlay.classList.add('open');
   document.body.classList.add('u-no-scroll');
+  fab.classList.add('offen');
+  fab.setAttribute('aria-expanded', 'true');
   setTimeout(function() {
     var s = document.getElementById('omn-faq-search');
     if (s) s.focus();
@@ -1000,14 +1012,12 @@ fab.addEventListener('click', function() {
 });
 
 closeBtnEl.addEventListener('click', function() {
-  overlay.classList.remove('open');
-  document.body.classList.remove('u-no-scroll');
+  faqZu();
 });
 
 overlay.addEventListener('click', function(e) {
   if (e.target === overlay) {
-    overlay.classList.remove('open');
-    document.body.classList.remove('u-no-scroll');
+    faqZu();
   }
 });
 
@@ -1017,8 +1027,7 @@ overlay.addEventListener('click', function(e) {
 overlay.addEventListener('click', function(e) {
   if (!e.target.closest('.faq-to-chat')) return;
   e.preventDefault();
-  overlay.classList.remove('open');
-  document.body.classList.remove('u-no-scroll');
+  faqZu();
   var chatFab = document.getElementById('omn-fab');
   if (chatFab) chatFab.click();
 });
@@ -1069,8 +1078,7 @@ overlay.addEventListener('input', function(e) {
 // ESC to close
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape' && overlay.classList.contains('open')) {
-    overlay.classList.remove('open');
-    document.body.classList.remove('u-no-scroll');
+    faqZu();
   }
 });
 

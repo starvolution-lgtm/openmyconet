@@ -17,7 +17,7 @@
 {%- endmacro -%}
 {%- set ff = forschungsfragen(lang) -%}
 {%- set F = ff.nach_kennung -%}
-{% block title %}Was wir herausfinden möchten – OpenMycoNet{% endblock %}
+{% block title %}{{ T('titel')|striptags }} – OpenMycoNet{% endblock %}
 {% block meta_description %}{{ T('lead1')|striptags }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
