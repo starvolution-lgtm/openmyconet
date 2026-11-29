@@ -7,39 +7,49 @@
 <link href="/fonts.css" rel="stylesheet">
 {# Seit 25.10.2026 heller Rahmen im Stil von Admin/MCC (Papierton, Waldgruen).
    Das Datenlabor behaelt seinen dunklen Rahmen: es ueberschreibt basis_css und kopf. #}
-{% block basis_css %}<link rel="stylesheet" href="{{ asset('dashboard-base.css') }}">{% endblock %}
+{% block basis_css %}<link rel="stylesheet" href="{{ asset('dashboard-base.css') }}">
+<link rel="stylesheet" href="{{ asset('mitglieder.css') }}">{% endblock %}
 {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
     {% block kopf %}
+    {#- Gestaltungsentwurf 1 (29.11.2026): Kopf wie auf der Website (waldgrün, Logo führt zur Website),
+        darunter die Bereichsleiste als Reiter. Bereichsnamen wie bisher. -#}
     {% set ep = request.endpoint or '' %}
-    <header class="db-kopf">
-        <a class="db-marke" href="{{ url_for('dashboard.home') }}">
-            <span class="db-eyebrow">OpenMycoNet</span>
-            <span class="db-titel">{{ T.nav_dashboard if T is defined else 'OpenMycoNet Dashboard' }}</span>
-        </a>
+    {% set MR = mitglieder_rahmen(nutzer if nutzer is defined else None) %}
+    {% set M = MR.M %}{% set mlang = MR.lang %}
+    <header class="mg-kopf">
+        <div class="mg-kopf-innen">
+            <a class="mg-logo" href="/"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="150" height="47" alt="OpenMycoNet"></a>
+            <span class="mg-bereich">{{ M('bereich') }}</span>
+            <div class="mg-werkzeuge">
+                {% if nutzer %}<span class="mg-nutzer"><span class="mg-leise">{{ M('angemeldet_als') }}</span> {{ nutzer.name }}</span>
+                <a class="mg-knopf" href="{{ url_for('dashboard.logout') }}">{{ M('abmelden') }}</a>{% endif %}
+                <a class="mg-knopf mg-knopf-website" href="/{% if mlang != 'de' %}?lang={{ mlang }}{% endif %}">{{ M('zur_website') }} →</a>
+            </div>
+        </div>
         {% if nutzer %}
-        <nav class="db-nav">
-            <a href="{{ url_for('datenlabor.seite') }}">{{ T.nav_labor if T is defined else 'BioComm-Datenlabor' }}</a>
+        <nav class="mg-reiter" aria-label="{{ M('bereiche_aria') }}">
+            <a href="{{ url_for('dashboard.home') }}"{% if ep in ('dashboard.basis', 'dashboard.bewerber') %} aria-current="page"{% endif %}>{{ M('uebersicht') }}</a>
+            <a href="{{ url_for('datenlabor.seite') }}"{% if ep.startswith('datenlabor.') %} aria-current="page"{% endif %}>{{ M('datenlabor') }}</a>
+            {% if themen_zugang(nutzer) %}
+            <a href="{{ url_for('themen.uebersicht') }}"{% if ep.startswith('themen.') %} aria-current="page"{% endif %}>{{ t('themen_titel', mlang) }}</a>
+            {% endif %}
             {% if nutzer.knoten %}
-            <a href="{{ url_for('dashboard.knotenbetreiber') }}"{% if ep == 'dashboard.knotenbetreiber' %} aria-current="page"{% endif %}>{{ t('nav_messknoten', lang if lang is defined else None) }}</a>
+            <a href="{{ url_for('dashboard.knotenbetreiber') }}"{% if ep == 'dashboard.knotenbetreiber' %} aria-current="page"{% endif %}>{{ t('nav_messknoten', mlang) }}</a>
             {% endif %}
             {% if kooperation_zugang(nutzer) %}
-            <a href="{{ url_for('dashboard.hyphist') }}"{% if ep == 'dashboard.hyphist' %} aria-current="page"{% endif %}>{{ t('nav_kooperation', lang if lang is defined else None) }}</a>
+            <a href="{{ url_for('dashboard.hyphist') }}"{% if ep == 'dashboard.hyphist' %} aria-current="page"{% endif %}>{{ t('nav_kooperation', mlang) }}</a>
             {% endif %}
             {% if nutzer.austausche|selectattr('status', 'equalto', 'aktiv')|list %}
-            <a href="{{ url_for('austausch.bereich') }}"{% if ep == 'austausch.bereich' %} aria-current="page"{% endif %}>{{ t('austausch_bereich_titel', lang if lang is defined else None) }}</a>
+            <a href="{{ url_for('austausch.bereich') }}"{% if ep == 'austausch.bereich' %} aria-current="page"{% endif %}>{{ t('austausch_bereich_titel', mlang) }}</a>
             {% endif %}
-            {% if themen_zugang(nutzer) %}
-            <a href="{{ url_for('themen.uebersicht') }}"{% if ep.startswith('themen.') %} aria-current="page"{% endif %}>{{ t('themen_titel', lang if lang is defined else None) }}</a>
-            {% endif %}
-            <span class="db-nutzer">{{ nutzer.name }}</span>
-            <a class="db-leise" href="{{ url_for('dashboard.logout') }}">{{ T.nav_logout if T is defined else 'Logout' }}</a>
         </nav>
         {% endif %}
     </header>
     {% endblock %}
 
+    <main class="mg-inhalt" id="inhalt">
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, msg in messages %}
             <p class="{{ 'err' if category == 'error' else 'msg' }}">{{ msg }}</p>
@@ -47,6 +57,19 @@
     {% endwith %}
 
     {% block content %}{% endblock %}
+    </main>
+    {% block fuss %}
+    {% set R = mitglieder_rahmen(nutzer if nutzer is defined else None).R %}
+    <footer class="mg-fuss">
+        <p class="mg-leitmotiv">{{ R('leitmotiv') }}</p>
+        <ul>
+            <li><a href="/">OpenMycoNet</a></li>
+            <li><a href="/kontakt">{{ R('kontakt') }}</a></li>
+            <li><a href="/impressum.html">{{ R('impressum') }}</a></li>
+            <li><a href="/datenschutz.html">{{ R('datenschutz') }}</a></li>
+        </ul>
+    </footer>
+    {% endblock %}
 <script nonce="{{ csp_nonce }}">
 /* CSRF: haengt das Session-Token (siehe csrf.py) an jedes POST-Formular an. */
 (function () {

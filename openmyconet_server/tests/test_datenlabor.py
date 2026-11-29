@@ -363,8 +363,9 @@ def test_seite_in_der_sprache_des_nutzers(app):
     _einloggen(c2, nid)
     c2.set_cookie('omn_lang', 'nl', domain=app.config.get('SERVER_NAME') or 'localhost')
     assert '<html lang="nl">' in c2.get('/dashboard/datenlabor').get_data(as_text=True)
-    # die uebrigen Dashboard-Seiten bleiben deutsch
-    assert '<html lang="de">' in c.get('/dashboard/basis').get_data(as_text=True)
+    # seit Gestaltungsentwurf 1 (29.11.2026) folgt auch die Übersicht der gewählten Sprache
+    uebersicht = c.get('/dashboard/basis').get_data(as_text=True)
+    assert '<html lang="fr">' in uebersicht and 'Espace membres' in uebersicht and 'Se déconnecter' in uebersicht
 
 
 def test_seite_ohne_angabe_deutsch(app):

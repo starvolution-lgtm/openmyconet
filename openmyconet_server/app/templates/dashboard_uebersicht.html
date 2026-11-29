@@ -1,0 +1,49 @@
+{#- Übersicht des Mitgliederbereichs (/dashboard/basis und /dashboard/bewerber), Gestaltungsentwurf 1 vom 29.11.2026.
+    Ersetzt die beiden alten, nur deutschen Seiten („Basis-Nutzer“, Status inkl. „Warteliste“). Texte:
+    omn/daten/seiten/mitglieder.json (5 Sprachen). Bewerbungsstatus nur, wenn es eine Bewerbung gibt. -#}
+{% extends "dashboard_base.html" %}
+{% set MR = mitglieder_rahmen(nutzer) %}{% set M = MR.M %}{% set mlang = MR.lang %}
+{% block html_lang %}{{ mlang }}{% endblock %}
+{% block title %}{{ M('bereich') }} – OpenMycoNet{% endblock %}
+{% block content %}
+    <p class="eyebrow">{{ M('bereich') }}</p>
+    <h1>{{ M('willkommen')|replace('{name}', '') }}<em>{{ nutzer.name }}</em></h1>
+    <p class="mg-einleitung">{{ M('rolle_mycelist') }}</p>
+
+    <ul class="mg-kacheln">
+        {% if bewerbung %}
+        <li class="mg-kachel mg-kachel-status">
+            <p class="mg-marke">{{ M('k_bewerbung_eingereicht')|replace('{datum}', bewerbung.erstellt_am.strftime('%d.%m.%Y')) }}</p>
+            <h2>{{ M('k_bewerbung_titel') }}</h2>
+            <p>{{ M('status_' ~ bewerbung.status) if ('status_' ~ bewerbung.status) in M.texte else bewerbung.status }}</p>
+        </li>
+        {% endif %}
+        <li class="mg-kachel">
+            <h2>{{ M('k_labor_titel') }}</h2>
+            <p>{{ M('k_labor_text') }}</p>
+            <p class="mg-weiter"><a href="{{ url_for('datenlabor.seite') }}">{{ M('k_labor_link') }} →</a></p>
+        </li>
+        {% if themen_zugang(nutzer) %}
+        <li class="mg-kachel">
+            <h2>{{ M('k_themen_titel') }}</h2>
+            <p>{{ M('k_themen_text') }}</p>
+            <p class="mg-weiter"><a href="{{ url_for('themen.uebersicht') }}">{{ M('k_themen_link') }} →</a></p>
+        </li>
+        {% endif %}
+        {% if not bewerbung %}
+        <li class="mg-kachel">
+            <h2>{{ M('k_station_titel') }}</h2>
+            <p>{{ M('k_station_text') }}</p>
+            <p class="mg-weiter"><a href="/mitmachen{% if mlang != 'de' %}?lang={{ mlang }}{% endif %}#messstation">{{ M('k_station_link') }} →</a></p>
+        </li>
+        {% endif %}
+        <li class="mg-kachel">
+            <h2>{{ M('k_konto_titel') }}</h2>
+            <dl class="mg-konto">
+                <dt>{{ M('k_konto_email') }}</dt><dd>{{ nutzer.email }}</dd>
+                <dt>{{ M('k_konto_seit') }}</dt><dd>{{ nutzer.registriert_am.strftime('%d.%m.%Y') }}</dd>
+            </dl>
+            <p class="mg-klein">{{ M('k_konto_hinweis') }}</p>
+        </li>
+    </ul>
+{% endblock %}

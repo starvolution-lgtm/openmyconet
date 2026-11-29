@@ -59,7 +59,13 @@ def _bereiche_helfer():
     (Messknoten, Kooperation, Fachlicher Austausch, Themenraeume), Robby 26.10.2026."""
     def kooperation_zugang(nutzer):
         return bool(nutzer and nutzer.ist_hyphist and kollaboration.kooperationen_von(nutzer))
-    return {'kooperation_zugang': kooperation_zugang}
+    def mitglieder_rahmen(nutzer=None):
+        """Sprache + Texte für Kopf/Fuß des Mitgliederbereichs (Gestaltungsentwurf 1, 29.11.2026)."""
+        from omn.datenlabor import seiten_sprache
+        from omn.seitentexte import Seitentexte
+        lang = seiten_sprache(nutzer)
+        return {'lang': lang, 'M': Seitentexte('mitglieder', lang), 'R': Seitentexte('rahmen', lang)}
+    return {'kooperation_zugang': kooperation_zugang, 'mitglieder_rahmen': mitglieder_rahmen}
 
 
 @dashboard_bp.route('/dashboard/vorwort', methods=['POST'])
@@ -225,7 +231,7 @@ def basis():
     nutzer = _aktueller_nutzer()
     if not nutzer:
         return redirect(url_for('dashboard.login'))
-    return render_template('dashboard_basis.html', nutzer=nutzer)
+    return render_template('dashboard_uebersicht.html', nutzer=nutzer, bewerbung=None)
 
 
 @dashboard_bp.route('/dashboard/bewerber')
@@ -235,7 +241,7 @@ def bewerber():
     if not nutzer:
         return redirect(url_for('dashboard.login'))
     bewerbung = Bewerbung.query.filter_by(nutzer_id=nutzer.id).order_by(Bewerbung.erstellt_am.desc()).first()
-    return render_template('dashboard_bewerber.html', nutzer=nutzer, bewerbung=bewerbung)
+    return render_template('dashboard_uebersicht.html', nutzer=nutzer, bewerbung=bewerbung)
 
 
 @dashboard_bp.route('/dashboard/knotenbetreiber', methods=['GET', 'POST'])
