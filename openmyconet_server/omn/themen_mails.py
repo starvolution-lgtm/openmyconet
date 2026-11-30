@@ -113,8 +113,22 @@ def folgen_beenden(token):
     if fertig:
         abo.aktiv = False
         db.session.commit()
-    seite = render_template('themen_folgen_beenden.html', lang=lang, fertig=fertig, titel=titel, token=token,
-                            tx=lambda k: t(k, lang).replace('{titel}', titel))
+    # Seit 30.11.2026 als Systemmitteilung im Stil der Website (site/mitteilung.html)
+    from flask import g
+
+    from omn.seitentexte import Seitentexte
+    g.lang = lang
+    tx = lambda k: t(k, lang).replace('{titel}', titel)
+    M = Seitentexte('mitteilungen', lang)
+    website = ('/' + ('' if lang == 'de' else f'?lang={lang}'), M('zur_website'))
+    if fertig:
+        seite = render_template('site/mitteilung.html', marke=M('folgen_marke'), titel=tx('themen_mail_abbestellen'),
+                                absaetze=[tx('themen_folgen_beendet')], art='ok', links=[website])
+    else:
+        seite = render_template('site/mitteilung.html', marke=M('folgen_marke'), titel=tx('themen_mail_abbestellen'),
+                                absaetze=[tx('themen_folgen_beenden_frage')], links=[website],
+                                formular={'aktion': url_for('themen_folgen_beenden', token=token),
+                                          'knopf': tx('themen_nicht_folgen')})
     return seite, 200, {'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store'}
 
 

@@ -231,7 +231,7 @@ def test_confirm_escaped_den_namen(client, app):
     with app.app_context():
         token = Nutzer.query.filter_by(email='xss@example.com').first().token
     html = client.get(f'/confirm/{token}').get_data(as_text=True)
-    assert '<meta' not in html
+    assert '<meta http-equiv' not in html
     assert '&lt;meta' in html
 
 

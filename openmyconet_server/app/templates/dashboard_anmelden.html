@@ -1,0 +1,16 @@
+{#- Anmeldelink aus der Mail (30.11.2026): GET zeigt nur diesen Knopf, erst POST loest den Einmal-Link ein
+    (Link-Scanner oeffnen Links vorab). CSRF-Feld haengt dashboard_base.html an. -#}
+{% extends "dashboard_base.html" %}
+{% set MR = mitglieder_rahmen(None) %}{% set M = MR.M %}{% set mlang = MR.lang %}
+{%- set MT = seitentexte('mitteilungen') %}
+{% block html_lang %}{{ mlang }}{% endblock %}
+{% block title %}{{ MT('anmelden_titel') }} – OpenMycoNet{% endblock %}
+{% block content %}
+    <p class="eyebrow">{{ M('bereich') }}</p>
+    <h1>{{ MT('anmelden_titel') }}</h1>
+    <form method="post" action="{{ url_for('dashboard.auth', token=token) }}" class="card">
+        <p>{{ MT('anmelden_text') }}</p>
+        {% if weiter %}<input type="hidden" name="weiter" value="{{ weiter }}">{% endif %}
+        <button type="submit">{{ MT('anmelden_knopf') }}</button>
+    </form>
+{% endblock %}

@@ -180,7 +180,7 @@ def _link_anfordern(email, weiter=None, lang='de'):
         logger.error("Login-Link-Mail konnte nicht gesendet werden (%s): %s", email, e)
 
 
-@dashboard_bp.route('/dashboard/auth/<token>')
+@dashboard_bp.route('/dashboard/auth/<token>', methods=['GET', 'POST'])
 def auth(token):
     nutzer = Nutzer.query.filter_by(login_token=token).first()
     from omn.datenlabor import seiten_sprache
@@ -191,6 +191,12 @@ def auth(token):
         flash(t('login_link_abgelaufen', seiten_sprache(nutzer)), 'error')
         return redirect(url_for('dashboard.login'))
 
+    if request.method == 'GET':
+        # Seit 30.11.2026: GET loest nichts ein, erst der Klick auf „Jetzt anmelden“ (POST). Link-Scanner
+        # mancher Mailprogramme oeffnen Links vorab und verbrauchten sonst den Einmal-Link.
+        return render_template('dashboard_anmelden.html', token=token,
+                               weiter=_sicheres_ziel(request.args.get('weiter')) or '')
+
     # Einmalgebrauch: Token sofort verbrauchen, unabhaengig davon was danach passiert.
     nutzer.login_token = None
     nutzer.login_token_angefordert_am = None
@@ -198,7 +204,7 @@ def auth(token):
 
     session['nutzer_logged_in'] = True
     session['nutzer_id'] = nutzer.id
-    return redirect(_sicheres_ziel(request.args.get('weiter')) or url_for('dashboard.home'))
+    return redirect(_sicheres_ziel(request.values.get('weiter')) or url_for('dashboard.home'))
 
 
 @dashboard_bp.route('/dashboard/logout')

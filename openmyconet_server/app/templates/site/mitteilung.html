@@ -1,0 +1,39 @@
+{#- Systemmitteilung im Stil der Website (30.11.2026): Bestätigung der Registrierung, Abmelden, Einwilligung,
+    alte Registrierungsseite, Diskussion nicht mehr folgen. Ersetzt die alten Einzelseiten mit register.css.
+    Kontext: marke, titel, absaetze (Liste, schon fertig übersetzt), art ('ok'|'fehler'|''),
+    formular {aktion, knopf} (optional, POST), links [(href, text)], status (HTTP, nur für die Route). -#}
+{% extends 'site/kombi_base.html' %}
+{% block title %}{{ titel }} – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ titel }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/mitmachen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">
+{% endblock %}
+{% block body_class %} unterseite seite-klein{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf kl-kopf">
+    <p class="marke">{{ marke }}</p>
+    <h1 id="titel">{{ titel }}</h1>
+  </div>
+</div>
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="kl-rahmen">
+  <div class="mt-text{% if art %} mt-{{ art }}{% endif %}">
+    {% for absatz in absaetze %}<p>{{ absatz }}</p>{% endfor %}
+  </div>
+  {% if formular %}
+  <form method="post" action="{{ formular.aktion }}" class="mt-formular">
+    {% if formular.csrf %}<input type="hidden" name="_csrf" value="{{ csrf_token() }}">{% endif %}
+    <button type="submit" class="mm-knopf">{{ formular.knopf }}</button>
+  </form>
+  {% endif %}
+  {% if links %}
+  <p class="mt-links">{% for href, text in links %}<a href="{{ href }}"{% if loop.first and not formular %} class="mm-knopf"{% endif %}>{{ text }}{% if not (loop.first and not formular) %} →{% endif %}</a>{% endfor %}</p>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

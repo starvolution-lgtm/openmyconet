@@ -21,6 +21,15 @@ def _pfad(url):
     return teile.path + (f'?{teile.query}' if teile.query else '')
 
 
+def _einloesen(client, pfad, **kw):
+    """Seit 30.11.2026: GET zeigt nur den Knopf (Link-Scanner verbrauchen nichts), POST loest ein."""
+    seite = client.get(pfad, **kw)
+    assert seite.status_code == 200 and 'action="/dashboard/auth/' in seite.get_data(as_text=True)
+    with client.session_transaction() as s:
+        assert not s.get('nutzer_logged_in')
+    return client.post(pfad, **kw)
+
+
 def test_befehl_gibt_einmaligen_link_mit_ziel(app):
     with app.app_context():
         _nutzer('mcc@example.org')
@@ -29,7 +38,7 @@ def test_befehl_gibt_einmaligen_link_mit_ziel(app):
     link = next(z for z in r.output.splitlines() if z.startswith('http'))
     assert '/dashboard/auth/' in link and link.endswith('?weiter=/dashboard/datenlabor')
     c = app.test_client()
-    antwort = c.get(_pfad(link))
+    antwort = _einloesen(c, _pfad(link))
     assert antwort.status_code == 302 and antwort.headers['Location'].endswith('/dashboard/datenlabor')
     with c.session_transaction() as s:
         assert s.get('nutzer_logged_in') is True
@@ -53,7 +62,7 @@ def test_fremde_ziele_werden_ignoriert(app, ziel):
         n = _nutzer(f'ziel{abs(hash(ziel))}@example.org')
         from omn.dashboard import anmeldelink_erzeugen
         link = anmeldelink_erzeugen(n)
-    antwort = app.test_client().get(_pfad(link), query_string={'weiter': ziel})
+    antwort = _einloesen(app.test_client(), _pfad(link), query_string={'weiter': ziel})
     assert antwort.status_code == 302
     ort = antwort.headers['Location']
     assert urlsplit(ort).path == '/dashboard' and 'boese' not in ort
@@ -65,7 +74,7 @@ def test_mail_link_ohne_ziel_wie_bisher(app):
         from omn.dashboard import anmeldelink_erzeugen
         link = anmeldelink_erzeugen(n)
     assert '?' not in link
-    antwort = app.test_client().get(_pfad(link))
+    antwort = _einloesen(app.test_client(), _pfad(link))
     assert antwort.status_code == 302 and urlsplit(antwort.headers['Location']).path == '/dashboard'
 
 
@@ -83,7 +92,7 @@ def test_ziel_aus_mail_link_ueberlebt_den_login(app):
     with mail.record_messages() as ausgehend:
         client.post('/dashboard/login', data={'email': 't@example.org', 'weiter': '/themen/diskussion/7?lang=en'})
     link = re.search(r'https?://\S+/dashboard/auth/\S+', ausgehend[0].body).group(0)
-    antwort = app.test_client().get(_pfad(link))
+    antwort = _einloesen(app.test_client(), _pfad(link))
     assert antwort.headers['Location'].endswith('/themen/diskussion/7?lang=en')
 
 

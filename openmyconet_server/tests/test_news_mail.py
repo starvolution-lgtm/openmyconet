@@ -197,7 +197,7 @@ def test_newsletter_vorschau_mit_eigener_csp(client, app, superadmin):
     eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
     r = client.post('/admin/newsletter/vorschau/de', data={'inhalt': 'Hallo {name}\n\nAbsatz', 'betreff': 'B'})
     html = r.get_data(as_text=True)
-    assert r.status_code == 200 and 'Hallo anna<br>' in html and 'background:#012a1e' in html
+    assert r.status_code == 200 and 'Hallo anna<br>' in html and 'background:#ece4d1' in html
     csp = r.headers['Content-Security-Policy']
     assert "style-src 'unsafe-inline'" in csp and 'script-src' not in csp and "default-src 'none'" in csp
     assert client.post('/admin/newsletter/vorschau/xx', data={}).status_code == 404

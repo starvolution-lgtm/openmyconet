@@ -94,33 +94,25 @@ def register_nutzer_core(name, email, sprache, land, gruppe, ip=None, rollback_o
 
     base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
     confirm_url = f'{base_url}/confirm/{token}'
-    msg = Message(
-        subject='OpenMycoNet — Bitte bestätige deine Registrierung',
-        recipients=[email]
-    )
-    msg.body = f'''Hallo {name},
-
-vielen Dank für deine Registrierung bei OpenMycoNet!
-
-Bitte bestätige deine E-Mail-Adresse durch Klick auf folgenden Link:
-
-{confirm_url}
-
-Dieser Link ist einmalig und nur für dich bestimmt.
-
-Das OpenMycoNet-Team
-https://www.openmyconet.de
-'''
+    # Seit 30.11.2026 in der Sprache der Registrierung (vorher nur Deutsch), Texte in
+    # omn/daten/seiten/mitteilungen.json (mail_reg_*); der Link fuehrt mit ?lang= auf die Bestaetigungsseite.
+    from omn.seitentexte import Seitentexte
+    M = Seitentexte('mitteilungen', sprache)
+    if sprache != 'de':
+        confirm_url += f'?lang={sprache}'
+    hallo = M('mail_reg_hallo').replace('{name}', name)
+    msg = Message(subject=M('mail_reg_betreff'), recipients=[email])
+    msg.body = '\n\n'.join([hallo, M('mail_reg_text'), confirm_url, M('mail_reg_hinweis'),
+                            M('mail_team') + '\nhttps://www.openmyconet.de']) + '\n'
     msg.html = render_template(
         'transaktions_email.html',
-        titel='Bitte bestätige deine Registrierung',
-        zeilen=[
-            f'Hallo {name},',
-            'vielen Dank für deine Registrierung bei OpenMycoNet! Bitte bestätige deine E-Mail-Adresse:',
-        ],
-        cta_text='E-Mail bestätigen',
+        mail_lang=sprache,
+        fusszeile=M('mail_team'),
+        titel=M('mail_reg_titel'),
+        zeilen=[hallo, M('mail_reg_text')],
+        cta_text=M('mail_reg_knopf'),
         cta_url=confirm_url,
-        hinweis='Dieser Link ist einmalig und nur für dich bestimmt.',
+        hinweis=M('mail_reg_hinweis'),
     )
     try:
         mail.send(msg)

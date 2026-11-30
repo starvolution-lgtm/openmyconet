@@ -12,13 +12,13 @@ import secrets
 from datetime import timedelta
 
 import bleach
-from flask import Response, current_app, g, render_template, request, url_for
-from markupsafe import escape
+from flask import Response, current_app, g, redirect, render_template, request, url_for
 
 from omn import zeit
 from omn.extensions import db
 from omn.models import ContentBlock, Knoten, Messung, News, Nutzer, Spende
 from omn.registrierung import FEHLER_BEREITS_REGISTRIERT, register_nutzer_core
+from omn.seitentexte import Seitentexte
 from omn.spam_schutz import ip_erlaubt
 
 NEWS_PRO_SEITE = 12
@@ -205,65 +205,102 @@ def _zu_gross(_e):
 # --- Oeffentliche Routen -------------------------------------------------
 # '/' + die Hauptseiten-Routen liegen in site_live.py.
 
+def _mitteilung_sprache(nutzer=None):
+    """?lang= hat Vorrang, sonst die Sprache des Kontos (Link kommt aus dessen Mail), sonst Website-Sprache."""
+    from omn.i18n import LANGS
+    wahl = request.args.get('lang')
+    if wahl in LANGS:
+        return wahl
+    if nutzer is not None and nutzer.sprache in LANGS:
+        return nutzer.sprache
+    return getattr(g, 'lang', 'de')
+
+
+def _mitteilung(lang, status=200, **kontext):
+    """Systemmitteilung im Stil der Website (site/mitteilung.html, 30.11.2026)."""
+    g.lang = lang
+    return render_template('site/mitteilung.html', **kontext), status, {'X-Robots-Tag': 'noindex, nofollow'}
+
+
+def _ersetzen(text, nutzer):
+    return text.replace('{name}', nutzer.name or '').replace('{email}', nutzer.email or '')
+
+
+def _zur_website(lang, T):
+    return ('/' + ('' if lang == 'de' else f'?lang={lang}'), T('zur_website'))
+
+
 def neuen_nutzer_registrieren():
     # GET: Anmeldung steht seit der Website-Neuordnung (Etappe 4, 28.11.2026) auf /mitmachen#mycelist.
-    # POST bleibt bis zur Entscheidung (Weiterleitungstabelle, Frage 3) unveraendert.
+    # POST bleibt fuer alte Formulare; Antwort seit 30.11.2026 als Systemmitteilung im Stil der Website.
     if request.method == 'GET':
-        from flask import redirect, url_for
         return redirect(url_for('site_live.mitmachen', **request.args) + '#mycelist', code=301)
-    nachricht = None
-    fehler = None
-    if request.method == 'POST':
-        # Sicherheitspruefung 30.11.2026: hier fehlten Honigtopf und IP-Grenze -> beliebig viele
-        # Bestaetigungsmails an fremde Adressen moeglich. Jetzt wie /api/register (gemeinsames Limit).
-        if request.form.get('website'):
-            return render_template('register.html', nachricht=None, fehler=None)
-        if not ip_erlaubt(request.remote_addr, 'register'):
-            return render_template('register.html', nachricht=None,
-                                   fehler='Zu viele Anfragen — bitte später erneut versuchen.'), 429
-        name = request.form.get('name', '').strip()
-        email = request.form.get('email', '').strip().lower()
-        sprache = request.form.get('sprache', 'de')
-        land = request.form.get('land', '').strip()
-        gruppe = request.form.get('gruppe', 'allgemein')
-
-        nutzer, fehler = register_nutzer_core(name, email, sprache, land, gruppe, ip=request.remote_addr)
-        if fehler == FEHLER_BEREITS_REGISTRIERT:
-            # Keine Auskunft, ob die Adresse schon existiert (siehe api_register).
-            fehler = None
-            nachricht = 'Danke! Falls diese Adresse neu ist, haben wir eine Bestätigungsmail geschickt.'
-        elif nutzer:
-            nachricht = f'Danke {name}! Wir haben dir eine Bestätigungsmail geschickt.'
-
-    return render_template('register.html', nachricht=nachricht, fehler=fehler)
+    lang = _mitteilung_sprache()
+    T = Seitentexte('mitteilungen', lang)
+    kontext = dict(marke=T('marke_konto'), titel=T('register_titel'), links=[_zur_website(lang, T)])
+    # Sicherheitspruefung 30.11.2026: hier fehlten Honigtopf und IP-Grenze -> beliebig viele
+    # Bestaetigungsmails an fremde Adressen moeglich. Jetzt wie /api/register (gemeinsames Limit).
+    if request.form.get('website'):
+        return _mitteilung(lang, absaetze=[T('register_danke')], art='ok', **kontext)
+    if not ip_erlaubt(request.remote_addr, 'register'):
+        return _mitteilung(lang, 429, absaetze=[T('register_fehler')], art='fehler', **kontext)
+    name = request.form.get('name', '').strip()
+    email = request.form.get('email', '').strip().lower()
+    sprache = request.form.get('sprache', lang)
+    land = request.form.get('land', '').strip()
+    gruppe = request.form.get('gruppe', 'allgemein')
+    nutzer, fehler = register_nutzer_core(name, email, sprache, land, gruppe, ip=request.remote_addr)
+    if nutzer or fehler == FEHLER_BEREITS_REGISTRIERT:
+        # Keine Auskunft, ob die Adresse schon existiert (siehe api_register).
+        return _mitteilung(lang, absaetze=[T('register_danke')], art='ok', **kontext)
+    return _mitteilung(lang, 400, absaetze=[T('register_fehler')], art='fehler', **kontext)
 
 
 def confirm(token):
+    """Bestaetigungslink aus der Registrierungsmail. Seit 30.11.2026 eine Seite im Stil der Website
+    (vorher nackter deutscher Text), Sprache des Kontos, mit Weg in den Mitgliederbereich."""
     nutzer = Nutzer.query.filter_by(token=token).first()
+    lang = _mitteilung_sprache(nutzer)
+    T = Seitentexte('mitteilungen', lang)
+    mit_lang = '' if lang == 'de' else f'?lang={lang}'
     if not nutzer:
-        return 'Ungültiger oder abgelaufener Link.', 404
+        return _mitteilung(lang, 404, marke=T('marke_konto'), titel=T('ungueltig_titel'),
+                           absaetze=[T('ungueltig_bestaetigung')], art='fehler',
+                           links=[('/mitmachen' + mit_lang + '#mycelist', T('zur_registrierung')),
+                                  _zur_website(lang, T)])
+    links = [('/dashboard/login' + mit_lang, T('zum_mitgliederbereich')), _zur_website(lang, T)]
     if nutzer.bestaetigt:
-        return 'Diese E-Mail-Adresse wurde bereits bestätigt.'
+        return _mitteilung(lang, marke=T('marke_konto'), titel=T('schon_titel'), absaetze=[T('schon_text')],
+                           art='ok', links=links)
     nutzer.bestaetigt = True
     db.session.commit()
-    # Der Name stammt aus dem oeffentlichen Formular -> escapen (sonst HTML-Injection
-    # in eine Seite auf api.openmyconet.de).
-    return f'Hallo {escape(nutzer.name)}, deine Registrierung ist jetzt bestätigt. Willkommen bei OpenMycoNet!'
+    return _mitteilung(lang, marke=T('marke_konto'), titel=_ersetzen(T('bestaetigt_titel'), nutzer),
+                       absaetze=[T('bestaetigt_text'), T('bestaetigt_anmelden')], art='ok', links=links)
 
 
 def abmelden(token):
     """Tokengesicherter E-Mail-Abmelde-Link aus jeder Rundmail. GET zeigt eine
     Bestaetigungsseite (kein Auto-Opt-out durch Mail-Client-/Scanner-Prefetch,
     die machen GET); erst POST setzt `keine_mails`. Kein CSRF-Schutz (wie die
-    anderen public-Routen) -- der geheime Token in der URL ist die Autorisierung."""
+    anderen public-Routen) -- der geheime Token in der URL ist die Autorisierung.
+    Seit 30.11.2026 im Stil der Website, Sprache des Kontos."""
     nutzer = Nutzer.query.filter_by(token=token).first()
+    lang = _mitteilung_sprache(nutzer)
+    T = Seitentexte('mitteilungen', lang)
+    website = _zur_website(lang, T)
     if not nutzer:
-        return render_template('abmelden.html', status='ungueltig'), 404
+        return _mitteilung(lang, 404, marke=T('marke_mails'), titel=T('ungueltig_titel'),
+                           absaetze=[T('abmelden_ungueltig')], art='fehler', links=[website])
     if request.method == 'POST':
         nutzer.keine_mails = True
         db.session.commit()
-        return render_template('abmelden.html', status='fertig', nutzer=nutzer)
-    return render_template('abmelden.html', status='fragen', nutzer=nutzer, token=token)
+        return _mitteilung(lang, marke=T('marke_mails'), titel=T('abmelden_fertig_titel'), art='ok',
+                           absaetze=[_ersetzen(T('abmelden_fertig_text'), nutzer), T('abmelden_fertig_text2')],
+                           links=[website])
+    return _mitteilung(lang, marke=T('marke_mails'), titel=T('abmelden_titel'),
+                       absaetze=[_ersetzen(T('abmelden_frage'), nutzer)],
+                       formular={'aktion': url_for('abmelden', token=token), 'knopf': T('abmelden_knopf')},
+                       links=[(website[0], T('abmelden_nein'))])
 
 
 def newsletter_einwilligen(token):
@@ -271,17 +308,27 @@ def newsletter_einwilligen(token):
     mit Haekchen bzw. der einmaligen Nachfrage an Bestandsnutzer). Wie
     `abmelden`: GET fragt nur (Prefetch-sicher), erst POST willigt ein und
     speichert den Zeitpunkt als Nachweis. Der Klick beweist zugleich, dass die
-    Adresse der Person gehoert -> auch `bestaetigt`."""
+    Adresse der Person gehoert -> auch `bestaetigt`. Seit 30.11.2026 im Stil der Website."""
     nutzer = Nutzer.query.filter_by(token=token).first()
+    lang = _mitteilung_sprache(nutzer)
+    T = Seitentexte('mitteilungen', lang)
+    website = _zur_website(lang, T)
     if not nutzer:
-        return render_template('newsletter_einwilligen.html', status='ungueltig'), 404
+        return _mitteilung(lang, 404, marke=T('marke_mails'), titel=T('ungueltig_titel'),
+                           absaetze=[T('einwilligen_ungueltig')], art='fehler', links=[website])
     if request.method == 'POST':
         nutzer.keine_mails = False
         nutzer.bestaetigt = True
         nutzer.newsletter_einwilligung_am = zeit.utcnow()
         db.session.commit()
-        return render_template('newsletter_einwilligen.html', status='fertig', nutzer=nutzer)
-    return render_template('newsletter_einwilligen.html', status='fragen', nutzer=nutzer, token=token)
+        return _mitteilung(lang, marke=T('marke_mails'), titel=_ersetzen(T('einwilligen_fertig_titel'), nutzer),
+                           art='ok', links=[website],
+                           absaetze=[_ersetzen(T('einwilligen_fertig_text'), nutzer), T('einwilligen_fertig_text2')])
+    return _mitteilung(lang, marke=T('marke_mails'), titel=T('einwilligen_titel'),
+                       absaetze=[_ersetzen(T('einwilligen_frage'), nutzer)],
+                       formular={'aktion': url_for('newsletter_einwilligen', token=token),
+                                 'knopf': T('einwilligen_knopf')},
+                       links=[(website[0], T('einwilligen_nein'))])
 
 
 def news_exzerpt(inhalt, laenge=200):
