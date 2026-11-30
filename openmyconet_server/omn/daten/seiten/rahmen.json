@@ -294,6 +294,34 @@
    "nl": "Pers",
    "fr": "Presse",
    "es": "Prensa"
+  },
+  "sprachhinweis_text": {
+   "de": "Diese Seite gibt es auch auf Deutsch.",
+   "en": "This page is also available in English.",
+   "nl": "Deze pagina is ook beschikbaar in het Nederlands.",
+   "fr": "Cette page existe aussi en français.",
+   "es": "Esta página también está disponible en español."
+  },
+  "sprachhinweis_knopf": {
+   "de": "Auf Deutsch lesen",
+   "en": "Read in English",
+   "nl": "Lezen in het Nederlands",
+   "fr": "Lire en français",
+   "es": "Leer en español"
+  },
+  "sprachhinweis_nein": {
+   "de": "Nein danke",
+   "en": "No, thanks",
+   "nl": "Nee, bedankt",
+   "fr": "Non merci",
+   "es": "No, gracias"
+  },
+  "sprachhinweis_aria": {
+   "de": "Sprachhinweis",
+   "en": "Language notice",
+   "nl": "Taalmelding",
+   "fr": "Avis de langue",
+   "es": "Aviso de idioma"
   }
  }
 }

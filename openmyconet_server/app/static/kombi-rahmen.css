@@ -112,3 +112,12 @@ body.unterseite .kl-gesamt{padding:14px 22px}
 
 .gefoerdert-alle a{color:#93ab98;text-decoration:none}
 .gefoerdert-alle a:hover{color:#fff}
+
+/* Sprachhinweis beim ersten Besuch (30.11.2026), kombi-rahmen.js */
+.sprachhinweis{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.2rem;padding:.55rem var(--rand);
+  background:#1d4a37;color:#e8f0e7;font:400 .95rem/1.4 'Lora',Georgia,serif;border-bottom:1px solid #d9a63c}
+.sprachhinweis[hidden]{display:none}
+.sprachhinweis p{margin:0}
+.sprachhinweis a{color:#f0c870;font-weight:600;text-underline-offset:3px}
+.sprachhinweis button{background:none;border:1px solid #93ab98;color:#d5e6d6;font:500 .74rem/1 'JetBrains Mono',monospace;padding:.4rem .7rem;cursor:pointer}
+.sprachhinweis button:hover{border-color:#fff;color:#fff}

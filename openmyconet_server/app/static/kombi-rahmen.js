@@ -28,6 +28,40 @@
     return;
   }
 
+  // Sprachhinweis beim ersten Besuch (30.11.2026): nur wenn noch keine Sprache gewählt wurde (kein ?lang=, kein
+  // Cookie/localStorage) und die erste Browsersprache eine andere unserer Sprachen ist. „Nein danke“ merkt die
+  // aktuelle Seitensprache, der Hinweis kommt dann nicht wieder.
+  (function () {
+    var box = document.getElementById('sprachhinweis');
+    if (!box) return;
+    var gewaehlt = /(?:^|;\s*)omn_lang=/.test(document.cookie) || new URLSearchParams(location.search).has('lang');
+    try { gewaehlt = gewaehlt || !!localStorage.getItem('omn_lang'); } catch (e) { /* privat-Modus */ }
+    var seite = box.getAttribute('data-seite');
+    var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    var texte = JSON.parse(box.getAttribute('data-texte') || '{}');
+    if (gewaehlt || !texte[browser] || browser === seite) return;
+    var t = texte[browser];
+    var ziel = new URL(location.href);
+    ziel.searchParams.set('lang', browser);
+    var p = document.createElement('p');
+    p.lang = browser;
+    p.appendChild(document.createTextNode(t.text + ' '));
+    var a = document.createElement('a');
+    a.href = ziel.pathname + ziel.search + ziel.hash;
+    a.hreflang = browser;
+    a.textContent = t.knopf + ' →';
+    a.addEventListener('click', function () { merkeSprache(browser); });
+    p.appendChild(a);
+    var nein = document.createElement('button');
+    nein.type = 'button';
+    nein.textContent = t.nein;
+    nein.addEventListener('click', function () { merkeSprache(seite); box.hidden = true; });
+    box.setAttribute('aria-label', t.aria);
+    box.appendChild(p);
+    box.appendChild(nein);
+    box.hidden = false;
+  })();
+
   var knopf = document.getElementById('menue-knopf');
   var menue = document.getElementById('hauptmenue');
   if (knopf && menue) {

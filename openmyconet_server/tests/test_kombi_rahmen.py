@@ -247,3 +247,18 @@ def test_handy_menue_scrollt_selbst():
     css = Path("app/static/kombi-rahmen.css").read_text(encoding="utf-8")
     teil = css[css.index("Menü scrollt selbst"):]
     assert "max-height:calc(100dvh" in teil and "overflow-y:auto" in teil
+
+
+def test_sprachhinweis_daten_fuer_alle_sprachen(client):
+    """30.11.2026: Hinweis beim ersten Besuch (kombi-rahmen.js), Texte aller Sprachen im data-Attribut, zunächst verborgen."""
+    import html as h
+    import json
+    seite = client.get('/').get_data(as_text=True)
+    m = re.search(r'<div class="sprachhinweis" id="sprachhinweis" role="region" hidden data-seite="de" data-texte="([^"]+)"', seite)
+    assert m
+    texte = json.loads(h.unescape(m.group(1)))
+    assert set(texte) == {'de', 'en', 'nl', 'fr', 'es'}
+    assert texte['en'] == {'text': 'This page is also available in English.', 'knopf': 'Read in English',
+                           'nein': 'No, thanks', 'aria': 'Language notice'}
+    js = Path('app/static/kombi-rahmen.js').read_text(encoding='utf-8')
+    assert "getElementById('sprachhinweis')" in js and 'merkeSprache(seite)' in js

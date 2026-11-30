@@ -53,6 +53,11 @@
 <body class="stil-kombi{% block body_class %}{% endblock %}">
 
 <a class="zum-inhalt" href="#inhalt">{{ R('zum_inhalt') }}</a>
+{#- Sprachhinweis beim ersten Besuch (30.11.2026, Robby): steht der Browser auf en/nl/fr/es und wurde noch keine
+    Sprache gewählt, zeigt kombi-rahmen.js oben einen Hinweis in dieser Sprache. Bewusst kein automatisches Umschalten
+    (Google-Zuordnung Hauptadresse = Deutsch, Lesesprache ≠ Browsersprache). Texte für alle Sprachen als JSON. -#}
+{%- set _sh = {} %}{% for l in ['de', 'en', 'nl', 'fr', 'es'] %}{% set _ = _sh.update({l: {'text': R.texte.sprachhinweis_text[l], 'knopf': R.texte.sprachhinweis_knopf[l], 'nein': R.texte.sprachhinweis_nein[l], 'aria': R.texte.sprachhinweis_aria[l]}}) %}{% endfor %}
+<div class="sprachhinweis" id="sprachhinweis" role="region" hidden data-seite="{{ lang }}" data-texte="{{ _sh|tojson|forceescape }}"></div>
 
 {%- macro sprachliste() -%}
         <ul>
