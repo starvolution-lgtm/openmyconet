@@ -298,7 +298,7 @@ DATENLABOR_GALERIE = [
     _ansicht(4, 1129, 880, 800, 624, 'bdl2_sz_f_h'),      # Technische Datenqualität (Woche mit Vermerk)
 ]
 # Projektsteckbrief als PDF (Text wird noch abgestimmt); Links erst, wenn beide Dateien da sind (Robby 28.11.2026).
-STECKBRIEF_PDF = ['OpenMycoNet_Projektsteckbrief_DE.pdf', 'OpenMycoNet_Projektsteckbrief_EN.pdf']
+STECKBRIEF_PDF = ['OpenMycoNet_Projektsteckbrief_DE.pdf', 'OpenMycoNet_Project_profile_EN.pdf']   # EN-Name seit 30.11.2026 (Robby)
 
 
 def _vorhandene_bilder(liste):

@@ -92,3 +92,11 @@ def test_kooperationsseite_fuenfsprachig(app, client):
     assert '<html lang="fr">' in html and 'Coopération' in html and 'Vos attentes : Austausch' not in html
     assert 'Vos attentes: Austausch' in html and 'href="https://labor.example"' in html
     assert 'Kooperationsbereich' not in html and 'Ansprechpartner' not in html
+
+
+def test_sprachwahl_im_kopf_des_mitgliederbereichs(client):
+    """30.11.2026: Sprachwahl im Kopf, auch auf der Login-Seite; die aktive Sprache ist markiert."""
+    html = client.get('/dashboard/login?lang=es').get_data(as_text=True)
+    assert 'class="mg-sprachen"' in html
+    assert 'href="?lang=es" hreflang="es" lang="es" title="Español" data-sprache aria-current="true">ES</a>' in html
+    assert html.count('data-sprache') == 5

@@ -8,12 +8,7 @@
 {% block head %}<link rel="stylesheet" href="{{ asset('datenlabor.css') }}">{% endblock %}
 {% block body_class %}dl-breit{% endblock %}
 {% block content %}
-<nav class="dl-sprachen" aria-label="{{ T.sprache }}">
-    {# Dieselben Flaggen wie auf der Website (omn/i18n.py FLAGGEN); ?lang= setzt das Cookie omn_lang #}
-    {% for l, name in SPRACHNAMEN.items() %}
-    <a href="?lang={{ l }}" hreflang="{{ l }}" lang="{{ l }}" title="{{ name }}" aria-label="{{ name }}" class="dl-flagge" data-sprache{% if l == lang %} aria-current="true"{% endif %}>{{ FLAGGEN[l]|replace('width="20" height="14"', 'width="24" height="17" aria-hidden="true"')|safe }}</a>
-    {% endfor %}
-</nav>
+{#- Sprachwahl seit 30.11.2026 im gemeinsamen Kopf des Mitgliederbereichs (dashboard_base.html) -#}
 <p class="dl-label">{{ T.bereich }}</p>
 <h1>{{ T.h1_html|safe }}</h1>
 

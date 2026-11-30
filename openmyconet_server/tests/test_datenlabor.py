@@ -354,8 +354,9 @@ def test_seite_in_der_sprache_des_nutzers(app):
     assert 'calculated values, real data processing' in html and 'Log out' in html
     assert 'data-locale="en-GB"' in html
     # Sprachwahl per Flaggen wie auf der Website; die aktive ist markiert
-    assert 'title="English" aria-label="English" class="dl-flagge" data-sprache aria-current="true"' in html
-    assert html.count('class="dl-flagge"') == 5
+    # Sprachwahl seit 30.11.2026 im gemeinsamen Kopf des Mitgliederbereichs; die aktive ist markiert
+    assert 'lang="en" title="English" data-sprache aria-current="true">EN</a>' in html
+    assert html.count('data-sprache') == 5 and 'dl-flagge' not in html
     # ?lang= und der Cookie der Website haben Vorrang vor der Registrierungssprache
     assert 'Laboratoire de données' in c.get('/dashboard/datenlabor?lang=fr').get_data(as_text=True)
     assert '<html lang="fr">' in c.get('/dashboard/datenlabor').get_data(as_text=True)   # Wahl bleibt (Cookie)

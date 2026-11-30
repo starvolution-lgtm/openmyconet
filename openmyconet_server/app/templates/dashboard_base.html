@@ -23,6 +23,13 @@
             <a class="mg-logo" href="/"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="150" height="47" alt="OpenMycoNet"></a>
             <span class="mg-bereich">{{ M('bereich') }}</span>
             <div class="mg-werkzeuge">
+                {#- Sprachwahl (30.11.2026, Robby): wie auf der Website; ?lang= merkt die Wahl im Cookie omn_lang.
+                    data-sprache: das Datenlabor nimmt beim Wechsel die gezeigte Ansicht (#…) mit. #}
+                <nav class="mg-sprachen" aria-label="{{ MR.R('sprache_aria') }}">
+                    {%- for l in ['de', 'en', 'nl', 'fr', 'es'] %}
+                    <a href="?lang={{ l }}" hreflang="{{ l }}" lang="{{ l }}" title="{{ SPRACHNAMEN[l] }}" data-sprache{% if l == mlang %} aria-current="true"{% endif %}>{{ l|upper }}</a>
+                    {%- endfor %}
+                </nav>
                 {% if nutzer %}<span class="mg-nutzer"><span class="mg-leise">{{ M('angemeldet_als') }}</span> {{ nutzer.name }}</span>
                 <a class="mg-knopf" href="{{ url_for('dashboard.logout') }}">{{ M('abmelden') }}</a>{% endif %}
                 <a class="mg-knopf mg-knopf-website" href="/{% if mlang != 'de' %}?lang={{ mlang }}{% endif %}">{{ M('zur_website') }} →</a>

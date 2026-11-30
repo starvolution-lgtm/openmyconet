@@ -86,3 +86,11 @@ body.dl-breit .mg-fuss a{color:#93ab98;text-decoration:none}
   .mg-inhalt{padding-top:1.8rem}
 }
 .mg-kopf-innen,.mg-reiter,.mg-inhalt,.mg-fuss,.mg-kacheln,.mg-kachel{box-sizing:border-box}   /* Datenlabor setzt kein border-box */
+
+/* Sprachwahl im Kopf (30.11.2026) */
+.mg-sprachen{display:flex;gap:.15rem}
+.mg-kopf .mg-sprachen a{padding:.35rem .4rem;font:500 .72rem/1 'JetBrains Mono',monospace;color:#b9cfbd;text-decoration:none;border-bottom:1px solid transparent}
+.mg-kopf .mg-sprachen a:hover{color:#fff}
+.mg-kopf .mg-sprachen a[aria-current="true"]{color:#f0c870;border-bottom-color:#d9a63c}
+@media (max-width:700px){.mg-sprachen{order:-1;width:100%;justify-content:flex-end}}
+body.dl-breit .mg-kopf nav.mg-sprachen{border-bottom:0;padding:0;margin:0;font:inherit;letter-spacing:0}

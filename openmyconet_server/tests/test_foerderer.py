@@ -1,5 +1,3 @@
-import os
-
 from omn.extensions import db, mail
 from omn.models import Foerderer
 
@@ -105,42 +103,6 @@ class _GefaelschteVerifyResponse:
         self.text = text
 
 
-def test_ipn_setzt_zahlung_eingegangen_statt_sofort_aktiv(client, app, monkeypatch):
-    """Zahlung schaltet den Eintrag NICHT sofort live -- OpenMycoNet prueft erst
-    (siehe f_steps 'Kurze Pruefung' auf der Foerderer-Seite). Freischaltung
-    erfolgt separat durch die Admin-Aktion 'activate' (admin.py)."""
-    monkeypatch.setenv('PAYPAL_EMAIL', 'verkaeufer@example.com')
-    foerderer_id = _pending_foerderer(app)
-    monkeypatch.setattr('omn.foerderer.requests.post', lambda *a, **kw: _GefaelschteVerifyResponse('VERIFIED'))
-
-    with mail.record_messages() as ausgehend:
-        resp = client.post('/foerderer/ipn', data={
-            'payment_status': 'Completed', 'receiver_email': 'verkaeufer@example.com',
-            'custom': 'test-token-123', 'txn_id': 'TXN123', 'mc_gross': '100.00', 'mc_currency': 'EUR',
-        })
-    assert resp.status_code == 200
-
-    with app.app_context():
-        foerderer = Foerderer.query.get(foerderer_id)
-        assert foerderer.status == 'zahlung_eingegangen'
-        assert foerderer.paypal_txn_id == 'TXN123'
-        assert foerderer.bezahlt_am is not None
-        assert foerderer.aktiviert_am is None  # noch nicht freigeschaltet
-        # Seit 23.10.2026: Rechnung erst bei der Freigabe
-        assert not foerderer.rechnung_nr and not foerderer.rechnung_token
-        assert not os.path.isdir(os.path.join(app.instance_path, 'rechnungen')) or \
-            not os.listdir(os.path.join(app.instance_path, 'rechnungen'))
-
-    # Eingangsbestaetigung an den Foerderer (ohne Rechnung) + Pruef-Benachrichtigung an Admin
-    assert len(ausgehend) == 2
-    bestaetigung = next(m for m in ausgehend if m.recipients == ['ipn@example.com'])
-    assert 'Rechnung per E-Mail' in bestaetigung.body and '/foerderer/rechnung' not in bestaetigung.body
-
-    # Oeffentliche Liste zeigt den Eintrag noch NICHT, solange kein Admin freigeschaltet hat.
-    resp_liste = client.get('/foerderer.html')
-    assert 'IPN Testfirma' not in resp_liste.get_data(as_text=True)
-
-
 def test_ipn_receiver_email_mismatch_bleibt_pending(client, app, monkeypatch):
     monkeypatch.setenv('PAYPAL_EMAIL', 'verkaeufer@example.com')
     foerderer_id = _pending_foerderer(app, token='test-token-456')
@@ -219,65 +181,11 @@ def test_danke_alter_link_mit_token_wird_bereinigt(client, app):
     assert 'Zahlung wird' in client.get('/foerderer/danke').get_data(as_text=True)
 
 
-def _bezahlt_und_freigegeben(client, app, monkeypatch, token):
-    """PayPal-Zahlung + Admin-Freigabe -> (rechnung_token, rechnung_nr, Mails der Freigabe)."""
-    from conftest import eingeloggt
-    from werkzeug.security import generate_password_hash
-
-    from omn.models import AdminUser
-    fid = _pending_foerderer(app, token=token)
-    _ipn_senden(client, monkeypatch, token)
-    with app.app_context():
-        db.session.add(AdminUser(username='sa', password_hash=generate_password_hash('sehr-geheim-123'),
-                                 role='superadmin'))
-        db.session.commit()
-    eingeloggt(client, 'sa', 'sehr-geheim-123')
-    with mail.record_messages() as ausgehend:
-        r = client.post('/admin/foerderer', data={'foerderer_id': fid, 'action': 'activate'})
-    assert 'Rechnung OMN-' in r.get_data(as_text=True)
-    with app.app_context():
-        f = db.session.get(Foerderer, fid)
-        return f.rechnung_token, f.rechnung_nr, ausgehend
-
-
-def test_rechnung_erst_bei_freigabe(client, app, monkeypatch):
-    rt, nr, ausgehend = _bezahlt_und_freigegeben(client, app, monkeypatch, 'tok-freigabe')
-    assert rt and nr
-    rechnungsmails = [m for m in ausgehend if 'Rechnung' in m.subject]
-    assert len(rechnungsmails) == 1 and nr in rechnungsmails[0].subject
-    # erneute Freigabe stellt keine zweite Rechnung aus
-    with app.app_context():
-        fid = Foerderer.query.filter_by(token='tok-freigabe').one().id
-    client.post('/admin/foerderer', data={'foerderer_id': fid, 'action': 'activate'})
-    with app.app_context():
-        from omn.models import RechnungsZaehler
-        assert RechnungsZaehler.query.one().zaehler == 1
-
-
-def test_ablehnung_nach_zahlung_ohne_rechnung_mit_erstattungshinweis(client, app, monkeypatch):
-    from conftest import eingeloggt
-    from werkzeug.security import generate_password_hash
-
-    from omn.models import AdminUser
-    fid = _pending_foerderer(app, token='tok-ablehnen')
-    _ipn_senden(client, monkeypatch, 'tok-ablehnen')
-    with app.app_context():
-        db.session.add(AdminUser(username='sa', password_hash=generate_password_hash('sehr-geheim-123'),
-                                 role='superadmin'))
-        db.session.commit()
-    eingeloggt(client, 'sa', 'sehr-geheim-123')
-    r = client.post('/admin/foerderer', data={'foerderer_id': fid, 'action': 'reject'})
-    assert 'bitte in PayPal erstatten' in r.get_data(as_text=True)
-    with app.app_context():
-        assert not db.session.get(Foerderer, fid).rechnung_nr
-
-
-def test_rechnungsmail_link_und_download(client, app, monkeypatch):
-    rt, nr, ausgehend = _bezahlt_und_freigegeben(client, app, monkeypatch, 'tok-rechnung')
-    assert rt and rt != 'tok-rechnung'
-    mail_text = next(m for m in ausgehend if 'Rechnung' in m.subject).body
-    assert f'/foerderer/rechnung?t={rt}' in mail_text
-    assert 'tok-rechnung' not in mail_text
+def test_rechnungsmail_link_und_download(client, app):
+    """Rechnungen aus dem alten Foerderer-Weg (vor 27.11.2026) bleiben ueber ihren Mail-Link abrufbar."""
+    nr, rt = 'OMN-2026-0042', 'rt-download'
+    _pending_foerderer(app, token='tok-rechnung', status='active', rechnung_nr=nr, rechnung_token=rt,
+                       paypal_txn_id='TXN-DL')
 
     neuer_client = app.test_client()
     r = neuer_client.get(f'/foerderer/rechnung?t={rt}')

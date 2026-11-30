@@ -5,7 +5,6 @@ from omn import kollaboration, sporist
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db
-from omn.foerderer import rechnung_ausstellen
 from omn.models import Bewerbung, Foerderer, Knoten
 from omn.roles import hyphist_setzen, nutzer_finden_oder_anlegen, sporist_setzen
 from omn.zeit import utcnow
@@ -72,9 +71,9 @@ def foerderer_admin():
             db.session.commit()
             kollaboration.dateien_entfernen(anhang_pfade)
             protokollieren('foerderer_geloescht', f'#{foerderer_id} {eintrag.firma}')
-        elif request.form.get('action') == 'activate' and (
-                eintrag.typ == 'kooperation' or eintrag.status in ('pending', 'zahlung_eingegangen')):
-            # Sporist-Eintraege im neuen Ablauf werden nur ueber eine Zahlung aktiv (nie ohne).
+        elif request.form.get('action') == 'activate' and eintrag.typ == 'kooperation':
+            # Nur Kooperationen; Sporist-Eintraege werden nur ueber eine Zahlung aktiv (sporist.py).
+            # Der alte Foerderer-Weg (pending/zahlung_eingegangen) ist seit 30.11.2026 entfernt.
             eintrag.status = 'active'
             eintrag.aktiviert_am = utcnow()
             eintrag.status_geaendert_am = utcnow()
@@ -91,11 +90,6 @@ def foerderer_admin():
             db.session.commit()
             protokollieren('foerderer_freigegeben', f'#{eintrag.id} {eintrag.firma}')
             nachricht = f'"{eintrag.firma}" ist jetzt live auf der Fördererseite.'
-            # Rechnung erst jetzt (seit 23.10.2026), nur bei PayPal-Zahlung ohne Rechnung
-            rechnung_nr = rechnung_ausstellen(eintrag)
-            if rechnung_nr:
-                protokollieren('foerderer_rechnung', f'#{eintrag.id} {rechnung_nr}')
-                nachricht += f' Rechnung {rechnung_nr} erstellt und an {eintrag.email} geschickt.'
         elif request.form.get('action') == 'annehmen' and eintrag.typ == 'foerderer'                 and eintrag.status == 'eingereicht':
             # Neuer Sporist-Ablauf (27.11.2026): Annahme -> Mail mit Link zur Zahlungsseite
             sporist.annehmen(eintrag)

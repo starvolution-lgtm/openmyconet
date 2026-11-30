@@ -20,7 +20,7 @@ import uuid
 import defusedxml.ElementTree as ET
 import xml.etree.ElementTree as _stdET  # nur fuers Serialisieren (tostring), kein Parsen
 from defusedxml.common import DefusedXmlException
-from urllib.parse import urlencode, quote
+from urllib.parse import urlencode
 
 import requests
 from flask import Blueprint, request, render_template, redirect, current_app, send_file, abort, session, url_for
@@ -58,7 +58,6 @@ LOGO_UPLOAD_SUBDIR = 'foerderer'  # unter app.config['UPLOAD_ROOT']
 MAX_LOGO_BYTES = 5 * 1024 * 1024  # 5 MB
 MAX_LOGO_DIMENSION = 4000  # px, nur fuer Raster-Formate -- verhindert ueberdimensionierte Dateien
 
-LIVE_FOERDERER_URL = 'https://www.openmyconet.de/foerderer.html'
 
 
 MIN_BETRAG = 50
@@ -603,54 +602,10 @@ def ipn():
         sporist.zahlung_verbuchen(neu, betrag, 'paypal', txn_id)
         return '', 200
 
-    # Alt-Weg (Antraege von vor dem 27.11.2026, Status 'pending'): wie bisher.
-    foerderer = Foerderer.query.filter_by(token=token, status='pending').first()
-    if not foerderer:
-        return '', 200  # bereits verarbeitet oder ungültig
-
-    # Der Betrag steht in der PayPal-Weiterleitung und ist im Browser aenderbar:
-    # nur eine Zahlung in der angeforderten Hoehe und Waehrung zaehlt. Sonst
-    # bliebe der Eintrag 'pending'; die Zahlung ist dann nur bei PayPal sichtbar
-    # und muss von Hand geprueft werden (daher ERROR im Log).
-    waehrung = request.form.get('mc_currency', '')
-    if waehrung != 'EUR' or betrag < (foerderer.betrag or MIN_BETRAG) - 0.005:
-        logger.error("PayPal-IPN: Zahlung passt nicht zum Antrag (Foerderer %s, erwartet %s EUR, erhalten %s %s, txn %s)",
-                     foerderer.id, foerderer.betrag, betrag, waehrung, txn_id)
-        return '', 200
-
-    # Zahlung ist eingegangen, aber der Eintrag geht NICHT automatisch live --
-    # OpenMycoNet prueft erst, ob die Foerderung thematisch passt (siehe f_steps
-    # in translations.json, "Kurze Pruefung", max. 48h). Freischaltung + Sporist-
-    # Rollen-Upgrade erfolgen erst durch die Admin-Aktion 'activate' (admin/foerderer.py),
-    # exakt wie beim manuellen Freigabe-Weg fuer Kooperationsanfragen.
-    # Seit 23.10.2026 auch die Rechnung (Nummer, PDF, Mail) erst dort -- eine
-    # abgelehnte Foerderung bekommt keine Rechnung (Robby), sondern eine Erstattung.
-    foerderer.status = 'zahlung_eingegangen'
-    foerderer.status_geaendert_am = utcnow()
-    foerderer.bezahlt_am = utcnow()
-    foerderer.paypal_txn_id = txn_id
-    foerderer.betrag = betrag
-    db.session.commit()
-
-    _mail_zahlung_eingegangen(foerderer)
-    _mail_admin(foerderer, betrag)
-
+    # Der alte Ablauf (Zahlung vor der Pruefung, Status 'pending'/'zahlung_eingegangen') ist seit 30.11.2026
+    # entfernt (Robby: keine offenen Alt-Antraege mehr). Unbekannte Tokens: still quittieren.
+    logger.warning("PayPal-IPN ohne passenden Sporist-Eintrag (txn %s)", txn_id)
     return '', 200
-
-
-def rechnung_ausstellen(foerderer):
-    """Bei der Admin-Freigabe: Rechnungsnummer + Download-Schluessel vergeben,
-    PDF erzeugen, Mail mit Rechnungslink. Nur fuer per PayPal bezahlte
-    Foerderer-Eintraege ohne Rechnung; sonst None. Liefert die Rechnungsnummer."""
-    if foerderer.typ != 'foerderer' or not foerderer.paypal_txn_id or foerderer.rechnung_nr:
-        return None
-    rechnung_nr = _naechste_rechnung_nr()
-    foerderer.rechnung_nr = rechnung_nr
-    foerderer.rechnung_token = secrets.token_urlsafe(32)
-    db.session.commit()
-    _rechnung_pdf_erzeugen(foerderer, rechnung_nr, foerderer.betrag, foerderer.paypal_txn_id)
-    _mail_foerderer(foerderer, rechnung_nr)
-    return rechnung_nr
 
 
 def _naechste_rechnung_nr():
@@ -756,128 +711,6 @@ def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id, leistung=None, bezahlt
 
     pdf.output(pfad)
     return pfad
-
-
-def _mail_foerderer(foerderer, rechnung_nr):
-    download_url = f'{_base_url()}/foerderer/rechnung?t={quote(foerderer.rechnung_token)}'
-    msg = Message(
-        subject=f'Ihr OpenMycoNet Förderer-Eintrag ist online – Rechnung {rechnung_nr}',
-        recipients=[foerderer.email],
-    )
-    msg.body = f"""Sehr geehrte Damen und Herren,
-
-vielen Dank für Ihre Unterstützung von OpenMycoNet! Ihr Eintrag für "{foerderer.firma}"
-ist geprüft und jetzt auf der Fördererseite zu sehen:
-{LIVE_FOERDERER_URL}
-
-Ihre Rechnung ({rechnung_nr}) können Sie hier herunterladen:
-{download_url}
-
-Die Partnerschaft läuft ab Veröffentlichung ein Jahr.
-Ca. 2–3 Monate vor Ablauf melden wir uns zur Verlängerung.
-
-Mit freundlichen Grüßen
-Robert Jank
-OpenMycoNet
-"""
-    msg.html = render_template(
-        'transaktions_email.html',
-        titel='Ihr Förderer-Eintrag ist online',
-        zeilen=[
-            'Sehr geehrte Damen und Herren,',
-            (f'vielen Dank für Ihre Unterstützung von OpenMycoNet! Ihr Eintrag für "{foerderer.firma}" '
-             f'ist geprüft und jetzt auf der Fördererseite zu sehen: {LIVE_FOERDERER_URL}'),
-            ('Die Partnerschaft läuft ab Veröffentlichung ein Jahr. Ca. 2–3 Monate vor Ablauf '
-             'melden wir uns zur Verlängerung.'),
-        ],
-        cta_text=f'Rechnung {rechnung_nr} herunterladen',
-        cta_url=download_url,
-        unterschrift=['Mit freundlichen Grüßen', 'Robert Jank', 'OpenMycoNet'],
-    )
-    try:
-        mail.send(msg)
-    except Exception as e:
-        logger.error("Förderer-Bestätigungsmail konnte nicht gesendet werden (%s): %s", foerderer.email, e)
-
-
-def _mail_zahlung_eingegangen(foerderer):
-    """Direkt nach der Zahlung (IPN): Eingang bestaetigen, Rechnung folgt mit der Freigabe."""
-    msg = Message(
-        subject='Zahlungseingang bestätigt – Ihr OpenMycoNet Förderer-Eintrag',
-        recipients=[foerderer.email],
-    )
-    msg.body = f"""Sehr geehrte Damen und Herren,
-
-vielen Dank für Ihre Unterstützung von OpenMycoNet! Ihre Zahlung ist eingegangen.
-
-Wir prüfen kurz, ob Ihre Förderung thematisch zu OpenMycoNet passt (in der Regel
-maximal 48 Stunden). Sobald Ihr Eintrag für "{foerderer.firma}" auf der
-Fördererseite veröffentlicht ist, erhalten Sie Ihre Rechnung per E-Mail.
-
-Mit freundlichen Grüßen
-Robert Jank
-OpenMycoNet
-"""
-    msg.html = render_template(
-        'transaktions_email.html',
-        titel='Zahlungseingang bestätigt',
-        zeilen=[
-            'Sehr geehrte Damen und Herren,',
-            'vielen Dank für Ihre Unterstützung von OpenMycoNet! Ihre Zahlung ist eingegangen.',
-            (f'Wir prüfen kurz, ob Ihre Förderung thematisch zu OpenMycoNet passt (in der Regel '
-             f'maximal 48 Stunden). Sobald Ihr Eintrag für "{foerderer.firma}" auf der '
-             f'Fördererseite veröffentlicht ist, erhalten Sie Ihre Rechnung per E-Mail.'),
-        ],
-        unterschrift=['Mit freundlichen Grüßen', 'Robert Jank', 'OpenMycoNet'],
-    )
-    try:
-        mail.send(msg)
-    except Exception as e:
-        logger.error("Zahlungseingangs-Mail konnte nicht gesendet werden (%s): %s", foerderer.email, e)
-
-
-def _mail_admin(foerderer, betrag):
-    admin_email = os.getenv('ADMIN_NOTIFY_EMAIL') or os.getenv('MAIL_USERNAME')
-    if not admin_email:
-        return
-    msg = Message(
-        subject=f'Prüfung ausstehend: Förderer-Zahlung von {foerderer.firma}',
-        recipients=[admin_email],
-    )
-    msg.body = f"""Neue Förderer-Zahlung eingegangen, wartet auf Freigabe (max. 48h):
-
-Firma:    {foerderer.firma}
-Ansprechpartner: {foerderer.ansprechpartner or '(nicht angegeben)'}
-E-Mail:   {foerderer.email}
-Website:  {foerderer.website or '(nicht angegeben)'}
-Betrag:   {betrag:.2f} EUR
-PayPal:   {foerderer.paypal_txn_id}
-Kategorie: {foerderer.kategorie}
-
-Im Admin-Panel prüfen und freischalten: {_base_url()}/admin/foerderer
-Die Rechnung wird erst bei der Freischaltung erstellt und verschickt. Bei
-Ablehnung: Zahlung in PayPal erstatten.
-"""
-    msg.html = render_template(
-        'transaktions_email.html',
-        titel='Förderer-Zahlung wartet auf Freigabe',
-        zeilen=[
-            'Neue Förderer-Zahlung eingegangen, wartet auf Freigabe (max. 48h).',
-            f'Firma: {foerderer.firma}',
-            f'Ansprechpartner: {foerderer.ansprechpartner or "(nicht angegeben)"}',
-            f'E-Mail: {foerderer.email}',
-            f'Website: {foerderer.website or "(nicht angegeben)"}',
-            f'Betrag: {betrag:.2f} EUR',
-            f'PayPal-Transaktion: {foerderer.paypal_txn_id}',
-            f'Kategorie: {foerderer.kategorie}',
-        ],
-        cta_text='Im Admin-Panel prüfen',
-        cta_url=f'{_base_url()}/admin/foerderer',
-    )
-    try:
-        mail.send(msg)
-    except Exception as e:
-        logger.error("Admin-Benachrichtigung (Förderer) konnte nicht gesendet werden: %s", e)
 
 
 # --- Danke-Landingpage + gesicherter PDF-Download ---

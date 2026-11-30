@@ -143,6 +143,7 @@ Tests `tests/test_bildgroessen.py`.
   `austausch_ereignis_*`), Rahmen der News-Mail (`mail_news_*`), Hinweis bei Bewerbung mit Adresse eines
   bestehenden Kontos (`mail_bew_*`), Sporist-Mails (`mail_sp_*`, Sprache über das Konto mit derselben
   E-Mail; Datum/Betrag im Format der Sprache).
-- **Bleiben deutsch**: alle Mails an den Admin; die Alt-Weg-Mails in `foerderer.py`
-  (`_mail_foerderer`, `_mail_zahlung_eingegangen`, „Sie“, nur Anträge vor dem 27.11.2026 im Status pending).
+- **Bleiben deutsch**: alle Mails an den Admin. Der alte Förderer-Weg (Zahlung vor Prüfung, Status
+  pending/zahlung_eingegangen, „Sie“-Mails) ist seit 30.11.2026 entfernt; alte Rechnungen bleiben über
+  `/foerderer/rechnung?t=…` abrufbar.
 - Rund-Mails: Name wird maskiert ins HTML gesetzt (`escape`), auch in der Admin-Vorschau.
