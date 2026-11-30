@@ -127,9 +127,9 @@
 {% block content %}{% endblock %}
 </main>
 
-{#- Zeile „Gefördert von“ (28.11.2026): 3 zufällige Sporists, nicht auf der Startseite (dort eigener Block),
-    ohne Sporists gar nicht (Robby 28.11.). Ohne Logo steht der Name. #}
-{%- set fuss_sp = zufalls_sporists(3) if seite != 'index' else [] %}
+{#- Zeile „Unterstützt von“ (28.11.2026, seit 30.11.2026 Sporists + Hyphists gemeinsam, nur Logos mit Link; Robby):
+    3 zufällige, nicht auf der Startseite (dort eigener Block), ohne Unterstützer gar nicht. Ohne Logo steht der Name. #}
+{%- set fuss_sp = zufalls_unterstuetzer(3) if seite != 'index' else [] %}
 {%- if fuss_sp %}
 {%- set U = seitentexte('unterstuetzer') %}
 <aside class="gefoerdert" aria-label="{{ U('gefoerdert_von') }}">
@@ -137,10 +137,10 @@
     <span class="gefoerdert-titel">{{ U('gefoerdert_von') }}</span>
     <ul>
       {%- for f in fuss_sp %}{%- set url = f.website|sichere_url %}
-      <li>{% if url %}<a href="{{ url }}" rel="sponsored noopener">{% endif %}{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="{{ f.firma }}" width="96" height="40" loading="lazy" decoding="async">{% else %}<span>{{ f.firma }}</span>{% endif %}{% if url %}</a>{% endif %}</li>
+      <li>{% if url %}<a href="{{ url }}" rel="{{ 'sponsored noopener' if f.typ == 'foerderer' else 'noopener' }}">{% endif %}{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="{{ f.firma }}" width="96" height="40" loading="lazy" decoding="async">{% else %}<span>{{ f.firma }}</span>{% endif %}{% if url %}</a>{% endif %}</li>
       {%- endfor %}
     </ul>
-    <a class="gefoerdert-alle" href="/unsere-sporists">{{ U('alle_sporists') }} →</a>
+    <span class="gefoerdert-alle"><a href="/unsere-sporists">{{ U('alle_sporists') }}</a> · <a href="/unsere-hyphists">{{ U('alle_hyphists') }}</a> →</span>
   </div>
 </aside>
 {%- endif %}

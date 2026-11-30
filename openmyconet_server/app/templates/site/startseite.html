@@ -309,38 +309,23 @@
       <p>{{ T('rollen_nach_2') }}</p>
       <p class="verweis"><a href="/mitmachen#messstation">{{ T('verweis_messstation') }}</a> &nbsp;·&nbsp; <a href="/mitmachen#unterstuetzen">{{ T('verweis_unterstuetzen') }}</a></p>
     </div>
-    {#- Unterstützer (28.11.2026, omn/unterstuetzer.py): bei jedem Aufruf neu und gleichverteilt gezogen #}
+    {#- Unterstützer (28.11.2026, omn/unterstuetzer.py): bei jedem Aufruf neu und gleichverteilt gezogen.
+        Seit 30.11.2026 (Robby) Sporists und Hyphists gemeinsam als Logos mit Link; rel="sponsored" nur bei Sporists. #}
     {%- set U = seitentexte('unterstuetzer') %}
-    {%- set start_sp = zufalls_sporists(3) %}
-    {%- set start_hy = zufalls_hyphists(5) %}
+    {%- set start_alle = zufalls_unterstuetzer(8) %}
     <div class="unterstuetzer" id="unterstuetzer">
       <h3 class="unterstuetzer-titel">{{ U('start_titel') }}</h3>
-      <div class="unterstuetzer-block">
-        <p class="marke">Sporists</p>
-        {% if start_sp %}
-        <ul class="unterstuetzer-logos">
-          {% for f in start_sp %}{%- set url = f.website|sichere_url %}
-          <li>{% if url %}<a href="{{ url }}" rel="sponsored noopener">{% endif %}{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="" width="120" height="75" loading="lazy" decoding="async">{% endif %}<span>{{ f.firma }}</span>{% if url %}</a>{% endif %}</li>
-          {% endfor %}
-        </ul>
-        <p class="verweis"><a href="/unsere-sporists">{{ U('alle_sporists') }}</a></p>
-        {% else %}
-        <p class="unterstuetzer-leer">{{ U('start_sp_leer') }} <a href="/sporist-werden">{{ U('sporist_werden') }} →</a></p>
-        {% endif %}
-      </div>
-      <div class="unterstuetzer-block">
-        <p class="marke">Hyphists</p>
-        {% if start_hy %}
-        <ul class="unterstuetzer-namen">
-          {% for f in start_hy %}{%- set url = f.website|sichere_url %}
-          <li>{% if url %}<a href="{{ url }}" rel="noopener">{{ f.firma }}</a>{% else %}{{ f.firma }}{% endif %}</li>
-          {% endfor %}
-        </ul>
-        <p class="verweis"><a href="/unsere-hyphists">{{ U('alle_hyphists') }}</a></p>
-        {% else %}
-        <p class="unterstuetzer-leer">{{ U('start_hy_leer') }} <a href="/foerderer/kooperation">{{ U('zusammenarbeit') }} →</a></p>
-        {% endif %}
-      </div>
+      {% if start_alle %}
+      <ul class="unterstuetzer-logos">
+        {% for f in start_alle %}{%- set url = f.website|sichere_url %}
+        <li>{% if url %}<a href="{{ url }}" rel="{{ 'sponsored noopener' if f.typ == 'foerderer' else 'noopener' }}">{% endif %}{% if f.logo_datei %}<img src="{{ foerderer_logo(f.logo_datei) }}" alt="" width="120" height="75" loading="lazy" decoding="async">{% endif %}<span>{{ f.firma }}</span>{% if url %}</a>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p class="verweis"><a href="/unsere-sporists">{{ U('alle_sporists') }}</a> &nbsp;·&nbsp; <a href="/unsere-hyphists">{{ U('alle_hyphists') }}</a></p>
+      {% else %}
+      <p class="unterstuetzer-leer">{{ U('start_sp_leer') }} <a href="/sporist-werden">{{ U('sporist_werden') }} →</a></p>
+      <p class="unterstuetzer-leer">{{ U('start_hy_leer') }} <a href="/foerderer/kooperation">{{ U('zusammenarbeit') }} →</a></p>
+      {% endif %}
     </div>
     <p class="leise unabhaengig">{{ T('unabhaengig') }}</p>
   </section>

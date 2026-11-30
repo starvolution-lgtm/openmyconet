@@ -57,8 +57,8 @@
 .gefoerdert-titel{font:500 .7rem/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#b4975a}
 .gefoerdert ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
 .gefoerdert li a,.gefoerdert li span{color:#cfe0d1;text-decoration:none;font-size:.88rem}
-.gefoerdert img{display:block;max-height:40px;max-width:110px;width:auto;height:auto;object-fit:contain;background:#f5f0e4;padding:4px 6px;border-radius:2px}
-.gefoerdert-alle{margin-left:auto;font:500 .78rem/1 'JetBrains Mono',monospace;color:#93ab98;text-decoration:none}
+.gefoerdert img{display:block;width:96px;height:40px;object-fit:contain;background:#f5f0e4;padding:4px 6px;border-radius:2px;box-sizing:border-box}   /* feste Größe: SVG-Logos ohne eigene Breite wurden sonst 0 px breit (30.11.2026) */
+.gefoerdert-alle{margin-left:auto;color:#93ab98;font:500 .78rem/1 'JetBrains Mono',monospace;color:#93ab98;text-decoration:none}
 .gefoerdert-alle:hover,.gefoerdert li a:hover span{color:#fff}
 
 /* ---------- Player-Knöpfe unten links verdecken nichts (Robby 29.11.2026) ----------
@@ -109,3 +109,6 @@ body.unterseite .kl-gesamt{padding:14px 22px}
   body.unterseite :is(.wf-stand,.ws-pruefung,.ws-engpass,.ws-unabhaengig,.dl-grundlage,.wh-antwort,.kl-karte){padding:16px 16px}
   body.unterseite :is(.ww-freiland,.u-einschub-innen,.ww-einschub-innen){padding:20px 18px}
 }
+
+.gefoerdert-alle a{color:#93ab98;text-decoration:none}
+.gefoerdert-alle a:hover{color:#fff}

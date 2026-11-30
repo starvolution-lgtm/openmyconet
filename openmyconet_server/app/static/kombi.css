@@ -292,13 +292,13 @@ figcaption{font-size:.86rem;line-height:1.5;color:var(--leise);margin-top:.55rem
 @media (max-width:760px){.dahinter p:not(.marke):not(.verweis):not(.dahinter-titel){grid-column:1 / -1}.dahinter .portraet{grid-row:auto;width:72px;height:72px}.dahinter{grid-template-columns:72px 1fr}.dahinter-titel{align-self:center}}
 
 /* ---------- Startseite: „Wer uns heute schon unterstützt“ (28.11.2026, omn/unterstuetzer.py) ---------- */
-.unterstuetzer{margin:2rem 0 1.4rem;padding-top:1.4rem;border-top:1px solid var(--linie);display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.4rem}
+.unterstuetzer{margin:2rem 0 1.4rem;padding-top:1.4rem;border-top:1px solid var(--linie);display:grid;grid-template-columns:1fr;gap:1rem 2.4rem}
 .unterstuetzer-titel{grid-column:1 / -1;margin:0;font:400 1.45rem/1.25 'Playfair Display',serif;color:var(--stark)}
 .unterstuetzer-block .verweis{margin-top:.6rem}
 .unterstuetzer-logos,.unterstuetzer-namen{list-style:none;margin:0;padding:0}
 .unterstuetzer-logos{display:flex;flex-wrap:wrap;gap:1rem 1.6rem}
 .unterstuetzer-logos a,.unterstuetzer-logos li{display:flex;flex-direction:column;gap:.35rem;color:var(--text);text-decoration:none;font-size:.9rem}
-.unterstuetzer-logos img{display:block;max-width:120px;max-height:75px;width:auto;height:auto;object-fit:contain}
+.unterstuetzer-logos img{display:block;width:120px;height:75px;object-fit:contain}
 .unterstuetzer-namen li{padding:.3rem 0;border-bottom:1px solid var(--linie);font:400 1.05rem/1.35 'Playfair Display',serif}
 .unterstuetzer-namen a{color:var(--stark)}
 .unterstuetzer-leer{margin:0;font:italic 400 1.08rem/1.45 'Playfair Display',serif;color:var(--stark)}

@@ -60,7 +60,14 @@ def _zufalls_hyphists(anzahl=None):
     return zufall(hyphists(), anzahl)
 
 
+def _zufalls_unterstuetzer(anzahl=None):
+    """Sporists und Hyphists gemeinsam (Startseite, Leiste „Unterstützt von“; Robby 30.11.2026), gleichverteilt
+    gemischt. ``f.typ`` unterscheidet sie in der Vorlage (rel="sponsored" nur bei Sporists)."""
+    return zufall(list(sporists()) + list(hyphists()), anzahl)
+
+
 def register(app):
+    app.jinja_env.globals['zufalls_unterstuetzer'] = _zufalls_unterstuetzer
     app.jinja_env.globals['zufalls_sporists'] = _zufalls_sporists
     app.jinja_env.globals['zufalls_hyphists'] = _zufalls_hyphists
     app.jinja_env.filters['sichere_url'] = sichere_url

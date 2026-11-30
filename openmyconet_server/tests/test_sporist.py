@@ -179,9 +179,10 @@ def test_kooperation_nur_mit_einverstaendnis_in_der_liste(client, app):
     # Seit 28.11.2026 stehen genannte Kooperationspartner auf /unsere-hyphists (omn/unterstuetzer.py).
     html = client.get('/unsere-hyphists').get_data(as_text=True)
     assert 'Genannt e.V.' in html and 'Still e.V.' not in html
-    # /sporist-werden zeigt nur fördernde Unternehmen, keine Kooperationen
+    # /sporist-werden zeigt im Inhalt nur fördernde Unternehmen, keine Kooperationen (die Leiste „Unterstützt von“
+    # über dem Fuß zeigt seit 30.11.2026 beide)
     html = client.get('/sporist-werden').get_data(as_text=True)
-    assert 'Genannt e.V.' not in html
+    assert 'Genannt e.V.' not in html.split('<main')[1].split('</main>')[0]
 
 
 def test_kooperationsformular_uebernimmt_einverstaendnis(client, app):

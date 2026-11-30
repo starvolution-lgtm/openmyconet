@@ -127,3 +127,18 @@ def test_alle_fachgebiete_uebersetzt():
     for k in KATEGORIEN:
         if k != 'Sonstiges':
             assert set(texte['kat_' + k]) == {'de', 'en', 'nl', 'fr', 'es'}, k
+
+
+def test_startseite_und_leiste_zeigen_sporists_und_hyphists_gemeinsam(app, client):
+    """30.11.2026 (Robby): ein gemeinsamer Logo-Block „Unterstützt von“; rel="sponsored" nur bei Sporists."""
+    _eintrag(app, 'Sporist GmbH', website='https://sp.example', logo_datei='logo-sp.svg')
+    _eintrag(app, 'Garten LAN', typ='kooperation', website='https://hy.example', logo_datei='logo-hy.png')
+    start = client.get('/').get_data(as_text=True)
+    block = start.split('id="unterstuetzer"')[1].split('</div>')[0]
+    assert 'Sporist GmbH' in block and 'Garten LAN' in block
+    assert '<a href="https://sp.example" rel="sponsored noopener">' in block
+    assert '<a href="https://hy.example" rel="noopener">' in block
+    leiste = client.get('/mitmachen').get_data(as_text=True)
+    assert 'Unterstützt von' in leiste and 'Gefördert von' not in leiste
+    assert 'alt="Sporist GmbH"' in leiste and 'alt="Garten LAN"' in leiste
+    assert 'href="/unsere-hyphists">Alle Hyphists</a>' in leiste
