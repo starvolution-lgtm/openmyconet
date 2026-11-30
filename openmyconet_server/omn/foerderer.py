@@ -189,7 +189,7 @@ def _logo_inhalt_gueltig(logo_file, ext):
     width, height = img.size
     logo_file.seek(0)
     if width > MAX_LOGO_DIMENSION or height > MAX_LOGO_DIMENSION:
-        return False, f'Logo: Aufloesung zu hoch (max. {MAX_LOGO_DIMENSION}×{MAX_LOGO_DIMENSION} Pixel).'
+        return False, _fehler('fehler_logo_aufloesung', max=MAX_LOGO_DIMENSION)
     return True, ''
 
 

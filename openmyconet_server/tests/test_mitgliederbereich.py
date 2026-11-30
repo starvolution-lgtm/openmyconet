@@ -56,7 +56,7 @@ def test_alle_mitglieder_texte_fuenfsprachig():
     texte = json.loads(Path('omn/daten/seiten/mitglieder.json').read_text(encoding='utf-8'))['texte']
     for key, werte in texte.items():
         assert set(werte) == {'de', 'en', 'nl', 'fr', 'es'}, key
-        if '{name}' in werte['de']:
+        if key == 'willkommen':
             assert all(w.endswith('{name}') for w in werte.values()), key   # Name wird hinten kursiv angefügt
 
 

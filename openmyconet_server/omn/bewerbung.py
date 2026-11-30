@@ -3,19 +3,42 @@ bewerbung.py — OpenMycoNet Knotenbetreiber-Bewerbungen
 Einbinden in app.py: from bewerbung import bewerbung_bp; app.register_blueprint(bewerbung_bp)
 """
 
-import os
 import logging
-from flask import Blueprint, request, jsonify, render_template
+import math
+import os
+
+from flask import Blueprint, jsonify, render_template, request
 from flask_mail import Message
 
 from omn.extensions import db, mail
+from omn.i18n import LANGS
 from omn.models import Bewerbung, Nutzer
 from omn.registrierung import register_nutzer_core
-from omn.spam_schutz import ip_erlaubt
+from omn.spam_schutz import email_gueltig, ip_erlaubt, kuerzen
 
 logger = logging.getLogger(__name__)
 
 bewerbung_bp = Blueprint("bewerbung", __name__)
+
+MOTIVATION_MAX = 5000   # wie maxlength im Formular (mitmachen.html)
+
+
+def _konto_hinweis_senden(nutzer):
+    """Kurze Mail an den Inhaber eines bestehenden Kontos: Eine Bewerbung mit seiner Adresse ist
+    eingegangen. Texte in omn/daten/seiten/mitglieder.json (mail_bew_*), Sprache des Kontos."""
+    from omn.seitentexte import Seitentexte
+    lang = nutzer.sprache if nutzer.sprache in LANGS else "de"
+    M = Seitentexte("mitglieder", lang)
+    team = M("mail_bew_team")
+    zeilen = [M("mail_bew_hallo").replace("{name}", nutzer.name or ""), M("mail_bew_text"), M("mail_bew_nicht_du")]
+    msg = Message(subject=M("mail_bew_betreff"), recipients=[nutzer.email])
+    msg.body = "\n\n".join([*zeilen, team + "\nhttps://www.openmyconet.de"]) + "\n"
+    msg.html = render_template("transaktions_email.html", mail_lang=lang, fusszeile=team,
+                               titel=M("mail_bew_betreff"), zeilen=zeilen)
+    try:
+        mail.send(msg)
+    except Exception as e:
+        logger.error("Hinweis-Mail zur Bewerbung konnte nicht gesendet werden (%s): %s", nutzer.email, e)
 
 
 @bewerbung_bp.route("/api/bewerbung", methods=["POST"])
@@ -34,27 +57,41 @@ def bewerbung_einreichen():
     if not ip_erlaubt(ip, "bewerbung"):
         return jsonify({"error": "Zu viele Anfragen — bitte später erneut versuchen."}), 429
 
+    # Grenzen wie die Datenbankspalten (Sicherheitspruefung 30.11.2026: vorher ungekuerzt -> auf
+    # PostgreSQL Fehler 500 bei zu langen Feldern, Bewerbungstext bis 12 MB)
     email = (request.form.get("email") or "").strip().lower()
     motivation = (request.form.get("motivation") or "").strip()
-    substrat = (request.form.get("node_substrat") or "").strip()
-    name = (request.form.get("name") or "").strip()
+    substrat = kuerzen(request.form.get("node_substrat"), 200)
+    name = kuerzen(request.form.get("name"), 100)
 
     if not email or not motivation or not substrat or not name:
         return jsonify({"error": "Pflichtfelder fehlen (Ansprechpartner, E-Mail, Substrat, Motivation)"}), 400
+    if not email_gueltig(email):
+        return jsonify({"error": "Bitte eine gültige E-Mail-Adresse angeben."}), 400
+    if len(motivation) > MOTIVATION_MAX:
+        return jsonify({"error": f"Der Bewerbungstext ist zu lang (höchstens {MOTIVATION_MAX} Zeichen)."}), 400
 
-    def parse_float(value):
+    def parse_float(value, grenze):
+        """Koordinate nur als endliche Zahl im gueltigen Bereich (kein NaN/inf)."""
         try:
-            return float(value)
+            wert = float(value)
         except (TypeError, ValueError):
             return None
+        return wert if math.isfinite(wert) and -grenze <= wert <= grenze else None
 
     sprache = (request.form.get("lang") or "de").strip()
+    if sprache not in LANGS:
+        sprache = "de"
 
     # Eine Knoten-Bewerbung ist immer auch eine Registrierung: bestehenden Nutzer
     # verknüpfen, oder einen neuen anlegen (Mailfehler bei der Bestätigungsmail
     # darf die Bewerbung selbst nicht verhindern — daher rollback_on_mail_fail=False).
     nutzer = Nutzer.query.filter_by(email=email).first()
-    if not nutzer:
+    if nutzer:
+        # Wer die Adresse eines bestehenden Kontos angibt, muss nicht dessen Inhaber sein: Die
+        # Bewerbung erscheint in diesem Konto, deshalb erfährt der Inhaber per Mail davon (30.11.2026).
+        _konto_hinweis_senden(nutzer)
+    else:
         nutzer, fehler = register_nutzer_core(
             name, email, sprache, land="", gruppe="biocomm",
             ip=ip, rollback_on_mail_fail=False,
@@ -65,12 +102,12 @@ def bewerbung_einreichen():
     bewerbung = Bewerbung(
         name=name,
         email=email,
-        rolle=(request.form.get("rolle") or "").strip(),
-        profession=(request.form.get("profession") or "").strip(),
+        rolle=kuerzen(request.form.get("rolle"), 50),
+        profession=kuerzen(request.form.get("profession"), 200),
         substrat=substrat,
-        adresse=(request.form.get("adresse") or "").strip(),
-        lat=parse_float(request.form.get("lat")),
-        lon=parse_float(request.form.get("lon")),
+        adresse=kuerzen(request.form.get("adresse"), 300),
+        lat=parse_float(request.form.get("lat"), 90),
+        lon=parse_float(request.form.get("lon"), 180),
         motivation=motivation,
         sprache=sprache,
         nutzer_id=nutzer.id if nutzer else None,

@@ -214,6 +214,13 @@ def neuen_nutzer_registrieren():
     nachricht = None
     fehler = None
     if request.method == 'POST':
+        # Sicherheitspruefung 30.11.2026: hier fehlten Honigtopf und IP-Grenze -> beliebig viele
+        # Bestaetigungsmails an fremde Adressen moeglich. Jetzt wie /api/register (gemeinsames Limit).
+        if request.form.get('website'):
+            return render_template('register.html', nachricht=None, fehler=None)
+        if not ip_erlaubt(request.remote_addr, 'register'):
+            return render_template('register.html', nachricht=None,
+                                   fehler='Zu viele Anfragen — bitte später erneut versuchen.'), 429
         name = request.form.get('name', '').strip()
         email = request.form.get('email', '').strip().lower()
         sprache = request.form.get('sprache', 'de')

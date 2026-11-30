@@ -13,6 +13,7 @@ from types import SimpleNamespace
 import anthropic
 import bleach
 from flask import Response, abort, current_app, flash, g, redirect, render_template, request, url_for
+from markupsafe import escape
 from flask_mail import Message
 from PIL import Image, ImageOps, UnidentifiedImageError
 
@@ -374,10 +375,12 @@ def newsletter():
                 lang = _empfaenger_sprache(nutzer)
                 n_betreff, n_inhalt = fassungen.get(lang, fassungen['de'])
                 personalisiert = n_inhalt.replace('{name}', nutzer.name)
+                # Der Name stammt aus dem oeffentlichen Formular: ins HTML nur maskiert (Sicherheitspruefung 30.11.2026)
+                html_inhalt = n_inhalt.replace('{name}', str(escape(nutzer.name)))
                 abmelde_url = url_for('abmelden', token=nutzer.token, _external=True)
                 msg = Message(subject=n_betreff, recipients=[nutzer.email],
                               extra_headers=_list_unsubscribe_header(abmelde_url))
-                msg.html = render_template('newsletter_email.html', inhalt=_newsletter_html(personalisiert),
+                msg.html = render_template('newsletter_email.html', inhalt=_newsletter_html(html_inhalt),
                                            abmelde_url=abmelde_url, lang=lang,
                                            abmelden_text=NEWSLETTER_ABMELDEN[lang])
                 msg.body = re.sub(r'<[^>]+>', '', personalisiert) + \
@@ -417,7 +420,7 @@ def newsletter_vorschau(lang):
     name = empfaenger[0].name if empfaenger else 'Beispielname'
     _, inhalt = _newsletter_fassungen(request.form, [lang]).get(lang)
     g.csp_override = NEWSLETTER_VORSCHAU_CSP
-    return Response(render_template('newsletter_email.html', inhalt=_newsletter_html(inhalt.replace('{name}', name)),
+    return Response(render_template('newsletter_email.html', inhalt=_newsletter_html(inhalt.replace('{name}', str(escape(name)))),
                                     lang=lang, abmelden_text=NEWSLETTER_ABMELDEN[lang]),
                     mimetype='text/html')
 

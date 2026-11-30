@@ -106,7 +106,7 @@
         <p class="mm-formular-titel" id="mm-anmelden-titel">{{ T('form_anmelden_titel') }}</p>
         <input type="text" name="website" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="mm-feld"><span>{{ T('form_name') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="name" autocomplete="name" maxlength="100"></label>
-        <label class="mm-feld"><span>{{ T('form_email') }}</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="mm-feld"><span>{{ T('form_email') }}</span><input type="email" name="email" autocomplete="email" maxlength="150" required></label>
         <label class="mm-haken"><input type="checkbox" name="newsletter"><span>{{ T('form_newsletter') }}</span></label>
         <label class="mm-haken"><input type="checkbox" name="datenschutz" required><span>{{ T('form_ds_konto')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</span></label>
         <button type="submit" class="mm-knopf">{{ T('form_anmelden_knopf') }}</button>
@@ -206,10 +206,10 @@
         <p class="mm-formular-titel" id="mm-bewerben-titel">{{ T('form_bewerben_titel') }}</p>
         <input type="text" name="website" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="mm-feld"><span>{{ T('form_name') }}</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
-        <label class="mm-feld"><span>{{ T('form_email') }}</span><input type="email" name="email" autocomplete="email" required></label>
-        <label class="mm-feld"><span>{{ T('form_hintergrund') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="profession"></label>
-        <label class="mm-feld"><span>{{ T('form_standort') }}</span><input type="text" name="node_substrat" placeholder="{{ T('form_standort_bsp') }}" required></label>
-        <label class="mm-feld"><span>{{ T('form_adresse') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="adresse" autocomplete="street-address"></label>
+        <label class="mm-feld"><span>{{ T('form_email') }}</span><input type="email" name="email" autocomplete="email" maxlength="150" required></label>
+        <label class="mm-feld"><span>{{ T('form_hintergrund') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="profession" maxlength="200"></label>
+        <label class="mm-feld"><span>{{ T('form_standort') }}</span><input type="text" name="node_substrat" maxlength="200" placeholder="{{ T('form_standort_bsp') }}" required></label>
+        <label class="mm-feld"><span>{{ T('form_adresse') }} <i>({{ T('form_freiwillig') }})</i></span><input type="text" name="adresse" autocomplete="street-address" maxlength="300"></label>
         <input type="hidden" name="lat"><input type="hidden" name="lon">
         <div class="mm-osm">
           <p class="mm-osm-text">{{ t('a_node_osm_consent_text') }}</p>
@@ -218,7 +218,7 @@
           <p class="mm-meldung mm-geo-meldung" hidden></p>
           <div class="mm-karte" hidden></div>
         </div>
-        <label class="mm-feld"><span>{{ T('form_warum') }}</span><textarea name="motivation" rows="4" required></textarea></label>
+        <label class="mm-feld"><span>{{ T('form_warum') }}</span><textarea name="motivation" rows="4" maxlength="5000" required></textarea></label>
         <label class="mm-haken"><input type="checkbox" name="datenschutz" required><span>{{ T('form_ds_bewerbung')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</span></label>
         <button type="submit" class="mm-knopf">{{ T('form_bewerben_knopf') }}</button>
         <p class="mm-meldung" role="status" aria-live="polite" hidden></p>

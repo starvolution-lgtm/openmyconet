@@ -54,3 +54,19 @@ def ip_erlaubt(ip, key, limit=5, window=3600):
     with open(rate_file, 'w') as f:
         json.dump(log, f)
     return True
+
+
+# --- Eingabepruefung der oeffentlichen Formulare (Sicherheitspruefung 30.11.2026) ---
+EMAIL_MAX = 150   # wie Nutzer.email / Bewerbung.email
+_EMAIL_MUSTER = re.compile(r'^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>".]{2,}$')
+
+
+def email_gueltig(email):
+    """Grobe Formpruefung (eine Adresse, kein Leerzeichen, Domain mit Punkt) + Laenge.
+    Ob es die Adresse gibt, zeigt erst der Bestaetigungslink."""
+    return bool(email) and len(email) <= EMAIL_MAX and bool(_EMAIL_MUSTER.match(email))
+
+
+def kuerzen(wert, laenge):
+    """Text aus einem Formular: getrimmt, Zeilenumbrueche zu Leerzeichen, auf die Spaltenlaenge gekuerzt."""
+    return re.sub(r'\s+', ' ', wert or '').strip()[:laenge]

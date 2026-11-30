@@ -15,7 +15,8 @@ from flask_mail import Message
 
 from omn.extensions import db, mail
 from omn.models import Nutzer
-from omn.spam_schutz import ip_erlaubt
+from omn.i18n import LANGS
+from omn.spam_schutz import email_gueltig, ip_erlaubt, kuerzen
 from omn.zeit import utcnow
 
 logger = logging.getLogger(__name__)
@@ -24,6 +25,7 @@ registrierung_bp = Blueprint("registrierung", __name__)
 
 NAME_MAX_LAENGE = 100   # wie Nutzer.name
 FEHLER_BEREITS_REGISTRIERT = 'Diese E-Mail ist bereits registriert.'
+FEHLER_EMAIL_UNGUELTIG = 'Bitte eine gültige E-Mail-Adresse angeben.'
 
 # Antworten von /api/register: "code" waehlt im Formular die uebersetzte Meldung
 # (translations.json a_err_<code>). Die Rohmeldung des Mailservers geht nie an den
@@ -69,6 +71,14 @@ def register_nutzer_core(name, email, sprache, land, gruppe, ip=None, rollback_o
     """
     # Name landet in Mails mit unserem Absender: Zeilenumbrueche raus, Laenge begrenzen.
     name = re.sub(r'\s+', ' ', name or '').strip()[:NAME_MAX_LAENGE]
+    # Sicherheitspruefung 30.11.2026: Adresse pruefen, uebrige Felder auf die Spaltenlaenge bzw. bekannte
+    # Werte begrenzen (vorher ungeprueft -> auf PostgreSQL Fehler 500, beliebige Werte in sprache/gruppe).
+    email = (email or '').strip().lower()
+    if not email_gueltig(email):
+        return None, FEHLER_EMAIL_UNGUELTIG
+    sprache = sprache if sprache in LANGS else 'de'
+    land = kuerzen(land, 100)
+    gruppe = kuerzen(gruppe, 50) or 'allgemein'
     if Nutzer.query.filter_by(email=email).first():
         return None, FEHLER_BEREITS_REGISTRIERT
 
@@ -221,7 +231,7 @@ def api_register():
     # Browser schicken eine angehakte Checkbox als "on" mit, eine leere gar nicht.
     newsletter = (request.form.get("newsletter") or "").strip().lower() in ("on", "1", "true", "ja")
 
-    if not email:
+    if not email_gueltig(email):
         return _api_fehler('email', 400)
 
     vorhanden = Nutzer.query.filter_by(email=email).first()
