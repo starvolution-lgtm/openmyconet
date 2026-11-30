@@ -197,14 +197,16 @@ def _sporist_rolle_pruefen(eintrag):
 
 # --- Mails -------------------------------------------------------------------------------------
 
-def _senden(empfaenger, betreff, titel, zeilen, cta_text=None, cta_url=None):
+def _senden(empfaenger, betreff, titel, zeilen, cta_text=None, cta_url=None, lang='de'):
     if not empfaenger:
         return
+    from omn.seitentexte import Seitentexte
+    gruss = Seitentexte('mitteilungen', lang)('mail_sp_gruss')
     msg = Message(subject=betreff, recipients=[empfaenger])
-    msg.body = '\n\n'.join(zeilen + ([f'{cta_text}: {cta_url}'] if cta_url else [])
-                           + ['Viele Grüße\nRobert Jank\nOpenMycoNet'])
+    msg.body = '\n\n'.join([*zeilen, *([f'{cta_text}: {cta_url}'] if cta_url else []),
+                            f'{gruss}\nRobert Jank\nOpenMycoNet'])
     msg.html = render_template('transaktions_email.html', titel=titel, zeilen=zeilen, cta_text=cta_text,
-                               cta_url=cta_url, unterschrift=['Viele Grüße', 'Robert Jank', 'OpenMycoNet'])
+                               cta_url=cta_url, unterschrift=[gruss, 'Robert Jank', 'OpenMycoNet'], mail_lang=lang)
     try:
         mail.send(msg)
     except Exception as e:   # Mailfehler duerfen den Ablauf nicht anhalten
@@ -215,70 +217,96 @@ def _admin_adresse():
     return os.getenv('ADMIN_NOTIFY_EMAIL') or os.getenv('MAIL_USERNAME')
 
 
+# Seit 30.11.2026 in der Sprache des Kontos (Robby: Sporists koennen bald auch aus dem Ausland kommen).
+# Texte in omn/daten/seiten/mitteilungen.json (mail_sp_*); Admin-Mails bleiben deutsch.
+_DATUM = {'de': '%d.%m.%Y', 'en': '%d/%m/%Y', 'nl': '%d-%m-%Y', 'fr': '%d/%m/%Y', 'es': '%d/%m/%Y'}
+
+
+def _sprache(eintrag):
+    from omn.i18n import LANGS
+    from omn.models import Nutzer
+    konto = Nutzer.query.filter_by(email=(eintrag.email or '').lower()).first()
+    return konto.sprache if konto is not None and konto.sprache in LANGS else 'de'
+
+
+def _texte(eintrag):
+    from omn.seitentexte import Seitentexte
+    lang = _sprache(eintrag)
+    M = Seitentexte('mitteilungen', lang)
+
+    def T(key, **werte):
+        text = M(key)
+        for name, wert in werte.items():
+            text = text.replace('{' + name + '}', str(wert))
+        return text
+    return lang, T
+
+
+def _euro_in(betrag, lang):
+    return f'€{betrag:.2f}' if lang == 'en' else _euro(betrag)
+
+
+def _datum_in(tag, lang):
+    return tag.strftime(_DATUM.get(lang, '%d.%m.%Y'))
+
+
 def mail_anfrage_eingegangen(eintrag):
     """Nach dem Absenden: Bestaetigung an den Antragsteller + Hinweis an den Admin."""
     from omn.foerderer import _base_url
-    _senden(eintrag.email, 'Deine Sporist-Anfrage bei OpenMycoNet', 'Deine Anfrage ist eingegangen', [
-        'Hallo,',
-        f'vielen Dank für deine Anfrage, „{eintrag.firma}“ als Sporist vorzustellen.',
-        ('Wir prüfen jetzt, ob die vorgesehene Förderung mit den Grundsätzen von OpenMycoNet vereinbar ist. '
-         'Nach der Annahme erhältst du eine E-Mail mit den Informationen zur Zahlung. Bis dahin ist nichts '
-         'zu bezahlen.'),
-    ])
+    lang, T = _texte(eintrag)
+    _senden(eintrag.email, T('mail_sp_eingang_betreff'), T('mail_sp_eingang_titel'), [
+        T('mail_sp_hallo'), T('mail_sp_eingang_1', firma=eintrag.firma), T('mail_sp_eingang_2'),
+    ], lang=lang)
     _senden(_admin_adresse(), f'Neue Sporist-Anfrage: {eintrag.firma}', 'Neue Sporist-Anfrage', [
         'Eine neue Sporist-Anfrage wartet auf Prüfung (noch keine Zahlung).',
         f'Unternehmen: {eintrag.firma}', f'Ansprechpartner: {eintrag.ansprechpartner or "(nicht angegeben)"}',
         f'E-Mail: {eintrag.email}', f'Website: {eintrag.website or "(nicht angegeben)"}',
         f'Jahresbeitrag: {_euro(eintrag.betrag)}', f'Beschreibung: {eintrag.beschreibung}',
+        f'Sprache des Kontos: {lang}',
     ], 'Im Admin prüfen', f'{_base_url()}/admin/foerderer')
 
 
 def _mail_annahme(eintrag):
-    _senden(eintrag.email, 'Deine Sporist-Anfrage wurde angenommen', 'Deine Anfrage wurde angenommen', [
-        'Hallo,',
-        f'wir freuen uns: Deine Anfrage für „{eintrag.firma}“ als Sporist ist angenommen.',
-        (f'Auf der Zahlungsseite kannst du deinen Jahresbeitrag von {_euro(eintrag.betrag)} per PayPal oder '
-         f'per Banküberweisung leisten. Bitte innerhalb von {ZAHLUNGSFRIST.days} Tagen.'),
-        ('Nach Eingang des Jahresbeitrags veröffentlichen wir deinen Eintrag und stellen dir eine Rechnung '
-         'zur Verfügung. Er bleibt ab der Veröffentlichung zwölf Monate sichtbar.'),
-    ], 'Zur Zahlungsseite', zahlungsseite_url(eintrag))
+    lang, T = _texte(eintrag)
+    _senden(eintrag.email, T('mail_sp_annahme_betreff'), T('mail_sp_annahme_titel'), [
+        T('mail_sp_hallo'), T('mail_sp_annahme_1', firma=eintrag.firma),
+        T('mail_sp_annahme_2', betrag=_euro_in(eintrag.betrag, lang), tage=ZAHLUNGSFRIST.days),
+        T('mail_sp_annahme_3'),
+    ], T('mail_sp_annahme_knopf'), zahlungsseite_url(eintrag), lang=lang)
 
 
 def _mail_veroeffentlicht(eintrag, zahlung, verlaengerung):
-    from omn.foerderer import _base_url
     from urllib.parse import quote
+
+    from omn.foerderer import _base_url
+    lang, T = _texte(eintrag)
+    datum = _datum_in(zahlung.zeitraum_bis, lang)
     if verlaengerung:
-        titel, satz = 'Deine Förderung ist verlängert', (
-            f'vielen Dank! Dein Eintrag für „{eintrag.firma}“ ist jetzt bis zum {_datum(zahlung.zeitraum_bis)} '
-            f'verlängert.')
+        titel, satz = T('mail_sp_verlaengert_titel'), T('mail_sp_verlaengert_1', firma=eintrag.firma, datum=datum)
     else:
-        titel, satz = 'Dein Sporist-Eintrag ist online', (
-            f'vielen Dank für deine Unterstützung! Dein Eintrag für „{eintrag.firma}“ ist jetzt auf der '
-            f'Webseite zu sehen und bleibt bis zum {_datum(zahlung.zeitraum_bis)} sichtbar.')
-    _senden(eintrag.email, f'{titel} – Rechnung {zahlung.rechnung_nr}', titel, [
-        'Hallo,', satz,
-        'Rechtzeitig vor Ablauf melden wir uns bei dir. Eine automatische Verlängerung findet nicht statt.',
-    ], f'Rechnung {zahlung.rechnung_nr} herunterladen',
-        f'{_base_url()}/foerderer/rechnung?t={quote(zahlung.rechnung_token)}')
+        titel, satz = T('mail_sp_online_titel'), T('mail_sp_online_1', firma=eintrag.firma, datum=datum)
+    _senden(eintrag.email, T('mail_sp_rechnung_betreff', titel=titel, nr=zahlung.rechnung_nr), titel, [
+        T('mail_sp_hallo'), satz, T('mail_sp_online_2'),
+    ], T('mail_sp_rechnung_knopf', nr=zahlung.rechnung_nr),
+        f'{_base_url()}/foerderer/rechnung?t={quote(zahlung.rechnung_token)}', lang=lang)
 
 
 def _mail_erinnerung(eintrag):
-    _senden(eintrag.email, 'Deine Förderung von OpenMycoNet endet bald', 'Deine Förderung endet bald', [
-        'Hallo,',
-        f'dein Eintrag für „{eintrag.firma}“ ist noch bis zum {_datum(eintrag.laeuft_ab_am)} sichtbar.',
-        ('Wenn du OpenMycoNet weiterhin unterstützen möchtest, kannst du deinen Eintrag mit einem weiteren '
-         'Jahresbeitrag um zwölf Monate verlängern. Er schließt dann nahtlos an. Eine automatische '
-         'Verlängerung findet nicht statt.'),
-    ], 'Eintrag verlängern', zahlungsseite_url(eintrag))
+    lang, T = _texte(eintrag)
+    _senden(eintrag.email, T('mail_sp_erinnerung_betreff'), T('mail_sp_erinnerung_titel'), [
+        T('mail_sp_hallo'),
+        T('mail_sp_erinnerung_1', firma=eintrag.firma, datum=_datum_in(eintrag.laeuft_ab_am, lang)),
+        T('mail_sp_erinnerung_2'),
+    ], T('mail_sp_erinnerung_knopf'), zahlungsseite_url(eintrag), lang=lang)
 
 
 def _mail_verfallen(eintrag):
-    _senden(eintrag.email, 'Deine Sporist-Anfrage ist abgelaufen', 'Deine Anfrage ist abgelaufen', [
-        'Hallo,',
-        (f'für deine angenommene Anfrage für „{eintrag.firma}“ ist innerhalb von {ZAHLUNGSFRIST.days} Tagen '
-         f'keine Zahlung eingegangen. Die Anfrage ist deshalb abgelaufen.'),
-        f'Du kannst jederzeit eine neue Anfrage stellen: {SPORIST_SEITE}',
-    ])
+    lang, T = _texte(eintrag)
+    seite = SPORIST_SEITE + ('' if lang == 'de' else f'?lang={lang}')
+    _senden(eintrag.email, T('mail_sp_verfallen_betreff'), T('mail_sp_verfallen_titel'), [
+        T('mail_sp_hallo'), T('mail_sp_verfallen_1', firma=eintrag.firma, tage=ZAHLUNGSFRIST.days),
+        T('mail_sp_verfallen_2', seite=seite),
+    ], lang=lang)
 
 
 def _mail_admin_zahlung(eintrag, zahlung):

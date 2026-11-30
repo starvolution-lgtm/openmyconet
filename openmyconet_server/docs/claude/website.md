@@ -111,3 +111,26 @@ Datenschutzerklärung Abschnitt `karte`: Einwilligung, Art. 6 Abs. 1 lit. a.
 und Unterschrift, Footer-Link „Über den Initiator“, in `llms.txt` + Audit-Listen. Dieselbe Seite dient im
 wissenschaftlichen Austausch der Kenntnisnahme (Details `docs/claude/austausch.md`). Bilder klein halten:
 Unterschrift absichtlich nur 300 px (nicht druckfähig), Originalscan nie auf den Server.
+
+## Stand nach der Neuordnung (29./30.11.2026)
+- **Alle öffentlichen Seiten** laufen auf `site/kombi_base.html`; das alte `site/base.html` und `register.css`
+  sind gelöscht. Kleine Seiten (Kontakt, Status, Persönliche Worte, Presse) nutzen `kl-rahmen` aus
+  `seiten/klein_seiten.css` – Inhalt an der gemeinsamen linken Kante (1180er-Raster), Textspalte 760 px.
+- **Kästen**: zwei feste Innenabstände für alle Unterseiten (`kombi-rahmen.css`, Block „Einheitliche
+  Innenabstände“): Hinweiskästen 18/22 px, große Einschübe 26/32 px. Neue Kastenklassen dort ergänzen.
+- **Presse** `/presse`: `omn/daten/seiten/presse.json`, Sprachfilter als Links, Einträge aus `presseeintrag`.
+- **Unterstützer**: Startseite + Leiste „Unterstützt von“ zeigen Sporists **und** Hyphists gemeinsam
+  (`zufalls_unterstuetzer`), `rel="sponsored"` nur bei Sporists; Hyphists mit Logo, Fachgebiet (`kat_*` in
+  `unterstuetzer.json`), Beschreibung und Link. Logos in festem Feld (SVG ohne eigene Breite wurde 0 px).
+- **Systemmitteilungen + Fehlerseiten**: `site/mitteilung.html` (Kontext marke/titel/absaetze/art/formular/
+  links), Texte `omn/daten/seiten/mitteilungen.json`. Bestätigung, Abmelden, Einwilligung, „Diskussion nicht
+  mehr folgen“, alte `/register`-Antwort, 400/403/404/405/429/500 (`omn/errors.py`; `/api`, `/admin`, `/mcc`
+  behalten die schlichte Antwort; 500 fällt auf `fehler_500.html` zurück, wenn selbst das Rendern scheitert).
+- **Sprache**: Server bleibt deterministisch (?lang → Cookie → de, kein Accept-Language). Seit 30.11.2026
+  zeigt `kombi-rahmen.js` beim ersten Besuch einen **Sprachhinweis** in der Browsersprache (Texte
+  `sprachhinweis_*` in `rahmen.json`), bewusst **kein** automatisches Umschalten (Google-Zuordnung,
+  Lesesprache ≠ Browsersprache; Entscheidung Robby).
+- **Handy-Menü** scrollt selbst (`max-height` + `overflow-y`), sonst waren untere Einträge unerreichbar.
+- **Mitgliederbereich** (`dashboard_base.html` + `mitglieder.css`): Kopf/Fuß wie die Website, Reiter,
+  Texte `omn/daten/seiten/mitglieder.json`; Datenlabor im selben Rahmen. Login-Link: GET zeigt nur
+  „Jetzt anmelden“ (`dashboard_anmelden.html`), erst POST löst ein (Link-Scanner).

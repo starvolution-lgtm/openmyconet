@@ -240,3 +240,17 @@ def test_aufraeumen_behaelt_logos_eingereichter_antraege(tmp_path):
     geloescht = c.aufraeumen(str(tmp_path), {'prev_aaa.png', 'prev_aaa-logo.webp'})
     assert geloescht == ['prev_bbb.png']
     assert sorted(os.listdir(tmp_path)) == ['logo_fest.png', 'prev_aaa-logo.webp', 'prev_aaa.png']
+
+
+def test_sporist_mails_in_der_sprache_des_kontos(app):
+    """30.11.2026 (Robby): Sporists können auch aus dem Ausland kommen -> Mails in der Sprache des Kontos."""
+    with app.app_context():
+        e = _eintrag(app, status='angenommen', email='firma@example.nl')
+        db.session.add(Nutzer(name='Firma', email='firma@example.nl', sprache='nl', bestaetigt=True, token='tok-nl'))
+        db.session.commit()
+        eintrag = db.session.get(Foerderer, e) if isinstance(e, int) else Foerderer.query.filter_by(token='tok-s').one()
+        with mail.record_messages() as ausgehend:
+            sporist._mail_annahme(eintrag)
+        assert ausgehend[0].subject == 'Je Sporist-aanvraag is aangenomen'
+        assert 'Met vriendelijke groet' in ausgehend[0].body and 'binnen 30 dagen' in ausgehend[0].body
+        assert 'lang="nl"' in ausgehend[0].html

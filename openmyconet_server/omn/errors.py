@@ -89,7 +89,7 @@ def _unbehandelte_exception(e):
     aufrufen koennen -- Flask ruft registrierte errorhandler unter TESTING=True
     standardmaessig nicht auf (PROPAGATE_EXCEPTIONS), siehe test_errors.py."""
     if isinstance(e, HTTPException):
-        return e  # 404/403/400/... unveraendert durchreichen -- kein "Fehler"
+        return _http_fehlerseite(e)  # 404/403/400/... -- kein "Fehler" fuers Protokoll
 
     from omn.models import Fehlerprotokoll  # spaeter Import: keine Zirkularitaet beim App-Start
 
@@ -112,7 +112,47 @@ def _unbehandelte_exception(e):
     except Exception:
         logger.exception('Fehlerprotokollierung selbst fehlgeschlagen')
 
-    return render_template('fehler_500.html'), 500
+    return _fehlerseite(500)
+
+
+# Fehlerseiten im Stil der Website (30.11.2026, Robby): vorher englischer Werkzeug-Standardtext
+# („404 Not Found“) bzw. eine alte deutsche 500-Seite. Schnittstellen (/api/…) und Verwaltung
+# (/admin, /mcc) bekommen weiter die schlichte Standardantwort.
+_FEHLERSEITEN = (400, 403, 404, 405, 429)
+_OHNE_FEHLERSEITE = ('/api/', '/admin', '/mcc', '/static/', '/uploads/')
+
+
+def _http_fehlerseite(e):
+    if e.code not in _FEHLERSEITEN or request.path.startswith(_OHNE_FEHLERSEITE):
+        return e
+    try:
+        return _fehlerseite(e.code)
+    except Exception:
+        logger.exception('Fehlerseite %s konnte nicht erzeugt werden', e.code)
+        return e
+
+
+def _fehlerseite(code):
+    """Systemmitteilung (site/mitteilung.html) in der Sprache der Anfrage. Faellt bei 500 auf die
+    schlichte alte Seite zurueck, falls selbst das Rendern scheitert (z. B. Datenbank weg)."""
+    try:
+        from flask import g
+
+        from omn.seitentexte import Seitentexte
+        lang = getattr(g, 'lang', None) or 'de'
+        g.lang = lang
+        T = Seitentexte('mitteilungen', lang)
+        mit_lang = '' if lang == 'de' else f'?lang={lang}'
+        seite = render_template('site/mitteilung.html', marke=T('fehler_marke').replace('{code}', str(code)),
+                                titel=T(f'fehler_{code}_titel'), absaetze=[T(f'fehler_{code}_text')],
+                                art='fehler',
+                                links=[('/' + mit_lang, T('zur_startseite')), ('/kontakt' + mit_lang, T('zum_kontakt'))])
+        return seite, code, {'X-Robots-Tag': 'noindex'}
+    except Exception:
+        if code != 500:
+            raise
+        logger.exception('Fehlerseite 500 im Website-Stil fehlgeschlagen, schlichte Fassung')
+        return render_template('fehler_500.html'), 500
 
 
 def init_errors(app):

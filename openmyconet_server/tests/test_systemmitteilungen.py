@@ -55,3 +55,26 @@ def test_alle_mitteilungstexte_fuenfsprachig():
     texte = json.loads(Path('omn/daten/seiten/mitteilungen.json').read_text(encoding='utf-8'))['texte']
     for key, werte in texte.items():
         assert set(werte) == {'de', 'en', 'nl', 'fr', 'es'}, key
+
+
+def test_fehlerseiten_im_website_stil(client):
+    """30.11.2026: vorher englischer Standardtext „404 Not Found“."""
+    r = client.get('/gibt-es-nicht?lang=fr')
+    seite = r.get_data(as_text=True)
+    assert r.status_code == 404 and 'class="stil-kombi' in seite and 'Page introuvable' in seite
+    assert 'Erreur 404' in seite and 'href="/?lang=fr"' in seite and 'noindex' in seite
+    r = client.post('/kontakt')
+    assert r.status_code == 405 and 'Impossible' in r.get_data(as_text=True)   # Sprache aus dem Cookie (fr)
+    # Schnittstellen und Verwaltung behalten die schlichte Antwort
+    assert 'stil-kombi' not in client.get('/api/gibt-es-nicht').get_data(as_text=True)
+    assert 'stil-kombi' not in client.get('/admin/gibt-es-nicht').get_data(as_text=True)
+
+
+def test_fehlerseite_500_im_website_stil(app):
+    from omn.errors import _unbehandelte_exception
+    with app.test_request_context('/kaputt'):
+        try:
+            raise RuntimeError('Test')
+        except RuntimeError as exc:
+            antwort = _unbehandelte_exception(exc)
+    assert antwort[1] == 500 and 'Da ist etwas schiefgelaufen' in antwort[0] and 'stil-kombi' in antwort[0]

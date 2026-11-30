@@ -943,7 +943,7 @@ def test_datenschutzerklaerung_abschnitt_austausch(client):
 
 
 def test_bestand_kooperationsmail_unveraendert(app):
-    """Regression: die Mails der Kooperationen behalten Wortlaut und Betreff."""
+    """Regression: Betreff der Kooperationsmails; seit 30.11.2026 in der Sprache des Kontos (hier de)."""
     n = Nutzer(name='Partner', email='partner@example.com', bestaetigt=True, ist_hyphist=True)
     db.session.add(n)
     db.session.commit()
@@ -960,12 +960,12 @@ def test_bestand_kooperationsmail_unveraendert(app):
     assert [m.subject for m in ausgehend] == [
         'OpenMycoNet — Neue Aufgabe: Vertrag prüfen',
         'OpenMycoNet — Aufgabe erledigt: Vertrag prüfen',
-        'OpenMycoNet — Aufgabe wieder geoeffnet: Vertrag prüfen',
-        'OpenMycoNet — Neuer Kommentar: Kurzer Hinweis',
+        'OpenMycoNet — Aufgabe wieder geöffnet: Vertrag prüfen',
+        'OpenMycoNet — Neue Nachricht: Kurzer Hinweis',   # wie im Mitgliederbereich (Nachrichten)
     ]
-    assert 'Kooperation "Koop GmbH"' in ausgehend[0].body
+    assert 'Es gibt Neues in eurer Kooperation „Koop GmbH“' in ausgehend[0].body
     assert '<html lang="de">' in ausgehend[0].html
-    assert 'Das OpenMycoNet-Team' in ausgehend[0].html
+    assert 'Dein OpenMycoNet-Team' in ausgehend[0].html
 
 
 # --- Seit 26.10.2026: Start-Themenraum, Aufgaben nur auf Wunsch, eigene Knoepfe -----------

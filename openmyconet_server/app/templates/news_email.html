@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ mail_lang or 'de' }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,13 +34,13 @@
 </tr>
 <tr>
 <td style="padding:22px 32px 36px 32px;">
-<a href="{{ url }}" style="display:inline-block; background:#2b6a45; color:#ffffff; font-family:Arial,Helvetica,sans-serif; font-weight:bold; font-size:14px; letter-spacing:0.03em; text-decoration:none; padding:12px 26px; border-radius:0;">Beitrag lesen &rarr;</a>
+<a href="{{ url }}" style="display:inline-block; background:#2b6a45; color:#ffffff; font-family:Arial,Helvetica,sans-serif; font-weight:bold; font-size:14px; letter-spacing:0.03em; text-decoration:none; padding:12px 26px; border-radius:0;">{{ lesen_text or 'Beitrag lesen' }} &rarr;</a>
 </td>
 </tr>
 <tr>
 <td style="padding:20px 32px; background:#0b2c20; color:#93ab98; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:1.7;">
-Du bekommst diese Mail, weil du dich bei OpenMycoNet registriert hast.<br>
-<a href="{{ abmelde_url }}" style="color:#f0c870;">Keine E-Mails mehr erhalten</a>
+{{ grund_text or 'Du bekommst diese Mail, weil du dich bei OpenMycoNet registriert hast.' }}<br>
+<a href="{{ abmelde_url }}" style="color:#f0c870;">{{ abmelden_text or 'Keine E-Mails mehr erhalten' }}</a>
 &nbsp;&middot;&nbsp;
 <a href="https://www.openmyconet.de" style="color:#f0c870;">www.openmyconet.de</a>
 </td>

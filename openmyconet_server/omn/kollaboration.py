@@ -472,16 +472,35 @@ def _benachrichtige(kontext, autor, art, detail):
             cta_url=admin_link,
         )
     else:
+        # Seit 30.11.2026 in der Sprache des Kontos (Mitgliederbereich ist fuenfsprachig); Ereignisnamen wie
+        # im Fachlichen Austausch, eigene Texte in omn/daten/seiten/mitglieder.json (mail_kb_*)
+        from omn.models import Nutzer
+        from omn.seitentexte import Seitentexte
         empfaenger = partner_mail
+        if isinstance(kontext, Foerderer):
+            konto = db.session.get(Nutzer, kontext.nutzer_id) if kontext.nutzer_id else None
+        else:
+            konto = getattr(kontext, 'nutzer', None)
+        lang = konto.sprache if konto is not None and konto.sprache in LANGS else 'de'
+        M = Seitentexte('mitglieder', lang)
+        if isinstance(kontext, Foerderer):
+            titel = M('mail_kb_titel_koop')
+            zeile = M('mail_kb_zeile_koop').replace('{firma}', kontext.firma or '')
+        else:
+            titel = M('mail_kb_titel_knoten')
+            zeile = M('mail_kb_zeile_knoten').replace('{id}', str(getattr(kontext, 'knoten_id', kontext.id)))
+        ereignis = f'{t("austausch_ereignis_" + art, lang)}: {detail}'
+        knopf, team = M('mail_kb_knopf'), M('mail_bew_team')
+        partner_link += '' if lang == 'de' else f'?lang={lang}'
         betreff = f'OpenMycoNet — {ereignis}'
-        koerper = (f'Es gibt eine Aktualisierung in eurem Kollaborationsbereich '
-                   f'({bereich}):\n\n{ereignis}\n\nOeffnen: {partner_link}\n\n'
-                   f'Das OpenMycoNet-Team\nhttps://www.openmyconet.de\n')
+        koerper = f'{zeile}\n\n{ereignis}\n\n{knopf}: {partner_link}\n\n{team}\nhttps://www.openmyconet.de\n'
         html = render_template(
             'transaktions_email.html',
-            titel='Update in eurem Kollaborationsbereich',
-            zeilen=[f'Es gibt eine Aktualisierung in eurem Kollaborationsbereich ({bereich}):', ereignis],
-            cta_text='Kollaborationsbereich öffnen',
+            mail_lang=lang,
+            fusszeile=team,
+            titel=titel,
+            zeilen=[zeile, ereignis],
+            cta_text=knopf,
             cta_url=partner_link,
         )
 

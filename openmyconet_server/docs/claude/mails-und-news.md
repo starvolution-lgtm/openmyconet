@@ -133,3 +133,16 @@ Artikeltext (Quill) bleiben unverändert. **Förderer-Logos** genauso: beim Uplo
 zusätzlich `<name>-logo.webp` (in 320×200 eingepasst, SVG/GIF nie), `/foerderer.html` nimmt per
 `foerderer_logo()` die kleine Fassung, falls vorhanden; `bilder-verkleinern` erledigt beide Ordner.
 Tests `tests/test_bildgroessen.py`.
+
+## Mails im Website-Stil + Sprachen (30.11.2026)
+- Vorlagen `transaktions_email.html`, `news_email.html`, `newsletter_email.html`: hell (Papier), Kopf/Fuß
+  waldgrün mit goldener Linie, `width:100%; max-width:600px` (Handy). Farben nur dort ändern.
+- In der **Sprache des Kontos** (Texte `mitteilungen.json` bzw. `mitglieder.json`): Bestätigung der
+  Registrierung (`mail_reg_*`, Link mit `?lang=`), Einwilligung in Neuigkeiten (`mail_ew_*`),
+  Benachrichtigungen Messknoten/Kooperation an den Partner (`mail_kb_*`, Ereignisnamen
+  `austausch_ereignis_*`), Rahmen der News-Mail (`mail_news_*`), Hinweis bei Bewerbung mit Adresse eines
+  bestehenden Kontos (`mail_bew_*`), Sporist-Mails (`mail_sp_*`, Sprache über das Konto mit derselben
+  E-Mail; Datum/Betrag im Format der Sprache).
+- **Bleiben deutsch**: alle Mails an den Admin; die Alt-Weg-Mails in `foerderer.py`
+  (`_mail_foerderer`, `_mail_zahlung_eingegangen`, „Sie“, nur Anträge vor dem 27.11.2026 im Status pending).
+- Rund-Mails: Name wird maskiert ins HTML gesetzt (`escape`), auch in der Admin-Vorschau.

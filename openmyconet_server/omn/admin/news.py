@@ -25,6 +25,7 @@ from omn.extensions import db
 from omn.i18n import LANGS
 from omn.mailer import mailqueue_einreihen
 from omn.models import News, Nutzer
+from omn.seitentexte import Seitentexte
 from omn.zeit import utcnow
 
 ALLOWED_IMAGE_EXT = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
@@ -190,14 +191,18 @@ def _news_nachrichten_bauen(news, sprachen):
             subject=f'OpenMycoNet: {news.titel}', recipients=[n.email],
             extra_headers=_list_unsubscribe_header(abmelde_url),
         )
+        # Rahmen der Mail in der Sprache des Kontos (30.11.2026); der Beitrag selbst bleibt in seiner Sprache
+        lang = _empfaenger_sprache(n)
+        M = Seitentexte('mitteilungen', lang)
         msg.html = render_template(
-            'news_email.html', news=news, exzerpt=exzerpt, url=url, abmelde_url=abmelde_url
+            'news_email.html', news=news, exzerpt=exzerpt, url=url, abmelde_url=abmelde_url, mail_lang=lang,
+            lesen_text=M('mail_news_lesen'), grund_text=M('mail_news_grund'), abmelden_text=M('mail_news_abmelden'),
         )
         msg.body = (
             f'{news.titel}\n'
             + (f'{news.untertitel}\n' if news.untertitel else '')
-            + f'\n{exzerpt}\n\nBeitrag lesen: {url}\n\n'
-            f'---\nKeine E-Mails mehr: {abmelde_url}\nOpenMycoNet · https://www.openmyconet.de'
+            + f'\n{exzerpt}\n\n{M("mail_news_lesen")}: {url}\n\n'
+            f'---\n{M("mail_news_abmelden")}: {abmelde_url}\nOpenMycoNet · https://www.openmyconet.de'
         )
         nachrichten.append(msg)
     return nachrichten

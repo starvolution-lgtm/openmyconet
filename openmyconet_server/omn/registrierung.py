@@ -147,34 +147,23 @@ def einwilligung_nachricht(nutzer, bestand=False):
     Seite) meldet an; wer nichts tut, bekommt keine Rund-Mails.
     bestand=True: einmalige Nachfrage an Bestandsnutzer (`flask einwilligung-anfragen`)."""
     url = einwilligung_url(nutzer)
-    if bestand:
-        zeilen = [
-            f'Hallo {nutzer.name},',
-            'wir haben unsere E-Mail-Einstellungen überarbeitet: Newsletter und '
-            'News-Benachrichtigungen schicken wir ab sofort nur noch, wenn du '
-            'ausdrücklich zugestimmt hast.',
-            'Möchtest du weiterhin über Neuigkeiten von OpenMycoNet informiert werden? '
-            'Dann bestätige das bitte über den Knopf unten. Wenn nicht, musst du nichts '
-            'tun: Du bekommst dann keine weiteren Rund-Mails, dein Konto bleibt bestehen.',
-        ]
-        betreff = 'OpenMycoNet — Möchtest du weiter Neuigkeiten bekommen?'
-    else:
-        zeilen = [
-            f'Hallo {nutzer.name},',
-            'du möchtest per E-Mail über Neuigkeiten von OpenMycoNet informiert werden. '
-            'Bitte bestätige das über den Knopf unten.',
-            'Warst du das nicht? Dann ignoriere diese Mail einfach, es passiert nichts.',
-        ]
-        betreff = 'OpenMycoNet — Bitte bestätige: Neuigkeiten per E-Mail'
-    msg = Message(subject=betreff, recipients=[nutzer.email])
-    msg.body = '\n\n'.join([*zeilen, url, 'Das OpenMycoNet-Team\nhttps://www.openmyconet.de']) + '\n'
+    # Seit 30.11.2026 in der Sprache des Kontos (Texte mitteilungen.json, mail_ew_*)
+    from omn.seitentexte import Seitentexte
+    lang = nutzer.sprache if nutzer.sprache in LANGS else 'de'
+    M = Seitentexte('mitteilungen', lang)
+    art = 'bestand' if bestand else 'neu'
+    zeilen = [M('mail_reg_hallo').replace('{name}', nutzer.name or ''), M(f'mail_ew_{art}_1'), M(f'mail_ew_{art}_2')]
+    msg = Message(subject=M(f'mail_ew_{art}_betreff'), recipients=[nutzer.email])
+    msg.body = '\n\n'.join([*zeilen, url, M('mail_team') + '\nhttps://www.openmyconet.de']) + '\n'
     msg.html = render_template(
         'transaktions_email.html',
-        titel='Neuigkeiten per E-Mail',
+        mail_lang=lang,
+        fusszeile=M('mail_team'),
+        titel=M('einwilligen_titel'),
         zeilen=zeilen,
-        cta_text='Ja, ich möchte Neuigkeiten bekommen',
+        cta_text=M('einwilligen_knopf'),
         cta_url=url,
-        hinweis='Du kannst dich in jeder Rund-Mail mit einem Klick wieder abmelden.',
+        hinweis=M('mail_ew_hinweis'),
     )
     return msg
 

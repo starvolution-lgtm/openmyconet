@@ -27,7 +27,7 @@ def test_unbehandelte_exception_wird_protokolliert(app):
         try:
             raise ValueError('kaputt gegangen')
         except ValueError as exc:
-            _antwort, status = _unbehandelte_exception(exc)
+            status = _unbehandelte_exception(exc)[1]
         assert status == 500
         eintrag = Fehlerprotokoll.query.order_by(Fehlerprotokoll.id.desc()).first()
         assert eintrag is not None

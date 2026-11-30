@@ -294,6 +294,7 @@ SEITEN = [
     ("ueber-openmyconet", "ueber_openmyconet", "uo_titel", None, ()),
     ("unsere-sporists", "unterstuetzer", "sp_titel", ("sp_",), ()),
     ("unsere-hyphists", "unterstuetzer", "hy_titel", ("hy_",), ()),
+    ("presse", "presse", "titel", ("lead", "anfrage_"), ()),   # 30.11.2026
 ]
 
 # Seitenbausteine ohne Inhalt (Navigation, Knöpfe, Datumszeile)
@@ -400,7 +401,7 @@ SEITEN_PFAD = {"leben-im-boden": "/leben-im-boden", "was-wir-wissen": "/was-wir-
                "wo-wir-stehen": "/wo-wir-stehen", "biocomm": "/biocomm", "biocomm-hardware": "/biocomm/hardware",
                "biocomm-software": "/biocomm/software", "biocomm-datenlabor": "/biocomm/datenlabor",
                "mitmachen": "/mitmachen", "sporist-werden": "/sporist-werden", "ueber-openmyconet": "/ueber-openmyconet",
-               "unsere-sporists": "/unsere-sporists", "unsere-hyphists": "/unsere-hyphists",
+               "unsere-sporists": "/unsere-sporists", "unsere-hyphists": "/unsere-hyphists", "presse": "/presse",
                "forschungsfragen": "/was-wir-herausfinden", "projektstand": "/wo-wir-stehen"}
 
 
