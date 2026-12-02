@@ -1,7 +1,7 @@
 """Rechnungs-Pflichtangaben (Robby 02.12.2026): volle Absenderanschrift, Steuernummer/USt-IdNr. aus der .env,
 Rechnungsanschrift des Sporists (Pflichtfeld im Antrag, im Admin nachtragbar)."""
-
-from pypdf import PdfReader
+import fpdf
+import pytest
 from werkzeug.security import generate_password_hash
 
 from conftest import eingeloggt
@@ -16,8 +16,26 @@ ANTRAG = {
 }
 
 
+_GESCHRIEBEN = []
+
+
+@pytest.fixture(autouse=True)
+def _pdf_mitschnitt(monkeypatch):
+    """Schneidet den Text mit, den die Rechnung in das PDF schreibt (fpdf komprimiert die Seiten, und ein
+    PDF-Leser waere eine zusaetzliche Abhaengigkeit nur fuer diesen Test)."""
+    _GESCHRIEBEN.clear()
+    for name in ('cell', 'multi_cell'):
+        original = getattr(fpdf.FPDF, name)
+
+        def mitschreiben(self, w=None, h=None, text='', *a, _original=original, **kw):
+            _GESCHRIEBEN.append(str(kw.get('txt', text) or ''))
+            return _original(self, w, h, text, *a, **kw)
+        monkeypatch.setattr(fpdf.FPDF, name, mitschreiben)
+
+
 def _pdf_text(pfad):
-    return '\n'.join(seite.extract_text() for seite in PdfReader(pfad).pages)
+    assert pfad.endswith('.pdf')
+    return '\n'.join(_GESCHRIEBEN)
 
 
 def test_antrag_ohne_rechnungsanschrift_abgelehnt(client):
