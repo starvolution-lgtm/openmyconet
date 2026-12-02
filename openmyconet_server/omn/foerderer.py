@@ -90,9 +90,25 @@ def _antrag_pruefen(data):
         fehler.append(_fehler('fehler_beschreibung'))
     if not _email_gueltig(data['email']):
         fehler.append(_fehler('fehler_email'))
+    if 'rechnungsanschrift' in data and not _anschrift_vollstaendig(data['rechnungsanschrift']):
+        fehler.append(_fehler('fehler_rechnungsanschrift'))
     if not (MIN_BETRAG <= data['betrag'] <= MAX_BETRAG):
         fehler.append(_fehler('fehler_betrag', min=MIN_BETRAG, max=MAX_BETRAG))
     return fehler
+
+
+ANSCHRIFT_MAX = 300
+
+
+def _anschrift(wert):
+    """Rechnungsanschrift (02.12.2026): Zeilen getrimmt, Leerzeilen weg, hoechstens 6 Zeilen / 300 Zeichen."""
+    zeilen = [z.strip() for z in (wert or '').splitlines() if z.strip()]
+    return '\n'.join(zeilen[:6])[:ANSCHRIFT_MAX]
+
+
+def _anschrift_vollstaendig(anschrift):
+    """Grobe Pruefung: genug Text und eine Ziffer (Hausnummer/PLZ). Ersetzt keine echte Adresspruefung."""
+    return len(anschrift) >= 10 and any(c.isdigit() for c in anschrift)
 
 
 def _email_gueltig(email):
@@ -229,6 +245,7 @@ def antrag():
             'website': (request.form.get('website') or '').strip(),
             'kategorie': (request.form.get('kategorie') or '').strip(),
             'email': (request.form.get('email') or '').strip(),
+            'rechnungsanschrift': _anschrift(request.form.get('rechnungsanschrift')),
             'betrag': _parse_float(request.form.get('betrag'), 50),
         }
         fehler.extend(_antrag_pruefen(data))
@@ -271,6 +288,7 @@ def antrag():
             'website': (request.form.get('website') or '').strip(),
             'kategorie': (request.form.get('kategorie') or '').strip(),
             'email': (request.form.get('email') or '').strip(),
+            'rechnungsanschrift': _anschrift(request.form.get('rechnungsanschrift')),
             'betrag': _parse_float(request.form.get('betrag'), 50),
             'logo': (request.form.get('logo_datei') or '').strip(),
         }
@@ -295,6 +313,7 @@ def antrag():
             website=data['website'],
             kategorie=data['kategorie'],
             email=data['email'],
+            rechnungsanschrift=data['rechnungsanschrift'],
             betrag=data['betrag'],
             logo_datei=data['logo'],
         )
@@ -625,6 +644,26 @@ def _rechnung_pdf_pfad(nr):
     return os.path.join(directory, f'{nr}.pdf')
 
 
+RECHNUNG_ABSENDER = 'Robert Jank'
+RECHNUNG_ANSCHRIFT = 'Backesweg 32a, 63477 Maintal, Deutschland'   # wie Impressum (omn/rechtstexte.json)
+
+
+def steuer_angaben():
+    """Steuernummer und/oder USt-IdNr. fuer die Rechnung (Pflichtangabe nach § 14 Abs. 4 UStG ab 250 EUR).
+    Stehen in der .env des Servers (traegt Robby selbst ein, wie die Bankdaten), nicht im Git."""
+    angaben = []
+    if (nr := (os.getenv('RECHNUNG_STEUERNUMMER') or '').strip()):
+        angaben.append(('Steuernummer', nr))
+    if (ust := (os.getenv('RECHNUNG_UST_IDNR') or '').strip()):
+        angaben.append(('USt-IdNr.', ust))
+    return angaben
+
+
+def _pdf_text(text):
+    """Die PDF-Standardschrift kann nur Latin-1; andere Zeichen (z. B. ł, Ş) als '?' statt Absturz."""
+    return (text or '').encode('latin-1', 'replace').decode('latin-1')
+
+
 def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id, leistung=None, bezahlt_text=None, schluss=None):
     """Rechnungs-PDF. Ohne die Schluesselwoerter der alte Wortlaut (Foerderer-Rechnungen vor dem
     27.11.2026); der neue Sporist-Ablauf (omn/sporist.py) uebergibt Leistung mit Zeitraum, Zahlungsweg
@@ -642,7 +681,10 @@ def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id, leistung=None, bezahlt
     pdf.cell(0, 10, 'OpenMycoNet', ln=1)
     pdf.set_font('Helvetica', '', 9)
     pdf.set_text_color(80, 120, 80)
-    pdf.cell(0, 5, 'Robert Jank · Maintal, Deutschland · kontakt@openmyconet.de · www.openmyconet.de', ln=1)
+    pdf.cell(0, 5, f'{RECHNUNG_ABSENDER} · {RECHNUNG_ANSCHRIFT}', ln=1)
+    pdf.cell(0, 5, 'kontakt@openmyconet.de · www.openmyconet.de', ln=1)
+    for lbl, val in steuer_angaben():
+        pdf.cell(0, 5, f'{lbl}: {val}', ln=1)
     pdf.ln(6)
 
     pdf.set_draw_color(10, 96, 64)
@@ -671,10 +713,14 @@ def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id, leistung=None, bezahlt
     pdf.set_font('Helvetica', 'B', 10)
     pdf.cell(0, 7, 'Rechnungsempfänger:', ln=1)
     pdf.set_font('Helvetica', '', 10)
-    pdf.cell(0, 6, foerderer.firma, ln=1)
-    pdf.cell(0, 6, foerderer.email, ln=1)
+    pdf.cell(0, 6, _pdf_text(foerderer.firma), ln=1)
+    if foerderer.ansprechpartner:
+        pdf.cell(0, 6, _pdf_text(f'z. Hd. {foerderer.ansprechpartner}'), ln=1)
+    for zeile in (foerderer.rechnungsanschrift or '').splitlines():
+        pdf.cell(0, 6, _pdf_text(zeile), ln=1)
+    pdf.cell(0, 6, _pdf_text(foerderer.email), ln=1)
     if foerderer.website:
-        pdf.cell(0, 6, foerderer.website, ln=1)
+        pdf.cell(0, 6, _pdf_text(foerderer.website), ln=1)
     pdf.ln(6)
 
     pdf.set_fill_color(240, 248, 240)

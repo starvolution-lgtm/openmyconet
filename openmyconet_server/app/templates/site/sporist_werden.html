@@ -8,6 +8,24 @@
 {%- set lang = current_lang() -%}
 {% block title %}{{ T('sw_titel')|striptags }} – OpenMycoNet{% endblock %}
 {% block meta_description %}{{ T('sw_einstieg_1')|striptags }}{% endblock %}
+{% block extra_meta %}
+{#- Linkvorschau für LinkedIn & Co. (02.12.2026), Muster wie presse.html #}
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.openmyconet.de/sporist-werden">
+<meta property="og:site_name" content="OpenMycoNet">
+<meta property="og:title" content="{{ T('sw_titel')|striptags }} – OpenMycoNet">
+<meta property="og:description" content="{{ T('sw_einstieg_1')|striptags }}">
+<meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenMycoNet — Citizen Science für Mykorrhiza-Netzwerke">
+<meta property="og:locale" content="{{ {'de':'de_DE','en':'en_US','nl':'nl_NL','fr':'fr_FR','es':'es_ES'}[lang] }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ T('sw_titel')|striptags }} – OpenMycoNet">
+<meta name="twitter:description" content="{{ T('sw_einstieg_1')|striptags }}">
+<meta name="twitter:image" content="https://www.openmyconet.de/og-image.jpg">
+{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
@@ -52,12 +70,11 @@
       <p>{{ T('sw_leistung_1') }}</p>
     </div>
     <ul class="sw-eintrag">
-      <li>{{ T('sw_leistung_name') }}</li>
-      <li>{{ T('sw_leistung_logo') }}</li>
-      <li>{{ T('sw_leistung_text') }}</li>
-      <li>{{ T('sw_leistung_link') }}</li>
+      <li>{{ T('sw_leistung_wechsel') }}</li>
+      <li>{{ T('sw_leistung_uebersicht') }}</li>
     </ul>
     <div class="u-text ww-mitte">
+      <p class="leise">{{ T('sw_leistung_groesse') }}</p>
       <p>{{ T('sw_leistung_2') }}</p>
     </div>
   </section>

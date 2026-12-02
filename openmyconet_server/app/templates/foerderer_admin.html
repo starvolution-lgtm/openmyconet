@@ -8,6 +8,7 @@
 
 <p class="info">Sporist-Anfragen kommen als „eingereicht“ an: annehmen (Mail mit Zahlungslink), dann wird der Eintrag mit der Zahlung (PayPal automatisch, Überweisung hier verbuchen) veröffentlicht, mit Rechnung. Kooperationsanfragen („pending“) werden hier freigeschaltet. Der alte Ablauf mit Zahlung vor der Prüfung ist seit 30.11.2026 entfernt.</p>
 
+{% if steuer_fehlt %}<p class="err">⚠ Auf den Rechnungen fehlt die Steuernummer: <code>RECHNUNG_STEUERNUMMER</code> (und ggf. <code>RECHNUNG_UST_IDNR</code>) in der <code>.env</code> des Servers eintragen, dann <code>systemctl --user restart omn</code>.</p>{% endif %}
 {% if nachricht %}<p class="msg">{{ nachricht }}</p>{% endif %}
 {% if fehler %}<p class="err">{{ fehler }}</p>{% endif %}
 
@@ -35,6 +36,15 @@
     {% endif %}
     {% if f.typ == 'foerderer' %}
     <div class="feld"><label>Beitrag</label><p>{{ '%.2f'|format(f.betrag) }} € {% if f.paypal_txn_id %}· PayPal-Txn {{ f.paypal_txn_id }} · Rechnung {{ f.rechnung_nr }}{% endif %}</p></div>
+    <div class="feld"><label>Rechnungsanschrift</label>
+        <form method="post" class="anschrift-form">
+            <input type="hidden" name="foerderer_id" value="{{ f.id }}">
+            <input type="hidden" name="action" value="anschrift">
+            <textarea name="rechnungsanschrift" rows="3" maxlength="300" placeholder="fehlt – Straße, PLZ, Ort, Land">{{ f.rechnungsanschrift or '' }}</textarea>
+            <button type="submit">Anschrift speichern</button>
+        </form>
+        {% if not f.rechnungsanschrift %}<p class="err">⚠ Ohne Anschrift fehlt sie auch auf der Rechnung – bitte vor der Zahlung nachtragen.</p>{% endif %}
+    </div>
     {% for z in zahlungen.get(f.id, []) %}
     <div class="feld"><label>Jahresbeitrag {{ loop.revindex }}</label><p>{{ '%.2f'|format(z.betrag) }} € · {{ 'PayPal ' ~ z.paypal_txn_id if z.art == 'paypal' else 'Überweisung' }} · {{ z.zeitraum_von.strftime('%d.%m.%Y') }}–{{ z.zeitraum_bis.strftime('%d.%m.%Y') }} · Rechnung {{ z.rechnung_nr }}</p></div>
     {% endfor %}

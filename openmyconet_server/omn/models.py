@@ -238,6 +238,7 @@ class Foerderer(db.Model):
     gegenleistung_erwartet = db.Column(db.Text, default='')  # nur bei Kooperationsanfragen: was sich der Antragsteller von OpenMycoNet wuenscht
     ansprechpartner = db.Column(db.String(120), default='')  # Pflicht bei kooperation, optional bei foerderer
     email = db.Column(db.String(180), nullable=False)
+    rechnungsanschrift = db.Column(db.Text, default='')  # Sporist: Anschrift fuer die Rechnung (Pflicht seit 02.12.2026)
     betrag = db.Column(db.Float, default=50.0)
     logo_datei = db.Column(db.String(255), default='')
     paypal_txn_id = db.Column(db.String(128), default='')

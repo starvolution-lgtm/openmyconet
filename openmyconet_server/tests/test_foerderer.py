@@ -9,6 +9,7 @@ GUELTIGE_ANTRAG_DATEN = {
     'website': 'https://testfirma.example',
     'kategorie': 'Sonstiges',
     'email': 'firma@example.com',
+    'rechnungsanschrift': 'Hauptstraße 1\n60311 Frankfurt am Main',
     'betrag': '100',
 }
 

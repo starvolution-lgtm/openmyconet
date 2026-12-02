@@ -138,6 +138,15 @@ selbst ein; ohne IBAN/Inhaber zeigt die Seite nur PayPal. Alt-Zustände `pending
 (Anträge vor dem 27.11.) laufen über den alten Weg weiter. Kooperationen (Hyphists): `oeffentlich_nennen`
 (Häkchen im Formular, Bestand = ja), nur dann in der öffentlichen Liste. Tests `tests/test_sporist.py`.
 
+**Rechnungs-Pflichtangaben (seit 02.12.2026, Robby):** Absenderanschrift fest im Code
+(`RECHNUNG_ANSCHRIFT` in `omn/foerderer.py`, wie Impressum – bei Umzug beides ändern), **Steuernummer**
+(`RECHNUNG_STEUERNUMMER`) und optional **USt-IdNr.** (`RECHNUNG_UST_IDNR`) aus der `.env` (trägt Robby selbst
+ein, nie die persönliche Steuer-Identifikationsnummer); fehlen beide, warnt `/admin/foerderer`. Empfänger:
+`foerderer.rechnungsanschrift` (Pflichtfeld im Antrag, im Admin nachtragbar, max. 6 Zeilen/300 Zeichen).
+Fremde Zeichen außerhalb Latin-1 werden im PDF zu „?“ (Standardschrift). Kleinunternehmer-Hinweis § 19 UStG
+steht fest auf jeder Rechnung – bei Wegfall der Regelung muss die Rechnung Umsatzsteuer ausweisen (Umbau).
+Tests `tests/test_rechnung_pflichtangaben.py`.
+
 ## Fehler-Monitoring
 `omn/errors.py` (`init_errors(app)`): unbehandelte Exceptions → rotierende Logdatei
 (`instance/logs/app.log`), Zeile in `Fehlerprotokoll` (Admin: `/admin/fehler`),

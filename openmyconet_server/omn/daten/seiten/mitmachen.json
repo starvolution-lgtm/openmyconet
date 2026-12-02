@@ -870,39 +870,32 @@
    "es": "Qué incluye"
   },
   "sw_leistung_1": {
-   "de": "Als Sporist erhält dein Unternehmen für zwölf Monate einen Eintrag auf unserer Webseite mit:",
-   "en": "As a Sporist, your company receives an entry on our website for twelve months with:",
-   "nl": "Als Sporist krijgt je bedrijf twaalf maanden lang een vermelding op onze website met:",
-   "fr": "En tant que Sporist, ton entreprise bénéficie pendant douze mois d’une fiche sur notre site avec :",
-   "es": "Como Sporist, tu empresa recibe durante doce meses una entrada en nuestra web con:"
+   "de": "Als Sporist wird dein Unternehmen zwölf Monate lang auf unserer Webseite sichtbar:",
+   "en": "As a Sporist, your company is visible on our website for twelve months:",
+   "nl": "Als Sporist is je bedrijf twaalf maanden lang zichtbaar op onze website:",
+   "fr": "En tant que Sporist, ton entreprise est visible sur notre site pendant douze mois :",
+   "es": "Como Sporist, tu empresa es visible en nuestra web durante doce meses:"
   },
-  "sw_leistung_name": {
-   "de": "Unternehmensname,",
-   "en": "company name,",
-   "nl": "bedrijfsnaam,",
-   "fr": "le nom de l’entreprise,",
-   "es": "nombre de la empresa,"
+  "sw_leistung_wechsel": {
+   "de": "Dein Unternehmenslogo erscheint mit einem Link zu deiner Webseite auf allen Seiten über dem Seitenende und auf der Startseite, im Wechsel mit den Logos der anderen Unterstützer.",
+   "en": "Your company logo, linked to your website, appears above the footer on every page and on the home page, alternating with the logos of our other supporters.",
+   "nl": "Je bedrijfslogo verschijnt met een link naar je website op alle pagina’s boven de voettekst en op de startpagina, afwisselend met de logo’s van de andere ondersteuners.",
+   "fr": "Le logo de ton entreprise, avec un lien vers ton site, apparaît au-dessus du pied de page sur toutes les pages ainsi que sur la page d’accueil, en alternance avec les logos des autres soutiens.",
+   "es": "El logotipo de tu empresa, con un enlace a tu web, aparece encima del pie de página en todas las páginas y en la página de inicio, alternándose con los logotipos de los demás colaboradores."
   },
-  "sw_leistung_logo": {
-   "de": "Unternehmenslogo,",
-   "en": "company logo,",
-   "nl": "bedrijfslogo,",
-   "fr": "le logo de l’entreprise,",
-   "es": "logotipo de la empresa,"
+  "sw_leistung_uebersicht": {
+   "de": "Auf unserer Übersichtsseite „Unsere Sporists“ stellen wir dein Unternehmen mit Namen, Logo, einer kurzen Beschreibung und einem Link zu deiner Webseite vor.",
+   "en": "On our overview page “Our Sporists” we present your company with its name, logo, a short description and a link to your website.",
+   "nl": "Op onze overzichtspagina „Onze Sporists” stellen we je bedrijf voor met naam, logo, een korte beschrijving en een link naar je website.",
+   "fr": "Sur notre page de présentation « Nos Sporists », nous présentons ton entreprise avec son nom, son logo, une courte description et un lien vers ton site.",
+   "es": "En nuestra página de resumen «Nuestros Sporists» presentamos tu empresa con su nombre, su logotipo, una breve descripción y un enlace a tu web."
   },
-  "sw_leistung_text": {
-   "de": "einer kurzen Beschreibung,",
-   "en": "a short description,",
-   "nl": "een korte beschrijving,",
-   "fr": "une courte description,",
-   "es": "una breve descripción,"
-  },
-  "sw_leistung_link": {
-   "de": "einem Link zur Unternehmenswebseite.",
-   "en": "a link to the company website.",
-   "nl": "een link naar de website van het bedrijf.",
-   "fr": "un lien vers le site web de l’entreprise.",
-   "es": "un enlace a la web de la empresa."
+  "sw_leistung_groesse": {
+   "de": "Die Logos werden in einheitlichen Feldern gezeigt: über dem Seitenende 96 × 40 Pixel auf hellem Grund, auf der Startseite 120 × 75 Pixel mit dem Unternehmensnamen darunter, auf der Übersichtsseite bis zu 160 × 100 Pixel. Eher breite als hohe Logos kommen dabei am besten zur Geltung.",
+   "en": "Logos are shown in uniform boxes: above the footer at 96 × 40 pixels on a light background, on the home page at 120 × 75 pixels with the company name below, and on the overview page at up to 160 × 100 pixels. Wide rather than tall logos work best.",
+   "nl": "De logo’s worden in gelijke vakken getoond: boven de voettekst 96 × 40 pixels op een lichte achtergrond, op de startpagina 120 × 75 pixels met de bedrijfsnaam eronder, op de overzichtspagina tot 160 × 100 pixels. Brede logo’s komen beter tot hun recht dan hoge.",
+   "fr": "Les logos sont affichés dans des cadres uniformes : au-dessus du pied de page en 96 × 40 pixels sur fond clair, sur la page d’accueil en 120 × 75 pixels avec le nom de l’entreprise en dessous, et sur la page de présentation jusqu’à 160 × 100 pixels. Les logos plutôt larges que hauts rendent le mieux.",
+   "es": "Los logotipos se muestran en recuadros uniformes: encima del pie de página a 96 × 40 píxeles sobre fondo claro, en la página de inicio a 120 × 75 píxeles con el nombre de la empresa debajo y en la página de resumen hasta 160 × 100 píxeles. Los logotipos más anchos que altos son los que mejor se ven."
   },
   "sw_leistung_2": {
    "de": "Darüber hinaus stehen dir alle Möglichkeiten eines Mycelists offen, einschließlich des Zugangs zum Datenlabor und zu den wissenschaftlichen Themenräumen.",

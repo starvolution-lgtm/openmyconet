@@ -43,11 +43,12 @@
   <dl class="fo-angaben">
     <div><dt>{{ T('feld_jahresbeitrag') }}</dt><dd>{{ ('%.2f'|format(data.betrag))|replace('.', ',') }} €</dd></div>
     <div><dt>{{ T('kurz_email') }}</dt><dd>{{ data.email }}</dd></div>
+    <div><dt>{{ T('feld_rechnungsanschrift') }}</dt><dd class="fo-zeilen">{{ data.rechnungsanschrift }}</dd></div>
     {% if data.ansprechpartner %}<div><dt>{{ T('feld_ansprechpartner') }}</dt><dd>{{ data.ansprechpartner }}</dd></div>{% endif %}
   </dl>
   <form class="fo-aktion" method="post" action="/foerderer/antrag">
     <input type="hidden" name="action" value="submit">
-    {{ versteckt(data, ['firma', 'ansprechpartner', 'beschreibung', 'website', 'kategorie', 'email', 'betrag']) }}
+    {{ versteckt(data, ['firma', 'ansprechpartner', 'beschreibung', 'website', 'kategorie', 'email', 'rechnungsanschrift', 'betrag']) }}
     <input type="hidden" name="logo_datei" value="{{ data.logo or '' }}">
     <button type="submit" class="mm-knopf">{{ T('anfrage_senden') }}</button>
     <a class="fo-zurueck" href="/foerderer/antrag">{{ T('eintrag_bearbeiten') }}</a>
@@ -79,6 +80,7 @@
       <label class="mm-feld fo-betrag-frei"><span>{{ T('feld_eigener_betrag') }}</span><input type="number" name="betrag" min="50" step="1" value="{{ betrag }}"></label>
     </fieldset>
     <label class="mm-feld"><span>{{ T('feld_email_antrag') }} <i>({{ T('feld_email_antrag_hinweis') }})</i></span><input type="email" name="email" required autocomplete="email" value="{{ data.email or '' }}"></label>
+    <label class="mm-feld"><span>{{ T('feld_rechnungsanschrift') }} <i>({{ T('feld_rechnungsanschrift_hinweis') }})</i></span><textarea name="rechnungsanschrift" rows="3" minlength="10" maxlength="300" required autocomplete="street-address">{{ data.rechnungsanschrift or '' }}</textarea></label>
     <p class="fo-hinweis">{{ T('antrag_gleichwertig')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</p>
     <button type="submit" class="mm-knopf">{{ T('vorschau_ansehen') }}</button>
   </form>

@@ -45,7 +45,7 @@ def test_logo_upload_speichert_bereinigtes_svg(client, app):
     daten = {
         'action': 'preview', 'firma': 'Testfirma GmbH',
         'beschreibung': 'x' * 30, 'kategorie': 'Technologie',
-        'betrag': '50', 'email': 'chef@testfirma.de',
+        'betrag': '50', 'email': 'chef@testfirma.de', 'rechnungsanschrift': 'Weg 2, 63477 Maintal',
     }
     daten['logo'] = (io.BytesIO(BOESES_SVG), 'logo.svg')
     resp = client.post('/foerderer/antrag', data=daten,

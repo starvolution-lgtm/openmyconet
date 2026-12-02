@@ -5,6 +5,7 @@ from omn import kollaboration, sporist
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db
+from omn.foerderer import steuer_angaben
 from omn.models import Bewerbung, Foerderer, Knoten
 from omn.roles import hyphist_setzen, nutzer_finden_oder_anlegen, sporist_setzen
 from omn.zeit import utcnow
@@ -106,6 +107,13 @@ def foerderer_admin():
                 nachricht = (f'Überweisung über {betrag:.2f} € verbucht: "{eintrag.firma}" ist veröffentlicht '
                              f'bis {zahlung.zeitraum_bis.strftime("%d.%m.%Y")}, Rechnung {zahlung.rechnung_nr} '
                              f'an {eintrag.email} geschickt.')
+        elif request.form.get('action') == 'anschrift' and eintrag.typ == 'foerderer':
+            # Rechnungsanschrift nachtragen/korrigieren (02.12.2026); gilt fuer kuenftige Rechnungen.
+            from omn.foerderer import _anschrift
+            eintrag.rechnungsanschrift = _anschrift(request.form.get('rechnungsanschrift'))
+            db.session.commit()
+            protokollieren('sporist_anschrift', f'#{eintrag.id} {eintrag.firma}')
+            nachricht = f'Rechnungsanschrift von "{eintrag.firma}" gespeichert.'
         elif request.form.get('action') == 'reject':
             eintrag.status = 'rejected'
             eintrag.status_geaendert_am = utcnow()
@@ -128,4 +136,5 @@ def foerderer_admin():
     for z in SporistZahlung.query.order_by(SporistZahlung.bezahlt_am.desc()).all():
         zahlungen.setdefault(z.foerderer_id, []).append(z)
     return render_template('foerderer_admin.html', liste=liste, nachricht=nachricht, fehler=fehler,
-                           zahlungen=zahlungen, min_betrag=sporist.MIN_BETRAG)
+                           zahlungen=zahlungen, min_betrag=sporist.MIN_BETRAG,
+                           steuer_fehlt=not steuer_angaben())

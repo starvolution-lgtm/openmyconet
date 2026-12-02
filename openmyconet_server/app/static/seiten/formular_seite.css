@@ -72,3 +72,4 @@
   .fo-angaben>div,.fo-angaben-breit>div,.fo-weg .fo-angaben>div{grid-template-columns:1fr}
   .fo-wege{grid-template-columns:1fr}
 }
+.fo-angaben dd.fo-zeilen{white-space:pre-line}   /* Rechnungsanschrift mehrzeilig (02.12.2026) */
