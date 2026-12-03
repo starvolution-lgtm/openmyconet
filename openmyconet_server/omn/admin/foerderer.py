@@ -91,22 +91,43 @@ def foerderer_admin():
             db.session.commit()
             protokollieren('foerderer_freigegeben', f'#{eintrag.id} {eintrag.firma}')
             nachricht = f'"{eintrag.firma}" ist jetzt live auf der Fördererseite.'
-        elif request.form.get('action') == 'annehmen' and eintrag.typ == 'foerderer'                 and eintrag.status == 'eingereicht':
-            # Neuer Sporist-Ablauf (27.11.2026): Annahme -> Mail mit Link zur Zahlungsseite
-            sporist.annehmen(eintrag)
-            protokollieren('sporist_angenommen', f'#{eintrag.id} {eintrag.firma}')
-            nachricht = f'"{eintrag.firma}" angenommen. Die Mail mit dem Link zur Zahlungsseite ist verschickt.'
-        elif request.form.get('action') == 'ueberweisung' and eintrag.typ == 'foerderer'                 and eintrag.status in ('angenommen', 'active', 'abgelaufen'):
-            betrag = request.form.get('betrag', type=float)
-            if not betrag or betrag < sporist.MIN_BETRAG:
-                fehler = f'Bitte den eingegangenen Betrag angeben (mindestens {sporist.MIN_BETRAG} €).'
+        elif request.form.get('action') == 'annehmen' and eintrag.typ == 'foerderer' \
+                and eintrag.status in ('eingereicht', 'vorgemerkt'):
+            # Sporist-Ablauf (27.11.2026): Annahme -> Platz reservieren + Mail mit Link zur Zahlungsseite
+            try:
+                sporist.annehmen(eintrag)
+            except sporist.PlatzFehler as f:
+                fehler = f'„{eintrag.firma}“ nicht angenommen: {f}'
             else:
-                zahlung = sporist.zahlung_verbuchen(eintrag, betrag, 'ueberweisung')
-                protokollieren('sporist_ueberweisung', f'#{eintrag.id} {eintrag.firma} {betrag:.2f} '
-                               f'{zahlung.rechnung_nr}')
-                nachricht = (f'Überweisung über {betrag:.2f} € verbucht: "{eintrag.firma}" ist veröffentlicht '
-                             f'bis {zahlung.zeitraum_bis.strftime("%d.%m.%Y")}, Rechnung {zahlung.rechnung_nr} '
-                             f'an {eintrag.email} geschickt.')
+                protokollieren('sporist_angenommen', f'#{eintrag.id} {eintrag.firma}')
+                nachricht = (f'"{eintrag.firma}" angenommen, Platz reserviert bis '
+                             f'{(sporist.heute_berlin() + sporist.zahlungsfrist()).strftime("%d.%m.%Y")}. '
+                             'Die Mail mit dem Link zur Zahlungsseite ist verschickt.')
+        elif request.form.get('action') == 'vormerkung_loeschen' and eintrag.status == 'vorgemerkt':
+            from omn.aufbewahrung import _logo_pfade
+            pfade = _logo_pfade(eintrag.logo_datei)
+            db.session.delete(eintrag)
+            db.session.commit()
+            kollaboration.dateien_entfernen(pfade)
+            protokollieren('sporist_vormerkung_geloescht', f'#{foerderer_id} {eintrag.firma}')
+            nachricht = f'Vormerkung "{eintrag.firma}" gelöscht (mit Logo).'
+        elif request.form.get('action') == 'ueberweisung' and eintrag.typ == 'foerderer' \
+                and eintrag.status in ('angenommen', 'active', 'abgelaufen'):
+            betrag = request.form.get('betrag', type=float)
+            unten, oben = sporist.beitrag_grenzen()
+            if not betrag or not sporist.beitrag_erlaubt(betrag):
+                fehler = f'Bitte den eingegangenen Betrag angeben ({unten}–{oben} €).'
+            else:
+                try:
+                    zahlung = sporist.zahlung_verbuchen(eintrag, betrag, 'ueberweisung')
+                except sporist.PlatzFehler as f:
+                    fehler = f'Überweisung nicht verbucht: {f}'
+                else:
+                    protokollieren('sporist_ueberweisung', f'#{eintrag.id} {eintrag.firma} {betrag:.2f} '
+                                   f'{zahlung.rechnung_nr}')
+                    nachricht = (f'Überweisung über {betrag:.2f} € verbucht: "{eintrag.firma}" ist veröffentlicht '
+                                 f'bis {zahlung.zeitraum_bis.strftime("%d.%m.%Y")}, Rechnung {zahlung.rechnung_nr} '
+                                 f'an {eintrag.email} geschickt.')
         elif request.form.get('action') == 'anschrift' and eintrag.typ == 'foerderer':
             # Rechnungsanschrift nachtragen/korrigieren (02.12.2026); gilt fuer kuenftige Rechnungen.
             from omn.foerderer import _anschrift
@@ -126,15 +147,44 @@ def foerderer_admin():
         else:
             fehler = 'Ungültige Aktion.'
 
-    liste = Foerderer.query.order_by(
-        db.case((Foerderer.status.in_(['eingereicht', 'pending', 'zahlung_eingegangen']), 0),
-                (Foerderer.status == 'angenommen', 1), else_=2),
-        Foerderer.erstellt_am.desc()
-    ).all()
+    return _ansicht(nachricht, fehler)
+
+
+# Reiter der Verwaltung (Entwurf 6, 03.12.2026): (Schluessel, Titel, Filter)
+ANSICHTEN = [
+    ('anfragen', 'Anfragen', lambda f: f.status in ('eingereicht', 'pending', 'zahlung_eingegangen')),
+    ('angenommen', 'Angenommen', lambda f: f.status == 'angenommen'),
+    ('aktiv', 'Aktiv', lambda f: f.typ == 'foerderer' and f.status == 'active'),
+    ('vorgemerkt', 'Vorgemerkt', lambda f: f.status == 'vorgemerkt'),
+    ('abgelaufen', 'Abgelaufen / verfallen', lambda f: f.typ == 'foerderer'
+     and f.status in ('abgelaufen', 'verfallen', 'rejected')),
+    ('hyphists', 'Hyphists', lambda f: f.typ == 'kooperation' and f.status != 'pending'),
+]
+HANDLUNG = ('anfragen', 'vorgemerkt')   # Reiter mit Zaehler-Hervorhebung, aelteste zuerst
+
+
+def _ansicht(nachricht, fehler):
+    from omn import einstellungen as E
+    from omn import laender
     from omn.models import SporistZahlung
+    alle = Foerderer.query.order_by(Foerderer.erstellt_am.asc()).all()
+    reiter = [(schluessel, titel, [f for f in alle if passt(f)]) for schluessel, titel, passt in ANSICHTEN]
+    gewaehlt = request.args.get('ansicht')
+    if gewaehlt not in {r[0] for r in reiter}:
+        gewaehlt = next((r[0] for r in reiter if r[0] in HANDLUNG and r[2]), 'aktiv')
+    liste = next(r[2] for r in reiter if r[0] == gewaehlt)
+    if gewaehlt not in HANDLUNG:
+        liste = list(reversed(liste))
     zahlungen = {}
     for z in SporistZahlung.query.order_by(SporistZahlung.bezahlt_am.desc()).all():
         zahlungen.setdefault(z.foerderer_id, []).append(z)
-    return render_template('foerderer_admin.html', liste=liste, nachricht=nachricht, fehler=fehler,
-                           zahlungen=zahlungen, min_betrag=sporist.MIN_BETRAG,
-                           steuer_fehlt=not steuer_angaben())
+    jahr = sporist.heute_berlin().year
+    unten, oben = sporist.beitrag_grenzen()
+    return render_template(
+        'foerderer_admin.html', liste=liste, reiter=reiter, gewaehlt=gewaehlt, handlung=HANDLUNG,
+        nachricht=nachricht, fehler=fehler, zahlungen=zahlungen, min_betrag=unten, max_betrag=oben,
+        jahr=jahr, plaetze=sporist.plaetze_stand(jahr), umsatz=sporist.umsatz_stand(jahr),
+        freigegeben=E.zahlungen_freigegeben(), annehmen={f.id: sporist.annehmen_moeglich(f) for f in liste},
+        land_name=laender.name, frist_tage=sporist.zahlungsfrist().days,
+        # Steuernummer-Hinweis nur noch, wenn Beitraege ueber 250 EUR erlaubt sind (Rechnung ueber Kleinbetrag)
+        steuer_fehlt=oben > 250 and not steuer_angaben())

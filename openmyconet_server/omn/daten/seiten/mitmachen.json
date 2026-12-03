@@ -317,11 +317,11 @@
    "es": "A cambio, presentamos a tu empresa en nuestra web durante doce meses con su nombre, logotipo, una breve descripción y un enlace."
   },
   "jahresbeitrag_hoehe": {
-   "de": "Die Höhe des Jahresbeitrags bestimmst du selbst. Er beginnt bei 50 Euro.",
-   "en": "You decide the amount of the annual contribution yourself. It starts at 50 euros.",
-   "nl": "De hoogte van de jaarlijkse bijdrage bepaal je zelf. Die begint bij 50 euro.",
-   "fr": "Tu fixes toi-même le montant de la contribution annuelle. Il commence à 50 euros.",
-   "es": "Tú decides la cuantía de la aportación anual. Empieza en 50 euros."
+   "de": "Die Höhe des Jahresbeitrags bestimmst du selbst, zwischen {min} und {max} Euro. Sporist werden können derzeit Unternehmen mit Sitz in Deutschland.",
+   "en": "You decide the amount of the annual contribution yourself, between {min} and {max} euros. At present, companies registered in Germany can become Sporists.",
+   "nl": "De hoogte van de jaarlijkse bijdrage bepaal je zelf, tussen {min} en {max} euro. Sporist worden kunnen op dit moment bedrijven die in Duitsland gevestigd zijn.",
+   "fr": "Tu fixes toi-même le montant de la contribution annuelle, entre {min} et {max} euros. Pour l’instant, les entreprises dont le siège est en Allemagne peuvent devenir Sporist.",
+   "es": "Tú decides la cuantía de la aportación anual, entre {min} y {max} euros. Por ahora pueden ser Sporist las empresas con sede en Alemania."
   },
   "gleichwertig": {
    "de": "Alle Sporists werden unabhängig von der Höhe ihres Beitrags gleichwertig dargestellt.",

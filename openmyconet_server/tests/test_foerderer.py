@@ -11,6 +11,7 @@ GUELTIGE_ANTRAG_DATEN = {
     'email': 'firma@example.com',
     'rechnungsanschrift': 'Hauptstraße 1\n60311 Frankfurt am Main',
     'betrag': '100',
+    'land': 'DE',
 }
 
 
@@ -164,7 +165,7 @@ def test_checkout_ohne_vorschau_wird_geprueft(client, app):
 
 # --- Seit 23.10.2026: keine Schluessel in URLs, Rechnungsnummer aus der DB ---
 
-def test_paypal_ruecksprung_ohne_token(client, app, monkeypatch):
+def test_paypal_ruecksprung_ohne_token(client, app, monkeypatch, zahlungen_frei):
     """Zahlungsseite (neuer Ablauf) leitet zu PayPal, ohne Schluessel in der Ruecksprung-URL."""
     monkeypatch.setenv('PAYPAL_EMAIL', 'verkaeufer@example.com')
     _pending_foerderer(app, token='tok-rueck', status='angenommen', typ='foerderer', zahlung_schluessel='zs-rueck')

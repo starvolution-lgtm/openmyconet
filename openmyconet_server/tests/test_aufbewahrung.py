@@ -13,7 +13,8 @@ NICHTS = {'Chat-Verläufe': 0, 'Fehlerprotokoll': 0, 'Kontakt-Antworten': 0, 'Ko
           'Registrierungs-IP': 0,
           'Austausch Profil-Link': 0, 'Austausch Gesprächsbeginn': 0, 'Austausch Vorgeschichte': 0,
           'Austausch nicht angenommen': 0, 'Austausch nur vorbereitet': 0, 'Austausch beendet/gesperrt': 0,
-          'Themenräume ausgeblendete Beiträge': 0, 'abgelehnte/verfallene Sporist-Anfragen': 0}
+          'Themenräume ausgeblendete Beiträge': 0, 'abgelehnte/verfallene Sporist-Anfragen': 0,
+          'abgelaufene Sporist-Vormerkungen': 0}
 
 
 def _anlegen(alter_tage):

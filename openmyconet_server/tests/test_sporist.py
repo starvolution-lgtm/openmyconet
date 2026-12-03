@@ -13,13 +13,17 @@ from omn.models import AdminUser, Foerderer, Nutzer, SporistZahlung
 from omn.zeit import utcnow
 
 
+pytestmark = pytest.mark.usefixtures('zahlungen_frei')
+
+
 class _Verified:
     text = 'VERIFIED'
 
 
 def _eintrag(app, **kw):
     basis = dict(token='tok-s', status='eingereicht', typ='foerderer', firma='Sporist Test GmbH',
-                 beschreibung='Beschreibung', email='sporist@example.com', betrag=80.0)
+                 beschreibung='Beschreibung', email='sporist@example.com', betrag=80.0,
+                 rechnungsanschrift='Weg 1\n63477 Maintal')
     basis.update(kw)
     with app.app_context():
         f = Foerderer(**basis)
@@ -162,7 +166,7 @@ def test_laufzeit_erinnerung_ablauf_verfall(app):
     with app.app_context():
         with mail.record_messages() as ausgehend:
             z = sporist.laufzeit_pruefen(heute)
-        assert z == {'erinnert': 1, 'abgelaufen': 1, 'verfallen': 1}
+        assert z == {'erinnert': 1, 'abgelaufen': 1, 'verfallen': 1, 'vormerk_erinnert': 0}
         assert db.session.get(Foerderer, erinnern).erinnert_am is not None
         assert db.session.get(Foerderer, erinnern).zahlung_schluessel
         assert db.session.get(Foerderer, nicht_jetzt).erinnert_am is None

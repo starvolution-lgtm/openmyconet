@@ -83,7 +83,7 @@
     <div class="u-text ww-mitte">
       <p class="marke">{{ T('sw_beitrag_marke') }}</p>
       <h2>{{ T('sw_beitrag_titel') }}</h2>
-      <p>{{ T('jahresbeitrag_hoehe') }}</p>
+      <p>{{ T('jahresbeitrag_hoehe')|platz(**beitrag_grenzen()) }}</p>
       <p>{{ T('gleichwertig') }}</p>
       <p>{{ T('sw_beitrag_3') }}</p>
     </div>

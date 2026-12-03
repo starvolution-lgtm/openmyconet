@@ -1,0 +1,50 @@
+/* Sporist-Verwaltung + Einstellungen (Stufe A, 03.12.2026), aus den freigegebenen Entwuerfen. Baut auf admin.css auf.
+   Breiten/Positionen der Balken setzt admin_base.html per Skript aus data-breite/data-links (CSP: keine style-Attribute). */
+.e-subnav { display: flex; gap: .3rem; flex-wrap: wrap; margin: .2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
+.e-subnav a { font-family: var(--mono); font-size: .75rem; padding: .45rem .8rem; text-decoration: none; color: var(--ink-soft);
+  border-bottom: 3px solid transparent; }
+.e-subnav a.aktiv { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.e-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 1.6rem; }
+.e-kachel { background: var(--ground-raised); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; box-shadow: var(--shadow); }
+.e-kachel .e-zahl { font-family: var(--display); font-size: 1.6rem; color: var(--accent); line-height: 1.2; }
+.e-kachel .e-was { font-family: var(--mono); font-size: .7rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+.e-kachel .e-klein { font-size: .82rem; color: var(--ink-soft); margin-top: .2rem; }
+.e-kachel.warn { border-color: var(--progress); }
+.e-kachel.warn .e-zahl { color: var(--progress); }
+.e-kachel.gut .e-zahl { color: var(--good); }
+.e-mono { font-family: var(--mono); font-size: .8rem; }
+.e-leise { color: var(--ink-soft); font-size: .82rem; }
+.e-balken { height: 18px; background: var(--ground); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; display: flex; margin: .4rem 0 .2rem; position: relative; }
+.e-balken span { display: block; height: 100%; width: 0; }
+.e-balken .voll { background: var(--accent); }
+.e-balken .res { background: repeating-linear-gradient(45deg, var(--accent-soft), var(--accent-soft) 5px, #c9d8c4 5px, #c9d8c4 10px); }
+.e-balken i { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--progress); }
+.e-balken i.rot { background: var(--blocked); }
+.e-kasten { border-left: 4px solid var(--info); background: var(--info-bg); padding: .6rem .9rem; border-radius: 0 8px 8px 0; font-size: .88rem; margin: .8rem 0; }
+.e-kasten.gelb { border-color: var(--progress); background: var(--progress-bg); }
+.e-kasten.rot { border-color: var(--blocked); background: var(--blocked-bg); }
+.e-schalter { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .75rem; cursor: pointer; }
+.e-schalter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.e-schalter .knopf { width: 38px; height: 20px; border-radius: 10px; background: var(--line); position: relative; display: inline-block; }
+.e-schalter .knopf::after { content: ''; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.e-schalter input:checked + .knopf { background: var(--good); }
+.e-schalter input:checked + .knopf::after { left: 20px; }
+.e-schalter input:focus-visible + .knopf { outline: 2px solid var(--accent); outline-offset: 2px; }
+.e-schalter .an-text, .e-schalter input:checked ~ .aus-text { display: none; }
+.e-schalter input:checked ~ .an-text { display: inline; color: var(--good); }
+.e-schalter .aus-text { color: var(--blocked); }
+.e-abschnitt { background: var(--ground-raised); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.3rem 1.2rem; margin-bottom: 1.2rem; box-shadow: var(--shadow); }
+.e-abschnitt h3 { margin: 0 0 .3rem; font-family: var(--display); }
+.e-einst { display: grid; grid-template-columns: 1fr 200px; gap: .3rem 1.2rem; align-items: center; padding: .55rem 0; border-top: 1px solid var(--line); }
+.e-einst:first-of-type { border-top: 0; }
+.e-einst p { margin: 0; font-size: .8rem; color: var(--ink-soft); }
+.e-einst input, .e-einst select, .e-einst textarea { margin: 0; }
+.e-einst b { font-size: .95rem; }
+.e-einst.breit { grid-template-columns: 1fr; }
+.e-einheit { display: flex; align-items: center; gap: .4rem; }
+.e-einheit input { flex: 1; min-width: 0; }
+.e-einheit span { font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }
+@media (max-width: 640px) { .e-einst { grid-template-columns: 1fr; } }
+.linkknopf[disabled] { opacity: .5; cursor: not-allowed; }
+.aktionen button[disabled] { opacity: .45; cursor: not-allowed; filter: grayscale(.6); }
+.aktionen .e-leise { display: inline-block; margin: .3rem 0 0 .2rem; }

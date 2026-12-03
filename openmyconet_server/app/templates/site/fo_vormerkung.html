@@ -1,0 +1,45 @@
+{#- Vormerkung verlaengern (/foerderer/vormerkung/<schluessel>), seit 03.12.2026.
+    zustand: frage (GET, nur Knopf) | verlaengert (nach POST) | ungueltig. Texte formulare.json vm_*. -#}
+{% extends 'site/kombi_base.html' %}
+{% from 'site/_fo_rahmen.html' import fehlerliste, css %}
+{%- set T = seitentexte('formulare') -%}
+{% block title %}{{ T('vm_titel') }} – OpenMycoNet{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block extra_css %}{{ css() }}{% endblock %}
+{% block body_class %} unterseite{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf fo-kopf">
+    <p class="marke"><a href="/mitmachen#sporist">{{ T('marke_sporist') }}</a></p>
+    {% if zustand == 'ungueltig' %}
+    <h1 id="titel">{{ T('vm_ungueltig_h1') }}</h1>
+    {% elif zustand == 'verlaengert' %}
+    <h1 id="titel">{{ T('vm_danke_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('vm_danke_lead')|platz(firma=e.firma, datum=bis) }}</p></div>
+    {% else %}
+    <h1 id="titel">{{ T('vm_titel') }}</h1>
+    <div class="u-lead"><p>{{ T('vm_lead')|platz(firma=e.firma, datum=bis) }}</p></div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="fo-rahmen">
+  <div class="fo-text">
+  {% if zustand == 'ungueltig' %}
+    <p>{{ T('vm_ungueltig_text') }}</p>
+    <p class="wh-verweise"><a href="/sporist-werden">{{ T('sporist_werden') }}</a></p>
+  {% elif zustand == 'verlaengert' %}
+    <p>{{ T('vm_danke_text') }}</p>
+  {% else %}
+    {{ fehlerliste(fehler, T) }}
+    <p>{{ T('vm_text') }}</p>
+    <form method="post">
+      <p class="fo-aktion"><button type="submit" class="mm-knopf">{{ T('vm_knopf') }}</button></p>
+    </form>
+    <p class="fo-hinweis">{{ T('vm_hinweis') }}</p>
+  {% endif %}
+  </div>
+</div>
+</div>
+{% endblock %}

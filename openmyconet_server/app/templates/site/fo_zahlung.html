@@ -1,5 +1,5 @@
 {#- Zahlung (/foerderer/zahlung/<schluessel>) und Danke (/foerderer/danke) für Sporists, Etappe 4 (28.11.2026).
-    zustand: erste | verlaengerung | danke | wartet | danke_allgemein | ungueltig (aus der Route).
+    zustand: erste | verlaengerung | danke | wartet | danke_allgemein | ungueltig | gesperrt (aus der Route).
     Bankverbindung aus der .env (omn/sporist.py bankdaten), ohne sie nur PayPal. -#}
 {% extends 'site/kombi_base.html' %}
 {% from 'site/_fo_rahmen.html' import schritte, fehlerliste, css %}
@@ -14,6 +14,8 @@
     <p class="marke"><a href="/mitmachen#sporist">{{ T('marke_sporist') }}</a></p>
     {% if zustand == 'ungueltig' %}
     <h1 id="titel">{{ T('zahl_ungueltig_h1') }}</h1>
+    {% elif zustand == 'gesperrt' %}
+    <h1 id="titel">{{ T('zahl_gesperrt_h1') }}</h1>
     {% elif zustand == 'verlaengerung' %}
     <h1 id="titel">{{ T('zahl_verl_h1') }}</h1>
     <div class="u-lead"><p>{{ T('zahl_verl_lead' if e.aktiv else 'zahl_verl_lead_abgelaufen')|platz(firma=e.firma, bis=e.bis) }}</p></div>
@@ -32,7 +34,12 @@
 
 <div class="zone ton-papier von-dunkel wechsel zone-artikel">
 <div class="fo-rahmen">
-  {% if zustand == 'ungueltig' %}
+  {% if zustand == 'gesperrt' %}
+  <div class="fo-text">
+    <p>{{ T('zahl_gesperrt_text') }}</p>
+  </div>
+
+  {% elif zustand == 'ungueltig' %}
   <div class="fo-text">
     <p>{{ T('zahl_ungueltig_text') }}</p>
     <p class="wh-verweise"><a href="/sporist-werden">{{ T('sporist_werden') }}</a></p>
@@ -70,7 +77,7 @@
       <h2 id="fo-paypal">{{ T('zahl_per_paypal') }}</h2>
       <form method="post">
         {% if zustand == 'verlaengerung' %}
-        <label class="mm-feld"><span>{{ T('zahl_betrag_feld') }} <i>({{ T('zahl_betrag_feld_hinweis')|replace('{min}', min_betrag|string) }})</i></span><input type="number" name="betrag" min="{{ min_betrag }}" step="1" value="{{ e.betrag_zahl }}" required></label>
+        <label class="mm-feld"><span>{{ T('zahl_betrag_feld') }} <i>({{ T('zahl_betrag_feld_hinweis')|platz(min=min_betrag, max=max_betrag) }})</i></span><input type="number" name="betrag" min="{{ min_betrag }}" max="{{ max_betrag }}" step="1" value="{{ e.betrag_zahl }}" required></label>
         {% else %}
         <p class="fo-summe">{{ e.betrag }}</p>
         {% endif %}
@@ -93,7 +100,7 @@
     </section>
     {% endif %}
   </div>
-  {% if zustand != 'verlaengerung' %}<p class="fo-hinweis fo-frist">{{ T('zahl_frist') }}</p>{% endif %}
+  {% if zustand != 'verlaengerung' %}<p class="fo-hinweis fo-frist">{{ T('zahl_frist')|platz(tage=frist_tage) }}</p>{% endif %}
   {% endif %}
 </div>
 </div>

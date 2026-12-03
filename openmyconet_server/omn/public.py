@@ -500,6 +500,12 @@ def register(app):
     app.jinja_env.filters['platz'] = platz
     app.jinja_env.filters['verlinke'] = verlinke
     app.jinja_env.globals['umgebung'] = lambda: app.config.get('OMN_ENV', 'prod')
+    # Sporist-Jahresbeitrag (Einstellung, Stufe A 03.12.2026) fuer die Texte auf Mitmachen/Sporist werden
+    def _beitrag_grenzen():
+        from omn import einstellungen
+        unten, oben = einstellungen.beitrag_grenzen()
+        return {'min': unten, 'max': oben}
+    app.jinja_env.globals['beitrag_grenzen'] = _beitrag_grenzen
     # translations.json liegt lokal in app/static/ -- bewusst NICHT ueber asset()
     # (die alte translations.js dort hat ein anderes Format).
     app.jinja_env.globals['translations_json_url'] = lambda: '/translations.json'

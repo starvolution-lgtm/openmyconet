@@ -13,7 +13,10 @@
 <div class="zone ton-dunkel von-dunkel zone-einstieg">
   <div class="u-kopf ws-kopf fo-kopf">
     <p class="marke"><a href="/mitmachen#sporist">{{ T('marke_sporist') }}</a></p>
-    {% if zustand == 'eingereicht' %}
+    {% if zustand == 'eingereicht' and vorgemerkt %}
+    <h1 id="titel">{{ T('vorgemerkt_h1') }}</h1>
+    <div class="u-lead"><p>{{ T('vorgemerkt_lead_' ~ vorgemerkt)|platz(jahr=vorgemerkt_fuer_jahr) }}</p></div>
+    {% elif zustand == 'eingereicht' %}
     <h1 id="titel">{{ T('eingegangen_h1') }}</h1>
     <div class="u-lead"><p>{{ T('antrag_eingegangen_lead') }}</p></div>
     {% elif zustand == 'vorschau' %}
@@ -21,14 +24,22 @@
     <div class="u-lead"><p>{{ T('antrag_vorschau_lead') }}</p></div>
     {% else %}
     <h1 id="titel">{{ T('antrag_formular_h1') }}</h1>
-    <div class="u-lead"><p>{{ T('antrag_formular_lead') }}</p></div>
+    <div class="u-lead"><p>{{ T('antrag_formular_lead') }}</p>
+      {% if regeln.ausland != 'zulassen' %}<p>{{ T('antrag_nur_de_' ~ regeln.ausland) }}</p>{% endif %}</div>
     {% endif %}
   </div>
 </div>
 
 <div class="zone ton-papier von-dunkel wechsel zone-artikel">
 <div class="fo-rahmen">
-  {% if zustand == 'eingereicht' %}
+  {% if zustand == 'eingereicht' and vorgemerkt %}
+  <div class="fo-text">
+    <p>{{ T('vorgemerkt_danach')|platz(datum=vorgemerkt_bis) }}</p>
+    <p>{{ T('vorgemerkt_kein_geld') }}</p>
+    <p class="wh-verweise"><a href="/sporist-werden">{{ T('zurueck_sporist_werden') }}</a></p>
+  </div>
+
+  {% elif zustand == 'eingereicht' %}
   {{ schritte(T, 2) }}
   <div class="fo-text">
     <p>{{ T('antrag_danach_1') }}</p>
@@ -43,17 +54,19 @@
   <dl class="fo-angaben">
     <div><dt>{{ T('feld_jahresbeitrag') }}</dt><dd>{{ ('%.2f'|format(data.betrag))|replace('.', ',') }} €</dd></div>
     <div><dt>{{ T('kurz_email') }}</dt><dd>{{ data.email }}</dd></div>
-    <div><dt>{{ T('feld_rechnungsanschrift') }}</dt><dd class="fo-zeilen">{{ data.rechnungsanschrift }}</dd></div>
+    <div><dt>{{ T('feld_rechnungsanschrift') }}</dt><dd class="fo-zeilen">{{ data.rechnungsanschrift or T('anschrift_spaeter') }}</dd></div>
+    <div><dt>{{ T('feld_sitz') }}</dt><dd>{{ land_name(data.land) }}</dd></div>
     {% if data.ansprechpartner %}<div><dt>{{ T('feld_ansprechpartner') }}</dt><dd>{{ data.ansprechpartner }}</dd></div>{% endif %}
   </dl>
   <form class="fo-aktion" method="post" action="/foerderer/antrag">
     <input type="hidden" name="action" value="submit">
-    {{ versteckt(data, ['firma', 'ansprechpartner', 'beschreibung', 'website', 'kategorie', 'email', 'rechnungsanschrift', 'betrag']) }}
+    {{ versteckt(data, ['firma', 'ansprechpartner', 'beschreibung', 'website', 'kategorie', 'email', 'rechnungsanschrift', 'betrag', 'land']) }}
     <input type="hidden" name="logo_datei" value="{{ data.logo or '' }}">
-    <button type="submit" class="mm-knopf">{{ T('anfrage_senden') }}</button>
+    {%- set wird_vorgemerkt = (data.land != 'DE' and regeln.ausland == 'vormerken') or regeln.voll %}
+    <button type="submit" class="mm-knopf">{{ T('vormerk_senden') if wird_vorgemerkt else T('anfrage_senden') }}</button>
     <a class="fo-zurueck" href="/foerderer/antrag">{{ T('eintrag_bearbeiten') }}</a>
   </form>
-  <p class="fo-hinweis">{{ T('antrag_senden_hinweis') }}</p>
+  <p class="fo-hinweis">{% if regeln.voll and data.land == 'DE' %}{{ T('voll_text')|platz(jahr=regeln.folgejahr) }}{% elif wird_vorgemerkt %}{{ T('vormerk_text') }}{% else %}{{ T('antrag_senden_hinweis') }}{% endif %}</p>
 
   {% else %}
   {{ schritte(T, 1) }}
@@ -62,6 +75,25 @@
     <input type="hidden" name="action" value="preview">
     <input type="text" name="website_url" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="mm-feld"><span>{{ T('feld_firma') }}</span><input type="text" name="firma" required maxlength="120" value="{{ data.firma or '' }}"></label>
+    {%- set land = data.land or 'DE' %}
+    {%- set ist_de = land == 'DE' %}
+    <label class="mm-feld"><span>{{ T('feld_sitz') }}</span><select name="land" required data-voll="{{ 1 if regeln.voll else 0 }}" data-ausland="{{ regeln.ausland }}">
+      {% for gruppe, eintraege in laender %}
+      {% if gruppe == 'de' %}{% for code, name in eintraege %}<option value="{{ code }}"{% if code == land %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      {% else %}<optgroup label="{{ T('land_gruppe_' ~ gruppe) }}">{% for code, name in eintraege %}<option value="{{ code }}"{% if code == land %} selected{% endif %}>{{ name }}</option>{% endfor %}</optgroup>{% endif %}
+      {% endfor %}
+    </select></label>
+    {% if regeln.ausland == 'vormerken' %}
+    <div class="fo-vormerk" data-sitz="ausland"{% if ist_de %} hidden{% endif %}>
+      <p><b>{{ T('vormerk_titel') }}</b></p>
+      <p>{{ T('vormerk_text') }}</p>
+    </div>
+    {% elif regeln.ausland == 'ablehnen' %}
+    <div class="fo-vormerk" data-sitz="ausland"{% if ist_de %} hidden{% endif %}><p>{{ T('fehler_nur_de') }}</p></div>
+    {% endif %}
+    {% if regeln.voll %}
+    <div class="fo-vormerk" data-sitz="de"{% if not ist_de %} hidden{% endif %}><p>{{ T('voll_text')|platz(jahr=regeln.folgejahr) }}</p></div>
+    {% endif %}
     <label class="mm-feld"><span>{{ T('feld_ansprechpartner') }} <i>({{ T('freiwillig') }})</i></span><input type="text" name="ansprechpartner" autocomplete="name" value="{{ data.ansprechpartner or '' }}"></label>
     <label class="mm-feld"><span>{{ T('feld_beschreibung') }} <i>({{ T('feld_beschreibung_hinweis') }})</i></span><textarea name="beschreibung" rows="4" minlength="20" maxlength="300" required>{{ data.beschreibung or '' }}</textarea></label>
     <label class="mm-feld"><span>{{ T('feld_website') }} <i>({{ T('freiwillig') }})</i></span><input type="url" name="website" placeholder="https://" autocomplete="url" value="{{ data.website or '' }}"></label>
@@ -71,18 +103,22 @@
     </select></label>
     <label class="mm-feld"><span>{{ T('feld_logo') }} <i>({{ T('feld_logo_hinweis') }})</i></span><input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"></label>
     <fieldset class="fo-betrag">
-      <legend>{{ T('feld_jahresbeitrag') }} <i>({{ T('feld_jahresbeitrag_hinweis') }})</i></legend>
+      <legend>{{ T('feld_jahresbeitrag') }} <i>({{ T('feld_jahresbeitrag_hinweis')|platz(min=regeln.min, max=regeln.max) }})</i></legend>
       {#- ungültige Beträge (nan, inf, Text) aus einem abgelehnten Absenden nicht wieder anzeigen #}
-      {%- set betrag = (data.betrag|int) if (data.betrag is number and data.betrag == data.betrag and 50 <= data.betrag <= 100000) else 50 %}
+      {%- set betrag = (data.betrag|int) if (data.betrag is number and data.betrag == data.betrag and regeln.min <= data.betrag <= regeln.max) else regeln.min %}
       <div class="fo-betrag-wahl">
         {% for b in betrag_optionen %}<label><input type="radio" name="betrag_wahl" value="{{ b }}"{% if b == betrag %} checked{% endif %}><span>{{ b }} €</span></label>{% endfor %}
       </div>
-      <label class="mm-feld fo-betrag-frei"><span>{{ T('feld_eigener_betrag') }}</span><input type="number" name="betrag" min="50" step="1" value="{{ betrag }}"></label>
+      <label class="mm-feld fo-betrag-frei"><span>{{ T('feld_eigener_betrag') }}</span><input type="number" name="betrag" min="{{ regeln.min }}" max="{{ regeln.max }}" step="1" value="{{ betrag }}"></label>
     </fieldset>
     <label class="mm-feld"><span>{{ T('feld_email_antrag') }} <i>({{ T('feld_email_antrag_hinweis') }})</i></span><input type="email" name="email" required autocomplete="email" value="{{ data.email or '' }}"></label>
-    <label class="mm-feld"><span>{{ T('feld_rechnungsanschrift') }} <i>({{ T('feld_rechnungsanschrift_hinweis') }})</i></span><textarea name="rechnungsanschrift" rows="3" minlength="10" maxlength="300" required autocomplete="street-address">{{ data.rechnungsanschrift or '' }}</textarea></label>
+    {%- set vormerkung = regeln.voll or (not ist_de and regeln.ausland == 'vormerken') %}
+    <label class="mm-feld"><span>{{ T('feld_rechnungsanschrift') }} <i data-anschrift="pflicht"{% if vormerkung %} hidden{% endif %}>({{ T('feld_rechnungsanschrift_hinweis') }})</i><i data-anschrift="frei"{% if not vormerkung %} hidden{% endif %}>({{ T('feld_rechnungsanschrift_frei') }})</i></span><textarea name="rechnungsanschrift" rows="3" minlength="10" maxlength="300"{% if not vormerkung %} required{% endif %} autocomplete="street-address">{{ data.rechnungsanschrift or '' }}</textarea></label>
+    <p class="fo-land" data-sitz="de"{% if not ist_de %} hidden{% endif %}>{{ T('sitz_de_fest') }}</p>
     <p class="fo-hinweis">{{ T('antrag_gleichwertig')|verlinke(seitentexte('rahmen')('datenschutzerklaerung'), '/datenschutz.html') }}</p>
-    <button type="submit" class="mm-knopf">{{ T('vorschau_ansehen') }}</button>
+    <button type="submit" class="mm-knopf">
+      {%- if regeln.voll %}<span data-sitz="de"{% if not ist_de %} hidden{% endif %}>{{ T('vormerk_knopf') }}</span>{% else %}<span data-sitz="de"{% if not ist_de %} hidden{% endif %}>{{ T('vorschau_ansehen') }}</span>{% endif -%}
+      <span data-sitz="ausland"{% if ist_de %} hidden{% endif %}>{{ T('vormerk_knopf') if regeln.ausland == 'vormerken' else T('vorschau_ansehen') }}</span></button>
   </form>
   {% endif %}
 </div>

@@ -3,17 +3,48 @@
 {% block heading %}🤝 Förderer &amp; Kooperationen verwalten{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('admin-foerderer.css') }}">
+<link rel="stylesheet" href="{{ asset('admin-finanzen.css') }}">
 {% endblock %}
 {% block content %}
 
-<p class="info">Sporist-Anfragen kommen als „eingereicht“ an: annehmen (Mail mit Zahlungslink), dann wird der Eintrag mit der Zahlung (PayPal automatisch, Überweisung hier verbuchen) veröffentlicht, mit Rechnung. Kooperationsanfragen („pending“) werden hier freigeschaltet. Der alte Ablauf mit Zahlung vor der Prüfung ist seit 30.11.2026 entfernt.</p>
+<nav class="e-subnav">
+  {% for schluessel, titel, eintraege in reiter %}
+  <a href="{{ url_for('admin.foerderer_admin', ansicht=schluessel) }}" class="{{ 'aktiv' if schluessel == gewaehlt }}">{{ titel }}
+    {%- if schluessel in handlung and eintraege %} <span class="nav-zaehler">{{ eintraege|length }}</span>{% elif eintraege %} ({{ eintraege|length }}){% endif %}</a>
+  {% endfor %}
+</nav>
+
+<div class="e-raster">
+  {% set belegt_pz = 100 * plaetze.belegt / plaetze.gesamt if plaetze.gesamt else 0 %}
+  {% set res_pz = 100 * plaetze.reserviert / plaetze.gesamt if plaetze.gesamt else 0 %}
+  <div class="e-kachel"><div class="e-was">Plätze {{ jahr }}</div>
+    <div class="e-zahl">{{ plaetze.belegt + plaetze.reserviert }} / {{ plaetze.gesamt }}</div>
+    <div class="e-balken"><span class="voll" data-breite="{{ '%.2f'|format(belegt_pz) }}"></span><span class="res" data-breite="{{ '%.2f'|format(res_pz) }}"></span></div>
+    <div class="e-klein">{{ plaetze.belegt }} belegt · {{ plaetze.reserviert }} reserviert · {{ plaetze.frei }} frei</div></div>
+  {% set g = umsatz.grenze or 1 %}
+  <div class="e-kachel{{ ' warn' if umsatz.prozent_mit_reserviert >= (umsatz.schwellen|min if umsatz.schwellen else 100) }}"><div class="e-was">Umsatz {{ jahr }}</div>
+    <div class="e-zahl">{{ '{:,.0f}'.format(umsatz.umsatz / 100).replace(',', '.') }} €</div>
+    <div class="e-balken"><span class="voll" data-breite="{{ '%.2f'|format(100 * umsatz.umsatz / g) }}"></span><span class="res" data-breite="{{ '%.2f'|format(100 * (umsatz.reserviert + umsatz.ungeklaert) / g) }}"></span>
+      {%- for s in umsatz.schwellen %}<i class="{{ 'rot' if loop.last and loop.length > 1 }}" data-links="{{ s }}"></i>{% endfor %}</div>
+    <div class="e-klein">+ {{ '{:,.0f}'.format(umsatz.reserviert / 100).replace(',', '.') }} € reserviert{% if umsatz.ungeklaert %} · {{ '{:,.0f}'.format(umsatz.ungeklaert / 100).replace(',', '.') }} € ungeklärt{% endif %} · Grenze {{ '{:,.0f}'.format(umsatz.grenze / 100).replace(',', '.') }} €</div></div>
+  {% if freigegeben %}
+  <div class="e-kachel gut"><div class="e-was">Zahlungen + Rechnungen</div><div class="e-zahl">freigegeben</div>
+    <div class="e-klein"><a href="{{ url_for('admin.einstellungen_admin') }}">Einstellungen</a></div></div>
+  {% else %}
+  <div class="e-kachel warn"><div class="e-was">Zahlungen + Rechnungen</div><div class="e-zahl">gesperrt</div>
+    <div class="e-klein">bis zur steuerlichen Klärung · <a href="{{ url_for('admin.einstellungen_admin') }}">Einstellungen</a></div></div>
+  {% endif %}
+</div>
 
 {% if steuer_fehlt %}<p class="err">⚠ Auf den Rechnungen fehlt die Steuernummer: <code>RECHNUNG_STEUERNUMMER</code> (und ggf. <code>RECHNUNG_UST_IDNR</code>) in der <code>.env</code> des Servers eintragen, dann <code>systemctl --user restart omn</code>.</p>{% endif %}
 {% if nachricht %}<p class="msg">{{ nachricht }}</p>{% endif %}
 {% if fehler %}<p class="err">{{ fehler }}</p>{% endif %}
 
 {% if not liste %}
-    <p class="info">Noch keine Förderer-Einträge vorhanden.</p>
+    <p class="info">Hier ist gerade nichts.</p>
+{% endif %}
+{% if gewaehlt == 'vorgemerkt' and liste %}
+<p class="e-leise">Älteste zuerst. 30 Tage vor Ablauf bekommt die Firma eine Mail mit „Vormerkung verlängern“; ohne Klick wird die Vormerkung gelöscht (mit Logo).</p>
 {% endif %}
 
 {% for f in liste %}
@@ -23,6 +54,8 @@
         <span class="firma">{{ f.firma }}</span>
         <span class="badge {{ f.status }}">{{ f.status }}</span>
         <span class="badge typ">{{ f.typ }}</span>
+        {% if f.land %}<span class="badge typ">{{ land_name(f.land) }}</span>{% endif %}
+        {% if f.status == 'vorgemerkt' %}<span class="badge pending">{% if f.vormerk_grund == 'kontingent' %}für {{ f.vorgemerkt_fuer_jahr }} · {% else %}Sitz außerhalb DE · {% endif %}bis {{ f.vorgemerkt_bis.strftime('%d.%m.%Y') if f.vorgemerkt_bis else '—' }}</span>{% endif %}
     </div>
 
     {% if f.ansprechpartner %}<div class="feld"><label>Ansprechpartner</label><p>{{ f.ansprechpartner }}</p></div>{% endif %}
@@ -49,7 +82,7 @@
     <div class="feld"><label>Jahresbeitrag {{ loop.revindex }}</label><p>{{ '%.2f'|format(z.betrag) }} € · {{ 'PayPal ' ~ z.paypal_txn_id if z.art == 'paypal' else 'Überweisung' }} · {{ z.zeitraum_von.strftime('%d.%m.%Y') }}–{{ z.zeitraum_bis.strftime('%d.%m.%Y') }} · Rechnung {{ z.rechnung_nr }}</p></div>
     {% endfor %}
     {% if f.status == 'angenommen' and f.angenommen_am %}
-    <p class="info">Angenommen am {{ f.angenommen_am.strftime('%d.%m.%Y') }} · Zahlung offen (Frist 30 Tage).</p>
+    <p class="info">Angenommen am {{ f.angenommen_am.strftime('%d.%m.%Y') }} · Zahlung offen (Platz reserviert, Frist {{ frist_tage }} Tage).</p>
     {% endif %}
     {% if f.paypal_txn_id and f.status not in ('active', 'rejected') %}
     <p class="err fa2-1">⚠ Zahlung bereits eingegangen — bei Ablehnung muss manuell über PayPal erstattet werden.</p>
@@ -58,6 +91,7 @@
 
     <div class="meta">
         Eingegangen: {{ f.erstellt_am.strftime('%d.%m.%Y %H:%M') if f.erstellt_am else '—' }}
+        {% if f.status == 'vorgemerkt' %} · Erinnerung vor Ablauf: {{ f.vormerk_erinnert_am.strftime('%d.%m.%Y') if f.vormerk_erinnert_am else 'noch nicht' }}{% endif %}
         {% if f.aktiviert_am %} · Aktiviert: {{ f.aktiviert_am.strftime('%d.%m.%Y %H:%M') }}{% endif %}
         {% if f.laeuft_ab_am %} · Läuft ab: {{ f.laeuft_ab_am.strftime('%d.%m.%Y') }}{% endif %}
     </div>
@@ -73,33 +107,44 @@
             <button type="submit" class="aktiv">✓ Freischalten</button>
         </form>
         {% endif %}
-        {% if f.typ == 'foerderer' and f.status == 'eingereicht' %}
+        {% if f.typ == 'foerderer' and f.status in ('eingereicht', 'vorgemerkt') %}
+        {% set ok, grund = annehmen[f.id] %}
         <form class="u-inline" method="post">
             <input type="hidden" name="foerderer_id" value="{{ f.id }}">
             <input type="hidden" name="action" value="annehmen">
-            <button type="submit" class="aktiv">✓ Annehmen (Zahlungslink schicken)</button>
+            <button type="submit" class="aktiv"{% if not ok %} disabled title="{{ grund }}"{% endif %}>✓ Annehmen (Platz reservieren, Zahlungslink schicken)</button>
+        </form>
+        {% if not ok %}<span class="e-leise">– {{ grund }}</span>{% endif %}
+        {% endif %}
+        {% if f.status == 'vorgemerkt' %}
+        <form class="u-inline js-confirm-submit" method="post" data-confirm="Vormerkung „{{ f.firma }}“ mit Logo löschen?">
+            <input type="hidden" name="foerderer_id" value="{{ f.id }}">
+            <input type="hidden" name="action" value="vormerkung_loeschen">
+            <button type="submit" class="loeschen">Vormerkung löschen</button>
         </form>
         {% endif %}
         {% if f.typ == 'foerderer' and f.status in ('angenommen', 'active', 'abgelaufen') %}
         <form class="u-inline js-confirm-submit" method="post" data-confirm="Überweisung für „{{ f.firma }}“ als eingegangen verbuchen? Der Eintrag wird veröffentlicht bzw. verlängert und die Rechnung verschickt.">
             <input type="hidden" name="foerderer_id" value="{{ f.id }}">
             <input type="hidden" name="action" value="ueberweisung">
-            <input type="number" name="betrag" min="{{ min_betrag }}" step="0.01" value="{{ '%.2f'|format(f.betrag) }}" aria-label="Eingegangener Betrag in Euro">
+            <input type="number" name="betrag" min="{{ min_betrag }}" max="{{ max_betrag }}" step="0.01" value="{{ '%.2f'|format(f.betrag) }}" aria-label="Eingegangener Betrag in Euro">
             <button type="submit" class="aktiv">€ Überweisung eingegangen</button>
         </form>
         {% endif %}
-        {% if f.status != 'rejected' %}
+        {% if f.status not in ('rejected', 'vorgemerkt') %}
         <form class="u-inline" method="post">
             <input type="hidden" name="foerderer_id" value="{{ f.id }}">
             <input type="hidden" name="action" value="reject">
             <button type="submit" class="ablehnen">Ablehnen</button>
         </form>
         {% endif %}
+        {% if f.status != 'vorgemerkt' %}
         <form class="u-inline js-confirm-submit" method="post" data-confirm="Eintrag „{{ f.firma }}“ wirklich endgültig löschen?">
             <input type="hidden" name="foerderer_id" value="{{ f.id }}">
             <input type="hidden" name="action" value="delete">
             <button type="submit" class="loeschen">Löschen</button>
         </form>
+        {% endif %}
     </div>
 </div>
 {% endfor %}

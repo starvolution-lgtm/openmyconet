@@ -1,0 +1,63 @@
+{% extends "admin_base.html" %}
+{% block title %}OpenMycoNet — Einstellungen{% endblock %}
+{% block heading %}⚙️ Einstellungen{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('admin-finanzen.css') }}">
+{% endblock %}
+{% block content %}
+<p class="e-leise">Jede Einstellung wirkt für sich allein. Jede Änderung steht mit altem und neuem Wert im
+  <a href="{{ url_for('admin.audit_admin') }}">Audit-Log</a>.</p>
+
+{%- macro wert(s) -%}{{ form.get(s, '') if form else E.anzeige(s) }}{%- endmacro %}
+
+<form method="post">
+{% for titel, eintraege in gruppen %}
+<div class="e-abschnitt">
+  <h3>{{ titel }}</h3>
+  {% for s, d in eintraege %}
+  {% set geaendert = E.geaendert(s) %}
+  {% if s == 'zahlungen_grundlage' %}
+  <div class="e-einst breit"><div><b>{{ d.titel }}</b><p>{{ d.hinweis }}</p></div>
+    <input type="text" name="{{ s }}" maxlength="{{ d.max }}" value="{{ form.get(s, '') if form else E.wert(s) }}" aria-label="{{ d.titel }}"></div>
+  {% elif s == 'rechnung_hinweis_text' %}
+  <div class="e-einst breit"><div><b>{{ d.titel }}</b><p>{{ d.hinweis }} Wird gerade gedruckt:
+      „{{ E.rechnung_hinweis() or '(kein Hinweis)' }}“ · <a href="{{ url_for('admin.probe_rechnung') }}" target="_blank" rel="noopener">📄 Probe-Rechnung</a></p></div>
+    <textarea name="{{ s }}" rows="2" maxlength="{{ d.max }}" aria-label="{{ d.titel }}">{{ wert(s) }}</textarea></div>
+  {% else %}
+  <div class="e-einst"><div><b>{{ d.titel }}</b>
+      <p>{{ d.hinweis }}
+      {%- if s == 'sporist_plaetze' %} · {{ jahr }}: {{ plaetze.belegt }} belegt · {{ plaetze.reserviert }} reserviert · {{ plaetze.frei }} frei{% endif %}
+      {%- if geaendert %} · zuletzt geändert {{ geaendert[0].strftime('%d.%m.%Y') }}{% if geaendert[1] %} von {{ geaendert[1] }}{% endif %}{% endif %}</p></div>
+    {% if d.art == 'schalter' %}
+      {% set an = (form.get(s) if form else E.wert(s)) %}
+      <label class="e-schalter"><input type="checkbox" name="{{ s }}" value="1"{% if an %} checked{% endif %}><span class="knopf"></span>
+        <span class="aus-text">AUS</span><span class="an-text">AN</span></label>
+    {% elif d.art == 'wahl' %}
+      <select name="{{ s }}" aria-label="{{ d.titel }}">
+        {% for w, text in d.wahl %}<option value="{{ w }}"{% if w == wert(s) %} selected{% endif %}>{{ text }}</option>{% endfor %}
+      </select>
+    {% elif d.art == 'betrag' %}
+      <span class="e-einheit"><input type="text" inputmode="numeric" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}"><span>€</span></span>
+    {% elif d.art == 'prozente' %}
+      <span class="e-einheit"><input type="text" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}"><span>%</span></span>
+    {% elif s == 'sporist_reservierung_tage' %}
+      <span class="e-einheit"><input type="text" inputmode="numeric" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}"><span>Tage</span></span>
+    {% else %}
+      <input type="text" inputmode="numeric" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}">
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if s == 'zahlungen_freigegeben' and not E.zahlungen_freigegeben() %}
+  <div class="e-kasten gelb">Einschalten erst nach der steuerlichen Klärung. Beim Einschalten bitte die Grundlage eintragen
+    (z. B. „Auskunft Finanzamt Hanau vom …“) – sie steht dann im Audit-Log.</div>
+  {% endif %}
+  {% endfor %}
+  {% if titel == 'Zahlungen + Rechnungen' %}
+  <div class="e-einst"><div><b>Steuernummer / USt-IdNr.</b><p>Aus der Server-Konfiguration (<code>.env</code>). Wird nur auf der Rechnung gedruckt – ändert keine Grenze.</p></div>
+    <span class="e-mono">{{ 'hinterlegt' if steuer else 'nicht hinterlegt' }}</span></div>
+  {% endif %}
+</div>
+{% endfor %}
+<button type="submit">Änderungen speichern</button>
+</form>
+{% endblock %}

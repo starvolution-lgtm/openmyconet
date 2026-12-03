@@ -73,3 +73,9 @@
   .fo-wege{grid-template-columns:1fr}
 }
 .fo-angaben dd.fo-zeilen{white-space:pre-line}   /* Rechnungsanschrift mehrzeilig (02.12.2026) */
+
+/* Sporist-Antrag: Sitz des Unternehmens + Vormerkung (03.12.2026) */
+.fo-land{margin:-.4rem 0 1rem;font-size:.95rem;color:var(--leise)}
+.fo-vormerk{background:#f1e9d6;border-left:4px solid #a06a1e;border-radius:0 8px 8px 0;padding:.8rem 1.1rem;margin:1rem 0}
+.fo-vormerk p{margin:.3rem 0}
+.fo-formular [hidden]{display:none}

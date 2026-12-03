@@ -159,6 +159,17 @@ def bereinigen(jetzt=None):
         anhang_pfade += _logo_pfade(f.logo_datei)
         db.session.delete(f)
     ergebnis['abgelehnte/verfallene Sporist-Anfragen'] = len(faellig)
+    # Vormerkungen (Sitz ausserhalb DE oder Plaetze voll, seit 03.12.2026): nach zwei Jahren ohne
+    # Verlaengerung loeschen, mit Logo (Datenschutzerklaerung Abschnitt 11 „Vormerkung“).
+    faellig = Foerderer.query.filter(
+        Foerderer.typ == 'foerderer', Foerderer.status == 'vorgemerkt',
+        Foerderer.vorgemerkt_bis.isnot(None), Foerderer.vorgemerkt_bis < heute,
+        ~Foerderer.id.in_(select(SporistZahlung.foerderer_id)),
+    ).all()
+    for f in faellig:
+        anhang_pfade += _logo_pfade(f.logo_datei)
+        db.session.delete(f)
+    ergebnis['abgelaufene Sporist-Vormerkungen'] = len(faellig)
     db.session.commit()
     kollaboration.dateien_entfernen(anhang_pfade)
     return ergebnis

@@ -46,6 +46,7 @@
       {% if session.admin_role == 'superadmin' %}
       {{ nav('admin.chatlogs', '💬 Chat-Logs') }}
       {{ nav('admin.fehler_admin', '🚨 Fehler', ('fehler',)) }}
+      {{ nav('admin.einstellungen_admin', '⚙️ Einstellungen') }}
       {{ nav('admin.audit_admin', '🧾 Audit') }}
       {{ nav('admin.accounts', '🔑 Accounts') }}
       {% endif %}
@@ -96,6 +97,13 @@ document.querySelectorAll('.js-confirm').forEach(function (el) {
   el.addEventListener('click', function (e) {
     if (!window.confirm(el.getAttribute('data-confirm'))) e.preventDefault();
   });
+});
+/* Balken (Sporist-Kacheln): Breite/Position in Prozent aus data-breite/data-links. */
+document.querySelectorAll('[data-breite]').forEach(function (el) {
+  el.style.width = Math.max(0, Math.min(100, parseFloat(el.getAttribute('data-breite')) || 0)) + '%';
+});
+document.querySelectorAll('[data-links]').forEach(function (el) {
+  el.style.left = Math.max(0, Math.min(100, parseFloat(el.getAttribute('data-links')) || 0)) + '%';
 });
 document.querySelectorAll('form.js-confirm-submit').forEach(function (f) {
   f.addEventListener('submit', function (e) {

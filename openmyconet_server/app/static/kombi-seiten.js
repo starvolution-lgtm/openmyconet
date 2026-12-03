@@ -56,6 +56,26 @@
     });
   }
 
+  // Sporist-Antrag: Sitz des Unternehmens -> Hinweis „Deutschland fest“ oder Vormerk-Kasten (03.12.2026)
+  var sitz = document.querySelector('.fo-formular select[name="land"]');
+  if (sitz) {
+    var anschrift = document.querySelector('.fo-formular textarea[name="rechnungsanschrift"]');
+    var sitzZeigen = function () {
+      var de = sitz.value === 'DE';
+      document.querySelectorAll('.fo-formular [data-sitz]').forEach(function (el) {
+        el.hidden = (el.getAttribute('data-sitz') === 'de') !== de;
+      });
+      // Vormerkung (Plaetze voll oder Ausland „vormerken“): Rechnungsanschrift freiwillig
+      var vormerkung = sitz.getAttribute('data-voll') === '1' || (!de && sitz.getAttribute('data-ausland') === 'vormerken');
+      if (anschrift) anschrift.required = !vormerkung;
+      document.querySelectorAll('.fo-formular [data-anschrift]').forEach(function (el) {
+        el.hidden = (el.getAttribute('data-anschrift') === 'frei') !== vormerkung;
+      });
+    };
+    sitz.addEventListener('change', sitzZeigen);
+    sitzZeigen();
+  }
+
   // Zahlung wird bestätigt: Seite nach Ablauf des Zählers neu laden
   var zaehler = document.getElementById('fo-countdown');
   if (zaehler) {

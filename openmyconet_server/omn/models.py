@@ -273,6 +273,17 @@ class Foerderer(db.Model):
     # Nur Kooperationen (Hyphists): Einverstaendnis zur Nennung auf der Webseite.
     # Bestand per Migration True (heute Sichtbares bleibt), neue Anfragen aus dem Formular.
     oeffentlich_nennen = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
+    # Stufe A (03.12.2026, Spezifikation Kontrollzentrum 03_Website_Backend/Buchhaltung): Sitz des
+    # Unternehmens (ISO-Code, z. B. 'DE'; leer bei Alt-Eintraegen) und Vormerkung. Status 'vorgemerkt'
+    # mit Grund 'ausland' (Sitz ausserhalb DE) oder 'kontingent' (Plaetze des Jahres voll, dann
+    # vorgemerkt_fuer_jahr). Frist 2 Jahre (vorgemerkt_bis), Erinnerung 30 Tage vorher mit Link
+    # /foerderer/vormerkung/<vormerk_schluessel>; ohne Bestaetigung Loeschung (aufbewahrung.py).
+    land = db.Column(db.String(2), nullable=True)
+    vormerk_grund = db.Column(db.String(20), nullable=True)
+    vorgemerkt_fuer_jahr = db.Column(db.Integer, nullable=True)
+    vorgemerkt_bis = db.Column(db.Date, nullable=True)
+    vormerk_erinnert_am = db.Column(db.DateTime, nullable=True)
+    vormerk_schluessel = db.Column(db.String(64), unique=True, nullable=True)
 
 
 def _sz_jetzt():
@@ -294,6 +305,42 @@ class SporistZahlung(db.Model):
     zeitraum_bis = db.Column(db.Date, nullable=False)
     rechnung_nr = db.Column(db.String(32), unique=True, nullable=True)
     rechnung_token = db.Column(db.String(64), unique=True, nullable=True)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
+
+class Einstellung(db.Model):
+    """Im Admin aenderbare Einstellungen (/admin/einstellungen, omn/einstellungen.py). Wert als JSON-Text;
+    fehlt eine Zeile, gilt der Startwert aus omn/einstellungen.py. Neue Tabelle -> timestamptz."""
+    __tablename__ = 'einstellung'
+    schluessel = db.Column(db.String(60), primary_key=True)
+    wert = db.Column(db.Text, nullable=False)
+    geaendert_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    geaendert_von = db.Column(db.String(80), nullable=True)
+
+
+class SporistKontingent(db.Model):
+    """Eine Zeile je Kalenderjahr -- dient nur als Sperre: wer einen Sporist-Platz oder Umsatz eines
+    Jahres reserviert, sperrt diese Zeile in seiner Transaktion (omn/sporist.py::platz_sichern)."""
+    __tablename__ = 'sporist_kontingent'
+    jahr = db.Column(db.Integer, primary_key=True, autoincrement=False)
+
+
+class SporistPlatz(db.Model):
+    """Ein Sporist-Platz im Jahr des Laufzeitbeginns: 'reserviert' (angenommen bzw. Verlaengerung
+    angekuendigt, bis reserviert_bis) oder 'belegt' (bezahlt). UNIQUE(jahr, nr) verhindert, dass zwei
+    gleichzeitige Vorgaenge denselben Platz bekommen. betrag_cent + zahlungsjahr = reservierter Umsatz."""
+    __tablename__ = 'sporist_platz'
+    __table_args__ = (db.UniqueConstraint('jahr', 'nr', name='uq_sporist_platz_jahr_nr'),)
+    id = db.Column(db.Integer, primary_key=True)
+    jahr = db.Column(db.Integer, nullable=False, index=True)
+    nr = db.Column(db.Integer, nullable=False)
+    foerderer_id = db.Column(db.Integer, db.ForeignKey('foerderer.id', ondelete='CASCADE'), nullable=False, index=True)
+    zustand = db.Column(db.String(12), nullable=False)          # reserviert | belegt
+    art = db.Column(db.String(14), nullable=False)              # erstzahlung | verlaengerung
+    reserviert_bis = db.Column(db.Date, nullable=True)
+    zahlungsjahr = db.Column(db.Integer, nullable=False)
+    betrag_cent = db.Column(db.Integer, nullable=False)
+    sporist_zahlung_id = db.Column(db.Integer, db.ForeignKey('sporist_zahlung.id', ondelete='SET NULL'), nullable=True)
     erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
 
 

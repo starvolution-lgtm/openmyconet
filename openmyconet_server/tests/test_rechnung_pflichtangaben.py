@@ -13,8 +13,11 @@ from omn.models import AdminUser, Foerderer, SporistZahlung
 ANTRAG = {
     'action': 'preview', 'firma': 'Anschrift GmbH', 'beschreibung': 'Eine ausreichend lange Beschreibung hier.',
     'kategorie': 'Sonstiges', 'email': 'rechnung@example.com', 'betrag': '60',
+    'land': 'DE',
 }
 
+
+pytestmark = pytest.mark.usefixtures('zahlungen_frei')
 
 _GESCHRIEBEN = []
 
@@ -87,8 +90,14 @@ def test_rechnung_ohne_steuernummer_und_admin_warnung(client, app, monkeypatch):
         db.session.commit()
         fid = f.id
     eingeloggt(client, 'sa', 'sehr-geheim-123')
+    # Steuernummer-Hinweis erst, wenn Beitraege ueber 250 EUR erlaubt sind (Stufe A, 03.12.2026)
     html = client.get('/admin/foerderer').get_data(as_text=True)
-    assert 'RECHNUNG_STEUERNUMMER' in html and 'bitte vor der Zahlung nachtragen' in html
+    assert 'RECHNUNG_STEUERNUMMER' not in html and 'bitte vor der Zahlung nachtragen' in html
+    from omn import einstellungen
+    with app.app_context():
+        einstellungen.setzen('sporist_beitrag_max', 500, 'test')
+        db.session.commit()
+    assert 'RECHNUNG_STEUERNUMMER' in client.get('/admin/foerderer').get_data(as_text=True)
     r = client.post('/admin/foerderer', data={'foerderer_id': fid, 'action': 'anschrift',
                                               'rechnungsanschrift': 'Weg 2\n63477 Maintal'})
     assert 'Rechnungsanschrift von' in r.get_data(as_text=True)

@@ -60,6 +60,15 @@ def app():
 
 
 @pytest.fixture()
+def zahlungen_frei(app):
+    """Schalter „Zahlungen + Rechnungen freigegeben“ an (Standard seit Stufe A, 03.12.2026: aus)."""
+    from omn import einstellungen
+    with app.app_context():
+        einstellungen.setzen('zahlungen_freigegeben', True, 'test')
+        _db.session.commit()
+
+
+@pytest.fixture()
 def client(app):
     return app.test_client()
 

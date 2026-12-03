@@ -150,7 +150,7 @@
       <h2>{{ T('mm_spo_titel') }}</h2>
       <p>{{ T('mm_spo_1') }}</p>
       <p>{{ T('mm_spo_2') }}</p>
-      <p>{{ T('jahresbeitrag_hoehe') }}</p>
+      <p>{{ T('jahresbeitrag_hoehe')|platz(**beitrag_grenzen()) }}</p>
       <p>{{ T('gleichwertig') }}</p>
       <p>{{ T('mm_spo_3') }}</p>
       <p class="wh-verweise">{{ T('v_16')|safe }}</p>
