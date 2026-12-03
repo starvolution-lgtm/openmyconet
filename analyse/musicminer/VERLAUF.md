@@ -22,7 +22,8 @@ Schritt C1 auf **veröffentlichte Messwerte von Buffi et al. 2025** (nicht von O
 | 17.11.2026 | Nachrechnung R4 (unsere Karte, Endradius 1,0, 20 Läufe): Endradius erklärt die Abweichung **teilweise**, unter Vorbehalt; Bericht R0–R4 | 4f5a0a3 |
 | 22.11.2026 | Nachrechnung R5 (neue pydbt-Fassung `e6a483e`, gleicher σ-Verlauf wie unsere Karte, 20 Läufe): Nachbarschaft erklärt die Abweichung **nicht** (4 von 11), unter Vorbehalt; Bericht R0–R5 | d97e8b7 |
 | 23.11.2026 | C1: Prüfregeln für veröffentlichte Pilzmessungen (Buffi et al. 2025, Mendeley, CC BY 4.0), vor jedem Lauf; Nachtrag 3a Zugabelücke | a28832f, f296d28 |
-| 23.11.2026 | C1 F1: ESOM findet die Kanäle ohne Pilz **nicht** (0 von 3), Lautstärke findet sie (2 von 3); F2-Vorhersage festgeschrieben vor Kenntnis der Zuordnung; Bericht `ergebnisse/c1/BERICHT.md` | (dieser Commit) |
+| 23.11.2026 | C1 F1: ESOM findet die Kanäle ohne Pilz **nicht** (0 von 3), Lautstärke findet sie (2 von 3); F2-Vorhersage festgeschrieben vor Kenntnis der Zuordnung; Bericht `ergebnisse/c1/BERICHT.md` | f3c7cda |
+| 03.12.2026 | C1 F2: wahre Zuordnung von den Autoren (Zusatzmaterial Abb. S3/S4/S6/S7); **kein Verfahren sagt die Aufteilung vorher** (ESOM 1 von 3, einfache Verfahren 0 von 3); Vorlauf Cycloheximid von allen erkannt (zählt nicht) | (dieser Commit) |
 
 ## Abweichungen vom Plan und ihre Gründe
 
@@ -106,6 +107,9 @@ Schritt C1 auf **veröffentlichte Messwerte von Buffi et al. 2025** (nicht von O
    einfaches Lautstärkemaß findet sie in 2 von 3 Dateien. Nur berichtet: Auf der Karte liegen die
    Leerkanal-Fenster in zusammenhängenden Gebieten; die Abgrenzung der Gruppen ist die
    wahrscheinliche Schwachstelle (offene Frage an die Entwickler).
+   F2 (blinde Vorhersage, veröffentlicht vor Kenntnis der Wahrheit): Kein Verfahren sagt vorher,
+   welche Kanäle den Stoff bekamen (ESOM 1 von 3, nur die Aufteilung, Seite falsch; einfache
+   Verfahren 0 von 3). Nur die vorab angesehene Cycloheximid-Datei wurde von allen erkannt.
 
 ## Befunde außerhalb der Analyse (zur Weitergabe)
 

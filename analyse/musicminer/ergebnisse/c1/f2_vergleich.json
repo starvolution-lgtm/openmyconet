@@ -1,0 +1,205 @@
+{
+ "hinweis": "MESSWERTE VON BUFFI ET AL. (Mendeley Data, doi 10.17632/srkxbkh6sp.1, CC BY 4.0), nicht von OpenMycoNet",
+ "regeln": "FREMDDATEN_BUFFI.md, Abschnitte 6a und 6b",
+ "vorhersage": "f2_vorhersage.json, unverändert seit Commit f3c7cda",
+ "quelle_wahrheit": "Zusatzmaterial Buffi et al. 2025 (iScience 28, 113484), Abb. S3, S4, S6, S7; Zuordnung, Kanalnummerierung und Einheit (V) von den Autoren am 03.12.2026 bestätigt",
+ "wahr": {
+  "calcimycin": {
+   "stoff": [
+    1,
+    5,
+    7,
+    13
+   ],
+   "loesungsmittel": [
+    3,
+    9,
+    11,
+    15
+   ]
+  },
+  "cycloheximide": {
+   "stoff": [
+    1,
+    5,
+    13,
+    15
+   ],
+   "loesungsmittel": [
+    3,
+    7,
+    9,
+    11
+   ]
+  },
+  "sodiumazide": {
+   "stoff": [
+    3,
+    9,
+    11,
+    15
+   ],
+   "loesungsmittel": [
+    1,
+    5,
+    7,
+    13
+   ]
+  },
+  "voriconazole": {
+   "stoff": [
+    1,
+    9,
+    11,
+    15
+   ],
+   "loesungsmittel": [
+    3,
+    5,
+    7,
+    13
+   ]
+  }
+ },
+ "dateien": {
+  "calcimycin": {
+   "zaehlt": true,
+   "esom": {
+    "aufteilung_richtig": true,
+    "mit_seite_richtig": false,
+    "gleichstand": false,
+    "seeds_mit_vorhersage": 5,
+    "seeds_aufteilung_richtig": 7,
+    "seeds_mit_seite_richtig": 2
+   },
+   "merkmalsaenderung": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false
+   },
+   "lautstaerke": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false
+   },
+   "nur_berichtet_leerkanal": {
+    "leerkanal_mit_stoff": 7,
+    "merkmalsaenderung_kosinus": {
+     "mit_stoff": 0.5086379093131246,
+     "mit_loesungsmittel": 0.26395877430739584
+    },
+    "merkmalsaenderung_naeher_an_stoff": true,
+    "esom_differenz_median": 1.2631747069198898,
+    "esom_seeds_naeher_an_stoff": 10
+   }
+  },
+  "sodiumazide": {
+   "zaehlt": true,
+   "esom": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false,
+    "gleichstand": true,
+    "seeds_mit_vorhersage": 3,
+    "seeds_aufteilung_richtig": 1,
+    "seeds_mit_seite_richtig": 0,
+    "gezaehlt_nach_6b": "Gleichstand, zählt als nicht richtig"
+   },
+   "merkmalsaenderung": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false
+   },
+   "lautstaerke": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false
+   },
+   "nur_berichtet_leerkanal": {
+    "leerkanal_mit_stoff": 15,
+    "merkmalsaenderung_kosinus": {
+     "mit_stoff": -0.48206499857273205,
+     "mit_loesungsmittel": -0.0006840007783068536
+    },
+    "merkmalsaenderung_naeher_an_stoff": false,
+    "esom_differenz_median": -0.34916863835883954,
+    "esom_seeds_naeher_an_stoff": 0
+   }
+  },
+  "voriconazole": {
+   "zaehlt": true,
+   "esom": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false,
+    "gleichstand": true,
+    "seeds_mit_vorhersage": 5,
+    "seeds_aufteilung_richtig": 0,
+    "seeds_mit_seite_richtig": 0,
+    "gezaehlt_nach_6b": "Gleichstand, zählt als nicht richtig"
+   },
+   "merkmalsaenderung": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false
+   },
+   "lautstaerke": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false
+   },
+   "nur_berichtet_leerkanal": {
+    "leerkanal_mit_stoff": 15,
+    "merkmalsaenderung_kosinus": {
+     "mit_stoff": -0.8484419695849001,
+     "mit_loesungsmittel": -0.733902989113436
+    },
+    "merkmalsaenderung_naeher_an_stoff": false,
+    "esom_differenz_median": 0.49451389223689535,
+    "esom_seeds_naeher_an_stoff": 10
+   }
+  },
+  "cycloheximide": {
+   "zaehlt": false,
+   "esom": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false,
+    "gleichstand": false,
+    "seeds_mit_vorhersage": 9,
+    "seeds_aufteilung_richtig": 0,
+    "seeds_mit_seite_richtig": 0
+   },
+   "merkmalsaenderung": {
+    "aufteilung_richtig": false,
+    "mit_seite_richtig": false
+   },
+   "lautstaerke": {
+    "aufteilung_richtig": true,
+    "mit_seite_richtig": true
+   },
+   "nur_berichtet_leerkanal": {
+    "leerkanal_mit_stoff": 15,
+    "merkmalsaenderung_kosinus": {
+     "mit_stoff": -0.37796052101428107,
+     "mit_loesungsmittel": 0.6415372947226028
+    },
+    "merkmalsaenderung_naeher_an_stoff": false,
+    "esom_differenz_median": -0.08868498913580558,
+    "esom_seeds_naeher_an_stoff": 1
+   }
+  }
+ },
+ "gesamt": {
+  "esom": {
+   "aufteilung_richtig_in": 1,
+   "mit_seite_richtig_in": 0,
+   "sagt_aufteilung_vorher": false,
+   "sagt_mit_seite_vorher": false
+  },
+  "merkmalsaenderung": {
+   "aufteilung_richtig_in": 0,
+   "mit_seite_richtig_in": 0,
+   "sagt_aufteilung_vorher": false,
+   "sagt_mit_seite_vorher": false
+  },
+  "lautstaerke": {
+   "aufteilung_richtig_in": 0,
+   "mit_seite_richtig_in": 0,
+   "sagt_aufteilung_vorher": false,
+   "sagt_mit_seite_vorher": false
+  }
+ },
+ "urteil_f2": "kein Verfahren sagt die Aufteilung vorher"
+}

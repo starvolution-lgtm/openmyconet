@@ -1,6 +1,6 @@
-# C1: ESOM an veröffentlichten Pilzmessungen (Buffi et al. 2025), Bericht F1 + Vorhersage F2
+# C1: ESOM an veröffentlichten Pilzmessungen (Buffi et al. 2025), Bericht F1 + F2
 
-Stand 23.11.2026 · Regeln `FREMDDATEN_BUFFI.md` (freigegeben 23.11., Nachtrag 3a freigegeben
+Stand 03.12.2026 (F2-Vergleich ergänzt; F1 und Vorhersage Stand 23.11.) · Regeln `FREMDDATEN_BUFFI.md` (freigegeben 23.11., Nachtrag 3a freigegeben
 23.11., beide vor jedem Ergebnis) · `karte-v1`, Merkmalssatz `mb1` · Commits a28832f (Regeln),
 f296d28 (Nachtrag, Werkzeuge, Vorlauf).
 
@@ -11,7 +11,8 @@ f296d28 (Nachtrag, Werkzeuge, Vorlauf).
 > etwas über die Verfahren auf diesen Daten, nicht über Pilzbiologie.
 
 Dateien: `f1_vorlauf.json` (C1-0), `f1.json` (F1), `f1_komponenten.json` und `f1_umatrix.png`
-(Abschnitt 7, nur berichtet), `f2_vorhersage.json` (F2, Vorhersage vor Kenntnis der Zuordnung).
+(Abschnitt 7, nur berichtet), `f2_vorhersage.json` (F2, Vorhersage vor Kenntnis der Zuordnung, seit f3c7cda unverändert),
+`f2_vergleich.json` (F2, Vergleich mit der wahren Zuordnung).
 
 ## 1. Ergebnis
 
@@ -28,6 +29,11 @@ Gruppenregel v2 (KRITERIEN Abschnitt 4) macht daraus trotzdem jedes Mal **eine**
 (97–99 % aller Fenster) und viele kleine Inseln. Das Versagen liegt damit wahrscheinlich in der
 Abgrenzung der Gruppen, nicht in der Karte. Das ist eine Beobachtung am Bild, keine Prüfung nach
 Regeln, und wird nicht nachträglich zum Ergebnis.
+
+**F2 nach den Regeln: Kein Verfahren sagt die Aufteilung vorher.** Die ESOM trifft die Aufteilung
+in 1 von 3 Prüfdateien (Calcimycin, dort aber mit vertauschter Seite), die beiden einfachen
+Verfahren in keiner. Verlangt waren 2 von 3. Die Kanalnummerierung und die Leerkanäle aus F1 haben
+die Autoren bestätigt.
 
 ## 2. Vorlauf C1-0 (Cycloheximid, zählt nicht)
 
@@ -110,6 +116,42 @@ vorhergesagte Hälfte mit Stoff, die andere bekam nur das Lösungsmittel.
 
 Alle Stimmen je Seed stehen in `f2_vorhersage.json`.
 
+## 5b. F2: Vergleich mit der wahren Zuordnung (03.12.2026)
+
+**Quelle der Wahrheit:** Zusatzmaterial des Papers (Abb. S3, S4, S6, S7), von den Autoren am
+03.12.2026 mitgeteilt; dabei auch bestätigt: Kanalnummerierung wie angenommen (7-8 und 15-16 nur
+Nährlösung), Werte in Volt. Die Vorhersage (`f2_vorhersage.json`) ist seit Commit f3c7cda
+unverändert; ausgewertet mit `werkzeuge/c1_f2_vergleich.py` nach 6a und 6b.
+
+| Datei | wahr: Stoff | ESOM | Merkmalsänderung | Lautstärke |
+|---|---|---|---|---|
+| Calcimycin | 1, 5, 13 + 7 | **Aufteilung richtig**, Seite falsch (7 von 10 Seeds richtige Aufteilung) | falsch | falsch |
+| Natriumazid | 3, 9, 11 + 15 | Gleichstand → nicht richtig (6b); auch keine der gleichauf liegenden war richtig | falsch | falsch |
+| Voriconazol* | 1, 9, 11 + 15 | Gleichstand → nicht richtig; keine richtig | falsch | falsch |
+| **richtig in (von 3)** | | **1** (mit Seite 0) | 0 | 0 |
+| *Cycloheximid (Vorlauf, zählt nicht)* | *1, 5, 13 + 15* | *Pilzkanäle richtig, Leerkanäle vertauscht* | *ebenso* | ***ganz richtig, mit Seite*** |
+
+\* Die Autoren halten die Zugabe bei Voriconazol für etwa Tag 7 vorgesehen und können die Lücke
+nach 5,1 Tagen derzeit nicht erklären. Das Voriconazol-Ergebnis steht deshalb unter Vorbehalt
+(Nachtrag 3a).
+
+**Urteil nach 6a: Kein Verfahren sagt die Aufteilung vorher.** Die eine richtige ESOM-Aufteilung
+(Calcimycin) liegt im Bereich des Zufalls (1/20 je Datei). Bei Calcimycin war die Seitenregel
+nach dem Paper ohnehin fraglich, weil Calcimycin und das Lösungsmittel DMSO ähnlich wirken.
+
+**Nur berichtet (Abschnitt 6a, letzter Punkt):** Ändert sich der Leerkanal mit Stoff ähnlich wie
+die Pilzkanäle mit Stoff?
+- **Calcimycin:** ja, deutlich (Kosinus 0,51 gegen 0,26; ESOM in 10 von 10 Seeds). Das ist ein
+  Hinweis, dass hier die Lösung an der Elektrode wirkt und nicht der Pilz.
+- **Natriumazid, Voriconazol, Cycloheximid:** nein. Bei Cycloheximid ändert sich der behandelte
+  Leerkanal eher wie die Kanäle mit Lösungsmittel. Das passt zu einer Wirkung am Pilz, ist aber
+  nur ein Hinweis aus einer Platine.
+
+**Beschreibend, ohne Regel:** Am klarsten ist die Vorlauf-Datei Cycloheximid. Alle drei Verfahren
+haben vorab die drei behandelten Pilzkanäle (1, 5, 13) richtig benannt; die Lautstärke traf die
+ganze Aufteilung samt Seite. Cycloheximid dämpft das Signal, und genau dieser Rückgang ist in
+den Daten zu sehen. Gezählt wird das nach den Regeln nicht, weil diese Datei vorab angesehen war.
+
 ## 6. Abweichungen von den Regeln
 
 - **Nachtrag 3a** (Zugabelücke), freigegeben vor jedem Ergebnis: Die ursprüngliche Regel
@@ -124,6 +166,11 @@ Alle Stimmen je Seed stehen in `f2_vorhersage.json`.
   Datei als **nicht richtig**.
 
 ## 7. Was das heißt
+
+- **F2:** Ohne Kenntnis der Zuordnung lässt sich aus diesen Daten mit unseren Verfahren nicht
+  verlässlich ablesen, welche Kanäle einen Stoff bekamen. Einzige deutliche Ausnahme ist der
+  Rückgang unter Cycloheximid (nicht gezählt). Das passt zum Paper: Keiner der Vergleiche von
+  Stoff und Lösungsmittel war dort statistisch gesichert.
 
 - Auf echten Pilzmessungen trennt die ESOM mit unserer automatischen Gruppenregel Kanäle mit und
   ohne Pilz nicht. Ein einfaches Lautstärkemaß tut es in 2 von 3 Fällen. Das passt zu A4 (kein
