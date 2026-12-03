@@ -882,6 +882,13 @@ class Buchung(db.Model):
     pruefsumme = db.Column(db.String(64), nullable=True)
     festgeschrieben_am = db.Column(db.DateTime(timezone=True), nullable=True)
     festgeschrieben_von = db.Column(db.String(80), nullable=True)
+    # Stufe B2: Herkunft aus einem Zahlungseingang (ohne DB-FK: per ADD COLUMN nachgeruestet, siehe Migration)
+    # und Fremdwaehrung (V2.15 Nr. 1) -- betrag_cent ist immer der tatsaechlich gutgeschriebene EUR-Betrag.
+    zahlungseingang_id = db.Column(db.Integer, nullable=True, index=True)
+    betrag_original_cent = db.Column(db.Integer, nullable=True)
+    waehrung = db.Column(db.String(3), nullable=True)
+    kurs = db.Column(db.String(20), nullable=True)
+    kurs_quelle = db.Column(db.String(20), nullable=True)      # paypal | kontoauszug
 
 
 class Beleg(db.Model):
@@ -911,6 +918,92 @@ class ErstattungZuordnung(db.Model):
     erstattung_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=False, index=True)
     auslage_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=False, index=True)
     betrag_cent = db.Column(db.Integer, nullable=False)
+
+
+class Zahlungseingang(db.Model):
+    """Eine Zahlung von aussen (V2.6): PayPal-Transaktion oder „Überweisung eingegangen“. Wird ZUERST roh
+    gespeichert, dann verarbeitet (omn/zahlungseingang.py) -- beliebig oft wiederholbar, nie doppelt gebucht.
+    zustand: empfangen | wartet (PayPal Pending) | verarbeitet | ungeklaert | fehler."""
+    __tablename__ = 'zahlungseingang'
+    id = db.Column(db.Integer, primary_key=True)
+    quelle = db.Column(db.String(12), nullable=False)               # paypal | ueberweisung
+    referenz = db.Column(db.String(128), unique=True, nullable=False)   # paypal: txn_id; ueberweisung: u-<zufall>
+    zustand = db.Column(db.String(12), nullable=False, default='empfangen')
+    foerderer_id = db.Column(db.Integer, db.ForeignKey('foerderer.id', ondelete='SET NULL'), nullable=True,
+                             index=True)
+    token = db.Column(db.String(128), nullable=True)                 # PayPal „custom“
+    betrag_original_cent = db.Column(db.Integer, nullable=True)
+    waehrung = db.Column(db.String(3), nullable=True)
+    betrag_eur_cent = db.Column(db.Integer, nullable=True)          # tatsaechlich gutgeschrieben (EUR)
+    gebuehr_cent = db.Column(db.Integer, nullable=True)
+    kurs = db.Column(db.String(20), nullable=True)
+    kurs_quelle = db.Column(db.String(20), nullable=True)
+    zahlungsdatum = db.Column(db.Date, nullable=True)               # Berliner Datum des Zahlungseingangs
+    zahler = db.Column(db.String(200), nullable=True)               # Name/E-Mail laut PayPal (intern, fuer Klaerung)
+    grund = db.Column(db.String(300), nullable=True)                # warum ungeklaert / Fehlertext
+    versuche = db.Column(db.Integer, nullable=False, default=0)
+    letzter_fehler = db.Column(db.Text, nullable=True)
+    empfangen_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    verarbeitet_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    erfasst_von = db.Column(db.String(80), nullable=True)           # bei Ueberweisung: wer im Admin
+
+
+class ZahlungseingangMeldung(db.Model):
+    """Jede einzelne PayPal-Meldung (IPN) roh, in Empfangsreihenfolge; verarbeitet wird nach PayPal-Zeitstempel
+    (V2.15 Nr. 3). Eindeutig ueber txn_id + Status + Zeitpunkt -> wiederholte IPNs werden nicht doppelt gespeichert."""
+    __tablename__ = 'zahlungseingang_meldung'
+    __table_args__ = (db.UniqueConstraint('txn_id', 'status', 'zeitpunkt', name='uq_zahlungseingang_meldung'),)
+    id = db.Column(db.Integer, primary_key=True)
+    eingang_id = db.Column(db.Integer, db.ForeignKey('zahlungseingang.id', ondelete='CASCADE'), nullable=False,
+                           index=True)
+    txn_id = db.Column(db.String(128), nullable=False)
+    status = db.Column(db.String(30), nullable=False)               # PayPal payment_status
+    zeitpunkt = db.Column(db.DateTime(timezone=True), nullable=False)   # PayPal payment_date (UTC)
+    betrag_cent = db.Column(db.Integer, nullable=True)              # mc_gross (vorzeichenbehaftet)
+    gebuehr_cent = db.Column(db.Integer, nullable=True)             # mc_fee (vorzeichenbehaftet)
+    rohdaten = db.Column(db.Text, nullable=False)
+    empfangen_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
+
+class FinNacharbeit(db.Model):
+    """Wiederholbare Schritte NACH dem Verbuchen (V2.15 Nr. 3): Rechnung, Mails, Stornorechnung.
+    zustand offen | erledigt | fehler; nach 3 Fehlversuchen Hinweis unter „Steht an“ + Mail an Robby."""
+    __tablename__ = 'fin_nacharbeit'
+    __table_args__ = (db.UniqueConstraint('art', 'bezug', name='uq_fin_nacharbeit'),)
+    id = db.Column(db.Integer, primary_key=True)
+    art = db.Column(db.String(24), nullable=False)      # rechnung | mail_sporist | mail_admin | stornorechnung
+    bezug = db.Column(db.String(60), nullable=False)    # z. B. sporist_zahlung:17
+    zustand = db.Column(db.String(10), nullable=False, default='offen')
+    versuche = db.Column(db.Integer, nullable=False, default=0)
+    letzter_fehler = db.Column(db.Text, nullable=True)
+    daten = db.Column(db.Text, nullable=True)           # JSON (z. B. Stornorechnung: Betrag, Original-Nr.)
+    ergebnis = db.Column(db.String(60), nullable=True)  # z. B. vergebene Rechnungsnummer
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    erledigt_am = db.Column(db.DateTime(timezone=True), nullable=True)
+
+
+class FinKettenanker(db.Model):
+    """Taeglicher Stand der Buchungskette (V2.7): letzter Pruefsummenwert; woechentlich per Mail an Robby."""
+    __tablename__ = 'fin_kettenanker'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'datum', name='uq_fin_kettenanker'),)
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    datum = db.Column(db.Date, nullable=False)
+    kette_nr = db.Column(db.Integer, nullable=False)
+    nummer = db.Column(db.String(20), nullable=True)
+    pruefsumme = db.Column(db.String(64), nullable=False)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    versendet_am = db.Column(db.DateTime(timezone=True), nullable=True)
+
+
+class FinPrueflauf(db.Model):
+    """Ergebnis des taeglichen Pruefaufs (B8) fuer Server-Ampel und Admin."""
+    __tablename__ = 'fin_prueflauf'
+    id = db.Column(db.Integer, primary_key=True)
+    zeitpunkt = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt, index=True)
+    fehler = db.Column(db.Integer, nullable=False, default=0)
+    hinweise = db.Column(db.Integer, nullable=False, default=0)
+    ergebnis = db.Column(db.Text, nullable=False)       # JSON wie buchhaltung.pruefung()
 
 
 def _buchhaltung_schutz(target, verbindung, **kw):

@@ -15,6 +15,7 @@
 - `mcc-erinnerung` / `mcc-faellig` / `mcc-kontakte-import` / `mcc-spiegel-empfangen` -- Server-MCC (omn/mcc/):
   Erinnerungsmail bei faelligen Kontakten (Cron), Zahl fuer die Lage-Abfrage,
   einmalige Uebernahme des lokalen Versandlogs, Statusdateien vom PC (stdin, tar.gz).
+- `finanzen-taeglich` -- Finanzverwaltung (omn/zahlungseingang.py): wiederholen, Pruefung, Kettenanker.
 - `bilder-verkleinern` -- kleinere Fassungen fuer vorhandene News-Bilder + Foerderer-Logos (idempotent).
 """
 import time
@@ -56,6 +57,19 @@ def register_cli(app):
         erinnert = vorbereitet_erinnern()
         if erinnert or not still:
             click.echo(f'Austausch: {erinnert} vorbereitete Einladung(en) zur Erinnerung gemeldet')
+
+    @app.cli.command('finanzen-taeglich')
+    @click.option('--still/--laut', default=True,
+                  help='--still (Default, fuer den Cron): nur ausgeben, wenn etwas zu tun war oder etwas rot ist.')
+    def finanzen_taeglich(still):
+        """Finanzverwaltung (Stufe B2): Eingaenge + Nacharbeit wiederholen, Pruefung, Kettenanker (+ Wochenmail)."""
+        from omn.zahlungseingang import taeglich
+
+        zahlen = taeglich()
+        laut = (not still or zahlen.get('nachgebucht') or zahlen.get('eingaenge') or zahlen.get('nacharbeit_fehler')
+                or (zahlen.get('pruefung') or {}).get('fehler'))
+        if laut:
+            click.echo(f'Finanzen: {zahlen}')
 
     @app.cli.command('sporist-laufzeit')
     def sporist_laufzeit():

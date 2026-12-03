@@ -40,7 +40,11 @@ VORGAENGE = {
 }
 VORGANG_KURZ = {'einnahme': 'Einnahme', 'ausgabe': 'Ausgabe', 'privat': 'Privat bezahlt', 'einlage': 'Private Einlage',
                 'erstattung': 'Erstattung an mich', 'umbuchung': 'Umbuchung', 'rueckerstattung': 'Rückerstattung',
-                'storno': 'Storno'}
+                'storno': 'Storno', 'ungeklaert': 'Ungeklärter Eingang', 'klaerung': 'Klärung'}
+# Stufe B2 (V2.4): nur automatisch bzw. ueber „Klären“, nicht ueber „Neue Buchung“.
+# ungeklaert = Geld ist auf dem Konto, zaehlt aber weder als Projektmittel noch als Umsatz;
+# klaerung   = ordnet (einen Teil) davon einer Einnahme-Kategorie zu (keine Kontobewegung).
+SONDER_VORGAENGE = ('storno', 'ungeklaert', 'klaerung')
 
 KONTO_ARTEN = (('bank', 'Bank'), ('paypal', 'PayPal'), ('bar', 'Bargeld'), ('privat', 'Privat'))
 FINANZIERUNGSARTEN = (('sporist', 'Sporist-Beiträge'), ('zuwendung', 'Freiwillige Zuwendungen'),
@@ -248,8 +252,10 @@ def wirkung(b, cache=None):
     """[(konto_id, delta_cent)] -- Veraenderung der Kontostaende (inkl. Konto „Privat“)."""
     n = b.betrag_cent
     v = b.vorgang
-    if v == 'einnahme':
+    if v in ('einnahme', 'ungeklaert'):
         return [(b.konto_id, n)]
+    if v == 'klaerung':
+        return []
     if v in ('ausgabe', 'privat'):
         return [(b.konto_id, -n)]
     if v == 'einlage':
@@ -258,11 +264,27 @@ def wirkung(b, cache=None):
         return [(b.konto_id, -n), (b.gegenkonto_id, n)]
     if v == 'rueckerstattung':
         o = _original(b, cache)
-        return [(b.konto_id, -n if o is not None and o.vorgang == 'einnahme' else n)]
+        return [(b.konto_id, -n if o is not None and o.vorgang in GELD_HEREIN else n)]
     if v == 'storno':
         o = _original(b, cache)
         return [(k, -d) for k, d in wirkung(o, cache)] if o is not None else []
     return []
+
+
+GELD_HEREIN = ('einnahme', 'ungeklaert', 'klaerung')   # Rueckerstattung darauf = Geld geht hinaus
+
+
+def vorzeichen(b):
+    """'+', '−' oder '' fuer die Anzeige: Wirkung auf die Projektkonten (Rueckerstattung je nach Ursprung)."""
+    v = b.vorgang
+    if v in ('einnahme', 'einlage', 'ungeklaert'):
+        return '+'
+    if v in ('ausgabe', 'erstattung'):
+        return '−'
+    if v == 'rueckerstattung':
+        o = _original(b)
+        return '−' if o is not None and o.vorgang in GELD_HEREIN else '+'
+    return ''
 
 
 @dataclass
@@ -274,6 +296,7 @@ class Beitrag:
     eigenleistung: int = 0                                               # C2
     auslagen_neu: int = 0                                                # neue offene Erstattungen
     erstattet: int = 0                                                   # gezahlte Erstattungen
+    ungeklaert: int = 0                                                  # Veraenderung ungeklaerter Eingaenge (V2.4)
 
     def addieren(self, anderer, faktor=1):
         for k, w in anderer.einnahmen.items():
@@ -284,6 +307,7 @@ class Beitrag:
         self.eigenleistung += faktor * anderer.eigenleistung
         self.auslagen_neu += faktor * anderer.auslagen_neu
         self.erstattet += faktor * anderer.erstattet
+        self.ungeklaert += faktor * anderer.ungeklaert
 
 
 def beitrag(b, cache=None):
@@ -303,10 +327,17 @@ def beitrag(b, cache=None):
         erg.einlagen += n
     elif v == 'erstattung':
         erg.erstattet += n
+    elif v == 'ungeklaert':
+        erg.ungeklaert += n
+    elif v == 'klaerung':
+        erg.ungeklaert -= n
+        erg.einnahmen[b.kategorie_id] += n
     elif v == 'rueckerstattung':
         o = _original(b, cache)
-        if o is not None and o.vorgang == 'einnahme':
+        if o is not None and o.vorgang in ('einnahme', 'klaerung'):
             erg.einnahmen[o.kategorie_id] -= n
+        elif o is not None and o.vorgang == 'ungeklaert':
+            erg.ungeklaert -= n
         elif o is not None:
             erg.ausgaben[o.kategorie_id] -= n
     elif v == 'storno':
@@ -344,6 +375,35 @@ def kontostaende(rt, bis=None):
             if konto_id is not None:
                 staende[konto_id] = staende.get(konto_id, 0) + delta
     return staende
+
+
+def unbewertete_eingaenge(rt, bis=None):
+    """Fremdwaehrungs-Eingaenge, bei denen Geld eingegangen ist, aber noch kein EUR-Betrag feststeht (Stufe B2,
+    Robbys Auflage 03.12.2026). Sie sind (noch) nicht gebucht -> der Kontostand ihres Kontos ist UNVOLLSTAENDIG und
+    eine Uebereinstimmung waere nur scheinbar. „wartet“ (PayPal ausstehend) hat noch kein Geld und zaehlt nicht."""
+    from omn.models import Zahlungseingang
+    q = Zahlungseingang.query.filter(Zahlungseingang.betrag_eur_cent.is_(None), Zahlungseingang.zustand != 'wartet')
+    if bis is not None:
+        q = q.filter(or_(Zahlungseingang.zahlungsdatum.is_(None), Zahlungseingang.zahlungsdatum <= bis))
+    return [e for e in q.order_by(Zahlungseingang.id)
+            if (e.waehrung or 'EUR') != 'EUR' and (e.betrag_original_cent or 0) > 0]
+
+
+def unbewertet_text(e):
+    betrag = f'{e.betrag_original_cent / 100:.2f}'.replace('.', ',')
+    return f'{betrag} {e.waehrung} ohne EUR-Bewertung ({e.referenz})'
+
+
+def unbewertet_je_konto(rt, bis=None):
+    """{konto_id: [zahlungseingang]} -- welche Kontostaende unvollstaendig sind."""
+    art = {'paypal': 'paypal', 'ueberweisung': 'bank'}
+    alle = konten(rt, nur_aktiv=False)
+    erg = defaultdict(list)
+    for e in unbewertete_eingaenge(rt, bis):
+        k = next((k for k in alle if k.art == art.get(e.quelle)), None)
+        if k is not None:
+            erg[k.id].append(e)
+    return dict(erg)
 
 
 def geldbestand(rt, bis=None):
@@ -388,9 +448,72 @@ def offen_summe(rt, bis=None):
     return sum(rest for _, rest in offene_auslagen(rt, bis))
 
 
-def ungeklaert_summe(rt):
-    """Ungeklaerte Zahlungseingaenge (V2.4) -- kommen mit Stufe B2, bis dahin 0."""
+def offene_ungeklaerte(rt, bis=None, ohne_id=None):
+    """[(ungeklaerter_eingang, rest_cent)] -- festgeschrieben, nicht storniert, Rest nach Klaerungen und
+    Rueckerstattungen (Stand bis Stichtag). ohne_id: diese Buchung nicht mitzaehlen (eigene Pruefung)."""
+    storniert = stornierte_ids(rt)
+    q = Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest', vorgang='ungeklaert')
+    if bis is not None:
+        q = q.filter(Buchung.zahlungsdatum <= bis)
+    erg = []
+    for u in q.order_by(Buchung.zahlungsdatum, Buchung.kette_nr):
+        if u.id in storniert:
+            continue
+        abgang = Buchung.query.filter(Buchung.bezug_id == u.id, Buchung.status == 'fest',
+                                      Buchung.vorgang.in_(('klaerung', 'rueckerstattung')))
+        if bis is not None:
+            abgang = abgang.filter(Buchung.zahlungsdatum <= bis)
+        rest = u.betrag_cent - sum(a.betrag_cent for a in abgang if a.id not in storniert and a.id != ohne_id)
+        if rest > 0:
+            erg.append((u, rest))
+    return erg
+
+
+def ungeklaert_rest(u, ohne_id=None):
+    rt = db.session.get(Rechtstraeger, u.rechtstraeger_id)
+    return next((rest for x, rest in offene_ungeklaerte(rt, ohne_id=ohne_id) if x.id == u.id), 0)
+
+
+def ungeklaert_summe(rt, bis=None):
+    """Ungeklaerte Zahlungseingaenge (V2.4): auf dem Konto, aber (noch) keine Projektmittel."""
+    return sum(rest for _, rest in offene_ungeklaerte(rt, bis))
+
+
+def _zaehlt_zum_umsatz(b, cache):
+    """+1 / -1 / 0: Wirkung einer festgeschriebenen Buchung auf den Umsatz (A5, V2.10: Merkmal der Kategorie-Version
+    zum Zeitpunkt der Ursprungsbuchung)."""
+    if b.vorgang in ('einnahme', 'klaerung'):
+        v = db.session.get(FinKategorieVersion, b.kategorie_version_id) if b.kategorie_version_id else None
+        return 1 if v is not None and v.umsatz else 0
+    o = _original(b, cache)
+    if o is None:
+        return 0
+    if b.vorgang == 'rueckerstattung':
+        return -1 if _zaehlt_zum_umsatz(o, cache) > 0 else 0
+    if b.vorgang == 'storno':
+        return -_zaehlt_zum_umsatz(o, cache)
     return 0
+
+
+def umsatz_cent(jahr, rt=None):
+    """Umsatz des Kalenderjahres (Zahlungsdatum) aus festgeschriebenen Buchungen -- Grundlage der Umsatzgrenze."""
+    rt = rt or rechtstraeger()
+    if rt is None:
+        return 0
+    cache = _cache(rt)
+    summe = 0
+    for b in Buchung.query.filter(Buchung.rechtstraeger_id == rt.id, Buchung.status == 'fest',
+                                  Buchung.zahlungsdatum >= date(jahr, 1, 1), Buchung.zahlungsdatum <= date(jahr, 12, 31)):
+        summe += _zaehlt_zum_umsatz(b, cache) * b.betrag_cent
+    return summe
+
+
+def ungeklaert_im_jahr(jahr, rt=None):
+    """Heute noch ungeklaerter Rest der Eingaenge mit Zahlungsdatum im Jahr (zaehlt vorsorglich zur Grenze)."""
+    rt = rt or rechtstraeger()
+    if rt is None:
+        return 0
+    return sum(rest for u, rest in offene_ungeklaerte(rt) if u.zahlungsdatum.year == jahr)
 
 
 def gegenueberstellung(rt, jahr):
@@ -407,15 +530,19 @@ def gegenueberstellung(rt, jahr):
     d_sum = sum(summe.ausgaben.values())
     e_veraenderung = summe.auslagen_neu - summe.erstattet
     bestand = geldbestand(rt, stichtag)
-    rechnerisch = uebertrag + b_sum + summe.einlagen + summe.eigenleistung - d_sum + e_veraenderung
+    rechnerisch = (uebertrag + b_sum + summe.einlagen + summe.eigenleistung - d_sum + e_veraenderung
+                   + summe.ungeklaert)
     offen = offen_summe(rt, None if stichtag == heute() else stichtag)
-    ungeklaert = ungeklaert_summe(rt)
+    ungeklaert = ungeklaert_summe(rt, None if stichtag == heute() else stichtag)
+    unbewertet = unbewertete_eingaenge(rt, stichtag)
     return {
         'jahr': jahr, 'stichtag': stichtag, 'uebertrag': uebertrag, 'einnahmen': b_sum, 'einlagen': summe.einlagen,
         'eigenleistung': summe.eigenleistung, 'ausgaben': d_sum, 'e_veraenderung': e_veraenderung,
         'auslagen_neu': summe.auslagen_neu, 'erstattet': summe.erstattet, 'geldbestand': bestand,
-        'stimmt': rechnerisch == bestand, 'rechnerisch': rechnerisch,
-        'offen': offen, 'ungeklaert': ungeklaert,
+        # stimmt = rechnerisch gleich UND vollstaendig bewertet; sonst keine (scheinbare) Uebereinstimmung
+        'stimmt': rechnerisch == bestand and not unbewertet, 'rechnerisch_gleich': rechnerisch == bestand,
+        'unbewertet': [unbewertet_text(e) for e in unbewertet], 'rechnerisch': rechnerisch,
+        'offen': offen, 'ungeklaert': ungeklaert, 'u_veraenderung': summe.ungeklaert,
         'frei': bestand - offen - ungeklaert,
         'einnahmen_je_kategorie': dict(summe.einnahmen), 'ausgaben_je_kategorie': dict(summe.ausgaben),
     }
@@ -450,6 +577,9 @@ def pruefsumme_berechnen(b, vorige):
         'quelle_ref': b.quelle_ref, 'festgeschrieben_am': _utc_text(b.festgeschrieben_am),
         'festgeschrieben_von': b.festgeschrieben_von, 'zuordnung': _zuordnung_text(b), 'vorige': vorige or '',
     }
+    for feld in ('zahlungseingang_id', 'betrag_original_cent', 'waehrung', 'kurs', 'kurs_quelle'):   # Stufe B2
+        if getattr(b, feld) is not None:
+            inhalt[feld] = getattr(b, feld)
     roh = json.dumps(inhalt, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     return hashlib.sha256(roh.encode('utf-8')).hexdigest()
 
@@ -494,7 +624,7 @@ def _konto(konto_id, rt, projekt=True, was='Konto'):
 def pruefen(b, zum_festschreiben):
     """Prueft eine Buchung (Entwurf) auf Vollstaendigkeit. Wirft BuchungsFehler."""
     rt = db.session.get(Rechtstraeger, b.rechtstraeger_id)
-    if b.vorgang not in VORGAENGE and b.vorgang != 'storno':
+    if b.vorgang not in VORGAENGE and b.vorgang not in SONDER_VORGAENGE:
         raise BuchungsFehler('Unbekannter Vorgang.')
     if not b.betrag_cent or b.betrag_cent <= 0:
         raise BuchungsFehler('Der Betrag muss größer als 0 sein.')
@@ -503,7 +633,7 @@ def pruefen(b, zum_festschreiben):
     if b.belegdatum > heute() or (b.zahlungsdatum and b.zahlungsdatum > heute()):
         raise BuchungsFehler('Ein Datum liegt in der Zukunft.')
     v = b.vorgang
-    if v in ('einnahme', 'ausgabe'):
+    if v in ('einnahme', 'ausgabe', 'ungeklaert'):
         _konto(b.konto_id, rt)
     if v == 'privat':
         if db.session.get(FinKonto, b.konto_id) is None or db.session.get(FinKonto, b.konto_id).art != 'privat':
@@ -520,9 +650,9 @@ def pruefen(b, zum_festschreiben):
         _konto(b.gegenkonto_id, rt, was='„Nach“-Konto')
         if b.konto_id == b.gegenkonto_id:
             raise BuchungsFehler('Umbuchung: „Von“ und „Nach“ müssen verschieden sein.')
-    if v in ('einnahme', 'ausgabe', 'privat'):
+    if v in ('einnahme', 'ausgabe', 'privat', 'klaerung'):
         kat = db.session.get(FinKategorie, b.kategorie_id) if b.kategorie_id else None
-        soll = 'einnahme' if v == 'einnahme' else 'ausgabe'
+        soll = 'einnahme' if v in ('einnahme', 'klaerung') else 'ausgabe'
         if kat is None or kat.art != soll:
             raise BuchungsFehler('Bitte eine passende Kategorie wählen.')
         if not kat.aktiv and b.status == 'entwurf':
@@ -532,16 +662,29 @@ def pruefen(b, zum_festschreiben):
     if v == 'rueckerstattung':
         _konto(b.konto_id, rt)
         o = db.session.get(Buchung, b.bezug_id) if b.bezug_id else None
-        if o is None or o.status != 'fest' or o.vorgang not in ('einnahme', 'ausgabe'):
+        if o is None or o.status != 'fest' or o.vorgang not in ('einnahme', 'ausgabe', 'ungeklaert', 'klaerung'):
             raise BuchungsFehler('Rückerstattung: bitte die festgeschriebene Ursprungsbuchung wählen.')
         if o.id in stornierte_ids(rt):
             raise BuchungsFehler('Die Ursprungsbuchung ist storniert.')
-        frei = o.betrag_cent - sum(r.betrag_cent for r in Buchung.query.filter_by(
-            bezug_id=o.id, vorgang='rueckerstattung', status='fest') if r.id != b.id and r.id not in stornierte_ids(rt))
+        if o.vorgang == 'ungeklaert':
+            frei = ungeklaert_rest(o, ohne_id=b.id)
+        else:
+            frei = o.betrag_cent - sum(r.betrag_cent for r in Buchung.query.filter_by(
+                bezug_id=o.id, vorgang='rueckerstattung', status='fest')
+                if r.id != b.id and r.id not in stornierte_ids(rt))
         if b.betrag_cent > frei:
             raise BuchungsFehler(f'Rückerstattung höchstens {euro(frei)} (Rest der Ursprungsbuchung).')
     if v == 'erstattung':
         _erstattung_pruefen(b, rt)
+    if v == 'klaerung':
+        if b.konto_id is not None or b.gegenkonto_id is not None:
+            raise BuchungsFehler('Interner Fehler: eine Klärung bewegt kein Konto.')
+        o = db.session.get(Buchung, b.bezug_id) if b.bezug_id else None
+        if o is None or o.status != 'fest' or o.vorgang != 'ungeklaert' or o.id in stornierte_ids(rt):
+            raise BuchungsFehler('Klärung: bitte den festgeschriebenen ungeklärten Eingang wählen.')
+        rest = ungeklaert_rest(o, ohne_id=b.id)
+        if b.betrag_cent > rest:
+            raise BuchungsFehler(f'Höchstens {euro(rest)} sind an diesem Eingang noch ungeklärt.')
     if zum_festschreiben:
         if b.zahlungsdatum is None:
             raise BuchungsFehler('Noch nicht bezahlt (kein Zahlungsdatum) – festgeschrieben wird erst, wenn das Geld '
@@ -630,12 +773,14 @@ def ist_storniert(b):
     return Buchung.query.filter_by(bezug_id=b.id, vorgang='storno', status='fest').first() is not None
 
 
-def korrigierbar(b):
+def korrigierbar(b, klaerung_erlaubt=False):
     """(ja/nein, Grund)."""
     if b.status != 'fest':
         return False, 'Entwürfe werden direkt bearbeitet.'
     if b.vorgang == 'storno':
         return False, 'Ein Storno wird nicht korrigiert.'
+    if b.vorgang == 'klaerung' and not klaerung_erlaubt:
+        return False, 'Eine Klärung wird beim Zahlungseingang zurückgenommen.'
     if ist_storniert(b):
         return False, 'Bereits storniert.'
     if b.quelle:
@@ -650,10 +795,10 @@ def korrigierbar(b):
     return True, ''
 
 
-def stornieren(original, grund, von, berichtigung=None, berichtigung_folgt=False):
+def stornieren(original, grund, von, berichtigung=None, berichtigung_folgt=False, klaerung_erlaubt=False):
     """Storno (+ optional berichtigte Buchung) in EINER Transaktion festschreiben (V2.15 Nr. 6). berichtigung:
     ein ungespeicherter Entwurf (Buchung), der ersetzt_id = original.id bekommt. Aufrufer committet."""
-    ok, warum = korrigierbar(original)
+    ok, warum = korrigierbar(original, klaerung_erlaubt)
     if not ok:
         raise BuchungsFehler(warum)
     grund = (grund or '').strip()
@@ -951,8 +1096,9 @@ def entwuerfe(rt):
 
 
 def steht_an(rt):
-    """[(symbol, titel, zusatz, url_schluessel)] fuer die Uebersicht."""
-    erg = []
+    """[(symbol, titel, zusatz, url_schluessel)] fuer die Uebersicht. Ungeklaerte Eingaenge ganz oben (V2.4)."""
+    from omn.zahlungseingang import steht_an_b2
+    erg = steht_an_b2(rt)
     ent = entwuerfe(rt)
     if ent:
         summe = sum(b.betrag_cent for b in ent)
@@ -1007,9 +1153,16 @@ def pruefung(rt):
     rechnung = []
     for j in jahre:
         g = gegenueberstellung(rt, j)
-        if not g['stimmt']:
+        if not g['rechnerisch_gleich']:
             rechnung.append(f'{j}: rechnerisch {euro(g["rechnerisch"])}, Kontostände {euro(g["geldbestand"])}.')
-    integritaet.append(('Gegenüberstellung stimmt mit den Kontoständen überein', *_ergebnis(rechnung)))
+    unbewertet = unbewertet_je_konto(rt)
+    if rechnung or not unbewertet:
+        integritaet.append(('Gegenüberstellung stimmt mit den Kontoständen überein', *_ergebnis(rechnung)))
+    else:
+        namen = {k.id: k.name for k in konten(rt, nur_aktiv=False)}
+        integritaet.append(('Gegenüberstellung stimmt mit den Kontoständen überein', 'hinweis', [
+            f'Nicht belastbar: Kontostand {namen[k]} unvollständig – {unbewertet_text(e)}. '
+            'Bitte den gutgeschriebenen EUR-Betrag eintragen.' for k, liste in unbewertet.items() for e in liste]))
     staende = kontostaende(rt)
     minus = [f'{k.name}: {euro(staende.get(k.id, 0))}' for k in konten(rt, nur_aktiv=False, projekt=True)
              if k.art == 'bar' and staende.get(k.id, 0) < 0]
@@ -1021,6 +1174,10 @@ def pruefung(rt):
         ('Jede festgeschriebene Einnahme/Ausgabe hat einen Beleg', 'ok' if not ohne else 'hinweis', ohne),
         ('Keine unbezahlte Rechnung offen (jeder Entwurf hat ein Zahlungsdatum)', 'ok' if not offen else 'hinweis', offen),
     ]
+    from omn.zahlungseingang import pruefung_b2      # Stufe B2: Anker, Rechnungsnummern, Zahlungseingaenge
+    i2, v2 = pruefung_b2(rt)
+    integritaet += i2
+    vollstaendigkeit += v2
     return [
         ('Integrität', 'Ist alles Gespeicherte unverändert und rechnerisch stimmig? Ein Fehler hier betrifft die Daten selbst.',
          integritaet),

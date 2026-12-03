@@ -1,7 +1,8 @@
 #!/bin/bash
 # ---------------------------------------------------------------------------
 # aufbewahrung.sh -- loescht Chat-Verlaeufe, Fehlerprotokoll und Kontaktanfragen
-# nach Ablauf der Frist (omn/aufbewahrung.py). Server.
+# nach Ablauf der Frist (omn/aufbewahrung.py), Sporist-Laufzeiten und der taegliche
+# Finanzen-Lauf (flask finanzen-taeglich, auch wenn die beiden davor scheitern). Server.
 #
 #   bash /home/omn/app/deploy/aufbewahrung.sh
 #
@@ -16,5 +17,5 @@ APP=$(cd "$(dirname "$0")/.." && pwd)
 LOCK="/tmp/omn-aufbewahrung-$(echo "$APP" | tr -c 'A-Za-z0-9' _).lock"
 
 flock -n "$LOCK" \
-    bash -c "cd '$APP' && FLASK_APP=wsgi venv/bin/python -m flask aufbewahrung-bereinigen && FLASK_APP=wsgi venv/bin/python -m flask sporist-laufzeit" \
+    bash -c "cd '$APP' && (FLASK_APP=wsgi venv/bin/python -m flask aufbewahrung-bereinigen && FLASK_APP=wsgi venv/bin/python -m flask sporist-laufzeit); FLASK_APP=wsgi venv/bin/python -m flask finanzen-taeglich" \
     || exit 0

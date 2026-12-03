@@ -158,6 +158,25 @@ def check_mailqueue():
     return 'ok', f'{offen} in Warteschlange' if offen else 'leer'
 
 
+def check_finanzen():
+    """Taeglicher Finanzen-Lauf (flask finanzen-taeglich, Stufe B2): letzte Pruefung rot -> fehler; aelter als
+    zwei Tage -> der Lauf haengt. Ohne eingerichtete Finanzverwaltung keine Kachel."""
+    from datetime import datetime, timezone
+
+    from omn.zahlungseingang import letzter_prueflauf
+    if not db.inspect(db.engine).has_table('fin_prueflauf'):
+        return None
+    lauf = letzter_prueflauf()
+    if lauf is None:
+        return None
+    zeit = lauf.zeitpunkt if lauf.zeitpunkt.tzinfo else lauf.zeitpunkt.replace(tzinfo=timezone.utc)
+    if datetime.now(timezone.utc) - zeit > timedelta(hours=50):
+        return 'fehler', f'Letzter Lauf {zeit:%d.%m.%Y %H:%M} UTC – läuft deploy/aufbewahrung.sh noch?'
+    if lauf.fehler:
+        return 'fehler', f'{lauf.fehler} Prüfpunkt(e) rot – /admin/buchhaltung/pruefung'
+    return 'ok', 'Prüfung grün' + (f', {lauf.hinweise} offene(r) Punkt(e)' if lauf.hinweise else '')
+
+
 def check_mailserver():
     server = os.getenv('MAIL_SERVER')
     port = int(os.getenv('MAIL_PORT', 587))
@@ -240,6 +259,7 @@ SCHNELLE_CHECKS = [
     ('backup', 'Datenbank-Backup', check_backup),
     ('backup_offsite', 'Backup Offsite (All-inkl)', check_backup_offsite),
     ('mailqueue', 'Mail-Queue (Rund-Mails)', check_mailqueue),
+    ('finanzen', 'Finanzverwaltung (täglicher Prüflauf)', check_finanzen),
 ]
 
 # Echte Netzwerk-Checks (spuerbare Latenz moeglich) -- diese duerfen parallel

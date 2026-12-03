@@ -1,12 +1,12 @@
 """Verwaltung der Bewerbungen und der Foerderer-/Kooperations-Eintraege."""
-from flask import render_template, request
+from flask import render_template, request, session
 
 from omn import kollaboration, sporist
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db
 from omn.foerderer import steuer_angaben
-from omn.models import Bewerbung, Foerderer, Knoten
+from omn.models import Bewerbung, Foerderer, Knoten, SporistZahlung
 from omn.roles import hyphist_setzen, nutzer_finden_oder_anlegen, sporist_setzen
 from omn.zeit import utcnow
 
@@ -113,21 +113,29 @@ def foerderer_admin():
             nachricht = f'Vormerkung "{eintrag.firma}" gelöscht (mit Logo).'
         elif request.form.get('action') == 'ueberweisung' and eintrag.typ == 'foerderer' \
                 and eintrag.status in ('angenommen', 'active', 'abgelaufen'):
-            betrag = request.form.get('betrag', type=float)
-            unten, oben = sporist.beitrag_grenzen()
-            if not betrag or not sporist.beitrag_erlaubt(betrag):
-                fehler = f'Bitte den eingegangenen Betrag angeben ({unten}–{oben} €).'
+            from omn import zahlungseingang as Z
+            from omn.buchhaltung import BuchungsFehler, betrag_lesen, datum_lesen
+            try:
+                cent = betrag_lesen(request.form.get('betrag'))
+                datum = (datum_lesen(request.form.get('datum'), pflicht=False, was='Datum laut Kontoauszug')
+                         or sporist.heute_berlin())
+                e = Z.ueberweisung_erfassen(eintrag, cent, datum, session.get('admin_username') or 'admin')
+            except (BuchungsFehler, Z.EingangFehler) as f:
+                fehler = f'Überweisung nicht erfasst: {f}'
             else:
-                try:
-                    zahlung = sporist.zahlung_verbuchen(eintrag, betrag, 'ueberweisung')
-                except sporist.PlatzFehler as f:
-                    fehler = f'Überweisung nicht verbucht: {f}'
+                b = Z.haupt_buchung(e)
+                protokollieren('sporist_ueberweisung', f'#{eintrag.id} {eintrag.firma} {cent / 100:.2f} {e.zustand}')
+                if b is not None and b.quelle == 'sporist_zahlung':
+                    zahlung = db.session.get(SporistZahlung, int(b.quelle_ref))
+                    nachricht = (f'Überweisung über {cent / 100:.2f} € verbucht: "{eintrag.firma}" ist veröffentlicht '
+                                 f'bis {zahlung.zeitraum_bis.strftime("%d.%m.%Y")}. Rechnung '
+                                 f'{zahlung.rechnung_nr or "(folgt)"} und Mail an {eintrag.email} – Stand unter '
+                                 'Buchhaltung → Zahlungseingänge.')
+                elif e.zustand == 'fehler':
+                    fehler = f'Überweisung gespeichert, aber nicht verbucht: {e.letzter_fehler}'
                 else:
-                    protokollieren('sporist_ueberweisung', f'#{eintrag.id} {eintrag.firma} {betrag:.2f} '
-                                   f'{zahlung.rechnung_nr}')
-                    nachricht = (f'Überweisung über {betrag:.2f} € verbucht: "{eintrag.firma}" ist veröffentlicht '
-                                 f'bis {zahlung.zeitraum_bis.strftime("%d.%m.%Y")}, Rechnung {zahlung.rechnung_nr} '
-                                 f'an {eintrag.email} geschickt.')
+                    fehler = (f'Überweisung über {cent / 100:.2f} € als ungeklärter Eingang gebucht: {e.grund} '
+                              'Bitte unter Buchhaltung → Zahlungseingänge klären.')
         elif request.form.get('action') == 'anschrift' and eintrag.typ == 'foerderer':
             # Rechnungsanschrift nachtragen/korrigieren (02.12.2026); gilt fuer kuenftige Rechnungen.
             from omn.foerderer import _anschrift
@@ -183,7 +191,7 @@ def _ansicht(nachricht, fehler):
     return render_template(
         'foerderer_admin.html', liste=liste, reiter=reiter, gewaehlt=gewaehlt, handlung=HANDLUNG,
         nachricht=nachricht, fehler=fehler, zahlungen=zahlungen, min_betrag=unten, max_betrag=oben,
-        jahr=jahr, plaetze=sporist.plaetze_stand(jahr), umsatz=sporist.umsatz_stand(jahr),
+        jahr=jahr, heute_iso=sporist.heute_berlin().isoformat(), plaetze=sporist.plaetze_stand(jahr), umsatz=sporist.umsatz_stand(jahr),
         freigegeben=E.zahlungen_freigegeben(), annehmen={f.id: sporist.annehmen_moeglich(f) for f in liste},
         land_name=laender.name, frist_tage=sporist.zahlungsfrist().days,
         # Steuernummer-Hinweis nur noch, wenn Beitraege ueber 250 EUR erlaubt sind (Rechnung ueber Kleinbetrag)

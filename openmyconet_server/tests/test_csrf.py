@@ -109,6 +109,15 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/buchhaltung/beleg/1/loeschen',
     '/admin/buchhaltung/konto',
     '/admin/buchhaltung/bereich',
+    '/admin/buchhaltung/eingang/1/verarbeiten',
+    '/admin/buchhaltung/eingang/1/zuordnen',
+    '/admin/buchhaltung/eingang/1/sporist',
+    '/admin/buchhaltung/eingang/1/zurueck',
+    '/admin/buchhaltung/eingang/1/eur',
+    '/admin/buchhaltung/eingang/1/abhaken',
+    '/admin/buchhaltung/klaerung/1/zuruecknehmen',
+    '/admin/buchhaltung/nacharbeit/1/wiederholen',
+    '/admin/buchhaltung/1/stornorechnung',
 ]
 
 

@@ -99,16 +99,16 @@ def _cent(betrag):
 
 
 def umsatz_cent(jahr):
-    """Bezahlte Sporist-Beitraege mit Zahlungseingang im Kalenderjahr. (Ab Stufe B2 aus der Buchhaltung.)"""
-    von, bis = _jahresgrenzen(jahr)
-    summe = db.session.query(func.coalesce(func.sum(SporistZahlung.betrag), 0.0)).filter(
-        SporistZahlung.bezahlt_am >= von, SporistZahlung.bezahlt_am < bis).scalar()
-    return _cent(summe or 0)
+    """Seit Stufe B2 aus der Buchhaltung (A5): festgeschriebene Einnahmen/Klaerungen in Kategorien mit „zaehlt zum
+    Umsatz“ (Version zum Buchungszeitpunkt), abzueglich Rueckerstattungen und Stornos, nach Zahlungsjahr."""
+    from omn.buchhaltung import umsatz_cent as aus_buchhaltung
+    return aus_buchhaltung(jahr)
 
 
 def ungeklaert_cent(jahr):
-    """Ungeklaerte Zahlungseingaenge zaehlen vorsorglich mit (V2.15 Punkt 1). Gibt es erst ab Stufe B2."""
-    return 0
+    """Ungeklaerte Zahlungseingaenge des Zahlungsjahres zaehlen vorsorglich mit (V2.15 Nr. 1)."""
+    from omn.buchhaltung import ungeklaert_im_jahr
+    return ungeklaert_im_jahr(jahr)
 
 
 def _aktive_plaetze(jahr, heute):
@@ -159,10 +159,11 @@ def _sperren(jahre):
 
 
 def platz_sichern(eintrag, laufzeitjahr, betrag, art, zustand='reserviert', reserviert_bis=None,
-                  zahlungsjahr=None, heute=None):
+                  zahlungsjahr=None, heute=None, abzug_ungeklaert=0):
     """Platz im Laufzeitjahr + Umsatz im Zahlungsjahr pruefen und eintragen -- ohne Commit, der
     Aufrufer committet zusammen mit seinen eigenen Aenderungen (oder rollt bei PlatzFehler zurueck).
-    Eigene offene Reservierungen des Eintrags werden dabei ersetzt (nie doppelt gezaehlt)."""
+    Eigene offene Reservierungen des Eintrags werden dabei ersetzt (nie doppelt gezaehlt). abzug_ungeklaert: ein
+    ungeklaerter Eingang, der gerade als dieser Beitrag zugeordnet wird, zaehlt nicht zusaetzlich mit (Stufe B2)."""
     heute = heute or heute_berlin()
     zahlungsjahr = zahlungsjahr or heute.year
     _sperren({laufzeitjahr, zahlungsjahr})
@@ -178,7 +179,7 @@ def platz_sichern(eintrag, laufzeitjahr, betrag, art, zustand='reserviert', rese
         raise PlatzFehler('voll')
     if E.wert('umsatz_bei_100') == 'sperren':
         summe = (umsatz_cent(zahlungsjahr) + reserviert_cent(zahlungsjahr, heute) + ungeklaert_cent(zahlungsjahr)
-                 + _cent(betrag))
+                 - abzug_ungeklaert + _cent(betrag))
         if summe > int(E.wert('umsatz_grenze')) * 100:
             raise PlatzFehler('umsatz')
     nr = min(set(range(1, gesamt + 1)) - vergeben)
@@ -344,61 +345,21 @@ def vormerkung_verlaengern(eintrag):
     db.session.commit()
 
 
-def zahlung_verbuchen(eintrag, betrag, art, txn_id=None):
-    """Zahlung (erste oder Verlaengerung) verbuchen: Platz belegen (Laufzeitjahr) + Umsatz (Zahlungsjahr)
-    in einer Transaktion, Laufzeit, Status, Rolle, dann Rechnung + Mail. Liefert die neue SporistZahlung.
-    Wirft PlatzFehler, wenn Zahlungen gesperrt sind, kein Platz frei ist oder die Umsatzgrenze erreicht
-    ist -- dann ist nichts geaendert (der Aufrufer meldet es dem Admin; das Geld ist ggf. schon da)."""
-    from omn.roles import nutzer_finden_oder_anlegen, sporist_setzen
-
-    if not E.zahlungen_freigegeben():
-        raise PlatzFehler('gesperrt')
-    heute = utcnow().date()
-    verlaengert = eintrag.status == 'active' and eintrag.laeuft_ab_am and eintrag.laeuft_ab_am >= heute
-    von = eintrag.laeuft_ab_am + timedelta(days=1) if verlaengert else heute
-    bis = jahr_spaeter(von) - timedelta(days=1)
-    erste = eintrag.status != 'active' and eintrag.aktiviert_am is None
-
-    try:
-        platz = platz_sichern(eintrag, von.year, betrag, 'erstzahlung' if erste else 'verlaengerung',
-                              zustand='belegt', zahlungsjahr=heute_berlin().year)
-    except PlatzFehler:
-        db.session.rollback()
-        raise
-    zahlung = SporistZahlung(foerderer_id=eintrag.id, betrag=float(betrag), art=art,
-                             paypal_txn_id=txn_id or None, zeitraum_von=von, zeitraum_bis=bis)
-    db.session.add(zahlung)
-    db.session.flush()
-    platz.sporist_zahlung_id = zahlung.id
-    eintrag.status = 'active'
-    if erste:
-        eintrag.aktiviert_am = utcnow()
-    eintrag.status_geaendert_am = utcnow()
-    eintrag.laeuft_ab_am = bis
-    eintrag.erinnert_am = None
-    eintrag.betrag = float(betrag)
-    nutzer = nutzer_finden_oder_anlegen(eintrag.ansprechpartner or eintrag.firma, eintrag.email, sprache='de')
-    sporist_setzen(nutzer)
-    if nutzer and eintrag.nutzer_id is None:
-        eintrag.nutzer_id = nutzer.id
-    db.session.commit()
-
-    rechnung_ausstellen(zahlung, eintrag, verlaengerung=not erste)
-    _mail_admin_zahlung(eintrag, zahlung)
-    umsatz_warnungen_pruefen(heute_berlin().year)
-    return zahlung
-
-
-def rechnung_ausstellen(zahlung, eintrag, verlaengerung=False):
-    """Rechnungsnummer + Download-Schluessel, PDF, Mail an den Sporist."""
-    from omn.foerderer import _naechste_rechnung_nr
-
-    zahlung.rechnung_nr = _naechste_rechnung_nr()
-    zahlung.rechnung_token = secrets.token_urlsafe(32)
-    db.session.commit()
-    rechnung_pdf(zahlung, eintrag)
-    _mail_veroeffentlicht(eintrag, zahlung, verlaengerung)
-    return zahlung.rechnung_nr
+def zahlung_verbuchen(eintrag, betrag, art='ueberweisung', txn_id=None, datum=None, von='system'):
+    """„Überweisung eingegangen“ (Stufe B2: ueber omn/zahlungseingang.py -- Eingang speichern, in EINER Transaktion
+    Platz + Sporist-Zahlung + festgeschriebene Einnahme, danach Rechnung + Mails als wiederholbare Nacharbeit).
+    Liefert die SporistZahlung. Passt etwas nicht (Zahlungen gesperrt, kein Platz, Umsatzgrenze, Betrag), ist das
+    Geld trotzdem gebucht -- als ungeklaerter Eingang -- und es kommt PlatzFehler mit dem Grund.
+    PayPal-Zahlungen kommen nur noch ueber die Meldung (/foerderer/ipn)."""
+    from omn import zahlungseingang as Z
+    if art != 'ueberweisung' or txn_id:
+        raise ValueError('PayPal-Zahlungen werden über die PayPal-Meldung verbucht.')
+    e = Z.ueberweisung_erfassen(eintrag, round(float(betrag) * 100), datum or heute_berlin(), von)
+    b = Z.haupt_buchung(e)
+    if b is not None and b.quelle == 'sporist_zahlung':
+        return db.session.get(SporistZahlung, int(b.quelle_ref))
+    code = next((k for k, text in PlatzFehler.TEXTE.items() if text == e.grund), None)
+    raise PlatzFehler(code or e.grund or e.letzter_fehler or 'nicht verbucht')
 
 
 def rechnung_pdf(zahlung, eintrag):
@@ -498,8 +459,11 @@ def _sporist_rolle_pruefen(eintrag):
 
 # --- Mails -------------------------------------------------------------------------------------
 
-def _senden(empfaenger, betreff, titel, zeilen, cta_text=None, cta_url=None, lang='de'):
+def _senden(empfaenger, betreff, titel, zeilen, cta_text=None, cta_url=None, lang='de', werfen=False):
+    """werfen=True: Fehler an den Aufrufer weitergeben (Nacharbeit, Stufe B2 -- wird dann wiederholt)."""
     if not empfaenger:
+        if werfen:
+            raise RuntimeError(f'Keine Empfängeradresse für „{betreff}“.')
         return
     from omn.seitentexte import Seitentexte
     gruss = Seitentexte('mitteilungen', lang)('mail_sp_gruss')
@@ -511,6 +475,8 @@ def _senden(empfaenger, betreff, titel, zeilen, cta_text=None, cta_url=None, lan
     try:
         mail.send(msg)
     except Exception as e:   # Mailfehler duerfen den Ablauf nicht anhalten
+        if werfen:
+            raise
         logger.error('Sporist-Mail „%s“ an %s nicht gesendet: %s', betreff, empfaenger, e)
 
 
@@ -588,7 +554,7 @@ def _mail_annahme(eintrag):
     ], T('mail_sp_annahme_knopf'), zahlungsseite_url(eintrag), lang=lang)
 
 
-def _mail_veroeffentlicht(eintrag, zahlung, verlaengerung):
+def _mail_veroeffentlicht(eintrag, zahlung, verlaengerung, werfen=False):
     from urllib.parse import quote
 
     from omn.foerderer import _base_url
@@ -601,7 +567,7 @@ def _mail_veroeffentlicht(eintrag, zahlung, verlaengerung):
     _senden(eintrag.email, T('mail_sp_rechnung_betreff', titel=titel, nr=zahlung.rechnung_nr), titel, [
         T('mail_sp_hallo'), satz, T('mail_sp_online_2'),
     ], T('mail_sp_rechnung_knopf', nr=zahlung.rechnung_nr),
-        f'{_base_url()}/foerderer/rechnung?t={quote(zahlung.rechnung_token)}', lang=lang)
+        f'{_base_url()}/foerderer/rechnung?t={quote(zahlung.rechnung_token)}', lang=lang, werfen=werfen)
 
 
 def _mail_erinnerung(eintrag, mit_link=True):
@@ -635,24 +601,3 @@ def _mail_verfallen(eintrag):
         T('mail_sp_hallo'), T('mail_sp_verfallen_1', firma=eintrag.firma, tage=zahlungsfrist().days),
         T('mail_sp_verfallen_2', seite=seite),
     ], lang=lang)
-
-
-def mail_zahlung_ungeklaert(eintrag, betrag, waehrung, txn_id, grund):
-    """Geld ist eingegangen, wurde aber nicht verbucht (Stufe A) -- Robby klaert von Hand."""
-    from omn.foerderer import _base_url
-    _senden(_admin_adresse(), f'Sporist-Zahlung NICHT verbucht: {eintrag.firma}', 'Zahlung prüfen', [
-        f'Für „{eintrag.firma}“ ist eine Zahlung eingegangen, die nicht automatisch verbucht wurde.',
-        f'Betrag: {betrag:.2f} {waehrung or ""}'.strip() + (f' · PayPal-Transaktion {txn_id}' if txn_id else ''),
-        f'Grund: {grund}',
-        'Der Eintrag ist nicht freigeschaltet, es gibt keine Rechnung. Bitte klären: zuordnen oder zurückzahlen.',
-    ], 'Im Admin ansehen', f'{_base_url()}/admin/foerderer')
-
-
-def _mail_admin_zahlung(eintrag, zahlung):
-    from omn.foerderer import _base_url
-    weg = 'PayPal' if zahlung.art == 'paypal' else 'Überweisung'
-    _senden(_admin_adresse(), f'Sporist-Zahlung: {eintrag.firma} ({_euro(zahlung.betrag)})', 'Sporist-Zahlung verbucht', [
-        f'{eintrag.firma}: {_euro(zahlung.betrag)} per {weg}' + (f' (Transaktion {zahlung.paypal_txn_id})'
-                                                                 if zahlung.paypal_txn_id else '') + '.',
-        f'Veröffentlicht bis {_datum(zahlung.zeitraum_bis)}, Rechnung {zahlung.rechnung_nr} verschickt.',
-    ], 'Im Admin ansehen', f'{_base_url()}/admin/foerderer')

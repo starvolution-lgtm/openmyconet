@@ -1,6 +1,5 @@
 {#- Eine Tabellenzeile Buchung (Uebersicht + Liste). Erwartet: b, storniert, konto_name, kat_name, auswahl (bool) -#}
 {%- set fest = b.status == 'fest' -%}
-{%- set wirkung_vz = {'einnahme': '+', 'ausgabe': '−', 'privat': '', 'einlage': '+', 'erstattung': '−', 'umbuchung': '', 'rueckerstattung': '', 'storno': ''} -%}
 <tr>
   {% if auswahl %}<td>{% if not fest %}<input type="checkbox" name="ids" value="{{ b.id }}" form="festschreiben-form" aria-label="Entwurf auswählen">{% endif %}</td>{% endif %}
   <td class="e-mono"><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) if fest else 'Entwurf' }}</a></td>
@@ -17,7 +16,7 @@
   <td>{% if b.vorgang == 'einlage' %}{{ konto_name.get(b.gegenkonto_id, '–') }} → {{ konto_name.get(b.konto_id, '–') }}
       {%- else %}{{ konto_name.get(b.konto_id, '–') }}{% if b.gegenkonto_id %} → {{ konto_name.get(b.gegenkonto_id, '–') }}{% endif %}{% endif %}</td>
   <td>{{ kat_name.get(b.kategorie_id, '–') }}</td>
-  <td class="e-betrag {{ 'e-plus' if b.vorgang == 'einnahme' else ('e-privat' if b.vorgang in ('privat', 'einlage', 'erstattung') else '') }}">
-    {%- set vz = wirkung_vz.get(b.vorgang, '') -%}{{ vz ~ ' ' if vz }}{{ b.betrag_cent|euro }}</td>
+  <td class="e-betrag {{ 'e-plus' if b.vorgang in ('einnahme', 'ungeklaert') else ('e-privat' if b.vorgang in ('privat', 'einlage', 'erstattung') else '') }}">
+    {%- set vz = B.vorzeichen(b) -%}{{ vz ~ ' ' if vz }}{{ b.betrag_cent|euro }}</td>
   <td>{% if fest %}<span class="e-schloss" title="festgeschrieben">🔒</span>{% else %}<span class="badge entwurf">Entwurf</span>{% if not b.zahlungsdatum %} <span class="badge entwurf">unbezahlt</span>{% endif %}{% endif %}</td>
 </tr>

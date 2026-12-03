@@ -1,8 +1,11 @@
 {% extends "buchhaltung_base.html" %}
 {% block finanzen %}
 <h2>Prüfung</h2>
-<p class="e-leise">Prüft die festgeschriebenen Buchungen und Belege. Täglicher automatischer Lauf mit Server-Ampel,
-  Sporist-Zahlungen und Kettenanker folgen in Stufe B2/B3.</p>
+<p class="e-leise">Prüft Buchungen, Belege, Zahlungseingänge, Rechnungsnummern und die Buchungskette. Dieselbe Prüfung läuft
+  jeden Tag automatisch (Ergebnis in der Server-Ampel){% if lauf %} – zuletzt {{ Z.berlin_zeit(lauf.zeitpunkt) }}:
+  {{ lauf.fehler }} Fehler, {{ lauf.hinweise }} offene(r) Punkt(e){% endif %}.{% if anker %} Letzter Kettenanker
+  {{ anker.datum.strftime('%d.%m.%Y') }} ({{ anker.nummer }}){% if anker.versendet_am %}, per Mail an dich am
+  {{ Z.berlin_zeit(anker.versendet_am)[:10] }}{% endif %}.{% endif %}</p>
 {% for gruppe, erklaerung, punkte in ergebnisse %}
 <h3>{{ gruppe }}</h3>
 <p class="e-leise">{{ erklaerung }}</p>

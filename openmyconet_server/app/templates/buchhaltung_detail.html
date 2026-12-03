@@ -32,6 +32,8 @@
             {% if x.mime.startswith('image/') and x.mime != 'image/heic' or x.mime == 'application/pdf' %} · <a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=x.id, ansicht=1) }}" target="_blank" rel="noopener">ansehen</a>{% endif %}
             <span class="e-leise">· {{ x.groesse|dateigroesse }} · SHA-256 {{ x.sha256[:6] }}…{{ x.sha256[-4:] }} · aufbewahren bis {{ x.aufbewahren_bis.strftime('%d.%m.%Y') }}{% if x.nachgereicht %} · nachgereicht{% endif %}</span>{% endif %}<br>
         {% else %}<span class="e-leise">kein Beleg</span>{% endfor %}</dd>
+      {% if eingang %}<dt>Zahlungseingang</dt><dd><a href="{{ url_for('admin.buchhaltung_eingang', eingang_id=eingang.id) }}">{{ 'PayPal' if eingang.quelle == 'paypal' else 'Überweisung' }} {{ eingang.referenz }}</a>{% if b.waehrung %} <span class="e-leise">· Original {{ '%.2f'|format(b.betrag_original_cent / 100) }} {{ b.waehrung }}{% if b.kurs %}, Kurs {{ b.kurs }}{% endif %} ({{ 'PayPal-Umrechnung' if b.kurs_quelle == 'paypal' else 'laut Kontoauszug' }})</span>{% endif %}</dd>{% endif %}
+      {% if storno_rechnung and storno_rechnung.ergebnis %}<dt>Stornorechnung</dt><dd>{{ storno_rechnung.ergebnis }}{% if storno_rechnung.zustand != 'erledigt' %} <span class="e-leise">– noch nicht fertig</span>{% endif %}</dd>{% endif %}
       <dt>Erfasst</dt><dd>{{ b.erfasst_am.strftime('%d.%m.%Y') }}{% if b.erfasst_von %} von {{ b.erfasst_von }}{% endif %}
         {%- if B.nachtraeglich(b) %} · <b>nachträglich erfasst</b>{% endif %}
         {%- if b.festgeschrieben_am %} · festgeschrieben {{ b.festgeschrieben_am.strftime('%d.%m.%Y') }}{% endif %}</dd>
@@ -66,8 +68,15 @@
   <h3>Korrigieren</h3>
   <p class="e-leise">Öffnet das vorausgefüllte Formular. Beim Speichern entstehen Storno und berichtigte Buchung gemeinsam.</p>
   <a class="btn" href="{{ url_for('admin.buchhaltung_korrigieren', buchung_id=b.id) }}">Korrigieren …</a>
+  {% elif b.vorgang == 'klaerung' and eingang %}
+  <p class="e-leise">Eine Klärung wird beim <a href="{{ url_for('admin.buchhaltung_eingang', eingang_id=eingang.id) }}">Zahlungseingang</a> zurückgenommen.</p>
   {% elif b.status == 'fest' %}
   <p class="e-leise">Korrigieren nicht möglich: {{ warum }}</p>
+  {% endif %}
+  {% if storno_offen %}
+  <div class="e-kasten u-mt-16">Diese Rückerstattung betrifft einen Sporist-Beitrag mit Rechnung. Eine Stornorechnung (negativer Betrag, eigene Nummer, Bezug auf die Originalrechnung) wird als Beleg angehängt.
+    <form method="post" action="{{ url_for('admin.buchhaltung_stornorechnung', buchung_id=b.id) }}" class="e-inline js-confirm-submit" data-confirm="Stornorechnung über {{ b.betrag_cent|euro }} erstellen? Die Nummer wird fest vergeben.">
+      <button type="submit">Stornorechnung erstellen</button></form></div>
   {% endif %}
   {% if b.vorgang not in ('storno', 'umbuchung') %}
   <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.buchhaltung_beleg_nachreichen', buchung_id=b.id) }}" class="u-mt-16">

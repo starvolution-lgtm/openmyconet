@@ -26,7 +26,7 @@ Reservierungen, räumt abgelaufene ab, prüft Plätze (Laufzeitjahr) **und** Ums
 reserviert + ungeklärt + neu), committet **nicht**. Jahre in `Europe/Berlin` (`heute_berlin`, `jahr_von`).
 - Annahme reserviert bis heute + Frist; Zahlung belegt (Platz im Jahr des Laufzeitbeginns, Umsatz im Zahlungsjahr).
 - Verlängerung: Erinnerung 30 Tage vorher reserviert den Platz im Jahr des neuen Laufzeitbeginns (Dez → Jan!).
-- `ungeklaert_cent()` liefert bis Stufe B2 immer 0 (Haken für ungeklärte Eingänge).
+- `ungeklaert_cent()` zählt seit B2 die noch ungeklärten Eingänge des Zahlungsjahres vorsorglich mit (V2.15 Nr. 1).
 - Fehler → `PlatzFehler(grund)` mit `gesperrt | voll | umsatz | gleichzeitig`; Aufrufer zeigen den Text.
 
 **Sitz + Vormerkung**: Feld `land` (ISO-2, `omn/laender.py`, XX = anderes Land). DE → „Land auf der Rechnung:
@@ -62,7 +62,7 @@ start`, Port 55432, trust), Test-DB `omn_test_stufe_a`. Gegenprobe ohne Sperre (
 Tests rot. Bei gleichzeitigem Überschreiten einer Warnschwelle fängt `umsatz_warnungen_pruefen` den
 Doppel-Insert des Merkers ab (nur eine Mail).
 
-## Stufe B1 (umgesetzt + von Robby freigegeben 03.12.2026: Oberflächen + technischer Testbericht)
+## Stufe B1 (freigegeben + live 03.12.2026, Commit 3dca686)
 
 **Oberfläche** `/admin/buchhaltung` (`omn/admin/buchhaltung.py`, Vorlagen `buchhaltung_*.html`, Stil `admin-finanzen.css`),
 nur Superadmin, Leiste „💶 Finanzen“ (Zähler = Entwürfe + fehlende Berichtigungen). Reiter: Übersicht · Buchungen ·
@@ -129,8 +129,67 @@ Prüflauf + Server-Ampel, Kettenanker, Kontenabgleich, Jahresübersicht/-abschlu
 - Nachweise je Prüfthema: `tests/test_buchhaltung_b1_nachweise.py`; Bericht im Kontrollzentrum
   `Buchhaltung/Stufe_B1_Pruefung/Testbericht_Stufe_B1.md`.
 
+## Stufe B2 (freigegeben 03.12.2026 inkl. vier Auflagen, Bericht `Buchhaltung/Stufe_B2_Pruefung/`)
+Kern: `omn/zahlungseingang.py` (Kopf-Docstring = Kurzfassung). Migration `c4d2e8f1a9b3`, neue Tabellen (timestamptz):
+`zahlungseingang` (je PayPal-Transaktion bzw. erfasster Überweisung), `zahlungseingang_meldung` (jede IPN roh),
+`fin_nacharbeit`, `fin_kettenanker`, `fin_prueflauf`; `buchung` bekommt `quelle`/`quelle_ref` (UNIQUE) + Bezüge.
+- **Erst speichern, dann buchen:** IPN (`/foerderer/ipn`) → `paypal_meldung_speichern` (commit) → `verarbeiten`.
+  Speicherfehler → 500 (PayPal wiederholt), Buchungsfehler → 200, Eingang `fehler`, eine Mail, täglich neu versucht.
+  **Echtheit (Auflage Robby 03.12.):** `PAYPAL_EMAIL` leer → 503, nichts angenommen (nie „leer == leer“); Rückfrage
+  mit den unveränderten Bytes, nur exakt `VERIFIED` → sonst 400; danach `ipn_empfaenger_pruefen`: `receiver_email`
+  (Groß/klein egal), optional `PAYPAL_RECEIVER_ID` (Prod: nicht gesetzt), `test_ipn=1` im Live-Betrieb → 200 +
+  ignoriert, nichts gespeichert. PayPal bestätigt auch echte Zahlungen an FREMDE Konten → Empfängerprüfung ist Pflicht. Überweisung im Förderer-Admin (`ueberweisung_erfassen`, mit Datum)
+  läuft über denselben Weg; `sporist.zahlung_verbuchen` ist nur noch ein Wrapper.
+- **Doppelschutz** über `UNIQUE(quelle, quelle_ref)`: `sporist_zahlung` (SporistZahlung.id), `paypal`/`ueberweisung`
+  (ungeklärt), `paypal-gebuehr`, `paypal-rueck`, `paypal-gebuehr-rueck`, `paypal-wieder`. Verarbeiten spielt alle
+  Meldungen nach PayPal-Zeit nach und überspringt Vorhandenes → beliebig oft wiederholbar.
+- **Sporist oder ungeklärt** (`sporist_grund`): passt Token + Status + (nur PayPal) Betrag + Freigabe + Platz/Umsatz
+  → Platz + Sporist-Zahlung + Einnahme (Kategorie sporist) + Gebühr als eigene Ausgabe. Sonst Vorgang `ungeklaert`
+  (Geld auf dem Konto, nicht Projektmittel, nicht Umsatz, zählt aber vorsorglich zur Umsatzgrenze). Mycelist-
+  Zuwendungen ohne Token → ungeklärt + 1 Klick „Zuordnen“ (Robby, 03.12.). Fremdwährung: mit `settle_amount` →
+  EUR laut PayPal, sonst ungebucht bis „EUR-Betrag eintragen“.
+- **Klären** (Admin `/admin/buchhaltung/eingaenge` + `/eingang/<id>`): Zuordnen (Vorgang `klaerung`, keine
+  Kontobewegung, Einnahme-Kategorie außer sporist, auch teilweise), Als Sporist-Beitrag (gleiche Wirkung wie eine
+  normale Zahlung), Zurückgezahlt (nur Überweisung; PayPal-Erstattung kommt per IPN), Klärung zurücknehmen
+  (Storno), Abhaken (nur bei unklarer Abfolge ohne offenen Betrag). Jede Aktion mit Begründung + Audit.
+- **Rückerstattung/Rückbuchung:** `Refunded`/`Reversed` → Rückerstattung (zuerst gegen Ungeklärtes, dann gegen die
+  Einnahme) + anteilige Gebührenerstattung; `Canceled_Reversal` → Wiedereingang. Zu einer Sporist-Rechnung bietet die
+  Detailseite „Stornorechnung“ an (eigene Nummer, Nacharbeit).
+- **Nacharbeit** (`fin_nacharbeit`, Arten konto/rechnung/mail_sporist/mail_admin/stornorechnung): läuft NACH dem
+  Buchungs-Commit; scheitert sie, steht die Buchung trotzdem. Rechnungsnummer wird sofort committet und nie neu
+  vergeben (`rechnung_nr_vergeben`, Zählerzeile FOR UPDATE). Nach 3 Fehlschlägen eine Mail + „Steht an“. Das
+  Nutzerkonto wird als Nacharbeit angelegt (`register_nutzer_core` committet selbst!).
+- **Freigabe aus (Auflage):** `sporist_buchen` wirft selbst `PlatzFehler('gesperrt')` (einzige verbindliche Stelle,
+  auch für Klärung als Sporist), `rechnung_nr_vergeben` wirft `RechnungGesperrt`; offene Rechnungs-/Sporist-Mail-
+  Nacharbeit bleibt dann `offen` mit `FREIGABE_WARTET`, zählt nicht als Fehlversuch, keine Mail.
+- **Fremdwährung ohne EUR-Betrag (Auflage):** `B.unbewertete_eingaenge/unbewertet_je_konto` (Geld da, Betrag
+  unbekannt, nicht „wartet“). `gegenueberstellung`: `stimmt` nur, wenn rechnerisch gleich **und** nichts unbewertet
+  (`rechnerisch_gleich`, `unbewertet` extra); Übersicht markiert Konto + „Frei verfügbar“ als unvollständig, Prüfung
+  zeigt ⚠ „nicht belastbar“ statt ✓.
+- **Täglich** `flask finanzen-taeglich` (in `deploy/aufbewahrung.sh`): nachbuchen (liegengebliebene Eingänge +
+  Nacharbeit), Prüfung → `fin_prueflauf` (Server-Ampel `check_finanzen`: rot bei Fehler oder Lauf älter als 50 h),
+  Kettenanker (letzte Nummer + Prüfsumme) täglich speichern, alle 7 Tage per Mail an Robby.
+- **Prüfung** zusätzlich: Kette passt zu Ankern, Rechnungsnummern lückenlos, jede Sporist-Zahlung genau eine
+  Einnahme (Integrität); Eingänge verbucht + geklärt, Nacharbeit erledigt, Gebühren gebucht (Vollständigkeit).
+- **Sperr-Reihenfolge:** Zahlungseingang → sporist_kontingent (aufsteigend) → Rechtsträger. Grunddaten-Anlage
+  (`rt_sicherstellen`) fängt den gleichzeitigen ersten Insert per Savepoint ab.
+- **Tests:** `tests/test_buchhaltung_b2.py` (25, beide DBs), `tests/test_b2_freigabe_auflagen.py` (16, Robbys vier
+  Auflagen), `tests/test_zahlungseingang_parallel_pg.py` (6, nur PG; `…umsatzgrenze_isoliert…`: Verlängerung ab 01.01.
+  + neue Anfrage = verschiedene Laufzeitjahre, nur der Umsatz verbindet; Lesen des Umsatzes künstlich verzögert,
+  ohne `sporist_kontingent`-Sperre werden sonst beide Umsatz).
+  Gegenprobe ohne Zeilensperren: 3 von 5 rot, die anderen 2 fängt UNIQUE ab. Paralleltests müssen Grunddaten +
+  `sporist_kontingent`-Zeile **vorher** anlegen, sonst serialisiert deren gleichzeitige Anlage (UNIQUE-Wartezeit) und
+  die Gegenprobe bleibt grün.
+  Bericht + Bilder: Kontrollzentrum `Buchhaltung/Stufe_B2_Pruefung/`. Vorschau: launch.json `stufe-b2-vorschau`.
+- **Verhaltensänderung ggü. Stufe A:** Solange `zahlungen_freigegeben` aus ist, wird jede PayPal-Zahlung als
+  ungeklärter Eingang gebucht (vorher: Mail „Zahlung ohne Freigabe“ und nichts gebucht).
+- Fallen: Felder wie `beschreibung` vor dem Festschreiben setzen (Trigger + Prüfsumme); Zeiten in der Oberfläche
+  immer über `Z.berlin_zeit`.
+
 ## Offen
-- B1 wartet auf Robbys Prüfung; danach B2 (Automatik, ungeklärte Eingänge, Prüfung + Nachbuchung).
+- B3 (Kontenabgleich, Jahresübersicht/-abschluss, Exporte, Verfahrensdoku) beginnt erst Sa 05.12.2026 ab 15:01.
+- Staging hat kein `PAYPAL_EMAIL` → IPNs dort werden seit B2 mit 503 abgewiesen (gewollt). Für Sandbox-Tests auf
+  Staging die Sandbox-Händleradresse in `/home/omn/app-staging/.env` eintragen (Robby, Secrets nie durch den Chat).
 - Freiwillige Zuwendungen (Mycelists) kommen **nur über PayPal** (Robby, 03.12.2026) – keine Überweisung, kein
   Bargeld. Für B1: Zuwendungen als eigene Einnahmeart aus PayPal-Eingängen, getrennt von Sporist-Beiträgen
   (keine Rechnung, kein Platz, kein Gegenwert).

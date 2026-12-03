@@ -1,0 +1,52 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<div class="e-kopfzeile">
+  <h2>Zahlungseingänge</h2>
+  {% if alle %}<a class="btn sekundaer" href="{{ url_for('admin.buchhaltung_eingaenge') }}">Nur offene zeigen</a>
+  {% else %}<a class="btn sekundaer" href="{{ url_for('admin.buchhaltung_eingaenge', alle=1) }}">Alle zeigen ({{ gesamt }})</a>{% endif %}
+</div>
+<p class="e-leise">Jede PayPal-Meldung und jede „Überweisung eingegangen“ wird zuerst gespeichert und dann automatisch gebucht.
+  Was nicht eindeutig zu einer Sporist-Anfrage passt, wird als <b>ungeklärter Eingang</b> gebucht: Das Geld ist auf dem Konto,
+  zählt aber erst nach dem Klären als Projektmittel.</p>
+
+{% if eingaenge %}
+<table>
+  <tr><th>Eingang</th><th>Datum</th><th>Weg</th><th>Von</th><th class="e-betrag">Betrag</th><th>Zustand</th><th></th></tr>
+  {% for e in eingaenge %}{% set h = haupt[e.id] %}
+  <tr>
+    <td class="e-mono">{{ e.referenz if e.quelle == 'paypal' else 'Überweisung' }}</td>
+    <td>{{ e.zahlungsdatum.strftime('%d.%m.%Y') if e.zahlungsdatum else e.empfangen_am.strftime('%d.%m.%Y') }}</td>
+    <td>{{ 'PayPal' if e.quelle == 'paypal' else 'Bank' }}</td>
+    <td>{{ e.zahler or '–' }}</td>
+    <td class="e-betrag">{% if e.betrag_eur_cent is not none %}{{ e.betrag_eur_cent|euro }}{% elif e.betrag_original_cent %}{{ '%.2f'|format(e.betrag_original_cent / 100) }} {{ e.waehrung }}{% else %}–{% endif %}</td>
+    <td><span class="badge e-zustand-{{ e.zustand }}">{{ Z.ZUSTAND_TEXT.get(e.zustand, e.zustand) }}</span>
+      {% if h %}<span class="e-leise"> {{ B.nummer(h) }}</span>{% endif %}
+      {% if e.grund and e.zustand != 'verarbeitet' %}<br><span class="e-leise">{{ e.grund }}</span>{% endif %}</td>
+    <td><a href="{{ url_for('admin.buchhaltung_eingang', eingang_id=e.id) }}">{{ 'Klären' if e.zustand == 'ungeklaert' else 'Ansehen' }}</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="e-leise">{{ 'Noch keine Zahlungseingänge.' if alle or not gesamt else 'Nichts offen – alle Eingänge sind verbucht und geklärt.' }}</p>
+{% endif %}
+
+<h3 class="u-mt-24">Rechnungen und Mails</h3>
+{% if nacharbeit %}
+<p class="e-leise">Buchung und Zahlung stehen schon fest. Diese Schritte laufen danach und werden täglich wiederholt, bis sie klappen.</p>
+<table>
+  <tr><th>Schritt</th><th>Zu</th><th>Versuche</th><th>Letzter Fehler</th><th></th></tr>
+  {% for n in nacharbeit %}
+  <tr>
+    <td>{{ Z.nacharbeit_titel(n) }}{% if n.ergebnis %} <span class="e-leise">{{ n.ergebnis }}</span>{% endif %}</td>
+    <td>{{ Z.bezug_text(n) }}</td>
+    <td>{{ n.versuche }}{% if n.versuche >= 3 %} <span class="badge storno">bitte nachsehen</span>{% endif %}</td>
+    <td class="e-leise">{{ n.letzter_fehler or 'noch nicht versucht' }}</td>
+    <td><form method="post" action="{{ url_for('admin.buchhaltung_nacharbeit_wiederholen', nacharbeit_id=n.id) }}" class="e-inline">
+      <button type="submit" class="sekundaer">Jetzt versuchen</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="e-leise">✓ Alle Rechnungen und Mails sind erledigt.</p>
+{% endif %}
+{% endblock %}

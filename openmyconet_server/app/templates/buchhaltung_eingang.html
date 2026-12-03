@@ -1,0 +1,138 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<div class="e-kopfzeile">
+  <h2>Zahlungseingang {{ 'PayPal' if e.quelle == 'paypal' else 'Überweisung' }}
+    <span class="badge e-zustand-{{ e.zustand }}">{{ Z.ZUSTAND_TEXT.get(e.zustand, e.zustand) }}</span></h2>
+  <a class="btn sekundaer" href="{{ url_for('admin.buchhaltung_eingaenge') }}">← Alle Eingänge</a>
+</div>
+
+{% if e.zustand == 'fehler' %}
+<div class="e-kasten rot">Beim Verbuchen ist ein Fehler aufgetreten – gespeichert ist der Eingang trotzdem, nichts ist verloren.<br>
+  <span class="e-mono">{{ e.letzter_fehler }}</span></div>
+{% elif e.zustand == 'ungeklaert' %}
+<div class="e-kasten gelb"><b>Ungeklärt:</b> {{ e.grund or 'bitte klären' }}{% if rest %}<br>Noch ungeklärt: <b>{{ rest|euro }}</b> – zählt bis dahin nicht als Projektmittel.{% endif %}</div>
+{% elif e.zustand == 'wartet' %}
+<div class="e-kasten">PayPal meldet die Zahlung als ausstehend. Gebucht wird, sobald PayPal „abgeschlossen“ meldet.</div>
+{% endif %}
+
+<div class="e-zwei">
+  <div class="e-abschnitt e-detail">
+    <dl>
+      <dt>Bezug</dt><dd class="e-mono">{{ e.referenz }}</dd>
+      <dt>Zahlungsdatum</dt><dd>{{ e.zahlungsdatum.strftime('%d.%m.%Y') if e.zahlungsdatum else '–' }}</dd>
+      <dt>Betrag</dt><dd class="e-mono">{% if e.betrag_eur_cent is not none %}{{ e.betrag_eur_cent|euro }}{% else %}noch kein EUR-Betrag{% endif %}
+        {% if e.waehrung and e.waehrung != 'EUR' %}<span class="e-leise"> · Original {{ '%.2f'|format((e.betrag_original_cent or 0) / 100) }} {{ e.waehrung }}{% if e.kurs %}, Kurs {{ e.kurs }}{% endif %}{% if e.kurs_quelle %} ({{ 'PayPal-Umrechnung' if e.kurs_quelle == 'paypal' else 'laut Kontoauszug' }}){% endif %}</span>{% endif %}</dd>
+      {% if e.gebuehr_cent %}<dt>PayPal-Gebühr</dt><dd class="e-mono">{{ e.gebuehr_cent|euro }} <span class="e-leise">(eigene Ausgabe; die Einnahme bleibt der volle Betrag)</span></dd>{% endif %}
+      <dt>Von</dt><dd>{{ e.zahler or '–' }}</dd>
+      <dt>Sporist-Eintrag</dt><dd>{% if eintrag %}{{ eintrag.firma }} <span class="e-leise">(Status {{ eintrag.status }}, vereinbart {{ '%.2f'|format(eintrag.betrag or 0)|replace('.', ',') }} €)</span>{% else %}<span class="e-leise">keiner (z. B. freiwillige Zuwendung)</span>{% endif %}</dd>
+      <dt>Empfangen</dt><dd>{{ Z.berlin_zeit(e.empfangen_am) }}{% if e.erfasst_von %} · erfasst von {{ e.erfasst_von }}{% endif %} · {{ e.versuche }} Verarbeitung(en)</dd>
+    </dl>
+    {% if e.zustand in ('fehler', 'empfangen', 'ungeklaert', 'wartet') %}
+    <form method="post" action="{{ url_for('admin.buchhaltung_eingang_verarbeiten', eingang_id=e.id) }}" class="e-inline">
+      <button type="submit" class="sekundaer">↻ Erneut verarbeiten</button></form>
+    <span class="e-leise">– bucht nie doppelt; Vorhandenes wird übersprungen.</span>
+    {% endif %}
+  </div>
+  <div class="e-abschnitt">
+    <h3>Verlauf</h3>
+    <ul class="e-verlauf">
+      {% for zeit, text in verlauf %}<li>{{ zeit.strftime('%d.%m.%Y %H:%M') }} {{ text }}</li>
+      {% else %}<li class="e-leise">noch nichts</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+
+<div class="e-abschnitt">
+  <h3>Buchungen</h3>
+  {% if buchungen %}
+  <table>
+    <tr><th>Nr.</th><th>Datum</th><th>Vorgang</th><th>Wofür</th><th class="e-betrag">Betrag</th><th></th></tr>
+    {% for b in buchungen %}
+    <tr{% if b.id in storniert %} class="e-storniert"{% endif %}>
+      <td><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) }}</a></td>
+      <td>{{ b.zahlungsdatum.strftime('%d.%m.%Y') }}</td>
+      <td>{{ B.VORGANG_KURZ[b.vorgang] }}{% if b.id in storniert %} <span class="badge storno">storniert</span>{% endif %}</td>
+      <td>{{ b.beschreibung }}{% if b.kategorie_id %} <span class="e-leise">· {{ kat_name.get(b.kategorie_id) }}</span>{% endif %}</td>
+      <td class="e-betrag">{{ b.betrag_cent|euro }}</td>
+      <td>{% if b.vorgang == 'klaerung' and not b.quelle and b.id not in storniert %}
+        <details class="e-inline"><summary>zurücknehmen</summary>
+          <form method="post" action="{{ url_for('admin.buchhaltung_klaerung_zuruecknehmen', buchung_id=b.id) }}">
+            <input type="text" name="grund" required minlength="5" placeholder="Warum?" aria-label="Grund der Rücknahme">
+            <button type="submit" class="loeschen">Klärung zurücknehmen</button></form></details>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch keine Buchung.</p>{% endif %}
+</div>
+
+{% if e.betrag_eur_cent is none and e.waehrung and e.waehrung != 'EUR' %}
+<div class="e-abschnitt">
+  <h3>Gutgeschriebenen EUR-Betrag eintragen</h3>
+  <p class="e-leise">Die Zahlung kam in {{ e.waehrung }}. Grundlage für Kontostand und Umsatz ist immer der Betrag, der tatsächlich in Euro gutgeschrieben wurde – bitte aus dem PayPal-Kontoauszug übernehmen. Danach wird sie als ungeklärter Eingang gebucht.</p>
+  <form method="post" action="{{ url_for('admin.buchhaltung_eingang_eur', eingang_id=e.id) }}" class="e-knopfzeile">
+    <input type="text" name="betrag" inputmode="decimal" placeholder="z. B. 92,40" required aria-label="Gutgeschriebener Betrag in Euro">
+    <button type="submit">EUR-Betrag speichern</button></form>
+</div>
+{% endif %}
+
+{% if rest %}
+<div class="e-abschnitt">
+  <h3>Klären</h3>
+  <div class="e-zwei">
+    <form method="post" action="{{ url_for('admin.buchhaltung_eingang_zuordnen', eingang_id=e.id) }}" class="e-formular">
+      <h4>Zuordnen</h4>
+      <p class="e-leise">Zum Beispiel als freiwillige Zuwendung. Zählt dann als Projektmittel (nicht als Umsatz).</p>
+      <label>Kategorie <select name="kategorie_id" required>{% for k in kategorien %}<option value="{{ k.id }}"{% if k.schluessel == 'zuwendung' %} selected{% endif %}>{{ B.kategorie_name(k) }}</option>{% endfor %}</select></label>
+      <label>Betrag <input type="text" name="betrag" inputmode="decimal" value="{{ '%.2f'|format(rest / 100)|replace('.', ',') }}" required></label>
+      <label>Begründung <input type="text" name="grund" required minlength="5" placeholder="z. B. Zuwendung von Mycelist, per Mail bestätigt"></label>
+      <button type="submit">Zuordnen</button>
+    </form>
+    <div>
+      <form method="post" action="{{ url_for('admin.buchhaltung_eingang_sporist', eingang_id=e.id) }}" class="e-formular">
+        <h4>Als Sporist-Beitrag zuordnen</h4>
+        {% if sporist_ok %}
+        <p class="e-leise">{{ rest|euro }} für „{{ sporist_info.firma }}“: Platz, Laufzeit, Rechnung und Mail wie bei einer normalen Zahlung.</p>
+        <label>Begründung <input type="text" name="grund" required minlength="5" placeholder="z. B. Betrag mit Sporist abgestimmt"></label>
+        <button type="submit">Als Sporist-Beitrag zuordnen</button>
+        {% else %}<p class="e-leise">Nicht möglich: {{ sporist_info }}</p>{% endif %}
+      </form>
+      {% if e.quelle == 'paypal' %}
+      <div class="e-kasten">Zurückzahlen: in PayPal erstatten. Die Rückbuchung kommt als PayPal-Meldung und wird hier automatisch gebucht.</div>
+      {% else %}
+      <form method="post" action="{{ url_for('admin.buchhaltung_eingang_zurueck', eingang_id=e.id) }}" class="e-formular">
+        <h4>Zurückgezahlt</h4>
+        <p class="e-leise">Wenn du das Geld an den Absender zurücküberwiesen hast.</p>
+        <label>Betrag <input type="text" name="betrag" inputmode="decimal" value="{{ '%.2f'|format(rest / 100)|replace('.', ',') }}" required></label>
+        <label>Datum <input type="date" name="datum" value="{{ heute_iso }}" max="{{ heute_iso }}" required></label>
+        <label>Begründung <input type="text" name="grund" required minlength="5"></label>
+        <button type="submit" class="sekundaer">Rückzahlung buchen</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% elif e.zustand == 'ungeklaert' %}
+<div class="e-abschnitt">
+  <h3>Als geprüft abhaken</h3>
+  <p class="e-leise">Hier ist kein Geld ungeklärt, nur die Abfolge der Meldungen war unklar. Wenn du es geprüft hast:</p>
+  <form method="post" action="{{ url_for('admin.buchhaltung_eingang_abhaken', eingang_id=e.id) }}" class="e-knopfzeile">
+    <input type="text" name="grund" required minlength="5" placeholder="Was hast du geprüft?" aria-label="Begründung">
+    <button type="submit" class="sekundaer">Abhaken</button></form>
+</div>
+{% endif %}
+
+{% if nacharbeit %}
+<div class="e-abschnitt">
+  <h3>Rechnung und Mails</h3>
+  <ul class="e-verlauf">
+    {% for n in nacharbeit %}
+    <li>{{ '✓' if n.zustand == 'erledigt' else ('⚠' if n.zustand == 'fehler' else '…') }} {{ Z.nacharbeit_titel(n) }}{% if n.ergebnis %} {{ n.ergebnis }}{% endif %}
+      {% if n.zustand != 'erledigt' %}<span class="e-leise">– {{ n.versuche }} Versuch(e){% if n.letzter_fehler %}: {{ n.letzter_fehler }}{% endif %}</span>
+      <form method="post" action="{{ url_for('admin.buchhaltung_nacharbeit_wiederholen', nacharbeit_id=n.id) }}" class="e-inline">
+        <input type="hidden" name="zurueck" value="{{ url_for('admin.buchhaltung_eingang', eingang_id=e.id) }}">
+        <button type="submit" class="sekundaer">Jetzt versuchen</button></form>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

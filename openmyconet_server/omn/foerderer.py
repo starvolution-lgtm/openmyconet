@@ -31,7 +31,7 @@ from omn import einstellungen as E
 from omn import laender, sporist
 from omn.bildgroessen import logo_fassung_erzeugen
 from omn.extensions import db, mail
-from omn.models import Foerderer, RechnungsZaehler
+from omn.models import Foerderer
 from omn.roles import nutzer_finden_oder_anlegen
 from omn.spam_schutz import ip_erlaubt
 from omn.zeit import utcnow
@@ -630,9 +630,34 @@ Freigeben unter: {_base_url()}/admin/foerderer
 
 # --- PayPal IPN ---
 
+def ipn_empfaenger_pruefen(form):
+    """(True, '') wenn die (von PayPal bestaetigte) Meldung wirklich an UNSER Konto ging, sonst (False, Grund).
+
+    Wichtig, weil PayPal jede echte Meldung bestaetigt -- auch eine Zahlung an ein FREMDES PayPal-Konto, die jemand
+    an uns weiterschickt. Deshalb: Empfaenger-Adresse muss passen (Gross-/Kleinschreibung egal), optional auch die
+    Haendler-ID (PAYPAL_RECEIVER_ID), und im Live-Betrieb werden Sandbox-Meldungen (test_ipn=1) nie angenommen."""
+    soll = os.getenv('PAYPAL_EMAIL', '').strip().lower()
+    ist = (form.get('receiver_email') or '').strip().lower()
+    if not soll or ist != soll:
+        return False, f'receiver_email stimmt nicht überein ({ist or "leer"})'
+    soll_id = os.getenv('PAYPAL_RECEIVER_ID', '').strip()
+    if soll_id and (form.get('receiver_id') or '').strip() != soll_id:
+        return False, 'receiver_id stimmt nicht überein'
+    if not _paypal_sandbox() and (form.get('test_ipn') or '').strip() == '1':
+        return False, 'Sandbox-Meldung (test_ipn=1) im Live-Betrieb'
+    return True, ''
+
+
 @foerderer_bp.route('/foerderer/ipn', methods=['POST'])
 def ipn():
-    raw_post = request.get_data(as_text=True)
+    """PayPal-IPN. Reihenfolge (Robbys Freigabe-Auflage B2, 03.12.2026): ohne konfigurierten Empfaenger -> 503
+    (PayPal wiederholt bis zu 4 Tage, die Server-Ampel zeigt den Fehler); Echtheit per Rueckfrage bei PayPal mit den
+    unveraenderten Bytes der Meldung (so verlangt es PayPal) -> nicht VERIFIED = 400, nichts
+    gespeichert; Empfaenger falsch = 200 + ignoriert, nichts gespeichert; erst dann speichern + verbuchen."""
+    roh = request.get_data()               # VOR request.form lesen, sonst ist der Body schon verbraucht
+    if not os.getenv('PAYPAL_EMAIL', '').strip():
+        logger.error("PayPal-IPN abgewiesen: PAYPAL_EMAIL ist nicht gesetzt")
+        return '', 503
     verify_url = (
         'https://ipnpb.sandbox.paypal.com/cgi-bin/webscr' if _paypal_sandbox()
         else 'https://ipnpb.paypal.com/cgi-bin/webscr'
@@ -640,76 +665,38 @@ def ipn():
     try:
         resp = requests.post(
             verify_url,
-            data='cmd=_notify-validate&' + raw_post,
+            data=b'cmd=_notify-validate&' + roh,
             headers={'Content-Type': 'application/x-www-form-urlencoded'},
             timeout=30,
         )
     except requests.RequestException as e:
         logger.error("PayPal-IPN-Verifizierung fehlgeschlagen: %s", e)
         return '', 400
-
     if resp.text != 'VERIFIED':
-        logger.warning("PayPal-IPN ungültig (nicht VERIFIED): %s", raw_post[:500])
+        logger.warning("PayPal-IPN ungültig (nicht VERIFIED): %s", roh[:500])
         return '', 400
 
-    payment_status = request.form.get('payment_status', '')
-    receiver_email = request.form.get('receiver_email', '')
-    token = request.form.get('custom', '')
-    txn_id = request.form.get('txn_id', '')
-    betrag = _parse_float(request.form.get('mc_gross'), 0)
-
-    if payment_status != 'Completed':
-        return '', 200
-    if receiver_email != os.getenv('PAYPAL_EMAIL', ''):
-        logger.warning("PayPal-IPN: receiver_email stimmt nicht überein (%s)", receiver_email)
-        return '', 200
-    if not token or not txn_id:
+    ok, grund = ipn_empfaenger_pruefen(request.form)
+    if not ok:
+        logger.warning("PayPal-IPN ignoriert: %s", grund)
         return '', 200
 
-    # Neuer Ablauf (27.11.2026): angenommene Anfrage oder Verlaengerung -> sofort verbuchen,
-    # die inhaltliche Pruefung war vorher (Robby). Doppelte IPN derselben Transaktion: ignorieren.
-    from omn.models import SporistZahlung
-    neu = Foerderer.query.filter(Foerderer.token == token, Foerderer.typ == 'foerderer',
-                                 Foerderer.status.in_(['angenommen', 'active', 'abgelaufen'])).first()
+    # Stufe B2 (V2.6): jede bestaetigte Meldung ZUERST roh speichern + committen, dann verarbeiten. Ein Fehler beim
+    # Verarbeiten laesst die Meldung gespeichert (Zustand „fehler“, taeglicher Lauf + Knopf im Admin wiederholen);
+    # PayPal bekommt trotzdem 200, damit es nicht endlos wiederholt -- das Geld geht so nie verloren.
+    from omn import zahlungseingang
+    try:
+        eingang, neu = zahlungseingang.paypal_meldung_speichern(request.form)
+    except zahlungseingang.EingangFehler as fehler:
+        logger.warning("PayPal-IPN nicht gespeichert: %s", fehler)
+        return '', 200
+    except Exception:
+        db.session.rollback()
+        logger.exception("PayPal-IPN konnte nicht gespeichert werden")
+        return '', 500                 # PayPal wiederholt die Meldung
     if neu:
-        if SporistZahlung.query.filter_by(paypal_txn_id=txn_id).first():
-            return '', 200
-        waehrung = request.form.get('mc_currency', '')
-        # Stufe A (03.12.2026): abweichender Betrag, Fremdwaehrung, Betrag ueber der Obergrenze, Zahlungen
-        # gesperrt oder kein Platz/Umsatz frei -> NICHT freischalten, keine Rechnung; Mail an Robby (das Geld
-        # ist da und muss von Hand geklaert werden). Ab Stufe B2 als „ungeklaerter Eingang“ gebucht.
-        grund = None
-        if waehrung != 'EUR':
-            grund = f'Währung {waehrung or "(leer)"} statt EUR'
-        elif abs(betrag - (neu.betrag or 0)) > 0.005:
-            grund = f'Betrag {betrag:.2f} € statt vereinbarter {(neu.betrag or 0):.2f} €'
-        elif not sporist.beitrag_erlaubt(betrag):
-            grund = 'Betrag außerhalb der Beitragsgrenzen ({} – {} €)'.format(*sporist.beitrag_grenzen())
-        if grund is None:
-            try:
-                sporist.zahlung_verbuchen(neu, betrag, 'paypal', txn_id)
-                return '', 200
-            except sporist.PlatzFehler as fehler:
-                grund = str(fehler)
-        logger.error("PayPal-IPN nicht verbucht (Sporist %s, txn %s): %s", neu.id, txn_id, grund)
-        sporist.mail_zahlung_ungeklaert(neu, betrag, waehrung, txn_id, grund)
-        return '', 200
-
-    # Der alte Ablauf (Zahlung vor der Pruefung, Status 'pending'/'zahlung_eingegangen') ist seit 30.11.2026
-    # entfernt (Robby: keine offenen Alt-Antraege mehr). Unbekannte Tokens: still quittieren.
-    logger.warning("PayPal-IPN ohne passenden Sporist-Eintrag (txn %s)", txn_id)
+        zahlungseingang.verarbeiten(eingang.id)
     return '', 200
-
-
-def _naechste_rechnung_nr():
-    jahr = utcnow().year
-    zaehler = RechnungsZaehler.query.get(jahr)
-    if not zaehler:
-        zaehler = RechnungsZaehler(jahr=jahr, zaehler=0)
-        db.session.add(zaehler)
-    zaehler.zaehler += 1
-    db.session.commit()
-    return f'OMN-{jahr}-{zaehler.zaehler:04d}'
 
 
 def _rechnung_pdf_pfad(nr):

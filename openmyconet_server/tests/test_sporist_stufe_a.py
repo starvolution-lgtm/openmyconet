@@ -11,7 +11,7 @@ from omn import einstellungen as E
 from omn import sporist
 from omn.aufbewahrung import bereinigen
 from omn.extensions import db, mail
-from omn.models import AdminAudit, Foerderer, SporistPlatz, SporistZahlung
+from omn.models import AdminAudit, Buchung, Foerderer, SporistPlatz, SporistZahlung
 from omn.zeit import utcnow
 
 ANTRAG = {
@@ -139,11 +139,14 @@ def test_freigabe_aus_sperrt_annehmen_zahlung_und_ipn(client, app, superadmin, m
         client.post('/foerderer/ipn', data={'payment_status': 'Completed', 'receiver_email': 'verkaeufer@example.com',
                                             'custom': 'tok-alt', 'txn_id': 'TX1', 'mc_gross': '100.00',
                                             'mc_currency': 'EUR'})
-    assert any('NICHT verbucht' in m.subject for m in ausgehend)
+    # Stufe B2: das Geld wird als ungeklaerter Eingang gebucht (Kontostand stimmt), Mail an Robby
+    assert any('Ungeklärter Zahlungseingang' in m.subject for m in ausgehend)
     with app.app_context():
         assert db.session.get(Foerderer, fid).status == 'eingereicht'
         assert db.session.get(Foerderer, angenommen).status == 'angenommen'
         assert SporistZahlung.query.count() == 0
+        b = Buchung.query.filter_by(vorgang='ungeklaert').one()
+        assert b.betrag_cent == 10000 and 'nicht freigegeben' in b.beschreibung
 
 
 # --- Formular: Grenzen + Sitz ----------------------------------------------------------------
@@ -293,9 +296,11 @@ def test_ipn_falscher_betrag_wird_nicht_verbucht(client, app, monkeypatch):
         client.post('/foerderer/ipn', data={'payment_status': 'Completed', 'receiver_email': 'verkaeufer@example.com',
                                             'custom': 'tok-ipn', 'txn_id': 'TX2', 'mc_gross': '90.00',
                                             'mc_currency': 'EUR'})
-    assert any('NICHT verbucht' in m.subject and 'statt vereinbarter' in (m.html or '') for m in ausgehend)
+    assert any('Ungeklärter Zahlungseingang' in m.subject and 'statt vereinbarter' in (m.html or '')
+               for m in ausgehend)
     with app.app_context():
         assert SporistZahlung.query.count() == 0
+        assert Buchung.query.filter_by(vorgang='ungeklaert').one().betrag_cent == 9000
 
 
 # --- Vormerkung verlaengern + Loeschung ------------------------------------------------------

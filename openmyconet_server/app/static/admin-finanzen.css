@@ -107,6 +107,8 @@ table.e-gegen tr:hover td { background: inherit; }
 .e-pruef .ok { color: var(--good); }
 .e-pruef .nein { color: var(--blocked); }
 .e-pruef .hinweis { color: var(--warn, #9a6a00); }
+.e-rot { color: var(--blocked); }
+.e-gelb { color: var(--warn, #9a6a00); }
 .e-sammel td { padding: .25rem .3rem; vertical-align: top; }
 .e-sammel input, .e-sammel select { margin: 0; font-size: .85rem; padding: .35rem .4rem; }
 .e-sammel input[type=file] { font-size: .75rem; width: 100%; min-width: 0; }
@@ -120,3 +122,15 @@ td input[type=checkbox] { width: auto; margin: 0; }
 .e-filter { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .e-filter select, .e-filter input[type=search] { width: auto; margin: 0; }
 .e-filter input[type=search], .e-filter input[type=text] { flex: 1 1 12rem; width: auto; margin: 0; }
+
+/* Stufe B2: Zahlungseingaenge */
+.badge.e-zustand-verarbeitet { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+.badge.e-zustand-ungeklaert, .badge.e-zustand-wartet, .badge.e-zustand-empfangen { background: var(--progress-bg); color: var(--progress); border-color: var(--progress); }
+.badge.e-zustand-fehler { background: var(--blocked-bg); color: var(--blocked); border-color: var(--blocked); }
+.e-formular h4 { margin: 0 0 .3rem; }
+.e-formular + .e-formular, .e-formular + .e-kasten { margin-top: 1rem; }
+.e-formular input[type=text], .e-formular select { width: 100%; }
+tr.e-storniert td { opacity: .6; }
+details.e-inline { display: inline-block; }
+details.e-inline summary { cursor: pointer; color: var(--accent); font-size: .85rem; }
+.u-mt-24 { margin-top: 24px; }

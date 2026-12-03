@@ -13,6 +13,8 @@
     {%- if ziel == 'entwuerfe' %}{% set url = url_for('admin.buchhaltung_liste', status='entwurf') %}
     {%- elif ziel == 'erstattung' %}{% set url = url_for('admin.buchhaltung_neu', vorgang='erstattung') %}
     {%- elif ziel == 'belege' %}{% set url = url_for('admin.buchhaltung_belege') %}
+    {%- elif ziel == 'eingaenge' %}{% set url = url_for('admin.buchhaltung_eingaenge') %}
+    {%- elif ziel.startswith('eingang:') %}{% set url = url_for('admin.buchhaltung_eingang', eingang_id=ziel.split(':')[1]|int) %}
     {%- else %}{% set url = url_for('admin.buchhaltung_detail', buchung_id=ziel.split(':')[1]|int) %}{% endif %}
     <li><a href="{{ url }}">{{ symbol }} <b>{{ titel }}</b></a>{% if zusatz %} <span class="e-leise">– {{ zusatz }}</span>{% endif %}</li>
     {% endfor %}
@@ -23,12 +25,13 @@
 <h3>Wo das Geld liegt</h3>
 <div class="e-raster">
   {% for k, stand in projektkonten %}
-  <div class="e-kachel{{ ' warn' if stand < 0 }}"><div class="e-was">{{ k.name }}</div><div class="e-zahl">{{ stand|euro }}</div>
-    <div class="e-klein">{{ k.hinweis or '' }}</div></div>
+  {% set fehlt = unbewertet.get(k.id) %}
+  <div class="e-kachel{{ ' warn' if stand < 0 or fehlt }}"><div class="e-was">{{ k.name }}</div><div class="e-zahl">{{ stand|euro }}</div>
+    <div class="e-klein">{% if fehlt %}<b>⚠ unvollständig:</b> dazu {{ fehlt|join(', ') }}{% else %}{{ k.hinweis or '' }}{% endif %}</div></div>
   {% endfor %}
   <div class="e-kachel privat"><div class="e-was">Von dir vorgestreckt</div><div class="e-zahl">{{ g.offen|euro }}</div><div class="e-klein">Erstattung offen</div></div>
   <div class="e-kachel"><div class="e-was">Frei verfügbar</div><div class="e-zahl">{{ g.frei|euro }}</div>
-    <div class="e-klein">Geldbestand {{ g.geldbestand|euro }} − offene Erstattungen{% if g.ungeklaert %} − ungeklärte Eingänge{% endif %}</div></div>
+    <div class="e-klein">Geldbestand {{ g.geldbestand|euro }} − offene Erstattungen{% if g.ungeklaert %} − ungeklärte Eingänge{% endif %}{% if g.unbewertet %} · <b>unvollständig</b> (Fremdwährung ohne EUR-Betrag){% endif %}</div></div>
 </div>
 
 <div class="e-zwei">
@@ -47,6 +50,8 @@
     </table>
     <p class="e-leise">Nur festgeschriebene Buchungen ·
       {% if g.stimmt %}✓ stimmt mit {{ projektkonten|map(attribute=0)|map(attribute='name')|join(' + ') }} überein
+      {% elif g.rechnerisch_gleich %}<b class="e-gelb">⚠ nicht belastbar – Kontostand unvollständig: {{ g.unbewertet|join(', ') }}.
+        Bitte unter <a href="{{ url_for('admin.buchhaltung_eingaenge') }}">Zahlungseingänge</a> den gutgeschriebenen EUR-Betrag eintragen.</b>
       {% else %}<b class="e-rot">✗ stimmt nicht mit den Kontoständen überein – bitte <a href="{{ url_for('admin.buchhaltung_pruefung') }}">Prüfung</a> öffnen</b>{% endif %}
       · Jahresübersicht mit Abschluss folgt in Stufe B3</p>
   </div>

@@ -1,4 +1,5 @@
-"""Admin: Finanzverwaltung (/admin/buchhaltung), Stufe B1 (03.12.2026). Logik: omn/buchhaltung.py.
+"""Admin: Finanzverwaltung (/admin/buchhaltung), Stufe B1 + B2 (03.12.2026). Logik: omn/buchhaltung.py,
+Zahlungseingaenge (B2): omn/zahlungseingang.py.
 
 Nur Superadmin, CSRF (admin_bp), jede Aenderung im Audit-Log, /admin/* cacht der Service Worker nie.
 Oberflaeche nach den freigegebenen Entwuerfen 1-3 (Kontrollzentrum 03_Website_Backend/Buchhaltung/Entwuerfe).
@@ -17,6 +18,7 @@ from omn.models import Beleg, Buchung, ErstattungZuordnung, FinBereich, FinKateg
 
 UNTERSEITEN = (('admin.buchhaltung_uebersicht', 'Übersicht'), ('admin.buchhaltung_liste', 'Buchungen'),
                ('admin.buchhaltung_neu', '+ Neue Buchung'), ('admin.buchhaltung_sammel', 'Sammelerfassung'),
+               ('admin.buchhaltung_eingaenge', 'Zahlungseingänge'),
                ('admin.buchhaltung_belege', 'Belege'), ('admin.buchhaltung_pruefung', 'Prüfung'),
                ('admin.buchhaltung_stammdaten', 'Kategorien & Konten'))
 
@@ -80,7 +82,9 @@ def buchhaltung_uebersicht():
     jahr = B.heute().year
     staende = B.kontostaende(rt)
     projektkonten = [(k, staende.get(k.id, 0)) for k in B.konten(rt, projekt=True)]
+    unbewertet = {k: [B.unbewertet_text(e) for e in liste] for k, liste in B.unbewertet_je_konto(rt).items()}
     return _seite('buchhaltung_uebersicht.html', rt=rt, jahr=jahr, steht_an=B.steht_an(rt), projektkonten=projektkonten,
+                  unbewertet=unbewertet,
                   g=B.gegenueberstellung(rt, jahr), letzte=B.letzte(rt), storniert=B.stornierte_ids(rt),
                   plaetze=sporist.plaetze_stand(jahr), umsatz=sporist.umsatz_stand(jahr),
                   freigegeben=E.zahlungen_freigegeben(), anzahl=Buchung.query.filter_by(rechtstraeger_id=rt.id).count())
@@ -408,7 +412,18 @@ def buchhaltung_detail(buchung_id):
                   bereich=db.session.get(FinBereich, b.bereich_id) if b.bereich_id else None,
                   bezug=db.session.get(Buchung, b.bezug_id) if b.bezug_id else None,
                   ersetzt=db.session.get(Buchung, b.ersetzt_id) if b.ersetzt_id else None,
-                  belegarten=B.BELEGARTEN, kette_ok=not B.kette_pruefen(rt) if b.status == 'fest' else None)
+                  belegarten=B.BELEGARTEN, kette_ok=not B.kette_pruefen(rt) if b.status == 'fest' else None,
+                  **_detail_b2(rt, b))
+
+
+def _detail_b2(rt, b):
+    """Stufe B2: Herkunft (Zahlungseingang) und Stornorechnung zu Rueckerstattungen von Sporist-Beitraegen."""
+    from omn.models import FinNacharbeit, Zahlungseingang
+    from omn.zahlungseingang import stornorechnung_offen
+    eingang = db.session.get(Zahlungseingang, b.zahlungseingang_id) if b.zahlungseingang_id else None
+    storno_rechnung = FinNacharbeit.query.filter_by(art='stornorechnung', bezug=f'buchung:{b.id}').first()
+    storno_offen = b.vorgang == 'rueckerstattung' and any(r.id == b.id for _, r in stornorechnung_offen(rt))
+    return {'eingang': eingang, 'storno_rechnung': storno_rechnung, 'storno_offen': storno_offen}
 
 
 @admin_bp.route('/admin/buchhaltung/<int:buchung_id>/beleg', methods=['POST'])
@@ -566,7 +581,11 @@ def _sammel_seite(rt, zeilen, form, fehler, dateien, status=200):
 @role_required('superadmin')
 def buchhaltung_pruefung():
     rt = _rt()
-    return _seite('buchhaltung_pruefung.html', rt=rt, ergebnisse=B.pruefung(rt))
+    from omn import zahlungseingang as Z
+    from omn.models import FinKettenanker
+    anker = FinKettenanker.query.filter_by(rechtstraeger_id=rt.id).order_by(FinKettenanker.datum.desc()).first()
+    return _seite('buchhaltung_pruefung.html', rt=rt, ergebnisse=B.pruefung(rt), Z=Z, lauf=Z.letzter_prueflauf(),
+                  anker=anker)
 
 
 @admin_bp.route('/admin/buchhaltung/stammdaten')
@@ -720,3 +739,191 @@ def _namen_uebersetzen(namen):
                 fehler += 1
     return erg, ('Vorschläge eingetragen – bitte prüfen und speichern.' if not fehler
                  else f'{fehler} Sprache(n) nicht übersetzt – bitte selbst eintragen.')
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Stufe B2: Zahlungseingaenge, Klaeren, Nacharbeit, Stornorechnung
+# --------------------------------------------------------------------------------------------------------------
+
+def _eingang_oder_404(eingang_id):
+    from omn.models import Zahlungseingang
+    e = db.session.get(Zahlungseingang, eingang_id)
+    if e is None:
+        abort(404)
+    return e
+
+
+@admin_bp.route('/admin/buchhaltung/eingaenge')
+@role_required('superadmin')
+def buchhaltung_eingaenge():
+    from omn import zahlungseingang as Z
+    from omn.models import FinNacharbeit, Zahlungseingang
+    rt = _rt()
+    alle = request.args.get('alle') == '1'
+    q = Zahlungseingang.query
+    if not alle:
+        q = q.filter(Zahlungseingang.zustand != 'verarbeitet')
+    eingaenge = q.order_by(Zahlungseingang.empfangen_am.desc()).limit(500).all()
+    nacharbeit = (FinNacharbeit.query.filter(FinNacharbeit.zustand != 'erledigt')
+                  .order_by(FinNacharbeit.erstellt_am).all())
+    return _seite('buchhaltung_eingaenge.html', rt=rt, eingaenge=eingaenge, alle=alle, nacharbeit=nacharbeit, Z=Z,
+                  haupt={e.id: Z.haupt_buchung(e) for e in eingaenge},
+                  gesamt=Zahlungseingang.query.count())
+
+
+@admin_bp.route('/admin/buchhaltung/eingang/<int:eingang_id>')
+@role_required('superadmin')
+def buchhaltung_eingang(eingang_id):
+    from omn import zahlungseingang as Z
+    rt = _rt()
+    e = _eingang_oder_404(eingang_id)
+    h = Z.haupt_buchung(e)
+    rest = B.ungeklaert_rest(h) if h is not None and h.vorgang == 'ungeklaert' else 0
+    storniert = B.stornierte_ids(rt)
+    buchungen = (Buchung.query.filter_by(zahlungseingang_id=e.id, status='fest').order_by(Buchung.kette_nr).all())
+    sporist_ok, sporist_info = Z.klaeren_sporist_moeglich(e) if rest else (False, '')
+    return _seite('buchhaltung_eingang.html', rt=rt, e=e, Z=Z, h=h, rest=rest, buchungen=buchungen,
+                  storniert=storniert, eintrag=Z.eintrag_von(e), verlauf=Z.eingang_verlauf(e),
+                  nacharbeit=Z.nacharbeit_zu(e), kategorien=[k for k in B.kategorien('einnahme')
+                                                              if k.schluessel != 'sporist'],
+                  sporist_ok=sporist_ok, sporist_info=sporist_info, heute_iso=B.heute().isoformat(),
+                  meldungen=_meldungen(e))
+
+
+def _meldungen(e):
+    from omn.models import ZahlungseingangMeldung
+    return (ZahlungseingangMeldung.query.filter_by(eingang_id=e.id)
+            .order_by(ZahlungseingangMeldung.zeitpunkt, ZahlungseingangMeldung.id).all())
+
+
+def _eingang_aktion(eingang_id, aktion, audit, erfolg):
+    """Gemeinsamer Rahmen: Aktion ausfuehren, Fehler als Hinweis zeigen, Audit, zurueck zur Detailseite."""
+    from omn import zahlungseingang as Z
+    _rt()
+    e = _eingang_oder_404(eingang_id)
+    try:
+        ergebnis = aktion(e)
+    except (Z.EingangFehler, B.BuchungsFehler) as f:
+        db.session.rollback()
+        flash(str(f), 'error')
+    else:
+        protokollieren(audit, f'{e.referenz}'[:200])
+        flash(erfolg(ergebnis) if callable(erfolg) else erfolg, 'info')
+    return redirect(url_for('admin.buchhaltung_eingang', eingang_id=eingang_id))
+
+
+@admin_bp.route('/admin/buchhaltung/eingang/<int:eingang_id>/verarbeiten', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_eingang_verarbeiten(eingang_id):
+    from omn import zahlungseingang as Z
+    return _eingang_aktion(eingang_id, lambda e: Z.verarbeiten(e.id), 'zahlungseingang_verarbeitet',
+                           lambda z: f'Erneut verarbeitet – Zustand jetzt: {Z.ZUSTAND_TEXT.get(z, z)}.')
+
+
+@admin_bp.route('/admin/buchhaltung/eingang/<int:eingang_id>/zuordnen', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_eingang_zuordnen(eingang_id):
+    from omn import zahlungseingang as Z
+    f = request.form
+    return _eingang_aktion(eingang_id, lambda e: Z.klaeren_zuordnen(
+        e, _int('kategorie_id', f), B.betrag_lesen(f.get('betrag')), f.get('grund'), _von()),
+        'zahlungseingang_zugeordnet', lambda b: f'Zugeordnet: {B.nummer(b)} über {B.euro(b.betrag_cent)}.')
+
+
+@admin_bp.route('/admin/buchhaltung/eingang/<int:eingang_id>/sporist', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_eingang_sporist(eingang_id):
+    from omn import zahlungseingang as Z
+    return _eingang_aktion(eingang_id, lambda e: Z.klaeren_sporist(e, request.form.get('grund'), _von()),
+                           'zahlungseingang_sporist',
+                           lambda z: f'Als Sporist-Beitrag zugeordnet: veröffentlicht bis '
+                                     f'{z.zeitraum_bis.strftime("%d.%m.%Y")}, Rechnung {z.rechnung_nr or "(folgt)"}.')
+
+
+@admin_bp.route('/admin/buchhaltung/eingang/<int:eingang_id>/zurueck', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_eingang_zurueck(eingang_id):
+    from omn import zahlungseingang as Z
+    f = request.form
+    return _eingang_aktion(eingang_id, lambda e: Z.klaeren_zurueck(
+        e, B.betrag_lesen(f.get('betrag')), B.datum_lesen(f.get('datum'), was='das Datum der Rücküberweisung'),
+        f.get('grund'), _von()), 'zahlungseingang_zurueckgezahlt',
+        lambda b: f'Rückzahlung gebucht: {B.nummer(b)} über {B.euro(b.betrag_cent)}.')
+
+
+@admin_bp.route('/admin/buchhaltung/eingang/<int:eingang_id>/eur', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_eingang_eur(eingang_id):
+    from omn import zahlungseingang as Z
+    return _eingang_aktion(eingang_id, lambda e: Z.eur_betrag_eintragen(
+        e, B.betrag_lesen(request.form.get('betrag')), _von()), 'zahlungseingang_eur_betrag',
+        lambda z: f'EUR-Betrag eingetragen – Zustand jetzt: {Z.ZUSTAND_TEXT.get(z, z)}.')
+
+
+@admin_bp.route('/admin/buchhaltung/eingang/<int:eingang_id>/abhaken', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_eingang_abhaken(eingang_id):
+    from omn import zahlungseingang as Z
+    return _eingang_aktion(eingang_id, lambda e: Z.abhaken(e, request.form.get('grund'), _von()),
+                           'zahlungseingang_abgehakt', 'Als geprüft abgehakt.')
+
+
+@admin_bp.route('/admin/buchhaltung/klaerung/<int:buchung_id>/zuruecknehmen', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_klaerung_zuruecknehmen(buchung_id):
+    from omn import zahlungseingang as Z
+    _rt()
+    k = _buchung_oder_404(buchung_id)
+    try:
+        Z.klaerung_zuruecknehmen(k, request.form.get('grund'), _von())
+    except (Z.EingangFehler, B.BuchungsFehler) as f:
+        db.session.rollback()
+        flash(str(f), 'error')
+    else:
+        protokollieren('klaerung_zurueckgenommen', B.nummer(k))
+        flash(f'Klärung {B.nummer(k)} zurückgenommen – der Betrag ist wieder ungeklärt.', 'info')
+    if k.zahlungseingang_id:
+        return redirect(url_for('admin.buchhaltung_eingang', eingang_id=k.zahlungseingang_id))
+    return redirect(url_for('admin.buchhaltung_detail', buchung_id=k.id))
+
+
+@admin_bp.route('/admin/buchhaltung/nacharbeit/<int:nacharbeit_id>/wiederholen', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_nacharbeit_wiederholen(nacharbeit_id):
+    from omn import zahlungseingang as Z
+    from omn.models import FinNacharbeit
+    _rt()
+    n = db.session.get(FinNacharbeit, nacharbeit_id)
+    if n is None:
+        abort(404)
+    erledigt, _ = Z.nacharbeit_ausfuehren([n.id])
+    n = db.session.get(FinNacharbeit, nacharbeit_id)
+    protokollieren('nacharbeit_wiederholt', f'{n.art} {n.bezug}')
+    if erledigt:
+        flash(f'{Z.NACHARBEIT_TEXT.get(n.art, n.art)} erledigt.', 'info')
+    else:
+        flash(f'{Z.NACHARBEIT_TEXT.get(n.art, n.art)} wieder gescheitert: {n.letzter_fehler}', 'error')
+    zurueck = request.form.get('zurueck') or ''
+    if not (zurueck.startswith('/admin/buchhaltung/') and '//' not in zurueck and '\\' not in zurueck):
+        zurueck = url_for('admin.buchhaltung_eingaenge')       # nur eigene Seiten (keine offene Weiterleitung)
+    return redirect(zurueck)
+
+
+@admin_bp.route('/admin/buchhaltung/<int:buchung_id>/stornorechnung', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_stornorechnung(buchung_id):
+    from omn import zahlungseingang as Z
+    _rt()
+    r = _buchung_oder_404(buchung_id)
+    try:
+        n = Z.stornorechnung_anlegen(r, _von())
+    except Z.EingangFehler as f:
+        db.session.rollback()
+        flash(str(f), 'error')
+    else:
+        protokollieren('stornorechnung', f'{B.nummer(r)} {n.ergebnis or ""}')
+        if n.zustand == 'erledigt':
+            flash(f'Stornorechnung {n.ergebnis} erstellt und als Beleg angehängt.', 'info')
+        else:
+            flash(f'Stornorechnung {n.ergebnis or ""} noch nicht fertig: {n.letzter_fehler}', 'error')
+    return redirect(url_for('admin.buchhaltung_detail', buchung_id=buchung_id))
