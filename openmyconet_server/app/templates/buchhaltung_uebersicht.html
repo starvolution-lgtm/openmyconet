@@ -1,0 +1,83 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<div class="e-kopfzeile">
+  <h2>Projekt OpenMycoNet · {{ jahr }} <span class="e-leise">· {{ rt.name.replace(' – Projekt OpenMycoNet', '') }}</span></h2>
+  <a class="btn" href="{{ url_for('admin.buchhaltung_neu') }}">+ Neue Buchung</a>
+</div>
+
+{% if steht_an %}
+<div class="karte steht-an">
+  <h2>Steht an</h2>
+  <ul>
+    {% for symbol, titel, zusatz, ziel in steht_an %}
+    {%- if ziel == 'entwuerfe' %}{% set url = url_for('admin.buchhaltung_liste', status='entwurf') %}
+    {%- elif ziel == 'erstattung' %}{% set url = url_for('admin.buchhaltung_neu', vorgang='erstattung') %}
+    {%- elif ziel == 'belege' %}{% set url = url_for('admin.buchhaltung_belege') %}
+    {%- else %}{% set url = url_for('admin.buchhaltung_detail', buchung_id=ziel.split(':')[1]|int) %}{% endif %}
+    <li><a href="{{ url }}">{{ symbol }} <b>{{ titel }}</b></a>{% if zusatz %} <span class="e-leise">– {{ zusatz }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<h3>Wo das Geld liegt</h3>
+<div class="e-raster">
+  {% for k, stand in projektkonten %}
+  <div class="e-kachel{{ ' warn' if stand < 0 }}"><div class="e-was">{{ k.name }}</div><div class="e-zahl">{{ stand|euro }}</div>
+    <div class="e-klein">{{ k.hinweis or '' }}</div></div>
+  {% endfor %}
+  <div class="e-kachel privat"><div class="e-was">Von dir vorgestreckt</div><div class="e-zahl">{{ g.offen|euro }}</div><div class="e-klein">Erstattung offen</div></div>
+  <div class="e-kachel"><div class="e-was">Frei verfügbar</div><div class="e-zahl">{{ g.frei|euro }}</div>
+    <div class="e-klein">Geldbestand {{ g.geldbestand|euro }} − offene Erstattungen{% if g.ungeklaert %} − ungeklärte Eingänge{% endif %}</div></div>
+</div>
+
+<div class="e-zwei">
+  <div>
+    <h3>Das Jahr {{ jahr }} auf einen Blick</h3>
+    <table class="e-gegen">
+      <tr><td>Mittelübertrag aus {{ jahr - 1 }}</td><td class="e-betrag">{{ g.uebertrag|euro }}</td></tr>
+      <tr><td>Erhaltene Projektmittel</td><td class="e-betrag e-plus">{{ g.einnahmen|euro(true) }}</td></tr>
+      <tr><td>Private Eigenfinanzierung</td><td class="e-betrag e-privat">{{ (g.einlagen + g.eigenleistung)|euro(true) }}</td></tr>
+      <tr><td>Projektausgaben</td><td class="e-betrag">{{ (0 - g.ausgaben)|euro }}</td></tr>
+      <tr><td>Veränderung offener Erstattungen</td><td class="e-betrag e-privat">{{ g.e_veraenderung|euro(true) }}</td></tr>
+      <tr class="summe"><td>Geldbestand</td><td class="e-betrag">{{ g.geldbestand|euro }}</td></tr>
+      <tr class="unter"><td>− offene Erstattungen an dich</td><td class="e-betrag">{{ g.offen|euro }}</td></tr>
+      <tr class="unter"><td>− ungeklärte Eingänge</td><td class="e-betrag">{{ g.ungeklaert|euro }}</td></tr>
+      <tr class="summe"><td>Frei verfügbare Projektmittel</td><td class="e-betrag">{{ g.frei|euro }}</td></tr>
+    </table>
+    <p class="e-leise">Nur festgeschriebene Buchungen ·
+      {% if g.stimmt %}✓ stimmt mit {{ projektkonten|map(attribute=0)|map(attribute='name')|join(' + ') }} überein
+      {% else %}<b class="e-rot">✗ stimmt nicht mit den Kontoständen überein – bitte <a href="{{ url_for('admin.buchhaltung_pruefung') }}">Prüfung</a> öffnen</b>{% endif %}
+      · Jahresübersicht mit Abschluss folgt in Stufe B3</p>
+  </div>
+  <div>
+    <h3>Sporists {{ jahr }}</h3>
+    <div class="e-abschnitt">
+      <div class="e-mono">Plätze: {{ plaetze.belegt }} belegt · {{ plaetze.reserviert }} reserviert · {{ plaetze.frei }} frei</div>
+      {% set p_max = plaetze.gesamt if plaetze.gesamt else 1 %}
+      <div class="e-balken"><span class="voll" data-breite="{{ (100 * plaetze.belegt / p_max)|round(1) }}"></span><span class="res" data-breite="{{ (100 * plaetze.reserviert / p_max)|round(1) }}"></span></div>
+      <div class="e-mono u-mt-16">Umsatz: {{ umsatz.umsatz|euro }} · reserviert {{ umsatz.reserviert|euro }} · Grenze {{ umsatz.grenze|euro }}</div>
+      {% set u_max = umsatz.grenze if umsatz.grenze else 1 %}
+      <div class="e-balken"><span class="voll" data-breite="{{ (100 * umsatz.umsatz / u_max)|round(1) }}"></span><span class="res" data-breite="{{ (100 * umsatz.reserviert / u_max)|round(1) }}"></span>
+        {% for s in umsatz.schwellen %}<i class="{{ 'rot' if loop.last }}" data-links="{{ s }}"></i>{% endfor %}</div>
+      <div class="e-leise">{{ umsatz.prozent|string|replace('.', ',') }} % · Warnungen bei {{ umsatz.schwellen|join(' % und ') }} %</div>
+      {% if not freigegeben %}
+      <div class="e-kasten gelb">Zahlungen + Rechnungen: <b>noch nicht freigegeben</b> – Annehmen ist gesperrt, bis du es in den
+        <a href="{{ url_for('admin.einstellungen_admin') }}">Einstellungen</a> einschaltest.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<h3 id="buchungen">Letzte Buchungen</h3>
+{% if letzte %}
+<table>
+  <tr><th>Nr.</th><th>Datum</th><th>Vorgang</th><th>Wofür</th><th>Konto</th><th>Kategorie</th><th class="e-betrag">Betrag</th><th></th></tr>
+  {% for b in letzte %}{% set auswahl = false %}{% include "_buchhaltung_zeile.html" %}{% endfor %}
+</table>
+<p class="e-leise">🔒 = festgeschrieben (nur noch per Korrektur änderbar) · <a href="{{ url_for('admin.buchhaltung_liste') }}">alle {{ anzahl }} Buchungen</a></p>
+{% else %}
+<p class="e-leise">Noch keine Buchungen. Fang mit <a href="{{ url_for('admin.buchhaltung_neu') }}">+ Neue Buchung</a> an –
+  frühere, privat bezahlte Ausgaben gehen am schnellsten über die <a href="{{ url_for('admin.buchhaltung_sammel') }}">Sammelerfassung</a>.</p>
+{% endif %}
+{% endblock %}

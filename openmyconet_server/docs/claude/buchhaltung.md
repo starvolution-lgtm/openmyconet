@@ -5,7 +5,7 @@ Verbindlich: Spezifikation V2 im Kontrollzentrum `03_Website_Backend/Buchhaltung
 (Vorschau + Bilder, Push erst nach OK). Prüf-Vorschau Stufe A: `Buchhaltung/Stufe_A_Pruefung/` (`vorschau_server.py`,
 Ports 5098/5099, `bilder_machen.py`).
 
-## Stufe A (umgesetzt 03.12.2026)
+## Stufe A (umgesetzt + live 03.12.2026, Commit a3f2136)
 
 **Einstellungen** `omn/einstellungen.py` (Tabelle `einstellung`, JSON-Werte, fehlende Zeile = Startwert),
 Seite `/admin/einstellungen` (`omn/admin/einstellungen.py`, nur Superadmin, jede Änderung `einstellung_geaendert`
@@ -62,8 +62,75 @@ start`, Port 55432, trust), Test-DB `omn_test_stufe_a`. Gegenprobe ohne Sperre (
 Tests rot. Bei gleichzeitigem Überschreiten einer Warnschwelle fängt `umsatz_warnungen_pruefen` den
 Doppel-Insert des Merkers ab (nur eine Mail).
 
+## Stufe B1 (umgesetzt + von Robby freigegeben 03.12.2026: Oberflächen + technischer Testbericht)
+
+**Oberfläche** `/admin/buchhaltung` (`omn/admin/buchhaltung.py`, Vorlagen `buchhaltung_*.html`, Stil `admin-finanzen.css`),
+nur Superadmin, Leiste „💶 Finanzen“ (Zähler = Entwürfe + fehlende Berichtigungen). Reiter: Übersicht · Buchungen ·
++ Neue Buchung (7 Vorgänge) · Sammelerfassung · Belege · Prüfung · Kategorien & Konten. Jede Änderung im Audit-Log
+(`buchung_entwurf`, `buchung_festgeschrieben`, `buchung_storniert`, `buchung_entwurf_geloescht`, `beleg_*`,
+`kategorie_geaendert`, `konto_geaendert`, `bereich_geaendert`, `buchhaltung_eingerichtet`).
+
+**Logik** `omn/buchhaltung.py`. Tabellen `rechtstraeger`, `fin_konto`, `fin_kategorie` + `fin_kategorie_version`,
+`fin_bereich`, `buchung`, `beleg`, `erstattung_zuordnung` (Migration `8b5301a1be32`). Grunddaten (Rechtsträger
+„Robert Jank – Projekt OpenMycoNet (privat)“, Konten Bank/PayPal/Bargeld/Privat, 14 Kategorien in 5 Sprachen,
+7 Bereiche) legt `grunddaten_sicherstellen()` beim ersten Aufruf an.
+- Beträge in Cent, immer positiv; die Wirkung ergibt sich aus dem Vorgang (`wirkung` = Kontostände, `beitrag` =
+  Gegenüberstellung). **Nur festgeschriebene Buchungen zählen** (V2.2).
+- Festschreiben: Rechtsträger-Zeile `FOR UPDATE` → Nummer `B-JJJJ-NNNN` (Jahr des Zahlungsdatums, lückenlos),
+  `kette_nr` + `pruefsumme` (SHA-256 über Inhalt + vorige Prüfsumme, Festschreib-Reihenfolge). `status='fest'`
+  wird **zuletzt** gesetzt (danach lehnt der Trigger jedes UPDATE ab – auch das eigene).
+- Schutz-Trigger `omn/buchhaltung_schutz.py` (PG + SQLite, auch bei `create_all` über `after_create`).
+  **Falle:** ein Alembic-`batch_alter_table` auf `buchung`/`beleg`/`erstattung_zuordnung` baut die Tabelle unter
+  SQLite neu und verliert die Trigger → danach `schutz_anlegen(op.get_bind())` aufrufen. Die Prüfseite meldet
+  fehlende Trigger.
+- Korrektur (V2.15 Nr. 6): `stornieren(original, grund, von, berichtigung=neu)` schreibt Storno + berichtigte Buchung
+  in einer Transaktion fest (aufeinanderfolgende Nummern). Storno trägt Datum und Jahr der Ursprungsbuchung (hebt sie
+  im selben Jahr auf; mit dem Jahresabschluss in B3 ändert sich das für abgeschlossene Jahre). „Nur stornieren“ mit
+  „Berichtigung folgt“ → Hinweis unter „Steht an“, bis eine Buchung mit `ersetzt_id` existiert.
+- Erstattung: `erstattung_zuordnung` (auch teilweise, auch Vorjahre); leer = älteste zuerst. Mehr als offen geht
+  nicht. Auslagen mit Erstattung oder Ursprünge mit Rückerstattung sind erst nach deren Korrektur korrigierbar.
+- Gegenüberstellung `gegenueberstellung(rt, jahr)`: Übertrag (= Geldbestand 31.12. Vorjahr, live bis zum
+  Jahresabschluss in B3) + B + C1 + C2 − D + E = Geldbestand; `stimmt` ist zugleich eine Prüfung.
+- Belege: Original unverändert unter `instance/belege/<kurz>/<jahr>/<sha256>.<endung>`, 0444, Vorschau
+  `….vorschau.jpg` (Pillow, nur JPG/PNG/WebP). Typ wird am Dateikopf geprüft (PDF/JPG/PNG/WebP/HEIC, ≤ 20 MB).
+  Frist je Belegart (`beleg_frist_<art>` in den Einstellungen, Start 10 Jahre ab Ende des Belegjahres). Löschen nur
+  nach Fristablauf per Knopf (Zeile bleibt, Vermerk). Sicherung: `deploy/BACKUP.md`.
+- Kategorien versioniert: Namen/Finanzierungsart/Umsatz/Balken/EÜR → neue Version; „öffentlich“/„aktiv“ ohne Version.
+  Übersetzung per Knopf nur über `omn/uebersetzung.py`.
+
+**Tests**: `tests/test_buchhaltung_b1.py` (SQLite + PG), `tests/test_buchhaltung_parallel_pg.py` (8 gleichzeitige
+Festschreibungen → Nummern 1–8, Kette intakt; Gegenprobe ohne Sperre scheitert am UNIQUE-Schlüssel).
+
+**Noch nicht in B1** (kommt mit B2/B3): automatische Sporist-/PayPal-Buchungen, ungeklärte Eingänge, täglicher
+Prüflauf + Server-Ampel, Kettenanker, Kontenabgleich, Jahresübersicht/-abschluss, Exporte, Verfahrensdokumentation.
+
+**Nachtrag nach Robbys Prüfung (03.12.2026):**
+- **Zahlungsdatum = tatsächlich gezahlt.** Kein stiller Rückfall mehr auf das Belegdatum: leer = noch nicht bezahlt →
+  nur Entwurf (Badge „unbezahlt“, „Steht an“, Prüfung/Vollständigkeit). `pruefen(zum_festschreiben=True)` lehnt ohne
+  Zahlungsdatum ab („Noch nicht bezahlt …“) -- gilt für Formular, Listen-Festschreiben und Kernfunktion. Die
+  Sammelerfassung hat eine eigene Spalte „Bezahlt am“. Nummernjahr = Jahr des Zahlungsdatums.
+- **Sammelerfassung behält alles:** Felder über das Formular, ausgewählte Dateien über die Zwischenablage
+  `instance/belege_zwischen/<32 hex>` (+ `.json` mit Originalname; `B.zwischen_ablegen/_laden/_entfernen`, nur
+  Schlüssel `[0-9a-f]{32}`, Dateien älter als 1 Tag werden beim nächsten Ablegen entfernt, nach Erfolg sofort).
+  „+ 10 Zeilen“ ist ein Absende-Knopf (`aktion=mehr`), der nichts speichert, aber alles mitnimmt.
+- **Doppelte Belege:** `B.beleg_doppelt(beleg)` → nach dem Commit ein Hinweis (gleiche SHA-256 schon an anderer
+  Buchung), **keine Sperre** (Sammelrechnungen sind legitim).
+- **Prüfung in zwei Gruppen:** *Integrität* (Kette, Nummern, vorhandene Belegdateien unverändert, Trigger,
+  Gegenüberstellung, Bargeld ≥ 0 -- ✗ = Fehler in den Daten) und *Vollständigkeit* (Buchungen ohne Beleg,
+  unbezahlte Entwürfe -- ⚠ = offener Punkt). `pruefung(rt)` liefert `[(gruppe, erklärung, [(titel, 'ok'|'fehler'|'hinweis', meldungen)])]`.
+- **Sperre `FOR NO KEY UPDATE`** statt `FOR UPDATE` auf `rechtstraeger`: neue Buchungen setzen über ihren FK
+  `FOR KEY SHARE` auf dieselbe Zeile; mit `FOR UPDATE` gab es einen Deadlock, sobald zwei Vorgänge vor dem Sperren
+  schon eingefügt hatten (Korrektur!). NO KEY UPDATE serialisiert Festschreibungen untereinander trotzdem.
+- **Nach der Sperre neu prüfen:** `_festschreiben_eine` liest den Status aus der DB (Doppelklick/zweiter Tab →
+  „bereits festgeschrieben“ statt Trigger-Fehler), `stornieren` prüft `ist_storniert` erneut (zwei gleichzeitige
+  Korrekturen → genau ein Storno). Nachweis: `tests/test_buchhaltung_parallel_pg.py` (4 Tests, ohne Sperre alle rot).
+- **Offene Erstattungen zum Stichtag:** `offene_auslagen/offen_summe/erstattet_je_auslage(rt, bis=…)`;
+  `gegenueberstellung` für abgeschlossene Jahre rechnet „offen“ und „frei“ zum 31.12. (vorher 0 → „frei“ zu hoch).
+- Nachweise je Prüfthema: `tests/test_buchhaltung_b1_nachweise.py`; Bericht im Kontrollzentrum
+  `Buchhaltung/Stufe_B1_Pruefung/Testbericht_Stufe_B1.md`.
+
 ## Offen
-- Stufe B (Buchhaltung, Belege, Konten, Transparenzseite) – B1 als Nächstes nach Robbys technischer Prüfung.
+- B1 wartet auf Robbys Prüfung; danach B2 (Automatik, ungeklärte Eingänge, Prüfung + Nachbuchung).
 - Freiwillige Zuwendungen (Mycelists) kommen **nur über PayPal** (Robby, 03.12.2026) – keine Überweisung, kein
   Bargeld. Für B1: Zuwendungen als eigene Einnahmeart aus PayPal-Eingängen, getrennt von Sporist-Beiträgen
   (keine Rechnung, kein Platz, kein Gegenwert).

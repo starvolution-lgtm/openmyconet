@@ -1,0 +1,36 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<h2>{% if kat %}Kategorie „{{ namen.get('de', '') }}“{% else %}Neue {{ 'Einnahmen' if art == 'einnahme' else 'Ausgaben' }}-Kategorie{% endif %}</h2>
+{% if kat %}<p class="e-leise">{{ 'Einnahme' if art == 'einnahme' else 'Ausgabe' }} · aktuelle Version {{ kat.version }} · {{ benutzt }} Buchung(en)</p>{% endif %}
+{%- macro an(feld, standard) -%}{{ ' checked' if (form.get(feld) if form else standard) }}{%- endmacro %}
+<form method="post" class="e-formular">
+  <input type="hidden" name="art" value="{{ art }}">
+  <div class="e-reihe">
+    {% for s, label in (('de', 'Deutsch'), ('en', 'English'), ('nl', 'Nederlands'), ('fr', 'Français'), ('es', 'Español')) %}
+    <label><span>Name {{ label }}</span><input type="text" name="name_{{ s }}" maxlength="80" value="{{ namen.get(s, '') }}"{% if s == 'de' %} required{% endif %}></label>
+    {% endfor %}
+  </div>
+  <button type="submit" name="aktion" value="uebersetzen" class="sekundaer" formnovalidate>Fehlende Sprachen vorschlagen</button>
+  {% if art == 'einnahme' %}
+  <label><span>Finanzierungsart (für die öffentliche Seite)</span>
+    <select name="finanzierungsart">{% for f, t in finanzierungsarten %}<option value="{{ f }}"{% if (form.get('finanzierungsart') if form else (version.finanzierungsart if version else 'sonstiges')) == f %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  <label class="u-inline-check"><input type="checkbox" name="umsatz" value="1"{{ an('umsatz', version.umsatz if version else false) }}> zählt zum Umsatz (Umsatzgrenze)</label>
+  <label class="u-inline-check"><input type="checkbox" name="balken" value="1"{{ an('balken', version.balken if version else false) }}> zählt für den Unterstützungsbalken</label>
+  {% endif %}
+  <label><span>Zeile der Anlage EÜR (freiwillig, für später)</span><input type="text" name="euer_zeile" maxlength="20" value="{{ form.get('euer_zeile', '') if form else (version.euer_zeile or '' if version else '') }}"></label>
+  <label class="u-inline-check"><input type="checkbox" name="oeffentlich" value="1"{{ an('oeffentlich', kat.oeffentlich if kat else true) }}> öffentlich zeigen (wirkt nur auf künftige Veröffentlichungen)</label>
+  <label class="u-inline-check"><input type="checkbox" name="aktiv" value="1"{{ an('aktiv', kat.aktiv if kat else true) }}> aktiv (deaktiviert = für neue Buchungen nicht mehr wählbar)</label>
+  <div class="e-knopfzeile"><button type="submit" name="aktion" value="speichern">Speichern</button>
+    <a href="{{ url_for('admin.buchhaltung_stammdaten') }}">zurück</a></div>
+</form>
+{% if versionen %}
+<h3>Versionsgeschichte</h3>
+<table>
+  <tr><th>Version</th><th>gültig ab</th><th>von</th><th>Name (de)</th><th>Finanzierungsart</th><th>Umsatz</th><th>Balken</th><th>EÜR</th></tr>
+  {% for v in versionen %}
+  <tr><td class="e-mono">{{ v.version }}</td><td class="e-mono">{{ v.gueltig_ab.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ v.von or '' }}</td>
+    <td>{{ json.loads(v.namen).get('de') }}</td><td>{{ v.finanzierungsart or '–' }}</td><td>{{ '✓' if v.umsatz }}</td><td>{{ '✓' if v.balken }}</td><td>{{ v.euer_zeile or '' }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

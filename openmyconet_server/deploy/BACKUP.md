@@ -130,6 +130,11 @@ Werkzeug **BorgBackup 1.4** (Ubuntu-Paket), Gegenstelle `borg-1.4` auf der Box.
 | dienstags 04:30 | `borg check` + neuestes Archiv in Wegwerf-DB `omn_rc_sb_<ts>` zurückspielen, Zeilenzahlen/Dateien prüfen | `deploy/restore_check_storagebox.sh`, `omn-restore-check-storagebox.timer` |
 | täglich 12:00 | Alarm, wenn letzter Erfolg > 30 h | `deploy/backup_waechter.sh`, `omn-backup-waechter.timer` |
 
+**Belege der Finanzverwaltung** (seit Stufe B1, 03.12.2026): `instance/belege/<rechtsträger>/<jahr>/<sha256>.<endung>`
+(Prod: `/home/omn/app/instance/belege`). Liegt damit im täglichen Borg-Archiv (`/home/omn/app/instance`) und ist vom
+`rsync --delete` des Deploys ausgenommen (`/instance/` in `deploy/deploy-exclude.txt`). Dateien sind schreibgeschützt
+(0444) und werden nie automatisch gelöscht. Staging-Belege werden nicht gesichert (nur Testdaten).
+
 Fehler → Mail (`deploy/backup_alarm.py`, SMTP aus `.env`, ohne DB) und, falls
 `HC_PING_URL` gesetzt, healthchecks.io. Status: `systemctl --user list-timers`,
 `journalctl --user -u omn-backup-storagebox -n 50`.

@@ -40,6 +40,8 @@
       <span class="e-einheit"><input type="text" inputmode="numeric" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}"><span>€</span></span>
     {% elif d.art == 'prozente' %}
       <span class="e-einheit"><input type="text" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}"><span>%</span></span>
+    {% elif s.startswith('beleg_frist_') %}
+      <span class="e-einheit"><input type="text" inputmode="numeric" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}"><span>Jahre</span></span>
     {% elif s == 'sporist_reservierung_tage' %}
       <span class="e-einheit"><input type="text" inputmode="numeric" name="{{ s }}" value="{{ wert(s) }}" aria-label="{{ d.titel }}"><span>Tage</span></span>
     {% else %}

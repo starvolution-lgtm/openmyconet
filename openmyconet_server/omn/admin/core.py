@@ -140,6 +140,12 @@ def steht_an():
         merken('themen', Beitrag.query.filter(Beitrag.von_team.is_(False), Beitrag.erstellt_am >= seit).count(),
                'admin.themen_admin', '1 neuer Beitrag in den Themenräumen (24 Std.)',
                '{n} neue Beiträge in den Themenräumen (24 Std.)')
+        from omn import buchhaltung as bh
+        rt = bh.rechtstraeger()
+        if rt is not None:
+            n = len(bh.entwuerfe(rt)) + len(bh.berichtigung_offen(rt))
+            merken('finanzen', n, 'admin.buchhaltung_uebersicht', '1 Buchung in der Finanzverwaltung offen',
+                   '{n} Buchungen in der Finanzverwaltung offen (Entwürfe/Berichtigungen)')
     except Exception:  # Zaehler duerfen nie eine Admin-Seite kaputt machen
         current_app.logger.exception('Steht-an-Zaehler fehlgeschlagen')
         db.session.rollback()

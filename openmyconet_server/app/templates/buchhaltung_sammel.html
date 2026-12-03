@@ -1,0 +1,44 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<h2>Sammelerfassung</h2>
+<p class="e-leise">Für mehrere frühere Belege auf einmal. „Bezahlt am“ leer lassen, wenn die Rechnung noch offen ist – dann kann sie erst nach der Zahlung festgeschrieben werden. Alles landet als <b>Entwurf</b>; danach unter
+  <a href="{{ url_for('admin.buchhaltung_liste', status='entwurf') }}">Buchungen</a> prüfen und festschreiben. Leere Zeilen werden übersprungen.</p>
+{%- macro fw(feld, i) -%}{{ form.get(feld ~ '_' ~ i, '') if form else '' }}{%- endmacro %}
+<form method="post" enctype="multipart/form-data" class="e-formular">
+  <input type="hidden" name="zeilen" value="{{ zeilen }}">
+  <div class="e-reihe3">
+    <label><span>Was ist passiert?</span>
+      <select name="vorgang">{% for v, t in (('privat', 'Privat bezahlt'), ('ausgabe', 'Ausgabe vom Projektkonto')) %}<option value="{{ v }}"{% if form and form.get('vorgang') == v %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+    <label><span>Bei „Privat bezahlt“: erstatten?</span>
+      <select name="erstattung"><option value="keine">Nein – meine Eigenleistung</option>
+        <option value="offen"{% if form and form.get('erstattung') == 'offen' %} selected{% endif %}>Ja – später erstatten</option></select></label>
+    <label><span>Bei „Ausgabe“: von welchem Konto?</span>
+      <select name="konto_id">{% for k in projektkonten %}<option value="{{ k.id }}"{% if form and form.get('konto_id') == k.id|string %} selected{% endif %}>{{ k.name }}</option>{% endfor %}</select></label>
+  </div>
+  <label><span>Belegart für alle Dateien</span>
+    <select name="belegart">{% for a, t in belegarten %}<option value="{{ a }}"{% if (form.get('belegart') if form else 'eingangsrechnung') == a %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  <table class="e-sammel u-mt-16">
+    <tr><th>#</th><th>Datum laut Beleg</th><th>Bezahlt am</th><th>Betrag (€)</th><th>Bezahlt an</th><th>Wofür</th><th>Kategorie</th><th>Bereich</th><th>Beleg</th></tr>
+    {% for i in range(zeilen) %}
+    <tr class="{{ 'fehler' if i in fehler }}">
+      <td class="e-mono">{{ i + 1 }}</td>
+      <td><input type="date" name="belegdatum_{{ i }}" max="{{ B.heute().isoformat() }}" value="{{ fw('belegdatum', i) }}" aria-label="Datum Zeile {{ i + 1 }}"></td>
+      <td><input type="date" name="zahlungsdatum_{{ i }}" max="{{ B.heute().isoformat() }}" value="{{ fw('zahlungsdatum', i) }}" aria-label="Bezahlt am Zeile {{ i + 1 }}"></td>
+      <td><input type="text" inputmode="decimal" name="betrag_{{ i }}" value="{{ fw('betrag', i) }}" aria-label="Betrag Zeile {{ i + 1 }}"></td>
+      <td><input type="text" name="gegenpartei_{{ i }}" maxlength="160" value="{{ fw('gegenpartei', i) }}" aria-label="Bezahlt an Zeile {{ i + 1 }}"></td>
+      <td><input type="text" name="beschreibung_{{ i }}" maxlength="500" value="{{ fw('beschreibung', i) }}" aria-label="Wofür Zeile {{ i + 1 }}"></td>
+      <td><select name="kategorie_id_{{ i }}" aria-label="Kategorie Zeile {{ i + 1 }}"><option value="">–</option>{% for k in kategorien_aus %}<option value="{{ k.id }}"{% if fw('kategorie_id', i) == k.id|string %} selected{% endif %}>{{ kat_name[k.id] }}</option>{% endfor %}</select></td>
+      <td><select name="bereich_id_{{ i }}" aria-label="Bereich Zeile {{ i + 1 }}"><option value="">–</option>{% for x in bereiche %}<option value="{{ x.id }}"{% if fw('bereich_id', i) == x.id|string %} selected{% endif %}>{{ x.name }}</option>{% endfor %}</select></td>
+      <td>{% if i in dateien %}<input type="hidden" name="zwischen_{{ i }}" value="{{ dateien[i][0] }}">
+        <span class="e-leise">📎 {{ dateien[i][1] }} <small>(bleibt erhalten; neue Datei ersetzt sie)</small></span>{% endif %}
+        <input type="file" name="beleg_{{ i }}" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" aria-label="Beleg Zeile {{ i + 1 }}"></td>
+    </tr>
+    {% if i in fehler %}<tr class="fehler"><td></td><td colspan="8">⚠ {{ fehler[i] }}</td></tr>{% endif %}
+    {% endfor %}
+  </table>
+  <div class="e-knopfzeile">
+    <button type="submit">Alle als Entwurf speichern</button>
+    {% if zeilen < 60 %}<button type="submit" name="aktion" value="mehr" class="sekundaer" formnovalidate>+ 10 Zeilen</button>{% endif %}
+  </div>
+</form>
+{% endblock %}

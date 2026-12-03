@@ -774,3 +774,149 @@ class Uebersetzung(db.Model):
     text = db.Column(db.Text, nullable=False)
     anbieter = db.Column(db.String(20), nullable=False, default='manuell')
     erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc_aware)
+
+
+# --- Finanzverwaltung (Stufe B1, 03.12.2026; Spezifikation Kontrollzentrum 03_Website_Backend/Buchhaltung) ---
+# Neue Tabellen -> timestamptz + tz-aware. Betraege in Cent als ganze Zahl. Festgeschriebene Buchungen
+# schuetzen Datenbank-Trigger (omn/buchhaltung_schutz.py) und eine Pruefsummen-Kette (omn/buchhaltung.py).
+
+class Rechtstraeger(db.Model):
+    """Wem die Buchungen gehoeren. Start: „Robert Jank – Projekt OpenMycoNet (privat)“; spaeter eine gUG als
+    zweiter, mit eigenen Konten und Nummernkreis -- nie gemischt. Die Zeile dient beim Festschreiben als
+    Sperre fuer die lueckenlose Nummernvergabe."""
+    __tablename__ = 'rechtstraeger'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(160), nullable=False)
+    kurz = db.Column(db.String(40), unique=True, nullable=False)
+    aktiv_ab = db.Column(db.Date, nullable=False)
+    aktiv_bis = db.Column(db.Date, nullable=True)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
+
+class FinKonto(db.Model):
+    """Wo das Geld liegt: bank | paypal | bar (Projektkonten) oder privat (Robbys eigene Tasche)."""
+    __tablename__ = 'fin_konto'
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    name = db.Column(db.String(80), nullable=False)
+    art = db.Column(db.String(10), nullable=False)
+    hinweis = db.Column(db.String(120), nullable=True)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    sort = db.Column(db.Integer, nullable=False, default=0)
+
+
+class FinKategorie(db.Model):
+    """Wofuer. Was die Bedeutung aendert (Namen, Finanzierungsart, Umsatz, EUeR) steht versioniert in
+    FinKategorieVersion; festgeschriebene Buchungen zeigen auf die Version, die beim Festschreiben galt."""
+    __tablename__ = 'fin_kategorie'
+    id = db.Column(db.Integer, primary_key=True)
+    schluessel = db.Column(db.String(30), unique=True, nullable=False)
+    art = db.Column(db.String(10), nullable=False)               # einnahme | ausgabe
+    version = db.Column(db.Integer, nullable=False, default=1)   # aktuelle Version
+    oeffentlich = db.Column(db.Boolean, nullable=False, default=True)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    sort = db.Column(db.Integer, nullable=False, default=0)
+
+
+class FinKategorieVersion(db.Model):
+    __tablename__ = 'fin_kategorie_version'
+    __table_args__ = (db.UniqueConstraint('kategorie_id', 'version', name='uq_fin_kategorie_version'),)
+    id = db.Column(db.Integer, primary_key=True)
+    kategorie_id = db.Column(db.Integer, db.ForeignKey('fin_kategorie.id'), nullable=False, index=True)
+    version = db.Column(db.Integer, nullable=False)
+    namen = db.Column(db.Text, nullable=False)                   # JSON {de, en, nl, fr, es}
+    finanzierungsart = db.Column(db.String(20), nullable=True)   # sporist | zuwendung | foerdermittel | sonstiges
+    umsatz = db.Column(db.Boolean, nullable=False, default=False)
+    balken = db.Column(db.Boolean, nullable=False, default=False)
+    euer_zeile = db.Column(db.String(20), nullable=True)
+    gueltig_ab = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)
+
+
+class FinBereich(db.Model):
+    """Optional: welcher Forschungs-/Entwicklungsbereich (frei pflegbar)."""
+    __tablename__ = 'fin_bereich'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(80), unique=True, nullable=False)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    sort = db.Column(db.Integer, nullable=False, default=0)
+
+
+class Buchung(db.Model):
+    """Ein Vorgang (einnahme | ausgabe | privat | einlage | erstattung | umbuchung | rueckerstattung | storno).
+    betrag_cent immer positiv, die Wirkung ergibt sich aus dem Vorgang (omn/buchhaltung.py::wirkung).
+    Entwurf: frei aenderbar, ohne Nummer. Fest: Nummer B-JJJJ-NNNN (lueckenlos je Rechtstraeger + Jahr des
+    Zahlungsdatums), kette_nr + pruefsumme (Kette je Rechtstraeger in Festschreib-Reihenfolge), unveraenderbar."""
+    __tablename__ = 'buchung'
+    __table_args__ = (
+        db.UniqueConstraint('rechtstraeger_id', 'jahr', 'nr', name='uq_buchung_nr'),
+        db.UniqueConstraint('rechtstraeger_id', 'kette_nr', name='uq_buchung_kette'),
+        db.UniqueConstraint('quelle', 'quelle_ref', name='uq_buchung_quelle'),
+    )
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    status = db.Column(db.String(8), nullable=False, default='entwurf')
+    jahr = db.Column(db.Integer, nullable=True)
+    nr = db.Column(db.Integer, nullable=True)
+    kette_nr = db.Column(db.Integer, nullable=True)
+    vorgang = db.Column(db.String(16), nullable=False)
+    belegdatum = db.Column(db.Date, nullable=False)
+    zahlungsdatum = db.Column(db.Date, nullable=True)
+    erfasst_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    erfasst_von = db.Column(db.String(80), nullable=True)
+    betrag_cent = db.Column(db.Integer, nullable=False)
+    konto_id = db.Column(db.Integer, db.ForeignKey('fin_konto.id'), nullable=True)
+    gegenkonto_id = db.Column(db.Integer, db.ForeignKey('fin_konto.id'), nullable=True)
+    kategorie_id = db.Column(db.Integer, db.ForeignKey('fin_kategorie.id'), nullable=True)
+    kategorie_version_id = db.Column(db.Integer, db.ForeignKey('fin_kategorie_version.id'), nullable=True)
+    bereich_id = db.Column(db.Integer, db.ForeignKey('fin_bereich.id'), nullable=True)
+    gegenpartei = db.Column(db.String(160), nullable=True)
+    beschreibung = db.Column(db.Text, nullable=False, default='')
+    erstattung = db.Column(db.String(8), nullable=True)          # privat: offen | keine
+    bezug_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=True, index=True)   # Storno/Rueckerstattung
+    ersetzt_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=True, index=True)  # Berichtigung von
+    korrektur_grund = db.Column(db.String(300), nullable=True)
+    berichtigung_folgt = db.Column(db.Boolean, nullable=False, default=False)
+    quelle = db.Column(db.String(30), nullable=True)
+    quelle_ref = db.Column(db.String(120), nullable=True)
+    pruefsumme = db.Column(db.String(64), nullable=True)
+    festgeschrieben_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    festgeschrieben_von = db.Column(db.String(80), nullable=True)
+
+
+class Beleg(db.Model):
+    """Original unveraendert unter instance/belege/<rechtstraeger>/<jahr>/<sha256>.<endung>, schreibgeschuetzt.
+    Nie automatisch geloescht: nach Fristablauf nur per Knopf (geloescht_am gesetzt, Zeile bleibt)."""
+    __tablename__ = 'beleg'
+    id = db.Column(db.Integer, primary_key=True)
+    buchung_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=False, index=True)
+    original_name = db.Column(db.String(255), nullable=False)
+    mime = db.Column(db.String(80), nullable=False)
+    groesse = db.Column(db.Integer, nullable=False)
+    sha256 = db.Column(db.String(64), nullable=False, index=True)
+    pfad = db.Column(db.String(255), nullable=False)
+    belegart = db.Column(db.String(20), nullable=False)
+    aufbewahren_bis = db.Column(db.Date, nullable=False)
+    nachgereicht = db.Column(db.Boolean, nullable=False, default=False)
+    hochgeladen_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    hochgeladen_von = db.Column(db.String(80), nullable=True)
+    geloescht_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    geloescht_von = db.Column(db.String(80), nullable=True)
+
+
+class ErstattungZuordnung(db.Model):
+    """Welche offenen Auslagen eine Erstattung (ganz oder teilweise) begleicht (V2.3)."""
+    __tablename__ = 'erstattung_zuordnung'
+    id = db.Column(db.Integer, primary_key=True)
+    erstattung_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=False, index=True)
+    auslage_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=False, index=True)
+    betrag_cent = db.Column(db.Integer, nullable=False)
+
+
+def _buchhaltung_schutz(target, verbindung, **kw):
+    if {'buchung', 'beleg', 'erstattung_zuordnung'} <= set(target.tables):
+        from omn.buchhaltung_schutz import schutz_anlegen
+        schutz_anlegen(verbindung)
+
+
+db.event.listen(db.metadata, 'after_create', _buchhaltung_schutz)

@@ -1,0 +1,81 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<div class="e-kopfzeile">
+  <h2>{% if b.status == 'fest' %}Buchung {{ B.nummer(b) }}{% else %}Entwurf{% endif %}
+    {% if b.status == 'fest' %}<span class="badge fest">festgeschrieben</span>{% else %}<span class="badge entwurf">Entwurf – zählt noch nicht</span>{% endif %}
+    {% if storniert %}<span class="badge storno">storniert</span>{% endif %}
+    {% if b.vorgang == 'storno' %}<span class="badge storno">Storno</span>{% endif %}
+    {% if b.quelle %}<span class="badge auto">automatisch</span>{% endif %}</h2>
+  {% if b.status == 'fest' %}<span class="e-schloss">🔒 unveränderbar · {{ 'Prüfsumme ok' if kette_ok else 'Prüfsumme NICHT ok – siehe Prüfung' }}</span>{% endif %}
+</div>
+
+<div class="e-zwei">
+  <div class="e-abschnitt e-detail">
+    <dl>
+      <dt>Vorgang</dt><dd>{{ B.VORGAENGE[b.vorgang][0] if b.vorgang in B.VORGAENGE else B.VORGANG_KURZ[b.vorgang] }}</dd>
+      <dt>Datum laut Beleg</dt><dd>{{ b.belegdatum.strftime('%d.%m.%Y') }}</dd>
+      <dt>Bezahlt am</dt><dd>{{ b.zahlungsdatum.strftime('%d.%m.%Y') if b.zahlungsdatum else 'noch nicht bezahlt – kann erst nach der Zahlung festgeschrieben werden' }}</dd>
+      <dt>Betrag</dt><dd class="e-mono">{{ b.betrag_cent|euro }}</dd>
+      <dt>Konto</dt><dd>{% if b.vorgang == 'einlage' %}{{ konto_name.get(b.gegenkonto_id) }} → {{ konto_name.get(b.konto_id) }}{% else %}{{ konto_name.get(b.konto_id, '–') }}{% if b.gegenkonto_id %} → {{ konto_name.get(b.gegenkonto_id) }}{% endif %}{% endif %}</dd>
+      {% if b.gegenpartei %}<dt>{{ 'Von' if b.vorgang == 'einnahme' else 'Bezahlt an' }}</dt><dd>{{ b.gegenpartei }}</dd>{% endif %}
+      <dt>Wofür</dt><dd>{{ b.beschreibung }}</dd>
+      {% if kategorie %}<dt>Kategorie</dt><dd>{{ B.kategorie_name(kategorie) }}{% if b.kategorie_version_id %} <span class="e-leise">(Version {{ kategorie.version }})</span>{% endif %}</dd>{% endif %}
+      {% if bereich %}<dt>Bereich</dt><dd>{{ bereich.name }}</dd>{% endif %}
+      {% if b.vorgang == 'privat' %}<dt>Erstattung</dt><dd>{% if b.erstattung == 'offen' %}offen – {{ erstattet|euro }} von {{ b.betrag_cent|euro }} erstattet, Rest {{ (b.betrag_cent - erstattet)|euro }}{% else %}keine (Eigenleistung){% endif %}</dd>{% endif %}
+      {% if zuordnung %}<dt>Erstattet</dt><dd>{% for a, cent in zuordnung %}<a href="{{ url_for('admin.buchhaltung_detail', buchung_id=a.id) }}">{{ B.nummer(a) }}</a> {{ cent|euro }}{{ ' · ' if not loop.last }}{% endfor %}</dd>{% endif %}
+      {% if bezug %}<dt>{{ 'Hebt auf' if b.vorgang == 'storno' else 'Zu Buchung' }}</dt><dd><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=bezug.id) }}">{{ B.nummer(bezug) }}</a></dd>{% endif %}
+      {% if ersetzt %}<dt>Berichtigt</dt><dd><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=ersetzt.id) }}">{{ B.nummer(ersetzt) }}</a> – Grund: „{{ b.korrektur_grund }}“</dd>{% endif %}
+      <dt>Beleg</dt><dd>
+        {% for x in belege %}
+          {% if x.geloescht_am %}<span class="e-leise">{{ x.original_name }} – nach Fristablauf gelöscht am {{ x.geloescht_am.strftime('%d.%m.%Y') }}</span>
+          {% else %}<a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=x.id) }}">📎 {{ x.original_name }}</a>
+            {% if x.mime.startswith('image/') and x.mime != 'image/heic' or x.mime == 'application/pdf' %} · <a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=x.id, ansicht=1) }}" target="_blank" rel="noopener">ansehen</a>{% endif %}
+            <span class="e-leise">· {{ x.groesse|dateigroesse }} · SHA-256 {{ x.sha256[:6] }}…{{ x.sha256[-4:] }} · aufbewahren bis {{ x.aufbewahren_bis.strftime('%d.%m.%Y') }}{% if x.nachgereicht %} · nachgereicht{% endif %}</span>{% endif %}<br>
+        {% else %}<span class="e-leise">kein Beleg</span>{% endfor %}</dd>
+      <dt>Erfasst</dt><dd>{{ b.erfasst_am.strftime('%d.%m.%Y') }}{% if b.erfasst_von %} von {{ b.erfasst_von }}{% endif %}
+        {%- if B.nachtraeglich(b) %} · <b>nachträglich erfasst</b>{% endif %}
+        {%- if b.festgeschrieben_am %} · festgeschrieben {{ b.festgeschrieben_am.strftime('%d.%m.%Y') }}{% endif %}</dd>
+    </dl>
+  </div>
+  <div class="e-abschnitt">
+    <h3>Verlauf</h3>
+    <ul class="e-verlauf">
+      {% for zeit, text, art, ziel in verlauf %}
+      <li class="{{ art }}">{{ zeit.strftime('%d.%m.%Y') if zeit else '' }}
+        {% if ziel %}<a href="{{ url_for('admin.buchhaltung_detail', buchung_id=ziel.id) }}">{{ text }}</a>{% else %}{{ text }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if storniert %}<div class="e-kasten">Diese Buchung bleibt sichtbar, zählt aber nicht mehr. Storno und neue Buchung verweisen auf sie.</div>{% endif %}
+  </div>
+</div>
+
+<div class="e-abschnitt">
+  {% if b.status == 'entwurf' %}
+  <h3>Entwurf</h3>
+  <div class="e-knopfzeile">
+    <a class="btn" href="{{ url_for('admin.buchhaltung_bearbeiten', buchung_id=b.id) }}">Bearbeiten</a>
+    <form method="post" action="{{ url_for('admin.buchhaltung_festschreiben') }}" class="e-inline">
+      <input type="hidden" name="ids" value="{{ b.id }}"><button type="submit">Festschreiben</button></form>
+    <form method="post" action="{{ url_for('admin.buchhaltung_entwurf_loeschen', buchung_id=b.id) }}" class="e-inline js-confirm-submit"
+          data-confirm="Diesen Entwurf wirklich löschen?"><button type="submit" class="loeschen">Entwurf löschen</button></form>
+  </div>
+  {% elif nachtragen %}
+  <h3>Berichtigung fehlt noch</h3>
+  <p><a class="btn" href="{{ url_for('admin.buchhaltung_korrigieren', buchung_id=b.id) }}">Berichtigte Buchung jetzt erfassen</a></p>
+  {% elif korrigierbar %}
+  <h3>Korrigieren</h3>
+  <p class="e-leise">Öffnet das vorausgefüllte Formular. Beim Speichern entstehen Storno und berichtigte Buchung gemeinsam.</p>
+  <a class="btn" href="{{ url_for('admin.buchhaltung_korrigieren', buchung_id=b.id) }}">Korrigieren …</a>
+  {% elif b.status == 'fest' %}
+  <p class="e-leise">Korrigieren nicht möglich: {{ warum }}</p>
+  {% endif %}
+  {% if b.vorgang not in ('storno', 'umbuchung') %}
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.buchhaltung_beleg_nachreichen', buchung_id=b.id) }}" class="u-mt-16">
+    <span class="e-leise">{{ '📎 Beleg nachreichen (wird protokolliert; Entfernen ist nicht möglich):' if b.status == 'fest' else '📎 Beleg hinzufügen:' }}</span>
+    <input type="file" name="belege" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" aria-label="Beleg auswählen">
+    <select name="belegart" aria-label="Belegart">{% for a, t in belegarten %}<option value="{{ a }}">{{ t }}</option>{% endfor %}</select>
+    <button type="submit" class="sekundaer">Hochladen</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

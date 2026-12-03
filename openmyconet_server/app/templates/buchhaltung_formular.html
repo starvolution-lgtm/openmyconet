@@ -1,0 +1,177 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+{%- set wert = bh_wert -%}
+{%- macro auswahl(feld, optionen, leer=None) -%}
+  {%- set aktuell = wert(b, form, feld)|string -%}
+  <select name="{{ feld }}" id="f-{{ feld }}">
+    {% if leer %}<option value="">{{ leer }}</option>{% endif %}
+    {% for o_id, o_text in optionen %}<option value="{{ o_id }}"{% if aktuell == o_id|string %} selected{% endif %}>{{ o_text }}</option>{% endfor %}
+  </select>
+{%- endmacro -%}
+
+{% if modus == 'neu' %}
+<h2>Neue Buchung</h2>
+<p class="e-leise">1. Was ist passiert?</p>
+<div class="e-vorgaenge">
+  {% for schluessel, (titel, text, symbol) in B.VORGAENGE.items() %}
+  <a class="e-vorgang{{ ' gewaehlt' if schluessel == vorgang }}" href="{{ url_for('admin.buchhaltung_neu', vorgang=schluessel) }}"
+     {% if schluessel == vorgang %}aria-current="true"{% endif %}><b>{{ symbol }} {{ titel }}</b><small>{{ text }}</small></a>
+  {% endfor %}
+</div>
+{% if not vorgang %}
+<p class="e-leise">Mehrere alte Belege auf einmal? → <a href="{{ url_for('admin.buchhaltung_sammel') }}">Sammelerfassung</a></p>
+{% endif %}
+{% elif modus == 'bearbeiten' %}
+<h2>Entwurf bearbeiten <span class="e-leise">· {{ B.VORGAENGE[vorgang][0] }}</span></h2>
+{% elif modus == 'korrigieren' %}
+<h2>{{ B.nummer(original) }} korrigieren <span class="e-leise">· {{ B.VORGAENGE[vorgang][0] }}</span></h2>
+<div class="e-kasten gelb">Die ursprüngliche Buchung bleibt sichtbar. Beim Speichern entstehen <b>gemeinsam</b> eine Storno-Buchung
+  (hebt {{ B.nummer(original) }} auf) und die berichtigte Buchung – beide festgeschrieben, mit aufeinanderfolgenden Nummern.
+  Brichst du ab, entsteht nichts.</div>
+{% elif modus == 'nachtragen' %}
+<h2>Berichtigung zu {{ B.nummer(original) }} nachtragen</h2>
+<div class="e-kasten gelb">{{ B.nummer(original) }} ist bereits storniert. Hier erfasst du die berichtigte Buchung; sie verweist auf die alte.</div>
+{% endif %}
+
+{% if vorgang %}
+{% if modus == 'neu' %}<p class="e-leise">2. Angaben</p>{% endif %}
+<form method="post" enctype="multipart/form-data" class="e-formular">
+  <input type="hidden" name="vorgang" value="{{ vorgang }}">
+  {% if modus == 'korrigieren' %}
+  <label><span>Warum muss die Buchung korrigiert werden? (Pflicht, steht dauerhaft im Verlauf)</span>
+    <input type="text" name="grund" maxlength="300" required value="{{ form.get('grund', '') if form else '' }}" placeholder="z. B. falsche Kategorie, Betrag vertippt …"></label>
+  {% endif %}
+
+  <div class="e-reihe3">
+    <label><span>Datum laut Beleg</span>
+      <input type="date" name="belegdatum" required max="{{ heute.isoformat() }}" value="{{ wert(b, form, 'belegdatum') or heute.isoformat() }}"></label>
+    <label><span>Betrag (€)</span>
+      <input type="text" name="betrag" inputmode="decimal" required placeholder="0,00" value="{{ wert(b, form, 'betrag') }}"></label>
+    {% if vorgang in ('einnahme', 'ausgabe', 'privat', 'rueckerstattung') %}
+    <label><span>{{ {'einnahme': 'Von wem', 'rueckerstattung': 'Von / an wen'}.get(vorgang, 'Bezahlt an') }}</span>
+      <input type="text" name="gegenpartei" maxlength="160" value="{{ wert(b, form, 'gegenpartei') }}"></label>
+    {% else %}
+    <label><span>Bezahlt am (leer = noch nicht bezahlt → nur Entwurf)</span>
+      <input type="date" name="zahlungsdatum" max="{{ heute.isoformat() }}" value="{{ wert(b, form, 'zahlungsdatum') }}"></label>
+    {% endif %}
+  </div>
+
+  {% if vorgang in ('einnahme', 'ausgabe', 'privat', 'rueckerstattung') %}
+  <div class="e-reihe">
+    <label><span>Bezahlt am (leer = noch nicht bezahlt → nur Entwurf)</span>
+      <input type="date" name="zahlungsdatum" max="{{ heute.isoformat() }}" value="{{ wert(b, form, 'zahlungsdatum') }}"></label>
+    {% if vorgang != 'privat' %}
+    <label><span>{{ {'einnahme': 'Auf welches Konto', 'ausgabe': 'Von welchem Konto'}.get(vorgang, 'Konto') }}</span>
+      {%- set opt = [] %}{% for k in projektkonten %}{% set _ = opt.append((k.id, k.name ~ (' – ' ~ k.hinweis if k.hinweis else ''))) %}{% endfor %}
+      {{ auswahl('konto_id', opt) }}</label>
+    {% else %}
+    <label><span>Konto</span><input type="text" value="Privat – deine eigene Tasche" disabled></label>
+    {% endif %}
+  </div>
+  {% elif vorgang in ('einlage', 'erstattung') %}
+  {%- set opt = [] %}{% for k in projektkonten %}{% set _ = opt.append((k.id, k.name)) %}{% endfor %}
+  <label><span>{{ 'Auf welches Projektkonto' if vorgang == 'einlage' else 'Von welchem Projektkonto' }}</span>{{ auswahl('konto_id', opt) }}</label>
+  {% elif vorgang == 'umbuchung' %}
+  {%- set opt = [] %}{% for k in projektkonten %}{% set _ = opt.append((k.id, k.name)) %}{% endfor %}
+  <div class="e-reihe">
+    <label><span>Von</span>{{ auswahl('konto_id', opt) }}</label>
+    <label><span>Nach</span>{{ auswahl('gegenkonto_id', opt, leer='bitte wählen') }}</label>
+  </div>
+  {% endif %}
+
+  {% if vorgang == 'rueckerstattung' %}
+  {%- set opt = [] %}{% for x in rueck_kandidaten %}{% set _ = opt.append((x.id, B.nummer(x) ~ ' · ' ~ x.zahlungsdatum.strftime('%d.%m.%Y') ~ ' · ' ~ B.VORGANG_KURZ[x.vorgang] ~ ' · ' ~ (x.gegenpartei or x.beschreibung)[:50] ~ ' · ' ~ B.euro(x.betrag_cent))) %}{% endfor %}
+  <label><span>Zu welcher Buchung? (die Rückerstattung mindert sie)</span>{{ auswahl('bezug_id', opt, leer='bitte wählen') }}</label>
+  {% endif %}
+
+  <label><span>Wofür?</span>
+    <input type="text" name="beschreibung" maxlength="500" {% if vorgang not in ('einlage', 'erstattung', 'umbuchung') %}required{% endif %}
+           value="{{ wert(b, form, 'beschreibung') }}" placeholder="{{ {'einlage': 'z. B. Einzahlung aufs Projektkonto', 'erstattung': 'z. B. Erstattung Platinen', 'umbuchung': 'z. B. PayPal → Bank'}.get(vorgang, '') }}"></label>
+
+  {% if vorgang in ('einnahme', 'ausgabe', 'privat') %}
+  <div class="e-reihe">
+    {%- set opt = [] %}{% for k in (kategorien_ein if vorgang == 'einnahme' else kategorien_aus) %}{% set _ = opt.append((k.id, kat_name[k.id])) %}{% endfor %}
+    <label><span>Kategorie</span>{{ auswahl('kategorie_id', opt, leer='bitte wählen') }}</label>
+    {%- set opt = [] %}{% for x in bereiche %}{% set _ = opt.append((x.id, x.name)) %}{% endfor %}
+    <label><span>Bereich (freiwillig)</span>{{ auswahl('bereich_id', opt, leer='–') }}</label>
+  </div>
+  {% elif vorgang != 'umbuchung' %}
+  {%- set opt = [] %}{% for x in bereiche %}{% set _ = opt.append((x.id, x.name)) %}{% endfor %}
+  <label><span>Bereich (freiwillig)</span>{{ auswahl('bereich_id', opt, leer='–') }}</label>
+  {% endif %}
+
+  {% if vorgang == 'privat' %}
+  {%- set erst = wert(b, form, 'erstattung') or ('' if form else 'offen') %}
+  <fieldset class="u-plain"><legend class="e-mono e-leise">Soll das Projekt dir das erstatten?</legend>
+    <div class="e-wahl">
+      <label><input type="radio" name="erstattung" value="offen"{% if erst == 'offen' %} checked{% endif %} required>Ja – später erstatten <small>(offene Auslage)</small></label>
+      <label><input type="radio" name="erstattung" value="keine"{% if erst == 'keine' %} checked{% endif %}>Nein – meine Eigenleistung</label>
+    </div>
+  </fieldset>
+  {% endif %}
+
+  {% if vorgang == 'erstattung' %}
+  <h3>Welche Auslagen werden erstattet?</h3>
+  {% if offene %}
+  <p class="e-leise">Leer lassen = älteste zuerst. Teilbeträge sind möglich; mehr als offen geht nicht.</p>
+  <table class="e-zuordnung">
+    <tr><th>Nr.</th><th>Datum</th><th>Wofür</th><th class="e-betrag">noch offen</th><th>erstatten</th></tr>
+    {% for a, rest in offene %}
+    <tr><td class="e-mono"><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=a.id) }}">{{ B.nummer(a) }}</a></td>
+      <td class="e-mono">{{ a.zahlungsdatum.strftime('%d.%m.%Y') }}</td><td>{{ a.gegenpartei or '' }} {{ a.beschreibung }}</td>
+      <td class="e-betrag">{{ rest|euro }}</td>
+      <td><input type="text" inputmode="decimal" name="zuordnung_{{ a.id }}" aria-label="Betrag für {{ B.nummer(a) }}"
+                 value="{{ form.get('zuordnung_' ~ a.id, '') if form else (B.euro(zuordnung[a.id]).replace(' €', '') if a.id in zuordnung else '') }}"></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="e-kasten">Es gibt keine offenen Auslagen – erst „Privat bezahlt“ mit „Ja – später erstatten“ erfassen.</div>
+  {% endif %}
+  {% endif %}
+
+  {% if vorgang != 'umbuchung' %}
+  <div class="e-beleg">
+    📎 <b>Beleg hinzufügen</b> – Foto, Scan oder PDF (PDF, JPG, PNG, WebP, HEIC; höchstens 20 MB)
+    <input type="file" name="belege" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" aria-label="Belege auswählen">
+    {%- set standard = {'einnahme': 'sonstiges', 'einlage': 'kontoauszug', 'erstattung': 'kontoauszug'}.get(vorgang, 'eingangsrechnung') %}
+    <select name="belegart" aria-label="Belegart">
+      {% for a, t in belegarten %}<option value="{{ a }}"{% if (form.get('belegart') if form else standard) == a %} selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+    <div class="e-leise">Das Original wird unverändert gespeichert · Aufbewahrung laut Einstellungen</div>
+  </div>
+  {% if belege %}
+  <ul class="e-leise">{% for x in belege %}<li>✓ {{ x.original_name }} · {{ (x.groesse / 1024)|round|int }} KB</li>{% endfor %}</ul>
+  {% endif %}
+  {% if modus in ('korrigieren', 'nachtragen') and belege %}
+  <label class="u-inline-check"><input type="checkbox" name="belege_uebernehmen" value="1" checked> Belege der ursprünglichen Buchung übernehmen</label>
+  {% endif %}
+  {% endif %}
+
+  <div class="e-kasten lila">
+    {%- if vorgang == 'einnahme' %}Zählt als <b>erhaltene Projektmittel</b> und erhöht das gewählte Konto.
+    {%- elif vorgang == 'ausgabe' %}Zählt als <b>Projektausgabe</b> und mindert das gewählte Konto.
+    {%- elif vorgang == 'privat' %}Zählt als <b>Projektausgabe</b>. Deine Projektkonten bleiben unverändert; bei „Ja“ steht der Betrag danach unter „Von dir vorgestreckt“, bei „Nein“ als private Eigenleistung.
+    {%- elif vorgang == 'einlage' %}Zählt als <b>private Eigenfinanzierung</b> und erhöht das Projektkonto.
+    {%- elif vorgang == 'erstattung' %}Keine neue Ausgabe (die ist schon gebucht): das Projektkonto sinkt, die offenen Auslagen auch.
+    {%- elif vorgang == 'umbuchung' %}Ändert nur, wo das Geld liegt – keine Einnahme, keine Ausgabe.
+    {%- elif vorgang == 'rueckerstattung' %}Mindert die gewählte Ursprungsbuchung (Einnahme oder Ausgabe).{% endif %}
+  </div>
+
+  <div class="e-knopfzeile">
+    {% if modus == 'korrigieren' %}
+    <button type="submit" name="aktion" value="fest">Berichtigung speichern und festschreiben</button>
+    <span class="e-leise">oder</span>
+    <button type="submit" name="aktion" value="nur_storno" class="ablehnen" formnovalidate>Nur stornieren</button>
+    <label class="u-inline-check e-leise"><input type="checkbox" name="berichtigung_folgt" value="1"> Berichtigung folgt später (Hinweis unter „Steht an“)</label>
+    {% elif modus == 'nachtragen' %}
+    <button type="submit" name="aktion" value="fest">Berichtigte Buchung festschreiben</button>
+    {% else %}
+    <button type="submit" name="aktion" value="fest">Speichern und festschreiben</button>
+    <button type="submit" name="aktion" value="entwurf" class="sekundaer">Als Entwurf speichern</button>
+    {% endif %}
+  </div>
+  <p class="e-leise">Festgeschrieben = bekommt eine Nummer und ist danach nur noch per Korrektur änderbar.
+    Entwürfe zählen nirgends mit.</p>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<div class="e-kopfzeile">
+  <h2>Buchungen</h2>
+  <a class="btn" href="{{ url_for('admin.buchhaltung_neu') }}">+ Neue Buchung</a>
+</div>
+<form method="get" class="e-knopfzeile e-filter">
+  <select name="jahr" aria-label="Jahr"><option value="">alle Jahre</option>{% for j in jahre %}<option value="{{ j }}"{% if j == jahr %} selected{% endif %}>{{ j }}</option>{% endfor %}</select>
+  <select name="status" aria-label="Status"><option value="">alle</option>
+    <option value="entwurf"{% if status == 'entwurf' %} selected{% endif %}>nur Entwürfe</option>
+    <option value="fest"{% if status == 'fest' %} selected{% endif %}>nur festgeschriebene</option></select>
+  <input type="search" name="q" value="{{ text }}" placeholder="Suche: Wofür, Gegenpartei" aria-label="Suche">
+  <button type="submit" class="sekundaer">Anzeigen</button>
+</form>
+{% set entwuerfe_da = buchungen|selectattr('status', 'equalto', 'entwurf')|list %}
+<form method="post" action="{{ url_for('admin.buchhaltung_festschreiben') }}" id="festschreiben-form"></form>
+{% if buchungen %}
+<table>
+  <tr>{% if entwuerfe_da %}<th><span class="u-visually-hidden">Auswahl</span></th>{% endif %}<th>Nr.</th><th>Datum</th><th>Vorgang</th><th>Wofür</th><th>Konto</th><th>Kategorie</th><th class="e-betrag">Betrag</th><th></th></tr>
+  {% for b in buchungen %}{% set auswahl = entwuerfe_da|length > 0 %}{% include "_buchhaltung_zeile.html" %}{% endfor %}
+</table>
+{% if entwuerfe_da %}
+<div class="e-knopfzeile">
+  <button type="submit" form="festschreiben-form">Ausgewählte Entwürfe festschreiben</button>
+  <span class="e-leise">{{ entwuerfe_da|length }} {{ 'Entwurf' if entwuerfe_da|length == 1 else 'Entwürfe' }} über {{ entwuerfe_da|sum(attribute='betrag_cent')|euro }} – zählen erst nach dem Festschreiben mit.</span>
+</div>
+{% endif %}
+{% else %}
+<p class="e-leise">Keine Buchungen für diese Auswahl.</p>
+{% endif %}
+{% endblock %}

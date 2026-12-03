@@ -1,0 +1,16 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<h2>Prüfung</h2>
+<p class="e-leise">Prüft die festgeschriebenen Buchungen und Belege. Täglicher automatischer Lauf mit Server-Ampel,
+  Sporist-Zahlungen und Kettenanker folgen in Stufe B2/B3.</p>
+{% for gruppe, erklaerung, punkte in ergebnisse %}
+<h3>{{ gruppe }}</h3>
+<p class="e-leise">{{ erklaerung }}</p>
+<ul class="e-pruef">
+  {% for titel, zustand, meldungen in punkte %}
+  <li><span class="{{ {'ok': 'ok', 'fehler': 'nein', 'hinweis': 'hinweis'}[zustand] }}">{{ {'ok': '✓', 'fehler': '✗', 'hinweis': '⚠'}[zustand] }}</span> {{ titel }}
+    {% if meldungen %}<ul>{% for m in meldungen %}<li class="{{ 'nein' if zustand == 'fehler' else 'hinweis' }}">{{ m }}</li>{% endfor %}</ul>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endblock %}

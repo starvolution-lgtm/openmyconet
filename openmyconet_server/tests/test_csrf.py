@@ -103,6 +103,12 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/themen/beitrag/1/ausblenden',
     '/admin/themen/beitrag/1/einblenden',
     '/admin/themen/beitrag/1/loeschen',
+    '/admin/buchhaltung/festschreiben',
+    '/admin/buchhaltung/1/loeschen',
+    '/admin/buchhaltung/1/beleg',
+    '/admin/buchhaltung/beleg/1/loeschen',
+    '/admin/buchhaltung/konto',
+    '/admin/buchhaltung/bereich',
 ]
 
 

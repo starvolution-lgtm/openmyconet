@@ -1,0 +1,38 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<h2>Belege</h2>
+<p class="e-leise">Originale unverändert gespeichert (Dateiname = Prüfsumme), nie öffentlich, nur hier abrufbar.
+  Aufbewahrungsfristen je Belegart stehen in den <a href="{{ url_for('admin.einstellungen_admin') }}">Einstellungen</a>.
+  Es wird nie automatisch gelöscht.</p>
+
+{% if fehlen %}
+<div class="e-kasten gelb"><b>Vollständigkeit: {{ fehlen|length }} Buchung(en) ohne Beleg:</b>
+  {% for b in fehlen %}<a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) }}</a> {{ b.gegenpartei or b.beschreibung }} {{ b.betrag_cent|euro }}{{ ' · ' if not loop.last }}{% endfor %}</div>
+{% endif %}
+
+<h3>Aufbewahrung abgelaufen</h3>
+{% if abgelaufen %}
+<table>
+  <tr><th>Beleg</th><th>Art</th><th>aufbewahren bis</th><th></th></tr>
+  {% for x in abgelaufen %}
+  <tr><td><a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=x.id) }}">{{ x.original_name }}</a></td><td>{{ dict(B.BELEGARTEN)[x.belegart] }}</td>
+    <td class="e-mono">{{ x.aufbewahren_bis.strftime('%d.%m.%Y') }}</td>
+    <td>{{ post_knopf(url_for('admin.buchhaltung_beleg_loeschen', beleg_id=x.id), 'löschen', 'del', 'Beleg endgültig löschen? Die Buchung bleibt mit Vermerk.') }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="e-leise">Keine – alle Belege sind noch in der Aufbewahrungsfrist.</p>{% endif %}
+
+<h3>Alle Belege</h3>
+{% if belege %}
+<table>
+  <tr><th>Buchung</th><th>Datei</th><th>Art</th><th>Größe</th><th>Prüfsumme</th><th>aufbewahren bis</th></tr>
+  {% for x, b in belege %}
+  <tr><td class="e-mono"><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) if b.status == 'fest' else 'Entwurf' }}</a></td>
+    <td>{% if x.geloescht_am %}<span class="e-leise">{{ x.original_name }} (gelöscht)</span>{% else %}<a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=x.id) }}">📎 {{ x.original_name }}</a>{% endif %}
+      {% if x.nachgereicht %}<span class="e-leise">· nachgereicht</span>{% endif %}</td>
+    <td>{{ dict(B.BELEGARTEN)[x.belegart] }}</td><td class="e-mono">{{ x.groesse|dateigroesse }}</td>
+    <td class="e-mono">{{ x.sha256[:10] }}…</td><td class="e-mono">{{ x.aufbewahren_bis.strftime('%d.%m.%Y') }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="e-leise">Noch keine Belege.</p>{% endif %}
+{% endblock %}

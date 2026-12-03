@@ -60,9 +60,18 @@ EINSTELLUNGEN = {
                                 'in Prozent, durch Komma getrennt. Hinweis im Admin + einmalige Mail je Schwelle und Jahr.'),
     'umsatz_bei_100': Def('sperren', 'wahl', 'umsatz', 'Bei 100 % der Grenze', '',
                           wahl=(('sperren', 'Annehmen sperren'), ('warnen', 'nur warnen'))),
+    # --- Belege (Finanzverwaltung, Stufe B1) -- Jahre, gerechnet ab Ende des Kalenderjahres des Belegs ---
+    **{f'beleg_frist_{art}': Def(10, 'ganzzahl', 'belege', titel,
+                                 'Jahre ab Ende des Belegjahres. Gilt nur für künftig hochgeladene Belege.',
+                                 min=1, max=30)
+       for art, titel in (('eingangsrechnung', 'Eingangsrechnungen'), ('ausgangsrechnung', 'Ausgangsrechnungen'),
+                          ('quittung', 'Quittungen / Kassenbons'), ('kontoauszug', 'Kontoauszüge'),
+                          ('vertrag', 'Verträge / Vereinbarungen'), ('abschluss', 'Jahresabschlüsse / Exporte'),
+                          ('sonstiges', 'Sonstige Belege'))},
 }
 
-GRUPPEN = (('zahlung', 'Zahlungen + Rechnungen'), ('sporist', 'Sporists'), ('umsatz', 'Umsatzüberwachung'))
+GRUPPEN = (('zahlung', 'Zahlungen + Rechnungen'), ('sporist', 'Sporists'), ('umsatz', 'Umsatzüberwachung'),
+           ('belege', 'Aufbewahrung der Belege'))
 
 # Interne Merker (nicht auf der Einstellungsseite): bereits verschickte Umsatzwarnungen je Jahr.
 _INTERN_PRAEFIX = '_'

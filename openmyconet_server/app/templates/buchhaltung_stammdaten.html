@@ -1,0 +1,60 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<h2>Kategorien &amp; Konten</h2>
+<p class="e-leise">Rechtsträger: <b>{{ rt.name }}</b>. Änderungen an Kategorien erzeugen eine neue Version –
+  festgeschriebene Buchungen behalten die Version, die beim Festschreiben galt. Deaktivieren statt Löschen.</p>
+
+<div class="e-abschnitt">
+  <h3>Kategorien</h3>
+  <table>
+    <tr><th>Art</th><th>Name</th><th>Finanzierungsart</th><th>Umsatz</th><th>Balken</th><th>öffentlich</th><th>aktiv</th><th>Version</th></tr>
+    {% for k in kategorien_alle %}{% set v = version(k) %}
+    <tr><td>{{ 'Einnahme' if k.art == 'einnahme' else 'Ausgabe' }}</td>
+      <td><a href="{{ url_for('admin.buchhaltung_kategorie', kategorie_id=k.id) }}">{{ kat_name[k.id] }}</a></td>
+      <td>{{ finanzierungsarten.get(v.finanzierungsart, '–') }}</td><td>{{ '✓' if v.umsatz else '' }}</td><td>{{ '✓' if v.balken else '' }}</td>
+      <td>{{ '✓' if k.oeffentlich else '–' }}</td><td>{{ '✓' if k.aktiv else '–' }}</td><td class="e-mono">{{ k.version }}</td></tr>
+    {% endfor %}
+  </table>
+  <p><a href="{{ url_for('admin.buchhaltung_kategorie', art='ausgabe') }}">+ Ausgaben-Kategorie</a> ·
+     <a href="{{ url_for('admin.buchhaltung_kategorie', art='einnahme') }}">+ Einnahmen-Kategorie</a></p>
+</div>
+
+<div class="e-abschnitt">
+  <h3>Konten</h3>
+  <table>
+    <tr><th>Name</th><th>Art</th><th>Hinweis</th><th>aktiv</th><th></th></tr>
+    {% for k in konten_alle %}
+    <tr><td colspan="3">
+        <form method="post" action="{{ url_for('admin.buchhaltung_konto') }}" class="e-knopfzeile e-filter">
+          <input type="hidden" name="konto_id" value="{{ k.id }}">
+          <input type="text" name="name" value="{{ k.name }}" maxlength="80" aria-label="Name">
+          <span class="e-mono">{{ dict(konto_arten)[k.art] }}</span>
+          <input type="text" name="hinweis" value="{{ k.hinweis or '' }}" maxlength="120" aria-label="Hinweis" placeholder="z. B. Girokonto …4821">
+          <button type="submit" class="sekundaer">Speichern</button></form></td>
+      <td>{{ '✓' if k.aktiv else '–' }}</td>
+      <td>{% if k.art != 'privat' %}<form method="post" action="{{ url_for('admin.buchhaltung_konto') }}" class="e-inline">
+          <input type="hidden" name="konto_id" value="{{ k.id }}"><input type="hidden" name="aktion" value="umschalten">
+          <button type="submit" class="linkknopf aktion">{{ 'deaktivieren' if k.aktiv else 'aktivieren' }}</button></form>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  <form method="post" action="{{ url_for('admin.buchhaltung_konto') }}" class="e-knopfzeile e-filter">
+    <input type="text" name="name" maxlength="80" placeholder="Neues Konto, z. B. Tagesgeld" aria-label="Name des neuen Kontos">
+    <select name="art" aria-label="Art">{% for a, t in konto_arten if a != 'privat' %}<option value="{{ a }}">{{ t }}</option>{% endfor %}</select>
+    <input type="text" name="hinweis" maxlength="120" placeholder="Hinweis (freiwillig)" aria-label="Hinweis">
+    <button type="submit">Konto anlegen</button>
+  </form>
+</div>
+
+<div class="e-abschnitt">
+  <h3>Bereiche (freiwillig bei jeder Buchung)</h3>
+  <ul>
+    {% for x in bereiche_alle %}
+    <li>{{ x.name }}{% if not x.aktiv %} <span class="e-leise">(deaktiviert)</span>{% endif %}
+      <form method="post" action="{{ url_for('admin.buchhaltung_bereich') }}" class="e-inline"><input type="hidden" name="bereich_id" value="{{ x.id }}">
+        <button type="submit" class="linkknopf aktion">{{ 'deaktivieren' if x.aktiv else 'aktivieren' }}</button></form></li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="{{ url_for('admin.buchhaltung_bereich') }}" class="e-knopfzeile e-filter">
+    <input type="text" name="name" maxlength="80" placeholder="Neuer Bereich" aria-label="Neuer Bereich"><button type="submit">Bereich anlegen</button></form>
+</div>
+{% endblock %}
