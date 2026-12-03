@@ -131,7 +131,9 @@ unverändert; ausgewertet mit `werkzeuge/c1_f2_vergleich.py` nach 6a und 6b.
 | **richtig in (von 3)** | | **1** (mit Seite 0) | 0 | 0 |
 | *Cycloheximid (Vorlauf, zählt nicht)* | *1, 5, 13 + 15* | *Pilzkanäle richtig, Leerkanäle vertauscht* | *ebenso* | ***ganz richtig, mit Seite*** |
 
-\* Die Autoren halten die Zugabe bei Voriconazol für etwa Tag 7 vorgesehen und können die Lücke
+\* Die Datei Voriconazol endet nach 169,6 h (≈ 7,1 Tage) und enthält danach keine Lücke mehr.
+War die Zugabe wie vorgesehen um Tag 7, fehlt die Zeit danach in der Datei womöglich ganz.
+Die Autoren halten die Zugabe bei Voriconazol für etwa Tag 7 vorgesehen und können die Lücke
 nach 5,1 Tagen derzeit nicht erklären. Das Voriconazol-Ergebnis steht deshalb unter Vorbehalt
 (Nachtrag 3a).
 
