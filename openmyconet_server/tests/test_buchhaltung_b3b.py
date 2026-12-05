@@ -233,10 +233,23 @@ def test_zip_paket_mit_belegen_und_pruefsummen(rt, monkeypatch, app):
         assert not any(n.startswith('belege/') and f'_{beleg.id}_' in n for n in z.namelist())
 
 
+def _pdf_mit_text(monkeypatch, erzeugen):
+    """PDF erzeugen und den hineingeschriebenen Text mitschneiden (aller Text laeuft durch finanz_export.pdf_text;
+    kein PDF-Leser noetig -- pypdf ist keine Abhaengigkeit des Projekts). -> (bytes, text, seitenzahl)"""
+    import re
+    texte = []
+    original = X.pdf_text
+    monkeypatch.setattr(X, 'pdf_text', lambda s: (texte.append(str(s)), original(s))[1])
+    daten = bytes(erzeugen())
+    assert daten.startswith(b'%PDF-') and daten.rstrip().endswith(b'%%EOF')
+    seiten = len(re.findall(rb'/Type\s*/Page(?![s\w])', daten))      # Seitenobjekte sind nicht komprimiert
+    return daten, '\n'.join(texte), seiten
+
+
 def test_bericht_pdf_enthaelt_stand_und_hinweise(rt, monkeypatch):
-    from pypdf import PdfReader
     a = _abgeschlossen_2026(rt, monkeypatch)
-    text = '\n'.join(p.extract_text() for p in PdfReader(io.BytesIO(X.bericht_pdf(X.stand(rt, 2026)))).pages)
+    _, text, seiten = _pdf_mit_text(monkeypatch, lambda: X.bericht_pdf(X.stand(rt, 2026)))
+    assert seiten >= 1
     assert 'Mittelverwendung 2026' in text and 'EINGEFROREN' in text and a.pruefsumme[:20] in text.replace('\n', '')
     assert 'B-2026-0004' in text and 'Gegenüberstellung' in text and 'nicht zur Veröffentlichung' in text
     assert 'steuerliche Jahreszuordnung' in text.replace('\n', ' ')
@@ -345,7 +358,7 @@ def test_verfahrensdoku_version_im_kopf_wie_historie():
     assert (kopf.group(1), kopf.group(2)) == zeilen[-1]
 
 
-def test_verfahrensdoku_deckt_b11_ab():
+def test_verfahrensdoku_deckt_b11_ab(monkeypatch):
     md = verfahrensdoku.text()
     for thema in ('Zweck', 'Rechtsträger', 'Wer bucht', 'Vorgänge', 'Kategorien', 'Belegablage', 'Aufbewahrung',
                   'Festschreibung', 'Korrektur', 'Jahresabschluss', 'Automatik', 'Doppelschutz', 'Prüfungen',
@@ -354,10 +367,8 @@ def test_verfahrensdoku_deckt_b11_ab():
         assert thema.lower() in md.lower(), thema
     arten = [a for a, _ in verfahrensdoku.bloecke(md)]
     assert arten[:2] == ['h1', 'unter'] and arten.count('h2') == 11 and 'tabelle' in arten and 'liste' in arten
-    from pypdf import PdfReader
-    reader = PdfReader(io.BytesIO(verfahrensdoku.pdf()))
-    assert 3 <= len(reader.pages) <= 7
-    text = ' '.join(p.extract_text() for p in reader.pages)
+    _, text, seiten = _pdf_mit_text(monkeypatch, verfahrensdoku.pdf)
+    assert 3 <= seiten <= 7
     assert '11. Änderungshistorie' in text and '8. Datensicherung und Wiederherstellung' in text
 
 
