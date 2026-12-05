@@ -144,6 +144,10 @@ details.kz-tile summary::-webkit-details-marker { display: none; }
 details.kz-tile .kz-detail { margin: 0.6rem 0 0; font-size: 0.88rem; overflow-wrap: anywhere; }
 details.kz-tile.fehler .kz-detail { color: var(--schlecht); }
 details.kz-tile.neutral .kz-detail { color: #5a5a52; }
+/* warnung (gelb) nur fuer „Erstpruefung ausstehend“ (Finanzen: Wiederherstellungstest, Auflage 05.12.2026) */
+details.kz-tile.warnung { background: #fbf3d6; border-color: #c49a1a; }
+details.kz-tile.warnung .kz-detail { color: #6e5300; }
+.mcc-kachel.warnung { border-left-color: #c49a1a; background: #fbf3d6; }
 .kz-aktionen form { margin: 0; }
 
 /* Design 28.10.2026: die entscheidende Zahl gross in der Kachel */

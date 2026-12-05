@@ -16,4 +16,18 @@
   {% endfor %}
 </ul>
 {% endfor %}
+
+<h3>Wiederherstellungstest</h3>
+<p class="e-leise">Jede Woche wird die neueste Sicherung von der Storage Box in eine Wegwerf-Datenbank zurückgespielt und
+  geprüft: Buchungskette, Jahresabschlüsse, jede Belegdatei und der Bestand gegen die Kennzahlen zum Sicherungszeitpunkt.</p>
+{% set w = wiederherstellung %}
+<ul class="e-pruef">
+  {% if w is none %}<li><span class="hinweis">⚠</span> Noch kein Ergebnis – der erste Test läuft nach dem nächsten Restore-Check (dienstags).</li>
+  {% else %}
+  <li><span class="{{ 'ok' if w.ok else 'nein' }}">{{ '✓' if w.ok else '✗' }}</span> Letzter Test
+    {{ Z.berlin_zeit(w.zeitpunkt|fromiso) if w.zeitpunkt else '?' }}{% if w.archiv %}, Sicherung {{ w.archiv }}{% endif %}
+    {% if w.fehler or w.hinweise %}<ul>{% for m in w.fehler %}<li class="nein">{{ m }}</li>{% endfor %}{% for m in w.hinweise %}<li class="hinweis">{{ m }}</li>{% endfor %}</ul>{% endif %}</li>
+  {% endif %}
+</ul>
+<p class="e-leise"><a href="{{ url_for('admin.buchhaltung_verfahrensdoku') }}">📄 Verfahrensdokumentation (PDF)</a> – wie die Bücher geführt, geprüft und gesichert werden.</p>
 {% endblock %}

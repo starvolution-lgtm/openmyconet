@@ -186,7 +186,7 @@ Kern: `omn/zahlungseingang.py` (Kopf-Docstring = Kurzfassung). Migration `c4d2e8
 - Fallen: Felder wie `beschreibung` vor dem Festschreiben setzen (Trigger + Prüfsumme); Zeiten in der Oberfläche
   immer über `Z.berlin_zeit`.
 
-## Stufe B3a (05.12.2026, Auflagen + Nachtrag 2 eingearbeitet, wartet auf Endfreigabe; Bericht `Buchhaltung/Stufe_B3a_Pruefung/`)
+## Stufe B3a (freigegeben + live 05.12.2026, Commit a557e02; Bericht `Buchhaltung/Stufe_B3a_Pruefung/`)
 B3 ist zweigeteilt (Robby 05.12.): **B3a** = Kontenabgleich (V2.8), Jahresübersicht (B9), Jahresabschluss +
 Übertrag (B7); **B3b** = Exporte (CSV/ZIP/internes PDF), Verfahrensdoku (B11), Wiederherstellungstest.
 - **Kontenabgleich** `omn/kontenabgleich.py`, Tabelle `fin_abgleich` (nie UPDATE/DELETE, Trigger
@@ -248,8 +248,44 @@ B3 ist zweigeteilt (Robby 05.12.): **B3a** = Kontenabgleich (V2.8), Jahresübers
   Vorschau: launch.json `stufe-b3a-vorschau` (Port 5103, Uhr 15.01.2027).
 - `flask finanzen-taeglich` schreibt „Finanzen: übersprungen – …“, wenn nichts eingerichtet ist.
 
+## Stufe B3b (technisch freigegeben 05.12.2026, betriebliche Abnahme nach erstem Prod-Restore-Test; Bericht `Buchhaltung/Stufe_B3b_Pruefung/`)
+- **Exporte** `omn/finanz_export.py`: `stand(rt, jahr)` sammelt alles; Arten in `ARTEN` (buchungen/belege/
+  kontenabgleiche/uebersicht.csv, bericht.pdf, paket.zip). Route `GET /admin/buchhaltung/jahr/<jahr>/export/<art>`
+  (nur Superadmin, Audit `finanz_export`, `no-store`). Kasten „Exporte“ auf der Jahresübersicht.
+- **Abgeschlossenes Jahr = eingefroren:** Übersicht über `J.jahresuebersicht` (→ `_aus_abschluss`), Einzelbuchungen
+  `kette_nr <= kennzahlen.meta.kette_nr`, Kontonamen aus `kontostaende`, Bereichsnamen aus `anzeige.bereich_name`.
+  Spätere Korrekturen (`betrifft_jahr == jahr`, Datum danach) getrennt am Ende mit Hinweis, nicht in den Zahlen.
+  **Nie aus heutigen Buchungen/Namen neu rechnen.** Offenes Jahr: `_vorlaeufig`, Entwürfe nur gelistet.
+- Drei Daten als eigene Spalten (Buchungsdatum / Tatsächliches Zahlungsdatum / Betrifft Jahr); steuerliche
+  Zuordnung bleibt offen (`STEUER_HINWEIS`). Widerrufene Abgleiche: eigene Spalten, Abgleich + Widerruf bleiben.
+- CSV: `;`, UTF-8-BOM, deutsche Dezimalzahl, Formelschutz (`'` vor `= + - @`). ZIP: Beleg nur bei passendem SHA-256,
+  `pruefsummen.sha256`, `lies_mich.txt`, Bericht + Verfahrensdoku. PDF über fpdf2 (Kernschrift, nur Latin-1 →
+  `pdf_text`).
+- **Verfahrensdoku (B11):** `omn/daten/verfahrensdokumentation.md` (Quelle, Änderungshistorie in Abschnitt 11
+  pflegen!), PDF `omn/verfahrensdoku.py`, Route `/admin/buchhaltung/verfahrensdokumentation.pdf`. Kopie im
+  Kontrollzentrum `Buchhaltung/Verfahrensdokumentation.md/.pdf` bei Änderungen mitziehen.
+- **Wiederherstellungstest:** `omn/finanz_wiederherstellung.py` (`kennzahlen`, `pruefen`, `letztes_ergebnis`),
+  `flask finanzen-kennzahlen DATEI`, Werkzeug `tools/buchhaltung_wiederherstellen_pruefen.py` (setzt
+  `DATABASE_URL` vor dem Import), eingebunden in `backup_storagebox.sh` + `restore_check_storagebox.sh` (Schritt 5),
+  Ergebnis `instance/finanzen_wiederherstellung.json`, Ampel `check_finanzen_wiederherstellung` (9 Tage). Details
+  `deploy/BACKUP.md`.
+- **Auflagen zur Freigabe (05.12.2026):**
+  - einheitlicher Sicherungsstand: `kennzahlen_schreiben` liest auf PG in EINER Transaktion `REPEATABLE READ`,
+    `READ ONLY`. Begründung im Modul-Docstring von `finanz_wiederherstellung.py`: Reihenfolge, Kettensperre,
+    Datei vor Zeile. Einzige Lücke: Beleg mit abgelaufener Frist zwischen Dump und borg gelöscht → Hinweis;
+  - Ampel: noch kein Ergebnis → auf Prod **gelb** `warnung` „Erstprüfung ausstehend“ (einziger Check mit
+    `warnung`; lokal/Staging keine Kachel). `ampel_kurz` zählt `warnung`, MCC-Start zeigt gelb;
+  - CSV: Formelschutz nur auf `text`-Spalten, Beträge/Daten/Nummern (`roh`) bleiben unverändert, auch negative;
+  - `/admin` hängt zusätzlich am Client-Zertifikat (nginx `omn_admin_mtls.conf`, geprüft 05.12.) → in der
+    Verfahrensdoku Abschnitt 9.
+- Tests `test_buchhaltung_b3b.py` (20; Werkzeug-Ende-zu-Ende nur SQLite, Schnappschuss-Test nur PG).
+  Gegenproben G1–G18 im Bericht. Vorschau: launch.json
+  `stufe-b3b-vorschau` (Port 5104, Uhr 20.01.2027).
+
 ## Offen
-- B3b (Exporte, Verfahrensdoku, Wiederherstellungstest) nach Freigabe + Deploy von B3a.
+- B3b: nach Deploy erste Sicherung abwarten, dann Restore-Check von Hand, Ergebnis in Verfahrensdoku Abschnitt 11
+  (verbindlicher Nachweis: bis dahin „lokal geprüft, betrieblich nicht abgenommen“).
+- Danach: Eigenleistungsdokumentation EL1–EL4 (Spezifikation V2.2 freigegeben).
 - Staging hat kein `PAYPAL_EMAIL` → IPNs dort werden seit B2 mit 503 abgewiesen (gewollt). Für Sandbox-Tests auf
   Staging die Sandbox-Händleradresse in `/home/omn/app-staging/.env` eintragen (Robby, Secrets nie durch den Chat).
 - Freiwillige Zuwendungen (Mycelists) kommen **nur über PayPal** (Robby, 03.12.2026) – keine Überweisung, kein

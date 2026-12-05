@@ -49,8 +49,9 @@ def backup_restore_check():
 
 def ampel_kurz():
     """Fuer die Startseite: Zusammenfassung aus dem Cache, ohne neu zu pruefen.
-    -> {'fehler': n, 'gesamt': n} oder None (noch nicht geprueft / Cache abgelaufen)."""
+    -> {'fehler': n, 'warnung': n, 'gesamt': n} oder None (noch nicht geprueft / Cache abgelaufen)."""
     ergebnisse = kontrollzentrum._cache.get('ergebnisse')
     if not ergebnisse or time.time() - kontrollzentrum._cache['zeitpunkt'] > kontrollzentrum.CACHE_TTL:
         return None
-    return {'fehler': sum(1 for r in ergebnisse if r['status'] == 'fehler'), 'gesamt': len(ergebnisse)}
+    return {'fehler': sum(1 for r in ergebnisse if r['status'] == 'fehler'),
+            'warnung': sum(1 for r in ergebnisse if r['status'] == 'warnung'), 'gesamt': len(ergebnisse)}

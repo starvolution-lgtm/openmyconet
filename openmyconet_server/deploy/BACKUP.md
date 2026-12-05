@@ -135,6 +135,20 @@ Werkzeug **BorgBackup 1.4** (Ubuntu-Paket), Gegenstelle `borg-1.4` auf der Box.
 `rsync --delete` des Deploys ausgenommen (`/instance/` in `deploy/deploy-exclude.txt`). Dateien sind schreibgeschützt
 (0444) und werden nie automatisch gelöscht. Staging-Belege werden nicht gesichert (nur Testdaten).
 
+**Wiederherstellungstest der Finanzverwaltung** (seit Stufe B3b): `backup_storagebox.sh` schreibt **vor** dem
+Prod-Dump `flask finanzen-kennzahlen "$ARBEIT/finanzen_kennzahlen.json"` (Anzahl/Summe/Kettenende/Abschlüsse/
+Abgleiche/Kettenanker je Rechtsträger + SHA-256 aller Belege; Fehler dabei nur Warnung). Der Restore-Check hat
+**Schritt 5**: `tools/buchhaltung_wiederherstellen_pruefen.py --db <Wegwerf-DB> --belege <entpacktes instance/belege>
+--kennzahlen <Kennzahl-Datei des Archivs>` prüft Kette, Nummern, Kettenanker, Jahresabschlüsse, jede Belegdatei und
+den Bestand **gegen die Kennzahl-Datei der Sicherung** (Präfix-Vergleich, nicht gegen live). Fehler → zählt als
+Problem des Restore-Checks (Alarm-Mail). Ergebnis: `/home/omn/app/instance/finanzen_wiederherstellung.json`
+→ Finanzen → Prüfung und Server-Ampel (rot bei Fehler oder älter als 9 Tage, gelb „Erstprüfung ausstehend“,
+solange es noch kein Ergebnis gibt). Die Kennzahl-Datei liest PostgreSQL in einem Schnappschuss (REPEATABLE READ),
+der Dump ist ebenfalls ein Schnappschuss, danach liest borg die Dateien: eine Buchung während der Sicherung erzeugt
+keine scheinbare Abweichung (Begründung in `omn/finanz_wiederherstellung.py`). Archive von vor B3b haben keine
+Kennzahl-Datei → Schritt 5 meldet das zu Recht als Fehler; erster Handlauf daher erst nach der ersten Sicherung
+mit B3b.
+
 Fehler → Mail (`deploy/backup_alarm.py`, SMTP aus `.env`, ohne DB) und, falls
 `HC_PING_URL` gesetzt, healthchecks.io. Status: `systemctl --user list-timers`,
 `journalctl --user -u omn-backup-storagebox -n 50`.

@@ -7,12 +7,13 @@ Dieses Dashboard prueft ausschliesslich live erreichbare technische Systeme
 und ist seit 07.10.2026 Teil des Server-MCC: Seite /mcc/server (omn/mcc/server.py),
 /admin/kontrollzentrum leitet dorthin weiter. Hier bleiben nur die Checks + Cache.
 
-Jeder Check: () -> (status: 'ok'|'fehler'|'neutral', detail: str) | None. None =
+Jeder Check: () -> (status: 'ok'|'fehler'|'neutral'|'warnung', detail: str) | None. None =
 Kachel wird weggelassen (z.B. "noch nicht konfiguriert" ist kein Fehler).
 'neutral' (graue Kachel) ist bewusst nur fuer den Presse-Feed-Check gedacht:
 ein valide ladender, aber inhaltlich leerer Feed ist kein Fehler, aber auch
 kein "alles gut" -- alle anderen Checks liefern ausschliesslich ok/fehler
-(strikte 2-Farben-Ampel).
+(strikte 2-Farben-Ampel). Ausnahme 'warnung' (gelb): nur der Wiederherstellungstest der Finanzen, solange die
+Erstpruefung aussteht (Auflage 05.12.2026).
 """
 
 import glob
@@ -177,6 +178,35 @@ def check_finanzen():
     return 'ok', 'Prüfung grün' + (f', {lauf.hinweise} offene(r) Punkt(e)' if lauf.hinweise else '')
 
 
+def check_finanzen_wiederherstellung():
+    """Wiederherstellungstest der Finanzverwaltung (Stufe B3b): Ergebnis des woechentlichen Restore-Checks
+    (deploy/restore_check_storagebox.sh -> instance/finanzen_wiederherstellung.json). Noch nie gelaufen -> auf dem
+    Prod-Server ausdruecklich gelb „Erstprüfung ausstehend“ (Auflage 05.12.2026, keine fehlende Kachel); lokal und
+    auf Staging (dort laeuft der Test nie) keine Kachel. Fehler oder aelter als 9 Tage -> fehler."""
+    from datetime import datetime, timezone
+
+    from flask import current_app
+
+    from omn import finanz_wiederherstellung as W
+    e = W.letztes_ergebnis(current_app.instance_path)
+    if e is None:
+        if os.getenv('OMN_ENV', 'prod') != 'prod' or not os.path.isdir(STAGING_DIR):
+            return None
+        return 'warnung', ('Erstprüfung ausstehend – noch kein Wiederherstellungstest durchgeführt. Erster Lauf nach '
+                           'der ersten Sicherung mit Kennzahl-Datei (deploy/restore_check_storagebox.sh).')
+    try:
+        zeit = datetime.fromisoformat(e.get('zeitpunkt') or '')
+    except ValueError:
+        return 'fehler', 'Ergebnis ohne gültigen Zeitpunkt'
+    if zeit.tzinfo is None:
+        zeit = zeit.replace(tzinfo=timezone.utc)
+    if datetime.now(timezone.utc) - zeit > timedelta(days=W.ERGEBNIS_ALTER_TAGE):
+        return 'fehler', f'Letzter Test {zeit:%d.%m.%Y} – läuft der Restore-Check noch?'
+    if not e.get('ok'):
+        return 'fehler', '; '.join(e.get('fehler') or ['fehlgeschlagen'])[:300]
+    return 'ok', f'Sicherung {e.get("archiv") or ""} wiederhergestellt und geprüft ({zeit:%d.%m.%Y})'
+
+
 def check_mailserver():
     server = os.getenv('MAIL_SERVER')
     port = int(os.getenv('MAIL_PORT', 587))
@@ -260,6 +290,7 @@ SCHNELLE_CHECKS = [
     ('backup_offsite', 'Backup Offsite (All-inkl)', check_backup_offsite),
     ('mailqueue', 'Mail-Queue (Rund-Mails)', check_mailqueue),
     ('finanzen', 'Finanzverwaltung (täglicher Prüflauf)', check_finanzen),
+    ('finanzen_wiederherstellung', 'Finanzen: Wiederherstellungstest', check_finanzen_wiederherstellung),
 ]
 
 # Echte Netzwerk-Checks (spuerbare Latenz moeglich) -- diese duerfen parallel

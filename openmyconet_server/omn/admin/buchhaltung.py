@@ -30,6 +30,12 @@ def _euro_filter(cent, vorzeichen=False):
     return B.euro(cent, vorzeichen)
 
 
+@admin_bp.app_template_filter('fromiso')
+def _fromiso_filter(text):
+    from datetime import datetime
+    return datetime.fromisoformat(text)
+
+
 @admin_bp.app_template_filter('dateigroesse')
 def _dateigroesse_filter(byte):
     if byte < 1024:
@@ -598,8 +604,11 @@ def buchhaltung_pruefung():
     from omn import zahlungseingang as Z
     from omn.models import FinKettenanker
     anker = FinKettenanker.query.filter_by(rechtstraeger_id=rt.id).order_by(FinKettenanker.datum.desc()).first()
+    from flask import current_app
+
+    from omn import finanz_wiederherstellung as W
     return _seite('buchhaltung_pruefung.html', rt=rt, ergebnisse=B.pruefung(rt), Z=Z, lauf=Z.letzter_prueflauf(),
-                  anker=anker)
+                  anker=anker, wiederherstellung=W.letztes_ergebnis(current_app.instance_path))
 
 
 @admin_bp.route('/admin/buchhaltung/stammdaten')
@@ -1079,3 +1088,35 @@ def buchhaltung_jahr_abschliessen(jahr):
                    f'Prüfsumme {a.pruefsumme[:12]}…')
     flash(f'🔒 {jahr} ist abgeschlossen. Übertrag nach {jahr + 1}: {B.euro(a.geldbestand_cent)}.', 'info')
     return redirect(url_for('admin.buchhaltung_jahr', jahr=jahr))
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Stufe B3b: Exporte (CSV/ZIP/PDF) + Verfahrensdokumentation -- nur lesen; jeder Download steht im Audit-Log
+# --------------------------------------------------------------------------------------------------------------
+
+@admin_bp.route('/admin/buchhaltung/jahr/<int:jahr>/export/<art>')
+@role_required('superadmin')
+def buchhaltung_export(jahr, art):
+    from omn import finanz_export as X
+    from omn import jahresabschluss as J
+    rt = _rt()
+    heute = B.heute()
+    start = J.erstes_jahr(rt) or heute.year
+    if art not in X.ARTEN or jahr < min(start, heute.year) - 1 or jahr > heute.year:
+        abort(404)
+    st = X.stand(rt, jahr)
+    daten, mime, name = X.erzeugen(st, art)
+    protokollieren('finanz_export', f'{jahr} {art} ({"eingefroren" if st.eingefroren else "vorläufig"}, '
+                   f'{len(st.buchungen)} Buchungen)')
+    return send_file(daten, mimetype=mime, as_attachment=True, download_name=name, max_age=0)
+
+
+@admin_bp.route('/admin/buchhaltung/verfahrensdokumentation.pdf')
+@role_required('superadmin')
+def buchhaltung_verfahrensdoku():
+    import io
+
+    from omn import verfahrensdoku
+    protokollieren('finanz_export', 'Verfahrensdokumentation')
+    return send_file(io.BytesIO(verfahrensdoku.pdf()), mimetype='application/pdf', as_attachment=True,
+                     download_name='verfahrensdokumentation_finanzen.pdf', max_age=0)

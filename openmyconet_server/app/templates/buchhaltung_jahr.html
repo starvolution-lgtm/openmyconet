@@ -138,6 +138,25 @@
 </table>
 {% endif %}
 
+<h3 id="exporte">Exporte {{ jahr }}</h3>
+<div class="e-abschnitt">
+  <p class="e-leise">{% if ab %}🔒 Aus dem <b>eingefrorenen Abschluss</b>: Zahlen und Namen wie am {{ Z.berlin_zeit(ab.abgeschlossen_am)[:10] }}, Einzelbuchungen genau die des Abschlusses.
+    Spätere Korrekturen zu {{ jahr }} stehen getrennt und gekennzeichnet.
+    {% else %}<b>Vorläufig</b> – {{ jahr }} ist noch nicht abgeschlossen; jeder Export trägt das Standdatum. Nur festgeschriebene Buchungen.{% endif %}
+    Buchungsdatum, tatsächliches Zahlungsdatum und Ursprungsjahr stehen in eigenen Spalten; die steuerliche Jahreszuordnung bleibt offen.</p>
+  <p class="e-knopfzeile">
+    <a class="btn" href="{{ url_for('admin.buchhaltung_export', jahr=jahr, art='paket.zip') }}">📦 Paket (ZIP: CSV, Belege, Bericht, Verfahrensdoku)</a>
+    <a class="btn sekundaer" href="{{ url_for('admin.buchhaltung_export', jahr=jahr, art='bericht.pdf') }}">📄 Bericht Mittelverwendung (PDF, intern)</a>
+  </p>
+  <p class="e-leise">Einzeln als CSV:
+    <a href="{{ url_for('admin.buchhaltung_export', jahr=jahr, art='buchungen.csv') }}">Buchungen</a> ·
+    <a href="{{ url_for('admin.buchhaltung_export', jahr=jahr, art='belege.csv') }}">Belege</a> ·
+    <a href="{{ url_for('admin.buchhaltung_export', jahr=jahr, art='kontenabgleiche.csv') }}">Kontenabgleiche</a> ·
+    <a href="{{ url_for('admin.buchhaltung_export', jahr=jahr, art='uebersicht.csv') }}">Jahresübersicht</a> ·
+    <a href="{{ url_for('admin.buchhaltung_verfahrensdoku') }}">Verfahrensdokumentation (PDF)</a>
+    – Semikolon, UTF-8, für Excel/LibreOffice. Intern: enthält Gegenparteien und Belege; jeder Download steht im Audit-Log.</p>
+</div>
+
 {% if not ab %}
 <h3 id="abschluss">Jahr {{ jahr }} abschließen</h3>
 {% if jahr >= heute.year %}

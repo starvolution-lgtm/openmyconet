@@ -10,7 +10,10 @@
 #   3. prod.dump per pg_restore in eine Wegwerf-DB omn_rc_sb_<ts>
 #   4. Zeilenzahlen je Tabelle mit der beim Backup mitgesicherten Liste
 #      vergleichen; Pflichtdateien (.env, Uploads, Medien) vorhanden?
-#   5. Wegwerf-DB + Temp-Verzeichnis loeschen
+#   5. Finanzverwaltung: tools/buchhaltung_wiederherstellen_pruefen.py (Kette, Abschluesse,
+#      Belegdateien gegen die beim Backup geschriebene finanzen_kennzahlen.json; Ergebnis
+#      nach instance/finanzen_wiederherstellung.json fuer die Server-Ampel)
+#   6. Wegwerf-DB + Temp-Verzeichnis loeschen
 # Woechentlich per omn-restore-check-storagebox.timer. Fehler -> Alarm-Mail.
 # ---------------------------------------------------------------------------
 set -uo pipefail
@@ -74,6 +77,14 @@ MEDIEN=$(find "$TMP/home/omn/app/app/static" -maxdepth 1 -type f \( -name '*.mp3
 echo "  Uploads: $UP_ARCHIV im Archiv, $UP_LIVE live; Grossmedien (mp3/pdf): $MEDIEN"
 [ "$UP_ARCHIV" -gt 0 ] || { echo "  FEHLER  keine Uploads im Archiv"; PROBLEME=$((PROBLEME + 1)); }
 [ "$MEDIEN" -gt 0 ] || { echo "  FEHLER  keine Grossmedien im Archiv"; PROBLEME=$((PROBLEME + 1)); }
+
+echo "== 5. Finanzverwaltung (Kette, Abschluesse, Belege gegen die Kennzahl-Datei der Sicherung)"
+( cd /home/omn/app && venv/bin/python tools/buchhaltung_wiederherstellen_pruefen.py \
+    --db "postgresql://omn@127.0.0.1/$RC_DB" \
+    --belege "$TMP/home/omn/app/instance/belege" \
+    --kennzahlen "$STAGE/finanzen_kennzahlen.json" \
+    --ergebnis /home/omn/app/instance/finanzen_wiederherstellung.json \
+    --archiv "$ARCHIV" ) || { echo "  FEHLER  Finanzverwaltung (siehe oben)"; PROBLEME=$((PROBLEME + 1)); }
 
 [ "$PROBLEME" -eq 0 ] || fehler "$PROBLEME Problem(e) beim Restore-Check von ::$ARCHIV (Details im Journal)"
 echo "$(date '+%F %T')  Restore-Check ok: ::$ARCHIV ($N Tabellen, $UP_ARCHIV Uploads, $MEDIEN Medien)"

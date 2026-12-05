@@ -11,7 +11,7 @@
 <p class="mcc-meldung fehler">Die Prüfung konnte nicht vollständig laufen: {{ laufzeitfehler }}</p>
 {% endif %}
 
-{% set KZ_EMOJI = {'ok': '🟢', 'fehler': '🔴', 'neutral': '⚪'} %}
+{% set KZ_EMOJI = {'ok': '🟢', 'fehler': '🔴', 'neutral': '⚪', 'warnung': '🟡'} %}
 <div class="kz-grid">
   {% for r in ergebnisse %}
   <details class="kz-tile {{ r.status }}" {{ 'open' if r.status != 'ok' else '' }}>

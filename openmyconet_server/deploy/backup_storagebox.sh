@@ -66,6 +66,11 @@ filter_fuer() {
             AND tablename NOT LIKE 'ref\_%' AND tablename NOT IN ('substrate', 'coverage_mapping', 'coverage_mapping_version')" \
         > "$ARBEIT/filter_$1.txt"
 }
+# Finanz-Kennzahlen VOR dem Dump (Stufe B3b, V2.15 Nr. 4): der Dump enthaelt dann mindestens diesen Stand; der
+# Restore-Check vergleicht die Wiederherstellung damit. Scheitert es, laeuft das Backup trotzdem weiter -- der
+# Restore-Check meldet die fehlende Datei dann als Fehler (Alarm-Mail).
+( cd /home/omn/app && FLASK_APP=wsgi venv/bin/python -m flask finanzen-kennzahlen "$ARBEIT/finanzen_kennzahlen.json" ) \
+    || echo "WARNUNG: Finanz-Kennzahlen nicht geschrieben"
 filter_fuer "$PROD_DB" || fehler "Filterliste fuer $PROD_DB fehlgeschlagen"
 pg_dump -Fc -Z 0 -h 127.0.0.1 -U "$DUMP_USER" -d "$PROD_DB" --filter="$ARBEIT/filter_$PROD_DB.txt" \
     -f "$ARBEIT/prod.dump" || fehler "pg_dump $PROD_DB fehlgeschlagen"

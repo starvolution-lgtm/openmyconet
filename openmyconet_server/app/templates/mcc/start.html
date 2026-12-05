@@ -21,10 +21,10 @@
     <em class="mcc-zahl">{{ admin_offen }}</em>
     <span>{% if admin_offen %}{{ steht_an().values()|map(attribute=2)|join(' · ') }}{% else %}nichts offen{% endif %}</span>
   </a>
-  <a class="mcc-kachel{% if ampel %}{{ ' fehler' if ampel.fehler else ' ok' }}{% endif %}" href="{{ url_for('mcc.server') }}">
+  <a class="mcc-kachel{% if ampel %}{{ ' fehler' if ampel.fehler else (' warnung' if ampel.warnung else ' ok') }}{% endif %}" href="{{ url_for('mcc.server') }}">
     <strong>Server-Ampel</strong>
-    {% if ampel %}<em class="mcc-zahl">{{ ampel.fehler if ampel.fehler else '✔' }}</em>{% endif %}
-    <span>{% if ampel %}{{ 'alles grün' if not ampel.fehler else 'von ' ~ ampel.gesamt ~ ' Prüfungen rot' }}{% else %}Website, Backups, Mailserver, Datenbank – zum Prüfen öffnen{% endif %}</span>
+    {% if ampel %}<em class="mcc-zahl">{{ ampel.fehler or ampel.warnung or '✔' }}</em>{% endif %}
+    <span>{% if ampel %}{% if ampel.fehler %}von {{ ampel.gesamt }} Prüfungen rot{% elif ampel.warnung %}von {{ ampel.gesamt }} Prüfungen gelb (ausstehend){% else %}alles grün{% endif %}{% else %}Website, Backups, Mailserver, Datenbank – zum Prüfen öffnen{% endif %}</span>
   </a>
   <a class="mcc-kachel{{ ' warn' if offen_punkte }}" href="{{ url_for('mcc.offen') }}">
     <strong>Offene Punkte</strong>

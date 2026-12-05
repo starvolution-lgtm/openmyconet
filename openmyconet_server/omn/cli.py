@@ -74,6 +74,17 @@ def register_cli(app):
         if laut:
             click.echo(f'Finanzen: {zahlen}')
 
+    @app.cli.command('finanzen-kennzahlen')
+    @click.argument('datei', type=click.Path(dir_okay=False))
+    def finanzen_kennzahlen(datei):
+        """Kennzahl-Datei fuer den Wiederherstellungstest (Stufe B3b): von backup_storagebox.sh vor dem Dump."""
+        from omn.finanz_wiederherstellung import kennzahlen_schreiben
+
+        daten = kennzahlen_schreiben(datei)
+        click.echo('Finanz-Kennzahlen: ' + ', '.join(
+            f'{kurz} {k["anzahl"]} Buchungen bis {k["nummer"] or "–"}' for kurz, k in daten['rechtstraeger'].items())
+            + f'; {len(daten["belege"])} Belege')
+
     @app.cli.command('sporist-laufzeit')
     def sporist_laufzeit():
         """Taeglich (deploy/aufbewahrung.sh): Sporist-Erinnerungen 30 Tage vor Ablauf, Ablauf,
