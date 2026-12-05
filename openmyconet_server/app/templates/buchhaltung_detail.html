@@ -14,7 +14,13 @@
     <dl>
       <dt>Vorgang</dt><dd>{{ B.VORGAENGE[b.vorgang][0] if b.vorgang in B.VORGAENGE else B.VORGANG_KURZ[b.vorgang] }}</dd>
       <dt>Datum laut Beleg</dt><dd>{{ b.belegdatum.strftime('%d.%m.%Y') }}</dd>
+      {% if b.betrifft_jahr %}
+      <dt>Gebucht am</dt><dd>{{ b.zahlungsdatum.strftime('%d.%m.%Y') }} <span class="e-leise">(Korrekturdatum im laufenden Jahr)</span></dd>
+      <dt>Tatsächlich bezahlt</dt><dd>{{ b.tatsaechlich_am.strftime('%d.%m.%Y') if b.tatsaechlich_am else '–' }}</dd>
+      <dt>Betrifft</dt><dd>{{ b.betrifft_jahr }} 🔒 (abgeschlossen) · <b>steuerliche Jahreszuordnung offen</b></dd>
+      {% else %}
       <dt>Bezahlt am</dt><dd>{{ b.zahlungsdatum.strftime('%d.%m.%Y') if b.zahlungsdatum else 'noch nicht bezahlt – kann erst nach der Zahlung festgeschrieben werden' }}</dd>
+      {% endif %}
       <dt>Betrag</dt><dd class="e-mono">{{ b.betrag_cent|euro }}</dd>
       <dt>Konto</dt><dd>{% if b.vorgang == 'einlage' %}{{ konto_name.get(b.gegenkonto_id) }} → {{ konto_name.get(b.konto_id) }}{% else %}{{ konto_name.get(b.konto_id, '–') }}{% if b.gegenkonto_id %} → {{ konto_name.get(b.gegenkonto_id) }}{% endif %}{% endif %}</dd>
       {% if b.gegenpartei %}<dt>{{ 'Von' if b.vorgang == 'einnahme' else 'Bezahlt an' }}</dt><dd>{{ b.gegenpartei }}</dd>{% endif %}

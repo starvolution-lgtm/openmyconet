@@ -1,0 +1,78 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+{% set differenz = a.stand_auszug_cent - a.stand_gebucht_cent %}
+<div class="e-kopfzeile">
+  <h2>Abgleich {{ konto.name }} zum {{ a.stichtag.strftime('%d.%m.%Y') }}</h2>
+  <a class="btn" href="{{ url_for('admin.buchhaltung_abgleich', konto=konto.id) }}#neu">Neuer Abgleich</a>
+</div>
+
+{% if a.ergebnis == 'abgestimmt' and gilt %}
+<div class="e-kasten"><b>✓ Abgestimmt bis {{ a.stichtag.strftime('%d.%m.%Y') }}</b> – {{ 'gezählt' if a.art == 'zaehlung' else 'laut Auszug' }}
+  {{ a.stand_auszug_cent|euro }}, gebucht {{ a.stand_gebucht_cent|euro }}.</div>
+{% elif widerruf %}
+<div class="e-kasten rot"><b>✗ Für ungültig erklärt</b> am {{ Z.berlin_zeit(widerruf.erfasst_am) }} von {{ widerruf.erfasst_von or '?' }}:
+  „{{ widerruf.grund }}“{% if widerruf.beleg_id %} · <a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=widerruf.beleg_id, ansicht=1) }}">📎 Nachweis</a>{% endif %}.
+  Beim Abgleich stimmte der Endbetrag ({{ a.stand_auszug_cent|euro }}); der Abgleich bleibt unverändert sichtbar, bestätigt aber keine
+  Buchung mehr.{% if widerruf.abschluss_jahr %} Er gehört zum abgeschlossenen Jahr {{ widerruf.abschluss_jahr }}: <b>der Abschluss bleibt
+  unverändert eingefroren</b> und zeigt den Widerruf an; Abweichungen werden im laufenden Jahr korrigiert.{% endif %} Bitte neu abgleichen.</div>
+{% elif a.ergebnis == 'abgestimmt' %}
+<div class="e-kasten gelb"><b>⚠ Passt nicht mehr.</b> Beim Abgleich stimmte es ({{ a.stand_auszug_cent|euro }}). Inzwischen:
+  {{ grund }}. Bitte prüfen und neu abgleichen – ein Abgleich bestätigt genau die Buchungen, die beim Abgleich gebucht waren.</div>
+{% else %}
+<div class="e-kasten rot"><b>Differenz {{ differenz|euro(true) }}</b> – {{ 'gezählt' if a.art == 'zaehlung' else 'laut Auszug' }}
+  {{ a.stand_auszug_cent|euro }}, gebucht waren {{ a.stand_gebucht_cent|euro }}{% if stand_heute != a.stand_gebucht_cent %}
+  (jetzt {{ stand_heute|euro }}){% endif %}.
+  {% if differenz > 0 %}Auf dem Konto ist mehr als gebucht – fehlt eine Einnahme oder ist eine Ausgabe doppelt?
+  {% else %}Auf dem Konto ist weniger als gebucht – fehlt eine Ausgabe oder Gebühr?{% endif %}
+  Nach der Korrektur einfach neu abgleichen.</div>
+{% endif %}
+
+<div class="e-detail"><dl>
+  <dt>Erfasst</dt><dd>{{ Z.berlin_zeit(a.erfasst_am) }} von {{ a.erfasst_von or '?' }}</dd>
+  {% if a.bemerkung %}<dt>Bemerkung</dt><dd>{{ a.bemerkung }}</dd>{% endif %}
+  <dt>{{ 'Zählzettel' if a.art == 'zaehlung' else 'Auszug' }}</dt>
+  <dd>{% for x in belege %}<a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=x.id, ansicht=1) }}">📎 {{ x.original_name }}</a>
+    <span class="e-leise">({{ x.groesse|dateigroesse }}, aufbewahren bis {{ x.aufbewahren_bis.strftime('%d.%m.%Y') }})</span>{{ ' · ' if not loop.last }}
+    {% else %}<span class="e-leise">{{ 'keiner (bei Bargeld freiwillig)' if a.art == 'zaehlung' else 'fehlt' }}</span>{% endfor %}</dd>
+</dl></div>
+
+{% if entwuerfe %}
+<div class="e-kasten gelb"><b>Entwürfe mit Zahlungsdatum bis zum Stichtag</b> – zählen noch nicht mit, erklären aber oft eine Differenz:
+  {% for b in entwuerfe %}<a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ b.zahlungsdatum.strftime('%d.%m.%Y') }}
+  {{ b.gegenpartei or b.beschreibung }} {{ b.betrag_cent|euro }}</a>{{ ' · ' if not loop.last }}{% endfor %}</div>
+{% endif %}
+
+<h3>Buchungen auf {{ konto.name }} {% if vorher %}seit dem Abgleich zum {{ vorher.stichtag.strftime('%d.%m.%Y') }}{% else %}bis zum Stichtag{% endif %}</h3>
+{% if buchungen %}
+<table>
+  <tr><th>Nr.</th><th>Bezahlt am</th><th>Vorgang</th><th>Wofür</th><th class="e-betrag">auf {{ konto.name }}</th></tr>
+  {% for b, delta in buchungen %}
+  <tr><td class="e-mono"><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) }}</a></td>
+    <td class="e-mono">{{ b.zahlungsdatum.strftime('%d.%m.%Y') }}</td><td>{{ B.VORGANG_KURZ.get(b.vorgang, b.vorgang) }}</td>
+    <td>{{ b.gegenpartei or '' }}{{ ' – ' if b.gegenpartei and b.beschreibung }}{{ b.beschreibung }}</td>
+    <td class="e-betrag {{ 'e-plus' if delta > 0 }}">{{ delta|euro(true) }}</td></tr>
+  {% endfor %}
+  <tr class="summe"><td colspan="4">Veränderung im Zeitraum</td><td class="e-betrag">{{ buchungen|sum(attribute=1)|euro(true) }}</td></tr>
+</table>
+{% else %}<p class="e-leise">Keine festgeschriebenen Buchungen auf diesem Konto im Zeitraum.</p>{% endif %}
+
+{% if a.ergebnis == 'abgestimmt' and not widerruf %}
+<details class="e-abschnitt"><summary>Abgleich für ungültig erklären …</summary>
+  <p class="e-leise">Ein stimmender Endbetrag beweist nicht jede Einzelbuchung. Ist dieser Abgleich nachweislich falsch (z. B. ein
+    Fehler, der sich mit einem anderen aufhebt), hier begründen. Der Abgleich bleibt unverändert sichtbar, gilt aber nicht mehr –
+    die Buchungen bis zum Stichtag sind dann nicht mehr durch diesen Auszug bestätigt.
+    {% if jahr_zu %}<b>Er gehört zum abgeschlossenen Jahr {{ a.stichtag.year }}.</b> Der Abschluss bleibt unverändert und zeigt
+    den Widerruf an; Abweichungen werden im laufenden Jahr korrigiert.{% endif %}</p>
+  <form method="post" enctype="multipart/form-data" class="e-formular"
+        action="{{ url_for('admin.buchhaltung_abgleich_ungueltig', abgleich_id=a.id) }}">
+    <label><span>Was ist an diesem Abgleich falsch? (Pflicht, steht dauerhaft im Verlauf)</span>
+      <input type="text" name="grund" maxlength="500" minlength="10" required placeholder="z. B. Gutschrift 50 € doppelt gebucht, Gebühr 50 € fehlte"></label>
+    <label><span>Nachweis (freiwillig)</span>
+      <input type="file" name="nachweis" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic"></label>
+    {% if jahr_zu %}<label><span>Zur Bestätigung die Jahreszahl {{ a.stichtag.year }} eintippen</span>
+      <input type="text" name="jahr_bestaetigt" inputmode="numeric" maxlength="4" required></label>{% endif %}
+    <div class="e-knopfzeile"><button type="submit" class="loeschen">Für ungültig erklären</button></div>
+  </form>
+</details>
+{% endif %}
+{% endblock %}

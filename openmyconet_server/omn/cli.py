@@ -66,6 +66,9 @@ def register_cli(app):
         from omn.zahlungseingang import taeglich
 
         zahlen = taeglich()
+        if zahlen.get('uebersprungen'):          # Robby 05.12.2026: auch im Cron-Log sichtbar, warum nichts passiert
+            click.echo(f'Finanzen: übersprungen – {zahlen["uebersprungen"]}')
+            return
         laut = (not still or zahlen.get('nachgebucht') or zahlen.get('eingaenge') or zahlen.get('nacharbeit_fehler')
                 or (zahlen.get('pruefung') or {}).get('fehler'))
         if laut:

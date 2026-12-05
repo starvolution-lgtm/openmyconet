@@ -6,6 +6,7 @@ Oberflaeche nach den freigegebenen Entwuerfen 1-3 (Kontrollzentrum 03_Website_Ba
 """
 import json
 import os
+from datetime import timedelta
 
 from flask import abort, flash, g, redirect, render_template, request, send_file, session, url_for
 
@@ -19,7 +20,8 @@ from omn.models import Beleg, Buchung, ErstattungZuordnung, FinBereich, FinKateg
 UNTERSEITEN = (('admin.buchhaltung_uebersicht', 'Übersicht'), ('admin.buchhaltung_liste', 'Buchungen'),
                ('admin.buchhaltung_neu', '+ Neue Buchung'), ('admin.buchhaltung_sammel', 'Sammelerfassung'),
                ('admin.buchhaltung_eingaenge', 'Zahlungseingänge'),
-               ('admin.buchhaltung_belege', 'Belege'), ('admin.buchhaltung_pruefung', 'Prüfung'),
+               ('admin.buchhaltung_belege', 'Belege'), ('admin.buchhaltung_abgleich', 'Abgleich'),
+               ('admin.buchhaltung_jahr', 'Jahresübersicht'), ('admin.buchhaltung_pruefung', 'Prüfung'),
                ('admin.buchhaltung_stammdaten', 'Kategorien & Konten'))
 
 
@@ -219,12 +221,19 @@ def _formular_seite(b, vorgang, modus, form=None, status=200, original=None):
             Buchung.vorgang.in_(('einnahme', 'ausgabe'))).order_by(Buchung.zahlungsdatum.desc()).limit(200)
             if x.id not in storniert]
     zuordnung = {}
+    bestaetigt, nach_abschluss = [], False
+    if original is not None and modus == 'korrigieren':
+        from omn import kontenabgleich as K
+        bestaetigt = K.bestaetigt_durch(original)
+        nach_abschluss = original.zahlungsdatum is not None and not B.jahr_offen(rt, original.zahlungsdatum.year)
     if b is not None and b.id and vorgang == 'erstattung':
         zuordnung = {z.auslage_id: z.betrag_cent for z in ErstattungZuordnung.query.filter_by(erstattung_id=b.id)}
     return _seite('buchhaltung_formular.html', rt=rt, b=b, vorgang=vorgang, modus=modus, form=form,
                   projektkonten=B.konten(rt, projekt=True), kategorien_ein=B.kategorien('einnahme'),
                   kategorien_aus=B.kategorien('ausgabe'), bereiche=B.bereiche(), offene=B.offene_auslagen(rt),
                   zuordnung=zuordnung, rueck_kandidaten=rueck_kandidaten, original=original,
+                  bestaetigt=bestaetigt, nach_abschluss=nach_abschluss,
+                  konto_namen_alle={k.id: k.name for k in B.konten(rt, nur_aktiv=False)},
                   belegarten=B.BELEGARTEN, belege=Beleg.query.filter_by(buchung_id=b.id).all() if b and b.id else [],
                   heute=B.heute()), status
 
@@ -257,7 +266,8 @@ def buchhaltung_neu():
     if vorgang not in B.VORGAENGE:
         return _seite('buchhaltung_formular.html', rt=rt, b=None, vorgang='', modus='neu', form=None)
     if request.method == 'GET':
-        return _formular_seite(None, vorgang, 'neu')
+        # Vorbelegung per Link (z. B. „Rückerstattung erfassen“ von der Korrektur-Seite)
+        return _formular_seite(None, vorgang, 'neu', form=request.args if request.args.get('bezug_id') else None)
     b = Buchung(rechtstraeger_id=rt.id, status='entwurf', vorgang=vorgang, erfasst_am=B.jetzt(), erfasst_von=_von(),
                 belegdatum=B.heute(), betrag_cent=0)
     return _speichern(b, vorgang, 'neu')
@@ -488,8 +498,12 @@ def buchhaltung_beleg_loeschen(beleg_id):
 @role_required('superadmin')
 def buchhaltung_belege():
     rt = _rt()
-    belege = (db.session.query(Beleg, Buchung).join(Buchung, Buchung.id == Beleg.buchung_id)
-              .filter(Buchung.rechtstraeger_id == rt.id).order_by(Beleg.id.desc()).limit(300).all())
+    from omn.models import FinAbgleich
+    belege = (db.session.query(Beleg, Buchung, FinAbgleich)
+              .outerjoin(Buchung, Buchung.id == Beleg.buchung_id)
+              .outerjoin(FinAbgleich, FinAbgleich.id == Beleg.abgleich_id)
+              .filter(db.or_(Buchung.rechtstraeger_id == rt.id, FinAbgleich.rechtstraeger_id == rt.id))
+              .order_by(Beleg.id.desc()).limit(300).all())
     return _seite('buchhaltung_belege.html', rt=rt, belege=belege, abgelaufen=B.belege_abgelaufen(),
                   fehlen=B.belege_fehlen(rt))
 
@@ -927,3 +941,141 @@ def buchhaltung_stornorechnung(buchung_id):
         else:
             flash(f'Stornorechnung {n.ergebnis or ""} noch nicht fertig: {n.letzter_fehler}', 'error')
     return redirect(url_for('admin.buchhaltung_detail', buchung_id=buchung_id))
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Stufe B3a: Kontenabgleich (V2.8), Jahresuebersicht (B9), Jahresabschluss (B7)
+# --------------------------------------------------------------------------------------------------------------
+
+@admin_bp.route('/admin/buchhaltung/abgleich', methods=['GET', 'POST'])
+@role_required('superadmin')
+def buchhaltung_abgleich():
+    from omn import kontenabgleich as K
+    rt = _rt()
+    if request.method == 'POST':
+        try:
+            stand = K.stand_lesen(request.form.get('stand'))
+            stichtag = B.datum_lesen(request.form.get('stichtag'), was='den Stichtag')
+            a = K.speichern(rt, _int('konto_id', request.form), stichtag, stand, request.files.get('auszug'), _von(),
+                            request.form.get('bemerkung'))
+            db.session.commit()
+        except B.BuchungsFehler as f:
+            db.session.rollback()
+            flash(str(f), 'error')
+            return _abgleich_seite(rt, form=request.form, status=400)
+        konto = db.session.get(FinKonto, a.konto_id)
+        protokollieren('kontenabgleich', f'{konto.name} zum {a.stichtag.strftime("%d.%m.%Y")}: Auszug '
+                       f'{B.euro(a.stand_auszug_cent)}, gebucht {B.euro(a.stand_gebucht_cent)} – {a.ergebnis}')
+        if a.ergebnis == 'abgestimmt':
+            flash(f'✓ {konto.name} abgestimmt bis {a.stichtag.strftime("%d.%m.%Y")}.', 'info')
+        else:
+            flash(f'{konto.name}: Differenz {B.euro(a.stand_auszug_cent - a.stand_gebucht_cent, True)} – bitte die '
+                  'Buchungen unten durchsehen.', 'error')
+        return redirect(url_for('admin.buchhaltung_abgleich_detail', abgleich_id=a.id))
+    return _abgleich_seite(rt)
+
+
+def _Z():
+    from omn import zahlungseingang
+    return zahlungseingang
+
+
+@admin_bp.route('/admin/buchhaltung/abgleich/<int:abgleich_id>/ungueltig', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_abgleich_ungueltig(abgleich_id):
+    """Nachweislich fehlerhaften Abgleich dokumentiert fuer ungueltig erklaeren (Auflage 05.12.2026 abends)."""
+    from omn import kontenabgleich as K
+    from omn.models import FinAbgleich
+    rt = _rt()
+    a = db.session.get(FinAbgleich, abgleich_id)
+    if a is None or a.rechtstraeger_id != rt.id:
+        abort(404)
+    try:
+        w = K.ungueltig_erklaeren(rt, a, request.form.get('grund'), _von(), request.files.get('nachweis'),
+                                  request.form.get('jahr_bestaetigt'))
+        db.session.commit()
+    except B.BuchungsFehler as f:
+        db.session.rollback()
+        flash(str(f), 'error')
+        return redirect(url_for('admin.buchhaltung_abgleich_detail', abgleich_id=abgleich_id))
+    konto = db.session.get(FinKonto, a.konto_id)
+    protokollieren('abgleich_ungueltig', f'{konto.name} zum {a.stichtag.strftime("%d.%m.%Y")}'
+                   f'{f" (Abschluss {w.abschluss_jahr} bleibt unverändert)" if w.abschluss_jahr else ""}: {w.grund}'[:200])
+    flash(f'Abgleich {konto.name} zum {a.stichtag.strftime("%d.%m.%Y")} ist für ungültig erklärt. Er bleibt '
+          'unverändert sichtbar. Bitte neu abgleichen.', 'info')
+    return redirect(url_for('admin.buchhaltung_abgleich_detail', abgleich_id=abgleich_id))
+
+
+def _abgleich_seite(rt, form=None, status=200):
+    from omn import kontenabgleich as K
+    from omn.models import FinAbgleich, FinAbgleichWiderruf
+    heute = B.heute()
+    vorschlag = heute.replace(day=1) - timedelta(days=1)          # letzter Tag des Vormonats
+    letzte = (FinAbgleich.query.filter_by(rechtstraeger_id=rt.id)
+              .order_by(FinAbgleich.erfasst_am.desc(), FinAbgleich.id.desc()).limit(30).all())
+    staende = K._Staende(rt)
+    return _seite('buchhaltung_abgleich.html', rt=rt, stand=K.stand(rt), form=form or {}, letzte=letzte,
+                  gilt={a.id: K.gueltig(a, staende) for a in letzte}, vorschlag=vorschlag.isoformat(),
+                  widerrufen={w.abgleich_id for w in FinAbgleichWiderruf.query.filter_by(rechtstraeger_id=rt.id)},
+                  heute_iso=heute.isoformat(), tage=K.TAGE_HINWEIS,
+                  konto_vorwahl=request.args.get('konto', type=int), Z=_Z()), status
+
+
+@admin_bp.route('/admin/buchhaltung/abgleich/<int:abgleich_id>')
+@role_required('superadmin')
+def buchhaltung_abgleich_detail(abgleich_id):
+    from omn import kontenabgleich as K
+    from omn.models import FinAbgleich
+    rt = _rt()
+    a = db.session.get(FinAbgleich, abgleich_id)
+    if a is None or a.rechtstraeger_id != rt.id:
+        abort(404)
+    vorher = K.vorheriger_abgestimmter(rt, a)
+    return _seite('buchhaltung_abgleich_detail.html', rt=rt, a=a, konto=db.session.get(FinKonto, a.konto_id),
+                  gilt=K.gueltig(a), grund=K.ungueltig_grund(a), vorher=vorher, belege=K.belege(a),
+                  widerruf=K.widerruf(a), jahr_zu=not B.jahr_offen(rt, a.stichtag.year),
+                  buchungen=K.buchungen_seit(rt, a.konto_id, vorher.stichtag if vorher else None, a.stichtag),
+                  entwuerfe=K.entwuerfe_bis(rt, a.konto_id, a.stichtag),
+                  stand_heute=B.kontostaende(rt, a.stichtag).get(a.konto_id, 0), Z=_Z())
+
+
+@admin_bp.route('/admin/buchhaltung/jahr')
+@admin_bp.route('/admin/buchhaltung/jahr/<int:jahr>')
+@role_required('superadmin')
+def buchhaltung_jahr(jahr=None):
+    from omn import jahresabschluss as J
+    from omn import zahlungseingang as Z
+    rt = _rt()
+    heute = B.heute()
+    start = J.erstes_jahr(rt) or heute.year
+    if jahr is None:
+        offen = J.offene_jahre(rt)
+        jahr = offen[0] if offen else heute.year
+    if jahr < min(start, heute.year) - 1 or jahr > heute.year:
+        abort(404)
+    ok, voraus, kenntnis = J.moeglich(rt, jahr) if jahr < heute.year else (False, [], False)
+    return _seite('buchhaltung_jahr.html', rt=rt, jahr=jahr, u=J.jahresuebersicht(rt, jahr),
+                  jahre=list(range(heute.year, min(start, heute.year) - 1, -1)), heute=heute,
+                  moeglich=ok, voraussetzungen=voraus, kenntnis=kenntnis,
+                  abgeschlossen={a.jahr for a in J.abschluesse(rt)}, Z=Z)
+
+
+@admin_bp.route('/admin/buchhaltung/jahr/<int:jahr>/abschliessen', methods=['POST'])
+@role_required('superadmin')
+def buchhaltung_jahr_abschliessen(jahr):
+    from omn import jahresabschluss as J
+    rt = _rt()
+    if request.form.get('bestaetigt') != str(jahr):
+        flash(f'Bitte zur Bestätigung die Jahreszahl {jahr} eintippen.', 'error')
+        return redirect(url_for('admin.buchhaltung_jahr', jahr=jahr))
+    try:
+        a = J.abschliessen(rt, jahr, _von(), kenntnis=bool(request.form.get('kenntnis')))
+        db.session.commit()
+    except B.BuchungsFehler as f:
+        db.session.rollback()
+        flash(str(f), 'error')
+        return redirect(url_for('admin.buchhaltung_jahr', jahr=jahr))
+    protokollieren('jahr_abgeschlossen', f'{jahr}: Geldbestand {B.euro(a.geldbestand_cent)}, frei {B.euro(a.frei_cent)}, '
+                   f'Prüfsumme {a.pruefsumme[:12]}…')
+    flash(f'🔒 {jahr} ist abgeschlossen. Übertrag nach {jahr + 1}: {B.euro(a.geldbestand_cent)}.', 'info')
+    return redirect(url_for('admin.buchhaltung_jahr', jahr=jahr))

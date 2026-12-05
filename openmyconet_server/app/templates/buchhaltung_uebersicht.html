@@ -14,6 +14,8 @@
     {%- elif ziel == 'erstattung' %}{% set url = url_for('admin.buchhaltung_neu', vorgang='erstattung') %}
     {%- elif ziel == 'belege' %}{% set url = url_for('admin.buchhaltung_belege') %}
     {%- elif ziel == 'eingaenge' %}{% set url = url_for('admin.buchhaltung_eingaenge') %}
+    {%- elif ziel == 'abgleich' %}{% set url = url_for('admin.buchhaltung_abgleich') %}
+    {%- elif ziel.startswith('jahr:') %}{% set url = url_for('admin.buchhaltung_jahr', jahr=ziel.split(':')[1]|int) %}
     {%- elif ziel.startswith('eingang:') %}{% set url = url_for('admin.buchhaltung_eingang', eingang_id=ziel.split(':')[1]|int) %}
     {%- else %}{% set url = url_for('admin.buchhaltung_detail', buchung_id=ziel.split(':')[1]|int) %}{% endif %}
     <li><a href="{{ url }}">{{ symbol }} <b>{{ titel }}</b></a>{% if zusatz %} <span class="e-leise">– {{ zusatz }}</span>{% endif %}</li>
@@ -38,7 +40,7 @@
   <div>
     <h3>Das Jahr {{ jahr }} auf einen Blick</h3>
     <table class="e-gegen">
-      <tr><td>Mittelübertrag aus {{ jahr - 1 }}</td><td class="e-betrag">{{ g.uebertrag|euro }}</td></tr>
+      <tr><td>Mittelübertrag aus {{ jahr - 1 }}{% if g.uebertrag_fest %} 🔒{% endif %}</td><td class="e-betrag">{{ g.uebertrag|euro }}</td></tr>
       <tr><td>Erhaltene Projektmittel</td><td class="e-betrag e-plus">{{ g.einnahmen|euro(true) }}</td></tr>
       <tr><td>Private Eigenfinanzierung</td><td class="e-betrag e-privat">{{ (g.einlagen + g.eigenleistung)|euro(true) }}</td></tr>
       <tr><td>Projektausgaben</td><td class="e-betrag">{{ (0 - g.ausgaben)|euro }}</td></tr>
@@ -53,7 +55,7 @@
       {% elif g.rechnerisch_gleich %}<b class="e-gelb">⚠ nicht belastbar – Kontostand unvollständig: {{ g.unbewertet|join(', ') }}.
         Bitte unter <a href="{{ url_for('admin.buchhaltung_eingaenge') }}">Zahlungseingänge</a> den gutgeschriebenen EUR-Betrag eintragen.</b>
       {% else %}<b class="e-rot">✗ stimmt nicht mit den Kontoständen überein – bitte <a href="{{ url_for('admin.buchhaltung_pruefung') }}">Prüfung</a> öffnen</b>{% endif %}
-      · Jahresübersicht mit Abschluss folgt in Stufe B3</p>
+      · <a href="{{ url_for('admin.buchhaltung_jahr', jahr=jahr) }}">Jahresübersicht {{ jahr }}</a></p>
   </div>
   <div>
     <h3>Sporists {{ jahr }}</h3>

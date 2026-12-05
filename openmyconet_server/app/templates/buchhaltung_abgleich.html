@@ -1,0 +1,69 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<h2>Kontenabgleich</h2>
+<p class="e-leise">Stimmt das Gebuchte mit dem Konto überein? Stand laut Auszug zu einem Stichtag eintragen – am besten einmal
+  im Monat, zum Monatsende. Bank und PayPal: Auszug als Beleg hochladen. Bargeld: Kasse zählen (ein Zählzettel ist
+  freiwillig). Gerechnet wird nur mit festgeschriebenen Buchungen. Für den Jahresabschluss muss jedes Konto zum 31.12.
+  abgestimmt sein.</p>
+
+<div class="e-raster">
+  {% for z in stand %}
+  {% set k = z.konto %}
+  <div class="e-kachel{{ ' warn' if z.faellig or z.passt_nicht_mehr or z.unbewertet }}{{ ' gut' if z.abgestimmt and not z.faellig and not z.passt_nicht_mehr }}">
+    <div class="e-was">{{ k.name }}{% if not k.aktiv %} (inaktiv){% endif %}</div>
+    <div class="e-zahl">{{ z.saldo|euro }}</div>
+    <div class="e-klein">
+      {% if z.passt_nicht_mehr %}<b class="e-gelb">⚠ Abgleich zum {{ z.passt_nicht_mehr.stichtag.strftime('%d.%m.%Y') }} {{ 'ist für ungültig erklärt' if z.passt_nicht_mehr.id in widerrufen else 'passt nicht mehr' }}</b> – {{ z.grund }}; bitte neu abgleichen
+      {% elif z.abgestimmt %}✓ abgestimmt bis {{ z.abgestimmt_bis.strftime('%d.%m.%Y') }}{% if z.faellig %} · <b class="e-gelb">fällig ({{ z.tage }} Tage)</b>{% endif %}
+      {% elif z.erste %}<b class="{{ 'e-gelb' if z.faellig }}">noch nie abgestimmt</b>
+      {% else %}keine Buchungen{% endif %}
+      {% if z.letzter and z.letzter.ergebnis == 'differenz' and (not z.abgestimmt or z.letzter.stichtag >= z.abgestimmt.stichtag) %}<br><b class="e-rot">letzter Abgleich zum {{ z.letzter.stichtag.strftime('%d.%m.%Y') }}: Differenz {{ (z.letzter.stand_auszug_cent - z.letzter.stand_gebucht_cent)|euro(true) }}</b>{% endif %}
+      {% if z.unbewertet %}<br><b>⚠ unvollständig:</b> {{ z.unbewertet|join(', ') }}{% endif %}
+    </div>
+    <div class="e-klein"><a href="{{ url_for('admin.buchhaltung_abgleich', konto=k.id) }}#neu">abgleichen →</a></div>
+  </div>
+  {% endfor %}
+</div>
+
+<h3 id="neu">Neuer Abgleich</h3>
+<form method="post" enctype="multipart/form-data" class="e-formular" action="{{ url_for('admin.buchhaltung_abgleich') }}">
+  {% set vorwahl = (form.get('konto_id') or konto_vorwahl or '')|string %}
+  <div class="e-reihe3">
+    <label><span>Konto</span>
+      <select name="konto_id" required id="abgleich-konto">
+        {% for z in stand %}<option value="{{ z.konto.id }}" data-art="{{ z.konto.art }}"{% if vorwahl == z.konto.id|string %} selected{% endif %}>{{ z.konto.name }}</option>{% endfor %}
+      </select></label>
+    <label><span>Stichtag (Datum des Auszugs)</span>
+      <input type="date" name="stichtag" value="{{ form.get('stichtag') or vorschlag }}" max="{{ heute_iso }}" required></label>
+    <label><span>Stand laut Auszug / gezählt (€)</span>
+      <input type="text" name="stand" inputmode="decimal" value="{{ form.get('stand', '') }}" placeholder="z. B. 1.234,56 oder -12,00" required></label>
+  </div>
+  <div class="e-beleg">
+    <b>Auszug als Beleg</b> – bei Bank und PayPal Pflicht (PDF oder Bild), bei Bargeld freiwillig (Zählzettel)
+    <input type="file" name="auszug" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic" aria-label="Auszug">
+  </div>
+  <label><span>Bemerkung (freiwillig)</span>
+    <input type="text" name="bemerkung" maxlength="300" value="{{ form.get('bemerkung', '') }}" placeholder="z. B. Auszug Nr. 12/2026"></label>
+  <div class="e-knopfzeile"><button type="submit">Abgleichen</button>
+    <span class="e-leise">Wird gespeichert, auch wenn es nicht stimmt – dann siehst du die Differenz und die Buchungen dazu.</span></div>
+</form>
+
+<h3>Bisherige Abgleiche</h3>
+{% if letzte %}
+<table>
+  <tr><th>Konto</th><th>Stichtag</th><th class="e-betrag">laut Auszug</th><th class="e-betrag">gebucht damals</th><th>Ergebnis</th><th>erfasst</th></tr>
+  {% for a in letzte %}
+  <tr><td>{{ konto_name.get(a.konto_id) }}</td>
+    <td class="e-mono"><a href="{{ url_for('admin.buchhaltung_abgleich_detail', abgleich_id=a.id) }}">{{ a.stichtag.strftime('%d.%m.%Y') }}</a></td>
+    <td class="e-betrag">{{ a.stand_auszug_cent|euro }}</td><td class="e-betrag">{{ a.stand_gebucht_cent|euro }}</td>
+    <td>{% if a.ergebnis == 'abgestimmt' and gilt[a.id] %}<span class="e-plus">✓ abgestimmt</span>
+      {% elif a.id in widerrufen %}<span class="e-rot">✗ für ungültig erklärt</span>
+      {% elif a.ergebnis == 'abgestimmt' %}<span class="e-gelb">⚠ passt nicht mehr</span>
+      {% else %}<span class="e-rot">Differenz {{ (a.stand_auszug_cent - a.stand_gebucht_cent)|euro(true) }}</span>{% endif %}
+      {% if a.art == 'zaehlung' %}<span class="e-leise">· gezählt</span>{% endif %}</td>
+    <td class="e-leise">{{ Z.berlin_zeit(a.erfasst_am)[:10] }} · {{ a.erfasst_von or '' }}</td></tr>
+  {% endfor %}
+</table>
+<p class="e-leise">Ein Abgleich wird nie geändert oder gelöscht – ein neuer ersetzt den alten.</p>
+{% else %}<p class="e-leise">Noch keine Abgleiche.</p>{% endif %}
+{% endblock %}

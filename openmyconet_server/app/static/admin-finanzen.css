@@ -56,6 +56,7 @@
 .e-kachel.privat .e-zahl { color: var(--special); }
 .e-zwei { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.4rem; align-items: start; }
 @media (max-width: 860px) { .e-zwei { grid-template-columns: 1fr; } }
+.e-zwei table + h3 { margin-top: 1.4rem; }
 .e-betrag { text-align: right; font-family: var(--mono); white-space: nowrap; }
 .e-plus { color: var(--good); }
 .e-privat { color: var(--special); }
@@ -134,3 +135,8 @@ tr.e-storniert td { opacity: .6; }
 details.e-inline { display: inline-block; }
 details.e-inline summary { cursor: pointer; color: var(--accent); font-size: .85rem; }
 .u-mt-24 { margin-top: 24px; }
+/* Stufe B3a: Monatsverlauf in der Jahresübersicht */
+.e-monat-balken { width: 40%; }
+.e-monat-balken span { display: block; height: 7px; border-radius: 4px; width: 0; margin: 2px 0; }
+.e-monat-balken .ein { background: var(--good); }
+.e-monat-balken .aus { background: var(--ink-soft); }

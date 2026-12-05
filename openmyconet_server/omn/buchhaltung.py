@@ -7,7 +7,8 @@ Spezifikation: Kontrollzentrum 03_Website_Backend/Buchhaltung/Spezifikation_Spor
   Pruefsumme) -> unveraenderbar (Trigger, omn/buchhaltung_schutz.py). Korrektur = Storno + berichtigte Buchung
   in EINER Transaktion (V2.15 Nr. 6).
 - Alle Auswertungen rechnen NUR festgeschriebene Buchungen (V2.2); Storno hebt die Wirkung der Ursprungsbuchung
-  auf und traegt deren Datum (B3: solange das Jahr nicht abgeschlossen ist -- Jahresabschluss kommt mit B3).
+  auf und traegt deren Datum -- ist das Jahr abgeschlossen (Stufe B3, omn/jahresabschluss.py), wird im laufenden
+  Jahr korrigiert (B7). Keine Buchung mit Zahlungsdatum in einem abgeschlossenen Jahr (pruefen, nach der Sperre).
 - Keine Steuerberatung: Begriffe sind Alltagssprache, Fristen/Grenzen sind Einstellungen.
 """
 import hashlib
@@ -362,8 +363,13 @@ def _cache(rt):
     return {b.id: b for b in Buchung.query.filter_by(rechtstraeger_id=rt.id).all()}
 
 
-def stornierte_ids(rt):
-    return {b.bezug_id for b in Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest', vorgang='storno')}
+def stornierte_ids(rt, bis=None):
+    """Ids der stornierten Buchungen; mit bis nur Stornos bis zum Stichtag (Stufe B3: ein Storno nach dem
+    Jahresabschluss liegt im laufenden Jahr und darf die Bestaende zum 31.12. des alten Jahres nicht aendern)."""
+    q = Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest', vorgang='storno')
+    if bis is not None:
+        q = q.filter(Buchung.zahlungsdatum <= bis)
+    return {b.bezug_id for b in q}
 
 
 def kontostaende(rt, bis=None):
@@ -413,7 +419,7 @@ def geldbestand(rt, bis=None):
 
 def erstattet_je_auslage(rt, bis=None):
     """{auslage_id: cent} aus festgeschriebenen, nicht stornierten Erstattungen (optional: gezahlt bis Stichtag)."""
-    storniert = stornierte_ids(rt)
+    storniert = stornierte_ids(rt, bis)
     erg = defaultdict(int)
     zeilen = (db.session.query(ErstattungZuordnung, Buchung)
               .join(Buchung, Buchung.id == ErstattungZuordnung.erstattung_id)
@@ -429,7 +435,7 @@ def erstattet_je_auslage(rt, bis=None):
 def offene_auslagen(rt, bis=None):
     """[(auslage, rest_cent)] aelteste zuerst -- privat bezahlt, Erstattung offen, festgeschrieben, nicht storniert.
     bis: Stand zum Stichtag (Auslagen und Erstattungen mit Zahlungsdatum <= bis), fuer abgeschlossene Jahre."""
-    storniert = stornierte_ids(rt)
+    storniert = stornierte_ids(rt, bis)
     erstattet = erstattet_je_auslage(rt, bis)
     erg = []
     q = Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest', vorgang='privat', erstattung='offen')
@@ -451,7 +457,7 @@ def offen_summe(rt, bis=None):
 def offene_ungeklaerte(rt, bis=None, ohne_id=None):
     """[(ungeklaerter_eingang, rest_cent)] -- festgeschrieben, nicht storniert, Rest nach Klaerungen und
     Rueckerstattungen (Stand bis Stichtag). ohne_id: diese Buchung nicht mitzaehlen (eigene Pruefung)."""
-    storniert = stornierte_ids(rt)
+    storniert = stornierte_ids(rt, bis)
     q = Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest', vorgang='ungeklaert')
     if bis is not None:
         q = q.filter(Buchung.zahlungsdatum <= bis)
@@ -516,6 +522,33 @@ def ungeklaert_im_jahr(jahr, rt=None):
     return sum(rest for u, rest in offene_ungeklaerte(rt) if u.zahlungsdatum.year == jahr)
 
 
+def abschluss_von(rt, jahr):
+    """Gespeicherter Jahresabschluss (Stufe B3) oder None."""
+    from omn.models import FinJahresabschluss
+    return FinJahresabschluss.query.filter_by(rechtstraeger_id=rt.id, jahr=jahr).first()
+
+
+def abgeschlossen_bis(rt):
+    """Letztes abgeschlossenes Jahr (oder None). Bis einschliesslich dieses Jahres wird nichts mehr gebucht."""
+    from omn.models import FinJahresabschluss
+    return (db.session.query(db.func.max(FinJahresabschluss.jahr))
+            .filter(FinJahresabschluss.rechtstraeger_id == rt.id).scalar())
+
+
+def jahr_offen(rt, jahr):
+    bis = abgeschlossen_bis(rt)
+    return bis is None or jahr > bis
+
+
+def folge_daten(rt, datum, tatsaechlich=None, betrifft=None):
+    """Datumsfelder einer Folgebuchung (Klaerung, verspaeteter Eingang) zu einem Vorgang vom `datum`: im offenen
+    Jahr unveraendert; in einem abgeschlossenen Jahr Buchungsdatum heute, tatsaechliches Zahlungsdatum und
+    Ursprungsjahr bleiben getrennt dokumentiert (Auflage 05.12.2026). tatsaechlich/betrifft: vom Ursprung geerbt."""
+    if datum is None or jahr_offen(rt, datum.year):
+        return {'zahlungsdatum': datum, 'tatsaechlich_am': tatsaechlich, 'betrifft_jahr': betrifft}
+    return {'zahlungsdatum': heute(), 'tatsaechlich_am': tatsaechlich or datum, 'betrifft_jahr': betrifft or datum.year}
+
+
 def gegenueberstellung(rt, jahr):
     """B9 + V2.1/V2.3 fuer ein Kalenderjahr (laufendes Jahr: Stand heute)."""
     cache = _cache(rt)
@@ -525,7 +558,9 @@ def gegenueberstellung(rt, jahr):
     for b in Buchung.query.filter(Buchung.rechtstraeger_id == rt.id, Buchung.status == 'fest',
                                   Buchung.zahlungsdatum >= date(jahr, 1, 1), Buchung.zahlungsdatum <= ende):
         summe.addieren(beitrag(b, cache))
-    uebertrag = geldbestand(rt, date(jahr - 1, 12, 31))
+    vorjahr = abschluss_von(rt, jahr - 1)
+    # Uebertrag = gespeicherter Abschlusswert des Vorjahres (B7), sonst vorlaeufig aus den Buchungen
+    uebertrag = vorjahr.geldbestand_cent if vorjahr else geldbestand(rt, date(jahr - 1, 12, 31))
     b_sum = sum(summe.einnahmen.values())
     d_sum = sum(summe.ausgaben.values())
     e_veraenderung = summe.auslagen_neu - summe.erstattet
@@ -536,7 +571,8 @@ def gegenueberstellung(rt, jahr):
     ungeklaert = ungeklaert_summe(rt, None if stichtag == heute() else stichtag)
     unbewertet = unbewertete_eingaenge(rt, stichtag)
     return {
-        'jahr': jahr, 'stichtag': stichtag, 'uebertrag': uebertrag, 'einnahmen': b_sum, 'einlagen': summe.einlagen,
+        'jahr': jahr, 'stichtag': stichtag, 'uebertrag': uebertrag, 'uebertrag_fest': vorjahr is not None,
+        'einnahmen': b_sum, 'einlagen': summe.einlagen,
         'eigenleistung': summe.eigenleistung, 'ausgaben': d_sum, 'e_veraenderung': e_veraenderung,
         'auslagen_neu': summe.auslagen_neu, 'erstattet': summe.erstattet, 'geldbestand': bestand,
         # stimmt = rechnerisch gleich UND vollstaendig bewertet; sonst keine (scheinbare) Uebereinstimmung
@@ -577,9 +613,12 @@ def pruefsumme_berechnen(b, vorige):
         'quelle_ref': b.quelle_ref, 'festgeschrieben_am': _utc_text(b.festgeschrieben_am),
         'festgeschrieben_von': b.festgeschrieben_von, 'zuordnung': _zuordnung_text(b), 'vorige': vorige or '',
     }
-    for feld in ('zahlungseingang_id', 'betrag_original_cent', 'waehrung', 'kurs', 'kurs_quelle'):   # Stufe B2
+    for feld in ('zahlungseingang_id', 'betrag_original_cent', 'waehrung', 'kurs', 'kurs_quelle',   # Stufe B2
+                 'betrifft_jahr'):                                                                      # Stufe B3a
         if getattr(b, feld) is not None:
             inhalt[feld] = getattr(b, feld)
+    if b.tatsaechlich_am is not None:
+        inhalt['tatsaechlich_am'] = b.tatsaechlich_am.isoformat()
     roh = json.dumps(inhalt, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     return hashlib.sha256(roh.encode('utf-8')).hexdigest()
 
@@ -632,6 +671,10 @@ def pruefen(b, zum_festschreiben):
         raise BuchungsFehler('Bitte das Datum laut Beleg angeben.')
     if b.belegdatum > heute() or (b.zahlungsdatum and b.zahlungsdatum > heute()):
         raise BuchungsFehler('Ein Datum liegt in der Zukunft.')
+    if b.zahlungsdatum and not jahr_offen(rt, b.zahlungsdatum.year):
+        raise BuchungsFehler(f'Das Jahr {abgeschlossen_bis(rt)} ist abgeschlossen – mit Zahlungsdatum bis zum '
+                             f'31.12.{abgeschlossen_bis(rt)} kann nicht mehr gebucht werden. Korrekturen gehören ins '
+                             'laufende Jahr.')
     v = b.vorgang
     if v in ('einnahme', 'ausgabe', 'ungeklaert'):
         _konto(b.konto_id, rt)
@@ -795,9 +838,56 @@ def korrigierbar(b, klaerung_erlaubt=False):
     return True, ''
 
 
+def projekt_wirkung(b, cache=None):
+    """{konto_id: delta} nur fuer Projektkonten (Bank/PayPal/Bargeld) -- was ein Kontoauszug zeigen wuerde."""
+    projekt = {k.id for k in FinKonto.query.filter(FinKonto.art != 'privat')}
+    erg = defaultdict(int)
+    for k, d in wirkung(b, cache):
+        if k in projekt and d:
+            erg[k] += d
+    return {k: d for k, d in erg.items() if d}
+
+
+def saldoneutral(original, berichtigung):
+    """Die berichtigte Buchung bewegt die Projektkonten genau wie das Original (gleiche Betraege, gleiche Konten,
+    gleiches Zahlungsdatum) -- nur Kategorie, Bereich, Text, Gegenpartei, Belegdatum duerfen sich aendern."""
+    return (berichtigung.vorgang == original.vorgang and berichtigung.betrag_cent == original.betrag_cent
+            and berichtigung.konto_id == original.konto_id and berichtigung.gegenkonto_id == original.gegenkonto_id
+            and berichtigung.zahlungsdatum == original.zahlungsdatum)
+
+
+KORREKTUR_HILFE = ('Möglich sind: „Berichtigen“ mit gleichem Betrag, Konto und Zahlungsdatum (Kategorie, Bereich, Text '
+                   'ändern sich) oder – wenn tatsächlich Geld zurückkam – eine Rückerstattung mit ihrem echten Datum.')
+
+
+def _bestaetigung_pruefen(original, berichtigung):
+    """Auflage 05.12.2026: Ist die Kontobewegung des Originals durch einen gueltigen Kontenabgleich bestaetigt (der
+    Auszug zeigt sie), darf eine Korrektur keinen Geldfluss vortaeuschen: kein „nur stornieren“, keine Berichtigung
+    mit anderem Betrag/Konto/Datum. Rein private Vorgaenge und Klaerungen bewegen kein Projektkonto -> frei."""
+    from omn import kontenabgleich as K
+    if not projekt_wirkung(original):
+        return
+    belege = K.bestaetigt_durch(original)
+    if not belege:
+        return
+    a = belege[0]
+    konto = db.session.get(FinKonto, a.konto_id)
+    zum = f'{konto.name} zum {a.stichtag.strftime("%d.%m.%Y")}'
+    if berichtigung is None:
+        raise BuchungsFehler(f'{nummer(original)} ist durch den Kontenabgleich {zum} bestätigt – die Zahlung hat '
+                             'stattgefunden. „Nur stornieren“ würde einen Geldfluss vortäuschen, den es nicht gab. '
+                             + KORREKTUR_HILFE)
+    if not saldoneutral(original, berichtigung):
+        raise BuchungsFehler(f'{nummer(original)} ist durch den Kontenabgleich {zum} bestätigt: Betrag, Konto und '
+                             'Zahlungsdatum müssen gleich bleiben. ' + KORREKTUR_HILFE)
+
+
 def stornieren(original, grund, von, berichtigung=None, berichtigung_folgt=False, klaerung_erlaubt=False):
     """Storno (+ optional berichtigte Buchung) in EINER Transaktion festschreiben (V2.15 Nr. 6). berichtigung:
-    ein ungespeicherter Entwurf (Buchung), der ersetzt_id = original.id bekommt. Aufrufer committet."""
+    ein ungespeicherter Entwurf (Buchung), der ersetzt_id = original.id bekommt. Aufrufer committet.
+    Auflage 05.12.2026: bestaetigte Zahlungen nur saldoneutral berichtigen (_bestaetigung_pruefen). Liegt das
+    Original in einem abgeschlossenen Jahr, buchen Storno + Berichtigung zum heutigen Datum (laufendes Jahr), das
+    tatsaechliche Zahlungsdatum bleibt in tatsaechlich_am, das Ursprungsjahr in betrifft_jahr."""
     ok, warum = korrigierbar(original, klaerung_erlaubt)
     if not ok:
         raise BuchungsFehler(warum)
@@ -821,13 +911,31 @@ def stornieren(original, grund, von, berichtigung=None, berichtigung_folgt=False
         neu.append(berichtigung)
     db.session.flush()
     rt = _sperren(db.session.get(Rechtstraeger, original.rechtstraeger_id))
-    # nach der Sperre erneut: eine parallele Korrektur derselben Buchung darf nicht ein zweites Storno erzeugen
+    # nach der Sperre (erneut) entscheiden: parallele Korrektur, paralleler Abgleich, paralleler Jahresabschluss
     if ist_storniert(original):
         raise BuchungsFehler('Bereits storniert – die Buchung wurde gerade an anderer Stelle korrigiert.')
+    _bestaetigung_pruefen(original, berichtigung)
+    if not jahr_offen(rt, original.zahlungsdatum.year):
+        nach_abschluss_buchen(rt, neu, original)
     zeitpunkt = jetzt()
     for b in neu:
         _festschreiben_eine(b, rt, von, zeitpunkt)
     return neu
+
+
+def nach_abschluss_buchen(rt, buchungen, original):
+    """Korrektur zu einem abgeschlossenen Jahr (B7 + Auflage 05.12.2026): Buchungsdatum = heute (laufendes Jahr),
+    tatsaechliches Zahlungsdatum + Ursprungsjahr bleiben dokumentiert; steuerliche Jahreszuordnung offen."""
+    tag = heute()
+    tatsaechlich = original.tatsaechlich_am or original.zahlungsdatum
+    jahr = original.betrifft_jahr or original.zahlungsdatum.year
+    for b in buchungen:
+        b.tatsaechlich_am = tatsaechlich
+        b.betrifft_jahr = jahr
+        b.zahlungsdatum = tag
+        if b.vorgang == 'storno':
+            b.belegdatum = tag
+            b.beschreibung = f'hebt {nummer(original)} auf (Korrektur nach Jahresabschluss {jahr})'
 
 
 def berichtigung_offen(rt):
@@ -922,8 +1030,9 @@ def _art_erkennen(kopf, endung):
     return None
 
 
-def beleg_speichern(buchung, datei, belegart, von, nachgereicht=False):
-    """Speichert eine hochgeladene Datei unveraendert (Name = SHA-256), legt die Beleg-Zeile an (ohne Commit)."""
+def beleg_speichern(buchung, datei, belegart, von, nachgereicht=False, abgleich=None):
+    """Speichert eine hochgeladene Datei unveraendert (Name = SHA-256), legt die Beleg-Zeile an (ohne Commit).
+    Stufe B3: statt einer Buchung kann der Beleg zu einem Kontenabgleich gehoeren (buchung=None, abgleich=...)."""
     if belegart not in dict(BELEGARTEN):
         raise BuchungsFehler('Bitte die Belegart wählen.')
     name = os.path.basename((datei.filename or '').replace('\\', '/'))[:255] or 'beleg'
@@ -937,8 +1046,9 @@ def beleg_speichern(buchung, datei, belegart, von, nachgereicht=False):
     if art is None or endung not in BELEG_ENDUNGEN or BELEG_ENDUNGEN[endung] != BELEG_ENDUNGEN[art]:
         raise BuchungsFehler(f'„{name}“: erlaubt sind PDF, JPG, PNG, WebP und HEIC.')
     sha = hashlib.sha256(inhalt).hexdigest()
-    rt = db.session.get(Rechtstraeger, buchung.rechtstraeger_id)
-    jahr = buchung.belegdatum.year
+    traeger = buchung if buchung is not None else abgleich
+    rt = db.session.get(Rechtstraeger, traeger.rechtstraeger_id)
+    jahr = buchung.belegdatum.year if buchung is not None else abgleich.stichtag.year
     relativ = f'{rt.kurz}/{jahr}/{sha}.{art}'
     ziel = os.path.join(_beleg_wurzel(), relativ)
     if not os.path.exists(ziel):
@@ -949,7 +1059,8 @@ def beleg_speichern(buchung, datei, belegart, von, nachgereicht=False):
         os.replace(tmp, ziel)
         os.chmod(ziel, 0o444)
     _vorschau_erzeugen(ziel, art)
-    beleg = Beleg(buchung_id=buchung.id, original_name=name, mime=BELEG_ENDUNGEN[art], groesse=len(inhalt), sha256=sha,
+    beleg = Beleg(buchung_id=buchung.id if buchung is not None else None,
+                  abgleich_id=abgleich.id if abgleich is not None else None, original_name=name, mime=BELEG_ENDUNGEN[art], groesse=len(inhalt), sha256=sha,
                   pfad=relativ, belegart=belegart,
                   aufbewahren_bis=date(jahr + beleg_frist_jahre(belegart), 12, 31),
                   nachgereicht=nachgereicht, hochgeladen_am=jetzt(), hochgeladen_von=von)
@@ -1134,6 +1245,8 @@ def steht_an(rt):
     abgelaufen = belege_abgelaufen()
     if abgelaufen:
         erg.append(('🗄', f'{len(abgelaufen)} Beleg(e): Aufbewahrung abgelaufen', 'Löschen nur per Knopf', 'belege'))
+    from omn import jahresabschluss, kontenabgleich      # Stufe B3: Abgleich faellig, Jahr abschliessen
+    erg += jahresabschluss.steht_an(rt) + kontenabgleich.steht_an(rt)
     return erg
 
 
@@ -1163,6 +1276,9 @@ def pruefung(rt):
         integritaet.append(('Gegenüberstellung stimmt mit den Kontoständen überein', 'hinweis', [
             f'Nicht belastbar: Kontostand {namen[k]} unvollständig – {unbewertet_text(e)}. '
             'Bitte den gutgeschriebenen EUR-Betrag eintragen.' for k, liste in unbewertet.items() for e in liste]))
+    from omn import jahresabschluss                  # Stufe B3: eingefrorene Abschlusswerte == Buchungen
+    integritaet.append(('Jahresabschlüsse unverändert (gespeicherte Werte = Buchungen)',
+                        *_ergebnis(jahresabschluss.pruefen(rt))))
     staende = kontostaende(rt)
     minus = [f'{k.name}: {euro(staende.get(k.id, 0))}' for k in konten(rt, nur_aktiv=False, projekt=True)
              if k.art == 'bar' and staende.get(k.id, 0) < 0]

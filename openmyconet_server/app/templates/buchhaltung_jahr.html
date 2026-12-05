@@ -1,0 +1,169 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+{% set g = u.g %}{% set ab = u.abschluss %}{% set finarten = dict(B.FINANZIERUNGSARTEN) %}
+<div class="e-kopfzeile">
+  <h2>Jahresübersicht {{ jahr }}
+    {% if ab %}<span class="e-schloss">🔒 abgeschlossen</span>{% elif jahr == heute.year %}<span class="e-leise">· Stand heute, {{ heute.strftime('%d.%m.%Y') }}</span>
+    {% else %}<span class="e-leise">· noch nicht abgeschlossen</span>{% endif %}</h2>
+  <nav class="e-filter" aria-label="Jahr">{% for j in jahre %}<a href="{{ url_for('admin.buchhaltung_jahr', jahr=j) }}" class="btn{{ '' if j == jahr else ' sekundaer' }}">{{ j }}{% if j in abgeschlossen %} 🔒{% endif %}</a>{% endfor %}</nav>
+</div>
+
+{% if ab %}
+<div class="e-kasten">🔒 <b>{{ jahr }} abgeschlossen</b> am {{ Z.berlin_zeit(ab.abgeschlossen_am) }} von {{ ab.abgeschlossen_von or '?' }}.
+  Gespeichert: Geldbestand {{ ab.geldbestand_cent|euro }} (= Übertrag nach {{ jahr + 1 }}), frei verfügbar {{ ab.frei_cent|euro }},
+  offene Erstattungen {{ ab.offen_cent|euro }}. Buchungen mit Zahlungsdatum bis 31.12.{{ jahr }} sind gesperrt; Korrekturen
+  gehören ins laufende Jahr. <span class="e-leise">Prüfsumme {{ ab.pruefsumme[:16] }}…</span><br>
+  Die Übersicht zeigt die <b>eingefrorenen Werte</b> des Abschlusses (auch Kategorien, Bereiche, Monate und Namen).
+  {% if u.reproduziert %}✓ Die Buchungen ergeben heute exakt dieselben Zahlen.
+  {% else %}<b class="e-rot">✗ Die Buchungen ergeben heute andere Zahlen – bitte <a href="{{ url_for('admin.buchhaltung_pruefung') }}">Prüfung</a> öffnen.</b>{% endif %}</div>
+{% for x in u.widerrufen %}
+<div class="e-kasten rot"><b>✗ Abgleich {{ x.konto }} zum {{ x.abgleich.stichtag.strftime('%d.%m.%Y') }} wurde nach dem Abschluss für ungültig erklärt</b>
+  ({{ Z.berlin_zeit(x.widerruf.erfasst_am) }}, {{ x.widerruf.erfasst_von or '?' }}): „{{ x.widerruf.grund }}“.
+  Der Abschluss {{ jahr }} bleibt unverändert eingefroren; der Kontostand {{ x.konto }} zum 31.12.{{ jahr }} ist damit nicht mehr durch einen
+  Auszug bestätigt. Bitte <a href="{{ url_for('admin.buchhaltung_abgleich', konto=x.abgleich.konto_id) }}#neu">neu abgleichen</a> und Abweichungen im laufenden Jahr korrigieren.</div>
+{% endfor %}
+{% endif %}
+
+<div class="e-zwei">
+  <div>
+    <h3>Gegenüberstellung</h3>
+    <table class="e-gegen">
+      <tr><td>A · Mittelübertrag aus {{ jahr - 1 }}{% if g.uebertrag_fest %} 🔒{% else %} <span class="e-leise">(vorläufig)</span>{% endif %}</td><td class="e-betrag">{{ g.uebertrag|euro }}</td></tr>
+      <tr><td>B · Erhaltene Projektmittel</td><td class="e-betrag e-plus">{{ g.einnahmen|euro(true) }}</td></tr>
+      {% for art, cent in u.verteilung.finanzierungsart|dictsort %}
+      <tr class="unter"><td>davon {{ finarten.get(art, art) }}</td><td class="e-betrag">{{ cent|euro }}</td></tr>
+      {% endfor %}
+      <tr><td>C1 · Private Einlagen</td><td class="e-betrag e-privat">{{ g.einlagen|euro(true) }}</td></tr>
+      <tr><td>C2 · Privat bezahlt ohne Erstattung (Eigenleistung)</td><td class="e-betrag e-privat">{{ g.eigenleistung|euro(true) }}</td></tr>
+      <tr><td>D · Projektausgaben (alle, egal von welchem Konto)</td><td class="e-betrag">{{ (0 - g.ausgaben)|euro }}</td></tr>
+      <tr><td>E · Veränderung offener Erstattungen</td><td class="e-betrag e-privat">{{ g.e_veraenderung|euro(true) }}</td></tr>
+      {% if g.u_veraenderung %}<tr><td>Veränderung ungeklärter Eingänge</td><td class="e-betrag">{{ g.u_veraenderung|euro(true) }}</td></tr>{% endif %}
+      <tr class="summe"><td>Geldbestand {{ '31.12.' ~ jahr if g.stichtag.year == jahr and g.stichtag.month == 12 and g.stichtag.day == 31 else g.stichtag.strftime('%d.%m.%Y') }}</td><td class="e-betrag">{{ g.geldbestand|euro }}</td></tr>
+      <tr class="unter"><td>− offene Erstattungen an dich</td><td class="e-betrag">{{ g.offen|euro }}</td></tr>
+      <tr class="unter"><td>− ungeklärte Eingänge</td><td class="e-betrag">{{ g.ungeklaert|euro }}</td></tr>
+      <tr class="summe"><td>Frei verfügbare Projektmittel</td><td class="e-betrag">{{ g.frei|euro }}</td></tr>
+    </table>
+    <p class="e-leise">Nur festgeschriebene Buchungen ·
+      {% if g.stimmt %}✓ A + B + C1 + C2 − D + E ergibt genau den Geldbestand der Konten
+      {% elif g.rechnerisch_gleich %}<b class="e-gelb">⚠ nicht belastbar – Kontostand unvollständig: {{ g.unbewertet|join(', ') }}</b>
+      {% else %}<b class="e-rot">✗ rechnerisch {{ g.rechnerisch|euro }}, Kontostände {{ g.geldbestand|euro }} – bitte <a href="{{ url_for('admin.buchhaltung_pruefung') }}">Prüfung</a> öffnen</b>{% endif %}</p>
+  </div>
+  <div>
+    <h3>Kontostände {{ g.stichtag.strftime('%d.%m.%Y') }}</h3>
+    <table>
+      {% for z in u.konten %}
+      <tr><td>{{ z.konto.name }}</td><td class="e-betrag">{{ z.cent|euro }}</td>
+        <td class="e-leise">{% if z.unbewertet %}<b class="e-gelb">⚠ unvollständig</b>
+          {% elif z.widerruf %}<a class="e-rot" href="{{ url_for('admin.buchhaltung_abgleich_detail', abgleich_id=z.abgleich.id) }}">✗ Abgleich nachträglich für ungültig erklärt</a>
+          {% elif z.abgleich %}✓ abgestimmt
+          {% elif g.stichtag.month == 12 and g.stichtag.day == 31 %}<a href="{{ url_for('admin.buchhaltung_abgleich', konto=z.konto.id) }}#neu">zum 31.12. abgleichen</a>{% endif %}</td></tr>
+      {% endfor %}
+      <tr class="summe"><td>Geldbestand</td><td class="e-betrag">{{ g.geldbestand|euro }}</td><td></td></tr>
+    </table>
+    {% set ausl = u.bestaende.auslagen %}{% set ung = u.bestaende.ungeklaert %}
+    <h3>Offene Erstattungen an dich</h3>
+    <table class="e-gegen">
+      <tr><td>Anfangsbestand 01.01.</td><td class="e-betrag">{{ ausl.anfang|euro }}</td></tr>
+      <tr><td>+ neu vorgestreckt (Erstattung offen)</td><td class="e-betrag">{{ ausl.neu|euro }}</td></tr>
+      <tr><td>− erstattet</td><td class="e-betrag">{{ ausl.erstattet|euro }}</td></tr>
+      <tr class="summe"><td>Endbestand{% if not ausl.stimmt %} <b class="e-rot">✗</b>{% endif %}</td><td class="e-betrag">{{ ausl.ende|euro }}</td></tr>
+    </table>
+    {% if ung.anfang or ung.veraenderung or ung.ende %}
+    <h3>Ungeklärte Zahlungseingänge</h3>
+    <table class="e-gegen">
+      <tr><td>Anfangsbestand 01.01.</td><td class="e-betrag">{{ ung.anfang|euro }}</td></tr>
+      <tr><td>Veränderung (neu − geklärt − zurückgezahlt)</td><td class="e-betrag">{{ ung.veraenderung|euro(true) }}</td></tr>
+      <tr class="summe"><td>Endbestand{% if not ung.stimmt %} <b class="e-rot">✗</b>{% endif %}</td><td class="e-betrag">{{ ung.ende|euro }}</td></tr>
+    </table>
+    {% endif %}
+  </div>
+</div>
+
+<div class="e-zwei">
+  <div>
+    <h3>Ausgaben nach Kategorie</h3>
+    {% if g.ausgaben_je_kategorie %}
+    <table>
+      {% for k, cent in g.ausgaben_je_kategorie|dictsort(by='value', reverse=true) if cent %}
+      <tr><td>{{ u.kategorie_name.get(k, '?') }}</td><td class="e-betrag">{{ cent|euro }}</td></tr>
+      {% endfor %}
+      <tr class="summe"><td>Summe (D)</td><td class="e-betrag">{{ g.ausgaben|euro }}</td></tr>
+    </table>
+    {% else %}<p class="e-leise">Keine Ausgaben.</p>{% endif %}
+    <h3>Ausgaben nach Bereich</h3>
+    {% if u.verteilung.bereich %}
+    <table>
+      {% for bid, cent in u.verteilung.bereich|dictsort(by='value', reverse=true) if cent %}
+      <tr><td>{{ u.bereich_name.get(bid, 'ohne Bereich') if bid else 'ohne Bereich' }}</td><td class="e-betrag">{{ cent|euro }}</td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="e-leise">Keine Ausgaben.</p>{% endif %}
+  </div>
+  <div>
+    <h3>Einnahmen nach Kategorie</h3>
+    {% if g.einnahmen_je_kategorie %}
+    <table>
+      {% for k, cent in g.einnahmen_je_kategorie|dictsort(by='value', reverse=true) if cent %}
+      <tr><td>{{ u.kategorie_name.get(k, '?') }}</td><td class="e-betrag">{{ cent|euro }}</td></tr>
+      {% endfor %}
+      <tr class="summe"><td>Summe (B)</td><td class="e-betrag">{{ g.einnahmen|euro }}</td></tr>
+    </table>
+    {% else %}<p class="e-leise">Keine Einnahmen.</p>{% endif %}
+    <h3>Monatsverlauf</h3>
+    <table class="e-monate">
+      <tr><th>Monat</th><th class="e-betrag">Einnahmen</th><th class="e-betrag">Ausgaben</th><th></th></tr>
+      {% for m in u.verteilung.monate %}
+      <tr><td class="e-mono">{{ u.monate_namen[loop.index0] }}</td><td class="e-betrag">{{ m.einnahmen|euro if m.einnahmen else '–' }}</td>
+        <td class="e-betrag">{{ m.ausgaben|euro if m.ausgaben else '–' }}</td>
+        <td class="e-monat-balken"><span class="ein" data-breite="{{ (100 * [m.einnahmen, 0]|max / u.monat_max)|round(1) }}"></span><span class="aus" data-breite="{{ (100 * [m.ausgaben, 0]|max / u.monat_max)|round(1) }}"></span></td></tr>
+      {% endfor %}
+    </table>
+    <p class="e-leise">Grün = Einnahmen, grau = Ausgaben (nach Zahlungs- bzw. Korrekturdatum).</p>
+  </div>
+</div>
+
+{% if u.korrekturen %}
+<h3>Korrekturen und verspätete Eingänge zu abgeschlossenen Jahren</h3>
+<p class="e-leise">Gebucht in {{ jahr }}, weil das Ursprungsjahr abgeschlossen ist. Das tatsächliche Zahlungsdatum bleibt
+  unverändert dokumentiert. <b>Die steuerliche Jahreszuordnung ist offen</b> (Frage für die steuerliche Beratung).</p>
+<table>
+  <tr><th>Buchung</th><th>Gebucht am</th><th>Betrifft</th><th>Tatsächlich bezahlt</th><th>Was</th><th class="e-betrag">Betrag</th></tr>
+  {% for b in u.korrekturen %}
+  <tr><td><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) }}</a></td>
+    <td>{{ b.zahlungsdatum.strftime('%d.%m.%Y') }}</td><td>{{ b.betrifft_jahr }} 🔒</td>
+    <td>{{ b.tatsaechlich_am.strftime('%d.%m.%Y') if b.tatsaechlich_am else '–' }}</td>
+    <td>{{ B.VORGANG_KURZ.get(b.vorgang, b.vorgang) }}: {{ b.beschreibung }}</td>
+    <td class="e-betrag">{{ b.betrag_cent|euro }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if not ab %}
+<h3 id="abschluss">Jahr {{ jahr }} abschließen</h3>
+{% if jahr >= heute.year %}
+<p class="e-leise">Abschließen geht ab dem 01.01.{{ jahr + 1 }}. Dann: Konten zum 31.12. abgleichen, Entwürfe erledigen, abschließen.
+  Danach sind die Zahlen des Jahres eingefroren und werden zum Übertrag ins Folgejahr.</p>
+{% else %}
+<div class="e-abschnitt">
+  <p class="e-leise">Der Abschluss friert die Zahlen ein (Gegenüberstellung, Kontostände, Bestände) und sperrt Buchungen mit
+    Zahlungsdatum bis 31.12.{{ jahr }}. Der Geldbestand wird zum Übertrag nach {{ jahr + 1 }}. Er lässt sich nicht
+    zurücknehmen – Fehler danach werden im laufenden Jahr korrigiert.</p>
+  <ul class="e-pruef">
+    {% for titel, zustand, meldungen in voraussetzungen %}
+    <li><span class="{{ {'ok': 'ok', 'fehler': 'nein', 'hinweis': 'hinweis'}[zustand] }}">{{ {'ok': '✓', 'fehler': '✗', 'hinweis': '⚠'}[zustand] }}</span> {{ titel }}
+      {% if meldungen %}<ul>{% for m in meldungen %}<li class="{{ 'nein' if zustand == 'fehler' else 'hinweis' }}">{{ m }}</li>{% endfor %}</ul>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% if moeglich %}
+  <form method="post" action="{{ url_for('admin.buchhaltung_jahr_abschliessen', jahr=jahr) }}" class="e-knopfzeile">
+    {% if kenntnis %}<label class="u-inline-check"><input type="checkbox" name="kenntnis" value="1" required> Ich habe die offenen Hinweise (⚠) gesehen</label>{% endif %}
+    <label>Zur Bestätigung die Jahreszahl eintippen: <input type="text" name="bestaetigt" inputmode="numeric" size="6" required pattern="{{ jahr }}" aria-label="Jahreszahl zur Bestätigung"></label>
+    <button type="submit">🔒 Jahr {{ jahr }} abschließen</button>
+  </form>
+  {% else %}
+  <p class="e-leise">Der Knopf erscheint, sobald alle Punkte mit ✗ erledigt sind.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -25,9 +25,10 @@
 <h3>Alle Belege</h3>
 {% if belege %}
 <table>
-  <tr><th>Buchung</th><th>Datei</th><th>Art</th><th>Größe</th><th>Prüfsumme</th><th>aufbewahren bis</th></tr>
-  {% for x, b in belege %}
-  <tr><td class="e-mono"><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) if b.status == 'fest' else 'Entwurf' }}</a></td>
+  <tr><th>Buchung / Abgleich</th><th>Datei</th><th>Art</th><th>Größe</th><th>Prüfsumme</th><th>aufbewahren bis</th></tr>
+  {% for x, b, abgl in belege %}
+  <tr><td class="e-mono">{% if b %}<a href="{{ url_for('admin.buchhaltung_detail', buchung_id=b.id) }}">{{ B.nummer(b) if b.status == 'fest' else 'Entwurf' }}</a>
+    {%- elif abgl %}<a href="{{ url_for('admin.buchhaltung_abgleich_detail', abgleich_id=abgl.id) }}">Abgleich {{ konto_name.get(abgl.konto_id, '') }} {{ abgl.stichtag.strftime('%d.%m.%Y') }}</a>{% endif %}</td>
     <td>{% if x.geloescht_am %}<span class="e-leise">{{ x.original_name }} (gelöscht)</span>{% else %}<a href="{{ url_for('admin.buchhaltung_beleg', beleg_id=x.id) }}">📎 {{ x.original_name }}</a>{% endif %}
       {% if x.nachgereicht %}<span class="e-leise">· nachgereicht</span>{% endif %}</td>
     <td>{{ dict(B.BELEGARTEN)[x.belegart] }}</td><td class="e-mono">{{ x.groesse|dateigroesse }}</td>

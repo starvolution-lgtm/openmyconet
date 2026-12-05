@@ -186,8 +186,70 @@ Kern: `omn/zahlungseingang.py` (Kopf-Docstring = Kurzfassung). Migration `c4d2e8
 - Fallen: Felder wie `beschreibung` vor dem Festschreiben setzen (Trigger + Prüfsumme); Zeiten in der Oberfläche
   immer über `Z.berlin_zeit`.
 
+## Stufe B3a (05.12.2026, Auflagen + Nachtrag 2 eingearbeitet, wartet auf Endfreigabe; Bericht `Buchhaltung/Stufe_B3a_Pruefung/`)
+B3 ist zweigeteilt (Robby 05.12.): **B3a** = Kontenabgleich (V2.8), Jahresübersicht (B9), Jahresabschluss +
+Übertrag (B7); **B3b** = Exporte (CSV/ZIP/internes PDF), Verfahrensdoku (B11), Wiederherstellungstest.
+- **Kontenabgleich** `omn/kontenabgleich.py`, Tabelle `fin_abgleich` (nie UPDATE/DELETE, Trigger
+  `abgleich_schutz`). Bank/PayPal: Auszug Pflicht (Beleg `kontoauszug`, `beleg.abgleich_id`, `buchung_id` NULL);
+  Bargeld: Zählung, Zettel freiwillig. Differenz wird gespeichert, nicht abgewiesen. `gueltig(a)` rechnet neu:
+  später erfasste Buchung vor dem Stichtag → „passt nicht mehr“. Konto mit Fremdwährung ohne EUR-Betrag → kein
+  Abgleich. Fällig nach 45 Tagen (`TAGE_HINWEIS`); ein Konto mit Bestand, aber ohne Buchungen, ab Jahresbeginn.
+  **Ein Abgleich bestätigt genau die Buchungen, die beim Speichern festgeschrieben waren** (`kette_bis` = höchste
+  `kette_nr`, Speichern unter `B._sperren`): kommt danach eine Bewegung bis zum Stichtag dazu, ist er ungültig,
+  auch wenn der Endbetrag gleich bleibt (`nachtraegliche`, Grund in `ungueltig_grund`). Ausnahme: reine
+  Berichtigung (Storno + berichtigte Buchung desselben Originals, Summe 0, gleiches Datum, gemeinsam festgeschrieben).
+- **Jahresabschluss** `omn/jahresabschluss.py`, Tabelle `fin_jahresabschluss` (UNIQUE rt+jahr, Trigger
+  `jahresabschluss_schutz`, Prüfsumme + JSON-Kennzahlen). Voraussetzungen: Jahr vorbei, Vorjahre zu, kein Entwurf
+  mit Zahlungsdatum ≤ 31.12., Prüfung ohne Fehler, jedes Projektkonto (aktiv **oder** mit Bestand **oder** mit
+  Buchungen, `abzugleichende_konten`) zum 31.12. abgestimmt, `zahlungen_erledigt` (sperrt: ungeklärte Eingänge bis
+  31.12., Fremdwährung ohne EUR, unverarbeitete/fehlerhafte Zahlungseingänge, offene/gescheiterte Rechnungs-
+  Nacharbeit, offene Berichtigung; nur Hinweis: PayPal „wartet“); fehlende Belege = Hinweis per Häkchen `kenntnis`, Bestätigung = Jahreszahl tippen. `abschliessen` nimmt **zuerst**
+  `B._sperren(rt)` (dieselbe Sperre wie Festschreiben/Storno), prüft dann neu. Kein Zurücknehmen.
+- **Nach dem Abschluss:** `B.pruefen` lehnt Zahlungsdatum in abgeschlossenen Jahren ab. Korrekturen + verspätete
+  Eingänge: `zahlungsdatum` = Buchungs-/Korrekturdatum heute (bestimmt das Jahr), **`tatsaechlich_am`** = echtes
+  Zahlungsdatum, **`betrifft_jahr`** = Ursprungsjahr (beide in der Prüfsumme, nur wenn gesetzt → alte Prüfsummen
+  bleiben gültig). `nach_abschluss_buchen` (Storno + Berichtigung, nach der Sperre), `folge_daten` (Klärungen,
+  Gebühr, ungeklärt; Klärung erbt vom Eingang). Automatische Eingänge mit altem Datum → **ungeklärt**, nie
+  automatisch Umsatz; „Überweisung eingegangen“ mit altem Datum → `EingangFehler`. Jahresübersicht 2027 zeigt sie
+  in „Korrekturen und verspätete Eingänge“. Steuerliche Jahreszuordnung offen (Steuerberater, kein Rat).
+  `stornierte_ids(rt, bis)` ist stichtagsgebunden. Übertrag A aus dem gespeicherten Abschluss (`uebertrag_fest`).
+- **Bestätigte Zahlung** (`K.bestaetigt_durch`: gültiger Abgleich mit Stichtag ≥ Zahlungsdatum und `kette_bis` ≥
+  `kette_nr`): „Nur stornieren“ abgelehnt (würde Geldfluss vortäuschen); Berichtigung nur `saldoneutral` (Betrag,
+  Konto, Gegenkonto, Zahlungsdatum gleich); echtes Rückgeld = eigene **Rückerstattung** mit echtem Datum. Formular
+  „korrigieren“ zeigt die drei Wege.
+- **Abgeschlossenes Jahr = eingefroren:** `jahresuebersicht` baut es aus `kennzahlen` (inkl. `anzeige` = Namen von
+  Kategorien/Bereichen/Konten zum Abschluss) über `_aus_abschluss`, plus `reproduziert` (Buchungen ergeben heute
+  dasselbe). **B3b-Exporte/PDFs eines abgeschlossenen Jahres müssen denselben Schnappschuss nutzen.**
+- **Ungültigerklärung eines Abgleichs** (Nachtrag 2):
+  - eigene Tabelle `fin_abgleich_widerruf` (UNIQUE je Abgleich, Trigger `abgleich_widerruf_schutz`, timestamptz);
+    `K.ungueltig_erklaeren` läuft unter `B._sperren`;
+  - nur `abgestimmt`; Grund ≥ `GRUND_MIN` (10) Zeichen; Nachweis freiwillig (Beleg `sonstiges` mit `abgleich_id`,
+    nicht in `K.belege`); im abgeschlossenen Jahr Jahreszahl tippen, dann wird `abschluss_jahr` gesetzt;
+  - `fin_abgleich` bleibt unverändert, `gueltig` → False;
+  - der Abschluss bleibt Byte-gleich (kein Fehler in `J.pruefen`);
+  - sichtbar in der Jahresübersicht (`widerrufen`), auf Abgleich-Seite und -Liste und in „Steht an“
+    (`widerrufen_nach_abschluss`), bis das Konto einen gültigen Abgleich mit Stichtag ≥ dem widerrufenen hat;
+  - Route POST `/admin/buchhaltung/abgleich/<id>/ungueltig`, Audit `abgleich_ungueltig`.
+- **Prüfung:** `J.pruefen` = Prüfsumme + Neuberechnung == gespeichert; Integritätspunkt „Jahresabschlüsse
+  unverändert“. Schutz-Trigger jetzt **6** (`buchhaltung_schutz.TRIGGER`), SQLite: DROP+CREATE, nach jedem
+  batch-Umbau `schutz_anlegen` (Migration `d7e3a5b2c8f4`).
+- Offene Steuerfrage (kein Rat): Jahreszuordnung von Korrekturen/verspäteten Eingängen zu abgeschlossenen Jahren
+  (gebucht im laufenden Jahr, Ursprung dokumentiert) → Steuerberater.
+- Tests:
+  - `test_buchhaltung_b3a.py` (32, beide DBs);
+  - `test_jahresabschluss_parallel_pg.py` (3, nur PG);
+  - `test_kontenabgleich_parallel_pg.py` (2, nur PG): Abgleich speichern ∥ rückdatiertes saldoneutrales Paar
+    festschreiben, beide Reihenfolgen; ohne Sperre rot an `kette_bis`.
+- **Verbindlich für B3b (Robby 05.12.):**
+  - Exporte/PDFs abgeschlossener Jahre aus dem eingefrorenen Stand;
+  - tatsächliches Zahlungsdatum, Buchungsdatum und Ursprungsjahr als getrennte Spalten;
+  - die steuerliche Jahreszuordnung von Korrekturen bleibt offen;
+  - die produktive Zahlungs-/Rechnungsfreigabe bleibt aus.
+  Vorschau: launch.json `stufe-b3a-vorschau` (Port 5103, Uhr 15.01.2027).
+- `flask finanzen-taeglich` schreibt „Finanzen: übersprungen – …“, wenn nichts eingerichtet ist.
+
 ## Offen
-- B3 (Kontenabgleich, Jahresübersicht/-abschluss, Exporte, Verfahrensdoku) beginnt erst Sa 05.12.2026 ab 15:01.
+- B3b (Exporte, Verfahrensdoku, Wiederherstellungstest) nach Freigabe + Deploy von B3a.
 - Staging hat kein `PAYPAL_EMAIL` → IPNs dort werden seit B2 mit 503 abgewiesen (gewollt). Für Sandbox-Tests auf
   Staging die Sandbox-Händleradresse in `/home/omn/app-staging/.env` eintragen (Robby, Secrets nie durch den Chat).
 - Freiwillige Zuwendungen (Mycelists) kommen **nur über PayPal** (Robby, 03.12.2026) – keine Überweisung, kein

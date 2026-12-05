@@ -889,6 +889,11 @@ class Buchung(db.Model):
     waehrung = db.Column(db.String(3), nullable=True)
     kurs = db.Column(db.String(20), nullable=True)
     kurs_quelle = db.Column(db.String(20), nullable=True)      # paypal | kontoauszug
+    # Stufe B3a (Auflage 05.12.2026): Korrektur/verspaeteter Eingang zu einem ABGESCHLOSSENEN Jahr. zahlungsdatum ist
+    # dann das Buchungs-(Korrektur-)Datum im laufenden Jahr; das tatsaechliche Zahlungsdatum bleibt unveraendert hier
+    # erhalten, betrifft_jahr = das abgeschlossene Ursprungsjahr (steuerliche Jahreszuordnung offen bis zur Klaerung).
+    tatsaechlich_am = db.Column(db.Date, nullable=True)
+    betrifft_jahr = db.Column(db.Integer, nullable=True)
 
 
 class Beleg(db.Model):
@@ -896,7 +901,9 @@ class Beleg(db.Model):
     Nie automatisch geloescht: nach Fristablauf nur per Knopf (geloescht_am gesetzt, Zeile bleibt)."""
     __tablename__ = 'beleg'
     id = db.Column(db.Integer, primary_key=True)
-    buchung_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=False, index=True)
+    buchung_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=True, index=True)
+    # Stufe B3: ein Kontoauszug gehoert zu einem Kontenabgleich statt zu einer Buchung (genau eines von beiden)
+    abgleich_id = db.Column(db.Integer, db.ForeignKey('fin_abgleich.id'), nullable=True, index=True)
     original_name = db.Column(db.String(255), nullable=False)
     mime = db.Column(db.String(80), nullable=False)
     groesse = db.Column(db.Integer, nullable=False)
@@ -1004,6 +1011,63 @@ class FinPrueflauf(db.Model):
     fehler = db.Column(db.Integer, nullable=False, default=0)
     hinweise = db.Column(db.Integer, nullable=False, default=0)
     ergebnis = db.Column(db.Text, nullable=False)       # JSON wie buchhaltung.pruefung()
+
+
+class FinAbgleich(db.Model):
+    """Kontenabgleich (V2.8, Stufe B3): Stand laut Auszug (bzw. gezaehlte Handkasse) zum Stichtag gegen den gebuchten
+    Stand. Wird nie geaendert oder geloescht (Trigger) -- ein neuer Abgleich ersetzt den alten. Ob ein Abgleich noch
+    gilt, wird immer neu gerechnet (eine nachtraeglich erfasste Buchung kann ihn ungueltig machen)."""
+    __tablename__ = 'fin_abgleich'
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    konto_id = db.Column(db.Integer, db.ForeignKey('fin_konto.id'), nullable=False, index=True)
+    stichtag = db.Column(db.Date, nullable=False)
+    stand_auszug_cent = db.Column(db.Integer, nullable=False)       # laut Auszug / gezaehlt (kann negativ sein)
+    stand_gebucht_cent = db.Column(db.Integer, nullable=False)      # festgeschriebene Buchungen zum Stichtag
+    ergebnis = db.Column(db.String(12), nullable=False)             # abgestimmt | differenz
+    art = db.Column(db.String(10), nullable=False)                  # auszug | zaehlung
+    bemerkung = db.Column(db.String(300), nullable=True)
+    erfasst_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    erfasst_von = db.Column(db.String(80), nullable=True)
+    # hoechste kette_nr, die der gebuchte Stand umfasst: spaeter festgeschriebene Buchungen mit Zahlungsdatum bis
+    # zum Stichtag (auch saldoneutrale) verlangen einen neuen Abgleich -- ausser einer reinen Berichtigung.
+    kette_bis = db.Column(db.Integer, nullable=False, default=0)
+
+
+class FinAbgleichWiderruf(db.Model):
+    """Dokumentierte Ungueltigerklaerung eines nachweislich fehlerhaften Kontenabgleichs (Auflage 05.12.2026): ein
+    stimmender Endbetrag beweist nicht jede Einzelbuchung. Der Abgleich selbst bleibt unveraendert; diese Zeile
+    (nie aendern/loeschen, Trigger) macht ihn ungueltig. abschluss_jahr gesetzt = das Jahr des Stichtags war beim
+    Widerruf schon abgeschlossen -- der Abschluss bleibt eingefroren, der Widerruf wird dort sichtbar angezeigt."""
+    __tablename__ = 'fin_abgleich_widerruf'
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    abgleich_id = db.Column(db.Integer, db.ForeignKey('fin_abgleich.id'), nullable=False, unique=True)
+    grund = db.Column(db.String(500), nullable=False)
+    beleg_id = db.Column(db.Integer, db.ForeignKey('beleg.id'), nullable=True)   # Nachweis (freiwillig)
+    abschluss_jahr = db.Column(db.Integer, nullable=True)
+    erfasst_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    erfasst_von = db.Column(db.String(80), nullable=True)
+
+
+class FinJahresabschluss(db.Model):
+    """Jahresabschluss (B7, Stufe B3): eingefrorene Kennzahlen + Kontostaende zum 31.12. Danach keine Buchung mehr
+    mit Zahlungsdatum in diesem (oder einem frueheren) Jahr; Fehler -> Korrektur im laufenden Jahr. Nie geaendert
+    oder geloescht (Trigger); pruefsumme = SHA-256 ueber die gespeicherten Werte."""
+    __tablename__ = 'fin_jahresabschluss'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'jahr', name='uq_fin_jahresabschluss'),)
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    jahr = db.Column(db.Integer, nullable=False)
+    geldbestand_cent = db.Column(db.Integer, nullable=False)        # = Mittelübertrag ins Folgejahr (Zeile A)
+    offen_cent = db.Column(db.Integer, nullable=False)              # offene Erstattungen 31.12. (Endbestand)
+    ungeklaert_cent = db.Column(db.Integer, nullable=False)
+    frei_cent = db.Column(db.Integer, nullable=False)
+    kontostaende = db.Column(db.Text, nullable=False)               # JSON {konto_id: {name, art, cent, abgleich_id}}
+    kennzahlen = db.Column(db.Text, nullable=False)                 # JSON (Gegenueberstellung, Auslagen, Kette, ...)
+    pruefsumme = db.Column(db.String(64), nullable=False)
+    abgeschlossen_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    abgeschlossen_von = db.Column(db.String(80), nullable=True)
 
 
 def _buchhaltung_schutz(target, verbindung, **kw):

@@ -118,6 +118,7 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/buchhaltung/klaerung/1/zuruecknehmen',
     '/admin/buchhaltung/nacharbeit/1/wiederholen',
     '/admin/buchhaltung/1/stornorechnung',
+    '/admin/buchhaltung/abgleich/1/ungueltig',
 ]
 
 

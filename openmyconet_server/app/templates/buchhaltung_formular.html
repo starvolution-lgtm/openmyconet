@@ -28,6 +28,23 @@
 <div class="e-kasten gelb">Die ursprüngliche Buchung bleibt sichtbar. Beim Speichern entstehen <b>gemeinsam</b> eine Storno-Buchung
   (hebt {{ B.nummer(original) }} auf) und die berichtigte Buchung – beide festgeschrieben, mit aufeinanderfolgenden Nummern.
   Brichst du ab, entsteht nichts.</div>
+{% if bestaetigt %}{% set a = bestaetigt[0] %}
+<div class="e-kasten">🔒 <b>Diese Zahlung ist durch den Kontenabgleich {{ konto_namen_alle.get(a.konto_id, '') }} zum
+  {{ a.stichtag.strftime('%d.%m.%Y') }} bestätigt</b> – der Auszug zeigt sie, sie hat stattgefunden. Welche Korrektur passt?
+  <ul>
+    <li><b>Kategorie, Bereich oder Text falsch</b> → unten berichtigen. Betrag, Konto und Zahlungsdatum bleiben gleich;
+      der Kontostand ändert sich nicht.</li>
+    <li><b>Geld kam tatsächlich zurück</b> (z. B. der Partner zahlt die Rechnung zurück) →
+      <a href="{{ url_for('admin.buchhaltung_neu', vorgang='rueckerstattung', bezug_id=original.id) }}">Rückerstattung erfassen</a>
+      – eigene Buchung mit dem echten Datum der Rückzahlung.</li>
+    <li><b>„Hat es nie gegeben“</b> geht hier nicht: ein Storno würde einen Geldfluss vortäuschen, den es nicht gab.</li>
+  </ul></div>
+{% endif %}
+{% if nach_abschluss %}
+<div class="e-kasten gelb">Das Jahr {{ original.zahlungsdatum.year }} ist abgeschlossen. Die Korrektur wird mit heutigem Datum im
+  laufenden Jahr gebucht; das tatsächliche Zahlungsdatum ({{ original.zahlungsdatum.strftime('%d.%m.%Y') }}) und das
+  Ursprungsjahr bleiben dokumentiert. Die steuerliche Jahreszuordnung ist offen.</div>
+{% endif %}
 {% elif modus == 'nachtragen' %}
 <h2>Berichtigung zu {{ B.nummer(original) }} nachtragen</h2>
 <div class="e-kasten gelb">{{ B.nummer(original) }} ist bereits storniert. Hier erfasst du die berichtigte Buchung; sie verweist auf die alte.</div>
@@ -161,8 +178,10 @@
     {% if modus == 'korrigieren' %}
     <button type="submit" name="aktion" value="fest">Berichtigung speichern und festschreiben</button>
     <span class="e-leise">oder</span>
+    {% if not bestaetigt %}
     <button type="submit" name="aktion" value="nur_storno" class="ablehnen" formnovalidate>Nur stornieren</button>
     <label class="u-inline-check e-leise"><input type="checkbox" name="berichtigung_folgt" value="1"> Berichtigung folgt später (Hinweis unter „Steht an“)</label>
+    {% endif %}
     {% elif modus == 'nachtragen' %}
     <button type="submit" name="aktion" value="fest">Berichtigte Buchung festschreiben</button>
     {% else %}

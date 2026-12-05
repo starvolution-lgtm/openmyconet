@@ -8,7 +8,7 @@
 {% block content %}
 <nav class="e-subnav" aria-label="Finanzen">
   {% for endpoint, text in unterseiten %}
-  <a href="{{ url_for(endpoint) }}" class="{{ 'aktiv' if request.endpoint == endpoint or (endpoint == 'admin.buchhaltung_liste' and request.endpoint in ('admin.buchhaltung_detail', 'admin.buchhaltung_bearbeiten', 'admin.buchhaltung_korrigieren')) or (endpoint == 'admin.buchhaltung_stammdaten' and request.endpoint == 'admin.buchhaltung_kategorie') or (endpoint == 'admin.buchhaltung_eingaenge' and request.endpoint == 'admin.buchhaltung_eingang') }}"
+  <a href="{{ url_for(endpoint) }}" class="{{ 'aktiv' if request.endpoint == endpoint or (endpoint == 'admin.buchhaltung_liste' and request.endpoint in ('admin.buchhaltung_detail', 'admin.buchhaltung_bearbeiten', 'admin.buchhaltung_korrigieren')) or (endpoint == 'admin.buchhaltung_stammdaten' and request.endpoint == 'admin.buchhaltung_kategorie') or (endpoint == 'admin.buchhaltung_eingaenge' and request.endpoint == 'admin.buchhaltung_eingang') or (endpoint == 'admin.buchhaltung_abgleich' and request.endpoint == 'admin.buchhaltung_abgleich_detail') or (endpoint == 'admin.buchhaltung_jahr' and request.endpoint == 'admin.buchhaltung_jahr') }}"
      {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ text }}</a>
   {% endfor %}
 </nav>

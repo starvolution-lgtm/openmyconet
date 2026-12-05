@@ -20,7 +20,7 @@ from omn.extensions import db
 
 BASELINE_REV = '959850bfc924'
 BIOCOMM_REV = '3f1b2c4d5e6a'
-HEAD_REV = 'c4d2e8f1a9b3'
+HEAD_REV = 'd7e3a5b2c8f4'
 BIOCOMM_VORHER = 'fa5a744c1177'
 # BioComm-Migration 0005 (Schema v5). Der Idempotenz-Test faehrt nur bis hier
 # erneut hoch -- die public-Migrationen dahinter (da901ffb142f ... 4c8c3b65f64f)
@@ -387,3 +387,34 @@ def test_themenraeume_startgebiete_in_fuenf_sprachen(leere_db_app):
         # zweites upgrade (schon auf head) legt nichts doppelt an
         upgrade()
         assert Themengebiet.query.count() == 8
+
+
+def test_b3a_beleg_umbau_behaelt_daten_und_schutz(leere_db_app):
+    """Stufe B3a: beleg.buchung_id wird optional (SQLite: Tabelle wird neu gebaut) -> vorhandene Belege bleiben,
+    alle Schutz-Trigger sind danach wieder da und wirken (Falle aus B1: batch-Umbau verliert Trigger)."""
+    from omn.buchhaltung_schutz import TRIGGER, trigger_vorhanden
+    with leere_db_app.app_context():
+        upgrade(revision='c4d2e8f1a9b3')
+        jetzt = "'2026-12-01 10:00:00'"
+        for befehl in (
+                f"INSERT INTO rechtstraeger (id, name, kurz, aktiv_ab, erstellt_am) VALUES (1, 'RT', 'rt', '2025-01-01', {jetzt})",
+                "INSERT INTO buchung (id, rechtstraeger_id, status, vorgang, belegdatum, erfasst_am, betrag_cent, "
+                f"beschreibung, berichtigung_folgt) VALUES (1, 1, 'fest', 'ausgabe', '2026-12-01', {jetzt}, 100, 'x', false)",
+                "INSERT INTO beleg (id, buchung_id, original_name, mime, groesse, sha256, pfad, belegart, aufbewahren_bis, "
+                f"nachgereicht, hochgeladen_am) VALUES (1, 1, 'r.pdf', 'application/pdf', 3, '{'a' * 64}', 'p', "
+                f"'eingangsrechnung', '2036-12-31', false, {jetzt})"):
+            db.session.execute(db.text(befehl))
+        db.session.commit()
+        upgrade()
+        assert trigger_vorhanden(db.session.connection()) == set(TRIGGER)
+        spalten = {s['name']: s for s in db.inspect(db.engine).get_columns('beleg')}
+        assert spalten['buchung_id']['nullable'] and 'abgleich_id' in spalten
+        assert db.session.execute(db.text('SELECT buchung_id, sha256 FROM beleg')).all() == [(1, 'a' * 64)]
+        # Auflage 05.12.2026: neue Spalten an buchung (ADD COLUMN, kein Neubau) -- Zeile unveraendert, Werte leer
+        assert db.session.execute(db.text('SELECT id, betrag_cent, status, tatsaechlich_am, betrifft_jahr '
+                                          'FROM buchung')).all() == [(1, 100, 'fest', None, None)]
+        assert 'kette_bis' in {s['name'] for s in db.inspect(db.engine).get_columns('fin_abgleich')}
+        from sqlalchemy.exc import DatabaseError
+        with pytest.raises(DatabaseError):
+            db.session.execute(db.text("UPDATE beleg SET sha256 = 'b' WHERE id = 1"))
+        db.session.rollback()

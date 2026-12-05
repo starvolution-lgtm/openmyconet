@@ -368,6 +368,12 @@ def _haupt(e, rt, m):
     neu = []
     eintrag = eintrag_von(e)
     grund = sporist_grund(e, eintrag)
+    if e.zahlungsdatum is not None and not B.jahr_offen(rt, e.zahlungsdatum.year):
+        # B3: Eingang mit Datum in einem schon abgeschlossenen Jahr -> nie automatisch Umsatz; ungeklaert mit
+        # heutigem Zahlungsdatum (Korrektur im laufenden Jahr), Robby entscheidet beim Klaeren.
+        grund = (f'Zahlungsdatum {e.zahlungsdatum.strftime("%d.%m.%Y")} liegt im bereits abgeschlossenen Jahr '
+                 f'{e.zahlungsdatum.year} – gebucht im laufenden Jahr. Bitte prüfen (fehlte er beim Kontenabgleich '
+                 'zum 31.12.?) und zuordnen.')
     if grund is None:
         try:
             with db.session.begin_nested():
@@ -379,7 +385,8 @@ def _haupt(e, rt, m):
     if e.gebuehr_cent:
         ref = e.referenz
         if _gibt_es('paypal-gebuehr', ref) is None:
-            _buchung(rt, e, f'PayPal-Gebühr zu {ref}', vorgang='ausgabe', belegdatum=e.zahlungsdatum, zahlungsdatum=e.zahlungsdatum,
+            _buchung(rt, e, f'PayPal-Gebühr zu {ref}', vorgang='ausgabe', belegdatum=e.zahlungsdatum,
+                     **B.folge_daten(rt, e.zahlungsdatum),
                      betrag_cent=e.gebuehr_cent, konto_id=_konto(rt, 'paypal').id,
                      kategorie_id=_kategorie('gebuehren').id, gegenpartei='PayPal',
                      quelle='paypal-gebuehr', quelle_ref=ref)
@@ -390,7 +397,7 @@ def _ungeklaert_buchen(e, rt, grund):
     fremd = (e.waehrung or 'EUR') != 'EUR'
     b = Buchung(rechtstraeger_id=rt.id, status='entwurf', erfasst_am=jetzt(), erfasst_von=SYSTEM,
                 zahlungseingang_id=e.id, vorgang='ungeklaert', belegdatum=e.zahlungsdatum,
-                zahlungsdatum=e.zahlungsdatum, betrag_cent=e.betrag_eur_cent,
+                **B.folge_daten(rt, e.zahlungsdatum), betrag_cent=e.betrag_eur_cent,
                 konto_id=_konto(rt, KONTO_ART[e.quelle]).id, gegenpartei=(e.zahler or '')[:160] or None,
                 beschreibung=f'Ungeklärter Eingang: {grund}', quelle=e.quelle, quelle_ref=e.referenz,
                 betrag_original_cent=e.betrag_original_cent if fremd else None, waehrung=e.waehrung if fremd else None,
@@ -467,7 +474,9 @@ def sporist_buchen(e, rt, eintrag, betrag_cent, zeitpunkt=None, klaerung_von=Non
                     quelle_ref=str(zahlung.id))
     else:
         b = Buchung(rechtstraeger_id=rt.id, status='entwurf', erfasst_am=jetzt(), erfasst_von=von,
-                    zahlungseingang_id=e.id, vorgang='klaerung', belegdatum=heute, zahlungsdatum=zahlungsdatum,
+                    zahlungseingang_id=e.id, vorgang='klaerung', belegdatum=heute,
+                    **B.folge_daten(rt, klaerung_von.zahlungsdatum, klaerung_von.tatsaechlich_am,
+                                    klaerung_von.betrifft_jahr),
                     betrag_cent=betrag_cent, kategorie_id=kat, bezug_id=klaerung_von.id,
                     gegenpartei=eintrag.firma[:160], beschreibung=f'Klärung als {text}', quelle='sporist_zahlung',
                     quelle_ref=str(zahlung.id))
@@ -609,6 +618,10 @@ def ueberweisung_erfassen(eintrag, betrag_cent, datum, von):
         raise EingangFehler('Bitte den eingegangenen Betrag angeben.')
     if datum is None or datum > sporist.heute_berlin():
         raise EingangFehler('Bitte das Datum laut Kontoauszug angeben (nicht in der Zukunft).')
+    rt = B.rechtstraeger()
+    if rt is not None and not B.jahr_offen(rt, datum.year):
+        raise EingangFehler(f'Das Jahr {datum.year} ist abgeschlossen – eine Überweisung mit diesem Datum kann nicht '
+                            'mehr erfasst werden. Bitte Datum und Kontoauszug prüfen.')
     referenz = f'ueberweisung:{eintrag.id}:{datum.isoformat()}:{betrag_cent}'
     e = Zahlungseingang(quelle='ueberweisung', referenz=referenz, zustand='empfangen', foerderer_id=eintrag.id,
                         token=eintrag.token, betrag_original_cent=betrag_cent, waehrung='EUR', betrag_eur_cent=betrag_cent,
@@ -659,7 +672,9 @@ def klaeren_zuordnen(e, kategorie_id, betrag_cent, grund, von):
         raise EingangFehler(f'Betrag zwischen 0,01 € und {B.euro(rest)} angeben.')
     b = Buchung(rechtstraeger_id=h.rechtstraeger_id, status='entwurf', erfasst_am=jetzt(), erfasst_von=von,
                 zahlungseingang_id=e.id, vorgang='klaerung', belegdatum=sporist.heute_berlin(),
-                zahlungsdatum=h.zahlungsdatum, betrag_cent=betrag_cent, kategorie_id=kat.id, bezug_id=h.id,
+                **B.folge_daten(db.session.get(Rechtstraeger, h.rechtstraeger_id), h.zahlungsdatum,
+                                h.tatsaechlich_am, h.betrifft_jahr),
+                betrag_cent=betrag_cent, kategorie_id=kat.id, bezug_id=h.id,
                 gegenpartei=h.gegenpartei, beschreibung=f'Klärung: {grund}')
     db.session.add(b)
     db.session.flush()
