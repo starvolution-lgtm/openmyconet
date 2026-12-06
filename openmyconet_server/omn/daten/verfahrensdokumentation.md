@@ -1,6 +1,6 @@
 # Verfahrensdokumentation Finanzverwaltung
 
-Stand 05.12.2026 · Version 1.1 · gilt für die Finanzverwaltung unter /admin/buchhaltung (Stufen A bis B3)
+Stand 06.12.2026 · Version 1.2 · gilt für die Finanzverwaltung unter /admin/buchhaltung (Stufen A bis B3)
 
 ## 1. Zweck und Rechtsträger
 
@@ -130,8 +130,12 @@ Version, die beim Festschreiben galt; Vergangenes ändert sich dadurch nie. Eine
   die **Kennzahl-Datei der Sicherung** (nicht gegen den Live-Stand, der inzwischen weiter sein kann) sowie gegen den
   zuletzt per Mail versandten Kettenanker. Ein Fehler löst eine Alarm-Mail aus und färbt die Server-Ampel rot.
   Solange noch kein Test gelaufen ist, zeigt die Server-Ampel gelb „Erstprüfung ausstehend“.
-- **Erste Durchführung von Hand:** nach der ersten Sicherung mit Kennzahl-Datei. Bis dahin gilt die Wiederherstellung
-  als lokal geprüft, aber noch nicht betrieblich abgenommen. Ergebnis wird in Abschnitt 11 eingetragen.
+- **Erste Durchführung von Hand:** 06.12.2026, Archiv omn-2026-12-06_0320 (erste Sicherung mit Kennzahl-Datei):
+  borg check, Rückspielen in eine Wegwerf-Datenbank, 116 Tabellen, 71 Uploads, 20 Medien, Schritt 5
+  Finanzverwaltung ohne Fehler; Server-Ampel danach grün. Die Finanzverwaltung war zu diesem Zeitpunkt noch leer
+  (kein Rechtsträger, keine Buchungen, keine Belege); geprüft ist damit der vollständige Ablauf. Nach Robbys
+  Entscheidung vom 05.12.2026 gilt die Wiederherstellung damit als betrieblich abgenommen; ab den ersten Buchungen
+  prüft der wöchentliche Test sie automatisch mit.
 
 ## 9. Zugriffsschutz
 
@@ -166,3 +170,4 @@ Bericht, diese Dokumentation, Prüfsummenliste).
 |---|---|---|
 | 05.12.2026 | 1 | Erste Fassung mit Stufe B3b (Exporte, Wiederherstellungstest) |
 | 05.12.2026 | 1.1 | Auflagen zur Freigabe: einheitlicher Sicherungsstand, Ampel „Erstprüfung ausstehend“, Client-Zertifikat, Zahlen im CSV |
+| 06.12.2026 | 1.2 | Erster Wiederherstellungstest aus der Produktion (omn-2026-12-06_0320) ohne Fehler, Stand ohne Finanzdaten; betriebliche Abnahme |

@@ -248,7 +248,7 @@ B3 ist zweigeteilt (Robby 05.12.): **B3a** = Kontenabgleich (V2.8), Jahresübers
   Vorschau: launch.json `stufe-b3a-vorschau` (Port 5103, Uhr 15.01.2027).
 - `flask finanzen-taeglich` schreibt „Finanzen: übersprungen – …“, wenn nichts eingerichtet ist.
 
-## Stufe B3b (technisch freigegeben 05.12.2026, betriebliche Abnahme nach erstem Prod-Restore-Test; Bericht `Buchhaltung/Stufe_B3b_Pruefung/`)
+## Stufe B3b (live 05.12.2026, 2e20fb3; betrieblich abgenommen 06.12.2026 – erster Prod-Restore-Test omn-2026-12-06_0320 ok, Stand ohne Finanzdaten; Bericht `Buchhaltung/Stufe_B3b_Pruefung/`)
 - **Exporte** `omn/finanz_export.py`: `stand(rt, jahr)` sammelt alles; Arten in `ARTEN` (buchungen/belege/
   kontenabgleiche/uebersicht.csv, bericht.pdf, paket.zip). Route `GET /admin/buchhaltung/jahr/<jahr>/export/<art>`
   (nur Superadmin, Audit `finanz_export`, `no-store`). Kasten „Exporte“ auf der Jahresübersicht.
@@ -283,9 +283,7 @@ B3 ist zweigeteilt (Robby 05.12.): **B3a** = Kontenabgleich (V2.8), Jahresübers
   `stufe-b3b-vorschau` (Port 5104, Uhr 20.01.2027).
 
 ## Offen
-- B3b: nach Deploy erste Sicherung abwarten, dann Restore-Check von Hand, Ergebnis in Verfahrensdoku Abschnitt 11
-  (verbindlicher Nachweis: bis dahin „lokal geprüft, betrieblich nicht abgenommen“).
-- Danach: Eigenleistungsdokumentation EL1–EL4 (Spezifikation V2.2 freigegeben).
+- Als Nächstes: Eigenleistungsdokumentation, beginnend mit EL1 (Spezifikation V2.1, Robby 05.12.2026).
 - Staging hat kein `PAYPAL_EMAIL` → IPNs dort werden seit B2 mit 503 abgewiesen (gewollt). Für Sandbox-Tests auf
   Staging die Sandbox-Händleradresse in `/home/omn/app-staging/.env` eintragen (Robby, Secrets nie durch den Chat).
 - Freiwillige Zuwendungen (Mycelists) kommen **nur über PayPal** (Robby, 03.12.2026) – keine Überweisung, kein
