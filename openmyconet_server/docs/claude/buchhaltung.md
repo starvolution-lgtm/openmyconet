@@ -352,7 +352,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   2 PG-Paralleltests. Gegenproben G01–G24. Vorschau: launch.json `stufe-el2a-vorschau` (5109).
 - PG-Falle: Entwurf löschen braucht `flush()` nach dem Löschen der Fundstellen, sonst FK-Fehler (SQLite merkt es nicht).
 
-## Eigenleistung Stufe EL2b (freigegeben 06.12.2026 nach zwei Anpassungen; Plan `Arbeitsleistung/EL2b_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL2b_Pruefung/`)
+## Eigenleistung Stufe EL2b (freigegeben 06.12.2026 nach zwei Anpassungen, live 06.12.2026 (4fb70d7, Staging + Prod lesend geprüft); Plan `Arbeitsleistung/EL2b_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL2b_Pruefung/`)
 - Code: `omn/eigenleistung_verknuepfung.py` (Logik, Modul `VK`), `omn/admin/eigenleistung_verknuepfung.py` (nur POST:
   `/admin/eigenleistung/<id>/verknuepfen`, `/admin/eigenleistung/ergebnis/<id>/verknuepfen` (Eintrag per Nummer),
   `/admin/eigenleistung/<id>/verknuepfung/<ergebnis_id>/widerrufen`), Template `_eigenleistung_ergebnis_auswertung.html`.
@@ -389,7 +389,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   G01–G30. Vorschau: launch.json `stufe-el2b-vorschau` (5110).
 
 ## Offen
-- Als Nächstes: EL2b Commit/Push/Deploy-Prüfung, dann EL3-Umsetzungsplan.
+- Als Nächstes: EL3a umsetzen. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
 - **Zusatzauflage aus der Freigabe des EL2b-Plans (Robby 06.12.2026), verbindlich für EL3:** historische
   Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf **einem** konsistenten Zeitpunkt
   zusammen, die Bewertungsversion ist eindeutig genannt (Grundlage: `VK.stichtag_grenze` – Tagesende
