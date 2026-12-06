@@ -243,7 +243,7 @@ def test_gleichnamige_personen_werden_nicht_zusammengefuehrt(rt, client, superad
     a = EL.externe_person(rt, neuer_name='Anna Schmidt', von='test')
     b = EL.externe_person(rt, neuer_name='anna  schmidt', von='test')                   # andere Person, gleicher Name
     db.session.commit()
-    assert a.id != b.id and [p.id for p in EL.gleichnamige(rt, 'Anna Schmidt')] == [a.id, b.id]
+    assert a.id != b.id and {p.id for p in EL.gleichnamige(rt, 'Anna Schmidt')} == {a.id, b.id}   # Reihenfolge: Kollation
     assert EL.externe_person(rt, person_id=b.id) is b                                  # Auswahl trifft genau b
     for p in (a, b):
         _fest(_entwurf(rt, herkunft='dritter', person_id=p.id, beitragsart='unentgeltlich', minuten=60,
