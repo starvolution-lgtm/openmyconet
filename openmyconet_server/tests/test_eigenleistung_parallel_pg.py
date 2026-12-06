@@ -221,3 +221,79 @@ def test_parallel_storno_und_vorgang_nie_beides_nach_storno(app, grund):
         assert ER.kette_pruefen(rt) == []
         punkte = {t: z for _, _, p in [ER.pruefung(rt)] for t, z, _ in p}
         assert punkte['Angaben stimmig (Anfangswerte + Vorgänge)'] == 'ok', ergebnis
+
+
+def _er_und_eintraege(rt, n=1):
+    """Festes Ergebnis + n feste Eintraege (EL2b-Paralleltests)."""
+    from omn import eigenleistung_ergebnisse as ER
+    from omn.models import ElErgebnis
+    er = ElErgebnis(rechtstraeger_id=rt.id, status='entwurf', typ='hardware', bezeichnung='BioComm Node',
+                    version='Rev 4', datum=date(2026, 11, 20), lizenz='CERN-OHL-S-2.0', stufe='intern',
+                    erfasst_am=EL.jetzt(), erfasst_von='test')
+    db.session.add(er)
+    db.session.commit()
+    ER.festschreiben(er, 'test')
+    ids = [_entwurf(rt, i) for i in range(n)]
+    EL.festschreiben([db.session.get(ElEintrag, i) for i in ids], 'test')
+    db.session.commit()
+    return er.id, ids
+
+
+def test_parallel_gleiche_verknuepfung_nur_einmal_aktiv(app, grund):
+    from omn import eigenleistung_ergebnisse as ER
+    from omn import eigenleistung_verknuepfung as VK
+    from omn.models import ElErgebnis
+    erid, (eid,) = _er_und_eintraege(grund)
+    ergebnis = _gleichzeitig(app, [lambda: VK.verknuepfen(db.session.get(ElEintrag, eid),
+                                                          db.session.get(ElErgebnis, erid), 'parallel verknüpft', 'test')
+                                   for _ in range(4)])
+    assert ergebnis.count('ok') == 1, ergebnis
+    assert all(x == 'ok' or 'schon verknüpft' in x for x in ergebnis), ergebnis
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert ER.kette_pruefen(rt) == [] and len(VK.aktive_ergebnisse(db.session.get(ElEintrag, eid))) == 1
+
+
+def test_parallel_storno_und_verknuepfen_nie_aktiv_am_stornierten(app, grund):
+    from omn import eigenleistung_ergebnisse as ER
+    from omn import eigenleistung_verknuepfung as VK
+    from omn.models import ElErgebnis, ElVerknuepfung
+    erid, (eid,) = _er_und_eintraege(grund)
+    ergebnis = _gleichzeitig(app, [
+        lambda: EL.stornieren(db.session.get(ElEintrag, eid), 'doppelt erfasst', 'test'),
+        lambda: VK.verknuepfen(db.session.get(ElEintrag, eid), db.session.get(ElErgebnis, erid), 'parallel', 'test'),
+        lambda: ER.stornieren(db.session.get(ElErgebnis, erid), 'falsch angelegt', 'test')])
+    assert not any(x.startswith('FEHLER') for x in ergebnis), ergebnis       # sauber abgelehnt, nicht nur DB-Fehler
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert ER.kette_pruefen(rt) == [] and EL.kette_pruefen(rt) == [], ergebnis
+        for k in ElVerknuepfung.query:                 # wenn verknuepft, dann VOR dem Storno (Reihenfolge der Kette)
+            assert VK.zustand(k) in ('eintrag_storniert', 'ergebnis_storniert'), ergebnis
+            e = db.session.get(ElEintrag, k.eintrag_id)
+            s = VK.eintrag_storno(e)
+            assert s is None or B._utc_text(s.festgeschrieben_am) >= B._utc_text(k.am)
+
+
+def test_parallel_ergebnis_berichtigung_und_widerruf(app, grund):
+    from omn import eigenleistung_ergebnisse as ER
+    from omn import eigenleistung_verknuepfung as VK
+    from omn.models import ElErgebnis
+    erid, ids = _er_und_eintraege(grund, 3)
+    for eid in ids:
+        VK.verknuepfen(db.session.get(ElEintrag, eid), db.session.get(ElErgebnis, erid), 'Grundverknüpfung', 'test')
+    db.session.commit()
+    d = ER.berichtigung_anlegen(db.session.get(ElErgebnis, erid), 'Version falsch eingetragen', 'test')
+    db.session.commit()
+    did = d.id
+    ergebnis = _gleichzeitig(app, [
+        lambda: ER.festschreiben(db.session.get(ElErgebnis, did), 'test'),
+        lambda: VK.widerrufen(db.session.get(ElEintrag, ids[0]), db.session.get(ElErgebnis, erid), 'parallel', 'test')])
+    assert not any(x.startswith('FEHLER') for x in ergebnis), ergebnis       # sauber abgelehnt, nicht nur DB-Fehler
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert ER.kette_pruefen(rt) == [], ergebnis
+        punkte = {t: z for t, z, _ in ER.pruefung(rt)[2]}
+        assert punkte['Je Eintrag und Ergebnis höchstens eine aktive Verknüpfung'] == 'ok', ergebnis
+        assert punkte['Übernahmen und Übertragungen nachvollziehbar'] == 'ok', ergebnis
+        for eid in ids:                                 # nie doppelt widerrufen, nie doppelt aktiv
+            assert len(VK.aktive_ergebnisse(db.session.get(ElEintrag, eid))) <= 1, ergebnis

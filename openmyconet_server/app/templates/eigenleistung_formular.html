@@ -102,6 +102,18 @@
   <h3>5. Nachweis (optional, auch später)</h3>
   {% include "_eigenleistung_nachweis_felder.html" %}
 
+  <h3 id="ergebnisse">6. Gehört zu Ergebnis(sen) (optional)</h3>
+  {% if vk_waehlbar %}
+  <fieldset class="e-ergebniswahl">
+    <legend class="e-leise">Vormerken – verknüpft wird beim Festschreiben. Nachträglich geht es auch später auf der Eintragsseite.</legend>
+    {% for er in vk_waehlbar %}
+    <label><input type="checkbox" name="ergebnis_ids" value="{{ er.id }}"{% if er.id in vorgemerkt %} checked{% endif %}>
+      <span class="e-mono">{{ ER.nummer(er) }}</span> {{ ER.titel(er) }} <span class="e-leise">({{ ER.wahl_text(ER.TYPEN, er.typ) }})</span></label>
+    {% endfor %}
+  </fieldset>
+  <p class="e-leise">Ein Eintrag kann zu mehreren Ergebnissen gehören – seine Zeit zählt trotzdem nur einmal in deiner Eigenleistung.</p>
+  {% else %}<p class="e-leise">Noch keine festgeschriebenen Ergebnisse (<a href="{{ url_for('admin.eigenleistung_ergebnisse') }}">Ergebnisse</a>).</p>{% endif %}
+
   <div class="e-knopfzeile">
     <button type="submit">Als Entwurf speichern</button>
     <span class="e-leise">Festgeschrieben wird danach mit Vorschau (Jahresteile, Rückfragen, Hinweise).</span>

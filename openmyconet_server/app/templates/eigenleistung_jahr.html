@@ -44,6 +44,32 @@
   </div>
 </div>
 
+<div class="e-abschnitt" id="nach-ergebnis">
+  <h3>Nach Ergebnis</h3>
+  <p class="e-leise"><b>{{ nach.hinweis }}</b> Darum gibt es hier keine Summenzeile – die Gesamtzahl steht oben bei den Einträgen.</p>
+  {% if nach.zeilen %}
+  <table>
+    <tr><th>Ergebnis</th><th class="e-betrag">Deine Zeit</th><th class="e-betrag">Beiträge Dritter</th><th class="e-betrag">Wert{% if bw %} ({{ BW.bw_nummer(bw) }}){% endif %}</th><th class="e-betrag">Einträge</th></tr>
+    {% for er, s, w, n in nach.zeilen %}
+    <tr><td><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=er.id, bw=bw.nr if bw else None) }}#verknuepfungen"><span class="e-mono">{{ ER.nummer(er) }}</span> {{ ER.titel(er) }}</a></td>
+      <td class="e-betrag">{{ s.gesamt|stunden if s.gesamt else '–' }}</td>
+      <td class="e-betrag">{{ s.dritter|stunden if s.dritter else '–' }}{% if s.unbekannt %} + {{ s.unbekannt }} × Umfang unbekannt{% endif %}</td>
+      <td class="e-betrag">{{ w.cent|euro if bw else '–' }}</td><td class="e-betrag">{{ n }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Kein Eintrag dieses Jahres ist mit einem Ergebnis verknüpft.</p>{% endif %}
+  <table class="e-mit-ohne">
+    <tr><th>Aufteilung ohne Doppelzählung</th><th class="e-betrag">Deine Zeit</th><th class="e-betrag">Beiträge Dritter</th><th class="e-betrag">Wert</th><th class="e-betrag">Einträge</th></tr>
+    <tr><td>Einträge mit mindestens einem Ergebnis <span class="e-leise">(jeder einmal)</span></td><td class="e-betrag">{{ nach.mit.gesamt|stunden }}</td>
+      <td class="e-betrag">{{ nach.mit.dritter|stunden if nach.mit.dritter else '–' }}{% if nach.mit.unbekannt %} + {{ nach.mit.unbekannt }} × unbekannt{% endif %}</td>
+      <td class="e-betrag">{{ nach.mit_wert.cent|euro if bw else '–' }}</td><td class="e-betrag">{{ nach.mit_anzahl }}</td></tr>
+    <tr><td>ohne Ergebnis</td><td class="e-betrag">{{ nach.ohne.gesamt|stunden }}</td>
+      <td class="e-betrag">{{ nach.ohne.dritter|stunden if nach.ohne.dritter else '–' }}{% if nach.ohne.unbekannt %} + {{ nach.ohne.unbekannt }} × unbekannt{% endif %}</td>
+      <td class="e-betrag">{{ nach.ohne_wert.cent|euro if bw else '–' }}</td><td class="e-betrag">{{ nach.ohne_anzahl }}</td></tr>
+  </table>
+  <p class="e-leise">Diese beiden Zeilen ergeben zusammen genau die Jahreszahl oben ({{ a.summen.gesamt|stunden }} deine Zeit).</p>
+</div>
+
 <div class="e-abschnitt" id="monatsverlauf">
   <h3>Monatsverlauf – deine Zeit</h3>
   <table class="e-monate">

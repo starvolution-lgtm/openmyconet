@@ -16,6 +16,8 @@ Geschuetzt:
 - Stufe EL2a: el_ergebnis (UPDATE/DELETE bei status 'fest'), el_fundstelle (wie el_nachweis: fest = unveraenderbar,
   INSERT an ein festes Ergebnis nur als Nachtrag), el_ergebnis_vorgang, el_verknuepfung, el_verknuepfung_widerruf,
   el_ergebnis_kette: nie UPDATE/DELETE (nur anhaengen).
+- Stufe EL2b: el_vormerkung (Entwurf <-> Ergebnis, frei aenderbar) -- INSERT/UPDATE an einen festen Eintrag abgelehnt;
+  geloescht werden Vormerkungen beim Festschreiben (dann sind sie Verknuepfungen).
 
 Reines SQL ohne App-Import: wird von models.py (create_all, Tests) und von der Migration aufgerufen. Eine spaetere
 Migration, die eine dieser Tabellen per batch_alter_table umbaut (SQLite), ruft danach schutz_anlegen() auf.
@@ -26,7 +28,7 @@ TRIGGER = ('el_eintrag_fest_schutz', 'el_nachweis_fest_schutz', 'el_nachweis_nac
            'el_taetigkeitsart_version_schutz', 'el_stufe_vorgang_schutz', 'el_stundensatz_schutz',
            'el_bewertung_schutz', 'el_ergebnis_fest_schutz', 'el_fundstelle_fest_schutz',
            'el_fundstelle_nachtrag_schutz', 'el_ergebnis_vorgang_schutz', 'el_verknuepfung_schutz',
-           'el_verknuepfung_widerruf_schutz', 'el_ergebnis_kette_schutz')
+           'el_verknuepfung_widerruf_schutz', 'el_ergebnis_kette_schutz', 'el_vormerkung_schutz')
 _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': 'el_nachweis',
             'el_nachweis_nachtrag_schutz': 'el_nachweis',
             'el_taetigkeitsart_version_schutz': 'el_taetigkeitsart_version',
@@ -34,7 +36,7 @@ _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': '
             'el_bewertung_schutz': 'el_bewertung', 'el_ergebnis_fest_schutz': 'el_ergebnis',
             'el_fundstelle_fest_schutz': 'el_fundstelle', 'el_fundstelle_nachtrag_schutz': 'el_fundstelle',
             'el_ergebnis_vorgang_schutz': 'el_ergebnis_vorgang', 'el_verknuepfung_schutz': 'el_verknuepfung',
-            'el_verknuepfung_widerruf_schutz': 'el_verknuepfung_widerruf',
+            'el_verknuepfung_widerruf_schutz': 'el_verknuepfung_widerruf', 'el_vormerkung_schutz': 'el_vormerkung',
             'el_ergebnis_kette_schutz': 'el_ergebnis_kette'}
 
 # Kind-Tabellen, die wie Nachweise an einem festen Elternteil haengen: (Elterntabelle, Fremdschluessel, Nachtrag-Spalte,
@@ -79,8 +81,35 @@ WHEN {_kind_fest(tabelle, 'NEW')} AND NOT COALESCE(NEW.{spalte}, 0)
 BEGIN SELECT RAISE(ABORT, '{text_}'); END"""]
 
 
+_VORMERKUNG_FEST = "(SELECT status FROM el_eintrag WHERE id = NEW.eintrag_id) = 'fest'"
+_VORMERKUNG_TEXT = 'Vormerkung nur an Entwuerfen - feste Eintraege werden verknuepft'
+
+
+def _vormerkung_pg(name):
+    return [f"""CREATE OR REPLACE FUNCTION el_vormerkung_schuetzen() RETURNS trigger AS $$
+BEGIN
+  IF {_VORMERKUNG_FEST} THEN
+    RAISE EXCEPTION '{_VORMERKUNG_TEXT}';
+  END IF;
+  RETURN NEW;
+END $$ LANGUAGE plpgsql""",
+            f"DROP TRIGGER IF EXISTS {name} ON el_vormerkung",
+            f"""CREATE TRIGGER {name} BEFORE INSERT OR UPDATE ON el_vormerkung
+FOR EACH ROW EXECUTE FUNCTION el_vormerkung_schuetzen()"""]
+
+
+def _vormerkung_sqlite(name):
+    return [f'DROP TRIGGER IF EXISTS {name}', f'DROP TRIGGER IF EXISTS {name}_aendern',
+            f"""CREATE TRIGGER {name} BEFORE INSERT ON el_vormerkung WHEN {_VORMERKUNG_FEST}
+BEGIN SELECT RAISE(ABORT, '{_VORMERKUNG_TEXT}'); END""",
+            f"""CREATE TRIGGER {name}_aendern BEFORE UPDATE ON el_vormerkung WHEN {_VORMERKUNG_FEST}
+BEGIN SELECT RAISE(ABORT, '{_VORMERKUNG_TEXT}'); END"""]
+
+
 def _pg(name):
     tabelle = _TABELLE[name]
+    if name == 'el_vormerkung_schutz':
+        return _vormerkung_pg(name)
     if name.endswith('_nachtrag_schutz'):
         return _nachtrag_pg(name)
     if name == 'el_eintrag_fest_schutz':
@@ -108,6 +137,8 @@ FOR EACH ROW EXECUTE FUNCTION {funktion}()"""]
 
 def _sqlite(name):
     tabelle = _TABELLE[name]
+    if name == 'el_vormerkung_schutz':
+        return _vormerkung_sqlite(name)
     if name.endswith('_nachtrag_schutz'):
         return _nachtrag_sqlite(name)
     if name == 'el_eintrag_fest_schutz':

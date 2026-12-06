@@ -162,11 +162,13 @@ def _vorgang_wert(v):
     return v.wert
 
 
-def stand(er, stichtag=None, erfasst_bis=None, bis_glied=None):
+def stand(er, stichtag=None, erfasst_bis=None, bis_glied=None, erfasst_vor=None):
     """Angaben eines Ergebnisses zu einem Zeitpunkt (16.5): Anfangswerte + Vorgaenge, geordnet nach „gueltig ab“, dann
     Anlage. stichtag (date): nur Vorgaenge, die bis dahin gelten. erfasst_bis (datetime, sekundengenau): nur Vorgaenge,
     die bis dahin erfasst waren (Stand „wie damals bekannt“). bis_glied (kette_nr): nur Vorgaenge bis zu diesem Glied
     der Ergebnis-Kette -- exakt, auch innerhalb derselben Sekunde (Grundlage der Jahresstaende in EL3).
+    erfasst_vor (datetime, EXKLUSIV): nur Vorgaenge, die davor erfasst waren („Stand am“ = Grenze aus
+    eigenleistung_verknuepfung.stichtag_grenze, Tagesende Europe/Berlin; EL2b).
     Ohne Angabe: heute bekannt + gueltig."""
     s = {'lizenz': er.lizenz, 'lizenz_text': er.lizenz_text, 'stufe': er.stufe,
          **{f: getattr(er, f) for f in SR_FELDER},
@@ -178,6 +180,7 @@ def stand(er, stichtag=None, erfasst_bis=None, bis_glied=None):
     liste = [v for v in vorgaenge(er)
              if (stichtag is None or v.gueltig_ab <= stichtag)
              and (erfasst_bis is None or B._utc_text(v.am) <= B._utc_text(erfasst_bis))
+             and (erfasst_vor is None or B._utc_text(v.am) < B._utc_text(erfasst_vor))
              and (bis_glied is None or glied.get(v.id, bis_glied + 1) <= bis_glied)]
     for v in sorted(liste, key=lambda v: (v.gueltig_ab, v.id)):
         if v.feld == 'lizenz':
@@ -440,7 +443,8 @@ def _vorgang_inhalt(v):
 
 def _verknuepfung_inhalt(k):
     return {'id': k.id, 'eintrag_id': k.eintrag_id, 'ergebnis_id': k.ergebnis_id,
-            'nachtraeglich': bool(k.nachtraeglich), 'grund': k.grund, 'am': B._utc_text(k.am), 'von': k.von}
+            'nachtraeglich': bool(k.nachtraeglich), 'herkunft': k.herkunft,
+            'uebernommen_von_id': k.uebernommen_von_id, 'grund': k.grund, 'am': B._utc_text(k.am), 'von': k.von}
 
 
 def _widerruf_inhalt(w):
@@ -515,7 +519,8 @@ def kette_pruefen(rt):
         if je_vorgang.get(v.id, 0) != 1:
             fehler.append(f'Vorgang {v.id} ({FELDER_TEXT.get(v.feld, v.feld)}): {je_vorgang.get(v.id, 0)} '
                           'Kettenglieder statt genau einem.')
-    return fehler
+    from omn.eigenleistung_verknuepfung import verknuepfungs_glieder_pruefen
+    return fehler + verknuepfungs_glieder_pruefen(rt, glieder)
 
 
 def nummern_pruefen(rt):
@@ -553,9 +558,11 @@ def _grund(grund, was='den Grund'):
     return grund
 
 
-def festschreiben(er, von):
+def festschreiben(er, von, uebertragung_abgewaehlt=frozenset()):
     """Schreibt einen Entwurf fest (Aufrufer committet; bei ErgebnisFehler rollback). Bei einer Berichtigung wird das
-    alte Ergebnis in derselben Transaktion storniert. Liefert die Liste der neuen Kettenglieder."""
+    alte Ergebnis in derselben Transaktion storniert, und seine aktiven Verknuepfungen werden auf das neue uebertragen
+    (neue Verknuepfung + Widerruf der alten), ausser den abgewaehlten Eintragsgruppen ({'<wurzel_id>'}, EL2b).
+    Liefert die Liste der neuen Kettenglieder (das letzte ist das des Ergebnisses; Uebertragungen folgen danach)."""
     rt = B._sperren(db.session.get(Rechtstraeger, er.rechtstraeger_id))
     stand_db = db.session.query(ElErgebnis.status).filter_by(id=er.id).scalar()
     if er.status != 'entwurf' or stand_db != 'entwurf':
@@ -580,6 +587,9 @@ def festschreiben(er, von):
     er.status = 'fest'          # ab dem Flush mit status 'fest' lehnt der Trigger jede Aenderung ab
     db.session.flush()
     glieder.append(glied_anlegen(rt, 'ergebnis', zeitpunkt, ergebnis_id=er.id))
+    if er.ersetzt_id:
+        from omn.eigenleistung_verknuepfung import bei_ergebnis_berichtigung
+        bei_ergebnis_berichtigung(rt, er, alt, von, zeitpunkt, uebertragung_abgewaehlt)
     return glieder
 
 
@@ -854,11 +864,18 @@ def pruefung(rt):
            for er in ElErgebnis.query.filter_by(rechtstraeger_id=rt.id, status='entwurf')
            if (EL.heute() - date.fromisoformat(B._utc_text(er.erfasst_am)[:10])).days > EL.ENTWURF_MAHNEN_TAGE]
     return ('Ergebnisse und Schutzrechte', 'Eigene Ergebnis-Kette über jedes Ereignis (Festschreiben, Vorgänge, '
-            'Fundstellen, Storno), lückenlose Nummern je Jahr, Versionsketten und Fundstellen-Dateien.',
+            'Fundstellen, Storno, Verknüpfungen, Widerrufe), lückenlose Nummern je Jahr, Versionsketten, '
+            'Fundstellen-Dateien und Verknüpfungen mit Einträgen.',
             [punkt('Ergebnis-Kette vollständig und unverändert', kette_pruefen(rt)),
              punkt('Ergebnis-Nummern je Jahr lückenlos', nummern_pruefen(rt)),
              punkt('Versionsketten: Vorgänger festgeschrieben und kreisfrei', _versionsketten_pruefen(rt)),
              punkt('Angaben stimmig (Anfangswerte + Vorgänge)', _angaben_pruefen(rt)),
              punkt('Fundstellen-Dateien vorhanden, Prüfsummen stimmen', fundstellen_dateien_pruefen(rt)),
              punkt('Hinweise zu Ergebnissen', _hinweise_pruefung(rt), hinweis=True),
-             punkt('Keine alten Ergebnis-Entwürfe', alt, hinweis=True)])
+             punkt('Keine alten Ergebnis-Entwürfe', alt, hinweis=True)]
+            + [punkt(t, f, h) for t, f, h in _verknuepfung_pruefpunkte(rt)])
+
+
+def _verknuepfung_pruefpunkte(rt):
+    from omn.eigenleistung_verknuepfung import pruefpunkte
+    return pruefpunkte(rt)

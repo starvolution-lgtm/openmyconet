@@ -140,6 +140,9 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/eigenleistung/ergebnis/1/lizenz',
     '/admin/eigenleistung/ergebnis/1/stufe',
     '/admin/eigenleistung/ergebnis/1/schutzrecht',
+    '/admin/eigenleistung/1/verknuepfen',
+    '/admin/eigenleistung/ergebnis/1/verknuepfen',
+    '/admin/eigenleistung/1/verknuepfung/1/widerrufen',
 ]
 
 

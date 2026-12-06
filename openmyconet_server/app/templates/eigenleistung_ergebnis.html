@@ -134,14 +134,26 @@
 </div>
 {% endif %}
 
-<div class="e-abschnitt">
-  <h3>Verknüpfte Einträge und Auswertung</h3>
-  <p class="e-leise">Die Verknüpfung mit Einträgen und die Auswertung je Ergebnis (Stunden nach Erfassungsart und Herkunft, Beteiligte) folgen mit Stufe EL2b. {{ ER.HINWEIS_AUFWAND }}</p>
+{% if er.status == 'fest' %}{% include "_eigenleistung_ergebnis_auswertung.html" %}{% endif %}
+{% if er.status == 'entwurf' and uebertragung %}
+<div class="e-abschnitt" id="uebertragung">
+  <h3>Verknüpfungen übertragen</h3>
+  <p class="e-leise">Diese Einträge sind mit {{ ER.nummer(ersetzt) }} verknüpft. Beim Festschreiben werden die ausgewählten auf die Berichtigung
+    übertragen: neue Verknüpfung + Widerruf der alten mit Verweis, in derselben Transaktion. Nicht übertragene bleiben beim stornierten Ergebnis stehen (Hinweis in der Prüfung).</p>
 </div>
+{% endif %}
 
 <div class="e-knopfzeile">
   {% if er.status == 'entwurf' %}
-  {% if not fehler %}{{ post_knopf(url_for('admin.eigenleistung_ergebnis_festschreiben', ergebnis_id=er.id), 'Festschreiben', klasse='btn', frage='Ergebnis festschreiben? Danach ist es unveränderbar; Änderungen nur noch als datierter Vorgang oder per Korrektur.') }}{% endif %}
+  {% if not fehler and uebertragung %}
+  <form method="post" action="{{ url_for('admin.eigenleistung_ergebnis_festschreiben', ergebnis_id=er.id) }}" class="e-uebertragung js-confirm-submit" data-confirm="Ergebnis festschreiben? Danach ist es unveränderbar; die ausgewählten Verknüpfungen werden übertragen.">
+    <input type="hidden" name="uebertragung_formular" value="1">
+    <fieldset><legend>Übertragen (vorausgewählt, abwählbar):</legend>
+    {% for g in uebertragung %}<label><input type="checkbox" name="uebertragen" value="{{ g.wurzel.id }}" checked>
+      <span class="e-mono">{{ EL.nummer(g.wurzel) }}</span> {{ g.wurzel.taetigkeit }} <span class="e-leise">({{ EL.zeitraum_text(g.wurzel, gesamt=True) }})</span></label>{% endfor %}
+    </fieldset>
+    <button type="submit" class="btn">Festschreiben</button></form>
+  {% elif not fehler %}{{ post_knopf(url_for('admin.eigenleistung_ergebnis_festschreiben', ergebnis_id=er.id), 'Festschreiben', klasse='btn', frage='Ergebnis festschreiben? Danach ist es unveränderbar; Änderungen nur noch als datierter Vorgang oder per Korrektur.') }}{% endif %}
   <a class="btn sekundaer" href="{{ url_for('admin.eigenleistung_ergebnis_bearbeiten', ergebnis_id=er.id) }}">Bearbeiten</a>
   {{ post_knopf(url_for('admin.eigenleistung_ergebnis_loeschen', ergebnis_id=er.id), 'Entwurf löschen', frage='Diesen Entwurf löschen?') }}
   {% elif korrigierbar %}

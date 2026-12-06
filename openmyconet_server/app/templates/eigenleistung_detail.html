@@ -98,6 +98,52 @@
   {% endif %}
 </div>
 
+{% if e.art == 'eintrag' %}
+<div class="e-abschnitt" id="ergebnisse">
+  <h3>Ergebnisse</h3>
+  {% if e.status == 'entwurf' %}
+    {% if vormerkungen %}<p>Vorgemerkt – wird beim Festschreiben verknüpft:</p>
+    <ul>{% for er in vormerkungen %}<li><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=er.id) }}"><span class="e-mono">{{ ER.nummer(er) }}</span> {{ ER.titel(er) }}</a></li>{% endfor %}</ul>
+    {% else %}<p class="e-leise">Kein Ergebnis vorgemerkt.</p>{% endif %}
+    <p class="e-leise">Ändern: „Bearbeiten“ → Abschnitt 6.{% if e.ersetzt_id %} Die Verknüpfungen des berichtigten Eintrags werden in der Festschreib-Vorschau zur Übernahme angeboten.{% endif %}</p>
+  {% else %}
+    {% if vk_gruppen %}
+    <table class="e-verknuepfungen">
+      <tr><th>Ergebnis</th><th>Herkunft</th><th>Angelegt</th><th>Zustand</th><th></th></tr>
+      {% for g in vk_gruppen %}
+      <tr class="{{ '' if g.zustand == 'aktiv' else 'e-inaktiv' }}">
+        <td><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=g.ergebnis.id) }}"><span class="e-mono">{{ ER.nummer(g.ergebnis) }}</span> {{ ER.titel(g.ergebnis) }}</a>
+          {% if g.zeilen|length > 1 %}<br><span class="e-leise">für alle {{ g.zeilen|length }} Jahresteile</span>{% endif %}</td>
+        <td>{{ VK.HERKUNFT_TEXT[g.herkunft] }}{% if g.grund %}<br><span class="e-leise">„{{ g.grund }}“</span>{% endif %}</td>
+        <td>{{ g.am.strftime('%d.%m.%Y') }}{% if g.von %} · {{ g.von }}{% endif %}</td>
+        <td>{{ VK.ZUSTAND_TEXT[g.zustand] }}{% if g.widerruf %}<br><span class="e-leise">{{ g.widerruf.am.strftime('%d.%m.%Y') }} – „{{ g.widerruf.grund }}“</span>{% endif %}</td>
+        <td>{% if g.zustand == 'aktiv' %}<details class="e-inline"><summary>widerrufen</summary>
+          <form method="post" action="{{ url_for('admin.eigenleistung_verknuepfung_widerrufen', eintrag_id=e.id, ergebnis_id=g.ergebnis.id) }}">
+            <input type="text" name="grund" maxlength="300" required placeholder="Grund (Pflicht)" aria-label="Grund des Widerrufs">
+            <button type="submit" class="sekundaer">Widerrufen</button></form></details>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="e-leise">Mit keinem Ergebnis verknüpft.</p>{% endif %}
+    {% if storniert %}<p class="e-leise">Der Eintrag ist storniert – seine Verknüpfungen bleiben sichtbar, zählen aber nirgends mehr.</p>
+    {% else %}
+    {% set frei = vk_waehlbar|rejectattr('id', 'in', vk_aktiv)|list %}
+    {% if frei %}
+    <details class="e-inline"><summary>Ergebnis nachträglich verknüpfen</summary>
+      <form method="post" action="{{ url_for('admin.eigenleistung_verknuepfen', eintrag_id=e.id) }}" class="e-formular">
+        <div class="e-reihe">
+          <label><span>Ergebnis</span><select name="ergebnis_id" required>{% for er in frei %}<option value="{{ er.id }}">{{ ER.nummer(er) }} {{ ER.titel(er) }}</option>{% endfor %}</select></label>
+          <label><span>Grund (Pflicht)</span><input type="text" name="grund" maxlength="300" required placeholder="z. B. Arbeit gehörte zur Revision"></label>
+        </div>
+        <button type="submit" class="sekundaer">Verknüpfen</button>
+        <span class="e-leise">Ändert den festgeschriebenen Eintrag nicht; gilt für alle Jahresteile.</span>
+      </form></details>
+    {% endif %}{% endif %}
+  {% endif %}
+  <p class="e-leise">{{ VK.HINWEIS_MEHRFACH }}</p>
+</div>
+{% endif %}
+
 <div class="e-knopfzeile">
   {% if e.status == 'entwurf' %}
   <a class="btn" href="{{ url_for('admin.eigenleistung_festschreiben_vorschau', ids=e.id) }}">Prüfen und festschreiben …</a>

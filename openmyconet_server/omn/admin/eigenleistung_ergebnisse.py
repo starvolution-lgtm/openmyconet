@@ -3,12 +3,15 @@ Logik: omn/eigenleistung_ergebnisse.py. Reiter im Menuepunkt „Eigenleistung“
 aendernde Aktionen nur per POST, jede Aenderung im Audit-Log.
 """
 import os
+from datetime import date
 
 from flask import abort, flash, redirect, render_template, request, send_file, url_for
 
 from omn import buchhaltung as B
 from omn import eigenleistung as EL
+from omn import eigenleistung_bewertung as BW
 from omn import eigenleistung_ergebnisse as ER
+from omn import eigenleistung_verknuepfung as VK
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.admin.eigenleistung import UNTERSEITEN, _rt, _von, _zahl
@@ -77,7 +80,31 @@ def eigenleistung_ergebnis(ergebnis_id):
                   vorgaengerkette=ER.vorgaengerkette(er), nachfolger=ER.nachfolger(er) if er.status == 'fest' else [],
                   storno=ER.storno_vorgang(er), berichtigt_durch=ER.berichtigung_von(er),
                   ersetzt=db.session.get(ElErgebnis, er.ersetzt_id) if er.ersetzt_id else None,
-                  korrigierbar=ok, warum=warum, berichtigung=ER.berichtigung_entwurf(er), heute=EL.heute())
+                  korrigierbar=ok, warum=warum, berichtigung=ER.berichtigung_entwurf(er), heute=EL.heute(),
+                  **_verknuepfung_daten(rt, er))
+
+
+def _verknuepfung_daten(rt, er):
+    """EL2b: Auswertung je Ergebnis (heute oder „Stand am“, BW ausdruecklich), Verknuepfungen, Uebertragung."""
+    stand_roh = (request.args.get('stand') or '').strip()
+    try:
+        stichtag = date.fromisoformat(stand_roh) if stand_roh else None
+    except ValueError:
+        stichtag = None
+    zeitpunkt = VK.stichtag_grenze(stichtag) if stichtag else None
+    bw_roh = (request.args.get('bw') or '').strip()
+    bw, bw_hinweis = VK.bewertung_waehlen(rt, int(bw_roh) if bw_roh.isdigit() else None, zeitpunkt)
+    if bw_roh.isdigit() and bw is None:
+        abort(404)
+    daten = {'VK': VK, 'BW': BW, 'stichtag': stichtag, 'bw': bw, 'bw_hinweis': bw_hinweis,
+             'bewertungen': BW.bewertungen(rt), 'vk_gruppen': VK.gruppen(VK._zeilen(ergebnis_id=er.id), zeitpunkt),
+             'uebertragung': VK.uebertragung_angebot(er) if er.status == 'entwurf' else []}
+    if er.status == 'fest':
+        daten['auswertung'] = VK.auswertung(er, bw, zeitpunkt)
+        daten['vorgaenger_auswertungen'] = VK.vorgaenger_auswertungen(er, bw, zeitpunkt)
+        daten['damals'] = VK.ergebnis_damals(er, zeitpunkt) if zeitpunkt else None
+        daten['damals_stand'] = ER.stand(er, erfasst_vor=zeitpunkt) if zeitpunkt else None
+    return daten
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -239,8 +266,13 @@ def eigenleistung_ergebnis_loeschen(ergebnis_id):
 def eigenleistung_ergebnis_festschreiben(ergebnis_id):
     rt = _rt()
     er = _ergebnis_oder_404(ergebnis_id, rt)
+    # EL2b: Verknuepfungen des alten Ergebnisses uebertragen -- vorausgewaehlt, abwaehlbar
+    angebot = VK.uebertragung_angebot(er)
+    gewaehlt = set(request.form.getlist('uebertragen'))
+    abgewaehlt = ({str(g['wurzel'].id) for g in angebot} - gewaehlt) if request.form.get('uebertragung_formular') \
+        else set()
     try:
-        glieder = ER.festschreiben(er, _von())
+        glieder = ER.festschreiben(er, _von(), abgewaehlt)
         db.session.commit()
     except ER.ErgebnisFehler as f:
         db.session.rollback()
@@ -252,6 +284,10 @@ def eigenleistung_ergebnis_festschreiben(ergebnis_id):
                        f'Grund: {er.korrektur_grund}')
     protokollieren('eigenleistung_ergebnis_festgeschrieben', f'{ER.nummer(er)} {_protokoll_text(er)} '
                    f'(Kettenglied {glieder[-1].kette_nr})')
+    for g in angebot:
+        if str(g['wurzel'].id) not in abgewaehlt:
+            protokollieren('eigenleistung_verknuepfung', f'{EL.nummer(g["wurzel"])} übertragen von '
+                           f'{ER.nummer(g["ergebnis"])} auf {ER.nummer(er)} (Berichtigung)')
     flash(f'{ER.nummer(er)} festgeschrieben.', 'info')
     return _zurueck(er)
 

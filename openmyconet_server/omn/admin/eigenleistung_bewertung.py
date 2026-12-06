@@ -113,7 +113,10 @@ def eigenleistung_jahr(jahr=None):
     if jahr not in jahre:
         abort(404)
     bw = _bw_aus_anfrage(rt)
-    return _seite_bw('eigenleistung_jahr.html', rt, jahr=jahr, jahre=jahre, bw=bw, a=BW.jahresauswertung(rt, jahr, bw))
+    from omn import eigenleistung_ergebnisse as ER
+    from omn import eigenleistung_verknuepfung as VK
+    return _seite_bw('eigenleistung_jahr.html', rt, jahr=jahr, jahre=jahre, bw=bw, a=BW.jahresauswertung(rt, jahr, bw),
+                     ER=ER, nach=VK.jahr_nach_ergebnis(rt, jahr, bw))
 
 
 @admin_bp.route('/admin/eigenleistung/seit-projektbeginn')

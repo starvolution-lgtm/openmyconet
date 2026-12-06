@@ -1339,12 +1339,17 @@ class ElErgebnisVorgang(db.Model):
 
 
 class ElVerknuepfung(db.Model):
-    """Eintrag <-> Ergebnis (6, viele-zu-viele). Nie aendern (Trigger); Widerruf als eigene Zeile. Logik: Stufe EL2b."""
+    """Eintrag <-> Ergebnis (6, viele-zu-viele). Nie aendern (Trigger); Widerruf als eigene Zeile. Eine Zeile je
+    Jahresteil, immer gemeinsam angelegt/widerrufen. herkunft: erfassung (vorgemerkt, beim Festschreiben) |
+    nachtraeglich | uebernahme (aus Berichtigung von Eintrag oder Ergebnis, uebernommen_von_id = fruehere Verknuepfung).
+    Logik: omn/eigenleistung_verknuepfung.py (Stufe EL2b)."""
     __tablename__ = 'el_verknuepfung'
     id = db.Column(db.Integer, primary_key=True)
     eintrag_id = db.Column(db.Integer, db.ForeignKey('el_eintrag.id'), nullable=False, index=True)
     ergebnis_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=False, index=True)
     nachtraeglich = db.Column(db.Boolean, nullable=False, default=False)
+    herkunft = db.Column(db.String(14), nullable=False, default='nachtraeglich', server_default='nachtraeglich')
+    uebernommen_von_id = db.Column(db.Integer, db.ForeignKey('el_verknuepfung.id'), nullable=True)
     grund = db.Column(db.String(300), nullable=True)
     am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     von = db.Column(db.String(80), nullable=True)
@@ -1356,6 +1361,18 @@ class ElVerknuepfungWiderruf(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     verknuepfung_id = db.Column(db.Integer, db.ForeignKey('el_verknuepfung.id'), nullable=False, unique=True)
     grund = db.Column(db.String(300), nullable=False)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)
+
+
+class ElVormerkung(db.Model):
+    """Entwurf -> Ergebnis vorgemerkt (Stufe EL2b). Frei aenderbar, solange der Eintrag Entwurf ist (Trigger lehnt
+    Vormerkungen an festen Eintraegen ab); beim Festschreiben werden daraus Verknuepfungen, die Vormerkung entfaellt."""
+    __tablename__ = 'el_vormerkung'
+    __table_args__ = (db.UniqueConstraint('eintrag_id', 'ergebnis_id', name='uq_el_vormerkung'),)
+    id = db.Column(db.Integer, primary_key=True)
+    eintrag_id = db.Column(db.Integer, db.ForeignKey('el_eintrag.id'), nullable=False, index=True)
+    ergebnis_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=False, index=True)
     am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     von = db.Column(db.String(80), nullable=True)
 

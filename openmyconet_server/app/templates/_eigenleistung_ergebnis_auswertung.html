@@ -1,0 +1,89 @@
+{# EL2b: Auswertung je Ergebnis + Verknuepfungen. Erwartet er, auswertung, vorgaenger_auswertungen, vk_gruppen, bw, stichtag, damals. #}
+<div class="e-abschnitt" id="verknuepfungen">
+  <div class="e-kopfzeile"><h3>Verknüpfte Einträge und Auswertung</h3>
+    <form method="get" class="e-knopfzeile e-filter" action="#verknuepfungen">
+      <label>Stand am <input type="date" name="stand" value="{{ stichtag.isoformat() if stichtag else '' }}"></label>
+      {% if bewertungen %}<label>bewertet nach <select name="bw"><option value="">{{ 'zum Stichtag aktuelle' if stichtag else 'aktuelle' }}</option>
+        {% for x in bewertungen|reverse %}<option value="{{ x.nr }}"{% if bw and x.nr == bw.nr and request.args.get('bw') %} selected{% endif %}>{{ BW.bw_nummer(x) }}</option>{% endfor %}</select></label>{% endif %}
+      <button type="submit" class="sekundaer">Anzeigen</button>
+      {% if stichtag or request.args.get('bw') %}<a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=er.id) }}#verknuepfungen">heute</a>{% endif %}
+    </form></div>
+
+  <p class="e-stand"><b>Stand:</b> {% if stichtag %}{{ stichtag.strftime('%d.%m.%Y') }} (Tagesende deutscher Zeit) – Einträge, Storni, Verknüpfungen, Widerrufe und Angaben des Ergebnisses so, wie sie bis zum Ende dieses Tages festgeschrieben bzw. angelegt waren{% if damals %}; Ergebnis-Kette bis Glied {{ damals.glied }}{% endif %}{% else %}heute{% endif %}
+    · <b>Bewertung:</b> {% if bw %}{{ BW.bw_nummer(bw) }} (angelegt {{ bw.angelegt_am.strftime('%d.%m.%Y') }}){% else %}noch nicht bewertet – keine Bewertungsversion{% if stichtag %} zum Stichtag{% endif %}{% endif %}</p>
+  {% if bw_hinweis %}<div class="e-kasten gelb">{{ bw_hinweis }}</div>{% endif %}
+  {% if damals and not damals.fest %}<div class="e-kasten">Am {{ stichtag.strftime('%d.%m.%Y') }} war dieses Ergebnis noch nicht festgeschrieben.</div>{% endif %}
+  {% if damals and damals.storniert %}<div class="e-kasten rot">Am {{ stichtag.strftime('%d.%m.%Y') }} war dieses Ergebnis bereits storniert.</div>{% endif %}
+  {% if damals_stand and not (damals and not damals.fest) %}<p class="e-leise">Damaliger Stand: Lizenz {{ ER.lizenz_text(damals_stand.lizenz, damals_stand.lizenz_text) }} · Stufe {{ EL.wahl_text(EL.STUFEN, damals_stand.stufe) }}{% if er.typ == 'schutzrecht' %} · Status {{ ER.wahl_text(ER.SR_STATUS, damals_stand.sr_status) }}{% endif %}</p>{% endif %}
+
+  {% set a = auswertung %}
+  <div class="e-raster">
+    <div class="e-kachel"><div class="e-was">Deine Zeit für dieses Ergebnis</div><div class="e-zahl">{{ a.summen.gesamt|stunden }}</div>
+      <div class="e-klein">eigene Arbeitsleistung: <b>{{ a.summen.eigen|stunden }}</b><br>KI-unterstützt: <b>{{ a.summen.ki|stunden }}</b><br>nur deine Arbeitszeit – keine KI-Ausführungszeit</div></div>
+    <div class="e-kachel"><div class="e-was">Nach Erfassungsart</div>
+      <div class="e-klein">zeitlich dokumentiert: <b>{{ a.summen.dokumentiert|stunden }}</b><br>rekonstruiert: <b>{{ a.summen.rekonstruiert|stunden }}</b><br>geschätzt: <b>{{ a.summen.geschaetzt|stunden }}</b></div></div>
+    <div class="e-kachel"><div class="e-was">Beiträge Dritter</div><div class="e-zahl">{{ a.summen.dritter|stunden if a.summen.dritter else '–' }}</div>
+      <div class="e-klein">{% if a.unbekannt_eintraege %}<b>+ {{ a.unbekannt_eintraege }} {{ 'Beitrag' if a.unbekannt_eintraege == 1 else 'Beiträge' }} mit unbekanntem Umfang</b> – nicht als 0 h gezählt<br>{% endif %}getrennt, nie Teil deiner Eigenleistung, nie bewertet</div></div>
+    <div class="e-kachel"><div class="e-was">Kalkulatorischer Wert</div>
+      {% if bw %}<div class="e-zahl">{{ a.wert.cent|euro }}</div><div class="e-klein">nach <b>{{ BW.bw_nummer(bw) }}</b> · {{ a.wert.bewertete_minuten|stunden }} bewertet{% if a.wert.ohne_satz_minuten %}<br>{{ a.wert.ohne_satz_minuten|stunden }} ohne gültigen Satz{% endif %}<br>Aufwand, nicht Marktwert</div>
+      {% else %}<div class="e-zahl">–</div><div class="e-klein">noch nicht bewertet</div>{% endif %}</div>
+  </div>
+  <p class="e-leise">{% if a.von %}Zeitraum {{ a.von.strftime('%d.%m.%Y') }}–{{ a.bis.strftime('%d.%m.%Y') }} · {% endif %}{{ a.gruppen }} {{ 'Eintrag' if a.gruppen == 1 else 'Einträge' }}{% if a.eintraege|length != a.gruppen %} ({{ a.eintraege|length }} Jahresteile){% endif %}.
+    <b>{{ VK.HINWEIS_MEHRFACH }}</b></p>
+
+  {% if a.beteiligte %}
+  <h4>Beteiligte</h4>
+  <table>
+    <tr><th>Person</th><th>Herkunft</th><th class="e-betrag">Zeit</th><th class="e-betrag">Einträge</th><th class="e-betrag">Jahresteile</th></tr>
+    {% for b in a.beteiligte %}<tr><td>{{ b.person }}</td><td>{{ EL.wahl_text(EL.HERKUENFTE, b.herkunft) }}</td>
+      <td class="e-betrag">{% if b.minuten %}{{ b.minuten|stunden }}{% endif %}{% if b.unbekannt %}{{ ' + ' if b.minuten }}{{ b.unbekannt }} × Umfang unbekannt{% endif %}{% if not b.minuten and not b.unbekannt %}–{% endif %}</td>
+      <td class="e-betrag">{{ b.eintraege }}</td><td class="e-betrag">{{ b.teile if b.teile != b.eintraege else '–' }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+
+  <h4>Verknüpfungen</h4>
+  {% if vk_gruppen %}
+  <table class="e-verknuepfungen">
+    <tr><th>Eintrag</th><th>Tätigkeit</th><th class="e-betrag">Zeit</th><th>Herkunft</th><th>Zustand</th><th></th></tr>
+    {% for g in vk_gruppen %}{% set w = g.wurzel %}
+    <tr class="{{ '' if g.zustand == 'aktiv' else 'e-inaktiv' }}">
+      <td><a class="e-mono" href="{{ url_for('admin.eigenleistung_detail', eintrag_id=w.id) }}">{{ EL.nummer(w) }}</a>{% if g.zeilen|length > 1 %}<br><span class="e-leise">{{ g.zeilen|length }} Jahresteile</span>{% endif %}</td>
+      <td>{{ w.taetigkeit }}<br><span class="e-leise">{{ EL.zeitraum_text(w, gesamt=True) }} · {{ EL.wahl_text(EL.HERKUENFTE, w.herkunft) }}</span></td>
+      <td class="e-betrag">{{ (w.gesamt_minuten if w.teil_anzahl else w.minuten)|stunden }}</td>
+      <td>{{ VK.HERKUNFT_TEXT[g.herkunft] }} · {{ g.am.strftime('%d.%m.%Y') }}{% if g.grund %}<br><span class="e-leise">„{{ g.grund }}“</span>{% endif %}</td>
+      <td>{{ VK.ZUSTAND_TEXT[g.zustand] }}{% if g.widerruf and g.zustand == 'widerrufen' %}<br><span class="e-leise">{{ g.widerruf.am.strftime('%d.%m.%Y') }} – „{{ g.widerruf.grund }}“</span>{% endif %}</td>
+      <td>{% if g.zustand == 'aktiv' and not stichtag %}<details class="e-inline"><summary>widerrufen</summary>
+        <form method="post" action="{{ url_for('admin.eigenleistung_verknuepfung_widerrufen', eintrag_id=w.id, ergebnis_id=er.id) }}">
+          <input type="hidden" name="zurueck" value="ergebnis">
+          <input type="text" name="grund" maxlength="300" required placeholder="Grund (Pflicht)" aria-label="Grund des Widerrufs">
+          <button type="submit" class="sekundaer">Widerrufen</button></form></details>{% endif %}</td>
+    </tr>{% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch keine Einträge verknüpft.</p>{% endif %}
+
+  {% if er.status == 'fest' and not storno and not stichtag %}
+  <details class="e-inline"><summary>Eintrag nachträglich verknüpfen</summary>
+    <form method="post" action="{{ url_for('admin.eigenleistung_ergebnis_verknuepfen', ergebnis_id=er.id) }}" class="e-formular">
+      <div class="e-reihe">
+        <label><span>Eintragsnummer</span><input type="text" name="eintrag" required placeholder="EL-2026-0012" pattern="[Ee][Ll]-\d{4}-\d{1,6}"></label>
+        <label><span>Grund (Pflicht)</span><input type="text" name="grund" maxlength="300" required></label>
+      </div>
+      <button type="submit" class="sekundaer">Verknüpfen</button>
+      <span class="e-leise">Gilt für alle Jahresteile des Eintrags; der festgeschriebene Eintrag bleibt unverändert.</span>
+    </form></details>
+  {% endif %}
+
+  {% if vorgaenger_auswertungen %}
+  <h4>Vorgängerkette – jede Version mit eigener Zahl</h4>
+  <table>
+    <tr><th>Version</th><th class="e-betrag">Deine Zeit</th><th class="e-betrag">Beiträge Dritter</th><th class="e-betrag">Wert</th></tr>
+    {% for v, va in vorgaenger_auswertungen %}
+    <tr><td><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=v.id) }}"><span class="e-mono">{{ ER.nummer(v) }}</span> {{ ER.titel(v) }}</a></td>
+      <td class="e-betrag">{{ va.summen.gesamt|stunden }}</td>
+      <td class="e-betrag">{{ va.summen.dritter|stunden if va.summen.dritter else '–' }}{% if va.unbekannt_eintraege %} + {{ va.unbekannt_eintraege }} × unbekannt{% endif %}</td>
+      <td class="e-betrag">{{ va.wert.cent|euro if bw else '–' }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="e-leise">Keine Summe über die Kette: Einträge können zu mehreren Versionen gehören.</p>
+  {% endif %}
+</div>

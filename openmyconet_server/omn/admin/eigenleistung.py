@@ -11,6 +11,8 @@ from flask import abort, flash, redirect, render_template, request, send_file, s
 
 from omn import buchhaltung as B
 from omn import eigenleistung as EL
+from omn import eigenleistung_ergebnisse as ER
+from omn import eigenleistung_verknuepfung as VK
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db
@@ -139,6 +141,9 @@ def eigenleistung_detail(eintrag_id):
     kette_ok = (not EL.kette_pruefen(rt)) if e.status == 'fest' else None
     ok, warum = EL.korrigierbar(e)
     return _seite('eigenleistung_detail.html', rt, e=e, teile=teile, kette_ok=kette_ok, nachweise=EL.nachweise(e),
+                  ER=ER, VK=VK, vk_gruppen=VK.gruppen(VK.verknuepfungen_eintrag(e)), vormerkungen=VK.vormerkungen(e),
+                  vk_waehlbar=VK.waehlbare_ergebnisse(rt) if e.status == 'fest' and e.art == 'eintrag' else [],
+                  vk_aktiv={er.id for er in VK.aktive_ergebnisse(e)} if e.status == 'fest' else set(),
                   verlauf=EL.verlauf(e), storniert=EL.ist_storniert(e), korrigierbar=ok, warum=warum,
                   bezug=db.session.get(ElEintrag, e.bezug_id) if e.bezug_id else None,
                   ersetzt=db.session.get(ElEintrag, e.ersetzt_id) if e.ersetzt_id else None,
@@ -276,7 +281,9 @@ def _formular(rt, modus, e=None, original=None):
                   form=request.form if request.method == 'POST' else None, zwischen=zwischen,
                   werte=request.form if request.method == 'POST' else _vorbelegung(e),
                   arten=EL.taetigkeitsarten(), bereiche=B.bereiche(), personen=EL.externe_personen(rt),
-                  heute=EL.heute())
+                  heute=EL.heute(), ER=ER, vk_waehlbar=VK.waehlbare_ergebnisse(rt),
+                  vorgemerkt=({int(i) for i in request.form.getlist('ergebnis_ids') if i.isdigit()}
+                              if request.method == 'POST' else {er.id for er in VK.vormerkungen(e)} if e else set()))
 
 
 def _nachweise_protokollieren(e, liste):
@@ -306,6 +313,7 @@ def eigenleistung_neu():
         db.session.add(e)
         db.session.flush()
         angelegt, zwischen = _nachweis_aus_formular(e)
+        VK.vormerken(e, request.form.getlist('ergebnis_ids'), _von())
         db.session.commit()
     except EL.ElFehler as f:
         db.session.rollback()
@@ -334,6 +342,7 @@ def eigenleistung_bearbeiten(eintrag_id):
             _formular_lesen(e, rt)
             EL.pruefen(e, zum_festschreiben=False)
         angelegt, zwischen = _nachweis_aus_formular(e)
+        VK.vormerken(e, request.form.getlist('ergebnis_ids'), _von())
         db.session.commit()
     except EL.ElFehler as f:
         db.session.rollback()
@@ -444,7 +453,8 @@ def eigenleistung_festschreiben_vorschau():
     if not auswahl:
         flash('Bitte mindestens einen Entwurf auswählen.', 'error')
         return redirect(url_for('admin.eigenleistung_liste', status='entwurf'))
-    return _seite('eigenleistung_festschreiben.html', rt, vorschau=EL.vorschau(rt, auswahl), eingaben={})
+    return _seite('eigenleistung_festschreiben.html', rt, vorschau=EL.vorschau(rt, auswahl), eingaben={},
+                  ER=ER, vk=VK.vorschau(auswahl), uebernahme_gewaehlt=None)
 
 
 @admin_bp.route('/admin/eigenleistung/festschreiben', methods=['POST'])
@@ -456,14 +466,19 @@ def eigenleistung_festschreiben():
         flash('Bitte mindestens einen Entwurf auswählen.', 'error')
         return redirect(url_for('admin.eigenleistung_liste', status='entwurf'))
     begruendungen = {k[len('begruendung_'):]: v for k, v in request.form.items() if k.startswith('begruendung_')}
+    # Uebernahmen bei Berichtigungen: vorausgewaehlt, abwaehlbar (Robby 06.12.2026)
+    gewaehlt = set(request.form.getlist('uebernahme'))
+    abgewaehlt = set(request.form.getlist('uebernahme_angeboten')) - gewaehlt
     try:
         neu = EL.festschreiben(auswahl, _von(), begruendungen)
+        vk_neu = VK.beim_festschreiben(rt, auswahl, _von(), abgewaehlt)
         db.session.commit()
     except EL.ElFehler as f:
         db.session.rollback()
         flash(f'Nichts festgeschrieben: {f}', 'error')
         auswahl = _auswahl(rt, request.form)
-        return _seite('eigenleistung_festschreiben.html', rt, vorschau=EL.vorschau(rt, auswahl), eingaben=request.form)
+        return _seite('eigenleistung_festschreiben.html', rt, vorschau=EL.vorschau(rt, auswahl), eingaben=request.form,
+                      ER=ER, vk=VK.vorschau(auswahl), uebernahme_gewaehlt=gewaehlt)
     for e in neu:
         if e.art == 'storno':
             protokollieren('eigenleistung_storniert', f'{EL.nummer(e)} hebt {EL.nummer(db.session.get(ElEintrag, e.bezug_id))} '
@@ -471,6 +486,9 @@ def eigenleistung_festschreiben():
         else:
             protokollieren('eigenleistung_festgeschrieben', f'{EL.nummer(e)} {_protokoll_text(e)}'
                            + (f' – Begründungen: {e.begruendungen}' if e.begruendungen else ''))
+    for g in VK.gruppen(vk_neu):
+        protokollieren('eigenleistung_verknuepfung', f'{EL.nummer(g["wurzel"])} ↔ {ER.nummer(g["ergebnis"])} '
+                       f'({VK.HERKUNFT_TEXT[g["herkunft"]]}{" – " + g["grund"] if g["grund"] else ""})')
     flash(f'{len(neu)} Eintrag/Einträge festgeschrieben: {", ".join(EL.nummer(e) for e in neu)}.', 'info')
     return redirect(url_for('admin.eigenleistung_liste'))
 

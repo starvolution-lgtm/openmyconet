@@ -328,7 +328,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - Tests `test_eigenleistung_el1b.py` (15) + `test_parallel_bewertungsversionen_lueckenlos` (PG). Gegenproben H01–H19.
   Vorschau: launch.json `stufe-el1b-vorschau` (5107) / `-ohne-bw` (5108).
 
-## Eigenleistung Stufe EL2a (freigegeben 06.12.2026 inkl. der 5 Festlegungen aus Bericht 1b; Plan `Arbeitsleistung/EL2_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL2a_Pruefung/`)
+## Eigenleistung Stufe EL2a (freigegeben + live 06.12.2026, Commit d341062 + 7028f21, inkl. der 5 Festlegungen aus Bericht 1b; Plan `Arbeitsleistung/EL2_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL2a_Pruefung/`)
 - Code: `omn/eigenleistung_ergebnisse.py` (Logik), `omn/admin/eigenleistung_ergebnisse.py` (Reiter „Ergebnisse“:
   `/admin/eigenleistung/ergebnisse`, `/ergebnisse/neu`, `/ergebnis/<id>` + `/bearbeiten`, `/loeschen`, `/festschreiben`,
   `/fundstelle`, `/fundstelle/<id>/entfernen|zurueckziehen`, `/lizenz`, `/stufe`, `/schutzrecht`, `/korrigieren`).
@@ -338,7 +338,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   (commit/tag/release/doi/link/datei ≤ 20 MB gespeichert unter `instance/eigenleistung/<kurz>/ergebnisse/<sha>.<ext>`,
   0444; datei_extern = nur Name + SHA-256; ZIP erlaubt), `el_ergebnis_vorgang` (datierte Änderungen mit `gueltig_ab`
   + Grund: lizenz, stufe, sr_*, fundstelle_hinzu/_zurueck, storniert), `el_ergebnis_kette` (eigene SHA-256-Kette über
-  **jedes** Ereignis), `el_verknuepfung` + `el_verknuepfung_widerruf` (Tabellen schon da, Logik EL2b). Alle per
+  **jedes** Ereignis), `el_verknuepfung` + `el_verknuepfung_widerruf` (Logik EL2b, s. u.). Alle per
   Trigger nach dem Festschreiben unveränderbar; Fundstelle an festes Ergebnis nur als Nachtrag mit Vorgang.
 - `stand(er, stichtag, erfasst_bis, bis_glied)` rekonstruiert die Angaben zu jedem Zeitpunkt (Anfangswerte +
   Vorgänge nach `gueltig_ab`, dann Anlage); `bis_glied` exakt je Kettenglied (Grundlage Jahresstände EL3).
@@ -352,11 +352,51 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   2 PG-Paralleltests. Gegenproben G01–G24. Vorschau: launch.json `stufe-el2a-vorschau` (5109).
 - PG-Falle: Entwurf löschen braucht `flush()` nach dem Löschen der Fundstellen, sonst FK-Fehler (SQLite merkt es nicht).
 
+## Eigenleistung Stufe EL2b (freigegeben 06.12.2026 nach zwei Anpassungen; Plan `Arbeitsleistung/EL2b_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL2b_Pruefung/`)
+- Code: `omn/eigenleistung_verknuepfung.py` (Logik, Modul `VK`), `omn/admin/eigenleistung_verknuepfung.py` (nur POST:
+  `/admin/eigenleistung/<id>/verknuepfen`, `/admin/eigenleistung/ergebnis/<id>/verknuepfen` (Eintrag per Nummer),
+  `/admin/eigenleistung/<id>/verknuepfung/<ergebnis_id>/widerrufen`), Template `_eigenleistung_ergebnis_auswertung.html`.
+  Migration `e3b5d8f0a2c4` (idempotent): `el_verknuepfung.herkunft` (erfassung | nachtraeglich | uebernahme) +
+  `uebernommen_von_id`, neue Tabelle `el_vormerkung` (Entwurf → Ergebnis; Trigger `el_vormerkung_schutz`: nur an
+  Entwürfen).
+- Vormerken nur im Einzelformular (Abschnitt 6) und nachträglich; Sammelerfassung erst bei Bedarf. Beim
+  Festschreiben wird jede Vormerkung zur Verknüpfung (je Jahresteil eine Zeile, je Zeile ein Glied der
+  Ergebnis-Kette), danach entfällt die Vormerkung. Verknüpfen/Widerrufen immer für **alle** Jahresteile, Grund Pflicht,
+  sperrt den Rechtsträger.
+- Berichtigung eines **Eintrags**: aktive Verknüpfungen des Originals werden übernommen – in der Festschreib-Vorschau
+  ausdrücklich gezeigt, vorausgewählt, abwählbar (`uebernahme` / `uebernahme_angeboten`, Schlüssel
+  `<entwurf_id>:<ergebnis_id>`). Berichtigung eines **Ergebnisses**: Übertragung = neue Verknüpfung + Widerruf der
+  alten mit Verweis, in derselben Transaktion, vorausgewählt/abwählbar (`uebertragen`, Schlüssel Wurzel-ID).
+  **Storno widerruft nie still**: Verknüpfung bleibt stehen, Zustand „Eintrag storniert“ bzw. „Ergebnis storniert“.
+- Gesamtzahlen kommen weiter **nur** aus EL1 (`EL.aktive`/`summen`/`bewertung_summe`); Zahlen je Ergebnis sind
+  Sichten (Eintrag zählt bei jedem Ergebnis voll) und werden nie über Ergebnisse addiert. Jahresübersicht „nach
+  Ergebnis“ ohne Summenzeile; „mit Ergebnis“ (jeder Eintrag einmal) + „ohne Ergebnis“ = Jahreszahl (auch Prüfpunkt).
+- Historischer Stand (`?stand=JJJJ-MM-TT&bw=n` auf der Ergebnis-Seite): **ein** Zeitpunkt für
+  Einträge, Storni, Verknüpfungen, Widerrufe und Angaben des Ergebnisses; BW immer ausdrücklich genannt (ohne Wahl:
+  die zum Stichtag geltende; später angelegte BW erlaubt, mit Hinweis „nachträgliche Bewertung“). Unbekannter Umfang
+  wird als „Umfang unbekannt“ ausgewiesen (gezählt je **Eintrag**, nicht je Jahresteil), nie als 0 h; Beiträge
+  Dritter getrennt, nie bewertet. Beteiligte: Spalten „Einträge“ und „Jahresteile“ getrennt (Robby 06.12.2026).
+- **„Stand am“ = Tagesende Europe/Berlin (Robby 06.12.2026, gilt auch für EL3):** `VK.stichtag_grenze(tag)` =
+  Beginn des nächsten lokalen Kalendertags (zoneinfo, Sommer-/Winterzeit + Jahreswechsel), als UTC; **exklusive**
+  Obergrenze, alle Vergleiche `zeitstempel < grenze` (`VK._vor`, `ER.stand(..., erfasst_vor=grenze)`). Gespeichert
+  wird weiter UTC. Nie `<=` auf das Tagesende, nie Mitternacht UTC.
+- Prüfung Teil 2 (im Abschnitt „Ergebnisse und Schutzrechte“): Paare fest ↔ fest, höchstens eine aktive Verknüpfung
+  je Paar, Jahresteile gemeinsam, Übernahmen/Übertragungen nachvollziehbar, keine Vormerkung an festen Einträgen,
+  mit + ohne = gesamt, Hinweise (Verknüpfung am stornierten Ergebnis). `kette_pruefen` zählt je Verknüpfung und
+  Widerruf genau ein Glied.
+- Tests `test_eigenleistung_el2b.py` (25, inkl. Pflichttest Mehrfachverknüpfungen → Finanzen, EL1-Tabellen, BW-
+  und Jahreszahlen byte-gleich) + 3 PG-Paralleltests (prüfen auch: saubere Ablehnung statt DB-Fehler). Gegenproben
+  G01–G30. Vorschau: launch.json `stufe-el2b-vorschau` (5110).
+
 ## Offen
-- Als Nächstes: EL2b (Verknüpfung Einträge ↔ Ergebnisse mit Widerruf, Auswertung je Ergebnis, Jahresübersicht „nach
-  Ergebnis“, Prüfung Teil 2) – nach Deploy-Prüfung EL2a.
+- Als Nächstes: EL2b Commit/Push/Deploy-Prüfung, dann EL3-Umsetzungsplan.
+- **Zusatzauflage aus der Freigabe des EL2b-Plans (Robby 06.12.2026), verbindlich für EL3:** historische
+  Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf **einem** konsistenten Zeitpunkt
+  zusammen, die Bewertungsversion ist eindeutig genannt (Grundlage: `VK.stichtag_grenze` – Tagesende
+  Europe/Berlin, exklusive Grenze, auch für EL3 –, `VK.bewertung_waehlen`,
+  `VK.auswertung(er, bw, zeitpunkt)`); unbekannter Umfang nie als 0 h.
 - **Auflagen aus der Freigabe EL2a (Robby 06.12.2026), verbindlich:**
-  EL2b: Mehrfachverknüpfungen dürfen **nie** die Gesamtarbeitsleistung oder deren kalkulatorischen Gesamtwert
+  EL2b (umgesetzt, s. o.): Mehrfachverknüpfungen dürfen **nie** die Gesamtarbeitsleistung oder deren kalkulatorischen Gesamtwert
   erhöhen; bei Storno/Berichtigung verknüpfter Ergebnisse Zuordnungen und bestehende Versionsbeziehungen
   nachvollziehbar behandeln.
   EL3: Bei externen Exporten historischer Jahresstände die **aktuell** geltende Vertraulichkeitsstufe beachten, ohne

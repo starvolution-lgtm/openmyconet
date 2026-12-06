@@ -29,7 +29,7 @@ from omn import buchhaltung as B
 from omn import einstellungen as E
 from omn.extensions import db
 from omn.models import (Buchung, ElEintrag, ElNachweis, ElPerson, ElRahmen, ElStufeVorgang, ElTaetigkeitsart,
-                        ElTaetigkeitsartVersion, FinBereich, Rechtstraeger)
+                        ElTaetigkeitsartVersion, ElVormerkung, FinBereich, Rechtstraeger)
 
 HINWEIS = 'Kalkulatorisch – kein Geldfluss, keine Verbindlichkeit, nicht in den Finanzzahlen.'
 SPRACHEN = B.SPRACHEN
@@ -1110,6 +1110,9 @@ def entwurf_loeschen(e):
         raise ElFehler('Nur Entwürfe können gelöscht werden.')
     for n in nachweise(e):
         db.session.delete(n)
+    for v in ElVormerkung.query.filter_by(eintrag_id=e.id):     # Stufe EL2b
+        db.session.delete(v)
+    db.session.flush()          # Kinder zuerst (Fremdschluessel; PostgreSQL ordnet sonst falsch)
     db.session.delete(e)
 
 

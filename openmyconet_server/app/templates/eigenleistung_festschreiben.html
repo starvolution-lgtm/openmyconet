@@ -4,7 +4,8 @@
 <p class="e-leise">Jeder Entwurf wird gegen die festgeschriebenen Einträge und die vor ihm stehenden Entwürfe geprüft – genau so
   wie beim Festschreiben. Danach ist er unveränderbar (Nummer, eigene Prüfsummen-Kette, Datenbank-Schutz); Korrekturen gehen
   nur noch per Storno + berichtigtem Eintrag mit Grund.</p>
-{% set gesperrt = vorschau|selectattr('fehler')|list|length + vorschau|selectattr('sperren')|list|length %}
+{% set vk_fehler = namespace(n=0) %}{% for v in vorschau %}{% set vk_fehler.n = vk_fehler.n + vk[v.eintrag.id].fehler|length %}{% endfor %}
+{% set gesperrt = vorschau|selectattr('fehler')|list|length + vorschau|selectattr('sperren')|list|length + vk_fehler.n %}
 <form method="post" action="{{ url_for('admin.eigenleistung_festschreiben') }}">
 {% for v in vorschau %}{% set e = v.eintrag %}
 <div class="e-abschnitt">
@@ -24,7 +25,24 @@
       <input type="text" name="begruendung_{{ r.schluessel }}" maxlength="500" value="{{ eingaben.get('begruendung_' ~ r.schluessel, '') }}"></label></div>
   {% endfor %}
   {% for h in v.hinweise %}<div class="e-kasten">ℹ️ {{ h }}</div>{% endfor %}
-  {% if not v.fehler and not v.sperren and not v.rueckfragen and not v.hinweise %}<p class="ok">✓ keine Auffälligkeiten</p>{% endif %}
+  {% set z = vk[e.id] %}
+  {% for f in z.fehler %}<div class="e-kasten rot">⛔ {{ f }}</div>{% endfor %}
+  {% if z.vormerkungen or z.uebernahmen %}
+  <div class="e-kasten e-ergebnisse-vorschau"><b>Ergebnisse</b> – werden beim Festschreiben verknüpft (je Jahresteil, eigene Kettenglieder):
+    <ul>
+      {% for er in z.vormerkungen %}<li>✓ <span class="e-mono">{{ ER.nummer(er) }}</span> {{ ER.titel(er) }} <span class="e-leise">– vorgemerkt</span></li>{% endfor %}
+      {% for er, alt, hinweis in z.uebernahmen %}
+      {% if hinweis %}<li class="e-leise">– {{ hinweis }}</li>
+      {% elif er in z.vormerkungen %}<li class="e-leise">– {{ ER.nummer(er) }} ist bereits vorgemerkt (keine doppelte Übernahme)</li>
+      {% else %}{% set schluessel = e.id ~ ':' ~ er.id %}
+      <li><input type="hidden" name="uebernahme_angeboten" value="{{ schluessel }}">
+        <label><input type="checkbox" name="uebernahme" value="{{ schluessel }}"{% if uebernahme_gewaehlt is none or schluessel in uebernahme_gewaehlt %} checked{% endif %}>
+        übernehmen: <span class="e-mono">{{ ER.nummer(er) }}</span> {{ ER.titel(er) }}</label>
+        <span class="e-leise">– war mit {{ EL.nummer(z.original) }} verknüpft (Berichtigung); abwählen, falls die Zuordnung nicht mehr stimmt</span></li>
+      {% endif %}{% endfor %}
+    </ul></div>
+  {% endif %}
+  {% if not v.fehler and not v.sperren and not v.rueckfragen and not v.hinweise and not z.fehler %}<p class="ok">✓ keine Auffälligkeiten</p>{% endif %}
 </div>
 {% endfor %}
 <div class="e-knopfzeile">
