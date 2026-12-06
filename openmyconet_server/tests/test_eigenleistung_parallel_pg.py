@@ -1,0 +1,148 @@
+"""Eigenleistung EL1a: paralleles Festschreiben sicher (Spezifikation V2.2, Abschnitt 12) -- nur gegen PostgreSQL.
+
+Jeder Faden hat einen eigenen App-Kontext und damit eine eigene Transaktion. Die Rechtstraeger-Zeile wird beim
+Festschreiben gesperrt (wie in der Finanzverwaltung); ohne Sperre bekaemen zwei Vorgaenge dieselbe Nummer bzw.
+dasselbe Kettenglied, oder zwei gleiche Eintraege kaemen beide durch.
+"""
+import os
+import threading
+from datetime import date
+
+import pytest
+
+from omn import buchhaltung as B
+from omn import eigenleistung as EL
+from omn import sporist
+from omn.extensions import db
+from omn.models import Buchung, ElEintrag, ElTaetigkeitsart, FinKategorie, FinKonto
+
+pytestmark = pytest.mark.skipif(not (os.getenv('DATABASE_URL') or '').startswith('postgres'),
+                                reason='nur gegen PostgreSQL (DATABASE_URL)')
+
+
+@pytest.fixture()
+def grund(app, monkeypatch):
+    monkeypatch.setattr(sporist, 'heute_berlin', lambda: date(2026, 12, 6))
+    B.grunddaten_sicherstellen('test')
+    rt = B.rechtstraeger()
+    EL.grunddaten_sicherstellen(rt, 'test')
+    EL.projektbeginn_setzen(rt, date(2025, 1, 1), 'test')
+    db.session.commit()
+    return rt
+
+
+def _entwurf(rt, i, gleich=False, **kw):
+    werte = dict(rechtstraeger_id=rt.id, person_id=EL.interne_person(rt).id, zeitraum_art='tag',
+                 von=date(2026, 3, 1 + (0 if gleich else i)), bis=date(2026, 3, 1 + (0 if gleich else i)), minuten=60,
+                 taetigkeit='gleich' if gleich else f'Parallel {i}',
+                 taetigkeitsart_id=ElTaetigkeitsart.query.filter_by(schluessel='firmware').one().id,
+                 erfassungsart='geschaetzt', schaetzgrundlage='Test', herkunft='eigen', erfasst_am=EL.jetzt(),
+                 erfasst_von='test')
+    werte.update(kw)
+    e = ElEintrag(**werte)
+    db.session.add(e)
+    db.session.flush()
+    return e.id
+
+
+def _gleichzeitig(app, auftraege):
+    start = threading.Barrier(len(auftraege))
+    ergebnis = {}
+
+    def lauf(i, auftrag):
+        with app.app_context():
+            try:
+                start.wait(timeout=10)
+                auftrag()
+                db.session.commit()
+                ergebnis[i] = 'ok'
+            except (EL.ElFehler, B.BuchungsFehler) as fehler:
+                db.session.rollback()
+                ergebnis[i] = f'abgelehnt: {fehler}'
+            except Exception as fehler:  # im Test sichtbar machen
+                db.session.rollback()
+                ergebnis[i] = f'FEHLER {type(fehler).__name__}: {fehler}'
+            finally:
+                db.session.remove()
+
+    faeden = [threading.Thread(target=lauf, args=(i, a)) for i, a in enumerate(auftraege)]
+    for t in faeden:
+        t.start()
+    for t in faeden:
+        t.join(timeout=60)
+    assert not any(t.is_alive() for t in faeden)
+    return [ergebnis[i] for i in range(len(auftraege))]
+
+
+def _festschreiben(eid):
+    return lambda: EL.festschreiben([db.session.get(ElEintrag, eid)], 'test')
+
+
+def test_parallel_lueckenlos_und_kette_intakt(app, grund):
+    ids = [_entwurf(grund, i) for i in range(8)]
+    ids.append(_entwurf(grund, 9, zeitraum_art='woche', von=date(2025, 12, 29), bis=date(2026, 1, 4), minuten=600))
+    db.session.commit()
+    assert set(_gleichzeitig(app, [_festschreiben(i) for i in ids])) == {'ok'}
+    with app.app_context():
+        rt = B.rechtstraeger()
+        fest = ElEintrag.query.filter_by(status='fest').all()
+        assert sorted(e.nr for e in fest if e.jahr == 2026) == list(range(1, 10))
+        assert sorted(e.kette_nr for e in fest) == list(range(1, 11))
+        assert EL.kette_pruefen(rt) == [] and EL.nummern_pruefen(rt) == []
+
+
+def test_parallel_gleiche_eintraege_nur_einer(app, grund):
+    """Zwei gleiche Entwuerfe gleichzeitig: ohne Sperre saehe keiner den anderen -- mit Sperre wird der zweite
+    als „gleicher Eintrag“ abgelehnt."""
+    ids = [_entwurf(grund, 0, gleich=True), _entwurf(grund, 1, gleich=True)]
+    db.session.commit()
+    ergebnis = sorted(_gleichzeitig(app, [_festschreiben(i) for i in ids]))
+    assert ergebnis[0].startswith('abgelehnt') and 'Gleicher Eintrag' in ergebnis[0] and ergebnis[1] == 'ok'
+
+
+def test_parallel_tagessumme_bleibt_unter_24h(app, grund):
+    ids = [_entwurf(grund, i, gleich=True, minuten=13 * 60, taetigkeit=f'Lang {i}') for i in range(2)]
+    db.session.commit()
+    ergebnis = sorted(_gleichzeitig(app, [_festschreiben(i) for i in ids]))
+    assert 'mehr als 24 Stunden' in ergebnis[0] and ergebnis[1] == 'ok'
+
+
+def test_parallel_zwei_berichtigungen_nur_eine(app, grund):
+    alt = _entwurf(grund, 0)
+    db.session.commit()
+    EL.festschreiben([db.session.get(ElEintrag, alt)], 'test')
+    db.session.commit()
+    d1 = EL.berichtigung_anlegen(db.session.get(ElEintrag, alt), 'erste Korrektur', 'test')
+    db.session.flush()
+    # zweiter Entwurf an korrigierbar() vorbei (zweiter Tab mit altem Stand)
+    d2 = ElEintrag(**{c: getattr(d1, c) for c in ('rechtstraeger_id', 'person_id', 'zeitraum_art', 'von', 'bis',
+                                                   'taetigkeitsart_id', 'erfassungsart', 'schaetzgrundlage', 'herkunft',
+                                                   'ersetzt_id', 'erfasst_am')},
+                   minuten=30, taetigkeit='zweite Fassung', korrektur_grund='zweite Korrektur', status='entwurf')
+    d1.minuten = 45
+    db.session.add(d2)
+    db.session.commit()
+    ergebnis = sorted(_gleichzeitig(app, [_festschreiben(d1.id), _festschreiben(d2.id)]))
+    assert 'bereits storniert' in ergebnis[0] and ergebnis[1] == 'ok'
+    with app.app_context():
+        assert ElEintrag.query.filter_by(art='storno', status='fest').count() == 1
+        assert EL.kette_pruefen(B.rechtstraeger()) == []
+
+
+def test_parallel_mit_finanzbuchung(app, grund):
+    """Finanzen und Eigenleistung teilen die Sperre, nicht Nummern oder Ketten: beide bleiben intakt."""
+    bank = FinKonto.query.filter_by(art='bank').one().id
+    kat = FinKategorie.query.filter_by(schluessel='zuwendung').one().id
+    b = Buchung(rechtstraeger_id=grund.id, vorgang='einnahme', belegdatum=date(2026, 11, 1),
+                zahlungsdatum=date(2026, 11, 1), betrag_cent=1000, konto_id=bank, kategorie_id=kat,
+                beschreibung='parallel', erfasst_am=B.jetzt(), erfasst_von='test')
+    db.session.add(b)
+    ids = [_entwurf(grund, i) for i in range(4)]
+    db.session.commit()
+    bid = b.id
+    auftraege = [_festschreiben(i) for i in ids] + [lambda: B.festschreiben([db.session.get(Buchung, bid)], 'test')]
+    assert set(_gleichzeitig(app, auftraege)) == {'ok'}
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert B.kette_pruefen(rt) == [] and EL.kette_pruefen(rt) == []
+        assert db.session.get(Buchung, bid).nr == 1

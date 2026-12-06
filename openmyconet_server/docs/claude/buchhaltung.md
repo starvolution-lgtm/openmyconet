@@ -282,8 +282,41 @@ B3 ist zweigeteilt (Robby 05.12.): **B3a** = Kontenabgleich (V2.8), Jahresübers
   Gegenproben G1–G18 im Bericht. Vorschau: launch.json
   `stufe-b3b-vorschau` (Port 5104, Uhr 20.01.2027).
 
+## Eigenleistungsdokumentation Stufe EL1a (freigegeben 06.12.2026, Bericht `Buchhaltung/Arbeitsleistung/Stufe_EL1a_Pruefung/`)
+Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der Eigenleistung“, nie Anspruch/Forderung.
+- Code: `omn/eigenleistung.py` (Logik), `omn/eigenleistung_schutz.py` (Trigger, wie `buchhaltung_schutz`, ueber den
+  after_create-Listener in `models.py`), `omn/admin/eigenleistung.py` (`/admin/eigenleistung`, eigener Menüpunkt,
+  nur Superadmin), Templates `eigenleistung_*`. Migration `ef7a0b27a2b0` (idempotent wegen Legacy-Adoption).
+- Tabellen `el_rahmen` (Projektbeginn, ohne Vorgabewert), `el_person` (intern = Robby automatisch, Dritte beim
+  Erfassen, Veröffentlichung Standard nein), `el_taetigkeitsart` + `_version` (Änderung = neue Version),
+  `el_eintrag`, `el_nachweis`, `el_stufe_vorgang`. Zeitpunkte timestamptz.
+- Festschreiben: `EL-JJJJ-NNNN` lückenlos je Jahr, **eigene** Prüfsummen-Kette (`kette_nr`, getrennt von der
+  Buchungskette), Trigger auf Eintrag/Nachweis (fest), Taetigkeitsart-Version + Stufen-Vorgang (nie änderbar). Sperre
+  per `B._sperren(rt)` (gleiche Sperre wie Finanzen). Jahresteile nach Kalendertagen, Rest an den letzten Teil.
+  Nachgereichte Nachweise gehen nicht in die Prüfsumme ein.
+  Trotzdem gesperrt (Trigger): Ändern/Löschen/Umhängen nachgereichter Nachweise, Einfügen an festen Eintrag nur mit
+  `nachgereicht = wahr` (`el_nachweis_nachtrag_schutz`), Stufen-Vorgänge nur anhängen.
+- Dritte: neuer Name legt **immer** eine neue Person an (nie Zusammenführung nach Namen, Robby 06.12.); Auswahl zeigt
+  Gleichnamige mit Nr. + Anlagedatum. Mit Uhrzeiten: Dauer ≤ Spanne, kürzer (Pausen) erlaubt.
+- Doppelzählung (Spez. 4.4/16.2): Sperre (gleicher Eintrag, Uhrzeit-Überschneidung, > 24 h tagesgenau), Rückfrage mit
+  Pflicht-Begründung (gleicher Nachweis, grob/fein), Hinweis (Grenzen `el_grenze_*` in Einstellungen). Rechnerische
+  Verteilung von Woche/Monat ist **nie** eine Sperre.
+- Minuten: Viertelstunden als Eingabehilfe; minutengenau (z. B. 1:07) nur bei „zeitlich dokumentiert“ (Robby 06.12.).
+- Auswertungen trennen immer eigene Arbeitsleistung / eigene KI-unterstützte / Beiträge Dritter; Dritte erhöhen die
+  Eigenleistung nie, KI-Ausführungszeiten sind keine Arbeitszeit (Robby 06.12., gilt auch für EL1b und Exporte).
+- Korrektur nur Storno/Berichtigung mit Grund (Berichtigung storniert in derselben Transaktion).
+- Stundensätze/Bewertungen (`el_stundensatz`, `el_bewertung`) kommen erst mit der EL1b-Migration.
+- Tests `test_eigenleistung_el1a.py` (40), `test_eigenleistung_parallel_pg.py` (5, nur PG). Gegenproben G01–G25 im
+  Bericht. Vorschau: launch.json `stufe-el1a-vorschau` (5105) / `-leer` (5106).
+
 ## Offen
-- Als Nächstes: Eigenleistungsdokumentation, beginnend mit EL1 (Spezifikation V2.1, Robby 05.12.2026).
+- Als Nächstes: EL1b (Stundensätze + Bewertungsversionen, Übersichten, nachrichtlicher Kasten Finanzen).
+- **EL3 verbindlich (Robby 06.12.2026):** automatisierte Integritäts- und Wiederherstellungsprüfung (Restore-Check,
+  `finanzen_wiederherstellung.json`, Ampel) erweitern auf Eigenleistungskette, Bewertungskette, Jahresstände und
+  Nachweisdateien (Vorhandensein + SHA-256 der wiederhergestellten Kopie). Nur „liegt im Borg-Backup“ genügt nicht.
+  Ebenso verbindlich (Freigabe EL1a, 06.12.): nachgereichte Nachweise (inkl. Zuordnung) und Stufen-Vorgänge in die
+  extern verankerte Integritätsprüfung (Kettenanker/Jahresstände) aufnehmen – in EL1a schützen sie nur Trigger,
+  Datei-SHA-256 und Audit-Log (bewusst akzeptierte Grenze).
 - Staging hat kein `PAYPAL_EMAIL` → IPNs dort werden seit B2 mit 503 abgewiesen (gewollt). Für Sandbox-Tests auf
   Staging die Sandbox-Händleradresse in `/home/omn/app-staging/.env` eintragen (Robby, Secrets nie durch den Chat).
 - Freiwillige Zuwendungen (Mycelists) kommen **nur über PayPal** (Robby, 03.12.2026) – keine Überweisung, kein

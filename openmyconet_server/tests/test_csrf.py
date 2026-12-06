@@ -119,6 +119,16 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/buchhaltung/nacharbeit/1/wiederholen',
     '/admin/buchhaltung/1/stornorechnung',
     '/admin/buchhaltung/abgleich/1/ungueltig',
+    # Eigenleistung (Stufe EL1a, 06.12.2026)
+    '/admin/eigenleistung/projektbeginn',
+    '/admin/eigenleistung/festschreiben',
+    '/admin/eigenleistung/1/loeschen',
+    '/admin/eigenleistung/1/nachweis',
+    '/admin/eigenleistung/nachweis/1/entfernen',
+    '/admin/eigenleistung/nachweis/1/stufe',
+    '/admin/eigenleistung/taetigkeitsarten/neu',
+    '/admin/eigenleistung/taetigkeitsarten/1',
+    '/admin/eigenleistung/taetigkeitsarten/1/aktiv',
 ]
 
 

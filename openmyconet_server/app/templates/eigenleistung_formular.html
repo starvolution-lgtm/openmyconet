@@ -1,0 +1,111 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+{%- macro w(feld, leer='') -%}{{ werte.get(feld, leer) if werte else leer }}{%- endmacro -%}
+{%- macro wahl(feld, liste) -%}
+  <span class="e-wahl">{% for wert, text in liste %}<label><input type="radio" name="{{ feld }}" value="{{ wert }}"{% if w(feld) == wert %} checked{% endif %}> {{ text }}</label>{% endfor %}</span>
+{%- endmacro -%}
+
+{% if modus == 'neu' %}<h2>Neuer Eintrag</h2>
+{% else %}<h2>Entwurf bearbeiten</h2>{% endif %}
+{% if original %}
+<div class="e-kasten gelb">Berichtigung zu <a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=original.id) }}">{{ EL.nummer(original) }}</a>.
+  Beim Festschreiben wird {{ EL.nummer(original) }} (mit allen Jahresteilen) in <b>derselben Transaktion</b> storniert; der alte
+  Eintrag bleibt sichtbar. Aufwertung oder Abwertung der Erfassungsart geht nur so – mit Grund.</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="e-formular">
+  {% if original %}
+  <label><span>Warum wird der Eintrag korrigiert? (Pflicht, steht dauerhaft im Verlauf)</span>
+    <input type="text" name="grund" maxlength="300" required value="{{ w('grund') }}"></label>
+  {% endif %}
+
+  <h3>1. Wann und wie lange?</h3>
+  <label><span>Zeitraum</span>{{ wahl('zeitraum_art', EL.ZEITRAUM_ARTEN) }}</label>
+  <div class="e-reihe3">
+    <label><span>Datum (Tag) bzw. ein Tag der Woche</span>
+      <input type="date" name="datum" max="{{ heute.isoformat() }}" value="{{ w('datum') }}"></label>
+    <label><span>Monat (bei „Monat“)</span>
+      <input type="month" name="monat" max="{{ heute.strftime('%Y-%m') }}" value="{{ w('monat') }}" placeholder="2026-03"></label>
+    <label><span>Stunden (Viertelstunden: 1,25 oder 1:15; minutengenau wie 1:07 nur bei „zeitlich dokumentiert“)</span>
+      <input type="text" name="stunden" inputmode="decimal" value="{{ w('stunden') }}" placeholder="z. B. 2,5"></label>
+  </div>
+  <div class="e-reihe">
+    <label><span>frei: von</span><input type="date" name="von" max="{{ heute.isoformat() }}" value="{{ w('von') }}"></label>
+    <label><span>frei: bis</span><input type="date" name="bis" max="{{ heute.isoformat() }}" value="{{ w('bis') }}"></label>
+  </div>
+  <div class="e-reihe">
+    <label><span>Uhrzeit von (optional, nur bei „Tag“)</span><input type="time" name="uhr_von" value="{{ w('uhr_von') }}"></label>
+    <label><span>Uhrzeit bis</span><input type="time" name="uhr_bis" value="{{ w('uhr_bis') }}"></label>
+  </div>
+  <p class="e-leise">Mehrere Einträge für denselben Tag, dieselbe Woche oder denselben Monat sind erlaubt – einer je Tätigkeit.
+    Mit Uhrzeiten lassen sich Überschneidungen an einem Tag nachweisen.</p>
+  {% if e and EL.jahre(e)|length > 1 %}
+  <fieldset><legend>Aufteilung über den Jahreswechsel (optional, von Hand)</legend>
+    <p class="e-leise">Leer = nach Kalendertagen. Von Hand: Stunden je Jahr, die Summe muss gleich bleiben (z. B. alles im ersten Jahr: dort alles, sonst 0).</p>
+    <div class="e-reihe3">{% for j in EL.jahre(e) %}<label><span>{{ j }}</span><input type="text" name="aufteilung_{{ j }}" value="{{ w('aufteilung_' ~ j) }}"></label>{% endfor %}</div>
+  </fieldset>
+  {% endif %}
+
+  <h3>2. Was?</h3>
+  <label><span>Tätigkeit (kurz)</span><input type="text" name="taetigkeit" maxlength="300" required value="{{ w('taetigkeit') }}" placeholder="z. B. Firmware: Paketformat v1 getestet"></label>
+  <div class="e-reihe">
+    <label><span>Tätigkeitsart</span>
+      <select name="taetigkeitsart_id" required><option value="">– bitte wählen –</option>
+        {% for a in arten %}<option value="{{ a.id }}"{% if w('taetigkeitsart_id') == a.id|string %} selected{% endif %}>{{ EL.art_name(a) }}</option>{% endfor %}</select></label>
+    <label><span>Projektbereich (optional, wie in den Finanzen)</span>
+      <select name="bereich_id"><option value="">–</option>
+        {% for b in bereiche %}<option value="{{ b.id }}"{% if w('bereich_id') == b.id|string %} selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label>
+  </div>
+
+  <h3>3. Wie erfasst?</h3>
+  {{ wahl('erfassungsart', EL.ERFASSUNGSARTEN) }}
+  <div class="e-kasten">
+    <b>zeitlich dokumentiert</b> – zeitnah aufgezeichnet; braucht einen Nachweis aus der Zeit, der auch den <b>Umfang</b> belegt
+    (Zeiterfassung mit Beginn und Ende, Arbeitsprotokoll mit Dauer). Ein Commit oder eine Mail zeigt nur, <i>dass</i> gearbeitet
+    wurde – dann „rekonstruiert“.<br>
+    <label><input type="checkbox" name="umfang_belegt" value="1"{% if w('umfang_belegt') %} checked{% endif %}>
+      Ja, der Nachweis belegt den Umfang (Stunden). <span class="e-leise">(Pflicht bei „zeitlich dokumentiert“)</span></label>
+  </div>
+  <div class="e-reihe">
+    <label><span>Quelle(n) – bei „rekonstruiert“</span><input type="text" name="quelle" maxlength="500" value="{{ w('quelle') }}" placeholder="Git-Commits, Mails, Bestellungen, Laborbuch …"></label>
+    <label><span>Methode – bei „rekonstruiert“</span><input type="text" name="methode" maxlength="500" value="{{ w('methode') }}" placeholder="Commits je Tag × 1,5 h, geprüft gegen Mailverlauf"></label>
+  </div>
+  <label><span>Schätzgrundlage – bei „geschätzt“ (ein Satz)</span><input type="text" name="schaetzgrundlage" maxlength="500" value="{{ w('schaetzgrundlage') }}"></label>
+
+  <h3>4. Herkunft</h3>
+  {{ wahl('herkunft', EL.HERKUENFTE) }}
+  <div class="e-reihe">
+    <label><span>KI-unterstützt: Werkzeug</span><input type="text" name="ki_werkzeug" maxlength="80" value="{{ w('ki_werkzeug') }}" placeholder="z. B. Claude"></label>
+    <label><span>KI-unterstützt: Art der Unterstützung</span>
+      <select name="ki_art"><option value="">–</option>{% for k, t in EL.KI_ARTEN %}<option value="{{ k }}"{% if w('ki_art') == k %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  </div>
+  <p class="e-leise">KI-unterstützt: erfasst wird nur <b>deine eigene Arbeitszeit</b>. Ausführungs- und Rechenzeiten der KI sind keine menschlichen Arbeitszeiten und werden nicht erfasst; Kosten der KI stehen als Ausgaben in den Finanzen.<br>Beitrag Dritter: zählt getrennt und erhöht <b>nie</b> deine Eigenleistung.</p>
+  <fieldset><legend>Beitrag Dritter</legend>
+    <div class="e-reihe">
+      <label><span>Person / Organisation auswählen</span>
+        <select name="person_id"><option value="">–</option>{% for p in personen %}<option value="{{ p.id }}"{% if w('person_id') == p.id|string %} selected{% endif %}>{{ EL.person_auswahl_text(p, personen) }}</option>{% endfor %}</select></label>
+      <label><span>… oder neu eintragen (nur Name bzw. Organisation)</span><input type="text" name="person_neu" maxlength="160" value="{{ w('person_neu') }}"></label>
+      <p class="e-leise">Ist die Person schon vorhanden, bitte oben auswählen. Ein neu eingetragener Name legt immer eine
+        <b>weitere</b> Person an – auch bei gleichem Namen wird nichts zusammengeführt.</p>
+    </div>
+    <div class="e-reihe3">
+      <label><span>Art des Beitrags</span>
+        <select name="beitragsart"><option value="">–</option>{% for k, t in EL.BEITRAGSARTEN %}<option value="{{ k }}"{% if w('beitragsart') == k %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+      <label><span>Bei „beauftragt“: bezahlte Buchung (optional)</span><input type="text" name="buchung_nr" maxlength="20" value="{{ w('buchung_nr') }}" placeholder="B-2026-0007"></label>
+      <label><span>Neue Person: Veröffentlichung</span>
+        <span class="e-wahl"><label><input type="checkbox" name="einwilligung" value="1"{% if w('einwilligung') %} checked{% endif %}> Einwilligung liegt vor</label></span></label>
+    </div>
+    <p class="e-leise">Beiträge Dritter zählen nie als deine Eigenleistung. Stunden nur, falls bekannt – sonst leer lassen („Umfang unbekannt“).
+      Ohne Einwilligung erscheint der Name nirgends öffentlich.</p>
+  </fieldset>
+
+  <h3>5. Nachweis (optional, auch später)</h3>
+  {% include "_eigenleistung_nachweis_felder.html" %}
+
+  <div class="e-knopfzeile">
+    <button type="submit">Als Entwurf speichern</button>
+    <span class="e-leise">Festgeschrieben wird danach mit Vorschau (Jahresteile, Rückfragen, Hinweise).</span>
+    <a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=e.id) if e else url_for('admin.eigenleistung_uebersicht') }}">Abbrechen</a>
+  </div>
+</form>
+{% endblock %}

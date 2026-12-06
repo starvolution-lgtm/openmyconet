@@ -1,0 +1,31 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<div class="e-kopfzeile">
+  <h2>Einträge</h2>
+  <a class="btn" href="{{ url_for('admin.eigenleistung_neu') }}">+ Neuer Eintrag</a>
+</div>
+<form method="get" class="e-knopfzeile e-filter">
+  <select name="jahr" aria-label="Jahr"><option value="">alle Jahre</option>{% for j in jahre %}<option value="{{ j }}"{% if j == jahr %} selected{% endif %}>{{ j }}</option>{% endfor %}</select>
+  <select name="status" aria-label="Status"><option value="">alle</option>
+    <option value="entwurf"{% if status == 'entwurf' %} selected{% endif %}>nur Entwürfe</option>
+    <option value="fest"{% if status == 'fest' %} selected{% endif %}>nur festgeschriebene</option></select>
+  <input type="search" name="q" value="{{ text }}" placeholder="Suche: Tätigkeit" aria-label="Suche">
+  <button type="submit" class="sekundaer">Anzeigen</button>
+</form>
+{% set entwuerfe_da = eintraege|selectattr('status', 'equalto', 'entwurf')|list %}
+<form method="get" action="{{ url_for('admin.eigenleistung_festschreiben_vorschau') }}" id="festschreiben-form"></form>
+{% if eintraege %}
+<table>
+  <tr>{% if entwuerfe_da %}<th><span class="u-visually-hidden">Auswahl</span></th>{% endif %}<th>Nr.</th><th>Zeitraum</th><th>Tätigkeit</th><th>Tätigkeitsart</th><th>Erfassungsart</th><th>Herkunft</th><th class="e-betrag">Stunden</th></tr>
+  {% for e in eintraege %}{% set auswahl = entwuerfe_da|length > 0 %}{% include "_eigenleistung_zeile.html" %}{% endfor %}
+</table>
+{% if entwuerfe_da %}
+<div class="e-knopfzeile">
+  <button type="submit" form="festschreiben-form" class="sekundaer">Ausgewählte prüfen und festschreiben …</button>
+  <span class="e-leise">{{ entwuerfe_da|length }} {{ 'Entwurf zählt' if entwuerfe_da|length == 1 else 'Entwürfe zählen' }} erst nach dem Festschreiben mit.</span>
+</div>
+{% endif %}
+{% else %}
+<p class="e-leise">Keine Einträge für diese Auswahl.</p>
+{% endif %}
+{% endblock %}

@@ -1074,6 +1074,151 @@ def _buchhaltung_schutz(target, verbindung, **kw):
     if {'buchung', 'beleg', 'erstattung_zuordnung'} <= set(target.tables):
         from omn.buchhaltung_schutz import schutz_anlegen
         schutz_anlegen(verbindung)
+    if {'el_eintrag', 'el_nachweis'} <= set(target.tables):
+        from omn.eigenleistung_schutz import schutz_anlegen as el_schutz_anlegen
+        el_schutz_anlegen(verbindung)
 
 
 db.event.listen(db.metadata, 'after_create', _buchhaltung_schutz)
+
+
+# --- Eigenleistungsdokumentation, Stufe EL1a (06.12.2026; Spezifikation V2.2, Kontrollzentrum
+# 03_Website_Backend/Buchhaltung/Arbeitsleistung). Kalkulatorisch: KEINE Verbindung in die Finanzzahlen -- keine
+# Tabelle hier schreibt in buchung/beleg, buchung kennt keine el_*-Tabelle. Neue Tabellen -> timestamptz, Minuten als
+# ganze Zahl. Festgeschriebene Eintraege schuetzen Trigger (omn/eigenleistung_schutz.py) und eine eigene
+# Pruefsummen-Kette (omn/eigenleistung.py), getrennt von der Buchungskette. Der Eintrag enthaelt keinen Wert (16.3).
+
+class ElRahmen(db.Model):
+    """Projektbeginn je Rechtstraeger (Spezifikation 3): ohne Vorgabewert; solange keine Zeile da ist, wird nichts
+    erfasst. Aenderungen landen im Audit-Log; Eintraege werden dabei nie veraendert."""
+    __tablename__ = 'el_rahmen'
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), primary_key=True)
+    projektbeginn = db.Column(db.Date, nullable=False)
+    gesetzt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    gesetzt_von = db.Column(db.String(80), nullable=True)
+
+
+class ElPerson(db.Model):
+    """Wer gearbeitet hat: intern (du, automatisch angelegt) oder extern (Dritte, beim Erfassen angelegt).
+    Gespeichert werden nur Name bzw. Organisation (Spezifikation 5); veroeffentlicht nur mit Einwilligung."""
+    __tablename__ = 'el_person'
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    name = db.Column(db.String(160), nullable=False)
+    rolle = db.Column(db.String(80), nullable=True)
+    art = db.Column(db.String(8), nullable=False)                 # intern | extern
+    admin_username = db.Column(db.String(80), nullable=True)
+    einwilligung_veroeffentlichung = db.Column(db.Boolean, nullable=False, default=False)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    erstellt_von = db.Column(db.String(80), nullable=True)
+
+
+class ElTaetigkeitsart(db.Model):
+    """Taetigkeitsarten (4.5): Namen versioniert in ElTaetigkeitsartVersion, deaktivierbar, nie loeschen."""
+    __tablename__ = 'el_taetigkeitsart'
+    id = db.Column(db.Integer, primary_key=True)
+    schluessel = db.Column(db.String(30), unique=True, nullable=False)
+    version = db.Column(db.Integer, nullable=False, default=1)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    sort = db.Column(db.Integer, nullable=False, default=0)
+
+
+class ElTaetigkeitsartVersion(db.Model):
+    """Nie geaendert oder geloescht (Trigger). Festgeschriebene Eintraege zeigen auf die Version beim Festschreiben."""
+    __tablename__ = 'el_taetigkeitsart_version'
+    __table_args__ = (db.UniqueConstraint('taetigkeitsart_id', 'version', name='uq_el_taetigkeitsart_version'),)
+    id = db.Column(db.Integer, primary_key=True)
+    taetigkeitsart_id = db.Column(db.Integer, db.ForeignKey('el_taetigkeitsart.id'), nullable=False, index=True)
+    version = db.Column(db.Integer, nullable=False)
+    namen = db.Column(db.Text, nullable=False)                    # JSON {de, en, nl, fr, es}
+    gueltig_ab = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)
+
+
+class ElEintrag(db.Model):
+    """Ein Eintrag der Eigenleistung (4.1). art 'eintrag' oder 'storno' (hebt bezug_id auf, eigene Nummer).
+    Entwurf: frei aenderbar. Fest: Nummer EL-JJJJ-NNNN (lueckenlos je Rechtstraeger + Jahr von `von`), kette_nr +
+    pruefsumme, unveraenderbar. Jahresuebergreifend (4.3): beim Festschreiben in Teile je Jahr zerlegt; jeder Teil
+    traegt teil_nr/teil_anzahl, gesamt_* (der urspruengliche Eintrag) und teil_von_id (= Teil 1)."""
+    __tablename__ = 'el_eintrag'
+    __table_args__ = (
+        db.UniqueConstraint('rechtstraeger_id', 'jahr', 'nr', name='uq_el_eintrag_nr'),
+        db.UniqueConstraint('rechtstraeger_id', 'kette_nr', name='uq_el_eintrag_kette'),
+    )
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    person_id = db.Column(db.Integer, db.ForeignKey('el_person.id'), nullable=False, index=True)
+    status = db.Column(db.String(8), nullable=False, default='entwurf')     # entwurf | fest
+    art = db.Column(db.String(8), nullable=False, default='eintrag')        # eintrag | storno
+    jahr = db.Column(db.Integer, nullable=True)
+    nr = db.Column(db.Integer, nullable=True)
+    kette_nr = db.Column(db.Integer, nullable=True)
+    zeitraum_art = db.Column(db.String(6), nullable=False)                  # tag | woche | monat | frei
+    von = db.Column(db.Date, nullable=False)
+    bis = db.Column(db.Date, nullable=False)
+    uhr_von = db.Column(db.Integer, nullable=True)                          # Minuten ab Mitternacht (16.2, optional)
+    uhr_bis = db.Column(db.Integer, nullable=True)
+    minuten = db.Column(db.Integer, nullable=True)                          # None nur bei Beitrag Dritter: unbekannt
+    taetigkeit = db.Column(db.String(300), nullable=False)
+    taetigkeitsart_id = db.Column(db.Integer, db.ForeignKey('el_taetigkeitsart.id'), nullable=False)
+    taetigkeitsart_version_id = db.Column(db.Integer, db.ForeignKey('el_taetigkeitsart_version.id'), nullable=True)
+    bereich_id = db.Column(db.Integer, db.ForeignKey('fin_bereich.id'), nullable=True)
+    erfassungsart = db.Column(db.String(14), nullable=False)    # dokumentiert | rekonstruiert | geschaetzt
+    umfang_belegt = db.Column(db.Boolean, nullable=False, default=False)    # 16.1.3: Nachweis belegt die Stunden
+    quelle = db.Column(db.String(500), nullable=True)
+    methode = db.Column(db.String(500), nullable=True)
+    schaetzgrundlage = db.Column(db.String(500), nullable=True)
+    herkunft = db.Column(db.String(8), nullable=False)          # eigen | ki | dritter
+    ki_werkzeug = db.Column(db.String(80), nullable=True)
+    ki_art = db.Column(db.String(14), nullable=True)            # entwurf | code | auswertung | pruefung | uebersetzung
+    beitragsart = db.Column(db.String(14), nullable=True)       # unentgeltlich | beauftragt | kooperation
+    buchung_id = db.Column(db.Integer, db.ForeignKey('buchung.id'), nullable=True)   # nur Verweis (beauftragt)
+    aufteilung = db.Column(db.Text, nullable=True)              # Entwurf: JSON {jahr: minuten} (von Hand, 4.3)
+    teil_von_id = db.Column(db.Integer, db.ForeignKey('el_eintrag.id'), nullable=True, index=True)
+    teil_nr = db.Column(db.Integer, nullable=True)
+    teil_anzahl = db.Column(db.Integer, nullable=True)
+    gesamt_von = db.Column(db.Date, nullable=True)
+    gesamt_bis = db.Column(db.Date, nullable=True)
+    gesamt_minuten = db.Column(db.Integer, nullable=True)
+    bezug_id = db.Column(db.Integer, db.ForeignKey('el_eintrag.id'), nullable=True, index=True)     # Storno von
+    ersetzt_id = db.Column(db.Integer, db.ForeignKey('el_eintrag.id'), nullable=True, index=True)   # Berichtigung von
+    korrektur_grund = db.Column(db.String(300), nullable=True)
+    begruendungen = db.Column(db.Text, nullable=True)           # JSON [{pruefung, bezug, text}] (4.4, Rueckfragen)
+    erfasst_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    erfasst_von = db.Column(db.String(80), nullable=True)
+    pruefsumme = db.Column(db.String(64), nullable=True)
+    festgeschrieben_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    festgeschrieben_von = db.Column(db.String(80), nullable=True)
+
+
+class ElNachweis(db.Model):
+    """Nachweis zu einem Eintrag: Datei (unveraendert unter instance/eigenleistung/<rt>/<jahr>/<sha256>.<endung>,
+    schreibgeschuetzt) oder Verweis. Zu festen Eintraegen nur nachreichen (nachgereicht=True), nie aendern/entfernen
+    (Trigger). stufe = Anfangsstufe (16.4); Aenderungen nur als ElStufeVorgang."""
+    __tablename__ = 'el_nachweis'
+    id = db.Column(db.Integer, primary_key=True)
+    eintrag_id = db.Column(db.Integer, db.ForeignKey('el_eintrag.id'), nullable=False, index=True)
+    art = db.Column(db.String(8), nullable=False)               # datei | verweis
+    original_name = db.Column(db.String(255), nullable=True)
+    mime = db.Column(db.String(40), nullable=True)
+    groesse = db.Column(db.Integer, nullable=True)
+    sha256 = db.Column(db.String(64), nullable=True, index=True)
+    pfad = db.Column(db.String(255), nullable=True)
+    verweis = db.Column(db.String(500), nullable=True)
+    beschreibung = db.Column(db.String(300), nullable=True)
+    aus_der_zeit = db.Column(db.Boolean, nullable=False, default=False)   # zeitgenoessisch (4.2, 16.1.3)
+    stufe = db.Column(db.String(12), nullable=False, default='intern')    # oeffentlich | intern | vertraulich
+    nachgereicht = db.Column(db.Boolean, nullable=False, default=False)
+    hochgeladen_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    hochgeladen_von = db.Column(db.String(80), nullable=True)
+
+
+class ElStufeVorgang(db.Model):
+    """Aenderung der Vertraulichkeitsstufe eines Nachweises als datierter Vorgang mit Grund (16.4). Nie aendern."""
+    __tablename__ = 'el_stufe_vorgang'
+    id = db.Column(db.Integer, primary_key=True)
+    nachweis_id = db.Column(db.Integer, db.ForeignKey('el_nachweis.id'), nullable=False, index=True)
+    stufe = db.Column(db.String(12), nullable=False)
+    grund = db.Column(db.String(300), nullable=False)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)

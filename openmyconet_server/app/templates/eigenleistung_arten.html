@@ -1,0 +1,28 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Tätigkeitsarten</h2>
+<p class="e-leise">Frei pflegbar, Namen in 5 Sprachen. Jede Änderung erzeugt eine neue Version – festgeschriebene Einträge behalten
+  den Namen, der beim Festschreiben galt. Deaktivieren statt löschen.</p>
+<table>
+  <tr><th>Name</th><th>Version</th><th>Status</th><th></th></tr>
+  {% for a in arten %}
+  <tr class="{{ '' if a.aktiv else 'e-storniert' }}">
+    <td>{{ namen[a.id].de }}<br><span class="e-leise">{% for s in EL.SPRACHEN if s != 'de' and namen[a.id].get(s) %}{{ s }}: {{ namen[a.id][s] }}{{ ' · ' if not loop.last }}{% endfor %}</span></td>
+    <td>{{ a.version }}</td>
+    <td>{{ 'aktiv' if a.aktiv else 'deaktiviert' }}</td>
+    <td>
+      <details class="e-inline"><summary>ändern</summary>
+        <form method="post" action="{{ url_for('admin.eigenleistung_art_aendern', art_id=a.id) }}">
+          {% for s in EL.SPRACHEN %}<label>{{ s }} <input type="text" name="name_{{ s }}" maxlength="80" value="{{ namen[a.id].get(s, '') }}"></label> {% endfor %}
+          <button type="submit" class="sekundaer">Als neue Version speichern</button></form></details>
+      {{ post_knopf(url_for('admin.eigenleistung_art_aktiv', art_id=a.id), 'aktivieren' if not a.aktiv else 'deaktivieren') }}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<details class="e-inline"><summary>+ Neue Tätigkeitsart</summary>
+  <form method="post" action="{{ url_for('admin.eigenleistung_art_neu') }}" class="e-formular">
+    {% for s in EL.SPRACHEN %}<label><span>Name {{ s }}{% if s == 'de' %} (Pflicht){% endif %}</span><input type="text" name="name_{{ s }}" maxlength="80"{% if s == 'de' %} required{% endif %}></label>{% endfor %}
+    <div class="e-knopfzeile"><button type="submit">Anlegen</button></div>
+  </form></details>
+{% endblock %}

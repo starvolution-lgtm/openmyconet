@@ -1,0 +1,13 @@
+<tr class="{{ 'e-storniert' if e.id in storniert or e.art == 'storno' }}">
+  {% if auswahl %}<td>{% if e.status == 'entwurf' %}<input type="checkbox" name="ids" value="{{ e.id }}" form="festschreiben-form" aria-label="auswählen">{% endif %}</td>{% endif %}
+  <td class="e-mono">{% if e.status == 'fest' %}{{ EL.nummer(e) }}{% else %}<span class="badge entwurf">Entwurf</span>{% endif %}
+    {% if e.teil_anzahl and e.teil_anzahl > 1 %}<br><span class="e-leise">Teil {{ e.teil_nr }}/{{ e.teil_anzahl }}</span>{% endif %}</td>
+  <td>{{ EL.zeitraum_text(e) }}</td>
+  <td><a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=e.id) }}">{{ e.taetigkeit }}</a>
+    {% if e.art == 'storno' %} <span class="badge storno">Storno</span>{% elif e.id in storniert %} <span class="badge storno">storniert</span>{% endif %}
+    {% if e.ersetzt_id %} <span class="badge auto">Berichtigung</span>{% endif %}</td>
+  <td>{{ EL.eintrag_art_name(e) }}</td>
+  <td>{{ EL.wahl_text(EL.ERFASSUNGSARTEN, e.erfassungsart) }}</td>
+  <td>{{ EL.wahl_text(EL.HERKUENFTE, e.herkunft) }}{% if e.herkunft == 'dritter' %}<br><span class="e-leise">{{ person_name.get(e.person_id, '') }}</span>{% endif %}</td>
+  <td class="e-betrag">{{ e.minuten|stunden }}</td>
+</tr>

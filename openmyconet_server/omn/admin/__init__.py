@@ -15,6 +15,7 @@ from omn.admin import (  # noqa: F401  -- Import registriert die Routen
     austausch,
     biocomm,
     buchhaltung,
+    eigenleistung,
     einstellungen,
     foerderer,
     inhalte,

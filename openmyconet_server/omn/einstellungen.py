@@ -68,10 +68,16 @@ EINSTELLUNGEN = {
                           ('quittung', 'Quittungen / Kassenbons'), ('kontoauszug', 'Kontoauszüge'),
                           ('vertrag', 'Verträge / Vereinbarungen'), ('abschluss', 'Jahresabschlüsse / Exporte'),
                           ('sonstiges', 'Sonstige Belege'))},
+    # --- Eigenleistung (Stufe EL1a): Plausibilitaet -- nur Hinweise, nie eine Sperre (Spezifikation 4.4) ---
+    'el_grenze_tag': Def(12, 'ganzzahl', 'eigenleistung', 'Hinweis ab Stunden je Tag', 'nur ein Hinweis', min=1, max=24),
+    'el_grenze_woche': Def(60, 'ganzzahl', 'eigenleistung', 'Hinweis ab Stunden je Woche', 'nur ein Hinweis',
+                           min=1, max=168),
+    'el_grenze_monat': Def(260, 'ganzzahl', 'eigenleistung', 'Hinweis ab Stunden je Monat', 'nur ein Hinweis',
+                           min=1, max=744),
 }
 
 GRUPPEN = (('zahlung', 'Zahlungen + Rechnungen'), ('sporist', 'Sporists'), ('umsatz', 'Umsatzüberwachung'),
-           ('belege', 'Aufbewahrung der Belege'))
+           ('belege', 'Aufbewahrung der Belege'), ('eigenleistung', 'Eigenleistung (kalkulatorisch)'))
 
 # Interne Merker (nicht auf der Einstellungsseite): bereits verschickte Umsatzwarnungen je Jahr.
 _INTERN_PRAEFIX = '_'

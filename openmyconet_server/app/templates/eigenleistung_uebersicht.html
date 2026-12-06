@@ -1,0 +1,61 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Übersicht</h2>
+<div class="e-abschnitt">
+  <h3>Projektbeginn</h3>
+  {% if beginn %}
+  <p>Projektbeginn für „{{ rt.name }}“: <b>{{ beginn.strftime('%d.%m.%Y') }}</b>. Einträge davor werden abgelehnt.</p>
+  {% else %}
+  <div class="e-kasten gelb"><b>Bitte zuerst den Projektbeginn festlegen.</b> Erst dann kann erfasst werden. Einen Vorgabewert
+    gibt es bewusst nicht.</div>
+  {% endif %}
+  <details class="e-inline"{% if not beginn %} open{% endif %}><summary>{{ 'Projektbeginn ändern' if beginn else 'Projektbeginn festlegen' }}</summary>
+    <form method="post" action="{{ url_for('admin.eigenleistung_projektbeginn') }}" class="e-knopfzeile">
+      <label>Projektbeginn <input type="date" name="projektbeginn" required max="{{ EL.heute().isoformat() }}" value="{{ beginn.isoformat() if beginn else '' }}"></label>
+      {% if beginn %}<label><input type="checkbox" name="bestaetigt" value="1"> Verlegung nach hinten bestätigen (frühere Einträge bleiben gültig und werden gemeldet)</label>{% endif %}
+      <button type="submit">Speichern</button>
+    </form>
+    <p class="e-leise">Nach vorn verlegen: bisherige Einträge bleiben gültig. Nach hinten verlegen: betroffene Einträge werden in
+      der Prüfung gemeldet, nie entfernt.</p>
+  </details>
+</div>
+
+{% if beginn %}
+<h3>{{ jahr }} – festgeschrieben</h3>
+<div class="e-raster">
+  <div class="e-kachel" id="kachel-eigenleistung"><div class="e-was">Deine Eigenleistung {{ jahr }}</div><div class="e-zahl">{{ summen.gesamt|stunden }}</div>
+    <div class="e-klein">eigene Arbeitsleistung: <b>{{ summen.eigen|stunden }}</b><br>eigene Arbeitsleistung, KI-unterstützt: <b>{{ summen.ki|stunden }}</b><br>
+      nur deine Arbeitszeit – KI-Ausführungszeiten sind keine Arbeitszeit · ohne Beiträge Dritter</div></div>
+  <div class="e-kachel"><div class="e-was">Deine Stunden nach Erfassungsart</div>
+    <div class="e-klein">zeitlich dokumentiert: <b>{{ summen.dokumentiert|stunden }}</b><br>rekonstruiert: <b>{{ summen.rekonstruiert|stunden }}</b><br>geschätzt: <b>{{ summen.geschaetzt|stunden }}</b><br>{{ anzahl }} festgeschriebene(r) Eintrag/Teile</div></div>
+  <div class="e-kachel" id="kachel-dritte"><div class="e-was">Beiträge Dritter {{ jahr }}</div><div class="e-zahl">{{ summen.dritter|stunden }}</div>
+    <div class="e-klein">getrennt gezählt – erhöhen deine Eigenleistung nie{% if summen.unbekannt %}<br>+ {{ summen.unbekannt }} × Umfang unbekannt{% endif %}</div></div>
+  <div class="e-kachel"><div class="e-was">Wert</div><div class="e-zahl">–</div><div class="e-klein">noch nicht bewertet (Bewertungsversionen kommen mit Stufe EL1b)</div></div>
+</div>
+
+<div class="e-abschnitt">
+  <div class="e-kopfzeile"><h3>Entwürfe ({{ entwuerfe|length }})</h3>
+    <span><a class="btn" href="{{ url_for('admin.eigenleistung_neu') }}">+ Neuer Eintrag</a>
+      <a class="btn sekundaer" href="{{ url_for('admin.eigenleistung_sammel') }}">Sammelerfassung</a></span></div>
+  {% if entwuerfe %}
+  <form method="get" action="{{ url_for('admin.eigenleistung_festschreiben_vorschau') }}" id="festschreiben-form"></form>
+  <table>
+    <tr><th></th><th>Nr.</th><th>Zeitraum</th><th>Tätigkeit</th><th>Tätigkeitsart</th><th>Erfassungsart</th><th>Herkunft</th><th class="e-betrag">Stunden</th></tr>
+    {% for e in entwuerfe %}{% set auswahl = true %}{% include "_eigenleistung_zeile.html" %}{% endfor %}
+  </table>
+  <div class="e-knopfzeile"><button type="submit" form="festschreiben-form" class="sekundaer">Ausgewählte prüfen und festschreiben …</button>
+    <span class="e-leise">Vor dem Festschreiben zeigt eine Vorschau Jahresteile, Rückfragen und Hinweise.</span></div>
+  {% else %}<p class="e-leise">Keine offenen Entwürfe.</p>{% endif %}
+</div>
+
+<div class="e-abschnitt">
+  <h3>Zuletzt festgeschrieben</h3>
+  {% if letzte %}
+  <table>
+    <tr><th>Nr.</th><th>Zeitraum</th><th>Tätigkeit</th><th>Tätigkeitsart</th><th>Erfassungsart</th><th>Herkunft</th><th class="e-betrag">Stunden</th></tr>
+    {% for e in letzte %}{% set auswahl = false %}{% include "_eigenleistung_zeile.html" %}{% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch nichts festgeschrieben.</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

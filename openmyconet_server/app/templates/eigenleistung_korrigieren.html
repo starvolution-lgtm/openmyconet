@@ -1,0 +1,21 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>{{ EL.nummer(e) }} korrigieren</h2>
+<p>„{{ e.taetigkeit }}“ – {{ EL.zeitraum_text(e, gesamt=True) }}, {{ (e.gesamt_minuten if e.teil_anzahl else e.minuten)|stunden }}
+  {% if teile|length > 1 %}<span class="e-leise">(Teile: {% for t in teile %}{{ EL.nummer(t) }}{{ ', ' if not loop.last }}{% endfor %} – die Korrektur betrifft alle Teile)</span>{% endif %}</p>
+<div class="e-kasten gelb">Der ursprüngliche Eintrag bleibt sichtbar. Eine Korrektur besteht aus einem <b>Storno</b> (eigene Nummer) und –
+  wenn nötig – einem <b>berichtigten Eintrag</b> mit Grund. Auch eine Auf- oder Abwertung der Erfassungsart geht nur so.</div>
+<form method="post" class="e-formular">
+  <label><span>Grund (Pflicht, steht dauerhaft im Verlauf)</span>
+    <input type="text" name="grund" maxlength="300" required placeholder="z. B. Stunden zu hoch, Nachweis unzureichend → rekonstruiert"></label>
+  <div class="e-knopfzeile">
+    <button type="submit" name="aktion" value="berichtigen">Berichtigen …</button>
+    <span class="e-leise">legt einen Entwurf mit den bisherigen Angaben und Nachweisen an; das Storno entsteht erst beim Festschreiben, in derselben Transaktion.</span>
+  </div>
+  <div class="e-knopfzeile">
+    <button type="submit" name="aktion" value="stornieren" class="sekundaer">Nur stornieren</button>
+    <span class="e-leise">z. B. doppelt erfasst oder gar nicht für dieses Projekt.</span>
+  </div>
+</form>
+<p><a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=e.id) }}">← zurück</a></p>
+{% endblock %}

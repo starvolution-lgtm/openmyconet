@@ -140,3 +140,9 @@ details.e-inline summary { cursor: pointer; color: var(--accent); font-size: .85
 .e-monat-balken span { display: block; height: 7px; border-radius: 4px; width: 0; margin: 2px 0; }
 .e-monat-balken .ein { background: var(--good); }
 .e-monat-balken .aus { background: var(--ink-soft); }
+
+/* Eigenleistung (Stufe EL1a, 06.12.2026): Hinweis auf jeder Seite (Spezifikation 10) */
+.e-hinweis-kalk { font-size: .85rem; color: var(--ink-soft); border-left: 4px solid var(--special); padding: .35rem .8rem; margin: .4rem 0 1rem; background: var(--ground-raised); border-radius: 0 8px 8px 0; }
+.e-formular fieldset { border: 1px solid var(--line); border-radius: 8px; margin-top: 1rem; padding: .4rem 1rem .8rem; }
+.e-formular fieldset legend { font-family: var(--mono); font-size: .75rem; color: var(--ink-soft); padding: 0 .4rem; }
+.e-formular h3 { margin-top: 1.4rem; }

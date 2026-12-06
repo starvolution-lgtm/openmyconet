@@ -1,0 +1,15 @@
+<div class="e-reihe">
+  <label><span>Datei (PDF, JPG, PNG, WebP, HEIC, höchstens 20 MB)</span>
+    <input type="file" name="nachweis_datei" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic">
+    {% if zwischen %}<input type="hidden" name="zwischen" value="{{ zwischen[0] }}"><span class="e-leise">Gewählt: {{ zwischen[1] }} (bleibt erhalten)</span>{% endif %}</label>
+  <label><span>und/oder Verweis (Commit-Hash, „Mail an … vom …“, Kalender, Laborbuch S. …)</span>
+    <input type="text" name="nachweis_verweis" maxlength="500" value="{{ form.get('nachweis_verweis', '') if form else '' }}"></label>
+</div>
+<div class="e-reihe3">
+  <label><span>Stammt aus der Zeit der Arbeit?</span>
+    <span class="e-wahl"><label><input type="checkbox" name="nachweis_aus_der_zeit" value="1"{% if form and form.get('nachweis_aus_der_zeit') %} checked{% endif %}> ja, zeitgenössisch</label></span></label>
+  <label><span>Vertraulichkeitsstufe</span>
+    <select name="nachweis_stufe">{% for s, t in EL.STUFEN %}<option value="{{ s }}"{% if (form.get('nachweis_stufe') if form else 'intern') == s %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  <label><span>Beschreibung (optional)</span>
+    <input type="text" name="nachweis_beschreibung" maxlength="300" value="{{ form.get('nachweis_beschreibung', '') if form else '' }}"></label>
+</div>

@@ -1,0 +1,113 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<div class="e-kopfzeile">
+  <h2>{% if e.status == 'fest' %}Eintrag {{ EL.nummer(e) }}{% else %}Entwurf{% endif %}
+    {% if e.status == 'fest' %}<span class="badge fest">festgeschrieben</span>{% else %}<span class="badge entwurf">Entwurf – zählt noch nicht</span>{% endif %}
+    {% if storniert %}<span class="badge storno">storniert</span>{% endif %}
+    {% if e.art == 'storno' %}<span class="badge storno">Storno</span>{% endif %}
+    {% if e.ersetzt_id %}<span class="badge auto">Berichtigung</span>{% endif %}</h2>
+  {% if e.status == 'fest' %}<span class="e-schloss">🔒 unveränderbar · {{ 'Prüfsumme ok' if kette_ok else 'Prüfsumme NICHT ok – siehe Prüfung' }}</span>{% endif %}
+</div>
+
+<div class="e-zwei">
+  <div class="e-abschnitt e-detail">
+    <dl>
+      <dt>Zeitraum</dt><dd>{{ EL.zeitraum_text(e) }}{% if e.uhr_von is not none %}, {{ EL.uhr_text(e.uhr_von) }}–{{ EL.uhr_text(e.uhr_bis) }} Uhr{% endif %}
+        <span class="e-leise">({{ EL.wahl_text(EL.ZEITRAUM_ARTEN, e.zeitraum_art) }})</span></dd>
+      {% if e.teil_anzahl %}<dt>Jahresteil</dt><dd>Teil {{ e.teil_nr }}/{{ e.teil_anzahl }} des Eintrags {{ EL.zeitraum_text(e, gesamt=True) }} über {{ e.gesamt_minuten|stunden }}:
+        {% for t in teile %}<a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=t.id) }}">{{ EL.nummer(t) }}</a> ({{ t.minuten|stunden }}){{ ' · ' if not loop.last }}{% endfor %}</dd>{% endif %}
+      <dt>Stunden</dt><dd class="e-mono">{{ e.minuten|stunden }}</dd>
+      <dt>Tätigkeit</dt><dd>{{ e.taetigkeit }}</dd>
+      <dt>Tätigkeitsart</dt><dd>{{ EL.eintrag_art_name(e) }}</dd>
+      {% if e.bereich_id %}<dt>Projektbereich</dt><dd>{{ bereich_name.get(e.bereich_id) }}</dd>{% endif %}
+      <dt>Erfassungsart</dt><dd>{{ EL.wahl_text(EL.ERFASSUNGSARTEN, e.erfassungsart) }}
+        {% if e.erfassungsart == 'dokumentiert' %}<br><span class="e-leise">Bestätigt: Der Nachweis belegt den Umfang (Stunden) – {{ 'ja' if e.umfang_belegt else 'nein' }}</span>{% endif %}</dd>
+      {% if e.quelle %}<dt>Quelle(n)</dt><dd>{{ e.quelle }}</dd>{% endif %}
+      {% if e.methode %}<dt>Methode</dt><dd>{{ e.methode }}</dd>{% endif %}
+      {% if e.schaetzgrundlage %}<dt>Schätzgrundlage</dt><dd>{{ e.schaetzgrundlage }}</dd>{% endif %}
+      <dt>Herkunft</dt><dd>{{ EL.wahl_text(EL.HERKUENFTE, e.herkunft) }}
+        {% if e.herkunft == 'ki' %}<br><span class="e-leise">Werkzeug: {{ e.ki_werkzeug }} · Unterstützung: {{ EL.wahl_text(EL.KI_ARTEN, e.ki_art) }} · erfasst ist nur deine Arbeitszeit, keine KI-Ausführungszeit</span>{% endif %}
+        {% if e.herkunft == 'dritter' %}<br>{{ person_name.get(e.person_id) }} · {{ EL.wahl_text(EL.BEITRAGSARTEN, e.beitragsart) }}
+          {% if buchung %} · bezahlt mit <a href="{{ url_for('admin.buchhaltung_detail', buchung_id=buchung.id) }}">{{ buchung_nr }}</a>{% endif %}
+          <br><span class="e-leise">Nie als deine Eigenleistung gezählt.</span>{% endif %}</dd>
+      {% if bezug %}<dt>Hebt auf</dt><dd><a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=bezug.id) }}">{{ EL.nummer(bezug) }}</a> – Grund: „{{ e.korrektur_grund }}“</dd>{% endif %}
+      {% if ersetzt %}<dt>Berichtigt</dt><dd><a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=ersetzt.id) }}">{{ EL.nummer(ersetzt) }}</a> – Grund: „{{ e.korrektur_grund }}“</dd>{% endif %}
+      {% if begruendungen %}<dt>Begründungen</dt><dd>{% for b in begruendungen %}<b>{{ 'Gleicher Nachweis' if b.pruefung == 'nachweis' else 'Grob + fein' }}</b> (zu {{ b.bezug }}): „{{ b.text }}“{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>{% endif %}
+      <dt>Erfasst</dt><dd>{{ e.erfasst_am.strftime('%d.%m.%Y') }}{% if e.erfasst_von %} von {{ e.erfasst_von }}{% endif %}
+        · {{ EL.erfassungsabstand_tage(e) }} Tage nach dem Ende der Arbeit
+        {%- if e.festgeschrieben_am %} · festgeschrieben {{ e.festgeschrieben_am.strftime('%d.%m.%Y') }}{% endif %}</dd>
+      <dt>Stufe (für Exporte)</dt><dd>{{ EL.wahl_text(EL.STUFEN, EL.eintrag_stufe(e)) }} <span class="e-leise">– strengste Stufe der Nachweise, sonst intern</span></dd>
+    </dl>
+  </div>
+  <div class="e-abschnitt">
+    <h3>Verlauf</h3>
+    <ul class="e-verlauf">
+      {% for zeit, text, art, ziel in verlauf %}
+      <li class="{{ art }}">{{ zeit.strftime('%d.%m.%Y') if zeit else '' }}
+        {% if ziel %}<a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=ziel.id) }}">{{ text }}</a>{% else %}{{ text }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if storniert %}<div class="e-kasten">Dieser Eintrag bleibt sichtbar, zählt aber nicht mehr.</div>{% endif %}
+  </div>
+</div>
+
+{% if teile_vorschau %}
+<div class="e-abschnitt">
+  <h3>Jahresaufteilung (Vorschau)</h3>
+  <p class="e-leise">Der Zeitraum geht über den Jahreswechsel. Beim Festschreiben entstehen diese Teile, jeder mit eigener Nummer
+    im eigenen Jahr{% if e.aufteilung %} – <b>von Hand festgelegt</b>{% else %} – nach Kalendertagen, Rundungsminuten im letzten Teil{% endif %}.
+    Ändern: „Bearbeiten“ → Aufteilung.</p>
+  <table><tr><th>Jahr</th><th>Zeitraum</th><th class="e-betrag">Stunden</th></tr>
+    {% for jahr, von, bis, minuten in teile_vorschau %}<tr><td>{{ jahr }}</td><td>{{ von.strftime('%d.%m.%Y') }}–{{ bis.strftime('%d.%m.%Y') }}</td><td class="e-betrag">{{ minuten|stunden }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="e-abschnitt">
+  <h3>Nachweise</h3>
+  {% if nachweise %}
+  <table>
+    <tr><th>Nachweis</th><th>aus der Zeit</th><th>Stufe</th><th>Hinzugefügt</th>{% if e.status == 'entwurf' %}<th></th>{% endif %}</tr>
+    {% for n in nachweise %}
+    <tr>
+      <td>{% if n.art == 'datei' %}<a href="{{ url_for('admin.eigenleistung_nachweis', nachweis_id=n.id) }}">📎 {{ n.original_name }}</a>
+        {% if n.mime == 'application/pdf' %} · <a href="{{ url_for('admin.eigenleistung_nachweis', nachweis_id=n.id, ansicht=1) }}" target="_blank" rel="noopener">ansehen</a>{% endif %}
+        <br><span class="e-leise">{{ n.groesse|dateigroesse }} · SHA-256 {{ n.sha256[:6] }}…{{ n.sha256[-4:] }}</span>
+        {% else %}🔗 {{ n.verweis }}{% endif %}
+        {% if n.beschreibung %}<br><span class="e-leise">{{ n.beschreibung }}</span>{% endif %}</td>
+      <td>{{ 'ja' if n.aus_der_zeit else 'nein' }}</td>
+      <td>{{ EL.wahl_text(EL.STUFEN, EL.aktuelle_stufe(n)) }}
+        <details class="e-inline"><summary>ändern</summary>
+          <form method="post" action="{{ url_for('admin.eigenleistung_nachweis_stufe', nachweis_id=n.id) }}">
+            <select name="stufe" aria-label="Stufe">{% for s, t in EL.STUFEN %}<option value="{{ s }}"{% if s == EL.aktuelle_stufe(n) %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+            <input type="text" name="grund" maxlength="300" required placeholder="Grund (Pflicht)" aria-label="Grund">
+            <button type="submit" class="sekundaer">Stufe ändern</button></form></details></td>
+      <td>{{ n.hochgeladen_am.strftime('%d.%m.%Y') }}{% if n.nachgereicht %} · nachgereicht{% endif %}</td>
+      {% if e.status == 'entwurf' %}<td>{{ post_knopf(url_for('admin.eigenleistung_nachweis_entfernen', nachweis_id=n.id), 'entfernen', frage='Nachweis vom Entwurf entfernen?') }}</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch kein Nachweis.{% if e.erfassungsart == 'dokumentiert' %} <b>„Zeitlich dokumentiert“ braucht einen Nachweis aus der Zeit, der den Umfang belegt.</b>{% endif %}</p>{% endif %}
+  {% if e.art == 'eintrag' and not storniert %}
+  <details class="e-inline"><summary>{{ 'Nachweis nachreichen' if e.status == 'fest' else 'Nachweis hinzufügen' }}</summary>
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.eigenleistung_nachweis_hinzu', eintrag_id=e.id) }}" class="e-formular">
+      {% include "_eigenleistung_nachweis_felder.html" %}
+      <div class="e-knopfzeile"><button type="submit">{{ 'Nachreichen' if e.status == 'fest' else 'Hinzufügen' }}</button>
+        {% if e.status == 'fest' %}<span class="e-leise">Nachgereichte Nachweise ändern den festgeschriebenen Eintrag nicht und werden nie entfernt.</span>{% endif %}</div>
+    </form></details>
+  {% endif %}
+</div>
+
+<div class="e-knopfzeile">
+  {% if e.status == 'entwurf' %}
+  <a class="btn" href="{{ url_for('admin.eigenleistung_festschreiben_vorschau', ids=e.id) }}">Prüfen und festschreiben …</a>
+  <a class="btn sekundaer" href="{{ url_for('admin.eigenleistung_bearbeiten', eintrag_id=e.id) }}">Bearbeiten</a>
+  {{ post_knopf(url_for('admin.eigenleistung_loeschen', eintrag_id=e.id), 'Entwurf löschen', frage='Diesen Entwurf löschen?') }}
+  {% elif korrigierbar %}
+  <a class="btn sekundaer" href="{{ url_for('admin.eigenleistung_korrigieren', eintrag_id=e.id) }}">Korrigieren …</a>
+  {% elif berichtigung %}
+  <span class="e-leise">Berichtigung in Arbeit: <a href="{{ url_for('admin.eigenleistung_detail', eintrag_id=berichtigung.id) }}">Entwurf öffnen</a></span>
+  {% endif %}
+  <a href="{{ url_for('admin.eigenleistung_liste') }}">← Einträge</a>
+</div>
+{% endblock %}

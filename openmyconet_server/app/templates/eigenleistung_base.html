@@ -1,0 +1,17 @@
+{% extends "admin_base.html" %}
+{% from "_admin_makros.html" import post_knopf %}
+{% block title %}OpenMycoNet — Eigenleistung{% endblock %}
+{% block heading %}⏱️ Eigenleistung (kalkulatorisch){% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('admin-finanzen.css') }}">
+{% endblock %}
+{% block content %}
+<nav class="e-subnav" aria-label="Eigenleistung">
+  {% for endpoint, text in unterseiten %}
+  <a href="{{ url_for(endpoint) }}" class="{{ 'aktiv' if request.endpoint == endpoint or (endpoint == 'admin.eigenleistung_liste' and request.endpoint in ('admin.eigenleistung_detail', 'admin.eigenleistung_bearbeiten', 'admin.eigenleistung_korrigieren', 'admin.eigenleistung_festschreiben_vorschau')) }}"
+     {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ text }}</a>
+  {% endfor %}
+</nav>
+<p class="e-hinweis-kalk">{{ EL.HINWEIS }} Dokumentation der Eigenleistung – ein Wert wird hier nicht berechnet.</p>
+{% block eigenleistung %}{% endblock %}
+{% endblock %}

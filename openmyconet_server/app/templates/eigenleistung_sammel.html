@@ -1,0 +1,39 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Sammelerfassung</h2>
+<p class="e-leise">Mehrere Zeilen auf einmal – je Tag, Woche oder Monat, mehrere Zeilen für denselben Zeitraum sind erlaubt
+  (eine je Tätigkeit). Alles landet als <b>Entwurf</b>; Nachweise danach beim jeweiligen Eintrag ergänzen, dann unter
+  <a href="{{ url_for('admin.eigenleistung_liste', status='entwurf') }}">Einträge</a> festschreiben. Leere Zeilen werden
+  übersprungen. Nur eigene Arbeit (auch KI-unterstützt) – Beiträge Dritter bitte einzeln erfassen.</p>
+{% if fehler %}<div class="e-kasten rot"><b>Nichts gespeichert:</b><ul>{% for f in fehler %}<li>{{ f }}</li>{% endfor %}</ul></div>{% endif %}
+{%- macro fw(feld, i, leer='') -%}{{ form.get(feld ~ '_' ~ i, leer) if form else leer }}{%- endmacro %}
+<form method="post" class="e-formular">
+  <div class="e-reihe3">
+    <label><span>Zeitraum je Zeile</span>
+      <select name="zeitraum_art">{% for k, t in EL.ZEITRAUM_ARTEN if k != 'frei' %}<option value="{{ k }}"{% if form.get('zeitraum_art') == k %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+    <label><span>KI-unterstützt: Werkzeug (für alle KI-Zeilen)</span><input type="text" name="ki_werkzeug" maxlength="80" value="{{ form.get('ki_werkzeug', '') }}" placeholder="z. B. Claude"></label>
+    <label><span>KI-unterstützt: Art</span>
+      <select name="ki_art"><option value="">–</option>{% for k, t in EL.KI_ARTEN %}<option value="{{ k }}"{% if form.get('ki_art') == k %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  </div>
+  <table class="e-sammel u-mt-16">
+    <tr><th>#</th><th>Datum / Tag der Woche</th><th>Monat</th><th>Stunden</th><th>Tätigkeit</th><th>Tätigkeitsart</th><th>Bereich</th><th>Erfassungsart</th><th>Umfang belegt</th><th>Quelle</th><th>Methode bzw. Schätzgrundlage</th><th>Herkunft</th></tr>
+    {% for i in range(zeilen) %}
+    <tr>
+      <td class="e-mono">{{ i + 1 }}</td>
+      <td><input type="date" name="datum_{{ i }}" max="{{ heute.isoformat() }}" value="{{ fw('datum', i) }}" aria-label="Datum Zeile {{ i + 1 }}"></td>
+      <td><input type="month" name="monat_{{ i }}" value="{{ fw('monat', i) }}" aria-label="Monat Zeile {{ i + 1 }}"></td>
+      <td><input type="text" inputmode="decimal" name="stunden_{{ i }}" value="{{ fw('stunden', i) }}" size="5" aria-label="Stunden Zeile {{ i + 1 }}"></td>
+      <td><input type="text" name="taetigkeit_{{ i }}" maxlength="300" value="{{ fw('taetigkeit', i) }}" aria-label="Tätigkeit Zeile {{ i + 1 }}"></td>
+      <td><select name="art_{{ i }}" aria-label="Tätigkeitsart Zeile {{ i + 1 }}"><option value="">–</option>{% for a in arten %}<option value="{{ a.id }}"{% if fw('art', i) == a.id|string %} selected{% endif %}>{{ EL.art_name(a) }}</option>{% endfor %}</select></td>
+      <td><select name="bereich_{{ i }}" aria-label="Bereich Zeile {{ i + 1 }}"><option value="">–</option>{% for b in bereiche %}<option value="{{ b.id }}"{% if fw('bereich', i) == b.id|string %} selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></td>
+      <td><select name="erfassungsart_{{ i }}" aria-label="Erfassungsart Zeile {{ i + 1 }}">{% for k, t in EL.ERFASSUNGSARTEN %}<option value="{{ k }}"{% if fw('erfassungsart', i, 'rekonstruiert') == k %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></td>
+      <td><input type="checkbox" name="umfang_{{ i }}" value="1"{% if fw('umfang', i) %} checked{% endif %} aria-label="Nachweis belegt den Umfang, Zeile {{ i + 1 }}"></td>
+      <td><input type="text" name="quelle_{{ i }}" maxlength="500" value="{{ fw('quelle', i) }}" aria-label="Quelle Zeile {{ i + 1 }}"></td>
+      <td><input type="text" name="methode_{{ i }}" maxlength="500" value="{{ fw('methode', i) }}" aria-label="Methode Zeile {{ i + 1 }}"></td>
+      <td><select name="herkunft_{{ i }}" aria-label="Herkunft Zeile {{ i + 1 }}">{% for k, t in EL.HERKUENFTE if k != 'dritter' %}<option value="{{ k }}"{% if fw('herkunft', i) == k %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="e-knopfzeile"><button type="submit">Alle als Entwurf speichern</button></div>
+</form>
+{% endblock %}
