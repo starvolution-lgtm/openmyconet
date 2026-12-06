@@ -30,7 +30,9 @@
     <div class="e-klein">zeitlich dokumentiert: <b>{{ summen.dokumentiert|stunden }}</b><br>rekonstruiert: <b>{{ summen.rekonstruiert|stunden }}</b><br>geschätzt: <b>{{ summen.geschaetzt|stunden }}</b><br>{{ anzahl }} festgeschriebene(r) Eintrag/Teile</div></div>
   <div class="e-kachel" id="kachel-dritte"><div class="e-was">Beiträge Dritter {{ jahr }}</div><div class="e-zahl">{{ summen.dritter|stunden }}</div>
     <div class="e-klein">getrennt gezählt – erhöhen deine Eigenleistung nie{% if summen.unbekannt %}<br>+ {{ summen.unbekannt }} × Umfang unbekannt{% endif %}</div></div>
-  <div class="e-kachel"><div class="e-was">Wert</div><div class="e-zahl">–</div><div class="e-klein">noch nicht bewertet (Bewertungsversionen kommen mit Stufe EL1b)</div></div>
+  <div class="e-kachel" id="kachel-wert"><div class="e-was">Kalkulatorischer Wert {{ jahr }}</div>
+    {% if bw %}<div class="e-zahl">{{ wert.cent|euro }}</div><div class="e-klein">bewertet nach <b>{{ BW.bw_nummer(bw) }}</b>{% if wert.ohne_satz_minuten %}<br>{{ wert.ohne_satz_minuten|stunden }} ohne gültigen Satz{% endif %}<br>Aufwand, nicht Marktwert · <a href="{{ url_for('admin.eigenleistung_jahr') }}">Jahresübersicht</a></div>
+    {% else %}<div class="e-zahl">–</div><div class="e-klein">noch nicht bewertet – <a href="{{ url_for('admin.eigenleistung_bewertung') }}">Satz &amp; Bewertung</a></div>{% endif %}</div>
 </div>
 
 <div class="e-abschnitt">

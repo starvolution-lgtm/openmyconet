@@ -1222,3 +1222,38 @@ class ElStufeVorgang(db.Model):
     grund = db.Column(db.String(300), nullable=False)
     am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     von = db.Column(db.String(80), nullable=True)
+
+
+# --- Eigenleistung Stufe EL1b (06.12.2026): Stundensaetze + Bewertungsversionen (Spezifikation 7 + 16.3). Der Eintrag
+# enthaelt keinen Wert; bewertet wird nur in Bewertungsversionen BW-n (eigene Kette, Trigger). Beide Tabellen werden nie
+# geaendert oder geloescht -- nur neue Zeilen.
+
+class ElStundensatz(db.Model):
+    """Satzversion: gueltig ab, Cent je Stunde, Begruendung. Optional je Taetigkeitsart (technisch vorgesehen, 7);
+    ohne Taetigkeitsart = einheitlicher Satz. Wird nie geaendert -- eine Aenderung ist eine neue Version und wirkt erst
+    mit einer neuen Bewertungsversion (16.3)."""
+    __tablename__ = 'el_stundensatz'
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    taetigkeitsart_id = db.Column(db.Integer, db.ForeignKey('el_taetigkeitsart.id'), nullable=True)
+    gueltig_ab = db.Column(db.Date, nullable=False)
+    cent_pro_stunde = db.Column(db.Integer, nullable=False)
+    begruendung = db.Column(db.String(500), nullable=False)
+    angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    angelegt_von = db.Column(db.String(80), nullable=True)
+
+
+class ElBewertung(db.Model):
+    """Bewertungsversion BW-n je Rechtstraeger (16.3): friert ein, welche Satzversionen gelten (saetze = JSON-Liste),
+    mit Datum, Grund, wer; eigene Pruefsummen-Kette ueber nr. Der Wert eines Eintrags ist immer Eintrag x BW-n und wird
+    aus festgeschriebenen Daten berechnet, nie gespeichert."""
+    __tablename__ = 'el_bewertung'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'nr', name='uq_el_bewertung_nr'),)
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    nr = db.Column(db.Integer, nullable=False)
+    saetze = db.Column(db.Text, nullable=False)
+    grund = db.Column(db.String(500), nullable=False)
+    angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    angelegt_von = db.Column(db.String(80), nullable=True)
+    pruefsumme = db.Column(db.String(64), nullable=False)

@@ -1,0 +1,75 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Stundensatz &amp; Bewertung</h2>
+<p class="e-leise">{{ BW.AUFWAND_HINWEIS }} Der festgeschriebene Eintrag enthält keinen Wert: Bewertet wird nur in
+  Bewertungsversionen (BW-1, BW-2 …). Eine neue Satzversion ändert nichts Bestehendes, sondern wirkt erst mit einer
+  neuen Bewertungsversion. Bewertet wird nur deine Arbeitszeit (eigene Arbeitsleistung, auch KI-unterstützt) –
+  Beiträge Dritter werden nicht bewertet.</p>
+
+<div class="e-abschnitt">
+  <h3>Aktuelle Bewertung</h3>
+  {% if aktuell %}
+  <p>Alle Auswertungen bewerten nach <b>{{ BW.bw_nummer(aktuell) }}</b> (angelegt {{ aktuell.angelegt_am.strftime('%d.%m.%Y') }}
+    von {{ aktuell.angelegt_von or '?' }}) – „{{ aktuell.grund }}“. <span class="e-leise">Prüfsumme {{ aktuell.pruefsumme[:16] }}…</span></p>
+  {% else %}
+  <div class="e-kasten gelb"><b>Noch keine Bewertungsversion.</b> Überall steht „Wert: noch nicht bewertet“ – dokumentiert
+    wird trotzdem. Einen Vorgabewert für den Satz gibt es bewusst nicht.</div>
+  {% endif %}
+  {% if neue %}
+  <div class="e-kasten gelb" id="neue-saetze"><b>{{ neue|length }} Satzversion(en) noch nicht wirksam</b> – sie stehen in keiner
+    Bewertungsversion. Wirksam werden sie erst mit einer neuen Bewertungsversion.</div>
+  {% endif %}
+  {% if saetze %}
+  <form method="post" action="{{ url_for('admin.eigenleistung_bewertung_neu') }}" class="e-knopfzeile">
+    <label>Grund der neuen Bewertungsversion <input type="text" name="grund" maxlength="500" required
+      placeholder="z. B. Satz ab 2027 angepasst (Tarifvergleich)" size="50"></label>
+    <button type="submit">{{ 'Bewertungsversion BW-%d anlegen'|format((aktuell.nr if aktuell else 0) + 1) }}</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="e-abschnitt">
+  <h3>Satzversionen</h3>
+  {% if saetze %}
+  <table>
+    <tr><th>Gültig ab</th><th class="e-betrag">Satz je Stunde</th><th>Gilt für</th><th>Begründung</th><th>Angelegt</th><th>In</th></tr>
+    {% for s in saetze %}
+    <tr><td>{{ s.gueltig_ab.strftime('%d.%m.%Y') }}</td><td class="e-betrag">{{ s.cent_pro_stunde|euro }}</td>
+      <td>{{ arten.get(s.taetigkeitsart_id, '?') if s.taetigkeitsart_id else 'alle Tätigkeitsarten (einheitlich)' }}</td>
+      <td>{{ s.begruendung }}</td><td class="e-leise">{{ s.angelegt_am.strftime('%d.%m.%Y') }} · {{ s.angelegt_von or '?' }}</td>
+      <td>{% set drin = [] %}{% for b in bewertungen %}{% for x in BW.bw_saetze(b) if x.id == s.id %}{% set _ = drin.append(BW.bw_nummer(b)) %}{% endfor %}{% endfor %}
+        {{ drin|join(', ') if drin else '— noch nicht wirksam' }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="e-leise">Satzversionen werden nie geändert oder gelöscht. Eine Korrektur ist eine weitere Version (gleiches
+    oder anderes „gültig ab“); innerhalb eines Datums gilt die zuletzt angelegte.</p>
+  {% else %}<p class="e-leise">Noch kein Satz festgelegt.</p>{% endif %}
+  <details class="e-inline"{% if not saetze %} open{% endif %}><summary>Neue Satzversion anlegen</summary>
+    <form method="post" action="{{ url_for('admin.eigenleistung_satz_neu') }}" class="e-knopfzeile">
+      <label>Gültig ab <input type="date" name="gueltig_ab" required value="{{ beginn.isoformat() if beginn else '' }}"></label>
+      <label>Satz je Stunde (€) <input type="text" name="satz" inputmode="decimal" required size="8" placeholder="z. B. 45,00"></label>
+      <label>Begründung <input type="text" name="begruendung" maxlength="500" required size="40"
+        placeholder="Grundlage, z. B. Vergleichssatz Entwicklung"></label>
+      <button type="submit">Satzversion anlegen</button>
+    </form>
+    <p class="e-leise">Maßgeblich ist der Satz, der am ersten Tag eines Eintrags (bei Jahresteilen: des Teils) gilt.</p>
+  </details>
+</div>
+
+<div class="e-abschnitt">
+  <div class="e-kopfzeile"><h3>Bewertungsversionen</h3>
+    {% if bewertungen|length > 1 %}<a class="btn sekundaer" href="{{ url_for('admin.eigenleistung_bewertung_vergleich') }}">Vergleich {{ BW.bw_nummer(bewertungen[-2]) }} → {{ BW.bw_nummer(bewertungen[-1]) }}</a>{% endif %}</div>
+  {% if bewertungen %}
+  <table>
+    <tr><th>Nr.</th><th>Angelegt</th><th>Grund</th><th>Enthaltene Satzversionen</th><th>Prüfsumme</th></tr>
+    {% for b in bewertungen|reverse %}
+    <tr><td class="e-mono">{{ BW.bw_nummer(b) }}</td><td>{{ b.angelegt_am.strftime('%d.%m.%Y') }} · {{ b.angelegt_von or '?' }}</td>
+      <td>{{ b.grund }}</td>
+      <td class="e-leise">{% for x in BW.bw_saetze(b) %}{{ (x.cent_pro_stunde)|euro }}/h ab {{ x.gueltig_ab[8:10] }}.{{ x.gueltig_ab[5:7] }}.{{ x.gueltig_ab[:4] }}{% if x.taetigkeitsart_id %} ({{ arten.get(x.taetigkeitsart_id, '?') }}){% endif %}{{ '; ' if not loop.last }}{% endfor %}</td>
+      <td class="e-mono e-leise">{{ b.pruefsumme[:12] }}…</td></tr>
+    {% endfor %}
+  </table>
+  <p class="e-leise">Eigene Prüfsummen-Kette, Datenbank-Trigger: Bewertungsversionen werden nie geändert oder gelöscht.</p>
+  {% else %}<p class="e-leise">Noch keine Bewertungsversion.</p>{% endif %}
+</div>
+{% endblock %}

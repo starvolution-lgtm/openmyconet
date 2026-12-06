@@ -146,3 +146,17 @@ details.e-inline summary { cursor: pointer; color: var(--accent); font-size: .85
 .e-formular fieldset { border: 1px solid var(--line); border-radius: 8px; margin-top: 1rem; padding: .4rem 1rem .8rem; }
 .e-formular fieldset legend { font-family: var(--mono); font-size: .75rem; color: var(--ink-soft); padding: 0 .4rem; }
 .e-formular h3 { margin-top: 1.4rem; }
+
+/* Eigenleistung Stufe EL1b (06.12.2026): Monatsverlauf (erfasst / rechnerisch angenommen) und Jahresbalken */
+.e-el-monat { width: 40%; }
+.e-el-monat span { display: block; height: 7px; border-radius: 4px; width: 0; margin: 2px 0; }
+.e-el-monat .erfasst, .e-balken .dok { background: var(--accent); }
+.e-el-monat .rechnerisch { background: repeating-linear-gradient(45deg, var(--accent-soft), var(--accent-soft) 4px, #c9d8c4 4px, #c9d8c4 8px); }
+.e-balken .rek { background: var(--progress); }
+.e-balken .ges { background: var(--ink-soft); }
+.e-legende i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; vertical-align: -1px; margin: 0 .25rem 0 .6rem; }
+.e-legende i.dok { background: var(--accent); }
+.e-legende i.rek { background: var(--progress); }
+.e-legende i.ges { background: var(--ink-soft); }
+.e-legende i.rechnerisch { background: repeating-linear-gradient(45deg, var(--accent-soft), var(--accent-soft) 4px, #c9d8c4 4px, #c9d8c4 8px); }
+.e-kasten.e-el-nachrichtlich { border-color: var(--special); background: var(--ground-raised); }

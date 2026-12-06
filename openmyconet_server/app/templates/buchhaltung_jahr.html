@@ -34,7 +34,7 @@
       <tr class="unter"><td>davon {{ finarten.get(art, art) }}</td><td class="e-betrag">{{ cent|euro }}</td></tr>
       {% endfor %}
       <tr><td>C1 · Private Einlagen</td><td class="e-betrag e-privat">{{ g.einlagen|euro(true) }}</td></tr>
-      <tr><td>C2 · Privat bezahlt ohne Erstattung (Eigenleistung)</td><td class="e-betrag e-privat">{{ g.eigenleistung|euro(true) }}</td></tr>
+      <tr><td>C2 · Privat bezahlt ohne Erstattung (private Geldleistung)</td><td class="e-betrag e-privat">{{ g.eigenleistung|euro(true) }}</td></tr>
       <tr><td>D · Projektausgaben (alle, egal von welchem Konto)</td><td class="e-betrag">{{ (0 - g.ausgaben)|euro }}</td></tr>
       <tr><td>E · Veränderung offener Erstattungen</td><td class="e-betrag e-privat">{{ g.e_veraenderung|euro(true) }}</td></tr>
       {% if g.u_veraenderung %}<tr><td>Veränderung ungeklärter Eingänge</td><td class="e-betrag">{{ g.u_veraenderung|euro(true) }}</td></tr>{% endif %}
@@ -78,6 +78,16 @@
     {% endif %}
   </div>
 </div>
+
+{% if el %}
+<div class="e-kasten e-el-nachrichtlich" id="el-nachrichtlich"><b>Nachrichtlich: Eigenleistung (kalkulatorisch) {{ jahr }}</b>
+  – Arbeitszeit, kein Geldfluss, keine Verbindlichkeit, <b>nicht</b> in den Zahlen oben (A–E).<br>
+  Deine Zeit: <b>{{ el.summen.gesamt|stunden }}</b> (zeitlich dokumentiert {{ el.summen.dokumentiert|stunden }}, rekonstruiert
+  {{ el.summen.rekonstruiert|stunden }}, geschätzt {{ el.summen.geschaetzt|stunden }})
+  · Beiträge Dritter getrennt: {{ el.summen.dritter|stunden }}
+  · Wert: {% if el.bw %}<b>{{ el.wert.cent|euro }}</b> nach {{ 'BW-%d'|format(el.bw.nr) }} (Aufwand, nicht Marktwert){% else %}noch nicht bewertet{% endif %}
+  · <a href="{{ url_for('admin.eigenleistung_jahr', jahr=jahr) }}">Jahresübersicht Eigenleistung →</a></div>
+{% endif %}
 
 <div class="e-zwei">
   <div>

@@ -1,0 +1,20 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Vergleich {{ BW.bw_nummer(a) }} → {{ BW.bw_nummer(b) }}</h2>
+<p class="e-leise">Reine Ansicht: dieselben festgeschriebenen Einträge, bewertet nach zwei Bewertungsversionen. Es wird
+  nichts geändert. {{ BW.AUFWAND_HINWEIS }}</p>
+<form method="get" class="e-knopfzeile">
+  <label>von <select name="a">{% for x in bewertungen %}<option value="{{ x.nr }}"{% if x.nr == a.nr %} selected{% endif %}>{{ BW.bw_nummer(x) }}</option>{% endfor %}</select></label>
+  <label>nach <select name="b">{% for x in bewertungen %}<option value="{{ x.nr }}"{% if x.nr == b.nr %} selected{% endif %}>{{ BW.bw_nummer(x) }}</option>{% endfor %}</select></label>
+  <button type="submit" class="sekundaer">Vergleichen</button>
+</form>
+<table>
+  <tr><th>Jahr</th><th class="e-betrag">Wert nach {{ BW.bw_nummer(a) }}</th><th class="e-betrag">Wert nach {{ BW.bw_nummer(b) }}</th><th class="e-betrag">Unterschied</th><th>Ohne gültigen Satz</th></tr>
+  {% for jahr, wa, wb in zeilen %}
+  <tr><td>{{ jahr }}</td><td class="e-betrag">{{ wa.cent|euro }}</td><td class="e-betrag">{{ wb.cent|euro }}</td>
+    <td class="e-betrag">{{ (wb.cent - wa.cent)|euro(true) }}</td>
+    <td class="e-leise">{% if wa.ohne_satz_minuten or wb.ohne_satz_minuten %}{{ wa.ohne_satz_minuten|stunden }} / {{ wb.ohne_satz_minuten|stunden }}{% else %}–{% endif %}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="{{ url_for('admin.eigenleistung_bewertung') }}">← Stundensatz &amp; Bewertung</a></p>
+{% endblock %}

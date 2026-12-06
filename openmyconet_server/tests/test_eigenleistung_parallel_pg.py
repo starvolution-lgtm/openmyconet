@@ -146,3 +146,23 @@ def test_parallel_mit_finanzbuchung(app, grund):
         rt = B.rechtstraeger()
         assert B.kette_pruefen(rt) == [] and EL.kette_pruefen(rt) == []
         assert db.session.get(Buchung, bid).nr == 1
+
+
+def test_parallel_bewertungsversionen_lueckenlos(app, grund):
+    """EL1b: zwei Bewertungsversionen gleichzeitig (je mit neuer Satzversion) -- die Rechtstraeger-Sperre gibt BW-1
+    und BW-2 in Reihenfolge, die BW-Kette bleibt intakt. Ohne Sperre bekaemen beide nr 1 (UNIQUE -> Fehler)."""
+    from omn import eigenleistung_bewertung as BW
+
+    def satz_und_bw(i):
+        def auftrag():
+            rt = B.rechtstraeger()
+            BW.satz_anlegen(rt, date(2025 + i, 1, 1), 4500 + i * 100, f'Grundlage Faden {i}', 'test')
+            BW.bewertung_anlegen(rt, f'Bewertung Faden {i}', 'test')
+        return auftrag
+
+    assert _gleichzeitig(app, [satz_und_bw(0), satz_und_bw(1)]) == ['ok', 'ok']
+    with app.app_context():
+        rt = B.rechtstraeger()
+        alle = BW.bewertungen(rt)
+        assert [b.nr for b in alle] == [1, 2] and BW.bw_kette_pruefen(rt) == []
+        assert len(BW.bw_saetze(alle[1])) == 2                    # BW-2 sieht auch die Satzversion des anderen Fadens

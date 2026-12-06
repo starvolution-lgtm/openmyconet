@@ -305,12 +305,31 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - Auswertungen trennen immer eigene Arbeitsleistung / eigene KI-unterstützte / Beiträge Dritter; Dritte erhöhen die
   Eigenleistung nie, KI-Ausführungszeiten sind keine Arbeitszeit (Robby 06.12., gilt auch für EL1b und Exporte).
 - Korrektur nur Storno/Berichtigung mit Grund (Berichtigung storniert in derselben Transaktion).
-- Stundensätze/Bewertungen (`el_stundensatz`, `el_bewertung`) kommen erst mit der EL1b-Migration.
 - Tests `test_eigenleistung_el1a.py` (40), `test_eigenleistung_parallel_pg.py` (5, nur PG). Gegenproben G01–G25 im
   Bericht. Vorschau: launch.json `stufe-el1a-vorschau` (5105) / `-leer` (5106).
 
+## Eigenleistung Stufe EL1b (freigegeben 06.12.2026 – damit EL1 komplett; Bericht `Arbeitsleistung/Stufe_EL1b_Pruefung/`)
+- Code: `omn/eigenleistung_bewertung.py` (Sätze, BW-n, Wert, Auswertungen), `omn/admin/eigenleistung_bewertung.py`
+  (`/admin/eigenleistung/bewertung`, `/stundensatz` POST, `/bewertung/neu` POST, `/bewertung/vergleich`, `/jahr[/<j>]`,
+  `/seit-projektbeginn`; `?bw=n` wählt eine frühere BW). Migration `a4c81e5f2d93` (idempotent).
+- `el_stundensatz` (Satzversion: gültig ab, Cent/h, Begründung, optional je Tätigkeitsart) und `el_bewertung`
+  (BW-n: Schnappschuss **aller** Satzversionen als JSON, Grund, eigene Prüfsummen-Kette über `nr`) – beide per Trigger
+  nie änderbar. Kein Vorgabewert. Neue Satzversion wirkt erst mit neuer BW; unveränderte BW wird abgelehnt.
+  BW-Anlage sperrt den Rechtsträger (`B._sperren`).
+- Wert = Eintrag × BW-n, **nie gespeichert**. Nur eigene + KI-unterstützte Arbeitszeit; Beiträge Dritter nie
+  bewertet. Stichtag = erster Tag des Eintrags bzw. Jahresteils (keine Aufteilung bei Satzwechsel); Satz je
+  Tätigkeitsart vor einheitlichem; Cent je Eintrag/Teil kaufmännisch gerundet.
+- Monatsverlauf: „im Monat erfasst“ (ganzer Eintrag in einem Monat) und „rechnerisch angenommen“ (über Monate, nach
+  Kalendertagen; Jahresteile zählen als rechnerisch) – nie zusammengezählt.
+- Finanz-Jahresübersicht: nachrichtlicher Kasten `#el-nachrichtlich` **unter** der Gegenüberstellung (nur wenn
+  `el_rahmen` existiert); C2 heißt auf der Oberfläche „(private Geldleistung)“ – die Exporte behalten den alten Text.
+- Pflichttest `test_pflicht_viel_eigenleistung_finanzen_byte_gleich`: ~270 Einträge + 3 BW → Kennzahlen,
+  Gegenüberstellungen, Exporte, Kette, A–E-Tabelle und jede Nicht-`el_`-Tabelle byte-gleich.
+- Tests `test_eigenleistung_el1b.py` (15) + `test_parallel_bewertungsversionen_lueckenlos` (PG). Gegenproben H01–H19.
+  Vorschau: launch.json `stufe-el1b-vorschau` (5107) / `-ohne-bw` (5108).
+
 ## Offen
-- Als Nächstes: EL1b (Stundensätze + Bewertungsversionen, Übersichten, nachrichtlicher Kasten Finanzen).
+- Als Nächstes: EL2 (Entwicklungsergebnisse und Schutzrechte) laut Umsetzungsplan, nach den Deployment-Prüfungen EL1b.
 - **EL3 verbindlich (Robby 06.12.2026):** automatisierte Integritäts- und Wiederherstellungsprüfung (Restore-Check,
   `finanzen_wiederherstellung.json`, Ampel) erweitern auf Eigenleistungskette, Bewertungskette, Jahresstände und
   Nachweisdateien (Vorhandensein + SHA-256 der wiederhergestellten Kopie). Nur „liegt im Borg-Backup“ genügt nicht.

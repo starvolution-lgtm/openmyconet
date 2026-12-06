@@ -129,6 +129,8 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/eigenleistung/taetigkeitsarten/neu',
     '/admin/eigenleistung/taetigkeitsarten/1',
     '/admin/eigenleistung/taetigkeitsarten/1/aktiv',
+    '/admin/eigenleistung/stundensatz',
+    '/admin/eigenleistung/bewertung/neu',
 ]
 
 

@@ -1066,7 +1066,15 @@ def buchhaltung_jahr(jahr=None):
     return _seite('buchhaltung_jahr.html', rt=rt, jahr=jahr, u=J.jahresuebersicht(rt, jahr),
                   jahre=list(range(heute.year, min(start, heute.year) - 1, -1)), heute=heute,
                   moeglich=ok, voraussetzungen=voraus, kenntnis=kenntnis,
-                  abgeschlossen={a.jahr for a in J.abschluesse(rt)}, Z=Z)
+                  abgeschlossen={a.jahr for a in J.abschluesse(rt)}, Z=Z,
+                  el=_el_nachrichtlich(rt, jahr))
+
+
+def _el_nachrichtlich(rt, jahr):
+    """Nachrichtlicher Kasten Eigenleistung (EL1b, Spezifikation 10): ausserhalb der Gegenueberstellung, liest nur
+    el_*-Tabellen; die Finanzzahlen bleiben unberuehrt."""
+    from omn import eigenleistung_bewertung as BW
+    return BW.nachrichtlich(rt, jahr)
 
 
 @admin_bp.route('/admin/buchhaltung/jahr/<int:jahr>/abschliessen', methods=['POST'])

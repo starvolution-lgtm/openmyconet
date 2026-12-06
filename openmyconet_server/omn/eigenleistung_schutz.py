@@ -11,6 +11,8 @@ Geschuetzt:
 - el_nachweis INSERT an einen festen Eintrag nur als Nachtrag (nachgereicht = wahr): nachreichen bleibt moeglich,
   ein „Nachweis von damals“ laesst sich nicht nachtraeglich unterschieben (Pruefung 06.12.2026, Robby Punkt 3).
 - el_taetigkeitsart_version, el_stufe_vorgang: nie UPDATE/DELETE (Stufen-Vorgaenge = Protokoll, nur anhaengen).
+- el_stundensatz, el_bewertung (Stufe EL1b): nie UPDATE/DELETE -- Satzversionen und Bewertungsversionen BW-n werden nur
+  neu angelegt (Spezifikation 7 + 16.3).
 
 Reines SQL ohne App-Import: wird von models.py (create_all, Tests) und von der Migration aufgerufen. Eine spaetere
 Migration, die eine dieser Tabellen per batch_alter_table umbaut (SQLite), ruft danach schutz_anlegen() auf.
@@ -18,11 +20,13 @@ Migration, die eine dieser Tabellen per batch_alter_table umbaut (SQLite), ruft 
 from sqlalchemy import text
 
 TRIGGER = ('el_eintrag_fest_schutz', 'el_nachweis_fest_schutz', 'el_nachweis_nachtrag_schutz',
-           'el_taetigkeitsart_version_schutz', 'el_stufe_vorgang_schutz')
+           'el_taetigkeitsart_version_schutz', 'el_stufe_vorgang_schutz', 'el_stundensatz_schutz',
+           'el_bewertung_schutz')
 _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': 'el_nachweis',
             'el_nachweis_nachtrag_schutz': 'el_nachweis',
             'el_taetigkeitsart_version_schutz': 'el_taetigkeitsart_version',
-            'el_stufe_vorgang_schutz': 'el_stufe_vorgang'}
+            'el_stufe_vorgang_schutz': 'el_stufe_vorgang', 'el_stundensatz_schutz': 'el_stundensatz',
+            'el_bewertung_schutz': 'el_bewertung'}
 
 _NACHWEIS_FEST = "(SELECT status FROM el_eintrag WHERE id = OLD.eintrag_id) = 'fest'"
 _NACHWEIS_NEU_FEST = "(SELECT status FROM el_eintrag WHERE id = NEW.eintrag_id) = 'fest'"

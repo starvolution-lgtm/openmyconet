@@ -1,0 +1,61 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<div class="e-kopfzeile"><h2>Jahresübersicht {{ jahr }}</h2>
+  <form method="get" class="e-knopfzeile e-filter">
+    <span>{% for j in jahre %}{% if j == jahr %}<b>{{ j }}</b>{% else %}<a href="{{ url_for('admin.eigenleistung_jahr', jahr=j, bw=request.args.get('bw')) }}">{{ j }}</a>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}</span>
+    {% if bewertungen %}<label>bewertet nach <select name="bw">{% for x in bewertungen|reverse %}<option value="{{ x.nr }}"{% if bw and x.nr == bw.nr %} selected{% endif %}>{{ BW.bw_nummer(x) }}{{ ' (aktuell)' if loop.first }}</option>{% endfor %}</select></label>
+    <button type="submit" class="sekundaer">Anzeigen</button>{% endif %}
+  </form></div>
+<p class="e-leise">Nur festgeschriebene Einträge (Jahresteile mit ihrem Anteil). {{ BW.AUFWAND_HINWEIS }}</p>
+
+<div class="e-raster">
+  <div class="e-kachel" id="kachel-eigenleistung"><div class="e-was">Deine Eigenleistung {{ jahr }}</div><div class="e-zahl">{{ a.summen.gesamt|stunden }}</div>
+    <div class="e-klein">eigene Arbeitsleistung: <b>{{ a.summen.eigen|stunden }}</b><br>eigene Arbeitsleistung, KI-unterstützt: <b>{{ a.summen.ki|stunden }}</b><br>
+      nur deine Arbeitszeit – KI-Ausführungszeiten sind keine Arbeitszeit · ohne Beiträge Dritter</div></div>
+  <div class="e-kachel"><div class="e-was">Deine Stunden nach Erfassungsart</div>
+    <div class="e-klein">zeitlich dokumentiert: <b>{{ a.summen.dokumentiert|stunden }}</b><br>rekonstruiert: <b>{{ a.summen.rekonstruiert|stunden }}</b><br>geschätzt: <b>{{ a.summen.geschaetzt|stunden }}</b><br>{{ a.anzahl }} festgeschriebene(r) Eintrag/Teile</div></div>
+  <div class="e-kachel" id="kachel-dritte"><div class="e-was">Beiträge Dritter {{ jahr }}</div><div class="e-zahl">{{ a.summen.dritter|stunden }}</div>
+    <div class="e-klein">getrennt gezählt – erhöhen deine Eigenleistung nie, nicht bewertet{% if a.summen.unbekannt %}<br>+ {{ a.summen.unbekannt }} × Umfang unbekannt{% endif %}</div></div>
+  <div class="e-kachel" id="kachel-wert"><div class="e-was">Kalkulatorischer Wert {{ jahr }}</div>
+    {% if bw %}<div class="e-zahl">{{ a.wert.cent|euro }}</div>
+    <div class="e-klein">bewertet nach <b>{{ BW.bw_nummer(bw) }}</b> · {{ a.wert.bewertete_minuten|stunden }} bewertet{% if a.wert.ohne_satz_minuten %}<br>{{ a.wert.ohne_satz_minuten|stunden }} ohne gültigen Satz – nicht bewertet{% endif %}<br>Aufwand, nicht Marktwert</div>
+    {% else %}<div class="e-zahl">–</div><div class="e-klein">Wert: noch nicht bewertet – es gibt noch keine Bewertungsversion
+      (<a href="{{ url_for('admin.eigenleistung_bewertung') }}">Satz &amp; Bewertung</a>)</div>{% endif %}</div>
+</div>
+
+<div class="e-zwei">
+  <div class="e-abschnitt">
+    <h3>Nach Tätigkeitsart</h3>
+    {% if a.je_art %}
+    <table>
+      <tr><th>Tätigkeitsart</th><th class="e-betrag">Deine Zeit</th><th class="e-betrag">Beiträge Dritter</th></tr>
+      {% for name, v in a.je_art %}<tr><td>{{ name }}</td><td class="e-betrag">{{ v.eigen|stunden if v.eigen else '–' }}</td><td class="e-betrag">{{ v.dritter|stunden if v.dritter else '–' }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="e-leise">Keine festgeschriebenen Einträge in {{ jahr }}.</p>{% endif %}
+  </div>
+  <div class="e-abschnitt">
+    <h3>Nach Bereich</h3>
+    {% if a.je_bereich %}
+    <table>
+      <tr><th>Bereich</th><th class="e-betrag">Deine Zeit</th><th class="e-betrag">Beiträge Dritter</th></tr>
+      {% for name, v in a.je_bereich %}<tr><td>{{ name }}</td><td class="e-betrag">{{ v.eigen|stunden if v.eigen else '–' }}</td><td class="e-betrag">{{ v.dritter|stunden if v.dritter else '–' }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="e-leise">Keine festgeschriebenen Einträge in {{ jahr }}.</p>{% endif %}
+  </div>
+</div>
+
+<div class="e-abschnitt" id="monatsverlauf">
+  <h3>Monatsverlauf – deine Zeit</h3>
+  <table class="e-monate">
+    <tr><th>Monat</th><th class="e-betrag">im Monat erfasst</th><th class="e-betrag">rechnerisch angenommen</th><th></th></tr>
+    {% for m in a.monate %}
+    <tr><td class="e-mono">{{ BW.MONATE[loop.index0] }}</td><td class="e-betrag">{{ m.erfasst|stunden if m.erfasst else '–' }}</td>
+      <td class="e-betrag">{{ m.rechnerisch|stunden_ca }}</td>
+      <td class="e-el-monat"><span class="erfasst" data-breite="{{ (100 * m.erfasst / a.monat_max)|round(1) }}"></span><span class="rechnerisch" data-breite="{{ (100 * m.rechnerisch / a.monat_max)|round(1) }}"></span></td></tr>
+    {% endfor %}
+  </table>
+  <p class="e-leise e-legende"><i class="dok"></i>im Monat erfasst: Einträge, die ganz in diesem Monat liegen.
+    <i class="rechnerisch"></i>rechnerisch angenommen: Einträge über mehrere Monate (z. B. Monats-/Quartalsrückblicke), gleichmäßig
+    nach Kalendertagen verteilt – eine Annahme, kein erfasster Wert. Beide Spalten werden bewusst nicht zusammengezählt.</p>
+</div>
+{% endblock %}

@@ -1175,6 +1175,11 @@ def summen(eintraege):
     return s
 
 
+def _bw_kette(rt):
+    from omn.eigenleistung_bewertung import bw_kette_pruefen
+    return bw_kette_pruefen(rt)
+
+
 def pruefung(rt):
     """[(gruppe, erklaerung, [(titel, zustand ok|fehler|hinweis, [meldungen])])]"""
     from omn.eigenleistung_schutz import TRIGGER, trigger_vorhanden
@@ -1234,6 +1239,7 @@ def pruefung(rt):
          'Nummern je Jahr, Datenbank-Trigger.',
          [punkt('Kette der Einträge vollständig und unverändert', kette_pruefen(rt)),
           punkt('Eintragsnummern je Jahr lückenlos', nummern_pruefen(rt)),
+          punkt('Bewertungsversionen BW-n vollständig und unverändert', _bw_kette(rt)),
           punkt('Schutz-Trigger vorhanden', fehlend)]),
         ('Rechenregeln', 'Jahresteile, Doppelzählung (Sperren und Rückfragen mit Begründung), Pflichtangaben je '
          'Erfassungsart.',

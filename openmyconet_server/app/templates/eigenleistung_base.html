@@ -8,10 +8,10 @@
 {% block content %}
 <nav class="e-subnav" aria-label="Eigenleistung">
   {% for endpoint, text in unterseiten %}
-  <a href="{{ url_for(endpoint) }}" class="{{ 'aktiv' if request.endpoint == endpoint or (endpoint == 'admin.eigenleistung_liste' and request.endpoint in ('admin.eigenleistung_detail', 'admin.eigenleistung_bearbeiten', 'admin.eigenleistung_korrigieren', 'admin.eigenleistung_festschreiben_vorschau')) }}"
+  <a href="{{ url_for(endpoint) }}" class="{{ 'aktiv' if request.endpoint == endpoint or (endpoint == 'admin.eigenleistung_liste' and request.endpoint in ('admin.eigenleistung_detail', 'admin.eigenleistung_bearbeiten', 'admin.eigenleistung_korrigieren', 'admin.eigenleistung_festschreiben_vorschau')) or (endpoint == 'admin.eigenleistung_bewertung' and request.endpoint == 'admin.eigenleistung_bewertung_vergleich') }}"
      {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ text }}</a>
   {% endfor %}
 </nav>
-<p class="e-hinweis-kalk">{{ EL.HINWEIS }} Dokumentation der Eigenleistung – ein Wert wird hier nicht berechnet.</p>
+<p class="e-hinweis-kalk">{{ EL.HINWEIS }} Dokumentation der Eigenleistung – ein kalkulatorischer Wert entsteht nur über eine Bewertungsversion (BW-n) und misst den Aufwand, nicht den Marktwert.</p>
 {% block eigenleistung %}{% endblock %}
 {% endblock %}

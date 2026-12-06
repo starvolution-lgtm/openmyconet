@@ -18,6 +18,8 @@ from omn.models import Buchung, ElEintrag, ElNachweis, ElPerson, ElTaetigkeitsar
 
 UNTERSEITEN = (('admin.eigenleistung_uebersicht', 'Übersicht'), ('admin.eigenleistung_liste', 'Einträge'),
                ('admin.eigenleistung_neu', '+ Neuer Eintrag'), ('admin.eigenleistung_sammel', 'Sammelerfassung'),
+               ('admin.eigenleistung_jahr', 'Jahresübersicht'), ('admin.eigenleistung_seit', 'Seit Projektbeginn'),
+               ('admin.eigenleistung_bewertung', 'Satz & Bewertung'),
                ('admin.eigenleistung_pruefung', 'Prüfung'), ('admin.eigenleistung_arten', 'Tätigkeitsarten'))
 SAMMEL_ZEILEN = 12
 
@@ -84,7 +86,10 @@ def eigenleistung_uebersicht():
     im_jahr = [e for e in EL.aktive(rt) if e.jahr == jahr]
     letzte = (ElEintrag.query.filter_by(rechtstraeger_id=rt.id, status='fest')
               .order_by(ElEintrag.kette_nr.desc()).limit(8).all())
+    from omn import eigenleistung_bewertung as BW
+    bw = BW.aktuelle_bewertung(rt)
     return _seite('eigenleistung_uebersicht.html', rt, jahr=jahr, summen=EL.summen(im_jahr), anzahl=len(im_jahr),
+                  bw=bw, wert=BW.bewertung_summe(im_jahr, bw), BW=BW,
                   entwuerfe=EL.entwuerfe(rt), letzte=letzte, storniert=EL.stornierte_ids(rt))
 
 
