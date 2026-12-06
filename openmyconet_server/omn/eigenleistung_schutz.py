@@ -50,7 +50,8 @@ _KIND = {
 
 def _kind_fest(tabelle, alt_neu):
     eltern, fk = _KIND[tabelle][:2]
-    return f"(SELECT status FROM {eltern} WHERE id = {alt_neu}.{fk}) = 'fest'"
+    # Trigger-DDL: Tabellen-/Spaltennamen nur aus den festen Konstanten oben, nie aus Eingaben
+    return f"(SELECT status FROM {eltern} WHERE id = {alt_neu}.{fk}) = 'fest'"  # nosec B608
 
 
 def _nachtrag_pg(name):
