@@ -1251,4 +1251,10 @@ def pruefung(rt):
          [punkt('Nachweisdateien vorhanden, Prüfsummen stimmen', nachweise_pruefen()),
           punkt('Alle Einträge ab dem Projektbeginn', vorher, hinweis=True),
           punkt('Keine alten Entwürfe', alt, hinweis=True)]),
+        _ergebnisse_pruefung(rt),
     ]
+
+
+def _ergebnisse_pruefung(rt):
+    from omn.eigenleistung_ergebnisse import pruefung as er_pruefung
+    return er_pruefung(rt)

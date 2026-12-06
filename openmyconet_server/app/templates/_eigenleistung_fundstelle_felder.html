@@ -1,0 +1,21 @@
+{# Felder fuer eine Fundstelle (neu, Entwurf bearbeiten, nachtragen). Erwartet werte (dict-artig) und optional zwischen. #}
+{%- set fw = werte if werte else {} -%}
+<div class="e-reihe3">
+  <label><span>Art der Fundstelle</span>
+    <select name="fs_art"><option value="">– keine –</option>
+      {% for k, t in ER.FUNDSTELLEN %}<option value="{{ k }}"{% if fw.get('fs_art') == k %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  <label><span>Commit-Hash, Tag, DOI oder Link</span>
+    <input type="text" name="fs_wert" maxlength="500" value="{{ fw.get('fs_wert', '') }}" placeholder="z. B. 3f1b2c4d… oder v1.2.0 oder 10.5281/zenodo.123"></label>
+  <label><span>Beschreibung (optional, z. B. Repository)</span>
+    <input type="text" name="fs_beschreibung" maxlength="300" value="{{ fw.get('fs_beschreibung', '') }}"></label>
+</div>
+<div class="e-reihe3">
+  <label><span>Datei hier speichern (PDF, Bild oder ZIP, höchstens 20 MB)</span>
+    <input type="file" name="fs_datei" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.zip">
+    {% if zwischen %}<input type="hidden" name="zwischen" value="{{ zwischen[0] }}"><span class="e-leise">Gewählt: {{ zwischen[1] }} (bleibt erhalten)</span>{% endif %}</label>
+  <label><span>Datei außerhalb: Dateiname</span>
+    <input type="text" name="fs_name" maxlength="255" value="{{ fw.get('fs_name', '') }}" placeholder="z. B. BioComm_Node_Rev4_Gerber.zip"></label>
+  <label><span>Datei außerhalb: SHA-256</span>
+    <input type="text" name="fs_sha256" maxlength="64" value="{{ fw.get('fs_sha256', '') }}" placeholder="64 Zeichen 0–9/a–f"></label>
+</div>
+<p class="e-leise">Größere Dateien bitte als „Datei außerhalb“ eintragen: nur Name und SHA-256 (z. B. mit <code>Get-FileHash</code> berechnet); die Datei bleibt dann z. B. in Git oder im Kontrollzentrum.</p>

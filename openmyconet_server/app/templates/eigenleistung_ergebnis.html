@@ -1,0 +1,154 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+{%- macro gueltig_grund() -%}
+  <label><span>gültig ab</span><input type="date" name="gueltig_ab" max="{{ heute.isoformat() }}" required value="{{ heute.isoformat() }}"></label>
+  <label><span>Grund (Pflicht)</span><input type="text" name="grund" maxlength="300" required></label>
+{%- endmacro -%}
+{% set aktiv = er.status == 'fest' and not storno %}
+<div class="e-kopfzeile">
+  <h2>{% if er.status == 'fest' %}Ergebnis {{ ER.nummer(er) }}{% else %}Ergebnis-Entwurf{% endif %}
+    {% if er.status == 'fest' %}<span class="badge fest">festgeschrieben</span>{% else %}<span class="badge entwurf">Entwurf</span>{% endif %}
+    {% if storno %}<span class="badge storno">storniert</span>{% endif %}
+    {% if er.ersetzt_id %}<span class="badge auto">Berichtigung</span>{% endif %}</h2>
+  {% if er.status == 'fest' %}<span class="e-schloss">🔒 unveränderbar · {{ 'Ergebnis-Kette ok' if kette_ok else 'Ergebnis-Kette NICHT ok – siehe Prüfung' }}</span>{% endif %}
+</div>
+
+<div class="e-zwei">
+  <div class="e-abschnitt e-detail">
+    <dl>
+      <dt>Art</dt><dd>{{ ER.wahl_text(ER.TYPEN, er.typ) }}</dd>
+      <dt>Bezeichnung</dt><dd>{{ er.bezeichnung }}</dd>
+      {% if er.version %}<dt>Version</dt><dd>{{ er.version }}</dd>{% endif %}
+      <dt>Datum</dt><dd>{{ er.datum.strftime('%d.%m.%Y') }}</dd>
+      {% if er.beschreibung %}<dt>Beschreibung</dt><dd>{{ er.beschreibung }}</dd>{% endif %}
+      <dt>Vorgänger</dt><dd>{% if vorgaengerkette %}{% for v in vorgaengerkette %}<a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=v.id) }}">{{ ER.nummer(v) }} {{ ER.titel(v) }}</a>{{ ' ← ' if not loop.last }}{% endfor %}{% else %}–{% endif %}</dd>
+      {% if nachfolger %}<dt>Nachfolger</dt><dd>{% for n in nachfolger %}<a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=n.id) }}">{{ ER.nummer(n) }} {{ ER.titel(n) }}</a>{{ ' · ' if not loop.last }}{% endfor %}</dd>{% endif %}
+      <dt>Lizenz</dt><dd>{{ ER.lizenz_text(s.lizenz, s.lizenz_text) }}{% if er.status == 'fest' and (s.lizenz, s.lizenz_text) != (er.lizenz, er.lizenz_text) %} <span class="e-leise">(anfangs: {{ ER.lizenz_text(er.lizenz, er.lizenz_text) }})</span>{% endif %}</dd>
+      <dt>Stufe</dt><dd>{{ EL.wahl_text(EL.STUFEN, s.stufe) }}{% if er.status == 'fest' and s.stufe != er.stufe %} <span class="e-leise">(anfangs: {{ EL.wahl_text(EL.STUFEN, er.stufe) }})</span>{% endif %}</dd>
+      {% if er.typ == 'schutzrecht' %}
+      <dt>Schutzrecht</dt><dd>{{ ER.wahl_text(ER.SR_ARTEN, er.sr_art) }} · {{ ER.amt_text(er.sr_amt, er.sr_amt_text) }}</dd>
+      <dt>Status</dt><dd>{{ ER.wahl_text(ER.SR_STATUS, s.sr_status) }}</dd>
+      <dt>Aktenzeichen</dt><dd>{{ s.sr_aktenzeichen or '–' }}</dd>
+      <dt>Anmeldedatum</dt><dd>{{ s.sr_anmeldedatum.strftime('%d.%m.%Y') if s.sr_anmeldedatum else '–' }}</dd>
+      <dt>Erteilungsdatum</dt><dd>{{ s.sr_erteilungsdatum.strftime('%d.%m.%Y') if s.sr_erteilungsdatum else '–' }}</dd>
+      <dt>Inhaber</dt><dd>{{ s.sr_inhaber or '–' }}</dd>
+      {% endif %}
+      {% if ersetzt %}<dt>Berichtigt</dt><dd><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=ersetzt.id) }}">{{ ER.nummer(ersetzt) }}</a> – Grund: „{{ er.korrektur_grund }}“</dd>{% endif %}
+      {% if storno %}<dt>Storniert</dt><dd>{{ storno.am.strftime('%d.%m.%Y') }} – Grund: „{{ storno.grund }}“{% if berichtigt_durch %} · berichtigt durch <a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=berichtigt_durch.id) }}">{{ ER.nummer(berichtigt_durch) }}</a>{% endif %}</dd>{% endif %}
+      <dt>Erfasst</dt><dd>{{ er.erfasst_am.strftime('%d.%m.%Y') }}{% if er.erfasst_von %} von {{ er.erfasst_von }}{% endif %}
+        {%- if er.festgeschrieben_am %} · festgeschrieben {{ er.festgeschrieben_am.strftime('%d.%m.%Y') }}{% endif %}</dd>
+    </dl>
+    <p class="e-leise">{{ ER.HINWEIS_RECHT }}</p>
+  </div>
+  <div class="e-abschnitt">
+    <h3>Verlauf</h3>
+    <ul class="e-verlauf">
+      {% for zeit, gueltig, text, art, ziel in verlauf %}
+      <li class="{{ art }}">{{ zeit.strftime('%d.%m.%Y') if zeit else '' }}{% if gueltig %} <span class="e-leise">(gültig ab {{ gueltig.strftime('%d.%m.%Y') }})</span>{% endif %}
+        {% if ziel %}<a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=ziel.id) }}">{{ text }}</a>{% else %}{{ text }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if storno %}<div class="e-kasten">Dieses Ergebnis bleibt sichtbar, gilt aber nicht mehr.</div>{% endif %}
+  </div>
+</div>
+
+{% if fehler or hinweise %}
+<div class="e-abschnitt">
+  {% if fehler %}<div class="e-kasten rot">Vor dem Festschreiben zu klären: {{ fehler }}</div>{% endif %}
+  {% for h in hinweise %}<div class="e-kasten gelb">{{ h }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<div class="e-abschnitt">
+  <h3>Fundstellen</h3>
+  {% set geltend = s.fundstellen|map(attribute='id')|list %}
+  {% if alle_fundstellen %}
+  <table>
+    <tr><th>Fundstelle</th><th>Eingetragen</th><th></th></tr>
+    {% for f in alle_fundstellen %}
+    <tr class="{{ '' if f.id in geltend else 'e-zurueckgezogen' }}">
+      <td>{{ ER.wahl_text(ER.FUNDSTELLEN, f.art) }}:
+        {% if f.art == 'datei' %}<a href="{{ url_for('admin.eigenleistung_fundstelle', fundstelle_id=f.id) }}">📎 {{ f.original_name }}</a>
+          {% if f.mime == 'application/pdf' %} · <a href="{{ url_for('admin.eigenleistung_fundstelle', fundstelle_id=f.id, ansicht=1) }}" target="_blank" rel="noopener">ansehen</a>{% endif %}
+          <br><span class="e-fundstelle">{{ f.groesse|dateigroesse }} · SHA-256 {{ f.sha256 }}</span>
+        {% elif f.art == 'datei_extern' %}{{ f.original_name }}<br><span class="e-fundstelle">SHA-256 {{ f.sha256 }}</span>
+        {% elif f.art in ('release', 'link') %}<a href="{{ f.wert }}" target="_blank" rel="noopener noreferrer" class="e-fundstelle">{{ f.wert }}</a>
+        {% else %}<span class="e-fundstelle">{{ f.wert }}</span>{% endif %}
+        {% if f.beschreibung %}<br><span class="e-leise">{{ f.beschreibung }}</span>{% endif %}</td>
+      <td>{{ f.angelegt_am.strftime('%d.%m.%Y') }}{% if f.nachgetragen %} · nachgetragen{% endif %}{% if f.id not in geltend %} · zurückgezogen{% endif %}</td>
+      <td>{% if er.status == 'entwurf' %}{{ post_knopf(url_for('admin.eigenleistung_fundstelle_entfernen', fundstelle_id=f.id), 'entfernen', frage='Fundstelle vom Entwurf entfernen?') }}
+        {% elif aktiv and f.id in geltend %}<details class="e-inline"><summary>zurückziehen</summary>
+          <form method="post" action="{{ url_for('admin.eigenleistung_fundstelle_zurueckziehen', fundstelle_id=f.id) }}" class="e-formular">
+            <div class="e-reihe">{{ gueltig_grund() }}</div>
+            <button type="submit" class="sekundaer">Zurückziehen</button></form></details>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch keine Fundstelle.</p>{% endif %}
+  {% if er.status == 'entwurf' or aktiv %}
+  <details class="e-inline"><summary>{{ 'Fundstelle nachtragen' if aktiv else 'Fundstelle hinzufügen' }}</summary>
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.eigenleistung_ergebnis_fundstelle', ergebnis_id=er.id) }}" class="e-formular">
+      {% set werte = {} %}{% include "_eigenleistung_fundstelle_felder.html" %}
+      {% if aktiv %}<div class="e-reihe">{{ gueltig_grund() }}</div>{% endif %}
+      <div class="e-knopfzeile"><button type="submit">{{ 'Nachtragen' if aktiv else 'Hinzufügen' }}</button>
+        {% if aktiv %}<span class="e-leise">Nachgetragene Fundstellen ändern das festgeschriebene Ergebnis nicht; sie stehen als datierter Vorgang in der Ergebnis-Kette.</span>{% endif %}</div>
+    </form></details>
+  {% endif %}
+</div>
+
+{% if aktiv %}
+<div class="e-abschnitt">
+  <h3>Spätere Änderung eintragen (datierter Vorgang)</h3>
+  <p class="e-leise">Nichts wird überschrieben: Jede Änderung steht mit „gültig ab“ und Grund im Verlauf; der Stand zu jedem früheren Tag bleibt nachvollziehbar.</p>
+  <details class="e-inline"><summary>Lizenz ändern</summary>
+    <form method="post" action="{{ url_for('admin.eigenleistung_ergebnis_lizenz', ergebnis_id=er.id) }}" class="e-formular">
+      <div class="e-reihe">
+        <label><span>neue Lizenz</span><select name="lizenz">{% for k, t in ER.LIZENZEN %}<option value="{{ k }}"{% if k == s.lizenz %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+        <label><span>bei „andere“: welche?</span><input type="text" name="lizenz_text" maxlength="200"></label>
+      </div>
+      <div class="e-reihe">{{ gueltig_grund() }}</div>
+      <button type="submit" class="sekundaer">Lizenz ändern</button></form></details>
+  <br>
+  <details class="e-inline"><summary>Stufe ändern</summary>
+    <form method="post" action="{{ url_for('admin.eigenleistung_ergebnis_stufe', ergebnis_id=er.id) }}" class="e-formular">
+      <label><span>neue Stufe</span><select name="stufe">{% for k, t in EL.STUFEN %}<option value="{{ k }}"{% if k == s.stufe %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+      <div class="e-reihe">{{ gueltig_grund() }}</div>
+      <button type="submit" class="sekundaer">Stufe ändern</button></form></details>
+  {% if er.typ == 'schutzrecht' %}
+  <br>
+  <details class="e-inline"><summary>Schutzrecht: Status, Aktenzeichen, Daten, Inhaber</summary>
+    <form method="post" action="{{ url_for('admin.eigenleistung_ergebnis_schutzrecht', ergebnis_id=er.id) }}" class="e-formular">
+      <p class="e-leise">Nur ausfüllen, was sich ändert; leere Felder bleiben, wie sie sind.</p>
+      <div class="e-reihe3">
+        <label><span>Status</span><select name="sr_status"><option value="">– unverändert –</option>{% for k, t in ER.SR_STATUS %}<option value="{{ k }}">{{ t }}</option>{% endfor %}</select></label>
+        <label><span>Aktenzeichen</span><input type="text" name="sr_aktenzeichen" maxlength="80"></label>
+        <label><span>Inhaber</span><input type="text" name="sr_inhaber" maxlength="200"></label>
+      </div>
+      <div class="e-reihe">
+        <label><span>Anmeldedatum</span><input type="date" name="sr_anmeldedatum" max="{{ heute.isoformat() }}"></label>
+        <label><span>Erteilungsdatum</span><input type="date" name="sr_erteilungsdatum" max="{{ heute.isoformat() }}"></label>
+      </div>
+      <div class="e-reihe">{{ gueltig_grund() }}</div>
+      <button type="submit" class="sekundaer">Änderung eintragen</button></form></details>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="e-abschnitt">
+  <h3>Verknüpfte Einträge und Auswertung</h3>
+  <p class="e-leise">Die Verknüpfung mit Einträgen und die Auswertung je Ergebnis (Stunden nach Erfassungsart und Herkunft, Beteiligte) folgen mit Stufe EL2b. {{ ER.HINWEIS_AUFWAND }}</p>
+</div>
+
+<div class="e-knopfzeile">
+  {% if er.status == 'entwurf' %}
+  {% if not fehler %}{{ post_knopf(url_for('admin.eigenleistung_ergebnis_festschreiben', ergebnis_id=er.id), 'Festschreiben', klasse='btn', frage='Ergebnis festschreiben? Danach ist es unveränderbar; Änderungen nur noch als datierter Vorgang oder per Korrektur.') }}{% endif %}
+  <a class="btn sekundaer" href="{{ url_for('admin.eigenleistung_ergebnis_bearbeiten', ergebnis_id=er.id) }}">Bearbeiten</a>
+  {{ post_knopf(url_for('admin.eigenleistung_ergebnis_loeschen', ergebnis_id=er.id), 'Entwurf löschen', frage='Diesen Entwurf löschen?') }}
+  {% elif korrigierbar %}
+  <a class="btn sekundaer" href="{{ url_for('admin.eigenleistung_ergebnis_korrigieren', ergebnis_id=er.id) }}">Korrigieren …</a>
+  {% elif berichtigung %}
+  <span class="e-leise">Berichtigung in Arbeit: <a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=berichtigung.id) }}">Entwurf öffnen</a></span>
+  {% endif %}
+  <a href="{{ url_for('admin.eigenleistung_ergebnisse') }}">← Ergebnisse</a>
+</div>
+{% endblock %}

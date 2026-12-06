@@ -160,3 +160,15 @@ details.e-inline summary { cursor: pointer; color: var(--accent); font-size: .85
 .e-legende i.ges { background: var(--ink-soft); }
 .e-legende i.rechnerisch { background: repeating-linear-gradient(45deg, var(--accent-soft), var(--accent-soft) 4px, #c9d8c4 4px, #c9d8c4 8px); }
 .e-kasten.e-el-nachrichtlich { border-color: var(--special); background: var(--ground-raised); }
+
+/* Eigenleistung Stufe EL2a (06.12.2026): Ergebnisse, Versionsketten */
+.e-baum td.e-mono { white-space: nowrap; }
+.e-baum td.e-tiefe-1 { padding-left: 1.6rem; }
+.e-baum td.e-tiefe-2 { padding-left: 3.0rem; }
+.e-baum td.e-tiefe-3 { padding-left: 4.4rem; }
+.e-baum td.e-tiefe-4 { padding-left: 5.8rem; }
+.e-baum td.e-tiefe-5 { padding-left: 7.2rem; }
+.e-baum td.e-tiefe-1::before, .e-baum td.e-tiefe-2::before, .e-baum td.e-tiefe-3::before,
+.e-baum td.e-tiefe-4::before, .e-baum td.e-tiefe-5::before { content: "↳ "; color: var(--ink-soft); }
+.e-fundstelle { font-family: var(--mono); font-size: .82rem; word-break: break-all; }
+.e-zurueckgezogen { text-decoration: line-through; opacity: .6; }

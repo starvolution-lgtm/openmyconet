@@ -13,6 +13,9 @@ Geschuetzt:
 - el_taetigkeitsart_version, el_stufe_vorgang: nie UPDATE/DELETE (Stufen-Vorgaenge = Protokoll, nur anhaengen).
 - el_stundensatz, el_bewertung (Stufe EL1b): nie UPDATE/DELETE -- Satzversionen und Bewertungsversionen BW-n werden nur
   neu angelegt (Spezifikation 7 + 16.3).
+- Stufe EL2a: el_ergebnis (UPDATE/DELETE bei status 'fest'), el_fundstelle (wie el_nachweis: fest = unveraenderbar,
+  INSERT an ein festes Ergebnis nur als Nachtrag), el_ergebnis_vorgang, el_verknuepfung, el_verknuepfung_widerruf,
+  el_ergebnis_kette: nie UPDATE/DELETE (nur anhaengen).
 
 Reines SQL ohne App-Import: wird von models.py (create_all, Tests) und von der Migration aufgerufen. Eine spaetere
 Migration, die eine dieser Tabellen per batch_alter_table umbaut (SQLite), ruft danach schutz_anlegen() auf.
@@ -21,47 +24,71 @@ from sqlalchemy import text
 
 TRIGGER = ('el_eintrag_fest_schutz', 'el_nachweis_fest_schutz', 'el_nachweis_nachtrag_schutz',
            'el_taetigkeitsart_version_schutz', 'el_stufe_vorgang_schutz', 'el_stundensatz_schutz',
-           'el_bewertung_schutz')
+           'el_bewertung_schutz', 'el_ergebnis_fest_schutz', 'el_fundstelle_fest_schutz',
+           'el_fundstelle_nachtrag_schutz', 'el_ergebnis_vorgang_schutz', 'el_verknuepfung_schutz',
+           'el_verknuepfung_widerruf_schutz', 'el_ergebnis_kette_schutz')
 _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': 'el_nachweis',
             'el_nachweis_nachtrag_schutz': 'el_nachweis',
             'el_taetigkeitsart_version_schutz': 'el_taetigkeitsart_version',
             'el_stufe_vorgang_schutz': 'el_stufe_vorgang', 'el_stundensatz_schutz': 'el_stundensatz',
-            'el_bewertung_schutz': 'el_bewertung'}
+            'el_bewertung_schutz': 'el_bewertung', 'el_ergebnis_fest_schutz': 'el_ergebnis',
+            'el_fundstelle_fest_schutz': 'el_fundstelle', 'el_fundstelle_nachtrag_schutz': 'el_fundstelle',
+            'el_ergebnis_vorgang_schutz': 'el_ergebnis_vorgang', 'el_verknuepfung_schutz': 'el_verknuepfung',
+            'el_verknuepfung_widerruf_schutz': 'el_verknuepfung_widerruf',
+            'el_ergebnis_kette_schutz': 'el_ergebnis_kette'}
 
-_NACHWEIS_FEST = "(SELECT status FROM el_eintrag WHERE id = OLD.eintrag_id) = 'fest'"
-_NACHWEIS_NEU_FEST = "(SELECT status FROM el_eintrag WHERE id = NEW.eintrag_id) = 'fest'"
-_NACHTRAG_TEXT = 'Nachweis an festgeschriebenen Eintrag nur als Nachtrag (nachgereicht)'
+# Kind-Tabellen, die wie Nachweise an einem festen Elternteil haengen: (Elterntabelle, Fremdschluessel, Nachtrag-Spalte,
+# Text fest, Text Nachtrag).
+_KIND = {
+    'el_nachweis': ('el_eintrag', 'eintrag_id', 'nachgereicht', 'Nachweis % gehoert zu einem festgeschriebenen Eintrag',
+                    'Nachweis an festgeschriebenen Eintrag nur als Nachtrag (nachgereicht)'),
+    'el_fundstelle': ('el_ergebnis', 'ergebnis_id', 'nachgetragen',
+                      'Fundstelle % gehoert zu einem festgeschriebenen Ergebnis',
+                      'Fundstelle an festgeschriebenem Ergebnis nur als Nachtrag (nachgetragen)'),
+}
 
 
-def _nachtrag_pg():
-    return ["""CREATE OR REPLACE FUNCTION el_nachweis_nachtrag_schuetzen() RETURNS trigger AS $$
+def _kind_fest(tabelle, alt_neu):
+    eltern, fk = _KIND[tabelle][:2]
+    return f"(SELECT status FROM {eltern} WHERE id = {alt_neu}.{fk}) = 'fest'"
+
+
+def _nachtrag_pg(name):
+    tabelle = _TABELLE[name]
+    spalte, text_ = _KIND[tabelle][2], _KIND[tabelle][4]
+    funktion = name.replace('_schutz', '_schuetzen')
+    return [f"""CREATE OR REPLACE FUNCTION {funktion}() RETURNS trigger AS $$
 BEGIN
-  IF """ + _NACHWEIS_NEU_FEST + """ AND NOT COALESCE(NEW.nachgereicht, FALSE) THEN
-    RAISE EXCEPTION '""" + _NACHTRAG_TEXT + """';
+  IF {_kind_fest(tabelle, 'NEW')} AND NOT COALESCE(NEW.{spalte}, FALSE) THEN
+    RAISE EXCEPTION '{text_}';
   END IF;
   RETURN NEW;
 END $$ LANGUAGE plpgsql""",
-            "DROP TRIGGER IF EXISTS el_nachweis_nachtrag_schutz ON el_nachweis",
-            """CREATE TRIGGER el_nachweis_nachtrag_schutz BEFORE INSERT ON el_nachweis
-FOR EACH ROW EXECUTE FUNCTION el_nachweis_nachtrag_schuetzen()"""]
+            f"DROP TRIGGER IF EXISTS {name} ON {tabelle}",
+            f"""CREATE TRIGGER {name} BEFORE INSERT ON {tabelle}
+FOR EACH ROW EXECUTE FUNCTION {funktion}()"""]
 
 
-def _nachtrag_sqlite():
-    return ['DROP TRIGGER IF EXISTS el_nachweis_nachtrag_schutz',
-            f"""CREATE TRIGGER el_nachweis_nachtrag_schutz BEFORE INSERT ON el_nachweis
-WHEN {_NACHWEIS_NEU_FEST} AND NOT COALESCE(NEW.nachgereicht, 0)
-BEGIN SELECT RAISE(ABORT, '{_NACHTRAG_TEXT}'); END"""]
+def _nachtrag_sqlite(name):
+    tabelle = _TABELLE[name]
+    spalte, text_ = _KIND[tabelle][2], _KIND[tabelle][4]
+    return [f'DROP TRIGGER IF EXISTS {name}',
+            f"""CREATE TRIGGER {name} BEFORE INSERT ON {tabelle}
+WHEN {_kind_fest(tabelle, 'NEW')} AND NOT COALESCE(NEW.{spalte}, 0)
+BEGIN SELECT RAISE(ABORT, '{text_}'); END"""]
 
 
 def _pg(name):
     tabelle = _TABELLE[name]
+    if name.endswith('_nachtrag_schutz'):
+        return _nachtrag_pg(name)
     if name == 'el_eintrag_fest_schutz':
         wann, text_ = "OLD.status = 'fest'", 'Festgeschriebener Eigenleistungs-Eintrag % ist unveraenderbar'
-    elif name == 'el_nachweis_fest_schutz':
-        wann = f"{_NACHWEIS_FEST} OR (TG_OP = 'UPDATE' AND {_NACHWEIS_NEU_FEST})"
-        text_ = 'Nachweis % gehoert zu einem festgeschriebenen Eintrag'
-    elif name == 'el_nachweis_nachtrag_schutz':
-        return _nachtrag_pg()
+    elif name == 'el_ergebnis_fest_schutz':
+        wann, text_ = "OLD.status = 'fest'", 'Festgeschriebenes Ergebnis % ist unveraenderbar'
+    elif tabelle in _KIND:
+        wann = f"{_kind_fest(tabelle, 'OLD')} OR (TG_OP = 'UPDATE' AND {_kind_fest(tabelle, 'NEW')})"
+        text_ = _KIND[tabelle][3]
     else:
         wann, text_ = 'TRUE', tabelle + ' % ist unveraenderbar'
     funktion = name.replace('_schutz', '_schuetzen')
@@ -80,15 +107,17 @@ FOR EACH ROW EXECUTE FUNCTION {funktion}()"""]
 
 def _sqlite(name):
     tabelle = _TABELLE[name]
+    if name.endswith('_nachtrag_schutz'):
+        return _nachtrag_sqlite(name)
     if name == 'el_eintrag_fest_schutz':
         wann, text_ = "OLD.status = 'fest'", 'Festgeschriebener Eigenleistungs-Eintrag ist unveraenderbar'
-    elif name == 'el_nachweis_fest_schutz':
-        wann, text_ = _NACHWEIS_FEST, 'Nachweis gehoert zu einem festgeschriebenen Eintrag'
-    elif name == 'el_nachweis_nachtrag_schutz':
-        return _nachtrag_sqlite()
+    elif name == 'el_ergebnis_fest_schutz':
+        wann, text_ = "OLD.status = 'fest'", 'Festgeschriebenes Ergebnis ist unveraenderbar'
+    elif tabelle in _KIND:
+        wann, text_ = _kind_fest(tabelle, 'OLD'), _KIND[tabelle][3].replace(' %', '')
     else:
         wann, text_ = '1', f'{tabelle} ist unveraenderbar'
-    wann_update = f'{wann} OR {_NACHWEIS_NEU_FEST}' if name == 'el_nachweis_fest_schutz' else wann
+    wann_update = f"{wann} OR {_kind_fest(tabelle, 'NEW')}" if tabelle in _KIND else wann
     return [f'DROP TRIGGER IF EXISTS {name}', f'DROP TRIGGER IF EXISTS {name}_loeschen',
             f"""CREATE TRIGGER {name} BEFORE UPDATE ON {tabelle} WHEN {wann_update}
 BEGIN SELECT RAISE(ABORT, '{text_}'); END""",

@@ -1,0 +1,72 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+{%- macro w(feld, leer='') -%}{{ werte.get(feld, leer) if werte else leer }}{%- endmacro -%}
+{%- macro auswahl(feld, liste, leer=None) -%}
+  <select name="{{ feld }}">{% if leer %}<option value="">{{ leer }}</option>{% endif %}
+    {% for wert, text in liste %}<option value="{{ wert }}"{% if w(feld) == wert %} selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+{%- endmacro -%}
+
+<h2>{% if modus == 'neu' %}Neues Ergebnis{% else %}Ergebnis-Entwurf bearbeiten{% endif %}</h2>
+{% if original %}
+<div class="e-kasten gelb">Berichtigung zu <a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=original.id) }}">{{ ER.nummer(original) }}</a>.
+  Beim Festschreiben wird {{ ER.nummer(original) }} in <b>derselben Transaktion</b> storniert; es bleibt sichtbar.
+  Übernommen sind die heute geltenden Angaben und Fundstellen.</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="e-formular">
+  {% if original %}
+  <label><span>Warum wird das Ergebnis korrigiert? (Pflicht, steht dauerhaft im Verlauf)</span>
+    <input type="text" name="grund" maxlength="300" required value="{{ w('grund') }}"></label>
+  {% endif %}
+
+  <h3>1. Was ist entstanden?</h3>
+  <div class="e-reihe3">
+    <label><span>Art</span>{{ auswahl('typ', ER.TYPEN) }}</label>
+    <label><span>Bezeichnung</span><input type="text" name="bezeichnung" maxlength="160" required value="{{ w('bezeichnung') }}" placeholder="z. B. BioComm Node"></label>
+    <label><span>Version (optional)</span><input type="text" name="version" maxlength="60" value="{{ w('version') }}" placeholder="z. B. Rev 4, v1.2.0"></label>
+  </div>
+  <div class="e-reihe">
+    <label><span>Datum (Freigabe, Veröffentlichung bzw. Anmeldung)</span>
+      <input type="date" name="datum" max="{{ heute.isoformat() }}" required value="{{ w('datum') }}"></label>
+    <label><span>Vorgänger (optional, ergibt die Versionskette)</span>
+      <select name="vorgaenger_id"><option value="">– kein Vorgänger –</option>
+        {% for v in vorgaenger %}<option value="{{ v.id }}"{% if w('vorgaenger_id') == v.id|string %} selected{% endif %}>{{ ER.nummer(v) }} {{ ER.titel(v) }} ({{ v.datum.strftime('%d.%m.%Y') }})</option>{% endfor %}</select></label>
+  </div>
+  <label><span>Kurzbeschreibung (optional)</span><input type="text" name="beschreibung" maxlength="500" value="{{ w('beschreibung') }}"></label>
+
+  <h3>2. Lizenz und Vertraulichkeit</h3>
+  <div class="e-reihe3">
+    <label><span>Lizenz</span>{{ auswahl('lizenz', ER.LIZENZEN) }}</label>
+    <label><span>bei „andere“: welche?</span><input type="text" name="lizenz_text" maxlength="200" value="{{ w('lizenz_text') }}"></label>
+    <label><span>Vertraulichkeitsstufe</span>{{ auswahl('stufe', EL.STUFEN) }}</label>
+  </div>
+  <p class="e-leise">Lizenz und Stufe sind die Anfangswerte. Spätere Änderungen werden am festgeschriebenen Ergebnis als datierter Vorgang mit Grund eingetragen.</p>
+
+  <fieldset><legend>3. Nur bei Art „Schutzrecht“</legend>
+    <div class="e-reihe3">
+      <label><span>Art des Schutzrechts</span>{{ auswahl('sr_art', ER.SR_ARTEN, '–') }}</label>
+      <label><span>Amt</span>{{ auswahl('sr_amt', ER.AEMTER, '–') }}</label>
+      <label><span>bei „anderes Amt“: welches?</span><input type="text" name="sr_amt_text" maxlength="80" value="{{ w('sr_amt_text') }}"></label>
+    </div>
+    <div class="e-reihe3">
+      <label><span>Status</span>{{ auswahl('sr_status', ER.SR_STATUS, '–') }}</label>
+      <label><span>Aktenzeichen</span><input type="text" name="sr_aktenzeichen" maxlength="80" value="{{ w('sr_aktenzeichen') }}"></label>
+      <label><span>Inhaber</span><input type="text" name="sr_inhaber" maxlength="200" value="{{ w('sr_inhaber') }}"></label>
+    </div>
+    <div class="e-reihe">
+      <label><span>Anmeldedatum (Pflicht ab „angemeldet“)</span><input type="date" name="sr_anmeldedatum" max="{{ heute.isoformat() }}" value="{{ w('sr_anmeldedatum') }}"></label>
+      <label><span>Erteilungsdatum (Pflicht bei „erteilt/eingetragen“)</span><input type="date" name="sr_erteilungsdatum" max="{{ heute.isoformat() }}" value="{{ w('sr_erteilungsdatum') }}"></label>
+    </div>
+    <p class="e-leise">{{ ER.HINWEIS_RECHT }}</p>
+  </fieldset>
+
+  <h3>4. Fundstelle (optional, weitere auf der Detailseite)</h3>
+  {% include "_eigenleistung_fundstelle_felder.html" %}
+
+  <div class="e-knopfzeile">
+    <button type="submit">Als Entwurf speichern</button>
+    <span class="e-leise">Festgeschrieben wird danach auf der Detailseite.</span>
+  </div>
+</form>
+<p><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=er.id) if er else url_for('admin.eigenleistung_ergebnisse') }}">← zurück</a></p>
+{% endblock %}

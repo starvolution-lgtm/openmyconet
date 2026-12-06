@@ -131,6 +131,15 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/eigenleistung/taetigkeitsarten/1/aktiv',
     '/admin/eigenleistung/stundensatz',
     '/admin/eigenleistung/bewertung/neu',
+    # Eigenleistung Ergebnisse (Stufe EL2a, 06.12.2026)
+    '/admin/eigenleistung/ergebnis/1/loeschen',
+    '/admin/eigenleistung/ergebnis/1/festschreiben',
+    '/admin/eigenleistung/ergebnis/1/fundstelle',
+    '/admin/eigenleistung/fundstelle/1/entfernen',
+    '/admin/eigenleistung/fundstelle/1/zurueckziehen',
+    '/admin/eigenleistung/ergebnis/1/lizenz',
+    '/admin/eigenleistung/ergebnis/1/stufe',
+    '/admin/eigenleistung/ergebnis/1/schutzrecht',
 ]
 
 

@@ -19,7 +19,7 @@ from omn.models import Buchung, ElEintrag, ElNachweis, ElPerson, ElTaetigkeitsar
 UNTERSEITEN = (('admin.eigenleistung_uebersicht', 'Übersicht'), ('admin.eigenleistung_liste', 'Einträge'),
                ('admin.eigenleistung_neu', '+ Neuer Eintrag'), ('admin.eigenleistung_sammel', 'Sammelerfassung'),
                ('admin.eigenleistung_jahr', 'Jahresübersicht'), ('admin.eigenleistung_seit', 'Seit Projektbeginn'),
-               ('admin.eigenleistung_bewertung', 'Satz & Bewertung'),
+               ('admin.eigenleistung_ergebnisse', 'Ergebnisse'), ('admin.eigenleistung_bewertung', 'Satz & Bewertung'),
                ('admin.eigenleistung_pruefung', 'Prüfung'), ('admin.eigenleistung_arten', 'Tätigkeitsarten'))
 SAMMEL_ZEILEN = 12
 

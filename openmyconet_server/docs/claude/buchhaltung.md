@@ -328,8 +328,41 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - Tests `test_eigenleistung_el1b.py` (15) + `test_parallel_bewertungsversionen_lueckenlos` (PG). Gegenproben H01–H19.
   Vorschau: launch.json `stufe-el1b-vorschau` (5107) / `-ohne-bw` (5108).
 
+## Eigenleistung Stufe EL2a (freigegeben 06.12.2026 inkl. der 5 Festlegungen aus Bericht 1b; Plan `Arbeitsleistung/EL2_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL2a_Pruefung/`)
+- Code: `omn/eigenleistung_ergebnisse.py` (Logik), `omn/admin/eigenleistung_ergebnisse.py` (Reiter „Ergebnisse“:
+  `/admin/eigenleistung/ergebnisse`, `/ergebnisse/neu`, `/ergebnis/<id>` + `/bearbeiten`, `/loeschen`, `/festschreiben`,
+  `/fundstelle`, `/fundstelle/<id>/entfernen|zurueckziehen`, `/lizenz`, `/stufe`, `/schutzrecht`, `/korrigieren`).
+  Migration `c7d2e9a4b1f6` (idempotent, Trigger über `eigenleistung_schutz.schutz_anlegen`).
+- Tabellen: `el_ergebnis` (ER-JJJJ-NNNN, Jahr = **Datum des Ergebnisses**, lückenlos je Jahr; Typ, Version, Vorgänger
+  (Versionskette, Verzweigung erlaubt), Lizenz SPDX/keine/offen/andere, Stufe, Schutzrecht-Angaben), `el_fundstelle`
+  (commit/tag/release/doi/link/datei ≤ 20 MB gespeichert unter `instance/eigenleistung/<kurz>/ergebnisse/<sha>.<ext>`,
+  0444; datei_extern = nur Name + SHA-256; ZIP erlaubt), `el_ergebnis_vorgang` (datierte Änderungen mit `gueltig_ab`
+  + Grund: lizenz, stufe, sr_*, fundstelle_hinzu/_zurueck, storniert), `el_ergebnis_kette` (eigene SHA-256-Kette über
+  **jedes** Ereignis), `el_verknuepfung` + `el_verknuepfung_widerruf` (Tabellen schon da, Logik EL2b). Alle per
+  Trigger nach dem Festschreiben unveränderbar; Fundstelle an festes Ergebnis nur als Nachtrag mit Vorgang.
+- `stand(er, stichtag, erfasst_bis, bis_glied)` rekonstruiert die Angaben zu jedem Zeitpunkt (Anfangswerte +
+  Vorgänge nach `gueltig_ab`, dann Anlage); `bis_glied` exakt je Kettenglied (Grundlage Jahresstände EL3).
+- Korrektur: Storno = Vorgang `storniert` (keine eigene Nummer); Berichtigung = neues Ergebnis (`ersetzt_id`) mit dem
+  **heutigen** Stand als Anfangswerten, Storno des alten in derselben Transaktion beim Festschreiben. Storniertes
+  Ergebnis: keine weiteren Vorgänge, nicht als Vorgänger wählbar. Ergebnisse vor Projektbeginn erlaubt (Hinweis).
+- Jedes Ändern sperrt den Rechtsträger (`B._sperren`) und prüft danach Storno erneut. Prüfung: Abschnitt
+  „Ergebnisse und Schutzrechte“ (Kette, Nummern, Versionsketten kreisfrei, Angaben stimmig, Dateien + SHA-256,
+  Hinweise, alte Entwürfe). Nur Tatsachen – keine Fristen, keine Rechtsbewertung.
+- Tests `test_eigenleistung_el2a.py` (23, inkl. Pflichttest: Finanzen **und** alle EL1-Daten byte-gleich) +
+  2 PG-Paralleltests. Gegenproben G01–G24. Vorschau: launch.json `stufe-el2a-vorschau` (5109).
+- PG-Falle: Entwurf löschen braucht `flush()` nach dem Löschen der Fundstellen, sonst FK-Fehler (SQLite merkt es nicht).
+
 ## Offen
-- Als Nächstes: EL2 (Entwicklungsergebnisse und Schutzrechte) laut Umsetzungsplan, nach den Deployment-Prüfungen EL1b.
+- Als Nächstes: EL2b (Verknüpfung Einträge ↔ Ergebnisse mit Widerruf, Auswertung je Ergebnis, Jahresübersicht „nach
+  Ergebnis“, Prüfung Teil 2) – nach Deploy-Prüfung EL2a.
+- **Auflagen aus der Freigabe EL2a (Robby 06.12.2026), verbindlich:**
+  EL2b: Mehrfachverknüpfungen dürfen **nie** die Gesamtarbeitsleistung oder deren kalkulatorischen Gesamtwert
+  erhöhen; bei Storno/Berichtigung verknüpfter Ergebnisse Zuordnungen und bestehende Versionsbeziehungen
+  nachvollziehbar behandeln.
+  EL3: Bei externen Exporten historischer Jahresstände die **aktuell** geltende Vertraulichkeitsstufe beachten, ohne
+  die eingefrorenen historischen Daten zu verändern. Ergebnis-Kette samt Ereignissen und Fundstellen in die extern
+  verankerte Integritätsprüfung und den Restore-Check aufnehmen. Externe Fundstellen (nur SHA-256 hinterlegt,
+  `datei_extern`) überall klar von vorhandenen und geprüften Dateien unterscheiden.
 - **EL3 verbindlich (Robby 06.12.2026):** automatisierte Integritäts- und Wiederherstellungsprüfung (Restore-Check,
   `finanzen_wiederherstellung.json`, Ampel) erweitern auf Eigenleistungskette, Bewertungskette, Jahresstände und
   Nachweisdateien (Vorhandensein + SHA-256 der wiederhergestellten Kopie). Nur „liegt im Borg-Backup“ genügt nicht.

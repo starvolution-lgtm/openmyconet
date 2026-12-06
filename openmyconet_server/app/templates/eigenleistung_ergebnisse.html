@@ -1,0 +1,47 @@
+{% extends "eigenleistung_base.html" %}
+{% macro zeile(er, tiefe=0) -%}
+{% set s = ER.stand(er) %}
+<tr class="{{ 'e-storniert' if s.storniert }}">
+  <td class="e-mono e-tiefe-{{ [tiefe, 5]|min }}"><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=er.id) }}">{{ ER.nummer(er) if er.status == 'fest' else 'Entwurf' }}</a></td>
+  <td>{{ ER.titel(er) }}{% if s.storniert %} <span class="badge storno">storniert</span>{% endif %}{% if er.ersetzt_id %} <span class="badge auto">Berichtigung</span>{% endif %}</td>
+  <td>{{ ER.wahl_text(ER.TYPEN, er.typ) }}{% if er.typ == 'schutzrecht' %}<br><span class="e-leise">{{ ER.wahl_text(ER.SR_ARTEN, er.sr_art) }} · {{ ER.wahl_text(ER.SR_STATUS, s.sr_status) }}</span>{% endif %}</td>
+  <td>{{ er.datum.strftime('%d.%m.%Y') }}</td>
+  <td>{{ ER.lizenz_text(s.lizenz, s.lizenz_text) }}</td>
+  <td>{{ EL.wahl_text(EL.STUFEN, s.stufe) }}</td>
+  <td class="e-betrag">{{ s.fundstellen|length }}</td>
+</tr>
+{%- endmacro %}
+{% block eigenleistung %}
+<div class="e-kopfzeile">
+  <h2>Ergebnisse</h2>
+  <a class="btn" href="{{ url_for('admin.eigenleistung_ergebnis_neu') }}">+ Neues Ergebnis</a>
+</div>
+<p class="e-leise">Was aus der Arbeit entstanden ist: Hardware-Revisionen, Firmware- und Softwareversionen, Dokumentationen,
+  Auswertungen, Publikationen und Schutzrechte. Festgeschriebene Ergebnisse sind unveränderbar; spätere Änderungen an Lizenz,
+  Status, Fundstellen oder Stufe stehen als datierte Vorgänge im Verlauf. {{ ER.HINWEIS_RECHT }}</p>
+<form method="get" class="e-knopfzeile e-filter">
+  <select name="typ" aria-label="Art"><option value="">alle Arten</option>{% for k, t in ER.TYPEN %}<option value="{{ k }}"{% if k == typ %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+  <select name="status" aria-label="Status"><option value="">Entwürfe und festgeschriebene</option>
+    <option value="entwurf"{% if status == 'entwurf' %} selected{% endif %}>nur Entwürfe</option>
+    <option value="fest"{% if status == 'fest' %} selected{% endif %}>nur festgeschriebene</option></select>
+  <select name="stufe" aria-label="Stufe"><option value="">alle Stufen</option>{% for k, t in EL.STUFEN %}<option value="{{ k }}"{% if k == stufe %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+  <button type="submit" class="sekundaer">Anzeigen</button>
+  {% if gefiltert %}<a href="{{ url_for('admin.eigenleistung_ergebnisse') }}">Filter aufheben</a>{% endif %}
+</form>
+
+{% set kopf %}<tr><th>Nr.</th><th>Bezeichnung + Version</th><th>Art</th><th>Datum</th><th>Lizenz (aktuell)</th><th>Stufe</th><th class="e-betrag">Fundstellen</th></tr>{% endset %}
+{% if gefiltert %}
+  {% if liste %}<table>{{ kopf }}{% for er in liste %}{{ zeile(er) }}{% endfor %}</table>
+  {% else %}<p class="e-leise">Keine Ergebnisse für diese Auswahl.</p>{% endif %}
+{% else %}
+  {% if entwuerfe %}
+  <h3>Entwürfe</h3>
+  <table>{{ kopf }}{% for er in entwuerfe %}{{ zeile(er) }}{% endfor %}</table>
+  {% endif %}
+  <h3>Versionsketten</h3>
+  {% if baum %}
+  <p class="e-leise">Eingerückt = Nachfolger (z. B. Rev 4 ← Rev 3.6). Ein Ergebnis hat höchstens einen Vorgänger, Verzweigungen sind möglich.</p>
+  <table class="e-baum">{{ kopf }}{% for er, tiefe in baum %}{{ zeile(er, tiefe) }}{% endfor %}</table>
+  {% else %}<p class="e-leise">Noch kein festgeschriebenes Ergebnis.</p>{% endif %}
+{% endif %}
+{% endblock %}

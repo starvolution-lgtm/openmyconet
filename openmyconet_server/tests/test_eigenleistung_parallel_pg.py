@@ -166,3 +166,58 @@ def test_parallel_bewertungsversionen_lueckenlos(app, grund):
         alle = BW.bewertungen(rt)
         assert [b.nr for b in alle] == [1, 2] and BW.bw_kette_pruefen(rt) == []
         assert len(BW.bw_saetze(alle[1])) == 2                    # BW-2 sieht auch die Satzversion des anderen Fadens
+
+
+def test_parallel_ergebnisse_lueckenlos_und_kette_intakt(app, grund):
+    """EL2a: Ergebnisse, Vorgaenge und Eintraege gleichzeitig -- Ergebnis-Nummern je Jahr und die Ergebnis-Kette
+    bleiben lueckenlos, die Eintragskette ebenso (gemeinsame Sperre, getrennte Nummern und Ketten)."""
+    from omn import eigenleistung_ergebnisse as ER
+    from omn.models import ElErgebnis
+
+    def neu(i):
+        er = ElErgebnis(rechtstraeger_id=grund.id, status='entwurf', typ='firmware', bezeichnung=f'Firmware {i}',
+                        version=f'v1.{i}', datum=date(2026, 2, 1 + i), lizenz='GPL-3.0-or-later', stufe='intern',
+                        erfasst_am=EL.jetzt(), erfasst_von='test')
+        db.session.add(er)
+        db.session.flush()
+        return er.id
+
+    basis = neu(20)
+    db.session.commit()
+    ER.festschreiben(db.session.get(ElErgebnis, basis), 'test')
+    db.session.commit()
+    ids = [neu(i) for i in range(6)]
+    eintraege = [_entwurf(grund, i) for i in range(3)]
+    db.session.commit()
+    auftraege = [(lambda i=i: ER.festschreiben(db.session.get(ElErgebnis, i), 'test')) for i in ids]
+    auftraege += [lambda: ER.stufe_aendern(db.session.get(ElErgebnis, basis), 'oeffentlich', date(2026, 12, 1),
+                                           'Veröffentlicht auf GitHub', 'test')]
+    auftraege += [_festschreiben(i) for i in eintraege]
+    assert set(_gleichzeitig(app, auftraege)) == {'ok'}
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert sorted(e.nr for e in ElErgebnis.query.filter_by(status='fest')) == list(range(1, 8))
+        assert len(ER.kette(rt)) == 8
+        assert ER.kette_pruefen(rt) == [] and ER.nummern_pruefen(rt) == [] and EL.kette_pruefen(rt) == []
+
+
+def test_parallel_storno_und_vorgang_nie_beides_nach_storno(app, grund):
+    from omn import eigenleistung_ergebnisse as ER
+    from omn.models import ElErgebnis
+    er = ElErgebnis(rechtstraeger_id=grund.id, status='entwurf', typ='hardware', bezeichnung='BioComm Node',
+                    version='Rev 4', datum=date(2026, 11, 20), lizenz='CERN-OHL-S-2.0', stufe='intern',
+                    erfasst_am=EL.jetzt(), erfasst_von='test')
+    db.session.add(er)
+    db.session.commit()
+    ER.festschreiben(er, 'test')
+    db.session.commit()
+    eid = er.id
+    ergebnis = _gleichzeitig(app, [
+        lambda: ER.stornieren(db.session.get(ElErgebnis, eid), 'doppelt angelegt', 'test'),
+        lambda: ER.lizenz_aendern(db.session.get(ElErgebnis, eid), 'CERN-OHL-W-2.0', '', date(2026, 12, 1),
+                                  'Lizenz gelockert', 'test')])
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert ER.kette_pruefen(rt) == []
+        punkte = {t: z for _, _, p in [ER.pruefung(rt)] for t, z, _ in p}
+        assert punkte['Angaben stimmig (Anfangswerte + Vorgänge)'] == 'ok', ergebnis

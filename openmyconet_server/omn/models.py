@@ -1257,3 +1257,122 @@ class ElBewertung(db.Model):
     angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     angelegt_von = db.Column(db.String(80), nullable=True)
     pruefsumme = db.Column(db.String(64), nullable=False)
+
+
+# --- Eigenleistung Stufe EL2a (06.12.2026): Entwicklungsergebnisse, Versionen, Schutzrechte (Spezifikation 6, 16.4,
+# 16.5, 16.8; Umsetzungsplan EL2). Festgeschriebene Ergebnisse sind unveraenderbar; spaetere Aenderungen an Lizenz,
+# Status, Fundstellen, Stufe sind datierte Vorgaenge. JEDES Ereignis (Festschreiben, Vorgang, Verknuepfung, Widerruf)
+# bekommt ein Glied in der eigenen Ergebnis-Kette (el_ergebnis_kette) -- getrennt von Eintrags-, Bewertungs- und
+# Buchungskette. Verknuepfungen Eintrag <-> Ergebnis: Tabellen hier, Logik mit Stufe EL2b.
+
+class ElErgebnis(db.Model):
+    """Ein Entwicklungsergebnis (6). Entwurf frei aenderbar; fest: Nummer ER-JJJJ-NNNN (lueckenlos je Rechtstraeger
+    und Jahr des Ergebnis-Datums), unveraenderbar (Trigger), Kettenglied in el_ergebnis_kette. Lizenz, Stufe und die
+    Schutzrecht-Angaben hier sind die ANFANGSWERTE; Aenderungen nur als ElErgebnisVorgang. Korrektur: Storno = Vorgang
+    'storniert'; Berichtigung = neues Ergebnis mit ersetzt_id (das Storno entsteht in derselben Transaktion)."""
+    __tablename__ = 'el_ergebnis'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'jahr', 'nr', name='uq_el_ergebnis_nr'),)
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    status = db.Column(db.String(8), nullable=False, default='entwurf')     # entwurf | fest
+    jahr = db.Column(db.Integer, nullable=True)
+    nr = db.Column(db.Integer, nullable=True)
+    typ = db.Column(db.String(14), nullable=False)          # hardware | firmware | software | dokumentation | ...
+    bezeichnung = db.Column(db.String(160), nullable=False)
+    version = db.Column(db.String(60), nullable=True)
+    datum = db.Column(db.Date, nullable=False)              # Freigabe-, Veroeffentlichungs- bzw. Anmeldedatum
+    beschreibung = db.Column(db.String(500), nullable=True)
+    vorgaenger_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=True, index=True)
+    ersetzt_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=True, index=True)
+    korrektur_grund = db.Column(db.String(300), nullable=True)
+    lizenz = db.Column(db.String(40), nullable=False)       # SPDX-Kennung bzw. 'keine' | 'offen' | 'andere'
+    lizenz_text = db.Column(db.String(200), nullable=True)  # nur bei 'andere'
+    stufe = db.Column(db.String(12), nullable=False, default='intern')      # oeffentlich | intern | vertraulich
+    sr_art = db.Column(db.String(16), nullable=True)        # patent | gebrauchsmuster | design | marke
+    sr_amt = db.Column(db.String(8), nullable=True)         # dpma | epa | euipo | wipo | anderes
+    sr_amt_text = db.Column(db.String(80), nullable=True)
+    sr_status = db.Column(db.String(16), nullable=True)
+    sr_aktenzeichen = db.Column(db.String(80), nullable=True)
+    sr_anmeldedatum = db.Column(db.Date, nullable=True)
+    sr_erteilungsdatum = db.Column(db.Date, nullable=True)
+    sr_inhaber = db.Column(db.String(200), nullable=True)
+    erfasst_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    erfasst_von = db.Column(db.String(80), nullable=True)
+    festgeschrieben_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    festgeschrieben_von = db.Column(db.String(80), nullable=True)
+
+
+class ElFundstelle(db.Model):
+    """Fundstelle eines Ergebnisses: Git-Commit, Git-Tag, Release, DOI, Link, Datei (gespeichert, SHA-256) oder externe
+    Datei (nur Name + SHA-256). Am festen Ergebnis nur nachtragen (nachgetragen = wahr, zusammen mit einem Vorgang
+    'fundstelle_hinzu'), nie aendern/entfernen (Trigger); zurueckziehen = Vorgang 'fundstelle_zurueck'."""
+    __tablename__ = 'el_fundstelle'
+    id = db.Column(db.Integer, primary_key=True)
+    ergebnis_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=False, index=True)
+    art = db.Column(db.String(14), nullable=False)          # commit | tag | release | doi | link | datei | datei_extern
+    wert = db.Column(db.String(500), nullable=True)
+    beschreibung = db.Column(db.String(300), nullable=True)
+    original_name = db.Column(db.String(255), nullable=True)
+    mime = db.Column(db.String(40), nullable=True)
+    groesse = db.Column(db.Integer, nullable=True)
+    sha256 = db.Column(db.String(64), nullable=True, index=True)
+    pfad = db.Column(db.String(255), nullable=True)
+    nachgetragen = db.Column(db.Boolean, nullable=False, default=False)
+    angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    angelegt_von = db.Column(db.String(80), nullable=True)
+
+
+class ElErgebnisVorgang(db.Model):
+    """Datierte Aenderung an einem festgeschriebenen Ergebnis (16.5): feld + neuer wert, gueltig ab, Grund. Nie
+    aendern oder loeschen (Trigger); der Stand zu jedem Zeitpunkt ergibt sich aus Anfangswerten + Vorgaengen."""
+    __tablename__ = 'el_ergebnis_vorgang'
+    id = db.Column(db.Integer, primary_key=True)
+    ergebnis_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=False, index=True)
+    feld = db.Column(db.String(20), nullable=False)
+    wert = db.Column(db.String(200), nullable=True)
+    wert_text = db.Column(db.String(200), nullable=True)    # Zusatz (Lizenz 'andere', Amt 'anderes')
+    fundstelle_id = db.Column(db.Integer, db.ForeignKey('el_fundstelle.id'), nullable=True)
+    gueltig_ab = db.Column(db.Date, nullable=False)
+    grund = db.Column(db.String(300), nullable=False)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)
+
+
+class ElVerknuepfung(db.Model):
+    """Eintrag <-> Ergebnis (6, viele-zu-viele). Nie aendern (Trigger); Widerruf als eigene Zeile. Logik: Stufe EL2b."""
+    __tablename__ = 'el_verknuepfung'
+    id = db.Column(db.Integer, primary_key=True)
+    eintrag_id = db.Column(db.Integer, db.ForeignKey('el_eintrag.id'), nullable=False, index=True)
+    ergebnis_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=False, index=True)
+    nachtraeglich = db.Column(db.Boolean, nullable=False, default=False)
+    grund = db.Column(db.String(300), nullable=True)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)
+
+
+class ElVerknuepfungWiderruf(db.Model):
+    """Widerruf einer Verknuepfung mit Grund (statt einer nachtraeglich gesetzten Spalte „widerrufen am“). Nie aendern."""
+    __tablename__ = 'el_verknuepfung_widerruf'
+    id = db.Column(db.Integer, primary_key=True)
+    verknuepfung_id = db.Column(db.Integer, db.ForeignKey('el_verknuepfung.id'), nullable=False, unique=True)
+    grund = db.Column(db.String(300), nullable=False)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)
+
+
+class ElErgebnisKette(db.Model):
+    """Ergebnis-Kette: ein Glied je Ereignis (ergebnis = Festschreiben, vorgang, verknuepfung, widerruf), lueckenlos je
+    Rechtstraeger, Pruefsumme ueber den Inhalt des Ereignisses + Vorgaenger. Nie aendern (Trigger). Grundlage fuer den
+    externen Kettenanker in EL3."""
+    __tablename__ = 'el_ergebnis_kette'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'kette_nr', name='uq_el_ergebnis_kette'),)
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    kette_nr = db.Column(db.Integer, nullable=False)
+    ereignis = db.Column(db.String(14), nullable=False)
+    ergebnis_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis.id'), nullable=True, index=True)
+    vorgang_id = db.Column(db.Integer, db.ForeignKey('el_ergebnis_vorgang.id'), nullable=True)
+    verknuepfung_id = db.Column(db.Integer, db.ForeignKey('el_verknuepfung.id'), nullable=True)
+    widerruf_id = db.Column(db.Integer, db.ForeignKey('el_verknuepfung_widerruf.id'), nullable=True)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    pruefsumme = db.Column(db.String(64), nullable=False)

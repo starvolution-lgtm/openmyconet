@@ -17,6 +17,7 @@ from omn.admin import (  # noqa: F401  -- Import registriert die Routen
     buchhaltung,
     eigenleistung,
     eigenleistung_bewertung,
+    eigenleistung_ergebnisse,
     einstellungen,
     foerderer,
     inhalte,

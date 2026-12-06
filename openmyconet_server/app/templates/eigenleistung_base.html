@@ -8,7 +8,7 @@
 {% block content %}
 <nav class="e-subnav" aria-label="Eigenleistung">
   {% for endpoint, text in unterseiten %}
-  <a href="{{ url_for(endpoint) }}" class="{{ 'aktiv' if request.endpoint == endpoint or (endpoint == 'admin.eigenleistung_liste' and request.endpoint in ('admin.eigenleistung_detail', 'admin.eigenleistung_bearbeiten', 'admin.eigenleistung_korrigieren', 'admin.eigenleistung_festschreiben_vorschau')) or (endpoint == 'admin.eigenleistung_bewertung' and request.endpoint == 'admin.eigenleistung_bewertung_vergleich') }}"
+  <a href="{{ url_for(endpoint) }}" class="{{ 'aktiv' if request.endpoint == endpoint or (endpoint == 'admin.eigenleistung_liste' and request.endpoint in ('admin.eigenleistung_detail', 'admin.eigenleistung_bearbeiten', 'admin.eigenleistung_korrigieren', 'admin.eigenleistung_festschreiben_vorschau')) or (endpoint == 'admin.eigenleistung_bewertung' and request.endpoint == 'admin.eigenleistung_bewertung_vergleich') or (endpoint == 'admin.eigenleistung_ergebnisse' and request.endpoint in ('admin.eigenleistung_ergebnis', 'admin.eigenleistung_ergebnis_bearbeiten', 'admin.eigenleistung_ergebnis_korrigieren')) }}"
      {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ text }}</a>
   {% endfor %}
 </nav>

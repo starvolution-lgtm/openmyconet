@@ -1,0 +1,25 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>{{ ER.nummer(er) }} korrigieren</h2>
+<p>{{ ER.wahl_text(ER.TYPEN, er.typ) }} „{{ ER.titel(er) }}“ vom {{ er.datum.strftime('%d.%m.%Y') }}</p>
+<div class="e-kasten gelb">Das Ergebnis bleibt sichtbar. Eine Korrektur besteht aus einem <b>Storno</b> mit Grund und – wenn nötig –
+  einem <b>berichtigten Ergebnis</b> mit neuer Nummer. Spätere Änderungen an Lizenz, Status, Fundstellen oder Stufe sind keine
+  Korrektur: die bitte als datierten Vorgang auf der Detailseite eintragen.</div>
+{% if nachfolger %}
+<div class="e-kasten">Nachfolger: {% for n in nachfolger %}{{ ER.nummer(n) }} {{ ER.titel(n) }}{{ ', ' if not loop.last }}{% endfor %}.
+  Sie behalten ihren Vorgänger; die Prüfung weist darauf hin, dass er storniert ist.</div>
+{% endif %}
+<form method="post" class="e-formular">
+  <label><span>Grund (Pflicht, steht dauerhaft im Verlauf)</span>
+    <input type="text" name="grund" maxlength="300" required placeholder="z. B. falsches Datum, Version verwechselt"></label>
+  <div class="e-knopfzeile">
+    <button type="submit" name="aktion" value="berichtigen">Berichtigen …</button>
+    <span class="e-leise">legt einen Entwurf mit den heute geltenden Angaben und Fundstellen an; das Storno entsteht erst beim Festschreiben, in derselben Transaktion.</span>
+  </div>
+  <div class="e-knopfzeile">
+    <button type="submit" name="aktion" value="stornieren" class="sekundaer">Nur stornieren</button>
+    <span class="e-leise">z. B. doppelt angelegt.</span>
+  </div>
+</form>
+<p><a href="{{ url_for('admin.eigenleistung_ergebnis', ergebnis_id=er.id) }}">← zurück</a></p>
+{% endblock %}
