@@ -1,0 +1,47 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Exporte</h2>
+<p class="e-leise">Ein <b>Jahresexport</b> nimmt <b>genau einen eingefrorenen Stand</b> (Jahr + Standnummer) – oder, ausdrücklich gewählt, den
+  <b>aktuellen Stand, noch nicht eingefroren</b> (dann überall so beschriftet). Der <b>Gesamtexport</b> nimmt je Jahr den neuesten
+  Jahresstand; die Summe entsteht aus den Jahresständen, Änderungen seit dem letzten Stand und noch nicht eingefrorene Jahre stehen
+  als eigene Zeilen daneben. Vor jedem Export zeigt eine <b>Inhaltsübersicht</b>, was hineinkommt: maßgeblich ist die <b>heute</b>
+  geltende Stufe, vertrauliche Inhalte nur einzeln angehakt mit Zweck und Bestätigung.</p>
+
+<div class="e-abschnitt">
+  <h3>Jahresexport</h3>
+  {% if not jahre %}<p class="e-leise">Noch keine Eigenleistungsdaten.</p>{% else %}
+  <table>
+    <tr><th>Jahr</th><th>Grundlage wählen → Inhaltsübersicht</th></tr>
+    {% for j in jahre %}
+    <tr><td><b>{{ j.jahr }}</b></td>
+      <td>{% for q in j.quellen %}{% if q.js %}<a href="{{ url_for('admin.eigenleistung_export_uebersicht', umfang='jahr', jahr=j.jahr, quelle=q.schluessel) }}"
+            {% if q.js.art == 'zwischenstand' %}class="e-zwischen"{% endif %}>{{ JS.kurz_text(q.js) }}</a>{% if q.js.art == 'zwischenstand' %} <span class="e-leise">{{ q.js.stichtag.strftime('%d.%m.') }}</span>{% endif %} ·
+          {% else %}<a href="{{ url_for('admin.eigenleistung_export_uebersicht', umfang='jahr', jahr=j.jahr, quelle='aktuell') }}" class="e-gelb">aktueller Stand, noch nicht eingefroren</a>{% endif %}{% endfor %}</td></tr>
+    {% endfor %}
+  </table>{% endif %}
+</div>
+
+<div class="e-abschnitt">
+  <h3>Gesamtexport seit Projektbeginn</h3>
+  <p><a href="{{ url_for('admin.eigenleistung_export_uebersicht', umfang='gesamt') }}">Inhaltsübersicht für den Gesamtexport …</a></p>
+</div>
+
+<div class="e-abschnitt" id="protokoll">
+  <h3>Protokoll</h3>
+  <p class="e-leise">Jeder erzeugte Export steht hier (unveränderbar) mit Inhaltsübersicht, Prüfsumme des Manifests
+    (<code>pruefsummen.sha256</code>) und des ganzen Pakets. Das Paket selbst wird nicht gespeichert.</p>
+  {% if protokoll %}
+  <table>
+    <tr><th>Erzeugt</th><th>Export</th><th>Datei</th><th>Inhalt</th><th>Zweck</th><th>Manifest / Paket (SHA-256)</th></tr>
+    {% for m in protokoll %}
+    <tr><td class="e-mono">{{ zeit(m.angelegt_am) }}<div class="e-leise">{{ m.angelegt_von or '–' }}</div></td>
+      <td>{{ m.titel }}{% if m.aktuell %} <span class="e-gelb">· nicht eingefroren</span>{% endif %}</td>
+      <td class="e-mono">{{ m.dateiname }}</td>
+      <td>{% if m.summen == 'vollstaendig' %}<span class="e-rot">Summen vollständig</span>{% else %}Summen gefiltert{% endif %} · {{ m.platzhalter_anzahl }} Platzhalter{% if m.vertraulich_anzahl %} · <span class="e-rot">{{ m.vertraulich_anzahl }} vertraulich (bestätigt)</span>{% endif %}</td>
+      <td>{{ m.zweck or '–' }}</td>
+      <td class="e-mono">{{ m.manifest_sha[:12] }}<div class="e-leise">{{ m.paket_sha[:12] }}</div></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch kein Export.</p>{% endif %}
+</div>
+{% endblock %}

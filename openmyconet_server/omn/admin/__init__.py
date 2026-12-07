@@ -18,6 +18,7 @@ from omn.admin import (  # noqa: F401  -- Import registriert die Routen
     eigenleistung,
     eigenleistung_bewertung,
     eigenleistung_ergebnisse,
+    eigenleistung_export,
     eigenleistung_jahresstand,
     eigenleistung_verknuepfung,
     einstellungen,

@@ -440,6 +440,54 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - Tests `test_eigenleistung_el3a.py` (inkl. Pflichttest Finanzen + alle bisherigen el_-Tabellen byte-gleich,
   Werkzeug Ende-zu-Ende) + 4 PG-Paralleltests; `_App/tests/test_anker_ablage.py`.
 
+## Eigenleistung Stufe EL3b (umgesetzt 07.12.2026, nach Nachbesserung 1–5 von Robby endgültig technisch freigegeben 07.12.2026, Deploy: siehe „Offen“; Plan `Arbeitsleistung/EL3_Umsetzungsplan.md` 3.3, Bericht `Arbeitsleistung/Stufe_EL3b_Pruefung/`)
+- **Jahres- und Gesamtexport** (`omn/eigenleistung_export.py`, Admin `omn/admin/eigenleistung_export.py`, Seiten
+  `/admin/eigenleistung/exporte` und `/export/uebersicht?umfang=jahr|gesamt&jahr=&quelle=stand-<id>|aktuell`, POST
+  `/export/erzeugen`). Jahresexport = **genau ein** eingefrorener Stand (auch Zwischenstand) oder ausdrücklich
+  „aktueller Stand, noch nicht eingefroren“ (überall so beschriftet, Dateiname `…_aktuell_<tag>.zip`). Gesamtexport
+  = je Jahr der neueste **Jahresstand** (nie Zwischenstand); „Gesamtsumme der eingefrorenen Jahresstände“ (nie
+  „Summe seit Projektbeginn“), Änderungen seit dem letzten Stand und nicht eingefrorene Jahre als eigene Zeilen
+  **außerhalb** der Gesamtsumme.
+- **Summen-Modus** (`summen`, Spalte `el_mappe.summen`): **`gefiltert` = Voreinstellung** (Oberfläche + Server) –
+  JEDE Summen-, Änderungs-, Aufschlüsselungs- und Ergebnis-Sicht-Zeile nur aus enthaltenen Einträgen (`alle_zeilen`
+  = Summen-Basis; Änderungszeile über `_gefiltert(daten, rein)` von Stand und heutigem Bestand, d. h. ohne seit dem
+  Stand neue Einträge). `vollstaendig` nur ausdrücklich (Radio) und mit `WARNUNG_VOLLSTAENDIG` (Differenzbildung) in
+  Oberfläche, PDF (roter Kasten), `lies_mich`, JSON: Summen = eingefrorene Kennzahlen, Änderungen voll,
+  Aufschlüsselungen über alle Einträge, Kategorien nur bei Ausgeschlossenen als Sammelzeile `NUR_AUSGESCHLOSSEN`.
+  Eingefrorene Stände bleiben in beiden Fällen unverändert. Überschrift `summen_ueberschrift()` nennt eingefroren /
+  nicht eingefroren und den Modus. Test: genau ein ausgeschlossener vertraulicher Eintrag (435 min) – weder seine
+  Zahlen noch eine volle Summe in irgendeiner Schreibweise im gefilterten Paket.
+- **Ablauf:** `grundlage()` (ein Satz Kettenpositionen, A6) → `uebersicht()` (jede Eintragsgruppe = Wurzel-Nummer mit
+  Jahresteilen, jeder Nachweis, jedes Ergebnis mit Stufe damals/heute; Prüfsumme `sha`) → `auswahl()` (öffentlich
+  immer; intern nur mit Haken, in der Oberfläche vorbelegt; vertraulich nur einzeln angehakt + Zweck ≥ 10 Zeichen +
+  Bestätigung; Nachweis nur mit seinem Eintrag) → `inhalt()` (**die eine** gefilterte Quelle) → `paket()` (alle
+  Dateien daraus, feste Namen, `pruefsummen.sha256`). `erzeugen()` baut alles neu und lehnt ab, wenn die
+  Übersichts-Prüfsumme nicht mehr stimmt (Haken von „damals intern“ nehmen sonst ein inzwischen vertrauliches Stück
+  mit, Gegenprobe G13). **Konsistenz:** `erzeugen()` sperrt ZUERST den Rechtsträger (`B._sperren`, dieselbe Sperre
+  wie Stufenänderungen, Nachreichen, Festschreiben) – Prüfung, heutige Stufen und Datenauswahl auf einem Stand
+  (PG-Paralleltest `test_eigenleistung_el3b_parallel_pg.py`, beide Reihenfolgen; Gegenprobe G25).
+- **Stufe heute (A3/A10):** Nachweis = letzter Stufen-Vorgang bis `stufe_bis` der aktuellen Positionen; Eintragsgruppe
+  = strengste heutige Stufe **aller** ihrer Nachweise (auch nach dem Stand nachgereichte), mindestens intern;
+  Ergebnis = `ER.stand(er, stichtag=heute, bis_glied=…)['stufe']`. Schnappschüsse bleiben byte-gleich (Test).
+- **Paketweit (A9):** Ausgeschlossenes nur als Platzhalter P1, P2 … mit **nur** Art, heutiger Stufe und Hinweis –
+  **keine** Datei-, Inhalts- oder Ketten-Prüfsumme (erratbar), ein Platzhalter je Eintragsgruppe, **kein** Platzhalter
+  für Nachweise nicht enthaltener Einträge (indirekter Verweis). Übergeordnete Prüfsummen (Kettenanker,
+  Stand-Prüfsummen) bleiben. Keine Nummer, kein Name, keine Verknüpfung, keine Versionsbeziehung zu Ausgeschlossenem;
+  keine DB-IDs; Grund/Veränderungsliste der Stände nie im Paket; Nachweisdateien nie im Paket (nur SHA-256 der
+  enthaltenen). Personen Dritter nur mit Einwilligung namentlich. Zweck steht nur im Protokoll, nicht im Paket.
+- **A5/A11/A12** im Paket: `datei_extern` = „externe Datei – nur Prüfsumme hinterlegt, Inhalt nicht geprüft“, eigene
+  Zählung; Grenzen-Absatz (`EX.GRENZEN`); **drei** Prüfaussagen ausdrücklich getrennt (`EX.PRUEFAUSSAGEN`, in PDF,
+  `lies_mich`, JSON): 1. Manifestprüfung (nur unverändert seit dem Manifest; jeder kann eins neu berechnen),
+  2. externer Ankervergleich (nur die Ankerwerte echt), 3. kryptografischer Nachweis der Verbindung konkreter
+  Exportinhalte zum Anker – in EL3b **nicht** erbracht („Ein unveränderter Anker zusammen mit einem neu berechneten
+  Manifest beweist nicht die Unverändertheit der exportierten Inhalte“), kommt mit EL3c. Jahresexport: Anker des Jahres + der erste Anker mit `stand_nr ≥
+  kette_nr` des Stands; Gesamtexport: alle.
+- **Protokoll** `el_mappe` (Migration `a7d2e9c4b1f8`, timestamptz, Trigger `el_mappe_schutz`: nie UPDATE/DELETE;
+  EL3c nutzt dieselbe Tabelle mit art 'mappe'): Auswahl, Übersicht mit Stufen, Datei-Prüfsummen, Manifest- und
+  Paket-SHA, Zweck, Anzahl vertraulich/Platzhalter. Dazu Audit `eigenleistung_export`. Das Paket wird nicht gespeichert.
+- Tests `test_eigenleistung_el3b.py` (35, SQLite + PG) + `test_eigenleistung_el3b_parallel_pg.py` (2, nur PG),
+  Gegenproben G01–G36 im Bericht (G25 nur PG).
+
 ## Offen
 - **EL3a technisch freigegeben + live 07.12.2026** (3f7bc57; Staging + Prod lesend geprüft: Migration f1c6a9d3e7b2, drei leere Tabellen + 3 neue Trigger, `flask anker-ausgeben` ok, Zahlungen aus). **Betriebliche Abnahme**
   des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy
@@ -449,7 +497,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   **aktuellen** Stufe, eingefrorene Daten unverändert; kryptografische Grenzen des Teilketten-Nachweises ausdrücklich
   benennen; interne Datenintegrität und Übereinstimmung mit einem unabhängig vorliegenden externen Anker getrennt
   ausweisen. Zahlungs- und Rechnungsfreigabe bleibt aus.
-- Als Nächstes: EL3b. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
+- Als Nächstes: EL3b deployen (Staging → Prod, lesend prüfen), danach EL3c. **Verbindlich für EL3c (Robby 07.12.2026):** paketweiter Vertraulichkeitsschutz; gefilterte Summen als Voreinstellung; keine individuellen Prüfsummen ausgeschlossener Inhalte; ehrliche, differenzierte Aussagen zur kryptografischen Überprüfbarkeit (Manifest / externer Anker / Verbindung Inhalt↔Anker getrennt); unabhängige Prüfung der Nachweismappe ohne Serverzugriff. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
 - **Zusatzauflage aus der Freigabe des EL2b-Plans (Robby 06.12.2026), verbindlich für EL3:** historische
   Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf **einem** konsistenten Zeitpunkt
   zusammen, die Bewertungsversion ist eindeutig genannt (Grundlage: `VK.stichtag_grenze` – Tagesende

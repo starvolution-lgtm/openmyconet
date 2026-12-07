@@ -189,3 +189,16 @@ details.e-inline summary { cursor: pointer; color: var(--accent); font-size: .85
 .e-kasten.e-zwischen-kasten { border-color: var(--special); background: var(--special-bg); }
 a.e-zwischen { font-weight: 600; color: var(--special); }
 .e-nach-stichtag { color: var(--special); font-size: .82rem; }
+/* Eigenleistung EL3b: Exporte, Inhaltsuebersicht */
+.e-stufe { padding: 0 .35rem; border-radius: 4px; font-size: .8rem; }
+.e-stufe-oeffentlich { background: var(--done-bg, #e7f2e7); }
+.e-stufe-intern { background: var(--ground-raised, #f2f2f0); }
+.e-stufe-vertraulich { background: var(--blocked-bg); color: var(--blocked); font-weight: 600; }
+.e-export-auswahl tr.e-unter td { font-size: .82rem; padding-top: .15rem; padding-bottom: .15rem; }
+.e-export-auswahl tr.e-unter td:nth-child(3) { padding-left: 1.4rem; }
+.e-zaehlung { width: auto; }
+.e-zaehlung th, .e-zaehlung td { text-align: right; padding-left: 1.6rem; }
+.e-zaehlung th:first-child, .e-zaehlung td:first-child { text-align: left; padding-left: .6rem; }
+label.e-haken { display: block; margin-top: .4rem; }
+label.e-haken input[type=radio], label.e-haken input[type=checkbox] { width: auto; display: inline-block; margin: 0 .4rem 0 0; vertical-align: middle; }
+.e-summen-warnung { margin: .3rem 0 .6rem 1.6rem; }

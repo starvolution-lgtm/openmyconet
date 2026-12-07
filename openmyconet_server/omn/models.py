@@ -1462,3 +1462,32 @@ class ElAnkerVersand(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     anker_id = db.Column(db.Integer, db.ForeignKey('el_anker.id'), nullable=False, index=True)
     versendet_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
+
+class ElMappe(db.Model):
+    """Protokoll je Export (Stufe EL3b, art 'export') bzw. spaeter je Nachweismappe (EL3c): Auswahl, Inhaltsuebersicht
+    mit Stufen damals/heute, Pruefsummen der Dateien, des Manifests und des Pakets, Zweck. Nie UPDATE/DELETE (Trigger,
+    omn/eigenleistung_schutz.py). Das Paket selbst wird nicht gespeichert."""
+    __tablename__ = 'el_mappe'
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    art = db.Column(db.String(10), nullable=False)                  # export | mappe
+    umfang = db.Column(db.String(10), nullable=False)               # jahr | gesamt (export)
+    jahr = db.Column(db.Integer, nullable=True)
+    stand_id = db.Column(db.Integer, db.ForeignKey('el_jahresstand.id'), nullable=True)
+    aktuell = db.Column(db.Boolean, nullable=False, default=False)  # enthaelt „aktueller Stand, nicht eingefroren“
+    titel = db.Column(db.String(200), nullable=False)
+    dateiname = db.Column(db.String(120), nullable=False)
+    auswahl = db.Column(db.Text, nullable=False)                    # JSON: enthaltene Punkte der Uebersicht
+    uebersicht = db.Column(db.Text, nullable=False)                 # JSON: jeder Punkt mit Stufe damals/heute, enthalten
+    uebersicht_sha = db.Column(db.String(64), nullable=False)
+    dateien = db.Column(db.Text, nullable=False)                    # JSON: {datei: sha256}
+    manifest_sha = db.Column(db.String(64), nullable=False)         # SHA-256 von pruefsummen.sha256
+    paket_sha = db.Column(db.String(64), nullable=False)            # SHA-256 der ZIP-Datei
+    zweck = db.Column(db.String(500), nullable=True)
+    summen = db.Column(db.String(20), nullable=True)      # 'gefiltert' | 'vollstaendig' (Export)
+    vertraulich_anzahl = db.Column(db.Integer, nullable=False, default=0)
+    vertraulich_bestaetigt = db.Column(db.Boolean, nullable=False, default=False)
+    platzhalter_anzahl = db.Column(db.Integer, nullable=False, default=0)
+    angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    angelegt_von = db.Column(db.String(80), nullable=True)
