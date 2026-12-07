@@ -1,0 +1,57 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Jahresstände</h2>
+<p class="e-leise">Ein Jahresstand friert den Stand eines Jahres ein: Einträge, Ergebnisse, Verknüpfungen und Bewertung, so wie sie zu
+  diesem Zeitpunkt festgeschrieben waren. <b>Stand 1</b> ist erst ab dem 01.01. des Folgejahres möglich (deutsche Zeit). Ändert sich
+  danach etwas (Nachtrag, Storno, neue Stufe, neue Bewertung), entsteht auf Wunsch ein <b>Folgestand</b> mit Grund – frühere
+  Stände bleiben unverändert.</p>
+<p class="e-leise"><b>Zwischenstände</b> frieren das <b>laufende</b> Jahr zu einem Stichtag ein (z. B. für einen Förderantrag). Sie sind
+  genauso unveränderbar, haben eigene Nummern (Zwischenstand 1, 2, …), zählen aber nie als Jahresstand und werden nirgends addiert:
+  Stand 1 des Jahres bleibt Stand 1 und vergleicht sich nicht mit einem Zwischenstand.</p>
+
+{% if ketten_fehler or anker_fehler %}
+<div class="e-kasten rot"><b>Abweichung:</b><ul>{% for f in ketten_fehler + anker_fehler %}<li>{{ f }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+{% if not jahre %}<p class="e-leise">Noch keine Eigenleistungsdaten.</p>{% endif %}
+<table>
+  <tr><th>Jahr</th><th>Neuester Jahresstand</th><th>Seitdem</th><th>Frühere Stände</th><th>Zwischenstände (laufendes Jahr)</th><th></th></tr>
+  {% for j in jahre %}
+  <tr><td><b>{{ j.jahr }}</b></td>
+    <td>{% if j.neuester %}<a href="{{ url_for('admin.eigenleistung_jahresstand', stand_id=j.neuester.id) }}">{{ JS.stand_text(j.neuester) }}</a>
+        <div class="e-leise">eingefroren {{ zeit(j.neuester.angelegt_am) }}</div>
+      {% elif j.leer %}<span class="e-leise">keine Daten</span>{% else %}<span class="e-gelb">noch nicht eingefroren</span>{% endif %}</td>
+    <td>{% if j.aenderungen %}{% if j.aenderungen.anzahl %}<span class="e-gelb">{{ j.aenderungen.anzahl }} Änderung(en)</span>{% else %}<span class="e-leise">unverändert</span>{% endif %}{% elif not j.leer and not j.einfrierbar %}<span class="e-leise">Jahr läuft – Stand 1 ab {{ j.ab.strftime('%d.%m.%Y') }}</span>{% endif %}</td>
+    <td>{% for s in j.staende[:-1]|reverse %}<a href="{{ url_for('admin.eigenleistung_jahresstand', stand_id=s.id) }}">Stand {{ s.nr }}</a>{{ ' · ' if not loop.last }}{% endfor %}</td>
+    <td>{% for s in j.zwischenstaende|reverse %}<a href="{{ url_for('admin.eigenleistung_jahresstand', stand_id=s.id) }}" class="e-zwischen">Z{{ s.nr }}</a> <span class="e-leise">{{ s.stichtag.strftime('%d.%m.') }}</span>{{ ' · ' if not loop.last }}{% endfor %}</td>
+    <td>{% if j.einfrierbar and not j.leer and (not j.neuester or j.aenderungen.anzahl) %}<a href="{{ url_for('admin.eigenleistung_jahresstand_vorschau', jahr=j.jahr) }}">{{ 'Stand 1' if not j.neuester else 'Folgestand' }} vorbereiten …</a>{% endif %}
+      {% if j.zwischenstand_moeglich and not j.leer %}<a href="{{ url_for('admin.eigenleistung_jahresstand_vorschau', jahr=j.jahr, art='zwischenstand') }}">Zwischenstand vorbereiten …</a>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% if hinweise %}<ul class="e-pruef">{% for h in hinweise %}<li class="hinweis">⚠ {{ h }}</li>{% endfor %}</ul>{% endif %}
+
+<div class="e-abschnitt" id="anker">
+  <h3>Kettenanker</h3>
+  <p class="e-leise">Jeden Tag wird <b>ein</b> Anker gespeichert – <b>auch wenn sich nichts geändert hat</b> (sobald es Eigenleistungsdaten gibt): das Ende der Eintragskette, der
+    Ergebnis-Kette, der Bewertungsversionen und der Jahresstände sowie je eine Prüfsumme über alle nachgereichten Nachweise und
+    alle Stufen-Vorgänge. Einmal je Woche kommt der neueste per Mail (zusammen mit dem Finanzanker); das MCC holt alle Anker bei
+    „↻ Prüfen“ ab und meldet jede Abweichung rot.
+    {% if versendet[0] %}Zuletzt per Mail: Anker vom {{ versendet[0].datum.strftime('%d.%m.%Y') }}.{% endif %}</p>
+  {% if not versendet[0] %}<div class="e-kasten gelb"><b>Erstverankerung ausstehend:</b> Noch kein Anker per Mail versandt – bis dahin liegt
+    kein Anker außerhalb des Servers, eine externe Prüfung hat noch nicht stattgefunden. Die Liste unten ist nur intern geprüft.</div>{% endif %}
+  {% if anker %}
+  <table>
+    <tr><th>Datum</th><th>Einträge</th><th>Ergebnis-Kette</th><th>BW</th><th>Jahresstände</th><th>Nachgereicht</th><th>Stufen-Vorgänge</th></tr>
+    {% for a in anker %}
+    <tr><td class="e-mono">{{ a.datum.strftime('%d.%m.%Y') }}</td>
+      <td class="e-mono">Nr. {{ a.eintrag_nr or 0 }} <span class="e-leise">{{ (a.eintrag_pruefsumme or '')[:12] }}</span></td>
+      <td class="e-mono">Nr. {{ a.ergebnis_nr or 0 }} <span class="e-leise">{{ (a.ergebnis_pruefsumme or '')[:12] }}</span></td>
+      <td class="e-mono">{{ 'BW-%d'|format(a.bw_nr) if a.bw_nr else '–' }}</td>
+      <td class="e-mono">Nr. {{ a.stand_nr or 0 }} <span class="e-leise">{{ (a.stand_pruefsumme or '')[:12] }}</span></td>
+      <td class="e-mono">{{ a.nachweis_anzahl }} <span class="e-leise">{{ a.nachweis_liste[:12] }}</span></td>
+      <td class="e-mono">{{ a.stufe_anzahl }} <span class="e-leise">{{ a.stufe_liste[:12] }}</span></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch kein Kettenanker (der erste entsteht beim nächsten täglichen Lauf, danach jeden Tag einer).</p>{% endif %}
+</div>
+{% endblock %}

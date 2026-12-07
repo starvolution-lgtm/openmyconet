@@ -107,7 +107,10 @@ def _abgelehnt(sql, werte=None):
 
 
 def _punkte(rt):
-    return {titel: (zustand, meldungen) for _, _, punkte in EL.pruefung(rt) for titel, zustand, meldungen in punkte}
+    # Ohne die Gruppe der Stufe EL3a: dort sind Hinweise im frischen Zustand gewollt (Jahr noch nicht eingefroren, noch
+    # kein Anker, noch kein Wiederherstellungstest) -- eigene Tests in test_eigenleistung_el3a.py.
+    return {titel: (zustand, meldungen) for gruppe, _, punkte in EL.pruefung(rt)
+            if gruppe != 'Jahresstände und Kettenanker' for titel, zustand, meldungen in punkte}
 
 
 # --------------------------------------------------------------------------------------------------------------

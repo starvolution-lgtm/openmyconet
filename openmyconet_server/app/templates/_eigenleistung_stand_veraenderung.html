@@ -1,0 +1,20 @@
+{# Veraenderung zwischen zwei Jahresstaenden. Erwartet: v (dict aus JS.veraenderung). #}
+{% set ea = dict(EL.ERFASSUNGSARTEN) %}{% set st = dict(EL.STUFEN) %}
+<ul class="e-veraenderung">
+  {% if v.hinzu %}<li>neu im Jahr: <span class="e-mono">{{ v.hinzu|join(', ') }}</span></li>{% endif %}
+  {% if v.weg %}<li>nicht mehr im Jahr (storniert oder korrigiert): <span class="e-mono">{{ v.weg|join(', ') }}</span></li>{% endif %}
+  {% for u in v.umgestuft %}<li>Stufe geändert: <span class="e-mono">{{ u.nummer }}</span> {{ st.get(u.alt) }} → {{ st.get(u.neu) }} <span class="e-leise">({{ ea.get(u.erfassungsart) }})</span></li>{% endfor %}
+  {% for n in v.nachgereicht %}<li>Nachweis nachgereicht: <span class="e-mono">{{ n.nummer }}</span> ({{ n.anzahl }})</li>{% endfor %}
+  {% for art, x in v.je_erfassungsart.items() if x.minuten %}<li>{{ ea.get(art) }}: {{ '+' if x.minuten > 0 }}{{ x.minuten|stunden if x.minuten > 0 else '−' ~ ((-x.minuten)|stunden) }}</li>{% endfor %}
+  {% if v.minuten.gesamt %}<li>deine Zeit gesamt: {{ '+' ~ (v.minuten.gesamt|stunden) if v.minuten.gesamt > 0 else '−' ~ ((-v.minuten.gesamt)|stunden) }}</li>{% endif %}
+  {% if v.unbekannt_eintraege %}<li>Einträge mit unbekanntem Umfang: {{ '%+d'|format(v.unbekannt_eintraege) }}</li>{% endif %}
+  {% for p in v.verknuepfungen_neu %}<li>neu verknüpft: <span class="e-mono">{{ p[0] }} → {{ p[1] }}</span></li>{% endfor %}
+  {% for p in v.verknuepfungen_weg %}<li>Verknüpfung widerrufen: <span class="e-mono">{{ p[0] }} → {{ p[1] }}</span></li>{% endfor %}
+  {% if v.ergebnisse_neu %}<li>neue Ergebnisse: <span class="e-mono">{{ v.ergebnisse_neu|join(', ') }}</span></li>{% endif %}
+  {% if v.ergebnisse_weg %}<li>Ergebnisse nicht mehr enthalten: <span class="e-mono">{{ v.ergebnisse_weg|join(', ') }}</span></li>{% endif %}
+  {% if v.ergebnisse_geaendert %}<li>Angaben geändert (Lizenz, Stufe, Schutzrecht, Fundstellen): <span class="e-mono">{{ v.ergebnisse_geaendert|join(', ') }}</span></li>{% endif %}
+  {% if v.bw %}<li>Bewertung: {{ 'BW-%d'|format(v.bw[0]) if v.bw[0] else 'ohne Bewertungsversion' }} → {{ 'BW-%d'|format(v.bw[1]) if v.bw[1] else 'ohne Bewertungsversion' }}</li>{% endif %}
+  {% if v.wert_cent %}<li>kalkulatorischer Wert: {{ v.wert_cent[0]|euro if v.wert_cent[0] is not none else '–' }} → {{ v.wert_cent[1]|euro if v.wert_cent[1] is not none else '–' }}</li>{% endif %}
+  {% if v.sonstiges %}<li>sonstige Abweichung</li>{% endif %}
+  {% if not v.anzahl %}<li class="e-leise">keine Änderung</li>{% endif %}
+</ul>

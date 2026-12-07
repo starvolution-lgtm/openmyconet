@@ -460,8 +460,8 @@ def test_pruefung_sauber_gruen(rt):
     _er_fest(_schutzrecht(rt))
     ER.stufe_aendern(b, 'oeffentlich', date(2026, 12, 1), 'Veröffentlicht', 'test')
     db.session.commit()
-    punkte = {t: z for _, _, p in EL.pruefung(rt) for t, z, _ in p}
-    assert all(z == 'ok' for z in punkte.values()), punkte
+    punkte = {t: z for g, _, p in EL.pruefung(rt) if g != 'Jahresstände und Kettenanker' for t, z, _ in p}
+    assert all(z == 'ok' for z in punkte.values()), punkte     # EL3a-Gruppe: eigene Tests (frisch = Hinweise)
     assert 'Ergebnis-Kette vollständig und unverändert' in punkte
 
 

@@ -297,3 +297,141 @@ def test_parallel_ergebnis_berichtigung_und_widerruf(app, grund):
         assert punkte['Übernahmen und Übertragungen nachvollziehbar'] == 'ok', ergebnis
         for eid in ids:                                 # nie doppelt widerrufen, nie doppelt aktiv
             assert len(VK.aktive_ergebnisse(db.session.get(ElEintrag, eid))) <= 1, ergebnis
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Stufe EL3a: Jahresstaende + Kettenanker parallel
+# ---------------------------------------------------------------------------------------------------------------
+
+def _zwei_jahre(rt, monkeypatch):
+    ids = [_entwurf(rt, 0, von=date(2025, 5, 2), bis=date(2025, 5, 2)), _entwurf(rt, 1)]
+    db.session.commit()
+    EL.festschreiben([db.session.get(ElEintrag, i) for i in ids], 'test')
+    db.session.commit()
+    monkeypatch.setattr(sporist, 'heute_berlin', lambda: date(2027, 1, 5))
+    return ids
+
+
+def test_parallel_zweimal_stand1_nur_einer(app, grund, monkeypatch):
+    """Zwei gleichzeitige „Stand 1 einfrieren“ desselben Jahres: einer gewinnt, der andere sieht Stand 1 und wird
+    fachlich abgelehnt (Folgestand braucht einen Grund) -- nie zwei Stand 1, nie eine Luecke."""
+    from omn import eigenleistung_jahresstand as JS
+    from omn.models import ElJahresstand
+    _zwei_jahre(grund, monkeypatch)
+    ergebnis = sorted(_gleichzeitig(app, [lambda: JS.einfrieren(B.rechtstraeger(), 2025, None, 'test')] * 2))
+    assert ergebnis[0].startswith('abgelehnt') and 'braucht einen Grund' in ergebnis[0] and ergebnis[1] == 'ok'
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert [(s.jahr, s.nr, s.kette_nr) for s in ElJahresstand.query] == [(2025, 1, 1)]
+        assert JS.kette_pruefen(rt) == [] and JS.rekonstruktion_pruefen(rt) == []
+
+
+def test_parallel_zwei_folgestaende_nur_einer(app, grund, monkeypatch):
+    from omn import eigenleistung_jahresstand as JS
+    from omn.models import ElJahresstand
+    _zwei_jahre(grund, monkeypatch)
+    JS.einfrieren(grund, 2025, None, 'test')
+    db.session.commit()
+    i = _entwurf(grund, 2, von=date(2025, 6, 3), bis=date(2025, 6, 3))
+    db.session.commit()
+    EL.festschreiben([db.session.get(ElEintrag, i)], 'test')
+    db.session.commit()
+    ergebnis = sorted(_gleichzeitig(app, [lambda: JS.einfrieren(B.rechtstraeger(), 2025, 'Nachtrag Juni', 'test')] * 2))
+    assert ergebnis[0].startswith('abgelehnt') and 'nichts geändert' in ergebnis[0] and ergebnis[1] == 'ok'
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert sorted((s.nr, s.kette_nr) for s in ElJahresstand.query) == [(1, 1), (2, 2)]
+        assert JS.kette_pruefen(rt) == [] and JS.rekonstruktion_pruefen(rt) == []
+
+
+def test_parallel_verschiedene_jahre_kette_lueckenlos(app, grund, monkeypatch):
+    from omn import eigenleistung_jahresstand as JS
+    from omn.models import ElJahresstand
+    _zwei_jahre(grund, monkeypatch)
+    ergebnis = _gleichzeitig(app, [lambda: JS.einfrieren(B.rechtstraeger(), 2025, None, 'test'),
+                                   lambda: JS.einfrieren(B.rechtstraeger(), 2026, None, 'test')])
+    assert ergebnis == ['ok', 'ok']
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert sorted(s.kette_nr for s in ElJahresstand.query) == [1, 2]
+        assert {s.jahr: s.nr for s in ElJahresstand.query} == {2025: 1, 2026: 1}
+        assert JS.kette_pruefen(rt) == [] and JS.rekonstruktion_pruefen(rt) == []
+
+
+def test_parallel_anker_nachreichen_umstufen_einfrieren(app, grund, monkeypatch):
+    """Anker, Nachreichen, Umstufen und Einfrieren gleichzeitig: der Anker zeigt immer einen konsistenten Zeitpunkt
+    (Listen-Pruefsummen passen hinterher), Jahresstaende rekonstruierbar."""
+    from omn import eigenleistung_anker as EA
+    from omn import eigenleistung_jahresstand as JS
+    from omn.models import ElNachweis
+    from test_eigenleistung_el1a import PDF, _Datei
+    ids = _zwei_jahre(grund, monkeypatch)
+    n = EL.nachweis_verweis_anlegen(db.session.get(ElEintrag, ids[0]), 'https://example.org/alt', 'test', nachgereicht=True)
+    db.session.commit()
+    nid = n.id
+
+    def nachreichen():
+        EL.nachweis_datei_speichern(db.session.get(ElEintrag, ids[1]), _Datei(PDF + b'p', 'p.pdf'), 'test',
+                                    nachgereicht=True)
+
+    ergebnis = _gleichzeitig(app, [
+        lambda: EA.anker_speichern(B.rechtstraeger()),
+        nachreichen,
+        lambda: EL.stufe_aendern(db.session.get(ElNachweis, nid), 'vertraulich', 'enthält Namen', 'test'),
+        lambda: JS.einfrieren(B.rechtstraeger(), 2025, None, 'test')])
+    assert not any(x.startswith('FEHLER') for x in ergebnis), ergebnis
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert EA.anker_pruefen(rt) == [], ergebnis
+        assert JS.kette_pruefen(rt) == [] and JS.rekonstruktion_pruefen(rt) == [], ergebnis
+
+
+def test_parallel_nachreichen_vertauschte_commits_anker_bleibt_gueltig(app, grund, monkeypatch):
+    """Zwei Nachtraege + Anker: Faden 0 reicht nach und committet erst spaet, Faden 1 reicht danach nach und committet
+    sofort, der Anker entsteht dazwischen. Ohne Sperre bekaeme Faden 1 die groessere ID, committete zuerst, der Anker
+    nimmt „bis ID n+1“ -- und nach dem spaeten Commit von Faden 0 passt die Liste nicht mehr. Mit Sperre wartet
+    Faden 1 (und der Anker), die IDs entstehen in Commit-Reihenfolge."""
+    import time
+
+    from omn import eigenleistung_anker as EA
+    ids = _zwei_jahre(grund, monkeypatch)
+
+    def nachreichen(eid, text, warten_vorher=0.0, warten_nachher=0.0):
+        def lauf():
+            time.sleep(warten_vorher)
+            EL.nachweis_verweis_anlegen(db.session.get(ElEintrag, eid), text, 'test', nachgereicht=True)
+            db.session.flush()
+            time.sleep(warten_nachher)
+        return lauf
+
+    def anker():
+        time.sleep(0.4)
+        EA.anker_speichern(B.rechtstraeger())
+
+    ergebnis = _gleichzeitig(app, [nachreichen(ids[0], 'Laborbuch Seite 3', warten_nachher=0.8),
+                                   nachreichen(ids[1], 'Mail vom 02.03.2026', warten_vorher=0.2), anker])
+    assert ergebnis == ['ok', 'ok', 'ok'], ergebnis
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert EA.anker_pruefen(rt) == []
+
+
+def test_parallel_zwischenstaende_und_jahresstand_getrennt_nummeriert(app, grund, monkeypatch):
+    """Nachtrag 07.12.2026 (Punkt 1): zwei gleichzeitige Zwischenstaende im laufenden Jahr + gleichzeitig Stand 1 des
+    Vorjahres -> genau ein Zwischenstand (der andere: nichts geaendert), Stand 1 2025 bleibt Stand 1, Kette lueckenlos."""
+    from omn import eigenleistung_jahresstand as JS
+    from omn.models import ElJahresstand
+    _zwei_jahre(grund, monkeypatch)
+    monkeypatch.setattr(sporist, 'heute_berlin', lambda: date(2026, 12, 6))
+    ergebnis = sorted(_gleichzeitig(app, [
+        lambda: JS.einfrieren(B.rechtstraeger(), 2026, None, 'test', 'zwischenstand'),
+        lambda: JS.einfrieren(B.rechtstraeger(), 2026, None, 'test', 'zwischenstand'),
+        lambda: JS.einfrieren(B.rechtstraeger(), 2025, None, 'test')]))
+    assert ergebnis[0].startswith('abgelehnt') and 'nichts geändert' in ergebnis[0], ergebnis
+    assert ergebnis[1:] == ['ok', 'ok']
+    with app.app_context():
+        rt = B.rechtstraeger()
+        assert sorted((s.jahr, s.art, s.nr) for s in ElJahresstand.query) == [(2025, 'jahresstand', 1),
+                                                                             (2026, 'zwischenstand', 1)]
+        assert sorted(s.kette_nr for s in ElJahresstand.query) == [1, 2]
+        assert JS.kette_pruefen(rt) == [] and JS.rekonstruktion_pruefen(rt) == []

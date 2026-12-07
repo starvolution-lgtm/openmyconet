@@ -12,7 +12,8 @@
 #      vergleichen; Pflichtdateien (.env, Uploads, Medien) vorhanden?
 #   5. Finanzverwaltung: tools/buchhaltung_wiederherstellen_pruefen.py (Kette, Abschluesse,
 #      Belegdateien gegen die beim Backup geschriebene finanzen_kennzahlen.json; Ergebnis
-#      nach instance/finanzen_wiederherstellung.json fuer die Server-Ampel)
+#      nach instance/finanzen_wiederherstellung.json fuer die Server-Ampel); seit EL3a auch die
+#      Eigenleistung (vier Ketten, Jahresstaende, Anker, Nachweis-/Fundstellendateien mit SHA-256)
 #   6. Wegwerf-DB + Temp-Verzeichnis loeschen
 # Woechentlich per omn-restore-check-storagebox.timer. Fehler -> Alarm-Mail.
 # ---------------------------------------------------------------------------
@@ -78,10 +79,10 @@ echo "  Uploads: $UP_ARCHIV im Archiv, $UP_LIVE live; Grossmedien (mp3/pdf): $ME
 [ "$UP_ARCHIV" -gt 0 ] || { echo "  FEHLER  keine Uploads im Archiv"; PROBLEME=$((PROBLEME + 1)); }
 [ "$MEDIEN" -gt 0 ] || { echo "  FEHLER  keine Grossmedien im Archiv"; PROBLEME=$((PROBLEME + 1)); }
 
-echo "== 5. Finanzverwaltung (Kette, Abschluesse, Belege gegen die Kennzahl-Datei der Sicherung)"
+echo "== 5. Finanzverwaltung + Eigenleistung (Ketten, Abschluesse, Jahresstaende, Belege/Nachweise gegen die Kennzahl-Datei)"
 ( cd /home/omn/app && venv/bin/python tools/buchhaltung_wiederherstellen_pruefen.py \
     --db "postgresql://omn@127.0.0.1/$RC_DB" \
-    --belege "$TMP/home/omn/app/instance/belege" \
+    --belege "$TMP/home/omn/app/instance/belege"     --eigenleistung "$TMP/home/omn/app/instance/eigenleistung" \
     --kennzahlen "$STAGE/finanzen_kennzahlen.json" \
     --ergebnis /home/omn/app/instance/finanzen_wiederherstellung.json \
     --archiv "$ARCHIV" ) || { echo "  FEHLER  Finanzverwaltung (siehe oben)"; PROBLEME=$((PROBLEME + 1)); }

@@ -1,0 +1,66 @@
+{# Inhalt eines Jahresstands (gespeichert oder Vorschau). Erwartet: d (daten), anz (anzeige: Namen von damals). #}
+{% set ea = dict(EL.ERFASSUNGSARTEN) %}{% set hk = dict(EL.HERKUENFTE) %}{% set st = dict(EL.STUFEN) %}
+{% set k = d.kennzahlen %}{% set stichtag_text = '%s.%s.%s'|format(d.stichtag[8:10], d.stichtag[5:7], d.stichtag[:4]) %}
+<div class="e-raster">
+  <div class="e-kachel"><div class="e-was">Deine Eigenleistung {{ d.jahr }}</div><div class="e-zahl">{{ k.summen.gesamt|stunden }}</div>
+    <div class="e-klein">eigene Arbeitsleistung: <b>{{ k.summen.eigen|stunden }}</b><br>KI-unterstützt: <b>{{ k.summen.ki|stunden }}</b><br>
+      {{ k.eintraege }} Eintrag/Einträge · {{ k.teile }} Teil(e) in {{ d.jahr }}</div></div>
+  <div class="e-kachel"><div class="e-was">Nach Erfassungsart</div>
+    <div class="e-klein">zeitlich dokumentiert: <b>{{ k.summen.dokumentiert|stunden }}</b><br>rekonstruiert: <b>{{ k.summen.rekonstruiert|stunden }}</b><br>geschätzt: <b>{{ k.summen.geschaetzt|stunden }}</b></div></div>
+  <div class="e-kachel"><div class="e-was">Beiträge Dritter</div><div class="e-zahl">{{ k.summen.dritter|stunden }}</div>
+    <div class="e-klein">getrennt gezählt, nicht bewertet{% if k.summen.unbekannt_eintraege %}<br><b>{{ k.summen.unbekannt_eintraege }} Eintrag/Einträge: Umfang unbekannt</b> – nicht als 0 h gezählt{% endif %}</div></div>
+  <div class="e-kachel"><div class="e-was">Kalkulatorischer Wert</div>
+    {% if d.bewertung %}<div class="e-zahl">{{ k.wert.cent|euro }}</div>
+    <div class="e-klein">bewertet nach <b>BW-{{ d.bewertung.nr }}</b> · {{ k.wert.bewertete_minuten|stunden }} bewertet{% if k.wert.ohne_satz_minuten %}<br>{{ k.wert.ohne_satz_minuten|stunden }} ohne gültigen Satz{% endif %}<br>Aufwand, nicht Marktwert</div>
+    {% else %}<div class="e-zahl">–</div><div class="e-klein">noch nicht bewertet (keine Bewertungsversion)</div>{% endif %}</div>
+</div>
+
+<div class="e-zwei">
+  <div class="e-abschnitt"><h3>Nach Tätigkeitsart</h3>
+    {% if k.je_taetigkeitsart %}<table><tr><th>Tätigkeitsart</th><th class="e-betrag">Deine Zeit</th><th class="e-betrag">Beiträge Dritter</th></tr>
+    {% for a in k.je_taetigkeitsart %}<tr><td>{{ a.name or '–' }}</td><td class="e-betrag">{{ a.eigen|stunden if a.eigen else '–' }}</td>
+      <td class="e-betrag">{{ a.dritter|stunden if a.dritter else '–' }}{% if a.unbekannt_eintraege %} + {{ a.unbekannt_eintraege }} × Umfang unbekannt{% endif %}</td></tr>{% endfor %}
+    </table>{% else %}<p class="e-leise">Keine Einträge.</p>{% endif %}</div>
+  <div class="e-abschnitt"><h3>Nach Bereich</h3>
+    {% if k.je_bereich %}<table><tr><th>Bereich</th><th class="e-betrag">Deine Zeit</th><th class="e-betrag">Beiträge Dritter</th></tr>
+    {% for b in k.je_bereich %}<tr><td>{{ anz.bereiche.get(b.id|string) or 'ohne Bereich' }}</td><td class="e-betrag">{{ b.eigen|stunden if b.eigen else '–' }}</td>
+      <td class="e-betrag">{{ b.dritter|stunden if b.dritter else '–' }}{% if b.unbekannt_eintraege %} + {{ b.unbekannt_eintraege }} × Umfang unbekannt{% endif %}</td></tr>{% endfor %}
+    </table>{% else %}<p class="e-leise">Keine Einträge.</p>{% endif %}</div>
+</div>
+
+<div class="e-abschnitt e-stand"><h3>Ergebnisse (Stand zum {{ stichtag_text }})</h3>
+  <p class="e-leise">Eine Arbeit kann zu mehreren Ergebnissen beitragen – die Zeilen sind <b>Sichten</b> und werden nicht addiert.
+    Ohne Doppelzählung: mit Ergebnis {{ k.mit_ergebnis.gesamt|stunden }}, ohne Ergebnis {{ k.ohne_ergebnis.gesamt|stunden }}.
+    {% if d.ergebnisse|selectattr('nach_stichtag')|list %}<br>Mit ◇ markierte Ergebnisse sind <b>erst nach dem {{ stichtag_text }} entstanden</b>.
+    Sie stehen hier nur, weil Arbeit aus {{ d.jahr }} mit ihnen verknüpft ist; ihre Angaben gelten zum Entstehungstag, nicht zum Stichtag.{% endif %}</p>
+  {% if d.ergebnisse %}
+  <table>
+    <tr><th>Ergebnis</th><th>Lizenz · Stufe</th><th>Fundstellen</th><th class="e-betrag">Deine Zeit (Sicht)</th><th class="e-betrag">Wert (Sicht)</th></tr>
+    {% for r in d.ergebnisse %}
+    <tr{% if r.storniert %} class="e-storniert"{% endif %}><td><span class="e-mono">{{ r.nummer }}</span> {{ r.bezeichnung }}{% if r.version %} {{ r.version }}{% endif %}{% if r.storniert %} (storniert){% endif %}
+        {% if r.nach_stichtag %}<div class="e-nach-stichtag">◇ entstanden am {{ r.datum[8:10] }}.{{ r.datum[5:7] }}.{{ r.datum[:4] }} – nach dem Stichtag; aufgeführt wegen verknüpfter Arbeit aus {{ d.jahr }}</div>{% endif %}</td>
+      <td>{{ r.lizenz or '–' }} · {{ st.get(r.stufe, r.stufe) }}</td>
+      <td>{% for f in r.fundstellen %}<div class="e-klein">{% if f.datei == 'gespeichert' %}📄 {{ f.name }} <span class="e-leise">(Datei gespeichert{% if EW.ist_geprueft(geprueft, 'fundstelle', f.id, f.sha256) %}, im Wiederherstellungstest vom {{ geprueft.datum }} geprüft{% else %}; noch nicht im Wiederherstellungstest geprüft{% endif %})</span>{% elif f.datei == 'extern' %}🔗 {{ f.name }} <span class="e-leise">(nur Prüfsumme – Datei liegt außerhalb, nicht geprüft)</span>{% else %}{{ f.wert }}{% endif %}</div>{% else %}–{% endfor %}</td>
+      <td class="e-betrag">{{ r.sicht.summen.gesamt|stunden if r.sicht.summen.gesamt else '–' }}</td>
+      <td class="e-betrag">{{ r.sicht.wert.cent|euro if r.sicht.wert and r.sicht.teile else '–' }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Keine Ergebnisse in diesem Stand.</p>{% endif %}
+</div>
+
+<div class="e-abschnitt e-stand"><h3>Einträge ({{ d.eintraege|length }})</h3>
+  {% if d.eintraege %}
+  <table>
+    <tr><th>Nummer</th><th>Zeitraum</th><th>Tätigkeit</th><th>Herkunft · Erfassung</th><th class="e-betrag">Umfang</th><th class="e-betrag">Wert</th><th>Nachweise</th></tr>
+    {% for e in d.eintraege %}
+    <tr><td class="e-mono">{{ e.nummer }}{% if e.teil %} <span class="e-leise">Teil {{ e.teil }}</span>{% endif %}</td>
+      <td class="e-mono">{{ e.von }}{% if e.bis != e.von %}<br>– {{ e.bis }}{% endif %}</td>
+      <td>{{ e.taetigkeit }}<div class="e-leise">{{ e.taetigkeitsart or '' }}{% if e.herkunft == 'dritter' %} · {{ anz.personen.get(e.person_id|string) }}{% endif %}</div></td>
+      <td>{{ hk.get(e.herkunft, e.herkunft) }} · {{ ea.get(e.erfassungsart, e.erfassungsart) }}</td>
+      <td class="e-betrag">{{ e.minuten|stunden }}</td>
+      <td class="e-betrag">{{ e.wert_cent|euro if e.wert_cent is not none else '–' }}</td>
+      <td class="e-nachweise">{% for n in e.nachweise %}<div class="e-klein">{{ n.name or n.verweis }} <span class="e-leise">({{ st.get(n.stufe, n.stufe) }}{{ ', nachgereicht' if n.nachgereicht }})</span></div>{% else %}–{% endfor %}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Keine festgeschriebenen Einträge in {{ d.jahr }}.</p>{% endif %}
+</div>

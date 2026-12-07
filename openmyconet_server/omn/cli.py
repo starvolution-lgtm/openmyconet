@@ -15,7 +15,9 @@
 - `mcc-erinnerung` / `mcc-faellig` / `mcc-kontakte-import` / `mcc-spiegel-empfangen` -- Server-MCC (omn/mcc/):
   Erinnerungsmail bei faelligen Kontakten (Cron), Zahl fuer die Lage-Abfrage,
   einmalige Uebernahme des lokalen Versandlogs, Statusdateien vom PC (stdin, tar.gz).
-- `finanzen-taeglich` -- Finanzverwaltung (omn/zahlungseingang.py): wiederholen, Pruefung, Kettenanker.
+- `finanzen-taeglich` -- Finanzverwaltung (omn/zahlungseingang.py): wiederholen, Pruefung, Kettenanker (seit EL3a
+  auch der Anker der Eigenleistung).
+- `anker-ausgeben` -- Kettenanker beider Bereiche als JSON (nur lesend, fuer das lokale MCC).
 - `bilder-verkleinern` -- kleinere Fassungen fuer vorhandene News-Bilder + Foerderer-Logos (idempotent).
 """
 import time
@@ -84,6 +86,15 @@ def register_cli(app):
         click.echo('Finanz-Kennzahlen: ' + ', '.join(
             f'{kurz} {k["anzahl"]} Buchungen bis {k["nummer"] or "–"}' for kurz, k in daten['rechtstraeger'].items())
             + f'; {len(daten["belege"])} Belege')
+
+    @app.cli.command('anker-ausgeben')
+    def anker_ausgeben():
+        """Kettenanker beider Bereiche (Finanzen + Eigenleistung) als EINE JSON-Zeile, nur lesend -- fuer das lokale
+        MCC (deploy/mcc_lage.sh), das sie im Kontrollzentrum (Buchhaltung/Anker/) ablegt und vergleicht (Stufe EL3a)."""
+        import json
+
+        from omn.anker_ausgabe import ausgabe
+        click.echo(json.dumps(ausgabe(), ensure_ascii=False, sort_keys=True, separators=(',', ':')))
 
     @app.cli.command('sporist-laufzeit')
     def sporist_laufzeit():

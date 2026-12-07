@@ -551,6 +551,8 @@ def nachweis_datei_speichern(e, datei, von, aus_der_zeit=False, stufe='intern', 
         raise ElFehler(f'„{name}“: erlaubt sind PDF, JPG, PNG, WebP und HEIC.')
     sha = hashlib.sha256(inhalt).hexdigest()
     rt = db.session.get(Rechtstraeger, e.rechtstraeger_id)
+    if nachgereicht:
+        _listen_sperre(rt)
     relativ = f'{rt.kurz}/{(e.gesamt_von or e.von).year}/{sha}.{art}'
     ziel = os.path.join(_nachweis_wurzel(), relativ)
     if not os.path.exists(ziel):
@@ -575,11 +577,21 @@ def nachweis_verweis_anlegen(e, verweis, von, aus_der_zeit=False, stufe='intern'
         raise ElFehler('Bitte den Verweis konkret angeben (z. B. Commit-Hash, „Mail an … vom …“).')
     if stufe not in dict(STUFEN):
         raise ElFehler('Bitte die Vertraulichkeitsstufe wählen.')
+    if nachgereicht:
+        _listen_sperre(db.session.get(Rechtstraeger, e.rechtstraeger_id))
     n = ElNachweis(eintrag_id=e.id, art='verweis', verweis=verweis,
                    beschreibung=(beschreibung or '').strip()[:300] or None, aus_der_zeit=bool(aus_der_zeit),
                    stufe=stufe, nachgereicht=nachgereicht, hochgeladen_am=jetzt(), hochgeladen_von=von)
     db.session.add(n)
     return n
+
+
+def _listen_sperre(rt):
+    """Stufe EL3a: nachgereichte Nachweise und Stufen-Vorgaenge gehen ueber Listen-Pruefsummen „bis ID n“ in den
+    Kettenanker ein. Die Sperre des Rechtstraegers VOR dem Einfuegen sorgt dafuer, dass die IDs in Commit-Reihenfolge
+    entstehen (keine spaeter sichtbare Zeile mit kleinerer ID) -- sonst koennte ein Anker scheinbar „nicht mehr
+    passen“. Gehalten bis zum Commit des Aufrufers."""
+    return B._sperren(rt)
 
 
 def nachweis_schluessel(n):
@@ -601,6 +613,7 @@ def stufe_aendern(n, stufe, grund, von):
     grund = (grund or '').strip()
     if len(grund) < 5:
         raise ElFehler('Bitte den Grund der Änderung angeben (mindestens 5 Zeichen).')
+    _listen_sperre(db.session.get(Rechtstraeger, db.session.get(ElEintrag, n.eintrag_id).rechtstraeger_id))
     v = ElStufeVorgang(nachweis_id=n.id, stufe=stufe, grund=grund[:300], am=jetzt(), von=von)
     db.session.add(v)
     return v
@@ -1255,7 +1268,41 @@ def pruefung(rt):
           punkt('Alle Einträge ab dem Projektbeginn', vorher, hinweis=True),
           punkt('Keine alten Entwürfe', alt, hinweis=True)]),
         _ergebnisse_pruefung(rt),
+        _jahresstand_pruefung(rt),
     ]
+
+
+def _jahresstand_pruefung(rt):
+    """Stufe EL3a: Jahresstaende (Kette, Schnappschuss == Rekonstruktion) und externe Kettenanker."""
+    from omn import eigenleistung_anker as EA
+    from omn import eigenleistung_jahresstand as JS
+    from omn import finanz_wiederherstellung as W
+
+    def punkt(titel, fehler, hinweis=False):
+        return (titel, ('hinweis' if hinweis else 'fehler') if fehler else 'ok', fehler)
+
+    w = W.letztes_ergebnis(current_app.instance_path)
+    el = (w or {}).get('eigenleistung')
+    if w is None:
+        wieder = ['Noch kein Wiederherstellungstest gelaufen (wöchentlich auf dem Server).']
+    elif el is None:
+        wieder = ['Letzter Wiederherstellungstest noch ohne Abschnitt Eigenleistung (vor Stufe EL3a).']
+    else:
+        wieder = [f'Wiederherstellungstest {(w.get("zeitpunkt") or "")[:10]}: {f}' for f in el.get('fehler', [])]
+    punkte = [punkt(t, f, h) for t, f, h in JS.pruefpunkte(rt) + EA.pruefpunkte(rt)]
+    if el is None:
+        titel = 'Wiederherstellungstest der Eigenleistung'
+    else:
+        g = el.get('geprueft') or {}
+        n = len(g.get('nachweis') or []) + len(g.get('fundstelle') or [])
+        titel = (f'Wiederherstellungstest vom {(w.get("zeitpunkt") or "")[:10]}: Ketten und Jahresstände geprüft, '
+                 f'{n} Datei(en) aus der Sicherung gelesen und mit Prüfsumme bestätigt')
+    punkte.append(punkt(titel, wieder, hinweis=w is None or el is None))
+    return ('Jahresstände und Kettenanker', 'Eingefrorene Jahresstände mit eigener Prüfsummen-Kette (jeder Stand wird '
+            'aus den Vorgängen bis zu seinen Kettenpositionen nachgerechnet), täglich ein Kettenanker (auch ohne Änderung; '
+            'extern verankert erst durch die Wochenmail und die MCC-Ablage) über alle '
+            'vier Ketten und die Listen der nachgereichten Nachweise und Stufen-Vorgänge, wöchentlicher '
+            'Wiederherstellungstest.', punkte)
 
 
 def _ergebnisse_pruefung(rt):

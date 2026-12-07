@@ -333,6 +333,7 @@ def _finanzstand(client, rt):
     erg = {}
     k = W.kennzahlen()
     k.pop('zeitpunkt')
+    k.pop('eigenleistung', None)       # seit EL3a: eigener Abschnitt der Kennzahl-Datei, aendert sich gewollt mit
     erg['kennzahlen'] = json.dumps(k, sort_keys=True, ensure_ascii=False, default=str)
     erg['kette'] = repr(B.kette_pruefen(rt))
     for jahr in (2025, 2026, 2027):

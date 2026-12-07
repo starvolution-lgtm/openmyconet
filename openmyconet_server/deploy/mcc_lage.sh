@@ -32,3 +32,6 @@ echo "zeit=$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
 cd /home/omn/app && echo "biocomm_live=$(FLASK_APP=wsgi venv/bin/python -m flask biocomm-lage --schema live --json 2>/dev/null || echo '{}')"
 # Server-MCC: faellige Kontakte (Zahl) -> Hinweis im lokalen MCC
 cd /home/omn/app && echo "mcc_faellig=$(FLASK_APP=wsgi venv/bin/python -m flask mcc-faellig 2>/dev/null || echo '?')"
+# Kettenanker beider Bereiche (Finanzen + Eigenleistung, Stufe EL3a): das lokale MCC legt sie im Kontrollzentrum ab
+# (Buchhaltung/Anker/, nur anhaengen) und vergleicht sie mit dem, was der Server meldet
+cd /home/omn/app && echo "anker=$(FLASK_APP=wsgi venv/bin/python -m flask anker-ausgeben 2>/dev/null || echo '{}')"

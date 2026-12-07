@@ -1393,3 +1393,72 @@ class ElErgebnisKette(db.Model):
     widerruf_id = db.Column(db.Integer, db.ForeignKey('el_verknuepfung_widerruf.id'), nullable=True)
     am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     pruefsumme = db.Column(db.String(64), nullable=False)
+
+
+# --- Eigenleistung Stufe EL3a (07.12.2026): Jahresstaende + externer Kettenanker (Spezifikation 8.2, 8.3, 15.1, 16.5;
+# Umsetzungsplan EL3). Alle drei Tabellen werden nie geaendert oder geloescht (Trigger) -- nur neue Zeilen.
+
+class ElJahresstand(db.Model):
+    """Eingefrorener Jahresstand (Stand 1, 2, ... je Rechtstraeger + Jahr) oder Zwischenstand (eigene Nummern). Abgegrenzt ueber KETTENPOSITIONEN
+    (Eintragskette bis Nr., Ergebnis-Kette bis Glied, BW-n, hoechste nachgereichte Nachweis-ID, hoechste
+    Stufen-Vorgangs-ID), nicht ueber Uhrzeiten. schnappschuss = kanonisches JSON ({'daten', 'anzeige'}), daten ist aus
+    den Vorgaengen bis zu diesen Positionen exakt rekonstruierbar. Eigene Kette ueber alle Staende (kette_nr)."""
+    __tablename__ = 'el_jahresstand'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'jahr', 'art', 'nr', name='uq_el_jahresstand_nr'),
+                      db.UniqueConstraint('rechtstraeger_id', 'kette_nr', name='uq_el_jahresstand_kette'))
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    jahr = db.Column(db.Integer, nullable=False)
+    # 'jahresstand' (regulaer, ab 01.01. des Folgejahres, Stichtag 31.12.) oder 'zwischenstand' (im laufenden Jahr,
+    # Stichtag = Tag des Einfrierens). Getrennte Nummerierung je Art; Zwischenstaende zaehlen nie als Jahresstand.
+    art = db.Column(db.String(20), nullable=False, default='jahresstand')
+    stichtag = db.Column(db.Date, nullable=False)
+    nr = db.Column(db.Integer, nullable=False)
+    kette_nr = db.Column(db.Integer, nullable=False)
+    vorgaenger_id = db.Column(db.Integer, db.ForeignKey('el_jahresstand.id'), nullable=True)
+    grund = db.Column(db.String(500), nullable=True)            # Pflicht bei Folgestaenden
+    eintrag_kette_bis = db.Column(db.Integer, nullable=False)
+    ergebnis_kette_bis = db.Column(db.Integer, nullable=False)
+    bw_nr = db.Column(db.Integer, nullable=True)
+    nachweis_bis = db.Column(db.Integer, nullable=False)        # hoechste nachgereichte Nachweis-ID
+    stufe_bis = db.Column(db.Integer, nullable=False)           # hoechste Stufen-Vorgangs-ID
+    schnappschuss = db.Column(db.Text, nullable=False)
+    schnappschuss_sha = db.Column(db.String(64), nullable=False)
+    veraenderung = db.Column(db.Text, nullable=True)            # JSON, Veraenderung zum Vorgaenger (ab Stand 2)
+    pruefsumme = db.Column(db.String(64), nullable=False)
+    angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    angelegt_von = db.Column(db.String(80), nullable=True)
+
+
+class ElAnker(db.Model):
+    """Taeglicher externer Kettenanker der Eigenleistung (8.3, 15.1): Ende (Nr. + Pruefsumme) von Eintragskette,
+    Ergebnis-Kette, BW-Kette und Kette der Jahresstaende, dazu Listen-Pruefsummen ueber nachgereichte Nachweise und
+    Stufen-Vorgaenge (Auflage EL1a). Nie aendern (Trigger); der Versand steht in ElAnkerVersand."""
+    __tablename__ = 'el_anker'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'datum', name='uq_el_anker'),)
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    datum = db.Column(db.Date, nullable=False)                  # Kalendertag Europe/Berlin
+    eintrag_nr = db.Column(db.Integer, nullable=False)
+    eintrag_pruefsumme = db.Column(db.String(64), nullable=True)
+    ergebnis_nr = db.Column(db.Integer, nullable=False)
+    ergebnis_pruefsumme = db.Column(db.String(64), nullable=True)
+    bw_nr = db.Column(db.Integer, nullable=False)
+    bw_pruefsumme = db.Column(db.String(64), nullable=True)
+    stand_nr = db.Column(db.Integer, nullable=False)
+    stand_pruefsumme = db.Column(db.String(64), nullable=True)
+    nachweis_bis = db.Column(db.Integer, nullable=False)
+    nachweis_anzahl = db.Column(db.Integer, nullable=False)
+    nachweis_liste = db.Column(db.String(64), nullable=False)
+    stufe_bis = db.Column(db.Integer, nullable=False)
+    stufe_anzahl = db.Column(db.Integer, nullable=False)
+    stufe_liste = db.Column(db.String(64), nullable=False)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
+
+class ElAnkerVersand(db.Model):
+    """Wann ein Eigenleistungs-Anker per Mail an Robby ging (eigene Zeile, damit el_anker unveraenderbar bleibt)."""
+    __tablename__ = 'el_anker_versand'
+    id = db.Column(db.Integer, primary_key=True)
+    anker_id = db.Column(db.Integer, db.ForeignKey('el_anker.id'), nullable=False, index=True)
+    versendet_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)

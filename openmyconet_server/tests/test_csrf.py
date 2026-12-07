@@ -143,6 +143,7 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/eigenleistung/1/verknuepfen',
     '/admin/eigenleistung/ergebnis/1/verknuepfen',
     '/admin/eigenleistung/1/verknuepfung/1/widerrufen',
+    '/admin/eigenleistung/jahresstand/2025/einfrieren',
 ]
 
 

@@ -1078,26 +1078,51 @@ def kettenanker_speichern(rt, heute=None):
 
 
 def kettenanker_mailen(rt):
-    """Woechentlich den neuesten Anker an Robby (Zeitstempel beim Mailanbieter, V2.7)."""
+    """Woechentlich den neuesten Anker an Robby (Zeitstempel beim Mailanbieter, V2.7). Seit Stufe EL3a (07.12.2026)
+    mit eigenem Abschnitt fuer die Eigenleistung -- EINE Mail fuer beide Bereiche; gesendet wird auch, wenn nur einer
+    der beiden schon einen Anker hat."""
+    from omn import eigenleistung_anker as EA
     a = (FinKettenanker.query.filter_by(rechtstraeger_id=rt.id).order_by(FinKettenanker.datum.desc()).first())
-    if a is None:
+    el = EA.neuester(rt) if _el_tabellen_da() else None
+    if a is None and el is None:
         return False
     zuletzt = (db.session.query(db.func.max(FinKettenanker.versendet_am))
                .filter_by(rechtstraeger_id=rt.id).scalar())
+    if el is not None:
+        _, el_zuletzt = EA.zuletzt_versendet(rt)
+        if el_zuletzt is not None:
+            el_zuletzt = el_zuletzt if el_zuletzt.tzinfo else el_zuletzt.replace(tzinfo=timezone.utc)
+            zuletzt = el_zuletzt if zuletzt is None else max(
+                zuletzt if zuletzt.tzinfo else zuletzt.replace(tzinfo=timezone.utc), el_zuletzt)
     if zuletzt is not None:
         if zuletzt.tzinfo is None:
             zuletzt = zuletzt.replace(tzinfo=timezone.utc)
         if jetzt() - zuletzt < timedelta(days=ANKER_MAIL_TAGE) - timedelta(hours=2):
             return False
-    _admin_mail_direkt(f'Kettenanker Finanzverwaltung {a.datum.strftime("%d.%m.%Y")}', 'Kettenanker (bitte aufheben)', [
-        f'Rechtsträger: {rt.name}',
-        f'Stand {a.datum.strftime("%d.%m.%Y")}: letzte Buchung {a.nummer} (Kette Nr. {a.kette_nr})',
-        f'Prüfsumme: {a.pruefsumme}',
-        'Diese Mail ist die externe Sicherung der Buchungskette: Weicht die Kette später davon ab, meldet die '
-        'Prüfung „rot“. Einfach im Postfach liegen lassen.'], '/admin/buchhaltung/pruefung', werfen=True)
-    a.versendet_am = jetzt()
+    zeilen = [f'Rechtsträger: {rt.name}']
+    if a is not None:
+        zeilen += [f'Finanzverwaltung, Stand {a.datum.strftime("%d.%m.%Y")}: letzte Buchung {a.nummer} '
+                   f'(Kette Nr. {a.kette_nr})', f'Prüfsumme: {a.pruefsumme}']
+    if el is not None:
+        zeilen += EA.mail_zeilen(rt, el)
+    zeilen.append('Diese Mail ist die externe Sicherung der Prüfsummen-Ketten: Weicht eine Kette später davon ab, '
+                  'meldet die Prüfung „rot“. Einfach im Postfach liegen lassen.')
+    datum = max(x.datum for x in (a, el) if x is not None)
+    bereich = ('Finanzverwaltung + Eigenleistung' if a is not None and el is not None
+               else 'Finanzverwaltung' if a is not None else 'Eigenleistung')
+    _admin_mail_direkt(f'Kettenanker {bereich} {datum.strftime("%d.%m.%Y")}', 'Kettenanker (bitte aufheben)', zeilen,
+                       '/admin/buchhaltung/pruefung' if a is not None else '/admin/eigenleistung/pruefung',
+                       werfen=True)
+    if a is not None:
+        a.versendet_am = jetzt()
+    if el is not None:
+        EA.versand_vermerken(el)
     db.session.commit()
     return True
+
+
+def _el_tabellen_da():
+    return db.inspect(db.engine).has_table('el_anker')
 
 
 def anker_pruefen(rt):
@@ -1209,6 +1234,13 @@ def taeglich(heute=None):
     lauf = prueflauf_speichern(rt)
     zahlen['pruefung'] = {'fehler': lauf.fehler, 'hinweise': lauf.hinweise}
     zahlen['anker'] = bool(kettenanker_speichern(rt, heute))
+    try:                    # Stufe EL3a: Anker der Eigenleistung -- ein Fehler hier stoppt die Finanzen nicht
+        from omn import eigenleistung_anker as EA
+        zahlen['el_anker'] = bool(EA.anker_speichern(rt, heute)) if _el_tabellen_da() else False
+    except Exception as f:
+        db.session.rollback()
+        logger.error('Kettenanker Eigenleistung nicht gespeichert: %s', f)
+        zahlen['el_anker'] = f'Fehler: {f}'
     try:
         zahlen['anker_mail'] = kettenanker_mailen(rt)
     except Exception as f:

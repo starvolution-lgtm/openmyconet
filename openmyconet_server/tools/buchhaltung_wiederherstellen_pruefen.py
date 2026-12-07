@@ -4,7 +4,7 @@ Sicherung, nie die Live-Datenbank.
     venv/bin/python tools/buchhaltung_wiederherstellen_pruefen.py \
         --db postgresql://omn@127.0.0.1/omn_rc_sb_... \
         --belege <entpacktes Archiv>/home/omn/app/instance/belege \
-        --kennzahlen <entpacktes Archiv>/home/omn/.cache/omn-backup-staging/finanzen_kennzahlen.json \
+        --kennzahlen <entpacktes Archiv>/home/omn/.cache/omn-backup-staging/finanzen_kennzahlen.json         --eigenleistung <entpacktes Archiv>/home/omn/app/instance/eigenleistung \
         [--anker KETTE_NR:PRUEFSUMME] [--ergebnis /home/omn/app/instance/finanzen_wiederherstellung.json] \
         [--archiv omn-2026-12-08_0315]
 
@@ -24,6 +24,7 @@ def main(argv=None):
     p.add_argument('--db', required=True, help='URL der wiederhergestellten Wegwerf-Datenbank')
     p.add_argument('--belege', required=True, help='Belegordner aus dem entpackten Archiv')
     p.add_argument('--kennzahlen', help='Kennzahl-Datei aus dem Archiv (fehlt sie, ist das ein Fehler)')
+    p.add_argument('--eigenleistung', help='Ordner der Eigenleistungs-Dateien aus dem Archiv (Stufe EL3a)')
     p.add_argument('--anker', help='Kettenanker aus der Mail: KETTE_NR:PRUEFSUMME')
     p.add_argument('--ergebnis', help='Ergebnis als JSON hierhin schreiben (Server-Ampel)')
     p.add_argument('--archiv', default='', help='Name des Archivs (nur zur Anzeige)')
@@ -42,7 +43,7 @@ def main(argv=None):
             kenn = json.load(f)
     app = create_app()
     with app.app_context():
-        ergebnis = W.pruefen(kenn, a.belege, anker=a.anker)
+        ergebnis = W.pruefen(kenn, a.belege, anker=a.anker, el_wurzel=a.eigenleistung)
     ergebnis.update(zeitpunkt=jetzt().isoformat(), archiv=a.archiv,
                     kennzahlen_von=(kenn or {}).get('zeitpunkt'))
     for zeile in ergebnis['fehler']:
@@ -50,6 +51,8 @@ def main(argv=None):
     for zeile in ergebnis['hinweise']:
         print('  Hinweis', zeile)
     print(f'  Finanzverwaltung: {"ok" if ergebnis["ok"] else "FEHLER"} {json.dumps(ergebnis["zahlen"], ensure_ascii=False)}')
+    el = ergebnis.get('eigenleistung') or {}
+    print(f'  Eigenleistung: {"ok" if el.get("ok") else "FEHLER"} {json.dumps(el.get("zahlen"), ensure_ascii=False)}')
     if a.ergebnis:
         tmp = a.ergebnis + '.tmp'
         with open(tmp, 'w', encoding='utf-8') as f:

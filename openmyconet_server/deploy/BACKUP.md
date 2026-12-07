@@ -145,7 +145,12 @@ Problem des Restore-Checks (Alarm-Mail). Ergebnis: `/home/omn/app/instance/finan
 → Finanzen → Prüfung und Server-Ampel (rot bei Fehler oder älter als 9 Tage, gelb „Erstprüfung ausstehend“,
 solange es noch kein Ergebnis gibt). Die Kennzahl-Datei liest PostgreSQL in einem Schnappschuss (REPEATABLE READ),
 der Dump ist ebenfalls ein Schnappschuss, danach liest borg die Dateien: eine Buchung während der Sicherung erzeugt
-keine scheinbare Abweichung (Begründung in `omn/finanz_wiederherstellung.py`). Archive von vor B3b haben keine
+keine scheinbare Abweichung (Begründung in `omn/finanz_wiederherstellung.py`). **Seit Stufe EL3a (07.12.2026)** prüft Schritt 5
+zusätzlich die Eigenleistung (`--eigenleistung <entpacktes instance/eigenleistung>`): Eintrags-, Ergebnis-, Bewertungs-
+und Jahresstand-Kette, Rekonstruktion der Jahresstände, zuletzt versandter Kettenanker sowie jede Nachweis- und
+Fundstellendatei der wiederhergestellten Kopie (Vorhandensein + SHA-256); externe Fundstellen (nur Prüfsumme) werden
+nur gezählt. Archive von vor EL3a haben in der Kennzahl-Datei keinen Abschnitt `eigenleistung` → nur Hinweis.
+Archive von vor B3b haben keine
 Kennzahl-Datei → Schritt 5 meldet das zu Recht als Fehler; erster Handlauf daher erst nach der ersten Sicherung
 mit B3b.
 

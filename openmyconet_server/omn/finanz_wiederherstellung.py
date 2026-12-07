@@ -8,6 +8,9 @@
    Dump in einer Wegwerf-DB; `tools/buchhaltung_wiederherstellen_pruefen.py` prueft DARAUF:
    Buchungskette, Nummern, Kettenanker, Jahresabschluesse, jede Belegdatei gegen ihre Pruefsumme -- und den Bestand
    gegen die Kennzahl-Datei der Sicherung (nicht gegen den Live-Stand, der weiter sein kann).
+3. Seit Stufe EL3a (07.12.2026) dazu ein eigener Abschnitt Eigenleistung (omn/eigenleistung_wiederherstellung.py):
+   alle vier Ketten, Jahresstaende (Schnappschuss == Rekonstruktion), Anker, Listen-Pruefsummen und jede Nachweis- und
+   Fundstellendatei mit SHA-256 der wiederhergestellten Kopie. Gleiche Transaktion beim Schreiben der Kennzahlen.
 
 Warum „Praefix“: Festgeschriebene Buchungen, Abschluesse, Abgleiche und Belege werden nie geaendert oder geloescht
 (Trigger). Die Kennzahl-Datei entsteht VOR dem Dump; der Dump enthaelt also mindestens diesen Stand, vielleicht ein
@@ -31,6 +34,7 @@ import json
 import os
 
 from omn import buchhaltung as B
+from omn import eigenleistung_wiederherstellung as EW
 from omn import jahresabschluss as J
 from omn.extensions import db
 from omn.models import (Beleg, Buchung, FinAbgleich, FinAbgleichWiderruf, FinJahresabschluss, FinKettenanker,
@@ -68,6 +72,7 @@ def kennzahlen():
                                  'datum': anker.datum.isoformat()} if anker else None),
         }
     erg['belege'] = [[x.id, x.sha256, x.geloescht_am is not None] for x in Beleg.query.order_by(Beleg.id)]
+    erg['eigenleistung'] = EW.kennzahlen()        # Stufe EL3a: im selben Schnappschuss (REPEATABLE READ)
     return erg
 
 
@@ -105,10 +110,11 @@ def _anker_lesen(text):
     return int(nr), summe.lower()
 
 
-def pruefen(kenn, beleg_wurzel, anker=None):
+def pruefen(kenn, beleg_wurzel, anker=None, el_wurzel=None):
     """Prueft die (wiederhergestellte) Datenbank der laufenden App gegen die Kennzahl-Datei `kenn` (dict oder None)
     und die Belegdateien unter `beleg_wurzel`. anker: optional 'kette_nr:pruefsumme' (Rechtstraeger = der erste),
-    z. B. aus der letzten Kettenanker-Mail. Liefert {'ok', 'fehler', 'hinweise', 'zahlen'}; aendert nichts."""
+    z. B. aus der letzten Kettenanker-Mail. el_wurzel: Ordner der Eigenleistungs-Dateien (instance/eigenleistung im
+    entpackten Archiv; Stufe EL3a). Liefert {'ok', 'fehler', 'hinweise', 'zahlen', 'eigenleistung'}; aendert nichts."""
     fehler, hinweise, zahlen = [], [], {}
     if kenn is None:
         fehler.append('Kennzahl-Datei der Sicherung fehlt – der Vergleich mit dem Sicherungszeitpunkt ist nicht möglich.')
@@ -146,7 +152,10 @@ def pruefen(kenn, beleg_wurzel, anker=None):
         elif b.pruefsumme != summe:
             fehler.append(f'Angegebener Anker (Kette Nr. {nr}) passt nicht zur wiederhergestellten Kette.')
     fehler += _belege_pruefen(kenn['belege'], beleg_wurzel, zahlen, hinweise)
-    return _ergebnis(fehler, hinweise, zahlen)
+    el = EW.pruefen(kenn.get('eigenleistung'), el_wurzel)       # Stufe EL3a (Auflagen A1, A4, A5)
+    fehler += [f'Eigenleistung: {f}' for f in el['fehler']]
+    hinweise += [f'Eigenleistung: {h}' for h in el['hinweise']]
+    return {**_ergebnis(fehler, hinweise, zahlen), 'eigenleistung': el}
 
 
 def _rt_gegen_kennzahlen(rt, soll):

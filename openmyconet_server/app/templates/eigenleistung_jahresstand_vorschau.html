@@ -1,0 +1,39 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+{% set zw = art == 'zwischenstand' %}
+{% set titel = (jahr ~ ' · Zwischenstand ' ~ nr ~ ' (Stand ' ~ d.stichtag[8:10] ~ '.' ~ d.stichtag[5:7] ~ '.' ~ d.stichtag[:4] ~ ')') if zw else (jahr ~ ' · Stand ' ~ nr) %}
+<div class="e-kopfzeile"><h2>{{ titel }} – Vorschau</h2>
+  <a href="{{ url_for('admin.eigenleistung_jahresstaende') }}">← Jahresstände</a></div>
+
+{% if v.fehler %}
+<div class="e-kasten"><b>Einfrieren ist gerade nicht möglich:</b> {{ v.fehler }}</div>
+{% else %}
+{% if zw %}<div class="e-kasten e-zwischen-kasten"><b>Zwischenstand – kein Jahresstand.</b> Er friert das laufende Jahr zum heutigen
+  Stichtag ein, bekommt eine eigene Nummer und zählt nicht als Jahresstand. Stand 1 für {{ jahr }} ist trotzdem erst ab dem
+  {{ JS.einfrierbar_ab(jahr).strftime('%d.%m.%Y') }} möglich.</div>{% endif %}
+<div class="e-kasten">
+  <p>So würde <b>{{ titel }}</b> gespeichert. Danach ist er unveränderbar{% if v.vor %}; {{ JS.stand_text(v.vor) }} bleibt
+    unverändert erhalten{% endif %}. Grundlage: Eintragskette bis Nr. {{ d.positionen.eintrag_kette or 0 }}, Ergebnis-Kette bis
+    Nr. {{ d.positionen.ergebnis_kette or 0 }}, {{ 'BW-%d'|format(d.positionen.bw) if d.positionen.bw else 'noch keine Bewertungsversion' }}.</p>
+  {% if v.entwuerfe %}<p class="e-gelb">⚠ {{ v.entwuerfe|length }} Entwurf/Entwürfe betreffen {{ jahr }} und sind noch nicht festgeschrieben –
+    sie fehlen in diesem Stand (<a href="{{ url_for('admin.eigenleistung_liste') }}">Einträge</a>).</p>{% endif %}
+  <form method="post" action="{{ url_for('admin.eigenleistung_jahresstand_einfrieren', jahr=jahr) }}" class="e-formular js-confirm-submit"
+        data-confirm="{{ titel }} jetzt einfrieren? Das lässt sich nicht rückgängig machen.">
+    <input type="hidden" name="art" value="{{ art }}">
+    {% if zw %}<label>Anlass (freiwillig) <input type="text" name="grund" maxlength="500" placeholder="z. B. Förderantrag, Zwischenbericht"></label>
+    {% elif v.vor %}<label>Grund für den Folgestand (Pflicht) <input type="text" name="grund" maxlength="500" required minlength="{{ JS.GRUND_MIN }}"
+      placeholder="z. B. nachgereichter Nachweis, Korrektur EL-{{ jahr }}-0012"></label>
+    {% else %}<input type="hidden" name="grund" value="">{% endif %}
+    <button type="submit">❄ {{ titel }} einfrieren</button>
+  </form>
+</div>
+{% endif %}
+
+{% if v.veraenderung %}
+<div class="e-abschnitt"><h3>Veränderung zu {{ JS.stand_text(v.vor) }}</h3>
+  {% with v=v.veraenderung %}{% include "_eigenleistung_stand_veraenderung.html" %}{% endwith %}
+</div>
+{% endif %}
+
+{% if d.eintraege or d.ergebnisse %}{% include "_eigenleistung_stand_inhalt.html" %}{% endif %}
+{% endblock %}

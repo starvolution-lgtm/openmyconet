@@ -18,6 +18,8 @@ Geschuetzt:
   el_ergebnis_kette: nie UPDATE/DELETE (nur anhaengen).
 - Stufe EL2b: el_vormerkung (Entwurf <-> Ergebnis, frei aenderbar) -- INSERT/UPDATE an einen festen Eintrag abgelehnt;
   geloescht werden Vormerkungen beim Festschreiben (dann sind sie Verknuepfungen).
+- Stufe EL3a: el_jahresstand, el_anker, el_anker_versand: nie UPDATE/DELETE (Jahresstaende und Anker werden nur
+  angehaengt; ein Folgestand aendert fruehere Staende nie).
 
 Reines SQL ohne App-Import: wird von models.py (create_all, Tests) und von der Migration aufgerufen. Eine spaetere
 Migration, die eine dieser Tabellen per batch_alter_table umbaut (SQLite), ruft danach schutz_anlegen() auf.
@@ -28,7 +30,8 @@ TRIGGER = ('el_eintrag_fest_schutz', 'el_nachweis_fest_schutz', 'el_nachweis_nac
            'el_taetigkeitsart_version_schutz', 'el_stufe_vorgang_schutz', 'el_stundensatz_schutz',
            'el_bewertung_schutz', 'el_ergebnis_fest_schutz', 'el_fundstelle_fest_schutz',
            'el_fundstelle_nachtrag_schutz', 'el_ergebnis_vorgang_schutz', 'el_verknuepfung_schutz',
-           'el_verknuepfung_widerruf_schutz', 'el_ergebnis_kette_schutz', 'el_vormerkung_schutz')
+           'el_verknuepfung_widerruf_schutz', 'el_ergebnis_kette_schutz', 'el_vormerkung_schutz',
+           'el_jahresstand_schutz', 'el_anker_schutz', 'el_anker_versand_schutz')
 _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': 'el_nachweis',
             'el_nachweis_nachtrag_schutz': 'el_nachweis',
             'el_taetigkeitsart_version_schutz': 'el_taetigkeitsart_version',
@@ -37,7 +40,8 @@ _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': '
             'el_fundstelle_fest_schutz': 'el_fundstelle', 'el_fundstelle_nachtrag_schutz': 'el_fundstelle',
             'el_ergebnis_vorgang_schutz': 'el_ergebnis_vorgang', 'el_verknuepfung_schutz': 'el_verknuepfung',
             'el_verknuepfung_widerruf_schutz': 'el_verknuepfung_widerruf', 'el_vormerkung_schutz': 'el_vormerkung',
-            'el_ergebnis_kette_schutz': 'el_ergebnis_kette'}
+            'el_ergebnis_kette_schutz': 'el_ergebnis_kette', 'el_jahresstand_schutz': 'el_jahresstand',
+            'el_anker_schutz': 'el_anker', 'el_anker_versand_schutz': 'el_anker_versand'}
 
 # Kind-Tabellen, die wie Nachweise an einem festen Elternteil haengen: (Elterntabelle, Fremdschluessel, Nachtrag-Spalte,
 # Text fest, Text Nachtrag).

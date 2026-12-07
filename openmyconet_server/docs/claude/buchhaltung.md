@@ -388,8 +388,68 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   und Jahreszahlen byte-gleich) + 3 PG-Paralleltests (prüfen auch: saubere Ablehnung statt DB-Fehler). Gegenproben
   G01–G30. Vorschau: launch.json `stufe-el2b-vorschau` (5110).
 
+## Eigenleistung Stufe EL3a (freigegeben 07.12.2026; Plan `Arbeitsleistung/EL3_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL3a_Pruefung/`)
+- Code: `omn/eigenleistung_jahresstand.py` (Modul `JS`), `omn/eigenleistung_anker.py` (`EA`),
+  `omn/eigenleistung_wiederherstellung.py` (`EW`), `omn/anker_ausgabe.py` (`flask anker-ausgeben`),
+  Admin `omn/admin/eigenleistung_jahresstand.py` (`/admin/eigenleistung/jahresstaende`,
+  `/jahresstand/<jahr>/vorschau`, POST `/jahresstand/<jahr>/einfrieren`, `/jahresstand/<id>`). Migration
+  `f1c6a9d3e7b2` (idempotent): `el_jahresstand`, `el_anker`, `el_anker_versand` – alle drei mit
+  Nie-UPDATE/DELETE-Trigger (`el_*_schutz`, zusammen 18 el-Trigger). Neue Tabellen → `timestamptz`.
+- **Jahresstand** = Schnappschuss (kanonisches JSON, `sort_keys`) aus `daten` (rekonstruierbar: Einträge mit Stufe
+  und Nachweisen *damals*, Kennzahlen, Ergebnisse zum 31.12. wie bis Glied y bekannt, Verknüpfungen, BW) und
+  `anzeige` (Namen von Bereichen/Personen zum Zeitpunkt). Ein Zeitpunkt = Kettenpositionen (`eintrag_kette_bis`,
+  `ergebnis_kette_bis`, `bw_nr`, `nachweis_bis`, `stufe_bis`), alles unter der Rechtsträger-Sperre gelesen.
+  Stand 1 erst ab 01.01. des Folgejahres (`EL.heute()` = Berlin), Folgestand nur mit Grund (≥ 5 Zeichen) und nur,
+  wenn sich etwas geändert hat; `veraenderung` gespeichert (hinzu/weg je Erfassungsart, umgestuft, nachgereicht,
+  Verknüpfungen, Ergebnisse, BW, Wert). Eigene Kette (`kette_nr` über alle Jahre, `pruefsumme` über Vorgänger).
+- Prüfung: `JS.kette_pruefen` (SHA des Schnappschusses + Kette) **und** `JS.rekonstruktion_pruefen` (jeder Stand
+  wird aus den unveränderbaren Vorgängen bis zu seinen Positionen neu gebaut und muss byte-gleich sein – erkennt
+  auch einen konsistent neu gerechneten, gefälschten Stand).
+- **Kettenanker** täglich in `taeglich()` (Schritt `el_anker`, Fehler dort stoppt die Finanzen nicht), einer je
+  Kalendertag (Berlin), sobald es Daten gibt: Ende der vier Ketten (Einträge, Ergebnis-Kette, BW, Jahresstände) + je eine Listen-Prüfsumme
+  über **nachgereichte Nachweise** (inkl. Zuordnung zum Eintrag) und **Stufen-Vorgänge**, begrenzt per ID.
+  Nachreichen und Umstufen sperren deshalb jetzt den Rechtsträger (`EL._listen_sperre`). Wochenmail: **eine** Mail
+  „Kettenanker Finanzverwaltung + Eigenleistung“, Takt nach dem letzten Versand beider Bereiche; Versand in
+  `el_anker_versand` (der Anker selbst bleibt unveränderbar).
+- **Restore-Check**: Kennzahl-Datei hat Abschnitt `eigenleistung` (Positionen, Jahresstände, zuletzt versandter Anker,
+  SHA-256 aller Nachweis- und Fundstellendateien; `datei_extern` nur gezählt). `pruefen(..., el_wurzel=…)`:
+  Präfix-Vergleich, alle Ketten + Rekonstruktion + Anker, jede Datei der wiederhergestellten Kopie (Vorhandensein +
+  SHA-256). `restore_check_storagebox.sh` gibt `--eigenleistung <Archiv>/home/omn/app/instance/eigenleistung` mit.
+  Fehler stehen mit Präfix „Eigenleistung:“ in `finanzen_wiederherstellung.json`; Prüfseite der Eigenleistung zeigt
+  sie in der Gruppe „Jahresstände und Kettenanker“.
+- **Nachtrag nach Robbys Durchsicht (07.12.2026, Punkte 1–6)**:
+  - **Zwischenstände** (`art='zwischenstand'`, Spalten `art` + `stichtag`, UNIQUE `(rt, jahr, art, nr)`): nur im
+    laufenden Jahr (`JS.zwischenstand_moeglich`), Stichtag = Tag des Einfrierens (Berlin), eigene Nummern + eigene
+    Vorgänger-Kette je Jahr, Anlass freiwillig, inhaltsgleich zum letzten Zwischenstand → abgelehnt. Nie Vorgänger
+    eines Jahresstands, nie in `letzter_stand`/`hinweise`/„Neuester Jahresstand“ (keine Doppelzählung).
+    `JS.stand_text` → „2026 · Zwischenstand 1 (Stand TT.MM.JJJJ)“, Schlüssel der Kennzahl-Datei `2026/Z1`.
+    Admin: `/jahresstand/<jahr>/vorschau?art=zwischenstand`, POST-Feld `art`. Art + Stichtag in Prüfsumme und `daten`.
+  - **Später entstandene Ergebnisse** (`er.datum > stichtag`, jahresübergreifend verknüpft): `nach_stichtag: True`,
+    Angaben zum Entstehungstag (`angaben_zum`), Anzeige „◇ entstanden am … – nach dem Stichtag“. `angaben_zum` ist
+    sonst `None` (nie den Stichtag wiederholen – sonst wären Zwischenstände verschiedener Tage nie inhaltsgleich).
+  - **Ohne Bewertungsversion einfrieren** ausdrücklich erlaubt; Bewertung später per Folgestand (`bw: [None, n]`).
+  - **Namen** von Personen/Bereichen nur in `anzeige`, nie in `daten` → Umbenennung stört keine Rekonstruktion
+    (Test `test_punkt4_…`). Es gibt derzeit keine Umbenennen-Funktion; der Test ändert die Namen direkt.
+  - **Anker-Prüfpunkte** getrennt: „Interne Prüfung“ (ohne Anker gelb, nie grün) und „Externe Verankerung“ (ohne
+    versandten Anker „Erstverankerung ausstehend“, älter als 8 Tage gelb). Ein Anker je Tag, auch ohne Änderung.
+  - **„im Wiederherstellungstest geprüft“** nur, wenn ID **und** SHA-256 der Datei im `geprueft`-Abschnitt des
+    letzten Restore-Ergebnisses stehen (`EW.gepruefte_dateien`, `EW.ist_geprueft`); sonst „noch nicht geprüft“.
+- **MCC**: `deploy/mcc_lage.sh` → Zeile `anker=` (JSON beider Bereiche + Server-Prüfung). Lokal
+  `_App/anker_ablage.py`: legt neue Anker unter `03_Website_Backend/Buchhaltung/Anker/<bereich>_<kurz>.jsonl` ab (nur
+  anhängen), rot bei abweichendem/fehlendem Anker, Server-Prüffehler oder unlesbarer Ablage.
+- Tests `test_eigenleistung_el3a.py` (inkl. Pflichttest Finanzen + alle bisherigen el_-Tabellen byte-gleich,
+  Werkzeug Ende-zu-Ende) + 4 PG-Paralleltests; `_App/tests/test_anker_ablage.py`.
+
 ## Offen
-- Als Nächstes: EL3a umsetzen. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
+- **EL3a technisch freigegeben 07.12.2026** (Robby, alle sechs Durchsicht-Punkte erfüllt). **Betriebliche Abnahme**
+  des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy
+  (blockiert EL3b nicht). Beim nächsten MCC-Prüflauf die lokale Ankerablage beider Bereiche prüfen.
+- **Verbindlich für EL3b/EL3c (Robby 07.12.2026, Plan-Auflagen A9–A12):** paketweiter Vertraulichkeitsschutz
+  inkl. JSON, CSV, PDF, Manifest, Versionsbeziehungen, Dateinamen und Metadaten; historische Exporte mit der
+  **aktuellen** Stufe, eingefrorene Daten unverändert; kryptografische Grenzen des Teilketten-Nachweises ausdrücklich
+  benennen; interne Datenintegrität und Übereinstimmung mit einem unabhängig vorliegenden externen Anker getrennt
+  ausweisen. Zahlungs- und Rechnungsfreigabe bleibt aus.
+- Als Nächstes: EL3b. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
 - **Zusatzauflage aus der Freigabe des EL2b-Plans (Robby 06.12.2026), verbindlich für EL3:** historische
   Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf **einem** konsistenten Zeitpunkt
   zusammen, die Bewertungsversion ist eindeutig genannt (Grundlage: `VK.stichtag_grenze` – Tagesende

@@ -1,0 +1,25 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<div class="e-kopfzeile"><h2>{{ JS.stand_text(js) }}</h2>
+  <a href="{{ url_for('admin.eigenleistung_jahresstaende') }}">← Jahresstände</a></div>
+
+{% if js.art == 'zwischenstand' %}<div class="e-kasten e-zwischen-kasten"><b>Zwischenstand – kein Jahresstand.</b> Eingefroren im laufenden
+  Jahr zum Stichtag {{ js.stichtag.strftime('%d.%m.%Y') }}; Einträge nach diesem Tag fehlen. Zwischenstände haben eigene Nummern und
+  werden nicht mit Jahresständen zusammengezählt.</div>{% endif %}
+<div class="e-kasten">
+  <p>Eingefroren am <b>{{ zeit(js.angelegt_am) }}</b>{% if js.angelegt_von %} von {{ js.angelegt_von }}{% endif %} · Kette Nr. {{ js.kette_nr }}
+    {% if js.grund %}<br>Grund: <b>{{ js.grund }}</b>{% endif %}</p>
+  <p class="e-klein">Grundlage: Eintragskette bis Nr. {{ js.eintrag_kette_bis or 0 }} · Ergebnis-Kette bis Nr. {{ js.ergebnis_kette_bis or 0 }} ·
+    {{ 'BW-%d'|format(js.bw_nr) if js.bw_nr else 'ohne Bewertungsversion' }}<br>
+    Prüfsumme <span class="e-mono">{{ js.pruefsumme }}</span><br>Schnappschuss <span class="e-mono">{{ js.schnappschuss_sha }}</span></p>
+  {% if alle|length > 1 %}<p class="e-klein">{{ 'Zwischenstände' if js.art == 'zwischenstand' else 'Jahresstände' }} {{ js.jahr }}: {% for s in alle %}{% if s.id == js.id %}<b>{{ JS.kurz_text(s) }}</b>{% else %}<a href="{{ url_for('admin.eigenleistung_jahresstand', stand_id=s.id) }}">{{ JS.kurz_text(s) }}</a>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}
+    {% if js.id != alle[-1].id %}<br><b>Es gibt einen neueren Stand.</b> Dieser hier bleibt unverändert gültig für den Zeitpunkt, zu dem er eingefroren wurde.{% endif %}</p>{% endif %}
+</div>
+
+{% if v %}
+<div class="e-abschnitt"><h3>Veränderung zu {{ JS.kurz_text(vor) }}</h3>{% include "_eigenleistung_stand_veraenderung.html" %}</div>
+{% endif %}
+
+<p class="e-leise">Namen von Bereichen und Personen so, wie sie beim Einfrieren hießen.</p>
+{% include "_eigenleistung_stand_inhalt.html" %}
+{% endblock %}
