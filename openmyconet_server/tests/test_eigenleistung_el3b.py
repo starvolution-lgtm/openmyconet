@@ -696,16 +696,20 @@ def test_differenzbildung_ein_ausgeschlossener_vertraulicher_eintrag(rt, umfang)
     # 2) Weder der Eintrag selbst noch eine vollstaendige Summe stehen irgendwo -- in keiner Schreibweise
     verboten = {'Minuten des Eintrags': GEHEIM_MINUTEN, 'volle Summe gesamt': k['summen']['gesamt'],
                 'volle Summe eigen': k['summen']['eigen'], 'volle Summe geschaetzt': k['summen']['geschaetzt']}
+    # Zusaetzlich ohne jeden Leerraum gesucht: ein im PDF umbrochener Wert („7 h 15“ / „min“) faellt sonst durch.
+    dicht = re.sub(r'\s+', '', text_)
     for was, m in verboten.items():
         assert not re.search(rf'(?<![\d,.]){m}(?![\d,])', text_), was
         for form in _formen_minuten(m):
-            assert form not in text_, (was, form)
+            assert form not in text_ and form.replace(' ', '') not in dicht, (was, form)
     for was, c in {'Wert des Eintrags': w, 'voller Wert': k['wert']['cent']}.items():
         for form in _formen_cent(c):
-            assert form not in text_, (was, form)
+            assert form not in text_ and form.replace(' ', '') not in dicht, (was, form)
     # Gegenkontrolle: die gefilterten Zahlen stehen sehr wohl darin (die Suche greift)
     t0 = inh['teile'][0]
-    assert EL.stunden(t0['summen']['gesamt']) in text_ and EX._euro_csv(t0['wert_cent']) in text_
+    h = EL.stunden(t0['summen']['gesamt'])
+    assert h.replace(' ', '') in dicht, (h, [z for z in text_.splitlines() if h.split(' ')[0] in z][:20])
+    assert EX._euro_csv(t0['wert_cent']) in text_
     assert EX.HINWEIS_GEFILTERT[:60] in text_
 
 
