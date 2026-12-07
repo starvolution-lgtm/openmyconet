@@ -12,6 +12,10 @@ Auflagen A1, A4, A5 (Umsetzungsplan EL3 3.5; Robby 06.12.2026: „liegt im Borg-
   kam, pruefen die Ketten selbst). Jede gespeicherte Datei muss vorhanden sein und ihre SHA-256 stimmen.
 - Externe Fundstellen (datei_extern, nur SHA-256 hinterlegt, Inhalt nie bei uns) werden gezaehlt und ausgewiesen,
   aber nie als fehlende Datei gewertet (Auflage A5).
+- Stufe EL3c1: die Kennzahl-Datei haelt zusaetzlich Blattzahl und Mappen-Wurzel ueber alle Blaetter fest; der
+  Restore-Check rechnet JEDES wiederhergestellte Blatt aus den wiederhergestellten Ursprungsdaten und dem
+  wiederhergestellten Salz neu (P5) und vergleicht die Wurzel ueber die gesicherte Blattzahl mit der Kennzahl-Datei;
+  die Wurzeln aller Anker prueft EA.anker_pruefen mit.
 Aendert nichts.
 """
 import hashlib
@@ -20,16 +24,18 @@ from datetime import date
 
 from omn import eigenleistung as EL
 from omn import eigenleistung_anker as EA
+from omn import eigenleistung_blatt as BL
 from omn import eigenleistung_bewertung as BW
 from omn import eigenleistung_ergebnisse as ER
 from omn import eigenleistung_jahresstand as JS
+from omn import mappen_baum as MB
 from omn.extensions import db
 from omn.models import (ElAnker, ElBewertung, ElEintrag, ElErgebnis, ElErgebnisKette, ElFundstelle, ElJahresstand,
                         ElNachweis, Rechtstraeger)
 
 ANKER_FELDER = ('eintrag_nr', 'eintrag_pruefsumme', 'ergebnis_nr', 'ergebnis_pruefsumme', 'bw_nr', 'bw_pruefsumme',
                 'stand_nr', 'stand_pruefsumme', 'nachweis_bis', 'nachweis_anzahl', 'nachweis_liste', 'stufe_bis',
-                'stufe_anzahl', 'stufe_liste')
+                'stufe_anzahl', 'stufe_liste', 'blatt_anzahl', 'wurzel', 'wurzel_verfahren')
 
 
 def tabellen_da():
@@ -52,7 +58,8 @@ def _sha256(pfad):
 def kennzahlen_rt(rt):
     werte = EA.stand_jetzt(rt)
     a, versendet = EA.zuletzt_versendet(rt)
-    return {**werte,
+    blaetter = [b.blatt for b in BL.blaetter(rt)] if BL.tabelle_da() else []
+    return {**werte, 'blatt_anzahl': len(blaetter), 'blatt_wurzel': MB.wurzel(blaetter),
             'eintraege_fest': ElEintrag.query.filter_by(rechtstraeger_id=rt.id, status='fest').count(),
             'staende': {JS.schluessel(js): js.pruefsumme for js in JS.staende(rt)},
             'anker_versendet': ({**EA.ausgabe(a), 'versendet_am': versendet.isoformat()} if a else None)}
@@ -118,6 +125,14 @@ def _praefix(rt, soll):
             jahr, _, nr = schluessel.partition('/')
             name = f'Zwischenstand {nr[1:]}' if nr.startswith('Z') else f'Stand {nr}'
             fehler.append(f'Jahresstand {jahr} · {name} fehlt oder hat eine andere Prüfsumme.')
+    n = soll.get('blatt_anzahl')
+    if n:
+        w = BL.wurzel_aus(BL.pruefen(rt)[1], n)
+        if w is None:
+            fehler.append(f'Mappen-Wurzel: {n} gesicherte Blätter lassen sich aus der Wiederherstellung nicht '
+                          'nachrechnen (Blatt oder Baustein fehlt).')
+        elif w != soll.get('blatt_wurzel'):
+            fehler.append(f'Mappen-Wurzel über {n} Blätter weicht von der Sicherung ab.')
     a = soll.get('anker_versendet')
     if a:
         anker = ElAnker(rechtstraeger_id=rt.id, datum=date.fromisoformat(a['datum']),
@@ -127,6 +142,7 @@ def _praefix(rt, soll):
 
 
 def _integritaet(rt):
+    # EA.anker_pruefen enthaelt BL.pruefen (jedes Blatt aus Ursprungsdaten + Salz) und die Wurzeln aller Anker
     return (EL.kette_pruefen(rt) + EL.nummern_pruefen(rt) + ER.kette_pruefen(rt) + ER.nummern_pruefen(rt)
             + BW.bw_kette_pruefen(rt) + JS.kette_pruefen(rt) + JS.rekonstruktion_pruefen(rt) + EA.anker_pruefen(rt))
 
@@ -194,7 +210,8 @@ def pruefen(kenn, wurzel):
                         'ergebnis_glieder': ElErgebnisKette.query.filter_by(rechtstraeger_id=rt.id).count(),
                         'bewertungen': ElBewertung.query.filter_by(rechtstraeger_id=rt.id).count(),
                         'jahresstaende': ElJahresstand.query.filter_by(rechtstraeger_id=rt.id).count(),
-                        'anker': ElAnker.query.filter_by(rechtstraeger_id=rt.id).count()}
+                        'anker': ElAnker.query.filter_by(rechtstraeger_id=rt.id).count(),
+                        'blaetter': len(BL.blaetter(rt)) if BL.tabelle_da() else 0}
         soll = kenn['rechtstraeger'].get(kurz)
         if soll is not None and fest > soll.get('eintraege_fest', fest):
             hinweise.append(f'{kurz}: {fest - soll["eintraege_fest"]} Eintrag/Einträge kamen zwischen Kennzahl-Datei '

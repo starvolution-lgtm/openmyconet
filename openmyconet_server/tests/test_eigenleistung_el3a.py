@@ -332,10 +332,16 @@ def test_gegenprobe_anker_abweichung_rot(rt, was):
     fehler = EA.anker_pruefen(rt)
     erwartet = {'eintrag': 'Eintragskette', 'ergebnis': 'Ergebnis-Kette', 'bw': 'Bewertungsversionen',
                 'stand': 'Jahresstände', 'nachweis': 'nachgereichte Nachweise', 'stufe': 'Stufen-Vorgänge'}[was]
-    assert len(fehler) == 1 and erwartet in fehler[0], fehler
+    # seit EL3c1 erkennt die Mappen-Wurzel Inhaltsaenderungen am Baustein zusaetzlich (Nachweis-Zuordnung, Stufe);
+    # die EL3a-Meldung bleibt genau einmal da
+    alt = [f for f in fehler if not f.startswith('Blatt ') and 'Mappen-Wurzel' not in f]
+    assert len(alt) == 1 and erwartet in alt[0], fehler
+    if was in ('nachweis', 'stufe'):
+        assert any('Mappen-Wurzel passt nicht mehr' in f for f in fehler), fehler
+    else:
+        assert alt == fehler, fehler      # nur die Ketten-Pruefsumme veraendert, kein Blattinhalt
     punkte = {t: z for g, _, p in EL.pruefung(rt) if g == 'Jahresstände und Kettenanker' for t, z, _ in p}
-    assert punkte['Interne Prüfung: gespeicherte Kettenanker passen zu den heutigen Daten (alle vier Ketten und '
-                  'beide Listen)'] == 'fehler'
+    assert punkte[EA.INTERN_TITEL] == 'fehler'   # Titel seit EL3c1 inkl. Mappen-Wurzeln
 
 
 def test_spaetere_daten_lassen_alte_anker_gueltig(rt, monkeypatch):
@@ -585,7 +591,7 @@ def test_pflicht_jahresstaende_und_anker_lassen_finanzen_und_el_daten_byte_gleic
     db.session.commit()
     _viel_eigenleistung(rt)
     eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
-    neue = ('el_jahresstand', 'el_anker', 'el_anker_versand')
+    neue = ('el_jahresstand', 'el_anker', 'el_anker_versand', 'el_blatt')   # el_blatt: Stufe EL3c1
 
     def stand():
         erg = _finanzstand(client, rt)
@@ -845,7 +851,7 @@ def test_punkt5_anker_taeglich_und_externe_erstverankerung(rt, monkeypatch, clie
     assert a1 is not None and a2 is not None and (a1.datum, a2.datum) == (HEUTE, date(2026, 12, 7))
     assert EA.ausgabe(a1) | {'datum': ''} == EA.ausgabe(a2) | {'datum': ''}
     p = punkte()
-    intern = 'Interne Prüfung: gespeicherte Kettenanker passen zu den heutigen Daten (alle vier Ketten und beide Listen)'
+    intern = EA.INTERN_TITEL   # seit EL3c1 inkl. Mappen-Wurzeln
     assert p[intern][0] == 'ok' and p['Externe Verankerung'][0] == 'hinweis'
     assert not any(t.startswith('Externe Verankerung:') for t in p)
     eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')

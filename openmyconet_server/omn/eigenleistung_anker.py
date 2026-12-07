@@ -13,12 +13,20 @@ Spezifikation V2.2 8.3 + 15.1, Umsetzungsplan EL3 3.2, Auflagen A2 + A4 + A8:
   zahlungseingang.kettenanker_mailen). Der Versand steht in el_anker_versand (el_anker bleibt unveraenderbar).
 - Pruefung: jeder gespeicherte Anker passt zu den heutigen Daten; Abweichung = Fehler (rot).
 - Das lokale MCC holt die Anker beider Bereiche nur lesend ab (`flask anker-ausgeben`, deploy/mcc_lage.sh).
+- Stufe EL3c1 (07.12.2026): jeder neue Anker traegt zusaetzlich die MAPPEN-WURZEL -- Wurzel des gesalzenen Hash-Baums
+  ueber alle Blaetter (omn/eigenleistung_blatt.py, Verfahren omn/mappen_baum.py), samt Blattzahl und Verfahren. Die
+  Blaetter neuer Bausteine entstehen im selben Schritt unter derselben Sperre. Die Pruefung rechnet jede Wurzel aus
+  den Ursprungsdaten und den Salzen neu (P5); Abweichung = rot. Anker von vor EL3c1 haben keine Wurzel, ihre Ausgabe
+  ans MCC bleibt byte-gleich (die neuen Felder erscheinen nur bei Ankern mit Wurzel).
 """
 import hashlib
 import json
+from datetime import timezone
 
 from omn import buchhaltung as B
 from omn import eigenleistung as EL
+from omn import eigenleistung_blatt as BL
+from omn import mappen_baum as MB
 from omn.extensions import db
 from omn.models import (ElAnker, ElAnkerVersand, ElBewertung, ElEintrag, ElErgebnisKette, ElJahresstand,
                         ElNachweis, ElStufeVorgang)
@@ -92,7 +100,10 @@ def anker_speichern(rt, heute=None):
     if _leer(werte) or ElAnker.query.filter_by(rechtstraeger_id=rt.id, datum=heute).first() is not None:
         db.session.rollback()
         return None
-    a = ElAnker(rechtstraeger_id=rt.id, datum=heute, erstellt_am=EL.jetzt(), **werte)
+    jetzt = EL.jetzt()
+    liste = BL.nachziehen(rt, jetzt)
+    a = ElAnker(rechtstraeger_id=rt.id, datum=heute, erstellt_am=jetzt, blatt_anzahl=len(liste),
+                wurzel=MB.wurzel(liste), wurzel_verfahren=MB.VERFAHREN, **werte)
     db.session.add(a)
     db.session.commit()
     return a
@@ -122,8 +133,9 @@ def _glied(modell, rt, spalte, nr):
     return modell.query.filter(modell.rechtstraeger_id == rt.id, spalte == nr).first() if nr else None
 
 
-def anker_pruefen_einzeln(rt, a):
-    """Fehlerliste fuer EINEN Anker gegen die heutigen Daten (auch im Wiederherstellungstest genutzt)."""
+def anker_pruefen_einzeln(rt, a, neu_gerechnet=None, memo=None):
+    """Fehlerliste fuer EINEN Anker gegen die heutigen Daten (auch im Wiederherstellungstest genutzt).
+    neu_gerechnet = Blatt-Pruefsummen aus BL.pruefen(rt) (sonst hier berechnet, nur wenn der Anker eine Wurzel hat)."""
     fehler = []
     tag = a.datum.strftime('%d.%m.%Y')
     pruef = (('Eintragskette', ElEintrag, ElEintrag.kette_nr, a.eintrag_nr, a.eintrag_pruefsumme),
@@ -143,13 +155,77 @@ def anker_pruefen_einzeln(rt, a):
                       '(Zuordnung, Datei-Prüfsumme oder Anzahl verändert).')
     if stufen_liste(rt, a.stufe_bis) != (a.stufe_anzahl, a.stufe_liste):
         fehler.append(f'Anker vom {tag}: Stufen-Vorgänge bis ID {a.stufe_bis} passen nicht mehr.')
+    if a.wurzel is not None or a.blatt_anzahl is not None or a.wurzel_verfahren is not None:
+        fehler += _wurzel_pruefen(rt, a, tag, neu_gerechnet, memo)
+    return fehler
+
+
+def _wurzel_pruefen(rt, a, tag, neu_gerechnet, memo):
+    if a.wurzel_verfahren != MB.VERFAHREN or a.wurzel is None or a.blatt_anzahl is None:
+        return [f'Anker vom {tag}: Mappen-Wurzel unvollständig oder unbekanntes Verfahren {a.wurzel_verfahren}.']
+    if neu_gerechnet is None:
+        neu_gerechnet = BL.pruefen(rt)[1]
+    w = BL.wurzel_aus(neu_gerechnet, a.blatt_anzahl, memo)
+    if w is None:
+        return [f'Anker vom {tag}: Mappen-Wurzel über {a.blatt_anzahl} Blätter lässt sich nicht nachrechnen '
+                f'(nur {sum(1 for x in neu_gerechnet if x is not None)} Blätter aus den Daten berechenbar).']
+    if w != a.wurzel:
+        return [f'Anker vom {tag}: Mappen-Wurzel passt nicht mehr – aus den heutigen Daten und Salzen ergibt sich '
+                'eine andere Wurzel.']
+    return []
+
+
+def _hat_wurzel(a):
+    return a.wurzel is not None or a.blatt_anzahl is not None or a.wurzel_verfahren is not None
+
+
+def _utc(zeitpunkt):
+    """Zeitpunkt als tz-aware UTC (SQLite liefert timestamptz-Spalten naiv zurueck, gespeichert ist UTC)."""
+    return zeitpunkt.replace(tzinfo=timezone.utc) if zeitpunkt.tzinfo is None else zeitpunkt.astimezone(timezone.utc)
+
+
+def _wurzel_folge_pruefen(rt, liste, q):
+    """Regeln ueber die Folge der Anker (EL3c1, Rueckfrage Robby 07.12.2026):
+    - Ab dem ersten Anker mit Wurzel -- und ab dem Zeitpunkt, zu dem das erste Blatt entstand -- muss jeder Anker
+      alle drei Wurzelfelder tragen; leere Felder sind dann kein „Anker von vor EL3c1“, sondern ein Fehler.
+    - Die Blattzahl sinkt nie.
+    - Jeder Baustein, den es beim Anker nachweislich schon gab (aus seinen linearen Feldern), hat ein Blatt
+      innerhalb seiner Wurzel (BL.fehlende_pruefen).
+    - Gibt es Blaetter, muss es einen Anker mit Wurzel geben."""
+    fehler = []
+    blaetter = BL.blaetter(rt)
+    positionen = {(b.art, b.bezug_id): b.position for b in blaetter}
+    erstes_blatt = min((_utc(b.angelegt_am) for b in blaetter), default=None)
+    seit_wurzel, vorige = False, None
+    for a in liste:
+        tag = a.datum.strftime('%d.%m.%Y')
+        if not _hat_wurzel(a):
+            if seit_wurzel or (erstes_blatt is not None and _utc(a.erstellt_am) >= erstes_blatt):
+                fehler.append(f'Anker vom {tag}: Mappen-Wurzel fehlt (Felder leer), obwohl er nach dem ersten Anker '
+                              'mit Mappen-Wurzel entstanden ist.')
+            continue
+        seit_wurzel = True
+        if a.blatt_anzahl is None:
+            continue                                     # meldet bereits _wurzel_pruefen (unvollstaendig)
+        if vorige is not None and a.blatt_anzahl < vorige:
+            fehler.append(f'Anker vom {tag}: Mappen-Wurzel über {a.blatt_anzahl} Blätter – weniger als beim '
+                          f'vorigen Anker ({vorige}).')
+        vorige = a.blatt_anzahl
+        fehler += BL.fehlende_pruefen(q, positionen, a)
+    if blaetter and not seit_wurzel:
+        fehler.append(f'Mappen-Wurzel: {len(blaetter)} Blätter gespeichert, aber kein Anker trägt eine Mappen-Wurzel.')
     return fehler
 
 
 def anker_pruefen(rt):
-    fehler = []
-    for a in anker(rt):
-        fehler += anker_pruefen_einzeln(rt, a)
+    q = BL.Quelle(rt) if BL.tabelle_da() else None
+    fehler, neu_gerechnet = BL.pruefen(rt, q)
+    memo = {}
+    liste = anker(rt)
+    for a in liste:
+        fehler += anker_pruefen_einzeln(rt, a, neu_gerechnet, memo)
+    if q is not None:
+        fehler += _wurzel_folge_pruefen(rt, liste, q)
     return fehler
 
 
@@ -165,6 +241,8 @@ def mail_zeilen(rt, a):
         f'  Jahresstände: {ende(a.stand_nr, a.stand_pruefsumme)}',
         f'  Nachgereichte Nachweise bis ID {a.nachweis_bis} ({a.nachweis_anzahl}): {a.nachweis_liste}',
         f'  Stufen-Vorgänge bis ID {a.stufe_bis} ({a.stufe_anzahl}): {a.stufe_liste}',
+        (f'  Mappen-Wurzel (Verfahren {a.wurzel_verfahren}, {a.blatt_anzahl} Bausteine): {a.wurzel}' if a.wurzel
+         else '  Mappen-Wurzel: – (Anker von vor Stufe EL3c1)'),
     ]
 
 
@@ -174,9 +252,20 @@ def ausgabe(a):
             'ergebnis_nr': a.ergebnis_nr, 'ergebnis_pruefsumme': a.ergebnis_pruefsumme, 'bw_nr': a.bw_nr,
             'bw_pruefsumme': a.bw_pruefsumme, 'stand_nr': a.stand_nr, 'stand_pruefsumme': a.stand_pruefsumme,
             'nachweis_bis': a.nachweis_bis, 'nachweis_anzahl': a.nachweis_anzahl, 'nachweis_liste': a.nachweis_liste,
-            'stufe_bis': a.stufe_bis, 'stufe_anzahl': a.stufe_anzahl, 'stufe_liste': a.stufe_liste}
+            'stufe_bis': a.stufe_bis, 'stufe_anzahl': a.stufe_anzahl, 'stufe_liste': a.stufe_liste,
+            **wurzel_felder(a)}
 
 
+def wurzel_felder(a):
+    """Die drei Felder der Mappen-Wurzel -- NUR bei Ankern mit Wurzel: Anker von vor EL3c1 behalten genau ihre
+    bisherige Ausgabe (das MCC vergleicht mit der Ablage byte-genau, neue leere Felder waeren eine Abweichung)."""
+    if a.wurzel is None and a.blatt_anzahl is None and a.wurzel_verfahren is None:
+        return {}
+    return {'blatt_anzahl': a.blatt_anzahl, 'wurzel': a.wurzel, 'wurzel_verfahren': a.wurzel_verfahren}
+
+
+INTERN_TITEL = ('Interne Prüfung: gespeicherte Kettenanker passen zu den heutigen Daten (alle vier Ketten, beide '
+                'Listen und die Mappen-Wurzeln, aus den Ursprungsdaten neu gerechnet)')
 VERSAND_SPAETESTENS_TAGE = 8      # woechentliche Mail + ein Tag Spielraum
 
 
@@ -193,8 +282,7 @@ def pruefpunkte(rt, heute=None):
     liste = anker(rt)
     a, _versendet = zuletzt_versendet(rt)
     if liste:
-        intern = ('Interne Prüfung: gespeicherte Kettenanker passen zu den heutigen Daten (alle vier Ketten und '
-                  'beide Listen)', anker_pruefen(rt), False)
+        intern = (INTERN_TITEL, anker_pruefen(rt), False)
     else:
         intern = ('Interne Prüfung der Kettenanker',
                   ['Noch kein Kettenanker gespeichert – nichts zu prüfen. Ein Anker entsteht jeden Tag mit dem '
@@ -209,4 +297,23 @@ def pruefpunkte(rt, heute=None):
     else:
         extern = (f'Externe Verankerung: Anker vom {a.datum:%d.%m.%Y} per Mail versandt (Abgleich mit der '
                   'Ablage zeigt das MCC)', [], True)
-    return [intern, extern]
+    return [intern, extern, _wurzel_punkt(rt)]
+
+
+def _wurzel_punkt(rt):
+    """Verankerungsstatus (P4): nicht verankert / serverseitig / per Mail versandt -- getrennt; „extern bestaetigt“
+    behauptet der Server nie (das zeigt nur der Abgleich mit einer unabhaengigen Ankerkopie)."""
+    v = BL.verankerung(rt)
+    if v['erster_anker'] is None:
+        return ('Mappen-Wurzel', ['Noch kein Anker mit Mappen-Wurzel – die erste entsteht mit dem nächsten täglichen '
+                                  f'Lauf. {BL.ZEITPUNKT_TEXT}'], True)
+    hinweise = []
+    if v['ohne_blatt']:
+        hinweise.append(f'{v["ohne_blatt"]} Baustein(e) noch in keiner Mappen-Wurzel enthalten – sie kommen mit dem '
+                        'nächsten täglichen Anker hinzu.')
+    if v['versandt'] < v['server']:
+        hinweise.append(f'{v["server"] - v["versandt"]} Baustein(e) nur serverseitig verankert (Wurzel noch nicht per '
+                        'Mail versandt).')
+    titel = (f'Mappen-Wurzel seit {v["erster_anker"]:%d.%m.%Y}: {v["server"]} Baustein(e) serverseitig verankert, '
+             f'davon {v["versandt"]} in einer per Mail versandten Wurzel. {BL.EXTERN_TEXT}')
+    return (titel, hinweise, True)

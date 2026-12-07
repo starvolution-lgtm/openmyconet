@@ -488,6 +488,45 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - Tests `test_eigenleistung_el3b.py` (35, SQLite + PG) + `test_eigenleistung_el3b_parallel_pg.py` (2, nur PG),
   Gegenproben G01–G36 im Bericht (G25 nur PG).
 
+## Eigenleistung Stufe EL3c1 – Mappen-Wurzel (umgesetzt + freigegeben 07.12.2026, Deploy ausstehend; Plan `Arbeitsleistung/EL3c_Umsetzungsplan.md` (freigegeben 07.12.2026, Variante A, P1–P5, Verfahren in Abschnitt 8), Bericht `Arbeitsleistung/Stufe_EL3c1_Pruefung/`)
+- **Spezifikation 16.6 ersetzt** (Robby 07.12.2026): statt Vorgänger-Prüfsumme + „Nummer + Prüfsumme“ der übrigen
+  Glieder (verletzte V1/V3/V4) ein **gesalzener Hash-Baum** je Rechtsträger; Wurzel in jedem neuen Anker
+  (`el_anker.blatt_anzahl`, `wurzel`, `wurzel_verfahren`). Lineare Ketten bleiben unverändert.
+- `omn/mappen_baum.py` = **Verfahren 1**, NUR Standardbibliothek (hashlib, json; Test erzwingt das – EL3c2 legt
+  genau diesen Code in `pruefen.py`): Blatt `SHA-256(0x00‖Salz‖kanonisch({v,art,schluessel,inhalt}))`, Knoten
+  `SHA-256(0x01‖l‖r)`, Baum RFC 6962 (leer = SHA-256(''), ungerade ohne Verdoppeln), Pfad RFC 6962 / Prüfung
+  RFC 9162. **Nie ändern** – sonst neues Verfahren für neue Anker; Testvektoren in `test_eigenleistung_el3c1.py`.
+- `omn/eigenleistung_blatt.py`: Tabelle `el_blatt` (Migration `b4e8c2f6a9d1`, Trigger `el_blatt_schutz`: nie
+  UPDATE/DELETE; timestamptz), ein Blatt je unveränderlichem Baustein: `stundensatz`, `bewertung`, `eintrag`,
+  `rueckfrage`, `nachweis`, `stufe`, `glied` (Ergebnis-Kette), `fundstelle`, `jahresstand`, `jahresstand_intern`
+  (Reihenfolge `ARTEN` = Teil des Verfahrens). Blätter entstehen **nur** in `EA.anker_speichern` unter
+  `B._sperren` (Positionen lückenlos in Commit-Reihenfolge). **Blattinhalte ohne DB-IDs** (fachliche Schlüssel
+  `EL-…`, `…/N1`, `…/N1/S1`, `ER-…/F1`, `G7`, `SV-1`, `BW-1`, `2025/1`), **ohne Admin-Benutzernamen**, **ohne
+  Personen-/Bereichsnamen** (EL3a Punkt 4: umbenennbar). Begründungen, jeder Nachweis/Stufen-Vorgang/jede Fundstelle
+  und der interne Stand-Teil (Grund, Veränderung, ID-Positionen) sind eigene Blätter (P2). Nur festgeschriebene
+  Einträge/Ergebnisse und ihre Kinder.
+- **Prüfen aus Ursprungsdaten + Salz** (P5): `BL.pruefen(rt)` rechnet jedes Blatt neu (nicht aus `el_blatt.blatt`);
+  `EA.anker_pruefen` prüft damit die Wurzel **jedes** Ankers (Memo für volle Teilbäume). Abweichung = rot.
+  Restore-Check: Kennzahl-Datei hat `blatt_anzahl` + `blatt_wurzel`, Vergleich nach Neuberechnung.
+- **Alte Anker byte-gleich** fürs MCC: `EA.ausgabe` gibt die drei Wurzel-Felder **nur** bei Ankern mit Wurzel aus
+  (das MCC vergleicht Ablage-Zeilen exakt; MCC-Test `test_el3c1_wurzel_…` im Kontrollzentrum). Mail-Zeile
+  „Mappen-Wurzel (Verfahren 1, n Bausteine): …“.
+- **Verankerungsstatus (P4)** `BL.status`/`BL.verankerung`: nicht verankert / serverseitig / in versandter Wurzel;
+  „unabhängig extern bestätigt“ sagt **nur** das Prüfprogramm bzw. das MCC (Abgleich mit Ankerkopie), nie der Server.
+  „Seit“ = erster Anker, dessen Wurzel den Baustein enthält – **keine Rückdatierung** (auch nicht für Einträge
+  vor EL3c1). Prüfseite: dritter Punkt „Mappen-Wurzel“ (gelb, solange es keine gibt / Bausteine fehlen).
+- **Integritätsregeln über die Anker-Folge** (Robbys Rückfrage 07.12.2026, `EA._wurzel_folge_pruefen`):
+  (1) ab dem ersten Anker mit Wurzel **und** ab dem Zeitpunkt des ersten Blatts muss jeder Anker alle drei
+  Wurzelfelder tragen – leere Felder sind dann kein „Anker von vor EL3c1“, sondern rot; (2) die Blattzahl sinkt nie;
+  (3) **Abdeckung** `BL.abgedeckt(q, a)`: jeder Baustein, den es beim Anker nachweislich schon gab – abgeleitet nur
+  aus den linearen Ankerfeldern (Ketten-Enden, `nachweis_bis` für Nachgereichte, `stufe_bis`, BW-Nr. samt ihrer
+  Sätze; Fundstellen über das Glied ihres Ergebnisses bzw. ihres Vorgangs `fundstelle_hinzu`), nie aus Zeitstempeln –
+  muss ein Blatt mit Position < `blatt_anzahl` haben, sonst rot („beim Verankern ausgelassen“); (4) Blätter ohne
+  jeden Anker mit Wurzel = rot. Später Entstandenes ist „noch nicht verankert“, kein Fehler.
+- Tests `test_eigenleistung_el3c1.py` (52, SQLite + PG) + `test_eigenleistung_el3c1_parallel_pg.py` (3, nur PG);
+  Gegenproben K01–K26 im Bericht. EL3c2 (Mappe, `pruefen.py`, Fundstellen-Dateien einzeln wählbar) kommt erst
+  nach Freigabe von EL3c1 **und** dem ersten Anker mit Wurzel auf Prod.
+
 ## Offen
 - **EL3a technisch freigegeben + live 07.12.2026** (3f7bc57; Staging + Prod lesend geprüft: Migration f1c6a9d3e7b2, drei leere Tabellen + 3 neue Trigger, `flask anker-ausgeben` ok, Zahlungen aus). **Betriebliche Abnahme**
   des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy
@@ -498,6 +537,12 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   benennen; interne Datenintegrität und Übereinstimmung mit einem unabhängig vorliegenden externen Anker getrennt
   ausweisen. Zahlungs- und Rechnungsfreigabe bleibt aus.
 - **EL3b live 07.12.2026** (304c133, CI grün; Staging + Prod lesend geprüft: Migration a7d2e9c4b1f8 head, `el_mappe` leer + Spalte `summen` + Trigger `el_mappe_schutz`, Journal ohne Fehler, Zahlungen aus). Als Nächstes: EL3c. **Verbindlich für EL3c (Robby 07.12.2026):** paketweiter Vertraulichkeitsschutz; gefilterte Summen als Voreinstellung; keine individuellen Prüfsummen ausgeschlossener Inhalte; ehrliche, differenzierte Aussagen zur kryptografischen Überprüfbarkeit (Manifest / externer Anker / Verbindung Inhalt↔Anker getrennt); unabhängige Prüfung der Nachweismappe ohne Serverzugriff. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
+- **EL3c1 technisch freigegeben 07.12.2026** (Robby, keine weiteren Änderungswünsche). Nach dem Deploy: den ersten
+  regulären Anker mit Mappen-Wurzel (Blattzahl, Wurzel, Prüfseite grün) und seine lokale Ablage im MCC prüfen, sobald
+  Eigenleistungsdaten vorhanden sind. Danach grünes Licht für **EL3c2** – verbindliche Auflagen im Umsetzungsplan 8.5
+  (Querverweise/Beziehungen zu ausgeschlossenen Bausteinen auf Vertraulichkeit prüfen; nicht kryptografisch
+  nachweisbare personenbezogene Zuordnungen in Prüfanleitung/`lies_mich.txt`/PDF kennzeichnen). Mit EL3c2 auch die
+  Gruppenbeschreibung der Prüfseite um die Mappen-Wurzel ergänzen.
 - **Zusatzauflage aus der Freigabe des EL2b-Plans (Robby 06.12.2026), verbindlich für EL3:** historische
   Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf **einem** konsistenten Zeitpunkt
   zusammen, die Bewertungsversion ist eindeutig genannt (Grundlage: `VK.stichtag_grenze` – Tagesende

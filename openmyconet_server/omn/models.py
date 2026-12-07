@@ -1454,6 +1454,11 @@ class ElAnker(db.Model):
     stufe_anzahl = db.Column(db.Integer, nullable=False)
     stufe_liste = db.Column(db.String(64), nullable=False)
     erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    # Stufe EL3c1: Mappen-Wurzel = Wurzel des gesalzenen Hash-Baums ueber die ersten blatt_anzahl Blaetter (el_blatt)
+    # nach Verfahren wurzel_verfahren (omn/mappen_baum.py). Bei Ankern von vor EL3c1 leer.
+    blatt_anzahl = db.Column(db.Integer, nullable=True)
+    wurzel = db.Column(db.String(64), nullable=True)
+    wurzel_verfahren = db.Column(db.Integer, nullable=True)
 
 
 class ElAnkerVersand(db.Model):
@@ -1491,3 +1496,24 @@ class ElMappe(db.Model):
     platzhalter_anzahl = db.Column(db.Integer, nullable=False, default=0)
     angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     angelegt_von = db.Column(db.String(80), nullable=True)
+
+
+class ElBlatt(db.Model):
+    """Stufe EL3c1 (07.12.2026): ein Blatt der Mappen-Wurzel je unveraenderlichem Baustein (Eintrag, Rueckfrage-
+    Begruendung, Nachweis, Stufen-Vorgang, Glied der Ergebnis-Kette, Fundstelle, Satzversion, Bewertungsversion,
+    Jahresstand + interner Teil). position = lueckenlos je Rechtstraeger in Entstehungsreihenfolge; salz = geheimer
+    Zufallswert (32 Byte hex); blatt = SHA-256 nach omn/mappen_baum.py. bezug_id = Zeile der Quelltabelle (nur intern,
+    nie im Blattinhalt). Nie UPDATE/DELETE (Trigger el_blatt_schutz). Logik: omn/eigenleistung_blatt.py."""
+    __tablename__ = 'el_blatt'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'position', name='uq_el_blatt_position'),
+                      db.UniqueConstraint('rechtstraeger_id', 'art', 'bezug_id', name='uq_el_blatt_bezug'))
+    id = db.Column(db.Integer, primary_key=True)
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    position = db.Column(db.Integer, nullable=False)
+    art = db.Column(db.String(20), nullable=False)
+    bezug_id = db.Column(db.Integer, nullable=False)
+    schluessel = db.Column(db.String(80), nullable=False)
+    verfahren = db.Column(db.Integer, nullable=False)
+    salz = db.Column(db.String(64), nullable=False)
+    blatt = db.Column(db.String(64), nullable=False)
+    angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)

@@ -21,6 +21,8 @@ Geschuetzt:
 - Stufe EL3a: el_jahresstand, el_anker, el_anker_versand: nie UPDATE/DELETE (Jahresstaende und Anker werden nur
   angehaengt; ein Folgestand aendert fruehere Staende nie).
 - Stufe EL3b: el_mappe (Protokoll je Export/Mappe): nie UPDATE/DELETE.
+- Stufe EL3c1: el_blatt (Blaetter der Mappen-Wurzel samt Salz): nie UPDATE/DELETE -- spaetere Aenderungen eines
+  Bausteins sind eigene Bausteine mit eigenem Blatt, ein bestehendes Blatt aendert sich nie (Auflage P1).
 
 Reines SQL ohne App-Import: wird von models.py (create_all, Tests) und von der Migration aufgerufen. Eine spaetere
 Migration, die eine dieser Tabellen per batch_alter_table umbaut (SQLite), ruft danach schutz_anlegen() auf.
@@ -32,7 +34,8 @@ TRIGGER = ('el_eintrag_fest_schutz', 'el_nachweis_fest_schutz', 'el_nachweis_nac
            'el_bewertung_schutz', 'el_ergebnis_fest_schutz', 'el_fundstelle_fest_schutz',
            'el_fundstelle_nachtrag_schutz', 'el_ergebnis_vorgang_schutz', 'el_verknuepfung_schutz',
            'el_verknuepfung_widerruf_schutz', 'el_ergebnis_kette_schutz', 'el_vormerkung_schutz',
-           'el_jahresstand_schutz', 'el_anker_schutz', 'el_anker_versand_schutz', 'el_mappe_schutz')
+           'el_jahresstand_schutz', 'el_anker_schutz', 'el_anker_versand_schutz', 'el_mappe_schutz',
+           'el_blatt_schutz')
 _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': 'el_nachweis',
             'el_nachweis_nachtrag_schutz': 'el_nachweis',
             'el_taetigkeitsart_version_schutz': 'el_taetigkeitsart_version',
@@ -43,7 +46,7 @@ _TABELLE = {'el_eintrag_fest_schutz': 'el_eintrag', 'el_nachweis_fest_schutz': '
             'el_verknuepfung_widerruf_schutz': 'el_verknuepfung_widerruf', 'el_vormerkung_schutz': 'el_vormerkung',
             'el_ergebnis_kette_schutz': 'el_ergebnis_kette', 'el_jahresstand_schutz': 'el_jahresstand',
             'el_anker_schutz': 'el_anker', 'el_anker_versand_schutz': 'el_anker_versand',
-            'el_mappe_schutz': 'el_mappe'}
+            'el_mappe_schutz': 'el_mappe', 'el_blatt_schutz': 'el_blatt'}
 
 # Kind-Tabellen, die wie Nachweise an einem festen Elternteil haengen: (Elterntabelle, Fremdschluessel, Nachtrag-Spalte,
 # Text fest, Text Nachtrag).

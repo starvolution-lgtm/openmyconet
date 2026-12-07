@@ -34,14 +34,18 @@
   <h3>Kettenanker</h3>
   <p class="e-leise">Jeden Tag wird <b>ein</b> Anker gespeichert – <b>auch wenn sich nichts geändert hat</b> (sobald es Eigenleistungsdaten gibt): das Ende der Eintragskette, der
     Ergebnis-Kette, der Bewertungsversionen und der Jahresstände sowie je eine Prüfsumme über alle nachgereichten Nachweise und
-    alle Stufen-Vorgänge. Einmal je Woche kommt der neueste per Mail (zusammen mit dem Finanzanker); das MCC holt alle Anker bei
+    alle Stufen-Vorgänge. Seit Stufe EL3c1 dazu die <b>Mappen-Wurzel</b>: ein gesalzener Hash-Baum über jeden einzelnen
+    unveränderlichen Baustein (Einträge, Nachweise, Stufen-Vorgänge, Ergebnis-Ereignisse, Fundstellen, Sätze,
+    Bewertungsversionen, Jahresstände). Mit ihr lässt sich in einer Nachweismappe für jeden enthaltenen Inhalt
+    nachrechnen, dass er in dieser Wurzel steckt – ohne Ausgeschlossenes preiszugeben. Gilt erst ab dem Anker, dessen
+    Wurzel den Inhalt enthält (keine rückwirkende Datierung). Einmal je Woche kommt der neueste per Mail (zusammen mit dem Finanzanker); das MCC holt alle Anker bei
     „↻ Prüfen“ ab und meldet jede Abweichung rot.
     {% if versendet[0] %}Zuletzt per Mail: Anker vom {{ versendet[0].datum.strftime('%d.%m.%Y') }}.{% endif %}</p>
   {% if not versendet[0] %}<div class="e-kasten gelb"><b>Erstverankerung ausstehend:</b> Noch kein Anker per Mail versandt – bis dahin liegt
     kein Anker außerhalb des Servers, eine externe Prüfung hat noch nicht stattgefunden. Die Liste unten ist nur intern geprüft.</div>{% endif %}
   {% if anker %}
   <table>
-    <tr><th>Datum</th><th>Einträge</th><th>Ergebnis-Kette</th><th>BW</th><th>Jahresstände</th><th>Nachgereicht</th><th>Stufen-Vorgänge</th></tr>
+    <tr><th>Datum</th><th>Einträge</th><th>Ergebnis-Kette</th><th>BW</th><th>Jahresstände</th><th>Nachgereicht</th><th>Stufen-Vorgänge</th><th>Mappen-Wurzel</th></tr>
     {% for a in anker %}
     <tr><td class="e-mono">{{ a.datum.strftime('%d.%m.%Y') }}</td>
       <td class="e-mono">Nr. {{ a.eintrag_nr or 0 }} <span class="e-leise">{{ (a.eintrag_pruefsumme or '')[:12] }}</span></td>
@@ -49,7 +53,8 @@
       <td class="e-mono">{{ 'BW-%d'|format(a.bw_nr) if a.bw_nr else '–' }}</td>
       <td class="e-mono">Nr. {{ a.stand_nr or 0 }} <span class="e-leise">{{ (a.stand_pruefsumme or '')[:12] }}</span></td>
       <td class="e-mono">{{ a.nachweis_anzahl }} <span class="e-leise">{{ a.nachweis_liste[:12] }}</span></td>
-      <td class="e-mono">{{ a.stufe_anzahl }} <span class="e-leise">{{ a.stufe_liste[:12] }}</span></td></tr>
+      <td class="e-mono">{{ a.stufe_anzahl }} <span class="e-leise">{{ a.stufe_liste[:12] }}</span></td>
+      <td class="e-mono">{% if a.wurzel %}{{ a.blatt_anzahl }} <span class="e-leise">{{ a.wurzel[:12] }}</span>{% else %}<span class="e-leise">– (vor EL3c1)</span>{% endif %}</td></tr>
     {% endfor %}
   </table>
   {% else %}<p class="e-leise">Noch kein Kettenanker (der erste entsteht beim nächsten täglichen Lauf, danach jeden Tag einer).</p>{% endif %}
