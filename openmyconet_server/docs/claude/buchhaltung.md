@@ -388,7 +388,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   und Jahreszahlen byte-gleich) + 3 PG-Paralleltests (prüfen auch: saubere Ablehnung statt DB-Fehler). Gegenproben
   G01–G30. Vorschau: launch.json `stufe-el2b-vorschau` (5110).
 
-## Eigenleistung Stufe EL3a (freigegeben 07.12.2026; Plan `Arbeitsleistung/EL3_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL3a_Pruefung/`)
+## Eigenleistung Stufe EL3a (freigegeben + live 07.12.2026, 3f7bc57; Plan `Arbeitsleistung/EL3_Umsetzungsplan.md`, Bericht `Arbeitsleistung/Stufe_EL3a_Pruefung/`)
 - Code: `omn/eigenleistung_jahresstand.py` (Modul `JS`), `omn/eigenleistung_anker.py` (`EA`),
   `omn/eigenleistung_wiederherstellung.py` (`EW`), `omn/anker_ausgabe.py` (`flask anker-ausgeben`),
   Admin `omn/admin/eigenleistung_jahresstand.py` (`/admin/eigenleistung/jahresstaende`,
@@ -441,7 +441,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   Werkzeug Ende-zu-Ende) + 4 PG-Paralleltests; `_App/tests/test_anker_ablage.py`.
 
 ## Offen
-- **EL3a technisch freigegeben 07.12.2026** (Robby, alle sechs Durchsicht-Punkte erfüllt). **Betriebliche Abnahme**
+- **EL3a technisch freigegeben + live 07.12.2026** (3f7bc57; Staging + Prod lesend geprüft: Migration f1c6a9d3e7b2, drei leere Tabellen + 3 neue Trigger, `flask anker-ausgeben` ok, Zahlungen aus). **Betriebliche Abnahme**
   des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy
   (blockiert EL3b nicht). Beim nächsten MCC-Prüflauf die lokale Ankerablage beider Bereiche prüfen.
 - **Verbindlich für EL3b/EL3c (Robby 07.12.2026, Plan-Auflagen A9–A12):** paketweiter Vertraulichkeitsschutz
