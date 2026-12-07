@@ -488,7 +488,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - Tests `test_eigenleistung_el3b.py` (35, SQLite + PG) + `test_eigenleistung_el3b_parallel_pg.py` (2, nur PG),
   Gegenproben G01–G36 im Bericht (G25 nur PG).
 
-## Eigenleistung Stufe EL3c1 – Mappen-Wurzel (umgesetzt + freigegeben 07.12.2026, Deploy ausstehend; Plan `Arbeitsleistung/EL3c_Umsetzungsplan.md` (freigegeben 07.12.2026, Variante A, P1–P5, Verfahren in Abschnitt 8), Bericht `Arbeitsleistung/Stufe_EL3c1_Pruefung/`)
+## Eigenleistung Stufe EL3c1 – Mappen-Wurzel (freigegeben + live 07.12.2026, 2a0c9de; Plan `Arbeitsleistung/EL3c_Umsetzungsplan.md` (freigegeben 07.12.2026, Variante A, P1–P5, Verfahren in Abschnitt 8), Bericht `Arbeitsleistung/Stufe_EL3c1_Pruefung/`)
 - **Spezifikation 16.6 ersetzt** (Robby 07.12.2026): statt Vorgänger-Prüfsumme + „Nummer + Prüfsumme“ der übrigen
   Glieder (verletzte V1/V3/V4) ein **gesalzener Hash-Baum** je Rechtsträger; Wurzel in jedem neuen Anker
   (`el_anker.blatt_anzahl`, `wurzel`, `wurzel_verfahren`). Lineare Ketten bleiben unverändert.
@@ -537,7 +537,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   benennen; interne Datenintegrität und Übereinstimmung mit einem unabhängig vorliegenden externen Anker getrennt
   ausweisen. Zahlungs- und Rechnungsfreigabe bleibt aus.
 - **EL3b live 07.12.2026** (304c133, CI grün; Staging + Prod lesend geprüft: Migration a7d2e9c4b1f8 head, `el_mappe` leer + Spalte `summen` + Trigger `el_mappe_schutz`, Journal ohne Fehler, Zahlungen aus). Als Nächstes: EL3c. **Verbindlich für EL3c (Robby 07.12.2026):** paketweiter Vertraulichkeitsschutz; gefilterte Summen als Voreinstellung; keine individuellen Prüfsummen ausgeschlossener Inhalte; ehrliche, differenzierte Aussagen zur kryptografischen Überprüfbarkeit (Manifest / externer Anker / Verbindung Inhalt↔Anker getrennt); unabhängige Prüfung der Nachweismappe ohne Serverzugriff. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
-- **EL3c1 technisch freigegeben 07.12.2026** (Robby, keine weiteren Änderungswünsche). Nach dem Deploy: den ersten
+- **EL3c1 technisch freigegeben + live 07.12.2026** (2a0c9de, CI grün; Staging + Prod lesend geprüft: Migration b4e8c2f6a9d1 head, `el_blatt` leer + Trigger `el_blatt_schutz`, drei leere Ankerspalten, `anker_pruefen` leer, Journal ohne Fehler, Zahlungen aus). Noch offen: den ersten
   regulären Anker mit Mappen-Wurzel (Blattzahl, Wurzel, Prüfseite grün) und seine lokale Ablage im MCC prüfen, sobald
   Eigenleistungsdaten vorhanden sind. Danach grünes Licht für **EL3c2** – verbindliche Auflagen im Umsetzungsplan 8.5
   (Querverweise/Beziehungen zu ausgeschlossenen Bausteinen auf Vertraulichkeit prüfen; nicht kryptografisch
