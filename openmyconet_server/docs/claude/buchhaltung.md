@@ -576,7 +576,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   Nachbesserung: Freitext-Unterdrückung (+ Gegenprobe mit enthaltenem Eintrag), Stufen-Vorgänge ohne/mit Auswahl,
   gefälschtes „bestätigt“, Aussagekraft einheitlich in allen Dateien (76 Tests).
 
-## Stufe B4a/EL4a – Veröffentlichungsstände „Finanzen & Transparenz“, intern (umgesetzt 08.12.2026, **freigegeben 08.12.2026** inkl. der sechs Entscheidungen und der gemeinsamen Alt-Prüfung; Plan `Buchhaltung/B4_EL4_Umsetzungsplan.md` Abschnitt 10 mit Antworten 1–9 + P1–P6, Bericht `Buchhaltung/Stufe_B4a_EL4a_Pruefung/`)
+## Stufe B4a/EL4a – Veröffentlichungsstände „Finanzen & Transparenz“, intern (umgesetzt 08.12.2026, **freigegeben + live 08.12.2026**, 26180dd, Staging + Prod lesend geprüft: Migration c5f1a8e3d2b7 head, vier Trigger, Ankerspalten, Admin-Seiten 200, **0 Stände**, Zahlungen aus; inkl. der sechs Entscheidungen und der gemeinsamen Alt-Prüfung; Plan `Buchhaltung/B4_EL4_Umsetzungsplan.md` Abschnitt 10 mit Antworten 1–9 + P1–P6, Bericht `Buchhaltung/Stufe_B4a_EL4a_Pruefung/`)
 - **Nichts wird öffentlich.** Keine öffentliche Route/Datei. `V.freigeben()` verlangt JSON + PDF in 5 Sprachen
   (`V.DATEIEN_SOLL`); die Erzeuger-Registry `V.DATEI_ERZEUGER` ist bis B4b/EL4b **leer** → jede Freigabe wird
   abgelehnt (P5). Tests setzen einen Ersatz-Erzeuger per `monkeypatch.setitem`. Nie einen Teilstand anlegen.
