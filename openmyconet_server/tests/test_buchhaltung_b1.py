@@ -138,7 +138,10 @@ def test_trigger_schuetzen_festgeschriebene_buchung(admin, app):
     assert trigger_vorhanden(db.session.connection()) == {'buchung_fest_schutz', 'beleg_fest_schutz',
                                                           'zuordnung_fest_schutz', 'abgleich_schutz',
                                                           'jahresabschluss_schutz',
-                                                          'abgleich_widerruf_schutz'}   # B3a: drei neue
+                                                          'abgleich_widerruf_schutz',   # B3a: drei neue
+                                                          'fin_veroeffentlichung_schutz',  # B4a: drei neue
+                                                          'veroeffentlichung_datei_schutz',
+                                                          'veroeffentlichung_rueckzug_schutz'}
     with pytest.raises(DatabaseError):
         db.session.execute(db.text('UPDATE buchung SET betrag_cent = 1 WHERE id = :i'), {'i': b.id})
         db.session.flush()

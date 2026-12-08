@@ -74,10 +74,27 @@ EINSTELLUNGEN = {
                            min=1, max=168),
     'el_grenze_monat': Def(260, 'ganzzahl', 'eigenleistung', 'Hinweis ab Stunden je Monat', 'nur ein Hinweis',
                            min=1, max=744),
+    # --- Veroeffentlichung (Stufe B4a/EL4a, 08.12.2026): Schutz vor Rueckrechnung, Mindestwerte nie unter 3 ---
+    'oeffentlich_min_buchungen': Def(3, 'ganzzahl', 'veroeffentlichung', 'Mindestens Buchungen bzw. Einträge je Zahl',
+                                     'Gilt für jeden gemeinsamen Baustein aller veröffentlichten Zahlen.', min=3, max=100),
+    'oeffentlich_min_unterstuetzer': Def(3, 'ganzzahl', 'veroeffentlichung', 'Mindestens unterschiedliche Unterstützer',
+                                         'bzw. externe Personen. Mehrere Buchungen desselben Unterstützers zählen '
+                                         'als einer.', min=3, max=100),
+    'oeffentlich_abstand_tage': Def(30, 'ganzzahl', 'veroeffentlichung', 'Abstand vorläufiger Stände',
+                                    'Tage zwischen zwei vorläufigen Ständen desselben Jahres (Zusatzmaßnahme, kein '
+                                    'Schutznachweis).', min=30, max=366),
+    'el_wert_oeffentlich': Def(False, 'schalter', 'veroeffentlichung', 'Wert der Eigenleistung veröffentlichen',
+                               'Gesperrt bis zur Klärung (Beratungsfrage 13.5). Einschalten nur mit Grundlage.'),
+    'el_wert_grundlage': Def('', 'text', 'veroeffentlichung', 'Grundlage der Wert-Veröffentlichung',
+                             'Pflicht beim Einschalten, z. B. „Auskunft Steuerberatung vom …“.', max=300),
 }
 
+# Schalter, die nur mit eingetragener Grundlage eingeschaltet werden duerfen: schalter -> grundlage-Feld.
+GRUNDLAGE = {'zahlungen_freigegeben': 'zahlungen_grundlage', 'el_wert_oeffentlich': 'el_wert_grundlage'}
+
 GRUPPEN = (('zahlung', 'Zahlungen + Rechnungen'), ('sporist', 'Sporists'), ('umsatz', 'Umsatzüberwachung'),
-           ('belege', 'Aufbewahrung der Belege'), ('eigenleistung', 'Eigenleistung (kalkulatorisch)'))
+           ('belege', 'Aufbewahrung der Belege'), ('eigenleistung', 'Eigenleistung (kalkulatorisch)'),
+           ('veroeffentlichung', 'Veröffentlichung (Finanzen & Transparenz)'))
 
 # Interne Merker (nicht auf der Einstellungsseite): bereits verschickte Umsatzwarnungen je Jahr.
 _INTERN_PRAEFIX = '_'

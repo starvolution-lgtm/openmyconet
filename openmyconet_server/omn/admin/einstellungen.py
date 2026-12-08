@@ -1,6 +1,7 @@
 """Admin: Einstellungen (/admin/einstellungen), seit 03.12.2026 (Stufe A, Spezifikation im Kontrollzentrum
 03_Website_Backend/Buchhaltung). Nur Superadmin. Jede Aenderung einzeln im Audit-Log mit altem und neuem Wert;
-Einschalten von „Zahlungen + Rechnungen freigegeben“ nur mit Grundlage (Pflichtfeld)."""
+Einschalten von „Zahlungen + Rechnungen freigegeben“ und (seit B4a) „Wert der Eigenleistung veröffentlichen“ nur
+mit Grundlage (Pflichtfeld, E.GRUNDLAGE)."""
 import os
 import tempfile
 from datetime import date
@@ -24,8 +25,9 @@ def _gruppen():
 def einstellungen_admin():
     if request.method == 'POST':
         neu, fehler = {}, []
+        grundlagen = set(E.GRUNDLAGE.values())
         for schluessel in E.EINSTELLUNGEN:
-            if schluessel == 'zahlungen_grundlage':
+            if schluessel in grundlagen:
                 continue
             try:
                 neu[schluessel] = E.eingabe_lesen(schluessel, request.form.get(schluessel))
@@ -35,11 +37,13 @@ def einstellungen_admin():
             fehler.append('Jahresbeitrag: „mindestens“ darf nicht größer sein als „höchstens“.')
         if not fehler and neu['rechnung_hinweis_art'] == 'eigen' and not neu['rechnung_hinweis_text']:
             fehler.append('Bei „eigener Text“ bitte den Hinweistext eintragen.')
-        grundlage = (request.form.get('zahlungen_grundlage') or '').strip()[:300]
-        einschalten = neu.get('zahlungen_freigegeben') and not E.zahlungen_freigegeben()
-        if not fehler and einschalten and len(grundlage) < 10:
-            fehler.append('Zum Einschalten von „Zahlungen und Rechnungen“ bitte die Grundlage angeben '
-                          '(z. B. „Auskunft Finanzamt Hanau vom …“).')
+        einschalten = {}
+        for schalter, feld in E.GRUNDLAGE.items():
+            if neu.get(schalter) and not E.wert(schalter):
+                einschalten[schalter] = (request.form.get(feld) or '').strip()[:300]
+                if not fehler and len(einschalten[schalter]) < 10:
+                    fehler.append(f'Zum Einschalten von „{E.EINSTELLUNGEN[schalter].titel}“ bitte die Grundlage '
+                                  'angeben (z. B. „Auskunft … vom …“).')
         if fehler:
             for f in fehler:
                 flash(f, 'error')
@@ -50,13 +54,13 @@ def einstellungen_admin():
             if w != E.wert(schluessel):
                 alt = E.setzen(schluessel, w, von)
                 geaendert.append((schluessel, alt, w))
-        if einschalten:
-            E.setzen('zahlungen_grundlage', grundlage, von)
+        for schalter, grundlage in einschalten.items():
+            E.setzen(E.GRUNDLAGE[schalter], grundlage, von)
         db.session.commit()
         for schluessel, alt, w in geaendert:
             ziel = f'{schluessel}: {E.anzeige(schluessel, alt)} → {E.anzeige(schluessel, w)}'
-            if schluessel == 'zahlungen_freigegeben' and w:
-                ziel += f' (Grundlage: {grundlage})'
+            if schluessel in einschalten:
+                ziel += f' (Grundlage: {einschalten[schluessel]})'
             protokollieren('einstellung_geaendert', ziel)
         flash(f'{len(geaendert)} Einstellung(en) gespeichert.' if geaendert else 'Keine Änderung.', 'info')
         return redirect(url_for('admin.einstellungen_admin'))

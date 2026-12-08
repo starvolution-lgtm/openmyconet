@@ -85,11 +85,19 @@ def _dateien(daten):
 def _pdf_klartext(pdf):
     """Alle (entpackten) Inhaltsstroeme + Metadaten des PDF als Text -- fuer die Suche nach Ausgeschlossenem."""
     teile = [pdf]
-    for m in re.finditer(rb'stream\r?\n(.*?)\r?\nendstream', pdf, re.S):
+    for m in re.finditer(rb'(?<!end)stream\r?\n', pdf):
+        # Ab dem Stream-Anfang entpacken, bis der zlib-Strom selbst endet. Vorher wurde per Suchmuster bis
+        # „\r?\nendstream“ ausgeschnitten: endeten die gepackten Bytes zufaellig auf \r, fehlte ein Byte, das
+        # Entpacken scheiterte und Text im PDF wurde uebersehen (Test wackelte, je nach Zufallsinhalt).
+        d = zlib.decompressobj()
         try:
-            teile.append(zlib.decompress(m.group(1)))
+            inhalt = d.decompress(pdf[m.end():])
+            if d.eof:
+                teile.append(inhalt)
+                continue
         except zlib.error:
-            teile.append(m.group(1))
+            pass
+        teile.append(pdf[m.end():pdf.find(b'endstream', m.end())])
     return b'\n'.join(teile).decode('latin-1')
 
 

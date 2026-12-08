@@ -11,6 +11,9 @@ Geschuetzt:
 - erstattung_zuordnung: UPDATE/DELETE, sobald die Erstattung fest ist.
 - Stufe B3: fin_abgleich, fin_jahresabschluss und fin_abgleich_widerruf: nie UPDATE/DELETE; ein Kontoauszug-Beleg (abgleich_id gesetzt) ist
   wie ein Beleg einer festen Buchung geschuetzt.
+- Stufe B4a: fin_veroeffentlichung, veroeffentlichung_datei und veroeffentlichung_rueckzug: nie UPDATE/DELETE
+  (Veroeffentlichungsstaende, ihre Dateien und Rueckzuege werden nur angehaengt; die Datei- und Rueckzugstabelle gilt
+  fuer beide Bereiche).
 
 Reines SQL ohne App-Import: wird von models.py (create_all, Tests) und von der Migration aufgerufen.
 ACHTUNG SQLite: ein Alembic-batch-Umbau dieser Tabellen baut sie neu und verliert die Trigger -- jede
@@ -20,11 +23,14 @@ schutz_anlegen(op.get_bind()) auf. Die Pruefseite meldet fehlende Trigger (trigg
 from sqlalchemy import text
 
 TRIGGER = ('buchung_fest_schutz', 'beleg_fest_schutz', 'zuordnung_fest_schutz', 'abgleich_schutz',
-           'jahresabschluss_schutz', 'abgleich_widerruf_schutz')
+           'jahresabschluss_schutz', 'abgleich_widerruf_schutz', 'fin_veroeffentlichung_schutz',
+           'veroeffentlichung_datei_schutz', 'veroeffentlichung_rueckzug_schutz')
 # welche Tabelle ein Trigger braucht (aeltere Migrationen laufen, bevor es die B3-Tabellen gibt)
 _TABELLE = {'buchung_fest_schutz': 'buchung', 'beleg_fest_schutz': 'beleg', 'zuordnung_fest_schutz': 'erstattung_zuordnung',
             'abgleich_schutz': 'fin_abgleich', 'jahresabschluss_schutz': 'fin_jahresabschluss',
-            'abgleich_widerruf_schutz': 'fin_abgleich_widerruf'}
+            'abgleich_widerruf_schutz': 'fin_abgleich_widerruf', 'fin_veroeffentlichung_schutz': 'fin_veroeffentlichung',
+            'veroeffentlichung_datei_schutz': 'veroeffentlichung_datei',
+            'veroeffentlichung_rueckzug_schutz': 'veroeffentlichung_rueckzug'}
 
 _BELEG_FEST = "(SELECT status FROM buchung WHERE id = OLD.buchung_id) = 'fest'"
 _BELEG_FEST_B3 = "((SELECT status FROM buchung WHERE id = OLD.buchung_id) = 'fest' OR OLD.abgleich_id IS NOT NULL)"

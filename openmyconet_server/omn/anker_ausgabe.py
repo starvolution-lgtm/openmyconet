@@ -14,6 +14,14 @@ from omn.models import FinKettenanker, Rechtstraeger
 FORMAT = 1
 
 
+def veroeffentlichung_felder(a):
+    """Stufe B4a/EL4a: Ende der Kette der Veroeffentlichungen -- NUR bei Ankern, die eines tragen (das MCC vergleicht
+    mit der Ablage byte-genau; aeltere Anker behalten genau ihre bisherige Ausgabe)."""
+    if a.veroeffentlichung_nr is None and a.veroeffentlichung_pruefsumme is None:
+        return {}
+    return {'veroeffentlichung_nr': a.veroeffentlichung_nr, 'veroeffentlichung_pruefsumme': a.veroeffentlichung_pruefsumme}
+
+
 def ausgabe():
     erg = {'format': FORMAT, 'zeit': B.jetzt().isoformat(), 'finanzen': {}, 'eigenleistung': {},
            'pruefung': {'finanzen': [], 'eigenleistung': []}}
@@ -26,7 +34,7 @@ def ausgabe():
         from omn import eigenleistung_anker as EA
     for rt in Rechtstraeger.query.order_by(Rechtstraeger.id):
         erg['finanzen'][rt.kurz] = [{'datum': a.datum.isoformat(), 'kette_nr': a.kette_nr, 'nummer': a.nummer,
-                                     'pruefsumme': a.pruefsumme}
+                                     'pruefsumme': a.pruefsumme, **veroeffentlichung_felder(a)}
                                     for a in FinKettenanker.query.filter_by(rechtstraeger_id=rt.id)
                                     .order_by(FinKettenanker.datum)]
         erg['pruefung']['finanzen'] += [f'{rt.kurz}: {f}' for f in Z.anker_pruefen(rt)]

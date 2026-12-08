@@ -1,0 +1,35 @@
+{# Pruefbericht einer Vorschau (B4a/EL4a) -- nur intern. Erwartet: e (Entwurf), status_text, grund_text. #}
+{% set pb = e.pruefbericht %}
+<div class="e-abschnitt">
+  <h3>Prüfbericht – Schutz vor Rückrechnung</h3>
+  <p><span class="badge {{ 'e-zustand-verarbeitet' if pb.status == 'vollstaendig' else ('e-zustand-ungeklaert' if pb.status == 'reduziert' else 'e-zustand-fehler') }}">{{ status_text[pb.status] }}</span></p>
+  <p class="e-leise">Geprüft wird jede Zahl zusammen mit allen anderen Zahlen dieses Stands und mit allen
+    {{ pb.verglichen_mit }} bisher veröffentlichten Ständen (auch zurückgezogenen, über alle Jahre): Gesamtsummen,
+    Übertrag, Geldbestand, frei verfügbare Mittel, Teilsummen und Anteile. Jeder gemeinsame Baustein braucht mindestens
+    {{ pb.min_buchungen }} Buchungen bzw. Einträge und – bei Geld oder Arbeit Dritter – mindestens
+    {{ pb.min_unterstuetzer }} unterschiedliche Unterstützer bzw. Personen. Eine Bestätigung kann das nicht übergehen;
+    das System fasst zusammen, blendet aus oder stellt zurück.</p>
+  {% if pb.gruende %}
+  <p><b>Ohne Maßnahmen wären {{ pb.gruende|length }} Baustein(e) erkennbar:</b></p>
+  <ul>
+    {% for g in pb.gruende %}<li>{{ grund_text[g.grund] }} ({{ g.bausteine }} Buchung(en)/Eintrag/Einträge) – betrifft:
+      {{ g.zeilen|join(', ') or 'nur frühere Stände' }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if pb.schritte %}
+  <p><b>Angewendet:</b></p>
+  <ol>{% for s in pb.schritte %}<li>{{ s }}</li>{% endfor %}</ol>
+  {% endif %}
+  {% if pb.rest %}
+  <div class="e-kasten e-rot"><b>Nicht auflösbar:</b> mindestens ein Baustein bliebe erkennbar, z. B. durch einen früheren
+    Stand. Dieser Stand wird zurückgestellt.</div>
+  {% endif %}
+  {% if pb.alt %}
+  <div class="e-kasten e-rot"><b>Rückzug prüfen:</b> {{ pb.alt|length }} Baustein(e) sind schon aus früheren Ständen
+    erkennbar (z. B. nach einer späteren Vertraulich-Stufung). Der neue Stand macht sie nicht erkennbarer; die früheren
+    Stände sollten zurückgezogen werden.
+    <ul>{% for g in pb.alt %}<li>{{ grund_text[g.grund] }} ({{ g.bausteine }})</li>{% endfor %}</ul></div>
+  {% endif %}
+  {% if pb.vertraulich_ausgeschlossen %}<p>Vertraulich eingestufte Einträge ausgeschlossen: {{ pb.vertraulich_ausgeschlossen }}.</p>{% endif %}
+  <p class="e-leise">{{ pb.zusatz }}</p>
+</div>

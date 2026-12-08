@@ -1,0 +1,72 @@
+{% extends "buchhaltung_base.html" %}
+{% block finanzen %}
+<div class="e-kopfzeile"><h2>Veröffentlichung „Finanzen &amp; Transparenz“ – {{ jahr }}</h2>
+  <form method="get" class="e-inline"><label>Jahr <input type="number" name="jahr" value="{{ jahr }}" min="2000" max="{{ B.heute().year }}"></label>
+    <button type="submit">Anzeigen</button></form></div>
+
+<div class="e-kasten">Hier entsteht ein <b>unveränderlicher Veröffentlichungsstand</b> der Finanzen – getrennt von der
+  Eigenleistung. Nichts wird öffentlich, solange du nicht ausdrücklich freigibst. In Stufe B4a gibt es noch keine
+  öffentliche Seite: ein Stand entsteht erst vollständig mit JSON und PDF in allen fünf Sprachen (Stufe B4b).</div>
+
+<div class="e-abschnitt">
+  <h3>Vorschau: {{ V.ART_TEXT[e.art] }}er Stand zum {{ e.stichtag.strftime('%d.%m.%Y') }}</h3>
+  <p class="e-leise">Grundlage: Buchungskette bis Nr. {{ e.positionen.kette_bis }}{% if e.art == 'endgueltig' %}, Jahresabschluss {{ jahr }}{% endif %}.
+    Gezeigt werden genau diese Zahlen, auf volle Euro gerundet.</p>
+  {% if e.anzeige %}
+  <table class="e-gegen">
+    <thead><tr><th>Zahl</th><th class="e-betrag">öffentlich</th><th class="e-betrag">exakt (intern)</th></tr></thead>
+    <tbody>
+    {% for z in e.anzeige %}<tr><td>{{ z.titel }}</td><td class="e-betrag">{{ '{:,}'.format(z.euro).replace(',', '.') }} €</td>
+      <td class="e-betrag e-leise">{{ z.cent|euro }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>Keine Zahl wäre geschützt.</p>{% endif %}
+  {% if e.weitere_e %}<p>Unter „Einnahmen – weitere“: {{ e.weitere_e|join(', ') }}</p>{% endif %}
+  {% if e.weitere_a %}<p>Unter „Weitere Ausgaben“: {{ e.weitere_a|join(', ') }}</p>{% endif %}
+  {% if e.ausgeblendet %}<p>Ausgeblendet: {{ e.ausgeblendet|join(', ') }}</p>{% endif %}
+</div>
+
+{% include "_veroeffentlichung_bericht.html" %}
+
+<div class="e-abschnitt">
+  <h3>Strenger machen</h3>
+  <p class="e-leise">Die Auswahl kann nur zusätzlich zusammenfassen oder ausblenden – nie einen Schutz aufheben.</p>
+  <form method="get" class="e-formular">
+    <input type="hidden" name="jahr" value="{{ jahr }}">
+    <label class="e-haken"><input type="checkbox" name="eigene_frei" value="1"{% if o.eigene_frei %} checked{% endif %}>
+      <span>Meine eigenen Angaben freigeben (private Geldleistung: Einlagen und privat bezahlt ohne Erstattung) – auch ohne drei Unterstützer. Der Schutz Dritter bleibt.</span></label>
+    {% if e.wahl_e %}<p><b>Einnahmen unter „weitere“ zusammenfassen:</b>
+      {% for f, t in e.wahl_e %}<label class="e-haken"><input type="checkbox" name="weitere_e" value="{{ f }}"{% if f in o.weitere_e %} checked{% endif %}><span>{{ t }}</span></label>{% endfor %}</p>{% endif %}
+    {% if e.wahl_a %}<p><b>Ausgaben unter „Weitere Ausgaben“ zusammenfassen:</b>
+      {% for k, t, oeff in e.wahl_a %}<label class="e-haken"><input type="checkbox" name="weitere_a" value="{{ k }}"{% if k in o.weitere_a or not oeff %} checked{% endif %}{% if not oeff %} disabled{% endif %}><span>{{ t }}{% if not oeff %} (nicht öffentlich – immer unter „Weitere“){% endif %}</span></label>{% endfor %}</p>{% endif %}
+    <p><b>Zusätzlich ausblenden:</b>
+      {% for z in VF.SUMMEN %}<label class="e-haken"><input type="checkbox" name="aus" value="{{ z }}"{% if z in o.aus %} checked{% endif %}><span>{{ VF.TITEL[z] }}</span></label>{% endfor %}</p>
+    <button type="submit">Vorschau neu berechnen</button>
+  </form>
+</div>
+
+<div class="e-abschnitt">
+  <h3>Freigeben</h3>
+  {% if e.fehler %}<div class="e-kasten e-rot">{% for f in e.fehler %}<p>{{ f }}</p>{% endfor %}</div>{% endif %}
+  {% if e.pruefbericht.status == 'zurueckstellen' %}
+  <p>Kein Stand möglich – <b>zurückstellen</b>.</p>
+  {% else %}
+  <form method="post" action="{{ url_for('admin.buchhaltung_veroeffentlichung_freigeben') }}" class="e-formular js-confirm-submit"
+        data-confirm="Genau diesen Stand freigeben? Er ist danach unveränderlich.">
+    <input type="hidden" name="jahr" value="{{ jahr }}">
+    <input type="hidden" name="vorschau_sha" value="{{ e.vorschau_sha }}">
+    {% if o.eigene_frei %}<input type="hidden" name="eigene_frei" value="1">{% endif %}
+    {% for f in o.weitere_e %}<input type="hidden" name="weitere_e" value="{{ f }}">{% endfor %}
+    {% for k in o.weitere_a %}<input type="hidden" name="weitere_a" value="{{ k }}">{% endfor %}
+    {% for z in o.aus %}<input type="hidden" name="aus" value="{{ z }}">{% endfor %}
+    <label class="e-haken"><input type="checkbox" name="bestaetigt" value="1" required>
+      <span>Ich habe die Vorschau geprüft und gebe genau diesen Stand frei.</span></label>
+    <button type="submit">Stand freigeben</button>
+  </form>
+  <p class="e-leise">Prüfsumme der Vorschau: <span class="e-mono">{{ e.vorschau_sha[:16] }}…</span> – ändert sich bis zum
+    Freigeben etwas, wird abgelehnt.</p>
+  {% endif %}
+</div>
+
+{% with bereich='fin' %}{% include "_veroeffentlichung_staende.html" %}{% endwith %}
+{% endblock %}

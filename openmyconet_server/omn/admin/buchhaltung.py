@@ -21,7 +21,8 @@ UNTERSEITEN = (('admin.buchhaltung_uebersicht', 'Übersicht'), ('admin.buchhaltu
                ('admin.buchhaltung_neu', '+ Neue Buchung'), ('admin.buchhaltung_sammel', 'Sammelerfassung'),
                ('admin.buchhaltung_eingaenge', 'Zahlungseingänge'),
                ('admin.buchhaltung_belege', 'Belege'), ('admin.buchhaltung_abgleich', 'Abgleich'),
-               ('admin.buchhaltung_jahr', 'Jahresübersicht'), ('admin.buchhaltung_pruefung', 'Prüfung'),
+               ('admin.buchhaltung_jahr', 'Jahresübersicht'), ('admin.buchhaltung_veroeffentlichung', 'Veröffentlichung'),
+               ('admin.buchhaltung_pruefung', 'Prüfung'),
                ('admin.buchhaltung_stammdaten', 'Kategorien & Konten'))
 
 

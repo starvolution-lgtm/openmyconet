@@ -147,6 +147,11 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/eigenleistung/export/erzeugen',
     # Nachweismappe (Stufe EL3c2, 08.12.2026)
     '/admin/eigenleistung/mappe/erzeugen',
+    # Veroeffentlichung „Finanzen & Transparenz“ (Stufe B4a/EL4a, 08.12.2026)
+    '/admin/buchhaltung/veroeffentlichung/freigeben',
+    '/admin/eigenleistung/veroeffentlichung/freigeben',
+    '/admin/veroeffentlichung/fin/1/zurueckziehen',
+    '/admin/veroeffentlichung/el/1/zurueckziehen',
 ]
 
 

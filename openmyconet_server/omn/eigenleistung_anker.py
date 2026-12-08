@@ -102,8 +102,11 @@ def anker_speichern(rt, heute=None):
         return None
     jetzt = EL.jetzt()
     liste = BL.nachziehen(rt, jetzt)
+    from omn import veroeffentlichung as V
+    v_nr, v_summe = V.ende('el', rt)           # Stufe EL4a: Ende der Kette der EL-Veroeffentlichungen
     a = ElAnker(rechtstraeger_id=rt.id, datum=heute, erstellt_am=jetzt, blatt_anzahl=len(liste),
-                wurzel=MB.wurzel(liste), wurzel_verfahren=MB.VERFAHREN, **werte)
+                wurzel=MB.wurzel(liste), wurzel_verfahren=MB.VERFAHREN, veroeffentlichung_nr=v_nr,
+                veroeffentlichung_pruefsumme=v_summe, **werte)
     db.session.add(a)
     db.session.commit()
     return a
@@ -157,7 +160,8 @@ def anker_pruefen_einzeln(rt, a, neu_gerechnet=None, memo=None):
         fehler.append(f'Anker vom {tag}: Stufen-Vorgänge bis ID {a.stufe_bis} passen nicht mehr.')
     if a.wurzel is not None or a.blatt_anzahl is not None or a.wurzel_verfahren is not None:
         fehler += _wurzel_pruefen(rt, a, tag, neu_gerechnet, memo)
-    return fehler
+    from omn import veroeffentlichung as V
+    return fehler + V.anker_pruefen('el', rt, [a])
 
 
 def _wurzel_pruefen(rt, a, tag, neu_gerechnet, memo):
@@ -243,7 +247,8 @@ def mail_zeilen(rt, a):
         f'  Stufen-Vorgänge bis ID {a.stufe_bis} ({a.stufe_anzahl}): {a.stufe_liste}',
         (f'  Mappen-Wurzel (Verfahren {a.wurzel_verfahren}, {a.blatt_anzahl} Bausteine): {a.wurzel}' if a.wurzel
          else '  Mappen-Wurzel: – (Anker von vor Stufe EL3c1)'),
-    ]
+    ] + ([f'  Veröffentlichungsstände: Nr. {a.veroeffentlichung_nr} · {a.veroeffentlichung_pruefsumme}']
+         if a.veroeffentlichung_nr else [])
 
 
 def ausgabe(a):
@@ -253,7 +258,12 @@ def ausgabe(a):
             'bw_pruefsumme': a.bw_pruefsumme, 'stand_nr': a.stand_nr, 'stand_pruefsumme': a.stand_pruefsumme,
             'nachweis_bis': a.nachweis_bis, 'nachweis_anzahl': a.nachweis_anzahl, 'nachweis_liste': a.nachweis_liste,
             'stufe_bis': a.stufe_bis, 'stufe_anzahl': a.stufe_anzahl, 'stufe_liste': a.stufe_liste,
-            **wurzel_felder(a)}
+            **wurzel_felder(a), **veroeffentlichung_felder(a)}
+
+
+def veroeffentlichung_felder(a):
+    from omn.anker_ausgabe import veroeffentlichung_felder as felder
+    return felder(a)
 
 
 def wurzel_felder(a):

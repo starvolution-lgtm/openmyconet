@@ -36,6 +36,7 @@ import os
 from omn import buchhaltung as B
 from omn import eigenleistung_wiederherstellung as EW
 from omn import jahresabschluss as J
+from omn import veroeffentlichung as V
 from omn.extensions import db
 from omn.models import (Beleg, Buchung, FinAbgleich, FinAbgleichWiderruf, FinJahresabschluss, FinKettenanker,
                         Rechtstraeger)
@@ -70,6 +71,7 @@ def kennzahlen():
             'widerrufe': sorted(w.abgleich_id for w in FinAbgleichWiderruf.query.filter_by(rechtstraeger_id=rt.id)),
             'anker_versendet': ({'kette_nr': anker.kette_nr, 'pruefsumme': anker.pruefsumme,
                                  'datum': anker.datum.isoformat()} if anker else None),
+            'veroeffentlichung': V.kennzahlen_rt('fin', rt),       # Stufe B4a: Staende + Dateien (SHA-256)
         }
     erg['belege'] = [[x.id, x.sha256, x.geloescht_am is not None] for x in Beleg.query.order_by(Beleg.id)]
     erg['eigenleistung'] = EW.kennzahlen()        # Stufe EL3a: im selben Schnappschuss (REPEATABLE READ)
@@ -185,6 +187,7 @@ def _rt_gegen_kennzahlen(rt, soll):
     wid = {w.abgleich_id for w in FinAbgleichWiderruf.query.filter_by(rechtstraeger_id=rt.id)}
     if set(soll['widerrufe']) - wid:
         fehler.append(f'Ungültigerklärungen fehlen (Abgleich {sorted(set(soll["widerrufe"]) - wid)}).')
+    fehler += V.wiederherstellung_pruefen('fin', rt, soll.get('veroeffentlichung'))
     anker = soll.get('anker_versendet')
     if anker:
         b = Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest', kette_nr=anker['kette_nr']).first()

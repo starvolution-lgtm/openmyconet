@@ -576,6 +576,48 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   Nachbesserung: Freitext-Unterdrückung (+ Gegenprobe mit enthaltenem Eintrag), Stufen-Vorgänge ohne/mit Auswahl,
   gefälschtes „bestätigt“, Aussagekraft einheitlich in allen Dateien (76 Tests).
 
+## Stufe B4a/EL4a – Veröffentlichungsstände „Finanzen & Transparenz“, intern (umgesetzt 08.12.2026, **freigegeben 08.12.2026** inkl. der sechs Entscheidungen und der gemeinsamen Alt-Prüfung; Plan `Buchhaltung/B4_EL4_Umsetzungsplan.md` Abschnitt 10 mit Antworten 1–9 + P1–P6, Bericht `Buchhaltung/Stufe_B4a_EL4a_Pruefung/`)
+- **Nichts wird öffentlich.** Keine öffentliche Route/Datei. `V.freigeben()` verlangt JSON + PDF in 5 Sprachen
+  (`V.DATEIEN_SOLL`); die Erzeuger-Registry `V.DATEI_ERZEUGER` ist bis B4b/EL4b **leer** → jede Freigabe wird
+  abgelehnt (P5). Tests setzen einen Ersatz-Erzeuger per `monkeypatch.setitem`. Nie einen Teilstand anlegen.
+- Tabellen (Migration `c5f1a8e3d2b7`, timestamptz, Trigger gegen UPDATE/DELETE): `fin_veroeffentlichung`,
+  `el_veroeffentlichung`, `veroeffentlichung_datei`, `veroeffentlichung_rueckzug`; Ankerfelder in beiden Kettenankern.
+- Module: `omn/veroeffentlichung.py` (Prüfkern, Freigabe, Rückzug, Kette, Anker, Restore-Kennzahlen),
+  `veroeffentlichung_fin.py` (Zahlen aus der Buchungskette + Gegenprüfung gegen Buchhaltung/Jahresabschluss),
+  `veroeffentlichung_el.py` (Quelle = eingefrorener Jahres-/Zwischenstand), Admin `omn/admin/veroeffentlichung.py`.
+- **Schutz vor Rückrechnung (P1):** jede Zahl = Summe von Bausteinen (Buchungen/Einträge, Koeffizienten als Fraction).
+  Geprüft wird das Gleichungssystem aus allen Zahlen dieses Stands und **aller** früheren Stände (auch
+  zurückgezogener, über Jahre). Nicht trennbare Spalten bilden „Atome“; jedes braucht ≥ `oeffentlich_min_buchungen`
+  Bausteine und (Geld/Arbeit Dritter) ≥ `oeffentlich_min_unterstuetzer` Parteien. Das System fasst zusammen, blendet
+  aus oder stellt zurück (`aufloesen`); **keine Bestätigung übergeht das**. „Strenger machen“ blendet nur zusätzlich
+  aus. Rundung (Euro, 10 h, 100 €) und Mindestabstand (30 Tage, vorläufige Stände) sind nur Zusatzmaßnahmen.
+- **Parteien (P2):** Zahlungseingang/Förderer → Sporist-Zahlung → Gegenpartei → sonst alle zusammen „unbekannt“ (eine
+  Partei). Namen per `name_normal` + Präfix-Vereinigung. Gebühren gehören zum Zahler. Privat bezahlt/Einlage =
+  „eigen“, nur mit Haken „eigene Angaben freigeben“.
+- Ausnahme „alt“: Ein kleines Atom, das nur aus früheren Ständen stammt und dessen Summe nachweislich **nicht**
+  ableitbar ist (exakter Rangtest), blockiert nicht, sondern erscheint als „Rückzug prüfen“. Zusätzlich werden
+  alle solchen Atome **gemeinsam** geprüft (Robby 08.12.2026, `alt_kombination_neu`): Wird durch den neuen Stand
+  irgendeine Kombination von ihnen neu errechenbar – Vergleich von dim(Zeilenraum ∩ span(Atome)) vorher/nachher,
+  **nicht** des Gesamtrangs –, gilt die Ausnahme für keines davon.
+- EL: vertraulich **immer** ausgeschlossen, Dritte nur als Summe ohne Namen, Wert gesperrt bis Einstellung
+  `el_wert_oeffentlich` mit Grundlage (`E.GRUNDLAGE`). Später vertraulich/storniert → `VE.rueckzug_hinweise` in der
+  Jahresstandprüfung (P3).
+- Interne Prüfsumme (alle Felder + Datei-SHAs + Vorgänger) getrennt von Datei-Prüfsummen; Zusammensetzung +
+  Prüfbericht nie öffentlich (P4). `/api/v1/spenden` liest nie die Buchhaltung; Service Worker cacht kein `/admin/` (P6).
+- Tests `test_veroeffentlichung_b4a.py` (60, davon 3 zur gemeinsamen Alt-Prüfung, unabhängige Gauß-Elimination `_erkennbar` + Gegenrichtung
+  `_ohne_schutz`) und `test_veroeffentlichung_parallel_pg.py` (nur PG: zwei gleichzeitige Freigaben → genau ein Stand;
+  Buchung während der Freigabe wartet auf `B._sperren`).
+- **Verbindlich für die weitere Entwicklung (Robby 08.12.2026):**
+  1. Der Schutz vor Rückrechnung gilt für die **Kombination der systemseitig veröffentlichten Informationen**.
+     Externes Zusatzwissen kann nicht vollständig berücksichtigt werden → nirgends (Seite, PDF, JSON,
+     Datenschutzerklärung, Mails) ein **absolutes Anonymitätsversprechen** formulieren.
+  2. Vor einer Freischaltung der **monetären Bewertung** der Eigenleistung (`el_wert_oeffentlich`) prüfen, ob eine
+     **gemeinsame Rückrechnungsprüfung** der Bereiche Finanzen und Eigenleistung nötig wird (heute getrennte Prüfung;
+     Bausteine verschiedener Bereiche überschneiden sich nicht, ein Euro-Wert der EL könnte aber mit Finanzzahlen
+     kombiniert werden).
+- **Verbindlich für B4b/EL4b:** öffentliche Rückzüge, sämtliche öffentlichen Zugangswege (P6), fünfsprachige Dateien,
+  Datenschutzerklärung. B4b/EL4b zuerst als **Umsetzungsplan inkl. Datenschutzerklärung** vorlegen.
+
 ## Offen
 - **EL3a technisch freigegeben + live 07.12.2026** (3f7bc57; Staging + Prod lesend geprüft: Migration f1c6a9d3e7b2, drei leere Tabellen + 3 neue Trigger, `flask anker-ausgeben` ok, Zahlungen aus). **Betriebliche Abnahme**
   des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy

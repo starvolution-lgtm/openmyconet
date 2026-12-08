@@ -1,0 +1,36 @@
+{# Bisherige Veroeffentlichungsstaende eines Bereichs mit Rueckzug (P3). Erwartet: staende, bereich, anlaesse. #}
+<div class="e-abschnitt">
+  <h3>Bisherige Stände</h3>
+  {% if not staende %}
+  <p class="e-leise">Noch kein Stand freigegeben.</p>
+  {% else %}
+  <table>
+    <thead><tr><th>Stand</th><th>Art</th><th>Stichtag</th><th>Freigegeben</th><th>Prüfsumme (intern)</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for x in staende %}
+    <tr{% if x.rueckzug %} class="e-zurueckgezogen"{% endif %}>
+      <td>{{ x.s.jahr }} · Stand {{ x.s.nr }}</td><td>{{ V.ART_TEXT[x.s.art] }}</td>
+      <td>{{ x.s.stichtag.strftime('%d.%m.%Y') }}</td>
+      <td>{{ x.s.freigegeben_am.strftime('%d.%m.%Y %H:%M') }}{% if x.s.freigegeben_von %} · {{ x.s.freigegeben_von }}{% endif %}</td>
+      <td class="e-mono">{{ x.s.pruefsumme[:16] }}…</td>
+      <td>
+        {% if x.rueckzug %}zurückgezogen am {{ x.rueckzug.am.strftime('%d.%m.%Y') }} ({{ dict(anlaesse)[x.rueckzug.anlass] }})
+        {% else %}
+        <details class="e-inline"><summary>zurückziehen …</summary>
+          <form method="post" action="{{ url_for('admin.veroeffentlichung_zurueckziehen', bereich=bereich, stand_id=x.s.id) }}"
+                class="e-formular js-confirm-submit" data-confirm="Stand {{ x.s.nr }} zurückziehen? Er bleibt intern unverändert gespeichert, wird öffentlich aber nicht mehr ausgeliefert.">
+            <label>Anlass <select name="anlass">{% for k, t in anlaesse %}<option value="{{ k }}">{{ t }}</option>{% endfor %}</select></label>
+            <label>Grund (Pflicht) <input type="text" name="grund" maxlength="500" minlength="10" required></label>
+            <button type="submit">Zurückziehen</button>
+          </form>
+        </details>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="e-leise">Ein Rückzug wirkt ab Stufe B4b auf Seite, feste Adressen, PDF, JSON, Sitemap und Caches. Der Stand
+    bleibt intern unverändert und verankert; bereits Heruntergeladenes ist nicht rückholbar.</p>
+  {% endif %}
+</div>

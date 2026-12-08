@@ -1001,6 +1001,9 @@ class FinKettenanker(db.Model):
     pruefsumme = db.Column(db.String(64), nullable=False)
     erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     versendet_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    # Stufe B4a (08.12.2026): Ende der Kette der Finanz-Veroeffentlichungen (leer, solange es keine gibt)
+    veroeffentlichung_nr = db.Column(db.Integer, nullable=True)
+    veroeffentlichung_pruefsumme = db.Column(db.String(64), nullable=True)
 
 
 class FinPrueflauf(db.Model):
@@ -1459,6 +1462,9 @@ class ElAnker(db.Model):
     blatt_anzahl = db.Column(db.Integer, nullable=True)
     wurzel = db.Column(db.String(64), nullable=True)
     wurzel_verfahren = db.Column(db.Integer, nullable=True)
+    # Stufe EL4a (08.12.2026): Ende der Kette der Eigenleistungs-Veroeffentlichungen (leer, solange es keine gibt)
+    veroeffentlichung_nr = db.Column(db.Integer, nullable=True)
+    veroeffentlichung_pruefsumme = db.Column(db.String(64), nullable=True)
 
 
 class ElAnkerVersand(db.Model):
@@ -1517,3 +1523,79 @@ class ElBlatt(db.Model):
     salz = db.Column(db.String(64), nullable=False)
     blatt = db.Column(db.String(64), nullable=False)
     angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
+
+# --- Stufe B4a/EL4a (08.12.2026; Umsetzungsplan Kontrollzentrum Buchhaltung/B4_EL4_Umsetzungsplan.md, freigegeben mit
+# P1-P6): Veroeffentlichungsstaende fuer die Seite „Finanzen & Transparenz“. Finanzen und Eigenleistung in GETRENNTEN
+# Tabellen (die Ebenen bleiben getrennt, Spezifikation EL 2). Alle vier Tabellen: nie UPDATE/DELETE (Trigger) -- ein
+# Stand wird nur durch einen neuen ersetzt, ein Rueckzug ist ein eigener Vorgang. Logik: omn/veroeffentlichung.py.
+
+class _VeroeffentlichungsStand:
+    """Gemeinsame Spalten. oeffentlich = genau die Zahlen der Seite (gerundet); zusammensetzung = NUR INTERN, je
+    oeffentlicher Zahl die exakten Beitraege der Bausteine (Grundlage der Rueckrechnungspruefung, P1/P4); pruefbericht
+    = Ergebnis der Pruefung (NUR INTERN); optionen = Auswahl beim Freigeben; positionen = Kettenpositionen, aus denen
+    der Stand exakt neu berechnet werden kann. pruefsumme = SHA-256 ueber alles (auch die SHA-256 der Dateien) und die
+    Pruefsumme des Vorgaengers (interne Integritaet, P4)."""
+    id = db.Column(db.Integer, primary_key=True)
+    jahr = db.Column(db.Integer, nullable=False)
+    nr = db.Column(db.Integer, nullable=False)                   # je Rechtstraeger + Jahr fortlaufend
+    kette_nr = db.Column(db.Integer, nullable=False)             # je Rechtstraeger ueber alle Jahre
+    art = db.Column(db.String(12), nullable=False)               # vorlaeufig | endgueltig
+    stichtag = db.Column(db.Date, nullable=False)
+    positionen = db.Column(db.Text, nullable=False)
+    oeffentlich = db.Column(db.Text, nullable=False)
+    zusammensetzung = db.Column(db.Text, nullable=False)
+    pruefbericht = db.Column(db.Text, nullable=False)
+    optionen = db.Column(db.Text, nullable=False)
+    hinweis = db.Column(db.Text, nullable=True)                  # JSON {sprache: text}, optional
+    pruefsumme = db.Column(db.String(64), nullable=False)
+    freigegeben_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    freigegeben_von = db.Column(db.String(80), nullable=True)
+
+
+class FinVeroeffentlichung(_VeroeffentlichungsStand, db.Model):
+    __tablename__ = 'fin_veroeffentlichung'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'jahr', 'nr', name='uq_fin_veroeffentlichung_nr'),
+                      db.UniqueConstraint('rechtstraeger_id', 'kette_nr', name='uq_fin_veroeffentlichung_kette'))
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    vorgaenger_id = db.Column(db.Integer, db.ForeignKey('fin_veroeffentlichung.id'), nullable=True)
+    jahresabschluss_id = db.Column(db.Integer, db.ForeignKey('fin_jahresabschluss.id'), nullable=True)
+
+
+class ElVeroeffentlichung(_VeroeffentlichungsStand, db.Model):
+    __tablename__ = 'el_veroeffentlichung'
+    __table_args__ = (db.UniqueConstraint('rechtstraeger_id', 'jahr', 'nr', name='uq_el_veroeffentlichung_nr'),
+                      db.UniqueConstraint('rechtstraeger_id', 'kette_nr', name='uq_el_veroeffentlichung_kette'))
+    rechtstraeger_id = db.Column(db.Integer, db.ForeignKey('rechtstraeger.id'), nullable=False, index=True)
+    vorgaenger_id = db.Column(db.Integer, db.ForeignKey('el_veroeffentlichung.id'), nullable=True)
+    jahresstand_id = db.Column(db.Integer, db.ForeignKey('el_jahresstand.id'), nullable=False)
+
+
+class VeroeffentlichungDatei(db.Model):
+    """Eine veroeffentlichte Datei (JSON je Stand, PDF je Sprache), beim Freigeben EINMAL erzeugt und gespeichert --
+    ausgeliefert werden genau diese Bytes; sha256 = die oeffentliche, nachrechenbare Pruefsumme (P4)."""
+    __tablename__ = 'veroeffentlichung_datei'
+    __table_args__ = (db.UniqueConstraint('bereich', 'stand_id', 'art', 'sprache', name='uq_veroeffentlichung_datei'),)
+    id = db.Column(db.Integer, primary_key=True)
+    bereich = db.Column(db.String(4), nullable=False)            # fin | el
+    stand_id = db.Column(db.Integer, nullable=False, index=True)
+    art = db.Column(db.String(8), nullable=False)                # json | pdf
+    sprache = db.Column(db.String(2), nullable=False)            # de/en/nl/fr/es; '--' bei sprachneutralen Dateien
+    name = db.Column(db.String(120), nullable=False)
+    inhalt = db.Column(db.LargeBinary, nullable=False)
+    sha256 = db.Column(db.String(64), nullable=False)
+    angelegt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+
+
+class VeroeffentlichungRueckzug(db.Model):
+    """Rueckzug eines Stands (P3): protokollierter Vorgang mit Grund. Der Stand selbst bleibt unveraendert gespeichert
+    und verankert; oeffentlich wird er (ab B4b) nicht mehr ausgeliefert -- weder HTML noch Adresse, PDF oder JSON."""
+    __tablename__ = 'veroeffentlichung_rueckzug'
+    __table_args__ = (db.UniqueConstraint('bereich', 'stand_id', name='uq_veroeffentlichung_rueckzug'),)
+    id = db.Column(db.Integer, primary_key=True)
+    bereich = db.Column(db.String(4), nullable=False)
+    stand_id = db.Column(db.Integer, nullable=False, index=True)
+    anlass = db.Column(db.String(20), nullable=False)            # vertraulichkeit | datenschutz | fehler
+    grund = db.Column(db.String(500), nullable=False)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)

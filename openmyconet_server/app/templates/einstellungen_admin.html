@@ -16,7 +16,7 @@
   <h3>{{ titel }}</h3>
   {% for s, d in eintraege %}
   {% set geaendert = E.geaendert(s) %}
-  {% if s == 'zahlungen_grundlage' %}
+  {% if s in E.GRUNDLAGE.values() %}
   <div class="e-einst breit"><div><b>{{ d.titel }}</b><p>{{ d.hinweis }}</p></div>
     <input type="text" name="{{ s }}" maxlength="{{ d.max }}" value="{{ form.get(s, '') if form else E.wert(s) }}" aria-label="{{ d.titel }}"></div>
   {% elif s == 'rechnung_hinweis_text' %}
@@ -52,6 +52,10 @@
   {% if s == 'zahlungen_freigegeben' and not E.zahlungen_freigegeben() %}
   <div class="e-kasten gelb">Einschalten erst nach der steuerlichen Klärung. Beim Einschalten bitte die Grundlage eintragen
     (z. B. „Auskunft Finanzamt Hanau vom …“) – sie steht dann im Audit-Log.</div>
+  {% endif %}
+  {% if s == 'el_wert_oeffentlich' and not E.wert('el_wert_oeffentlich') %}
+  <div class="e-kasten gelb">Gesperrt bis zur Klärung der Beratungsfrage 13.5. Beim Einschalten bitte die Grundlage
+    eintragen – sie steht dann im Audit-Log. Bis dahin werden nur Stunden veröffentlicht.</div>
   {% endif %}
   {% endfor %}
   {% if titel == 'Zahlungen + Rechnungen' %}

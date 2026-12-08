@@ -31,6 +31,7 @@ from omn.admin import (  # noqa: F401  -- Import registriert die Routen
     presse,
     themen,
     uebersicht,
+    veroeffentlichung,
     wartung,
 )
 from omn.admin.news import sanitize_news_html  # Re-Export fuer die Tests

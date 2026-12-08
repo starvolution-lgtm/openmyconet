@@ -1070,8 +1070,11 @@ def kettenanker_speichern(rt, heute=None):
     letzte = (Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest').order_by(Buchung.kette_nr.desc()).first())
     if letzte is None or FinKettenanker.query.filter_by(rechtstraeger_id=rt.id, datum=heute).first() is not None:
         return None
+    from omn import veroeffentlichung as V
+    v_nr, v_summe = V.ende('fin', rt)          # Stufe B4a: Ende der Kette der Finanz-Veroeffentlichungen
     a = FinKettenanker(rechtstraeger_id=rt.id, datum=heute, kette_nr=letzte.kette_nr, nummer=B.nummer(letzte),
-                       pruefsumme=letzte.pruefsumme, erstellt_am=jetzt())
+                       pruefsumme=letzte.pruefsumme, erstellt_am=jetzt(), veroeffentlichung_nr=v_nr,
+                       veroeffentlichung_pruefsumme=v_summe)
     db.session.add(a)
     db.session.commit()
     return a
@@ -1103,6 +1106,9 @@ def kettenanker_mailen(rt):
     if a is not None:
         zeilen += [f'Finanzverwaltung, Stand {a.datum.strftime("%d.%m.%Y")}: letzte Buchung {a.nummer} '
                    f'(Kette Nr. {a.kette_nr})', f'Prüfsumme: {a.pruefsumme}']
+        if a.veroeffentlichung_nr:
+            zeilen.append(f'Veröffentlichungsstände Finanzen: Nr. {a.veroeffentlichung_nr} · '
+                          f'{a.veroeffentlichung_pruefsumme}')
     if el is not None:
         zeilen += EA.mail_zeilen(rt, el)
     zeilen.append('Diese Mail ist die externe Sicherung der Prüfsummen-Ketten: Weicht eine Kette später davon ab, '
@@ -1126,12 +1132,14 @@ def _el_tabellen_da():
 
 
 def anker_pruefen(rt):
+    from omn import veroeffentlichung as V
     fehler = []
-    for a in FinKettenanker.query.filter_by(rechtstraeger_id=rt.id).order_by(FinKettenanker.datum):
+    liste = FinKettenanker.query.filter_by(rechtstraeger_id=rt.id).order_by(FinKettenanker.datum).all()
+    for a in liste:
         b = Buchung.query.filter_by(rechtstraeger_id=rt.id, status='fest', kette_nr=a.kette_nr).first()
         if b is None or b.pruefsumme != a.pruefsumme:
             fehler.append(f'Anker vom {a.datum.strftime("%d.%m.%Y")} (Kette Nr. {a.kette_nr}) passt nicht mehr.')
-    return fehler
+    return fehler + V.anker_pruefen('fin', rt, liste)       # Stufe B4a: Kette der Veroeffentlichungen
 
 
 def rechnungsnummern_pruefen():
@@ -1180,6 +1188,8 @@ def pruefung_b2(rt):
         ('Prüfsummen-Kette passt zu den gespeicherten Kettenankern', *B._ergebnis(anker_pruefen(rt))),
         ('Rechnungsnummern OMN-JJJJ-NNNN lückenlos', *B._ergebnis(rechnungsnummern_pruefen())),
         ('Jede Sporist-Zahlung hat genau eine Einnahme-Buchung', *B._ergebnis(sz)),
+        ('Veröffentlichungsstände unverändert, Dateien unverändert und aus den Buchungen exakt nachrechenbar',
+         *B._ergebnis(_veroeffentlichung_pruefen(rt))),
     ]
     ohne_gebuehr = []
     for e in Zahlungseingang.query.filter(Zahlungseingang.quelle == 'paypal', Zahlungseingang.gebuehr_cent > 0):
@@ -1206,6 +1216,16 @@ def pruefung_b2(rt):
         ('Keine offene Auslage älter als 12 Monate', 'ok' if not alt else 'hinweis', alt),
     ]
     return integritaet, vollstaendigkeit
+
+
+def _veroeffentlichung_pruefen(rt):
+    """Stufe B4a: Kette + Dateien + Neuberechnung jedes Finanz-Stands aus seinen gespeicherten Positionen."""
+    from omn import veroeffentlichung as V
+    from omn import veroeffentlichung_fin as VF
+    fehler = V.kette_pruefen('fin', rt)
+    for s in V.staende('fin', rt):
+        fehler += VF.neu_berechnen(rt, s)
+    return fehler
 
 
 def prueflauf_speichern(rt):

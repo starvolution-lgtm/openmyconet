@@ -29,13 +29,15 @@ from omn import eigenleistung_bewertung as BW
 from omn import eigenleistung_ergebnisse as ER
 from omn import eigenleistung_jahresstand as JS
 from omn import mappen_baum as MB
+from omn import veroeffentlichung as V
 from omn.extensions import db
 from omn.models import (ElAnker, ElBewertung, ElEintrag, ElErgebnis, ElErgebnisKette, ElFundstelle, ElJahresstand,
                         ElNachweis, Rechtstraeger)
 
 ANKER_FELDER = ('eintrag_nr', 'eintrag_pruefsumme', 'ergebnis_nr', 'ergebnis_pruefsumme', 'bw_nr', 'bw_pruefsumme',
                 'stand_nr', 'stand_pruefsumme', 'nachweis_bis', 'nachweis_anzahl', 'nachweis_liste', 'stufe_bis',
-                'stufe_anzahl', 'stufe_liste', 'blatt_anzahl', 'wurzel', 'wurzel_verfahren')
+                'stufe_anzahl', 'stufe_liste', 'blatt_anzahl', 'wurzel', 'wurzel_verfahren', 'veroeffentlichung_nr',
+                'veroeffentlichung_pruefsumme')
 
 
 def tabellen_da():
@@ -62,7 +64,8 @@ def kennzahlen_rt(rt):
     return {**werte, 'blatt_anzahl': len(blaetter), 'blatt_wurzel': MB.wurzel(blaetter),
             'eintraege_fest': ElEintrag.query.filter_by(rechtstraeger_id=rt.id, status='fest').count(),
             'staende': {JS.schluessel(js): js.pruefsumme for js in JS.staende(rt)},
-            'anker_versendet': ({**EA.ausgabe(a), 'versendet_am': versendet.isoformat()} if a else None)}
+            'anker_versendet': ({**EA.ausgabe(a), 'versendet_am': versendet.isoformat()} if a else None),
+            'veroeffentlichung': V.kennzahlen_rt('el', rt)}        # Stufe EL4a
 
 
 def dateien():
@@ -133,6 +136,7 @@ def _praefix(rt, soll):
                           'nachrechnen (Blatt oder Baustein fehlt).')
         elif w != soll.get('blatt_wurzel'):
             fehler.append(f'Mappen-Wurzel über {n} Blätter weicht von der Sicherung ab.')
+    fehler += V.wiederherstellung_pruefen('el', rt, soll.get('veroeffentlichung'))
     a = soll.get('anker_versendet')
     if a:
         anker = ElAnker(rechtstraeger_id=rt.id, datum=date.fromisoformat(a['datum']),

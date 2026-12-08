@@ -1289,7 +1289,8 @@ def _jahresstand_pruefung(rt):
         wieder = ['Letzter Wiederherstellungstest noch ohne Abschnitt Eigenleistung (vor Stufe EL3a).']
     else:
         wieder = [f'Wiederherstellungstest {(w.get("zeitpunkt") or "")[:10]}: {f}' for f in el.get('fehler', [])]
-    punkte = [punkt(t, f, h) for t, f, h in JS.pruefpunkte(rt) + EA.pruefpunkte(rt)]
+    from omn import veroeffentlichung_el as VE
+    punkte = [punkt(t, f, h) for t, f, h in JS.pruefpunkte(rt) + EA.pruefpunkte(rt) + VE.pruefpunkte(rt)]
     if el is None:
         titel = 'Wiederherstellungstest der Eigenleistung'
     else:
