@@ -1,0 +1,92 @@
+{% extends "eigenleistung_base.html" %}
+{% block eigenleistung %}
+<h2>Nachweismappe</h2>
+<p class="e-leise">Eine <b>Nachweismappe</b> ist ein Paket für Dritte, das sich <b>ohne Zugang zum Server</b> prüfen lässt: Jeder
+  offengelegte Baustein (Eintrag, Nachweis, Ergebnis …) ergibt über seinen Pfad genau die <b>Mappen-Wurzel</b> eines Ankers.
+  Das beiliegende Prüfprogramm <code>pruefen.py</code> (nur Python-Standardbibliothek) rechnet das nach und gleicht CSV-Dateien,
+  beigelegte Dateien und Summen damit ab. Bestanden ist die Prüfung erst mit einer <b>unabhängigen Ankerkopie</b>
+  (wöchentliche Anker-Mail oder Ablage im MCC) – sonst meldet das Programm „nicht geprüft“.</p>
+
+{% if not anker %}
+<div class="e-kasten gelb"><b>Noch kein Anker mit Mappen-Wurzel.</b> Der nächste tägliche Anker (sobald es Eigenleistungsdaten
+  gibt) trägt sie; dann lässt sich hier eine Mappe zusammenstellen.</div>
+{% else %}
+<div class="e-abschnitt">
+  <h3>1. Anker wählen</h3>
+  <p class="e-leise">Die Mappe zeigt den Stand dieses Ankers. Ob etwas hineindarf, entscheidet die <b>heute</b> geltende Stufe.</p>
+  <table>
+    <tr><th>Anker</th><th>Bausteine</th><th>Mappen-Wurzel</th><th>Kopie unterwegs</th><th></th></tr>
+    {% for a in anker[:12] %}
+    <tr{% if a.id == gewaehlt.id %} class="e-gewaehlt"{% endif %}><td><b>{{ a.datum.strftime('%d.%m.%Y') }}</b></td>
+      <td class="e-mono">{{ a.blatt_anzahl }}</td><td class="e-mono">{{ a.wurzel[:16] }}…</td>
+      <td>{% if MP.versandt(a) %}per Mail versandt{% else %}<span class="e-gelb">nicht vom Server versandt</span>{% endif %}</td>
+      <td>{% if a.id == gewaehlt.id %}✓ gewählt{% else %}<a href="{{ url_for('admin.eigenleistung_mappen', anker=a.id) }}">wählen</a>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="e-leise">Der Server behauptet nie „extern bestätigt“: Ob die Kopie beim Empfänger angekommen ist, weiß nur die Ablage
+    außerhalb (Postfach, MCC).</p>
+</div>
+
+<form method="get" action="{{ url_for('admin.eigenleistung_mappe_uebersicht') }}" class="e-mappe-wahl">
+  <input type="hidden" name="anker" value="{{ gewaehlt.id }}">
+  <div class="e-abschnitt">
+    <h3>2. Grundlage</h3>
+    {% for j in jahre %}
+    <div><b>{{ j.jahr }}</b> –
+      {% for q in j.quellen %}<label class="e-haken"><input type="radio" name="wahl" value="jahr:{{ j.jahr }}:{{ q.schluessel }}"
+        {% if not q.js and j.jahr == gewaehlt.datum.year %}checked{% endif %}> {% if q.js %}{{ JS.kurz_text(q.js) }}{% else %}<em class="e-gelb">aktueller Stand (zum Anker)</em>{% endif %}</label>
+      {% endfor %}</div>
+    {% endfor %}
+    <div><label class="e-haken"><input type="radio" name="wahl" value="gesamt::"> <b>Gesamt seit Projektbeginn</b>
+      <em class="e-leise">(je Jahr der neueste Jahresstand bis zum Anker, sonst der Stand zum Anker)</em></label></div>
+    <input type="hidden" name="umfang" value="jahr"><input type="hidden" name="jahr" value="{{ gewaehlt.datum.year }}">
+    <input type="hidden" name="quelle" value="aktuell">
+  </div>
+
+  <div class="e-abschnitt">
+    <h3>3. Auswahl einschränken <span class="e-leise">(optional)</span></h3>
+    <p class="e-leise">Was außerhalb der Auswahl liegt, ist weder in der Mappe noch als Platzhalter genannt. Innerhalb gelten die
+      Regeln der Inhaltsübersicht (öffentlich immer, intern abwählbar, vertraulich nur einzeln mit Zweck und Bestätigung).</p>
+    <p><label>Zeitraum der Arbeit von <input type="date" name="von"></label>
+       <label>bis <input type="date" name="bis"></label></p>
+    <p>Herkunft:
+      {% for h, t in herkuenfte.items() %}<label class="e-haken"><input type="checkbox" name="herkunft" value="{{ h }}" checked> {{ t }}</label>{% endfor %}</p>
+    {% if ergebnisse %}
+    <p>Nur Einträge zu diesen Ergebnissen (und die Ergebnisse selbst):<br>
+      <select name="ergebnis" multiple size="{{ [ergebnisse|length, 6]|min }}">
+        {% for nr, bez, ver in ergebnisse %}<option value="{{ nr }}">{{ nr }} – {{ bez }}{% if ver %} ({{ ver }}){% endif %}</option>{% endfor %}
+      </select>
+      <label class="e-haken"><input type="checkbox" name="vorgaenger" value="1"> mit Vorgängerkette</label></p>
+    {% endif %}
+  </div>
+  <button type="submit">Inhaltsübersicht anzeigen →</button>
+</form>
+<script nonce="{{ csp_nonce }}">
+document.querySelectorAll('input[name=wahl]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    var t = r.value.split(':'), f = r.form;
+    f.umfang.value = t[0]; f.jahr.value = t[1]; f.quelle.value = t[2] || 'aktuell';
+  });
+});
+</script>
+{% endif %}
+
+<div class="e-abschnitt" id="protokoll">
+  <h3>Protokoll</h3>
+  <p class="e-leise">Jede erzeugte Mappe steht hier (unveränderbar) mit Anker, Auswahl, Zweck und den Prüfsummen von Manifest
+    (<code>pruefsummen.sha256</code>) und Paket. Die Mappe selbst wird nicht gespeichert.</p>
+  {% if protokoll %}
+  <table>
+    <tr><th>Erzeugt</th><th>Mappe</th><th>Anker</th><th>Inhalt</th><th>Zweck</th><th>Manifest / Paket (SHA-256)</th></tr>
+    {% for m in protokoll %}{% set x = auswahl_von(m) %}
+    <tr><td class="e-mono">{{ zeit(m.angelegt_am) }}<div class="e-leise">{{ m.angelegt_von or '–' }}</div></td>
+      <td>{{ m.titel }}<div class="e-leise">{{ MP.filter_text_json(x.filter) if x.filter else '' }}</div></td>
+      <td class="e-mono">{{ x.anker.datum if x.anker else '–' }}<div class="e-leise">{{ x.anker.wurzel[:12] if x.anker else '' }}</div></td>
+      <td>{{ x.offengelegt }} offengelegt · {{ x.nicht_offengelegt }} nicht · {{ m.platzhalter_anzahl }} Platzhalter{% if m.vertraulich_anzahl %} · <span class="e-rot">{{ m.vertraulich_anzahl }} vertraulich (bestätigt)</span>{% endif %}{% if m.summen == 'vollstaendig' %} · <span class="e-rot">Summen vollständig</span>{% endif %}{% if x.fundstellen_dateien %} · {{ x.fundstellen_dateien|length }} Fundstellen-Datei(en){% endif %}</td>
+      <td>{{ m.zweck or '–' }}</td>
+      <td class="e-mono">{{ m.manifest_sha[:12] }}<div class="e-leise">{{ m.paket_sha[:12] }}</div></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="e-leise">Noch keine Mappe.</p>{% endif %}
+</div>
+{% endblock %}

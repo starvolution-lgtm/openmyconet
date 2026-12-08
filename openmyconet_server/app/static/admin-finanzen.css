@@ -201,4 +201,11 @@ a.e-zwischen { font-weight: 600; color: var(--special); }
 .e-zaehlung th:first-child, .e-zaehlung td:first-child { text-align: left; padding-left: .6rem; }
 label.e-haken { display: block; margin-top: .4rem; }
 label.e-haken input[type=radio], label.e-haken input[type=checkbox] { width: auto; display: inline-block; margin: 0 .4rem 0 0; vertical-align: middle; }
+label.e-haken > span { display: inline; }
 .e-summen-warnung { margin: .3rem 0 .6rem 1.6rem; }
+/* Nachweismappe (EL3c2): Auswahl kompakt, Optionen nebeneinander */
+.e-mappe-wahl label.e-haken { display: inline-block; margin: .25rem 1.2rem .25rem 0; }
+.e-mappe-wahl label { margin-right: 1rem; }
+.e-mappe-wahl em { font-style: normal; }
+.e-mappe-wahl select { min-width: 28rem; max-width: 100%; }
+.e-mappe-wahl .e-abschnitt + .e-abschnitt, .e-mappe-wahl .e-abschnitt + button { margin-top: 1rem; }

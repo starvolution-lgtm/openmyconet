@@ -145,6 +145,8 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/eigenleistung/1/verknuepfung/1/widerrufen',
     '/admin/eigenleistung/jahresstand/2025/einfrieren',
     '/admin/eigenleistung/export/erzeugen',
+    # Nachweismappe (Stufe EL3c2, 08.12.2026)
+    '/admin/eigenleistung/mappe/erzeugen',
 ]
 
 

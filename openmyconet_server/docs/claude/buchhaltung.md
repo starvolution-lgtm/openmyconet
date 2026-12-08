@@ -527,6 +527,55 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   Gegenproben K01–K26 im Bericht. EL3c2 (Mappe, `pruefen.py`, Fundstellen-Dateien einzeln wählbar) kommt erst
   nach Freigabe von EL3c1 **und** dem ersten Anker mit Wurzel auf Prod.
 
+## Eigenleistung Stufe EL3c2 – Nachweismappe mit Prüfprogramm (technisch freigegeben 08.12.2026 nach Nachbesserung Freitexte/Stufen-Vorgänge/Aussagekraft – damit **EL3 komplett freigegeben**; Plan `Arbeitsleistung/EL3c_Umsetzungsplan.md` Abschnitte 3/4/8 + Auflagen 8.5, Bericht `Arbeitsleistung/Stufe_EL3c2_Pruefung/`)
+- Admin `/admin/eigenleistung/mappen` (Unterseite „Nachweismappe“): Anker mit Wurzel wählen → Grundlage (Jahr: Stand
+  ≤ Anker oder „Stand zum Anker“; Gesamt) → optional einschränken (Zeitraum der Arbeit, Herkünfte, Ergebnisse ± Vorgängerkette;
+  Außerhalb der Auswahl = weder Inhalt noch Platzhalter) → Inhaltsübersicht (GET) → POST `/admin/eigenleistung/mappe/erzeugen`
+  (CSRF, `protokollieren('eigenleistung_mappe', …)`, Zeile `el_mappe` art `mappe`). **Zweck bei jeder Mappe Pflicht**
+  (≥ 10 Zeichen, nur im Protokoll). Fundstellen-Dateien einzeln anhakbar (nur zu enthaltenen Ergebnissen).
+- Logik `omn/eigenleistung_mappe.py`: Mappe zu den **Positionen des gewählten Ankers**, hinein darf nur, was die
+  **heutige** Stufe erlaubt (EL3b-Regeln). Vor dem Erzeugen `BL.pruefen` + `EA.anker_pruefen_einzeln` – Fehler = keine
+  Mappe; `Offenlegung.baum()` prüft Wurzel und jedes offengelegte Blatt noch einmal.
+- **Offenlegung (P2, Auflage 8.5.1)**: Kandidaten = Bausteine enthaltener Inhalte. Ein Baustein wird nur offengelegt,
+  wenn **jeder** Verweis (strukturell + jede `EL-/ER-…`-Nummer im Text) auf etwas zeigt, das in der Mappe steht
+  (Schlüssel der Kandidaten + Teilnummern enthaltener Gruppen + enthaltene Ergebnisse); Verweis auf eine Buchung
+  (`B-…`, `buchung`) nie. Sonst: Zeile als Text; in `baum.json` unter `nicht_offengelegt` nur Art + Schlüssel
+  + Grund (generisch, nennt das Ausgeschlossene nicht). Berichtigungen ohne Original sind nicht nachweisbar;
+  Rückfrage-Begründungen mit Bezug auf Ausgeschlossenes fehlen ganz.
+- **Status-Spalte dreistufig** (Nachbesserung Robby 08.12.2026, Punkt 3): „bestätigt: …“ (`PR.VOLL`, Baustein über
+  die Wurzel + Ableitungen nachgerechnet), „teilweise bestätigt: …, nicht nachrechenbar, weil <Grund>“ (`PR.TEIL`,
+  eigener Baustein offengelegt, ein abhängiger nicht), „nicht bestätigt: <Grund>“ (`PR.NICHT`). Nie „vollständig“.
+  Einheitliche Aussagekraft-Sätze `PR.AUSSAGEKRAFT` (kryptografisch bestätigt / rechnerisch geprüft / Vollständigkeit
+  der Auswahl NICHT nachweisbar / Exit 0 = nur die durchgeführten Prüfungen bestanden, beweist weder Vollständigkeit
+  noch sachliche Richtigkeit) in `pruefen.py`-Ausgabe, CSV-Spaltentitel, PDF, Prüfanleitung, `lies_mich.txt` (Test).
+- **Freitexte (Punkt 1)**: `_freitexte` ersetzt jeden Text, der eine nicht enthaltene `EL-/ER-`-Nummer oder eine
+  Buchung nennt, im **ganzen Paket** (Inhalt, CSV, PDF, Blätter der Offenlegung) vollständig durch
+  `MP.FREITEXT_NEUTRAL`; die Originaldaten bleiben unverändert; Anzahl in `auswahl.freitexte_ersetzt`. Gegenprobe:
+  Freitext mit Nummer **und** Beschreibung eines ausgeschlossenen vertraulichen Eintrags.
+- **Stufen-Vorgänge (Punkt 2)**: Begründungen nie automatisch. Nur einzeln angehakte Vorgänge (`stufe`-Formularfeld,
+  nur zu enthaltenen Nachweisen, sonst `MappeFehler`) werden Kandidaten – und auch dann nur, wenn ihr Text nichts
+  Ausgeschlossenes nennt. Nicht gewählte → `baum.json nicht_offengelegt` mit `GRUND_STUFE_BAUM`, Nachweis-Zeile
+  „teilweise bestätigt“ (`GRUND_STUFE`), `pruefen.py` rechnet die Stufe dann nicht nach (Vertraulichkeit vor
+  Nachweisbarkeit). `MP.DATEI_HINWEIS` (Inhalt + eingebettete Metadaten beigelegter Originaldateien selbst prüfen)
+  auf der Übersichtsseite direkt vor dem Erzeugen (richtet sich an den Ersteller, gehört nicht ins Paket).
+- **`omn/nachweismappe_pruefen.py` = `pruefen.py` in der Mappe** (byte-gleich kopiert), nur Standardbibliothek,
+  Merkle-Code identisch mit `mappen_baum.py` (Test). Drei getrennte Prüfungen: 1 Manifest, 2 Inhalt ↔ Wurzel (Blätter,
+  Pfade, jede CSV-Zelle gegen Blatt oder Ableitung – Satz/Wert, Abstand in deutscher Zeit ohne tzdata, Ergebnis-Angaben aus
+  Vorgängen, Verknüpfungszustand, Nachweis-Stufe, Summen –, beigelegte Dateien gegen SHA-256), 3 Wurzel ↔ unabhängige
+  Ankerkopie (`--anker` JSON/JSONL der MCC-Ablage/Mailtext, oder `--wurzel` + `--blattzahl`). Exit 0 = alle drei,
+  2 = Prüfung 3 nicht gemacht („NICHT GEPRÜFT“, nie bestanden), 1 = Fehler. `--manifest` vergleicht eine getrennt
+  erhaltene Manifest-SHA, `--blatt` rechnet einen Baustein Schritt für Schritt vor. **P4:** kein Text sagt „extern
+  bestätigt“. Grenze (Entscheidung 8, kein Merkle-Ausbau): ein Hash-Baum beweist nicht, dass es **keine** weiteren
+  Bausteine gibt; die Liste `nicht_offengelegt` ist manipulierbar und trägt nie eine Vollständigkeitsaussage.
+- **8.5.2**: Personen-/Bereichsnamen + Benutzernamen sind „Anzeigeangabe – nicht über die Mappen-Wurzel nachweisbar“
+  (Spaltentitel, `lies_mich.txt`, `pruefanleitung.txt`, PDF).
+- Tests `test_eigenleistung_el3c2.py` (alle Gegenproben über das echte Prüfprogramm, teils als `python -I` im leeren
+  Ordner): 19 Manipulationen (u. a. CSV-Feld bei neu gerechnetem Manifest = P3), Vertraulichkeit paketweit (Salze
+  ausgeschlossener Blätter nie; ihr gesalzener Blattwert darf als Pfadknoten erscheinen), jede Verweisart einzeln,
+  Zweck, Fundstellen-Dateien, Filter, Gesamt/eingefrorener Stand/vollständige Summen, Admin-Routen + Audit;
+  Nachbesserung: Freitext-Unterdrückung (+ Gegenprobe mit enthaltenem Eintrag), Stufen-Vorgänge ohne/mit Auswahl,
+  gefälschtes „bestätigt“, Aussagekraft einheitlich in allen Dateien (76 Tests).
+
 ## Offen
 - **EL3a technisch freigegeben + live 07.12.2026** (3f7bc57; Staging + Prod lesend geprüft: Migration f1c6a9d3e7b2, drei leere Tabellen + 3 neue Trigger, `flask anker-ausgeben` ok, Zahlungen aus). **Betriebliche Abnahme**
   des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy
@@ -543,6 +592,13 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   (Querverweise/Beziehungen zu ausgeschlossenen Bausteinen auf Vertraulichkeit prüfen; nicht kryptografisch
   nachweisbare personenbezogene Zuordnungen in Prüfanleitung/`lies_mich.txt`/PDF kennzeichnen). Mit EL3c2 auch die
   Gruppenbeschreibung der Prüfseite um die Mappen-Wurzel ergänzen.
+- **EL3c2 technisch freigegeben 08.12.2026 (Robby) – EL3 damit komplett freigegeben**, keine weiteren
+  Änderungswünsche. **Betrieblich weiter offen (dokumentiert):** (1) betriebliche Nachprüfung des erweiterten
+  Restore-Checks (EL3a) an der ersten regulären Sicherung; (2) erste produktive Mappen-Wurzel + unabhängiger
+  Ankerabgleich im MCC, sobald Prod Eigenleistungsdaten hat. Zahlungs- und Rechnungsfreigabe bleibt aus.
+  Als Nächstes: Umsetzungsplan **B4 + EL4** zur Prüfung vorlegen – öffentliche Finanz- und
+  Eigenleistungstransparenz, Schutz vor Differenzbildung, ausdrückliche Veröffentlichungsfreigabe, unveränderliche
+  Veröffentlichungsstände, fünf Plattformsprachen.
 - **Zusatzauflage aus der Freigabe des EL2b-Plans (Robby 06.12.2026), verbindlich für EL3:** historische
   Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf **einem** konsistenten Zeitpunkt
   zusammen, die Bewertungsversion ist eindeutig genannt (Grundlage: `VK.stichtag_grenze` – Tagesende

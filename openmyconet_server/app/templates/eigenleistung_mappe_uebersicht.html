@@ -1,0 +1,137 @@
+{% extends "eigenleistung_base.html" %}
+{% macro stufe(x) -%}
+  {%- if x.damals and x.damals != x.heute -%}
+    <span class="e-leise">damals {{ stufe_text[x.damals] }} ·</span> heute <span class="e-stufe e-stufe-{{ x.heute }}">{{ stufe_text[x.heute] }}</span>
+  {%- else -%}<span class="e-stufe e-stufe-{{ x.heute }}">{{ stufe_text[x.heute] }}</span>{%- endif -%}
+{%- endmacro %}
+{% macro haken(x) -%}
+  {%- if x.heute == 'oeffentlich' -%}<span class="e-leise" title="öffentlich: immer enthalten">✓ immer</span>
+  {%- elif x.heute == 'intern' -%}<input type="checkbox" name="mit" value="{{ x.schluessel }}" checked>
+  {%- else -%}<input type="checkbox" name="mit" value="{{ x.schluessel }}" class="e-vertraulich-haken">{%- endif -%}
+{%- endmacro %}
+{% block eigenleistung %}
+{% set a = g.anker %}
+<div class="e-kopfzeile"><h2>Inhaltsübersicht – {{ MP.titel(g) }}</h2>
+  <a href="{{ url_for('admin.eigenleistung_mappen', anker=a.id) }}">← Nachweismappe</a></div>
+
+{% if g.teile|selectattr('aktuell')|list %}
+<div class="e-kasten rot"><b>Aktueller Stand zum Anker, noch nicht eingefroren:</b>
+  {% for t in g.teile if t.aktuell %}{{ t.jahr }}{{ ', ' if not loop.last }}{% endfor %} – durch keinen Jahresstand gesichert,
+  wohl aber durch die Mappen-Wurzel des Ankers. Die Mappe ist überall so beschriftet.</div>{% endif %}
+
+<div class="e-kasten">
+  <p><b>Anker:</b> {{ a.datum.strftime('%d.%m.%Y') }} · {{ a.blatt_anzahl }} Bausteine · Mappen-Wurzel
+    <span class="e-mono">{{ a.wurzel[:24] }}…</span> (Verfahren {{ a.wurzel_verfahren }})
+    {% if MP.versandt(a) %}· per Mail versandt{% else %}· <span class="e-gelb">nicht vom Server versandt – unabhängige Kopie aus der MCC-Ablage nötig</span>{% endif %}</p>
+  <p><b>Grundlage:</b> {% for t in g.teile %}{{ t.quelle }}{% if t.js %} <span class="e-leise e-mono">({{ t.js.pruefsumme[:12] }})</span>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}</p>
+  <p><b>Auswahl:</b> {{ filter_text }}</p>
+  <p><b>Regeln:</b> Maßgeblich ist die <b>heute</b> geltende Stufe. <b>Öffentlich</b> ist immer enthalten, <b>intern</b> ist angehakt
+    und abwählbar, <b>vertraulich</b> nur einzeln angehakt mit Bestätigung. Nicht Enthaltenes fehlt in allen Dateien und erscheint
+    nur als Platzhalter (ohne Prüfsumme). Ein Baustein, der auf etwas Nicht-Enthaltenes verweist, wird <b>nicht offengelegt</b>:
+    seine Zeile steht als Text in der Mappe, gekennzeichnet „nicht nachweisbar“ (Auflage 8.5.1).</p>
+</div>
+
+<table class="e-zaehlung">
+  <tr><th></th>{% for s, t in EL.STUFEN %}<th>{{ t }}</th>{% endfor %}</tr>
+  {% for art, titel in (('eintrag', 'Eintragsgruppen'), ('nachweis', 'Nachweise'), ('ergebnis', 'Ergebnisse')) %}
+  <tr><td>{{ titel }}</td>{% for s, t in EL.STUFEN %}<td class="e-mono">{{ ue.zaehlung[art][s] }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+
+<form method="post" action="{{ url_for('admin.eigenleistung_mappe_erzeugen') }}" class="e-formular">
+  <input type="hidden" name="anker" value="{{ a.id }}">
+  <input type="hidden" name="umfang" value="{{ p.umfang }}">
+  <input type="hidden" name="jahr" value="{{ p.jahr or '' }}">
+  <input type="hidden" name="quelle" value="{{ p.quelle }}">
+  <input type="hidden" name="von" value="{{ p.filt.von.isoformat() if p.filt.von else '' }}">
+  <input type="hidden" name="bis" value="{{ p.filt.bis.isoformat() if p.filt.bis else '' }}">
+  {% for h in p.filt.herkuenfte %}<input type="hidden" name="herkunft" value="{{ h }}">{% endfor %}
+  {% for e in p.filt.ergebnisse %}<input type="hidden" name="ergebnis" value="{{ e }}">{% endfor %}
+  {% if p.filt.vorgaenger %}<input type="hidden" name="vorgaenger" value="1">{% endif %}
+  <input type="hidden" name="mappe_sha" value="{{ ue.mappe_sha }}">
+
+  <div class="e-abschnitt">
+    <h3>Eintragsgruppen und Nachweise</h3>
+    {% if not ue.gruppen %}<p class="e-leise">Keine Einträge in dieser Auswahl.</p>{% else %}
+    <table class="e-export-auswahl">
+      <tr><th>In der Mappe</th><th>Eintrag</th><th>Tätigkeit / Nachweis</th><th>Stufe</th></tr>
+      {% for gr in ue.gruppen %}
+      <tr class="e-gruppe"><td>{{ haken(gr) }}</td>
+        <td class="e-mono">{{ gr.nummer }}{% if gr.teile|length > 1 %}<div class="e-leise">{{ gr.teile|length }} Jahresteile</div>{% endif %}</td>
+        <td>{{ gr.taetigkeit|truncate(90) }}</td><td>{{ stufe(gr) }}</td></tr>
+      {% for n in gr.nachweise %}
+      <tr class="e-unter"><td>{{ haken(n) }}</td><td></td>
+        <td>{{ '📄' if n.typ == 'datei' else '🔗' }} {{ n.name|truncate(70) }}{% if n.sha256 %} <span class="e-leise e-mono">{{ n.sha256[:12] }}</span>{% endif %}
+          {% if n.typ == 'datei' %}<span class="e-leise">· Datei liegt bei</span>{% endif %}</td>
+        <td>{{ stufe(n) }}</td></tr>
+      {% endfor %}
+      {% endfor %}
+    </table>{% endif %}
+  </div>
+
+  <div class="e-abschnitt">
+    <h3>Ergebnisse</h3>
+    {% if not ue.ergebnisse %}<p class="e-leise">Keine Ergebnisse in dieser Auswahl.</p>{% else %}
+    <table class="e-export-auswahl">
+      <tr><th>In der Mappe</th><th>Ergebnis</th><th>Bezeichnung</th><th>Stufe</th></tr>
+      {% for x in ue.ergebnisse %}
+      <tr><td>{{ haken(x) }}</td><td class="e-mono">{{ x.nummer }}</td><td>{{ x.bezeichnung }}</td><td>{{ stufe(x) }}</td></tr>
+      {% endfor %}
+    </table>{% endif %}
+  </div>
+
+  <div class="e-abschnitt">
+    <h3>Fundstellen-Dateien beilegen <span class="e-leise">(einzeln, optional)</span></h3>
+    {% if not ue.fundstellen_dateien %}<p class="e-leise">Keine gespeicherten Fundstellen-Dateien zu diesen Ergebnissen.</p>{% else %}
+    <p class="e-leise">Nur wirksam, wenn das Ergebnis oben in der Mappe ist. Ohne Haken steht nur die Prüfsumme in <code>fundstellen.csv</code>.</p>
+    {% for d in ue.fundstellen_dateien %}
+    <label class="e-haken"><input type="checkbox" name="datei" value="{{ d.schluessel }}"> <span class="e-mono">{{ d.schluessel }}</span>
+      {{ d.name }} <span class="e-leise">({{ (d.groesse / 1024)|round(1) }} KB · {{ d.sha256[:12] }})</span></label>
+    {% endfor %}{% endif %}
+  </div>
+
+  <div class="e-abschnitt">
+    <h3>Stufen-Vorgänge offenlegen <span class="e-leise">(einzeln, optional – Voreinstellung: keiner)</span></h3>
+    {% if not ue.stufen_vorgaenge %}<p class="e-leise">Keine Stufen-Vorgänge zu den Nachweisen dieser Auswahl.</p>{% else %}
+    <p class="e-leise">Eine Umstufung trägt eine <b>Begründung</b>, die selbst vertraulich oder personenbezogen sein kann. Sie kommt
+      nur in die Mappe, wenn du sie hier anhakst (und ihr Nachweis enthalten ist). Ohne Haken bleibt sie zurückgehalten; die
+      „Stufe laut Anker“ des Nachweises ist dann nicht nachrechenbar und seine Zeile nur „teilweise bestätigt“.
+      Nennt die Begründung einen nicht enthaltenen Inhalt, bleibt sie trotz Haken zurückgehalten.</p>
+    {% for x in ue.stufen_vorgaenge %}
+    <label class="e-haken"><input type="checkbox" name="stufe" value="{{ x.schluessel }}"> <span class="e-mono">{{ x.schluessel }}</span>
+      → {{ stufe_text[x.stufe] }} · „{{ x.grund }}“</label>
+    {% endfor %}{% endif %}
+  </div>
+
+  <div class="e-kasten gelb"><b>Originaldateien:</b> {{ MP.DATEI_HINWEIS }}</div>
+
+  <div class="e-abschnitt">
+    <h3>Summen in der Mappe</h3>
+    {% for wert, text in EX.SUMMEN_MODI %}
+    <label class="e-haken"><input type="radio" name="summen" value="{{ wert }}"{% if wert == 'gefiltert' %} checked{% endif %}> {{ text }}</label>
+    {% if wert == 'vollstaendig' %}<div class="e-kasten rot e-summen-warnung"><b>Achtung:</b> {{ EX.WARNUNG_VOLLSTAENDIG }}</div>{% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="e-abschnitt">
+    <h3>Dateien in der Mappe</h3>
+    <p class="e-leise"><code>lies_mich.txt</code> · <code>pruefanleitung.txt</code> · <code>pruefen.py</code> · <code>baum.json</code> ·
+      <code>bericht.pdf</code> · <code>eintraege.csv</code> · <code>nachweise_pruefsummen.csv</code> · <code>ergebnisse.csv</code> ·
+      <code>fundstellen.csv</code> · <code>verknuepfungen.csv</code> · <code>jahresstaende.csv</code> · <code>bewertung.csv</code> ·
+      <code>saetze.csv</code> · <code>summen.csv</code> · <code>anker.csv</code> · <code>inhaltsuebersicht.csv</code> ·
+      <code>platzhalter.csv</code> · <code>nachweise/</code> · <code>fundstellen/</code> · <code>pruefsummen.sha256</code><br>
+      Personen- und Bereichsnamen sind <b>Anzeigeangaben</b> – nicht über die Mappen-Wurzel nachweisbar (so auch in der Mappe gekennzeichnet).</p>
+  </div>
+
+  <div class="e-kasten gelb">
+    <label>Zweck der Mappe <span class="e-leise">(Pflicht bei jeder Mappe, mindestens {{ MP.ZWECK_MIN }} Zeichen; steht nur im Protokoll, nicht in der Mappe)</span>
+      <input type="text" name="zweck" maxlength="500" required minlength="{{ MP.ZWECK_MIN }}" placeholder="z. B. Gespräch mit Förderstelle, Nachweis Rev 4"></label>
+    <label class="e-haken"><input type="checkbox" name="bestaetigt" value="1"> Ich bestätige: Die angehakten <b>vertraulichen</b> Inhalte
+      gehören in diese Mappe.</label>
+  </div>
+  <button type="submit">⬇ Mappe erzeugen und herunterladen</button>
+  <p class="e-leise">Vor dem Erzeugen prüft der Server die Blätter und den gewählten Anker (Wurzel aus den Ursprungsdaten); bei einem
+    Fehler entsteht keine Mappe. Prüfsumme dieser Übersicht: <span class="e-mono">{{ ue.mappe_sha[:16] }}</span> – ändert sich bis
+    zum Erzeugen etwas, wird abgelehnt.</p>
+</form>
+{% endblock %}

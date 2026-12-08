@@ -22,7 +22,7 @@ UNTERSEITEN = (('admin.eigenleistung_uebersicht', 'Übersicht'), ('admin.eigenle
                ('admin.eigenleistung_neu', '+ Neuer Eintrag'), ('admin.eigenleistung_sammel', 'Sammelerfassung'),
                ('admin.eigenleistung_jahr', 'Jahresübersicht'), ('admin.eigenleistung_seit', 'Seit Projektbeginn'),
                ('admin.eigenleistung_ergebnisse', 'Ergebnisse'), ('admin.eigenleistung_bewertung', 'Satz & Bewertung'),
-               ('admin.eigenleistung_jahresstaende', 'Jahresstände'), ('admin.eigenleistung_exporte', 'Exporte'), ('admin.eigenleistung_pruefung', 'Prüfung'), ('admin.eigenleistung_arten', 'Tätigkeitsarten'))
+               ('admin.eigenleistung_jahresstaende', 'Jahresstände'), ('admin.eigenleistung_exporte', 'Exporte'), ('admin.eigenleistung_mappen', 'Nachweismappe'), ('admin.eigenleistung_pruefung', 'Prüfung'), ('admin.eigenleistung_arten', 'Tätigkeitsarten'))
 SAMMEL_ZEILEN = 12
 
 

@@ -1302,7 +1302,9 @@ def _jahresstand_pruefung(rt):
             'aus den Vorgängen bis zu seinen Kettenpositionen nachgerechnet), täglich ein Kettenanker (auch ohne Änderung; '
             'extern verankert erst durch die Wochenmail und die MCC-Ablage) über alle '
             'vier Ketten und die Listen der nachgereichten Nachweise und Stufen-Vorgänge, wöchentlicher '
-            'Wiederherstellungstest.', punkte)
+            'Wiederherstellungstest. Seit Stufe EL3c1 trägt jeder Anker zusätzlich die Mappen-Wurzel (gesalzener '
+            'Hash-Baum über alle unveränderlichen Bausteine): Sie wird hier aus den Ursprungsdaten nachgerechnet und ist '
+            'die Grundlage der Nachweismappe, die Dritte ohne Serverzugang prüfen.', punkte)
 
 
 def _ergebnisse_pruefung(rt):
