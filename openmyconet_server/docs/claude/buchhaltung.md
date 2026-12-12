@@ -651,7 +651,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   ob Finanzen + Eigenleistung eine gemeinsame Rückrechnungsprüfung brauchen. EL5 zurückgestellt.
 - Die Seite braucht in der CI Beispieldaten: `tools/transparenz_testdaten.py` (nur CI oder `--erfunden`, nur SQLite).
 
-## Stufe B4c – Unterstützungsbalken + Abschluss (umgesetzt 12.12.2026; Plan `Buchhaltung/B4c_Umsetzungsplan.md`, Bericht `Buchhaltung/Stufe_B4c_Pruefung/`)
+## Stufe B4c – Unterstützungsbalken + Abschluss (freigegeben + live 12.12.2026, 2f2150b, Staging + Prod lesend geprüft; Plan `Buchhaltung/B4c_Umsetzungsplan.md`, Bericht `Buchhaltung/Stufe_B4c_Pruefung/`)
 
 - `omn/balken.py`, Seite `/admin/spenden` (heißt „Unterstützungsbalken“), Tests `tests/test_balken_b4c.py`. Keine Migration:
   Quelle + Jahr liegen als interne Merker `_balken_quelle` / `_balken_jahr` in `einstellung`, Ziel + Handwert in `spende`.
@@ -686,9 +686,10 @@ zurückgestellt und gehört nicht dazu. „Live“ heißt: auf Staging und Prod 
 | EL3c2 – Nachweismappe | dc49eae | – | mit 26180dd, 08.12.2026 |
 | B4a/EL4a – Veröffentlichungsstände | 26180dd | c5f1a8e3d2b7 | 08.12.2026 |
 | B4b/EL4b – öffentliche Seite (Schalter aus) | fd1ecd6 | d7a2b9f4c6e1 | 12.12.2026 |
-| B4c – Balken, Verfahrensdoku 1.3 | siehe `git log -- omn/balken.py` | – | **Deploy ausstehend** |
+| B4c – Balken, Verfahrensdoku 1.3 | 2f2150b | – | 12.12.2026 |
 
-Migrations-Head auf Prod und Staging: `d7a2b9f4c6e1`. Verfahrensdokumentation: Version 1.3. Produktivdaten am 12.12.2026:
+**Endgültig technisch freigegeben am 12.12.2026 (Robby); Entwicklung im vereinbarten Umfang abgeschlossen.** Prod und Staging
+laufen auf `2f2150b` (lesend geprüft). Migrations-Head auf beiden: `d7a2b9f4c6e1`. Verfahrensdokumentation: Version 1.3. Produktivdaten am 12.12.2026:
 keine Buchungen, keine Eigenleistung, keine Veröffentlichungsstände.
 
 **Freigabesperren, alle aktiv:** `zahlungen_freigegeben` · `transparenz_sichtbar` · `el_wert_oeffentlich` ·
