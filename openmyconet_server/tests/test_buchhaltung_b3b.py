@@ -366,10 +366,10 @@ def test_verfahrensdoku_deckt_b11_ab(monkeypatch):
                   'Änderungshistorie', 'steuerlich'):
         assert thema.lower() in md.lower(), thema
     arten = [a for a, _ in verfahrensdoku.bloecke(md)]
-    assert arten[:2] == ['h1', 'unter'] and arten.count('h2') == 11 and 'tabelle' in arten and 'liste' in arten
+    assert arten[:2] == ['h1', 'unter'] and arten.count('h2') == 13 and 'tabelle' in arten and 'liste' in arten
     _, text, seiten = _pdf_mit_text(monkeypatch, verfahrensdoku.pdf)
     assert 3 <= seiten <= 7
-    assert '11. Änderungshistorie' in text and '8. Datensicherung und Wiederherstellung' in text
+    assert '13. Änderungshistorie' in text and '8. Datensicherung und Wiederherstellung' in text
 
 
 # --------------------------------------------------------------------------------------------------------------

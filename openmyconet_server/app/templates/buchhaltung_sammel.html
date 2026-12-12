@@ -10,7 +10,7 @@
     <label><span>Was ist passiert?</span>
       <select name="vorgang">{% for v, t in (('privat', 'Privat bezahlt'), ('ausgabe', 'Ausgabe vom Projektkonto')) %}<option value="{{ v }}"{% if form and form.get('vorgang') == v %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
     <label><span>Bei „Privat bezahlt“: erstatten?</span>
-      <select name="erstattung"><option value="keine">Nein – meine Eigenleistung</option>
+      <select name="erstattung"><option value="keine">Nein – private Geldleistung</option>
         <option value="offen"{% if form and form.get('erstattung') == 'offen' %} selected{% endif %}>Ja – später erstatten</option></select></label>
     <label><span>Bei „Ausgabe“: von welchem Konto?</span>
       <select name="konto_id">{% for k in projektkonten %}<option value="{{ k.id }}"{% if form and form.get('konto_id') == k.id|string %} selected{% endif %}>{{ k.name }}</option>{% endfor %}</select></label>

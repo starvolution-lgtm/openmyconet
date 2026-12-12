@@ -335,7 +335,7 @@ def _uebersicht_zeilen(st):
     for art, cent in sorted(u['verteilung']['finanzierungsart'].items()):
         z.append((ab, f'  davon {finarten.get(art, art)}', cent, ''))
     z += [(ab, 'C1 · Private Einlagen', g['einlagen'], ''),
-          (ab, 'C2 · Privat bezahlt ohne Erstattung (Eigenleistung)', g['eigenleistung'], ''),
+          (ab, 'C2 · Privat bezahlt ohne Erstattung (private Geldleistung)', g['eigenleistung'], ''),
           (ab, 'D · Projektausgaben', -g['ausgaben'], ''),
           (ab, 'E · Veränderung offener Erstattungen', g['e_veraenderung'], '')]
     if g['u_veraenderung']:

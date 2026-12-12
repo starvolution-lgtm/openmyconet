@@ -841,9 +841,8 @@ def test_keine_oeffentliche_route_und_spenden_api_ohne_buchhaltung(app, client, 
     assert regeln and all(r.startswith('/admin/') for r in regeln)
     db.session.add(Spende(ziel_betrag=1000, aktueller_betrag=12, sichtbar=True))
     db.session.commit()
-    vorher = client.get('/api/v1/spenden').get_data()
     _jahr(rt)
-    assert client.get('/api/v1/spenden').get_data() == vorher          # keine Live-Daten aus der Buchhaltung
+    assert client.get('/api/v1/spenden').get_json() == {'sichtbar': False}      # P10 (B4c): stumm, auch mit altem Haken
 
 
 def test_service_worker_cacht_keine_admin_seiten(app):

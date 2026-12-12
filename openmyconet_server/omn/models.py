@@ -201,6 +201,8 @@ class ChatLog(db.Model):
     erstellt_am = db.Column(db.DateTime, default=utcnow, index=True)
 
 class Spende(db.Model):
+    """Unterstuetzungsbalken, nur im Admin (omn/balken.py). `sichtbar` ist seit B4c (12.12.2026) ohne Wirkung:
+    /api/v1/spenden ist abgeschaltet (P10)."""
     id = db.Column(db.Integer, primary_key=True)
     ziel_betrag = db.Column(db.Float, default=0)
     aktueller_betrag = db.Column(db.Float, default=0)

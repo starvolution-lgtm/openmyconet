@@ -1,31 +1,56 @@
 {% extends "admin_base.html" %}
-{% block title %}OpenMycoNet — Spenden-Fortschritt{% endblock %}
-{% block heading %}💚 Spenden-Fortschritt{% endblock %}
+{% block title %}OpenMycoNet — Unterstützungsbalken{% endblock %}
+{% block heading %}💚 Unterstützungsbalken{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('admin-spenden.css') }}">
 {% endblock %}
 {% block content %}
 
-{% if nachricht %}
-    <p class="msg">{{ nachricht }}</p>
+{% if fehler %}
+<p class="err" role="alert">{{ fehler }}</p>
 {% endif %}
 
+<p class="info">Nur hier im Admin sichtbar. Die Website zeigt keinen Balken, und die öffentliche Schnittstelle
+gibt bei keiner Quelle einen Betrag aus.</p>
+
 <form method="POST" class="sp-maxw-480">
-    <label>Zielbetrag (€)</label>
-    <input type="number" step="0.01" min="0" name="ziel_betrag" value="{{ spende.ziel_betrag }}">
+    <label for="ziel_betrag">Ziel (€)</label>
+    <input type="number" step="0.01" min="0" id="ziel_betrag" name="ziel_betrag" value="{{ spende.ziel_betrag }}">
 
-    <label>Aktueller Betrag (€)</label>
-    <input type="number" step="0.01" min="0" name="aktueller_betrag" value="{{ spende.aktueller_betrag }}">
+    {% if chef %}
+    <label for="quelle">Quelle des Betrags</label>
+    <select id="quelle" name="quelle">
+        {% for w, text in quellen %}
+        <option value="{{ w }}"{% if w == quelle %} selected{% endif %}>{{ text }}</option>
+        {% endfor %}
+    </select>
 
-    <label><input type="checkbox" name="sichtbar" {% if spende.sichtbar %}checked{% endif %}> Auf der Website sichtbar (API liefert Werte)</label>
+    <label for="jahr">Kalenderjahr (nur bei „aus der letzten Veröffentlichung“)</label>
+    <input type="number" step="1" min="2025" id="jahr" name="jahr" value="{{ jahr }}">
+    {% endif %}
+
+    <label for="aktueller_betrag">Betrag von Hand (€, nur bei „von Hand“)</label>
+    <input type="number" step="0.01" min="0" id="aktueller_betrag" name="aktueller_betrag" value="{{ spende.aktueller_betrag }}">
 
     <button type="submit">Speichern</button>
 </form>
 
+{% if betrag is not none %}
 {% if spende.ziel_betrag %}
-<progress class="spende-progress sp-maxw-480" max="100" value="{{ [(spende.aktueller_betrag / spende.ziel_betrag * 100), 100] | min }}"></progress>
-<p class="info">{{ spende.aktueller_betrag }} € von {{ spende.ziel_betrag }} €</p>
+<progress class="spende-progress sp-maxw-480" max="100" value="{{ [[betrag / spende.ziel_betrag * 100, 100] | min, 0] | max }}" aria-label="Stand des Unterstützungsbalkens"></progress>
+<p class="info">{{ geld(betrag) }} von {{ geld(spende.ziel_betrag) }}</p>
+{% else %}
+<p class="info">{{ geld(betrag) }} (noch kein Ziel eingetragen)</p>
+{% endif %}
+{% elif not chef %}
+<p class="info">Der Betrag kommt aus der letzten Veröffentlichung; ihn sieht nur der Superadmin.</p>
+{% else %}
+<p class="err"><strong>Kein Wert.</strong> {{ wert.grund }}</p>
 {% endif %}
 
-<p class="info">Öffentliche API: <code>GET /api/v1/spenden</code> — liefert die Werte nur, wenn "sichtbar" aktiv ist.</p>
+{% if wert and wert.stand %}
+<p class="info">Quelle: Finanzen {{ wert.stand.jahr }}, Stand {{ wert.stand.nr }}, Stichtag {{ wert.stand.stichtag.strftime('%d.%m.%Y') }}
+{%- if wert.euro is not none %}, Zeile „Freiwillige Zuwendungen“ in vollen Euro, genau wie freigegeben{% endif %}.
+{% if not oeffentlich %}Die Seite „Finanzen &amp; Transparenz“ ist noch ausgeschaltet.{% endif %}</p>
+{% endif %}
 {% endblock %}

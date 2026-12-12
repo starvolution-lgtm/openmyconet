@@ -122,7 +122,7 @@
   <fieldset class="u-plain"><legend class="e-mono e-leise">Soll das Projekt dir das erstatten?</legend>
     <div class="e-wahl">
       <label><input type="radio" name="erstattung" value="offen"{% if erst == 'offen' %} checked{% endif %} required>Ja – später erstatten <small>(offene Auslage)</small></label>
-      <label><input type="radio" name="erstattung" value="keine"{% if erst == 'keine' %} checked{% endif %}>Nein – meine Eigenleistung</label>
+      <label><input type="radio" name="erstattung" value="keine"{% if erst == 'keine' %} checked{% endif %}>Nein – private Geldleistung</label>
     </div>
   </fieldset>
   {% endif %}
@@ -167,8 +167,8 @@
   <div class="e-kasten lila">
     {%- if vorgang == 'einnahme' %}Zählt als <b>erhaltene Projektmittel</b> und erhöht das gewählte Konto.
     {%- elif vorgang == 'ausgabe' %}Zählt als <b>Projektausgabe</b> und mindert das gewählte Konto.
-    {%- elif vorgang == 'privat' %}Zählt als <b>Projektausgabe</b>. Deine Projektkonten bleiben unverändert; bei „Ja“ steht der Betrag danach unter „Von dir vorgestreckt“, bei „Nein“ als private Eigenleistung.
-    {%- elif vorgang == 'einlage' %}Zählt als <b>private Eigenfinanzierung</b> und erhöht das Projektkonto.
+    {%- elif vorgang == 'privat' %}Zählt als <b>Projektausgabe</b>. Deine Projektkonten bleiben unverändert; bei „Ja“ steht der Betrag danach unter „Von dir vorgestreckt“, bei „Nein“ als private Geldleistung.
+    {%- elif vorgang == 'einlage' %}Zählt als <b>private Geldleistung</b> und erhöht das Projektkonto.
     {%- elif vorgang == 'erstattung' %}Keine neue Ausgabe (die ist schon gebucht): das Projektkonto sinkt, die offenen Auslagen auch.
     {%- elif vorgang == 'umbuchung' %}Ändert nur, wo das Geld liegt – keine Einnahme, keine Ausgabe.
     {%- elif vorgang == 'rueckerstattung' %}Mindert die gewählte Ursprungsbuchung (Einnahme oder Ausgabe).{% endif %}

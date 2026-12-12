@@ -440,7 +440,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - Tests `test_eigenleistung_el3a.py` (inkl. Pflichttest Finanzen + alle bisherigen el_-Tabellen byte-gleich,
   Werkzeug Ende-zu-Ende) + 4 PG-Paralleltests; `_App/tests/test_anker_ablage.py`.
 
-## Eigenleistung Stufe EL3b (umgesetzt 07.12.2026, nach Nachbesserung 1–5 von Robby endgültig technisch freigegeben 07.12.2026, Deploy: siehe „Offen“; Plan `Arbeitsleistung/EL3_Umsetzungsplan.md` 3.3, Bericht `Arbeitsleistung/Stufe_EL3b_Pruefung/`)
+## Eigenleistung Stufe EL3b (umgesetzt 07.12.2026, nach Nachbesserung 1–5 von Robby endgültig technisch freigegeben + live 07.12.2026, 304c133; Plan `Arbeitsleistung/EL3_Umsetzungsplan.md` 3.3, Bericht `Arbeitsleistung/Stufe_EL3b_Pruefung/`)
 - **Jahres- und Gesamtexport** (`omn/eigenleistung_export.py`, Admin `omn/admin/eigenleistung_export.py`, Seiten
   `/admin/eigenleistung/exporte` und `/export/uebersicht?umfang=jahr|gesamt&jahr=&quelle=stand-<id>|aktuell`, POST
   `/export/erzeugen`). Jahresexport = **genau ein** eingefrorener Stand (auch Zwischenstand) oder ausdrücklich
@@ -603,7 +603,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   `el_wert_oeffentlich` mit Grundlage (`E.GRUNDLAGE`). Später vertraulich/storniert → `VE.rueckzug_hinweise` in der
   Jahresstandprüfung (P3).
 - Interne Prüfsumme (alle Felder + Datei-SHAs + Vorgänger) getrennt von Datei-Prüfsummen; Zusammensetzung +
-  Prüfbericht nie öffentlich (P4). `/api/v1/spenden` liest nie die Buchhaltung; Service Worker cacht kein `/admin/` (P6).
+  Prüfbericht nie öffentlich (P4). `/api/v1/spenden` liest nie die Buchhaltung (seit B4c ganz stumm); Service Worker cacht kein `/admin/` (P6).
 - Tests `test_veroeffentlichung_b4a.py` (60, davon 3 zur gemeinsamen Alt-Prüfung, unabhängige Gauß-Elimination `_erkennbar` + Gegenrichtung
   `_ohne_schutz`) und `test_veroeffentlichung_parallel_pg.py` (nur PG: zwei gleichzeitige Freigaben → genau ein Stand;
   Buchung während der Freigabe wartet auf `B._sperren`).
@@ -618,7 +618,7 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - **Verbindlich für B4b/EL4b:** öffentliche Rückzüge, sämtliche öffentlichen Zugangswege (P6), fünfsprachige Dateien,
   Datenschutzerklärung. B4b/EL4b zuerst als **Umsetzungsplan inkl. Datenschutzerklärung** vorlegen.
 
-## Stufe B4b/EL4b – öffentliche Seite „Finanzen & Transparenz“ (umgesetzt + technisch freigegeben 12.12.2026, Deploy: siehe „Offen“; Plan `Buchhaltung/B4b_EL4b_Umsetzungsplan.md` Abschnitt 12 mit Antworten 1–5 + P7–P9, Bericht `Buchhaltung/Stufe_B4b_EL4b_Pruefung/`)
+## Stufe B4b/EL4b – öffentliche Seite „Finanzen & Transparenz“ (freigegeben + live 12.12.2026, fd1ecd6, Staging + Prod lesend geprüft, Schalter aus; Plan `Buchhaltung/B4b_EL4b_Umsetzungsplan.md` Abschnitt 12 mit Antworten 1–5 + P7–P9, Bericht `Buchhaltung/Stufe_B4b_EL4b_Pruefung/`)
 
 **Module:** `omn/transparenz.py` (Ansicht + Zustand eines Stands), `omn/transparenz_seite.py` (Adressen, `/sitemap.xml`),
 `omn/veroeffentlichung_dateien.py` (JSON + 5 PDF), `omn/veroeffentlichung_hinweis.py` (P7), Texte
@@ -651,55 +651,98 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
   ob Finanzen + Eigenleistung eine gemeinsame Rückrechnungsprüfung brauchen. EL5 zurückgestellt.
 - Die Seite braucht in der CI Beispieldaten: `tools/transparenz_testdaten.py` (nur CI oder `--erfunden`, nur SQLite).
 
+## Stufe B4c – Unterstützungsbalken + Abschluss (umgesetzt 12.12.2026; Plan `Buchhaltung/B4c_Umsetzungsplan.md`, Bericht `Buchhaltung/Stufe_B4c_Pruefung/`)
+
+- `omn/balken.py`, Seite `/admin/spenden` (heißt „Unterstützungsbalken“), Tests `tests/test_balken_b4c.py`. Keine Migration:
+  Quelle + Jahr liegen als interne Merker `_balken_quelle` / `_balken_jahr` in `einstellung`, Ziel + Handwert in `spende`.
+- Wert bei Quelle „Veröffentlichung“ = **genau** die Zeile `einnahmen:zuwendung` des neuesten Finanz-Stands im Kalenderjahr.
+  Sonst „Kein Wert“ mit Grund: nie 0, nie ein älterer Stand, nie aus anderen Zeilen gerechnet, nie live.
+- **P10:** `/api/v1/spenden` antwortet bei jeder Quelle `{"sichtbar": false}`; `Spende.sichtbar` ist ohne Wirkung. Eine
+  öffentliche Anzeige braucht Robbys ausdrückliche Entscheidung.
+- **P11:** Eignung nach den Kategorie-Versionen der Buchungen **des Stands** (bis `kette_bis`), nicht nach der aktuellen
+  Version. Kategorie-Versionen deshalb nie ändern, nur anhängen.
+- Andere Rollen sehen bei Quelle „Veröffentlichung“ keinen Betrag (Stände können noch unveröffentlicht sein).
+- Vor dem Einschalten der Transparenzseite: `Buchhaltung/Einschalt_Checkliste_Transparenz.md`.
+
+## Versions- und Deploymentstand (konsolidiert 12.12.2026)
+
+Vereinbarter Umfang = Stufen A bis B4c und EL1 bis EL4. **Alle Entwicklungsaufgaben darin sind umgesetzt**; EL5 ist
+zurückgestellt und gehört nicht dazu. „Live“ heißt: auf Staging und Prod deployt und danach lesend geprüft.
+
+| Stufe | Commit | Migration | live |
+|---|---|---|---|
+| A – Einstellungen, Plätze, Umsatz | a3f2136 | b7e2a4c91d35 | 03.12.2026 |
+| B1 – Buchen, Festschreiben, Belege | 3dca686 | 8b5301a1be32 | 03.12.2026 |
+| B2 – Zahlungseingänge, Prüflauf | ea1288a | c4d2e8f1a9b3 | 03.12.2026 |
+| B3a – Abgleich, Jahresabschluss | a557e02 | d7e3a5b2c8f4 | 05.12.2026 |
+| B3b – Exporte, Restore-Test | 827489f (live als 2e20fb3) | – | 05.12.2026 |
+| EL1a – Erfassung | 56505ed (live als 7013618) | ef7a0b27a2b0 | 06.12.2026 |
+| EL1b – Bewertung, Übersichten | 8e9b8a1 | a4c81e5f2d93 | 06.12.2026 |
+| EL2a – Ergebnisse, Schutzrechte | d341062 (live als 7028f21) | c7d2e9a4b1f6 | 06.12.2026 |
+| EL2b – Verknüpfungen | 4fb70d7 | e3b5d8f0a2c4 | 06.12.2026 |
+| EL3a – Jahresstände, Anker | 3f7bc57 | f1c6a9d3e7b2 | 07.12.2026 |
+| EL3b – Exporte | 81283ee (live als 304c133) | a7d2e9c4b1f8 | 07.12.2026 |
+| EL3c1 – Mappen-Wurzel | 2a0c9de | b4e8c2f6a9d1 | 07.12.2026 |
+| EL3c2 – Nachweismappe | dc49eae | – | mit 26180dd, 08.12.2026 |
+| B4a/EL4a – Veröffentlichungsstände | 26180dd | c5f1a8e3d2b7 | 08.12.2026 |
+| B4b/EL4b – öffentliche Seite (Schalter aus) | fd1ecd6 | d7a2b9f4c6e1 | 12.12.2026 |
+| B4c – Balken, Verfahrensdoku 1.3 | siehe `git log -- omn/balken.py` | – | **Deploy ausstehend** |
+
+Migrations-Head auf Prod und Staging: `d7a2b9f4c6e1`. Verfahrensdokumentation: Version 1.3. Produktivdaten am 12.12.2026:
+keine Buchungen, keine Eigenleistung, keine Veröffentlichungsstände.
+
+**Freigabesperren, alle aktiv:** `zahlungen_freigegeben` · `transparenz_sichtbar` · `el_wert_oeffentlich` ·
+`/api/v1/spenden` stumm (P10) · keine externen Mitwirkenden erfassen · EL5 zurückgestellt.
+
 ## Offen
-- **B4b/EL4b technisch freigegeben 12.12.2026 (Robby)** inkl. Gestaltung in fünf Sprachen. Stichtag nach Freigabedatum ist
-  ausdrücklich gesperrt; Service Worker im echten Chrome online/offline geprüft
-  (`Stufe_B4b_EL4b_Pruefung/service_worker_test.py`). **`transparenz_sichtbar` bleibt AUS** bis zur rechtlichen Klärung und
-  Aktualisierung der Datenschutzerklärung (Entwurf im Kontrollzentrum). EL-Wert gesperrt, keine externen Mitwirkenden
-  erfassen, EL5 zurückgestellt. Als Nächstes: Plan B4c (Balkenquelle, Verfahrensdoku).
-- **EL3a technisch freigegeben + live 07.12.2026** (3f7bc57; Staging + Prod lesend geprüft: Migration f1c6a9d3e7b2, drei leere Tabellen + 3 neue Trigger, `flask anker-ausgeben` ok, Zahlungen aus). **Betriebliche Abnahme**
-  des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy
-  (blockiert EL3b nicht). Beim nächsten MCC-Prüflauf die lokale Ankerablage beider Bereiche prüfen.
-- **Verbindlich für EL3b/EL3c (Robby 07.12.2026, Plan-Auflagen A9–A12):** paketweiter Vertraulichkeitsschutz
-  inkl. JSON, CSV, PDF, Manifest, Versionsbeziehungen, Dateinamen und Metadaten; historische Exporte mit der
-  **aktuellen** Stufe, eingefrorene Daten unverändert; kryptografische Grenzen des Teilketten-Nachweises ausdrücklich
-  benennen; interne Datenintegrität und Übereinstimmung mit einem unabhängig vorliegenden externen Anker getrennt
-  ausweisen. Zahlungs- und Rechnungsfreigabe bleibt aus.
-- **EL3b live 07.12.2026** (304c133, CI grün; Staging + Prod lesend geprüft: Migration a7d2e9c4b1f8 head, `el_mappe` leer + Spalte `summen` + Trigger `el_mappe_schutz`, Journal ohne Fehler, Zahlungen aus). Als Nächstes: EL3c. **Verbindlich für EL3c (Robby 07.12.2026):** paketweiter Vertraulichkeitsschutz; gefilterte Summen als Voreinstellung; keine individuellen Prüfsummen ausgeschlossener Inhalte; ehrliche, differenzierte Aussagen zur kryptografischen Überprüfbarkeit (Manifest / externer Anker / Verbindung Inhalt↔Anker getrennt); unabhängige Prüfung der Nachweismappe ohne Serverzugriff. EL3-Umsetzungsplan (`Arbeitsleistung/EL3_Umsetzungsplan.md`) freigegeben 06.12.2026 wie vorgeschlagen: Teile EL3a → EL3b → EL3c je mit eigener Freigabe; MCC holt Anker beider Bereiche (Eigenleistung + Finanzen) nur lesend ins Kontrollzentrum (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot); Stand 1 eines Jahres erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit; Mappe zunächst nur Deutsch.
-- **EL3c1 technisch freigegeben + live 07.12.2026** (2a0c9de, CI grün; Staging + Prod lesend geprüft: Migration b4e8c2f6a9d1 head, `el_blatt` leer + Trigger `el_blatt_schutz`, drei leere Ankerspalten, `anker_pruefen` leer, Journal ohne Fehler, Zahlungen aus). Noch offen: den ersten
-  regulären Anker mit Mappen-Wurzel (Blattzahl, Wurzel, Prüfseite grün) und seine lokale Ablage im MCC prüfen, sobald
-  Eigenleistungsdaten vorhanden sind. Danach grünes Licht für **EL3c2** – verbindliche Auflagen im Umsetzungsplan 8.5
-  (Querverweise/Beziehungen zu ausgeschlossenen Bausteinen auf Vertraulichkeit prüfen; nicht kryptografisch
-  nachweisbare personenbezogene Zuordnungen in Prüfanleitung/`lies_mich.txt`/PDF kennzeichnen). Mit EL3c2 auch die
-  Gruppenbeschreibung der Prüfseite um die Mappen-Wurzel ergänzen.
-- **EL3c2 technisch freigegeben 08.12.2026 (Robby) – EL3 damit komplett freigegeben**, keine weiteren
-  Änderungswünsche. **Betrieblich weiter offen (dokumentiert):** (1) betriebliche Nachprüfung des erweiterten
-  Restore-Checks (EL3a) an der ersten regulären Sicherung; (2) erste produktive Mappen-Wurzel + unabhängiger
-  Ankerabgleich im MCC, sobald Prod Eigenleistungsdaten hat. Zahlungs- und Rechnungsfreigabe bleibt aus.
-  Als Nächstes: Umsetzungsplan **B4 + EL4** zur Prüfung vorlegen – öffentliche Finanz- und
-  Eigenleistungstransparenz, Schutz vor Differenzbildung, ausdrückliche Veröffentlichungsfreigabe, unveränderliche
-  Veröffentlichungsstände, fünf Plattformsprachen.
-- **Zusatzauflage aus der Freigabe des EL2b-Plans (Robby 06.12.2026), verbindlich für EL3:** historische
-  Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf **einem** konsistenten Zeitpunkt
-  zusammen, die Bewertungsversion ist eindeutig genannt (Grundlage: `VK.stichtag_grenze` – Tagesende
-  Europe/Berlin, exklusive Grenze, auch für EL3 –, `VK.bewertung_waehlen`,
-  `VK.auswertung(er, bw, zeitpunkt)`); unbekannter Umfang nie als 0 h.
-- **Auflagen aus der Freigabe EL2a (Robby 06.12.2026), verbindlich:**
-  EL2b (umgesetzt, s. o.): Mehrfachverknüpfungen dürfen **nie** die Gesamtarbeitsleistung oder deren kalkulatorischen Gesamtwert
-  erhöhen; bei Storno/Berichtigung verknüpfter Ergebnisse Zuordnungen und bestehende Versionsbeziehungen
-  nachvollziehbar behandeln.
-  EL3: Bei externen Exporten historischer Jahresstände die **aktuell** geltende Vertraulichkeitsstufe beachten, ohne
-  die eingefrorenen historischen Daten zu verändern. Ergebnis-Kette samt Ereignissen und Fundstellen in die extern
-  verankerte Integritätsprüfung und den Restore-Check aufnehmen. Externe Fundstellen (nur SHA-256 hinterlegt,
-  `datei_extern`) überall klar von vorhandenen und geprüften Dateien unterscheiden.
-- **EL3 verbindlich (Robby 06.12.2026):** automatisierte Integritäts- und Wiederherstellungsprüfung (Restore-Check,
-  `finanzen_wiederherstellung.json`, Ampel) erweitern auf Eigenleistungskette, Bewertungskette, Jahresstände und
-  Nachweisdateien (Vorhandensein + SHA-256 der wiederhergestellten Kopie). Nur „liegt im Borg-Backup“ genügt nicht.
-  Ebenso verbindlich (Freigabe EL1a, 06.12.): nachgereichte Nachweise (inkl. Zuordnung) und Stufen-Vorgänge in die
-  extern verankerte Integritätsprüfung (Kettenanker/Jahresstände) aufnehmen – in EL1a schützen sie nur Trigger,
-  Datei-SHA-256 und Audit-Log (bewusst akzeptierte Grenze).
-- Staging hat kein `PAYPAL_EMAIL` → IPNs dort werden seit B2 mit 503 abgewiesen (gewollt). Für Sandbox-Tests auf
-  Staging die Sandbox-Händleradresse in `/home/omn/app-staging/.env` eintragen (Robby, Secrets nie durch den Chat).
-- Freiwillige Zuwendungen (Mycelists) kommen **nur über PayPal** (Robby, 03.12.2026) – keine Überweisung, kein
-  Bargeld. Für B1: Zuwendungen als eigene Einnahmeart aus PayPal-Eingängen, getrennt von Sporist-Beiträgen
-  (keine Rechnung, kein Platz, kein Gegenwert).
+
+Nur betriebliche, rechtliche und steuerliche Punkte, keine Entwicklungsaufgaben.
+
+**Betrieblich**
+- **Erweiterter Restore-Check (EL3a):** erster planmäßiger Lauf an einer regulären Sicherung am 08.12.2026 ohne Fehler
+  (`omn-2026-12-08_0316`, 137 Tabellen, Finanzverwaltung + Eigenleistung „ok“), aber **ohne Daten** (überall 0). Offen:
+  Robbys betriebliche Abnahme und die Sichtung des ersten Laufs mit echten Einträgen und Nachweisdateien. Die
+  Veröffentlichungstabellen (B4) prüft erst der nächste Lauf, dienstags.
+- **Erste produktive Mappen-Wurzel (EL3c1):** Blattzahl, Wurzel und Prüfseite prüfen, dazu der unabhängige Ankerabgleich und
+  die lokale Ankerablage im MCC, sobald Prod Eigenleistungsdaten hat.
+- **Erster echter Veröffentlichungsstand** und erster Hinweis mit der echten Übersetzung: genau durchsehen.
+- **PayPal auf Staging:** ohne `PAYPAL_EMAIL` werden IPNs dort seit B2 mit 503 abgewiesen (gewollt). Für Sandbox-Tests die
+  Sandbox-Händleradresse in `/home/omn/app-staging/.env` eintragen (Robby, Secrets nie durch den Chat).
+
+**Rechtlich**
+- **Datenschutzerklärung** klären und in fünf Sprachen aktualisieren, bevor `transparenz_sichtbar` eingeschaltet wird.
+  Entwurf `Datenschutz_Entwurf_Finanzen_Transparenz.md`, Reihenfolge `Einschalt_Checkliste_Transparenz.md`.
+- **Löschbarkeit externer Mitwirkender:** festgeschriebene Einträge sind unlöschbar. Klären, bevor externe Personen erfasst
+  werden.
+- **Veröffentlichung kalkulatorischer Werte** der Eigenleistung: klären, bevor `el_wert_oeffentlich` eingeschaltet wird.
+  Vorher auch prüfen, ob Finanzen und Eigenleistung eine gemeinsame Rückrechnungsprüfung brauchen.
+
+**Steuerlich**
+- Grundlage für `zahlungen_freigegeben` (nur Robby schaltet, mit Grundlage).
+- Jahreszuordnung von Korrekturen nach einem Jahresabschluss (Verfahrensdokumentation Abschnitt 5).
+
+## Dauerhafte Vorgaben (umgesetzt, bei jeder Änderung einhalten)
+
+Auflagen aus den Freigaben vom 03. bis 08.12.2026; frühere Fassung dieses Abschnitts mit Wortlaut: Git-Stand fd1ecd6.
+
+- **Begriffe (Robby 12.12.2026):** Geld aus eigener Tasche (Einlagen, privat bezahlt ohne Erstattung) heißt in allen Masken,
+  Berichten, Exporten und Texten „private Geldleistung“. „Eigenleistung“ meint nur menschliche Arbeitsleistung. Die
+  Feldnamen `eigenleistung` (Summe C2, Jahresabschluss-JSON) bleiben, sie stecken in eingefrorenen Daten und Prüfsummen.
+- **Zuwendungen (Mycelists)** kommen nur über PayPal: keine Überweisung, kein Bargeld. Getrennt von Sporist-Beiträgen, ohne
+  Rechnung, Platz oder Gegenwert.
+- **Verknüpfungen (EL2):** Mehrfachverknüpfungen erhöhen nie die Gesamtarbeitsleistung oder deren kalkulatorischen Wert. Bei
+  Storno oder Berichtigung bleiben Zuordnungen und Versionsbeziehungen nachvollziehbar.
+- **Ein Zeitpunkt:** Historische Auswertungen führen Arbeitsleistung, Ergebnisse, Verknüpfungen und Widerrufe auf einem
+  Zeitpunkt zusammen und nennen die Bewertungsversion (`VK.stichtag_grenze` = Tagesende Europe/Berlin, exklusive Grenze;
+  `VK.bewertung_waehlen`, `VK.auswertung(er, bw, zeitpunkt)`). Unbekannter Umfang ist nie 0 h.
+- **Vertraulichkeit gilt paketweit** (JSON, CSV, PDF, Manifest, Versionsbeziehungen, Dateinamen, Metadaten). Historische
+  Exporte nutzen die **aktuelle** Stufe, eingefrorene Daten bleiben unverändert. Gefilterte Summen sind Voreinstellung, keine
+  einzelnen Prüfsummen ausgeschlossener Inhalte, auch keine Querverweise darauf.
+- **Ehrliche Aussagen zur Prüfbarkeit:** interne Integrität, Übereinstimmung mit einem externen Anker und Verbindung
+  Inhalt↔Anker getrennt ausweisen; Grenzen des Teilketten-Nachweises benennen; nicht nachweisbare Personenzuordnungen
+  kennzeichnen. Die Nachweismappe ist ohne Serverzugriff prüfbar.
+- **Externe Fundstellen** (nur SHA-256, `datei_extern`) überall von vorhandenen und geprüften Dateien unterscheiden.
+- **Anker und Restore-Check umfassen alles:** Ketten beider Bereiche, Jahresstände, nachgereichte Nachweise, Stufen-Vorgänge,
+  Veröffentlichungen; Dateien per Vorhandensein **und** SHA-256. „Liegt im Borg-Backup“ genügt nicht. Das MCC holt Anker nur
+  lesend (`Buchhaltung/Anker/`, nur anhängen, Abweichung rot).
+- **Jahresstand:** Stand 1 erst ab 01.01. des Folgejahres (deutsche Zeit), Folgestände jederzeit. Nachweismappe nur Deutsch.

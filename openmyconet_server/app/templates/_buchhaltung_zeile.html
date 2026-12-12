@@ -10,7 +10,7 @@
     {%- else %}{% if b.quelle %}<span class="badge auto">Auto</span> {% endif %}{{ B.VORGANG_KURZ[b.vorgang] }}{% endif %}
   </td>
   <td>{% if b.gegenpartei %}{{ b.gegenpartei }} – {% endif %}{{ b.beschreibung }}
-    {%- if b.vorgang == 'privat' %} · {{ 'Erstattung offen' if b.erstattung == 'offen' else 'Eigenleistung' }}{% endif %}
+    {%- if b.vorgang == 'privat' %} · {{ 'Erstattung offen' if b.erstattung == 'offen' else 'private Geldleistung' }}{% endif %}
     {%- if b.ersetzt_id %} <span class="e-leise">(berichtigt)</span>{% endif %}
     {%- if b.id in storniert %} <span class="badge storno">storniert</span>{% endif %}</td>
   <td>{% if b.vorgang == 'einlage' %}{{ konto_name.get(b.gegenkonto_id, '–') }} → {{ konto_name.get(b.konto_id, '–') }}

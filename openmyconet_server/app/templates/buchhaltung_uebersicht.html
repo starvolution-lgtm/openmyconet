@@ -42,7 +42,7 @@
     <table class="e-gegen">
       <tr><td>Mittelübertrag aus {{ jahr - 1 }}{% if g.uebertrag_fest %} 🔒{% endif %}</td><td class="e-betrag">{{ g.uebertrag|euro }}</td></tr>
       <tr><td>Erhaltene Projektmittel</td><td class="e-betrag e-plus">{{ g.einnahmen|euro(true) }}</td></tr>
-      <tr><td>Private Eigenfinanzierung</td><td class="e-betrag e-privat">{{ (g.einlagen + g.eigenleistung)|euro(true) }}</td></tr>
+      <tr><td>Private Geldleistung</td><td class="e-betrag e-privat">{{ (g.einlagen + g.eigenleistung)|euro(true) }}</td></tr>
       <tr><td>Projektausgaben</td><td class="e-betrag">{{ (0 - g.ausgaben)|euro }}</td></tr>
       <tr><td>Veränderung offener Erstattungen</td><td class="e-betrag e-privat">{{ g.e_veraenderung|euro(true) }}</td></tr>
       <tr class="summe"><td>Geldbestand</td><td class="e-betrag">{{ g.geldbestand|euro }}</td></tr>

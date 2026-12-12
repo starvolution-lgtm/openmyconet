@@ -1,6 +1,6 @@
 # Verfahrensdokumentation Finanzverwaltung
 
-Stand 06.12.2026 · Version 1.2 · gilt für die Finanzverwaltung unter /admin/buchhaltung (Stufen A bis B3)
+Stand 12.12.2026 · Version 1.3 · gilt für die Finanzverwaltung unter /admin/buchhaltung (Stufen A bis B4)
 
 ## 1. Zweck und Rechtsträger
 
@@ -13,6 +13,9 @@ interne Projektbuchhaltung; sie ersetzt keine steuerliche Beratung.
 - **Beträge** werden in Cent als ganze Zahl gespeichert, immer positiv; die Wirkung ergibt sich aus dem Vorgang.
 - **Zahlungen und Rechnungen an Sporists bleiben produktiv abgeschaltet** (Schalter „zahlungen_freigegeben“), bis die
   steuerliche Frage geklärt ist. Nur Robby schaltet, mit dokumentierter Grundlage im Audit-Log.
+- **Abgrenzung zur Eigenleistung:** Unbezahlte Arbeitszeit wird in einer getrennten Dokumentation mit eigenen Ketten
+  geführt. Sie ist kein Geldfluss, keine Forderung und nie Teil der Finanzsummen. Ihr kalkulatorischer Wert wird nicht
+  veröffentlicht (Schalter gesperrt).
 
 ## 2. Wer bucht, wann und womit
 
@@ -32,8 +35,8 @@ interne Projektbuchhaltung; sie ersetzt keine steuerliche Beratung.
 |---|---|---|
 | Geld eingenommen | + Projektkonto | Projektmittel (Sporist, Zuwendung, Fördermittel, Sonstiges) |
 | Ausgabe vom Projektkonto | − Projektkonto | Projektausgabe |
-| Privat bezahlt | Konto „Privat“ | Projektausgabe; Erstattung offen oder Eigenleistung |
-| Private Einlage | Privat → Projektkonto | private Eigenfinanzierung |
+| Privat bezahlt | Konto „Privat“ | Projektausgabe; Erstattung offen oder private Geldleistung |
+| Private Einlage | Privat → Projektkonto | private Geldleistung |
 | Erstattung an mich | Projektkonto → Privat | schließt offene Auslagen, keine neue Ausgabe |
 | Umbuchung | zwischen Projektkonten | nur Verschiebung |
 | Rückerstattung | Bezug auf die Ursprungsbuchung | mindert Einnahme bzw. Ausgabe |
@@ -109,6 +112,8 @@ Version, die beim Festschreiben galt; Vergangenes ändert sich dadurch nie. Eine
   Eingänge, Nacharbeit).
 - **Kettenanker:** täglich wird der letzte Prüfsummenwert der Kette gespeichert und wöchentlich per Mail an Robby
   geschickt (Zeitstempel außerhalb des Servers). Weicht die Kette davon ab, meldet die Prüfung „rot“.
+- **Veröffentlichungsstände** (Abschnitt 11) haben eine eigene Prüfsummen-Kette und eigene Anker. Der tägliche Lauf
+  prüft Kette und Dateien und rechnet jeden Finanz-Stand aus den damals enthaltenen Buchungen exakt nach.
 
 ## 8. Datensicherung und Wiederherstellung
 
@@ -130,6 +135,7 @@ Version, die beim Festschreiben galt; Vergangenes ändert sich dadurch nie. Eine
   die **Kennzahl-Datei der Sicherung** (nicht gegen den Live-Stand, der inzwischen weiter sein kann) sowie gegen den
   zuletzt per Mail versandten Kettenanker. Ein Fehler löst eine Alarm-Mail aus und färbt die Server-Ampel rot.
   Solange noch kein Test gelaufen ist, zeigt die Server-Ampel gelb „Erstprüfung ausstehend“.
+  Der Test umfasst auch Eigenleistung und Veröffentlichungsstände samt ihren Dateien.
 - **Erste Durchführung von Hand:** 06.12.2026, Archiv omn-2026-12-06_0320 (erste Sicherung mit Kennzahl-Datei):
   borg check, Rückspielen in eine Wegwerf-Datenbank, 116 Tabellen, 71 Uploads, 20 Medien, Schritt 5
   Finanzverwaltung ohne Fehler; Server-Ampel danach grün. Die Finanzverwaltung war zu diesem Zeitpunkt noch leer
@@ -146,8 +152,8 @@ Version, die beim Festschreiben galt; Vergangenes ändert sich dadurch nie. Eine
 - Jede ändernde Aktion ist per CSRF-Token geschützt und steht im Audit-Log (wer, wann, was), ebenso jeder Export.
 - Anmeldungen werden protokolliert; bei Anmeldung von einer neuen IP oder bei einer IP-Sperre geht eine Alarm-Mail
   an Robby. Vor dem Server begrenzen nginx und fail2ban wiederholte Anmeldeversuche.
-- Belege, Exporte und Berichte sind nur im Admin abrufbar und werden nie öffentlich ausgeliefert. Die geplante
-  öffentliche Transparenzseite (Stufe B4) zeigt nur freigegebene Summen.
+- Belege, interne Exporte und Berichte sind nur im Admin abrufbar und werden nie öffentlich ausgeliefert. Die
+  Transparenzseite liest ausschließlich freigegebene Stände (Abschnitt 11), nie Buchungen oder Belege.
 
 ## 10. Exporte
 
@@ -164,10 +170,55 @@ Bericht, diese Dokumentation, Prüfsummenliste).
 - CSV: Semikolon, UTF-8, deutsche Dezimalzahlen. Textfelder, die mit = + - @ beginnen, bekommen ein ' vorangestellt
   (keine Formeln beim Öffnen); Beträge, Daten und Nummern bleiben unverändert, auch negative Zahlen.
 
-## 11. Änderungshistorie
+## 11. Veröffentlichung
+
+- **Schalter:** Die Seite „Finanzen & Transparenz“ ist gebaut, aber ausgeschaltet („transparenz_sichtbar“). Sie wird
+  erst nach der rechtlichen Klärung und Aktualisierung der Datenschutzerklärung eingeschaltet, nur von Robby, mit
+  dokumentierter Grundlage und mindestens einem gültigen Stand. Ausgeschaltet antworten alle Adressen mit „nicht gefunden“.
+- **Ablauf:** Vorschau, Prüfung, ausdrückliche Freigabe. Finanzen und Eigenleistung werden getrennt freigegeben. Die
+  Vorschau ist Byte für Byte das, was später ausgeliefert wird (Seite, PDF und JSON in fünf Sprachen). Haben sich die
+  Daten seit der Vorschau geändert oder ist sie von einem anderen Tag, wird die Freigabe abgelehnt. Der Stichtag liegt
+  nie nach dem Freigabedatum.
+- **Veröffentlichungsstand:** nummeriert je Jahr, unveränderbar (Datenbank-Trigger, Prüfsummen-Kette). Neue Zahlen
+  erscheinen nur mit einem neuen Stand. Nicht abgeschlossene Jahre heißen „vorläufig“.
+- **Schutz vor Rückrechnung:** Gezeigt werden nur Summen in vollen Euro. Vor jeder Freigabe wird gerechnet, ob sich aus
+  diesem Stand zusammen mit allen früheren eine einzelne Zahlung oder ein einzelner Unterstützer bestimmen lässt. Solche
+  Zeilen werden zusammengefasst oder weggelassen, sonst wird der Stand zurückgestellt. Eine Bestätigung kann das nicht
+  übergehen.
+- **Hinweistexte** zu einem Stand werden in allen fünf Sprachen auf Beträge, Stundenzahlen und bekannte Namen geprüft,
+  der deutsche Text schon vor der Übermittlung an die Übersetzung.
+- **Rückzug:** protokolliert, mit Pflichtgrund und endgültig. Öffentlich bleiben nur Standnummer und Datum; ein älterer
+  Stand rückt nicht nach. Wird ein veröffentlichtes Ergebnis der Eigenleistung nachträglich vertraulich, sperrt das
+  System den Stand selbst. Eine Wiederfreigabe ist ein eigener Vorgang mit Pflichtgrund.
+- **Unterstützungsbalken:** nur im Admin sichtbar. Quelle ist ein Betrag von Hand oder die freigegebene Zeile
+  „Freiwillige Zuwendungen“ des neuesten Stands im gewählten Kalenderjahr, nie ein Live-Wert. Ob der Stand geeignet ist,
+  bestimmen die Kategorie-Versionen seiner eigenen Buchungen; spätere Änderungen an Kategorien wirken nicht zurück. Ist
+  kein geeigneter Stand da, zeigt der Balken keinen Wert. Die öffentliche Schnittstelle gibt nie einen Betrag aus.
+
+## 12. Bekannte Grenzen
+
+- Der Schutz gilt für die Kombination der von OpenMycoNet veröffentlichten Zahlen. Wer Zusatzwissen hat, etwa die eigene
+  Zuwendung, weiß mehr. Es gibt deshalb kein absolutes Anonymitätsversprechen.
+- Es gibt keine uneingeschränkte Zusicherung dauerhafter Speicherung oder Abrufbarkeit. Kopien, die jemand vor einem
+  Rückzug geladen hat, lassen sich nicht zurückholen.
+- Die Hinweisprüfung erkennt Namen aus dem System, Beträge und Stundenzahlen, aber nicht jede Schreibweise oder
+  Umschreibung. Die Durchsicht durch Robby bleibt nötig.
+- Festgeschriebene Einträge sind unlöschbar. Wie sich damit Löschansprüche externer Mitwirkender erfüllen lassen, ist
+  offen; bis dahin werden keine externen Personen erfasst.
+- Vor einer Freigabe des kalkulatorischen Werts der Eigenleistung ist zu klären, ob Finanzen und Eigenleistung gemeinsam
+  auf Rückrechnung geprüft werden müssen.
+- Die steuerlichen Fragen (Abschnitte 1 und 5) sind offen. Diese Dokumentation ersetzt keine steuerliche oder rechtliche
+  Beratung.
+
+## 13. Änderungshistorie
+
+Stand der Software: Alle vereinbarten Stufen der Finanzverwaltung (A bis B4) und der Eigenleistungsdokumentation (EL1 bis
+EL4) sind umgesetzt. Commits, Migrationen und Deploymenttermine je Stufe stehen in der technischen Dokumentation
+(docs/claude/buchhaltung.md, „Versions- und Deploymentstand“).
 
 | Datum | Version | Änderung |
 |---|---|---|
 | 05.12.2026 | 1 | Erste Fassung mit Stufe B3b (Exporte, Wiederherstellungstest) |
 | 05.12.2026 | 1.1 | Auflagen zur Freigabe: einheitlicher Sicherungsstand, Ampel „Erstprüfung ausstehend“, Client-Zertifikat, Zahlen im CSV |
 | 06.12.2026 | 1.2 | Erster Wiederherstellungstest aus der Produktion (omn-2026-12-06_0320) ohne Fehler, Stand ohne Finanzdaten; betriebliche Abnahme |
+| 12.12.2026 | 1.3 | Stufe B4: Veröffentlichung, Unterstützungsbalken und bekannte Grenzen (Abschnitte 11 und 12), Abgrenzung zur Eigenleistung, Prüfungen und Wiederherstellung ergänzt; einheitlich „private Geldleistung“ für Einlagen und privat bezahlte, nicht erstattete Ausgaben (Abschnitt 3, Masken, Berichte, Exporte) |

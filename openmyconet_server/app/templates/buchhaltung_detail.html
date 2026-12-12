@@ -27,7 +27,7 @@
       <dt>Wofür</dt><dd>{{ b.beschreibung }}</dd>
       {% if kategorie %}<dt>Kategorie</dt><dd>{{ B.kategorie_name(kategorie) }}{% if b.kategorie_version_id %} <span class="e-leise">(Version {{ kategorie.version }})</span>{% endif %}</dd>{% endif %}
       {% if bereich %}<dt>Bereich</dt><dd>{{ bereich.name }}</dd>{% endif %}
-      {% if b.vorgang == 'privat' %}<dt>Erstattung</dt><dd>{% if b.erstattung == 'offen' %}offen – {{ erstattet|euro }} von {{ b.betrag_cent|euro }} erstattet, Rest {{ (b.betrag_cent - erstattet)|euro }}{% else %}keine (Eigenleistung){% endif %}</dd>{% endif %}
+      {% if b.vorgang == 'privat' %}<dt>Erstattung</dt><dd>{% if b.erstattung == 'offen' %}offen – {{ erstattet|euro }} von {{ b.betrag_cent|euro }} erstattet, Rest {{ (b.betrag_cent - erstattet)|euro }}{% else %}keine (private Geldleistung){% endif %}</dd>{% endif %}
       {% if zuordnung %}<dt>Erstattet</dt><dd>{% for a, cent in zuordnung %}<a href="{{ url_for('admin.buchhaltung_detail', buchung_id=a.id) }}">{{ B.nummer(a) }}</a> {{ cent|euro }}{{ ' · ' if not loop.last }}{% endfor %}</dd>{% endif %}
       {% if bezug %}<dt>{{ 'Hebt auf' if b.vorgang == 'storno' else 'Zu Buchung' }}</dt><dd><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=bezug.id) }}">{{ B.nummer(bezug) }}</a></dd>{% endif %}
       {% if ersetzt %}<dt>Berichtigt</dt><dd><a href="{{ url_for('admin.buchhaltung_detail', buchung_id=ersetzt.id) }}">{{ B.nummer(ersetzt) }}</a> – Grund: „{{ b.korrektur_grund }}“</dd>{% endif %}

@@ -16,7 +16,7 @@ from flask import Response, current_app, g, redirect, render_template, request, 
 
 from omn import zeit
 from omn.extensions import db
-from omn.models import ContentBlock, Knoten, Messung, News, Nutzer, Spende
+from omn.models import ContentBlock, Knoten, Messung, News, Nutzer
 from omn.registrierung import FEHLER_BEREITS_REGISTRIERT, register_nutzer_core
 from omn.seitentexte import Seitentexte
 from omn.spam_schutz import ip_erlaubt
@@ -416,14 +416,9 @@ def api_status():
 
 
 def api_spenden():
-    spende = Spende.query.first()
-    if not spende or not spende.sichtbar:
-        return {'sichtbar': False}
-    return {
-        'sichtbar': True,
-        'ziel_betrag': spende.ziel_betrag,
-        'aktueller_betrag': spende.aktueller_betrag,
-    }
+    """Abgeschaltet (P10, Robby 12.12.2026): liefert unabhaengig von der Balkenquelle nie einen Betrag, bis ueber eine
+    oeffentliche Anzeige ausdruecklich entschieden ist. Liest deshalb weder Spende noch Veroeffentlichungsstaende."""
+    return {'sichtbar': False}
 
 
 def api_content(schluessel):

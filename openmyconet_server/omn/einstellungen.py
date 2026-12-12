@@ -104,7 +104,8 @@ GRUPPEN = (('zahlung', 'Zahlungen + Rechnungen'), ('sporist', 'Sporists'), ('ums
            ('belege', 'Aufbewahrung der Belege'), ('eigenleistung', 'Eigenleistung (kalkulatorisch)'),
            ('veroeffentlichung', 'Veröffentlichung (Finanzen & Transparenz)'))
 
-# Interne Merker (nicht auf der Einstellungsseite): bereits verschickte Umsatzwarnungen je Jahr.
+# Interne Merker (nicht auf der Einstellungsseite): bereits verschickte Umsatzwarnungen je Jahr, Quelle und Jahr des
+# Unterstuetzungsbalkens (omn/balken.py, gepflegt unter /admin/spenden).
 _INTERN_PRAEFIX = '_'
 
 
