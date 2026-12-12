@@ -5,8 +5,8 @@
     <button type="submit">Anzeigen</button></form></div>
 
 <div class="e-kasten">Hier entsteht ein <b>unveränderlicher Veröffentlichungsstand</b> der Finanzen – getrennt von der
-  Eigenleistung. Nichts wird öffentlich, solange du nicht ausdrücklich freigibst. In Stufe B4a gibt es noch keine
-  öffentliche Seite: ein Stand entsteht erst vollständig mit JSON und PDF in allen fünf Sprachen (Stufe B4b).</div>
+  Eigenleistung. Nichts wird öffentlich, solange du nicht ausdrücklich freigibst <b>und</b> die Seite in den
+  Einstellungen einschaltest. Ein Stand entsteht nur vollständig mit JSON und PDF in allen fünf Sprachen.</div>
 
 <div class="e-abschnitt">
   <h3>Vorschau: {{ V.ART_TEXT[e.art] }}er Stand zum {{ e.stichtag.strftime('%d.%m.%Y') }}</h3>
@@ -45,28 +45,7 @@
   </form>
 </div>
 
-<div class="e-abschnitt">
-  <h3>Freigeben</h3>
-  {% if e.fehler %}<div class="e-kasten e-rot">{% for f in e.fehler %}<p>{{ f }}</p>{% endfor %}</div>{% endif %}
-  {% if e.pruefbericht.status == 'zurueckstellen' %}
-  <p>Kein Stand möglich – <b>zurückstellen</b>.</p>
-  {% else %}
-  <form method="post" action="{{ url_for('admin.buchhaltung_veroeffentlichung_freigeben') }}" class="e-formular js-confirm-submit"
-        data-confirm="Genau diesen Stand freigeben? Er ist danach unveränderlich.">
-    <input type="hidden" name="jahr" value="{{ jahr }}">
-    <input type="hidden" name="vorschau_sha" value="{{ e.vorschau_sha }}">
-    {% if o.eigene_frei %}<input type="hidden" name="eigene_frei" value="1">{% endif %}
-    {% for f in o.weitere_e %}<input type="hidden" name="weitere_e" value="{{ f }}">{% endfor %}
-    {% for k in o.weitere_a %}<input type="hidden" name="weitere_a" value="{{ k }}">{% endfor %}
-    {% for z in o.aus %}<input type="hidden" name="aus" value="{{ z }}">{% endfor %}
-    <label class="e-haken"><input type="checkbox" name="bestaetigt" value="1" required>
-      <span>Ich habe die Vorschau geprüft und gebe genau diesen Stand frei.</span></label>
-    <button type="submit">Stand freigeben</button>
-  </form>
-  <p class="e-leise">Prüfsumme der Vorschau: <span class="e-mono">{{ e.vorschau_sha[:16] }}…</span> – ändert sich bis zum
-    Freigeben etwas, wird abgelehnt.</p>
-  {% endif %}
-</div>
+{% include "_veroeffentlichung_freigabe.html" %}
 
 {% with bereich='fin' %}{% include "_veroeffentlichung_staende.html" %}{% endwith %}
 {% endblock %}

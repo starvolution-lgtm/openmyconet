@@ -1,0 +1,59 @@
+{# Hinweis, Vorschau in fuenf Sprachen und Freigabe (Stufe B4b/EL4b) -- fuer beide Bereiche. Erwartet: e (Entwurf),
+   optionen_felder [(name, wert)], ziel_vorschau, ziel_ansehen, ziel_freigeben, hinweis_eingabe {sprache: text}, HW. #}
+{% set sprachnamen = {'de': 'Deutsch', 'en': 'Englisch', 'nl': 'Niederländisch', 'fr': 'Französisch', 'es': 'Spanisch'} %}
+<div class="e-abschnitt" id="hinweis">
+  <h3>Öffentlicher Hinweis (freiwillig)</h3>
+  <p class="e-leise">Der einzige Freitext auf der öffentlichen Seite, höchstens {{ HW.MAX_DE }} Zeichen auf Deutsch. Gesperrt sind
+    in allen fünf Fassungen Geldbeträge, Stunden- und Prozentangaben, sonstige Zahlen (außer Jahr, Datum, Standnummer)
+    und bekannte Namen. {{ HW.GRENZEN }}</p>
+  <form method="post" action="{{ ziel_vorschau }}#hinweis" class="e-formular">
+    {% for n, w in optionen_felder %}<input type="hidden" name="{{ n }}" value="{{ w }}">{% endfor %}
+    {% for s in V.SPRACHEN %}<label>{{ sprachnamen[s] }}{% if s == 'de' %} (maßgeblich){% endif %}
+      <textarea name="hinweis_{{ s }}" rows="2" maxlength="{{ HW.MAX_DE if s == 'de' else HW.MAX_UEBERSETZUNG }}" lang="{{ s }}">{{ hinweis_eingabe.get(s, '') }}</textarea></label>{% endfor %}
+    <button type="submit" name="uebersetzen" value="1">Übersetzungen vorschlagen</button>
+    <button type="submit">Hinweis in die Vorschau übernehmen</button>
+  </form>
+  <p class="e-leise">„Vorschlagen“ prüft zuerst den deutschen Text und sendet ihn dann zur Übersetzung an Anthropic. Vorhandene
+    Übersetzungen werden dabei ersetzt. Bitte zuerst oben die Auswahl festlegen: „Vorschau neu berechnen“ leert den Hinweis.</p>
+</div>
+
+<div class="e-abschnitt" id="freigeben">
+  <h3>Ansehen und freigeben</h3>
+  {% if e.fehler %}<div class="e-kasten e-rot">{% for f in e.fehler %}<p>{{ f }}</p>{% endfor %}</div>{% endif %}
+  {% if e.pruefbericht.status == 'zurueckstellen' %}
+  <p>Kein Stand möglich – <b>zurückstellen</b>.</p>
+  {% elif not e.dateien %}
+  <p>Erst die Punkte oben klären, dann entstehen Seite und Dateien.</p>
+  {% else %}
+  <p>Das wäre <b>Stand {{ e.nr }}</b>, freigegeben am {{ e.freigabedatum.strftime('%d.%m.%Y') }}. Jede Schaltfläche öffnet genau das,
+    was öffentlich würde, in einem neuen Tab.</p>
+  <form method="post" action="{{ ziel_ansehen }}" target="_blank" class="e-formular">
+    {% for n, w in optionen_felder %}<input type="hidden" name="{{ n }}" value="{{ w }}">{% endfor %}
+    {% for s, w in (e.hinweis or {}).items() %}<input type="hidden" name="hinweis_{{ s }}" value="{{ w }}">{% endfor %}
+    <table>
+      <thead><tr><th>Sprache</th><th>Seite</th><th>PDF</th></tr></thead>
+      <tbody>{% for s in V.SPRACHEN %}<tr><td>{{ sprachnamen[s] }}</td>
+        <td><button type="submit" name="was" value="seite-{{ s }}">Seite {{ s|upper }}</button></td>
+        <td><button type="submit" name="was" value="pdf-{{ s }}">PDF {{ s|upper }}</button></td></tr>{% endfor %}</tbody>
+    </table>
+    <button type="submit" name="was" value="json">JSON-Datei</button>
+  </form>
+  {% if e.hinweis %}<p><b>Hinweis in dieser Vorschau:</b></p>
+  <ul>{% for s in V.SPRACHEN %}<li lang="{{ s }}">{{ s|upper }}: {{ e.hinweis[s] }}</li>{% endfor %}</ul>
+  {% else %}<p>Ohne öffentlichen Hinweis.</p>{% endif %}
+  {% if not e.fehler %}
+  <form method="post" action="{{ ziel_freigeben }}" class="e-formular js-confirm-submit"
+        data-confirm="Genau diesen Stand freigeben? Er ist danach unveränderlich.">
+    {% for n, w in optionen_felder %}<input type="hidden" name="{{ n }}" value="{{ w }}">{% endfor %}
+    {% for s, w in (e.hinweis or {}).items() %}<input type="hidden" name="hinweis_{{ s }}" value="{{ w }}">{% endfor %}
+    <input type="hidden" name="vorschau_sha" value="{{ e.vorschau_sha }}">
+    <label class="e-haken"><input type="checkbox" name="bestaetigt" value="1" required>
+      <span>Ich habe die Vorschau in allen fünf Sprachen geprüft und gebe genau diesen Stand frei.</span></label>
+    <button type="submit">Stand freigeben</button>
+  </form>
+  {% endif %}
+  <p class="e-leise">Prüfsumme der Vorschau (umfasst alle sechs Dateien): <span class="e-mono">{{ e.vorschau_sha[:16] }}…</span> – ändert sich
+    bis zum Freigeben etwas, wird abgelehnt. Solange „Finanzen &amp; Transparenz“ in den Einstellungen ausgeschaltet ist,
+    bleibt auch ein freigegebener Stand unsichtbar.</p>
+  {% endif %}
+</div>

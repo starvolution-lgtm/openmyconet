@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 
 from flask import Response
 
+from omn import transparenz
 from omn.i18n import _TRANSLATIONS_PATH, TRANSLATIONS
 from omn.projektstand import projektstand
 from omn.rechtstexte import RECHTSTEXTE, abschnitt
@@ -87,6 +88,9 @@ SEITEN_GRUPPEN = [
     ]),
 ]
 SEITEN = [s for _, seiten in SEITEN_GRUPPEN for s in seiten]
+# Nur solange die Seite sichtbar ist (omn/transparenz.py): Titel + Beschreibung, nie eine Zahl.
+TRANSPARENZ_NACH = '/ueber-openmyconet'
+TRANSPARENZ_SEITE = ('/finanzen-und-transparenz', ('finanzen', 'titel'), ('finanzen', 'meta'))
 
 # Eckdaten: ({lang: Bezeichnung}, Seitentext-Datei, Keys). Alles aus den freigegebenen Website-Texten
 # (omn/daten/seiten/, seit Etappe 6 der Neuordnung 28.11.2026; vorher alte translations.json-Texte) --
@@ -172,7 +176,6 @@ def _t(lang, key):
 
 def _kurzbeschreibung(lang):
     """Ein Satz über das Projekt: Beschreibung der neuen Startseite (freigegeben 26.11.2026)."""
-    from omn.seitentexte import Seitentexte
     return clean(Seitentexte('startseite', lang)('meta_beschreibung'))
 
 
@@ -186,11 +189,15 @@ def _seitenliste(lang, ebene):
     zeilen = []
     for gruppe, seiten in SEITEN_GRUPPEN:
         zeilen += [f"{ebene} {gruppe[lang]}", '']
+        if any(p == TRANSPARENZ_NACH for p, _, _ in seiten) and transparenz.verlinkt():
+            seiten = [*seiten, TRANSPARENZ_SEITE]
         for pfad, titel, beschreibung in seiten:
-            name = (titel.get(lang) or titel['de']) if isinstance(titel, dict) else clean(_t(lang, titel))
+            if isinstance(titel, tuple):
+                name = clean(Seitentexte(titel[0], lang)(titel[1]))
+            else:
+                name = (titel.get(lang) or titel['de']) if isinstance(titel, dict) else clean(_t(lang, titel))
             zeile = f'- [{name}]({_url(pfad, lang)})'
             if isinstance(beschreibung, tuple):  # (Seitentextdatei, Key) der neuen Seiten
-                from omn.seitentexte import Seitentexte
                 zeile += f': {clean(Seitentexte(beschreibung[0], lang)(beschreibung[1]))}'
             elif beschreibung:
                 zeile += f': {clean(_t(lang, beschreibung))}'

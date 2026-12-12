@@ -21,7 +21,8 @@ from omn import eigenleistung_jahresstand as JS
 from omn import einstellungen as E
 from omn import veroeffentlichung as V
 from omn.extensions import db
-from omn.models import ElEintrag, ElErgebnis, ElErgebnisKette, ElJahresstand, ElNachweis, ElStufeVorgang
+from omn.models import (ElEintrag, ElErgebnis, ElErgebnisKette, ElJahresstand, ElNachweis, ElStufeVorgang,
+                        VeroeffentlichungWiederfreigabe)
 
 BEREICH = 'el'
 ERFASSUNG = JS.ERFASSUNG_SCHLUESSEL
@@ -182,7 +183,7 @@ def optionen_lesen(roh_optionen):
             'aus': sorted({str(x) for x in o.get('aus', []) if str(x).strip()})}
 
 
-def vorschau(rt, js, optionen=None, jetzt=None):
+def vorschau(rt, js, optionen=None, jetzt=None, hinweis=None):
     """Entwurf eines EL-Stands zum eingefrorenen Stand js. Aendert nichts."""
     jetzt = jetzt or B.jetzt()
     optionen = optionen_lesen(optionen)
@@ -245,7 +246,7 @@ def vorschau(rt, js, optionen=None, jetzt=None):
                'js_text': JS.kurz_text(js)}
     entwurf['vorschau_sha'] = V.sha(V.kanonisch({k: entwurf[k] for k in (
         'jahr', 'art', 'positionen', 'oeffentlich', 'zusammensetzung', 'pruefbericht', 'optionen', 'quelle')}))
-    return entwurf
+    return V.fertigstellen(BEREICH, rt, entwurf, hinweis, jetzt)
 
 
 def neu_berechnen(rt, stand):
@@ -266,12 +267,75 @@ def neu_berechnen(rt, stand):
     return []
 
 
+def wiederfreigaben(stand):
+    return (VeroeffentlichungWiederfreigabe.query.filter_by(bereich=BEREICH, stand_id=stand.id)
+            .order_by(VeroeffentlichungWiederfreigabe.id).all())
+
+
+def _ergebnis_folge(ids):
+    """Veroeffentlichte Ergebnisse samt ihrer Berichtigungen: eine Berichtigung kann die Stufe ebenfalls aendern."""
+    offen, gesehen = list(ids), []
+    while offen:
+        er = db.session.get(ElErgebnis, offen.pop(0))
+        if er is None or er in gesehen:
+            continue
+        gesehen.append(er)
+        offen += [int(v.wert) for v in ER.vorgaenge(er) if v.feld == 'storniert' and (v.wert or '').isdigit()]
+    return gesehen
+
+
+def sperre_von(stand):
+    """Automatische Sperre (P3/P9): Zeitpunkt der ersten Stufenaenderung weg von „oeffentlich“, die nach dem Stand bzw.
+    nach der letzten Wiederfreigabe in die Ergebnis-Kette kam, sonst None. Abgeleitet aus der unveraenderlichen Kette:
+    wirkt sofort und bleibt, auch wenn die Stufe spaeter wieder „oeffentlich“ wird."""
+    ids = json.loads(stand.zusammensetzung).get('ergebnisse', [])
+    if not ids:
+        return None
+    ab = max([json.loads(stand.positionen)['ergebnis_kette'], *(w.ergebnis_kette for w in wiederfreigaben(stand))])
+    folge = _ergebnis_folge(ids)
+    treffer = []
+    for er in folge:
+        if er.id not in ids and er.stufe != 'oeffentlich':
+            g = ElErgebnisKette.query.filter_by(ergebnis_id=er.id, ereignis='ergebnis').first()
+            if g is not None and g.kette_nr > ab:
+                treffer.append((g.kette_nr, g.am))
+        vorgaenge = {v.id: v for v in ER.vorgaenge(er) if v.feld == 'stufe' and v.wert != 'oeffentlich'}
+        for g in ElErgebnisKette.query.filter_by(ergebnis_id=er.id, ereignis='vorgang'):
+            if g.vorgang_id in vorgaenge and g.kette_nr > ab:
+                treffer.append((g.kette_nr, g.am))
+    return min(treffer)[1] if treffer else None
+
+
+def wiederfreigeben(rt, stand, grund, von, jetzt):
+    """Ausdrueckliche Entscheidung (P9), nur wenn alle veroeffentlichten Ergebnisse (und ihre Berichtigungen) heute
+    wieder „oeffentlich“ sind. Kein Commit. Aufruf unter der Sperre des Rechtstraegers."""
+    grund = (grund or '').strip()
+    if V.rueckzug_von(BEREICH, stand) is not None:
+        raise V.VeroeffentlichungFehler('Dieser Stand ist zurückgezogen – ein Rückzug ist endgültig.')
+    if sperre_von(stand) is None:
+        raise V.VeroeffentlichungFehler('Dieser Stand ist nicht gesperrt.')
+    if len(grund) < 10:
+        raise V.VeroeffentlichungFehler('Bitte den Grund der Wiederfreigabe angeben (mindestens 10 Zeichen).')
+    if any(ER.stand(er)['stufe'] != 'oeffentlich'
+           for er in _ergebnis_folge(json.loads(stand.zusammensetzung)['ergebnisse'])):
+        raise V.VeroeffentlichungFehler('Nicht möglich: ein veröffentlichtes Ergebnis ist weiterhin nicht „öffentlich“.')
+    w = VeroeffentlichungWiederfreigabe(bereich=BEREICH, stand_id=stand.id, ergebnis_kette=ergebnis_kette_jetzt(rt),
+                                        grund=grund[:500], am=jetzt, von=von)
+    db.session.add(w)
+    return w
+
+
 def rueckzug_hinweise(rt):
     """P3: veroeffentlichte Ergebnisse, die heute nicht mehr „öffentlich“ (oder storniert) sind -> Rueckzug noetig.
     Nur nicht zurueckgezogene Staende. [hinweis]"""
     hinweise = []
     for s in V.staende(BEREICH, rt):
         if V.rueckzug_von(BEREICH, s) is not None:
+            continue
+        if sperre_von(s) is not None:
+            hinweise.append(f'Eigenleistung {s.jahr}/Stand {s.nr}: automatisch gesperrt, weil ein veröffentlichtes '
+                            'Ergebnis nicht mehr „öffentlich“ war – Stand zurückziehen oder ausdrücklich wieder '
+                            'freigeben.')
             continue
         for er_id in json.loads(s.zusammensetzung).get('ergebnisse', []):
             er = db.session.get(ElErgebnis, er_id)

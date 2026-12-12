@@ -141,7 +141,8 @@ def test_trigger_schuetzen_festgeschriebene_buchung(admin, app):
                                                           'abgleich_widerruf_schutz',   # B3a: drei neue
                                                           'fin_veroeffentlichung_schutz',  # B4a: drei neue
                                                           'veroeffentlichung_datei_schutz',
-                                                          'veroeffentlichung_rueckzug_schutz'}
+                                                          'veroeffentlichung_rueckzug_schutz',
+                                                          'veroeffentlichung_wiederfreigabe_schutz'}  # B4b
     with pytest.raises(DatabaseError):
         db.session.execute(db.text('UPDATE buchung SET betrag_cent = 1 WHERE id = :i'), {'i': b.id})
         db.session.flush()

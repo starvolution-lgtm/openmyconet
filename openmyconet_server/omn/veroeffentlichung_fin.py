@@ -285,7 +285,7 @@ def _meta_fuer(rt, variablen):
     return erg
 
 
-def vorschau(rt, jahr, optionen=None, jetzt=None):
+def vorschau(rt, jahr, optionen=None, jetzt=None, hinweis=None):
     """Entwurf eines Finanz-Stands mit Pruefbericht. Aendert nichts."""
     jetzt = jetzt or B.jetzt()
     optionen = optionen_lesen(optionen)
@@ -353,7 +353,7 @@ def vorschau(rt, jahr, optionen=None, jetzt=None):
                'wahl_a': [(k, B.kategorie_name(kats[k]), kats[k].oeffentlich) for k in kat_ids]}
     entwurf['vorschau_sha'] = V.sha(V.kanonisch({k: entwurf[k] for k in (
         'jahr', 'art', 'positionen', 'oeffentlich', 'zusammensetzung', 'pruefbericht', 'optionen', 'quelle')}))
-    return entwurf
+    return V.fertigstellen(BEREICH, rt, entwurf, hinweis, jetzt)
 
 
 _ORDNUNG = ('einnahmen', 'einnahmen:', 'ausgaben', 'ausgaben:', 'private_geldleistung', 'uebertrag', 'geldbestand',

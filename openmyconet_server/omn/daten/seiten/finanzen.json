@@ -1,0 +1,635 @@
+{
+ "_hinweis": "Seite „Finanzen & Transparenz“ und ihre PDF-Berichte (Stufe B4b/EL4b). Deutscher Text freigegeben von Robby am 12.12.2026 (Einleitung wörtlich aus V2.14), Deutsch maßgeblich. Öffentlich „freiwillige Zuwendungen“, nie „Spenden“. Kein Anonymitätsversprechen (methode_3 bleibt stehen). Eigennamen Sporist(s) unverändert.",
+ "texte": {
+  "marke": {
+   "de": "Über uns",
+   "en": "About us",
+   "nl": "Over ons",
+   "fr": "À propos",
+   "es": "Sobre nosotros"
+  },
+  "titel": {
+   "de": "Finanzen & Transparenz",
+   "en": "Finances & transparency",
+   "nl": "Financiën & transparantie",
+   "fr": "Finances & transparence",
+   "es": "Finanzas y transparencia"
+  },
+  "meta": {
+   "de": "Woher die Mittel von OpenMycoNet kommen und wofür wir sie verwenden: zusammengefasste Zahlen je Jahr, mit Berichten zum Herunterladen.",
+   "en": "Where OpenMycoNet’s funds come from and what we use them for: aggregated figures for each year, with reports to download.",
+   "nl": "Waar de middelen van OpenMycoNet vandaan komen en waarvoor we ze gebruiken: samengevatte cijfers per jaar, met rapporten om te downloaden.",
+   "fr": "D’où viennent les moyens d’OpenMycoNet et à quoi ils servent : chiffres regroupés par année, avec des rapports à télécharger.",
+   "es": "De dónde proceden los recursos de OpenMycoNet y en qué los empleamos: cifras agregadas por año, con informes para descargar."
+  },
+  "einleitung": {
+   "de": "Alle verfügbaren Mittel dienen dem Aufbau, dem Betrieb und der Weiterentwicklung von OpenMycoNet sowie der Durchführung unserer Forschung. Hier zeigen wir, woher diese Mittel kommen und wofür wir sie verwenden.",
+   "en": "All available funds serve to build, operate and further develop OpenMycoNet and to carry out our research. Here we show where these funds come from and what we use them for.",
+   "nl": "Alle beschikbare middelen dienen voor de opbouw, het beheer en de verdere ontwikkeling van OpenMycoNet en voor het uitvoeren van ons onderzoek. Hier laten we zien waar deze middelen vandaan komen en waarvoor we ze gebruiken.",
+   "fr": "Tous les moyens disponibles servent à la mise en place, au fonctionnement et au développement d’OpenMycoNet ainsi qu’à la réalisation de nos recherches. Nous montrons ici d’où viennent ces moyens et à quoi nous les employons.",
+   "es": "Todos los recursos disponibles se destinan a la creación, el funcionamiento y el desarrollo de OpenMycoNet, así como a la realización de nuestra investigación. Aquí mostramos de dónde proceden estos recursos y en qué los empleamos."
+  },
+  "menue": {
+   "de": "Finanzen & Transparenz",
+   "en": "Finances & transparency",
+   "nl": "Financiën & transparantie",
+   "fr": "Finances & transparence",
+   "es": "Finanzas y transparencia"
+  },
+  "fin_titel": {
+   "de": "Finanzen",
+   "en": "Finances",
+   "nl": "Financiën",
+   "fr": "Finances",
+   "es": "Finanzas"
+  },
+  "bericht_titel_fin": {
+   "de": "Mittelverwendung {jahr}",
+   "en": "Use of funds {jahr}",
+   "nl": "Besteding van middelen {jahr}",
+   "fr": "Emploi des moyens {jahr}",
+   "es": "Uso de los recursos {jahr}"
+  },
+  "bericht_titel_el": {
+   "de": "Eigenleistung {jahr}",
+   "en": "Own work {jahr}",
+   "nl": "Eigen inzet {jahr}",
+   "fr": "Travail propre {jahr}",
+   "es": "Trabajo propio {jahr}"
+  },
+  "einnahmen": {
+   "de": "Einnahmen",
+   "en": "Income",
+   "nl": "Inkomsten",
+   "fr": "Recettes",
+   "es": "Ingresos"
+  },
+  "private_geldleistung": {
+   "de": "Private Geldleistung",
+   "en": "Private financial contribution",
+   "nl": "Private financiële bijdrage",
+   "fr": "Contribution financière privée",
+   "es": "Aportación económica privada"
+  },
+  "private_geldleistung_text": {
+   "de": "Geld, das der Initiator privat in das Projekt eingebracht hat, einschließlich privat bezahlter Ausgaben, die nicht erstattet wurden.",
+   "en": "Money the initiator has privately contributed to the project, including privately paid expenses that were not reimbursed.",
+   "nl": "Geld dat de initiatiefnemer privé in het project heeft ingebracht, inclusief privé betaalde uitgaven die niet zijn vergoed.",
+   "fr": "Argent apporté à titre privé au projet par l’initiateur, y compris les dépenses payées à titre privé et non remboursées.",
+   "es": "Dinero que el iniciador ha aportado de forma privada al proyecto, incluidos los gastos pagados de forma privada y no reembolsados."
+  },
+  "ausgaben": {
+   "de": "Projektausgaben",
+   "en": "Project expenditure",
+   "nl": "Projectuitgaven",
+   "fr": "Dépenses du projet",
+   "es": "Gastos del proyecto"
+  },
+  "geldbestand": {
+   "de": "Geldbestand",
+   "en": "Cash balance",
+   "nl": "Geldsaldo",
+   "fr": "Trésorerie",
+   "es": "Saldo disponible en cuentas y caja"
+  },
+  "geldbestand_text": {
+   "de": "Was am Stichtag tatsächlich vorhanden war.",
+   "en": "What was actually available on the reference date.",
+   "nl": "Wat er op de peildatum daadwerkelijk aanwezig was.",
+   "fr": "Ce qui était réellement disponible à la date de référence.",
+   "es": "Lo que había realmente en la fecha de referencia."
+  },
+  "frei": {
+   "de": "Frei verfügbare Projektmittel",
+   "en": "Freely available project funds",
+   "nl": "Vrij beschikbare projectmiddelen",
+   "fr": "Moyens du projet librement disponibles",
+   "es": "Recursos del proyecto de libre disposición"
+  },
+  "frei_text": {
+   "de": "Geldbestand abzüglich offener Erstattungen und noch nicht zugeordneter Zahlungseingänge.",
+   "en": "Cash balance minus outstanding reimbursements and incoming payments not yet allocated.",
+   "nl": "Geldsaldo min openstaande vergoedingen en nog niet toegewezen ontvangen betalingen.",
+   "fr": "Trésorerie moins les remboursements en attente et les paiements reçus non encore attribués.",
+   "es": "Saldo menos los reembolsos pendientes y los pagos recibidos aún no asignados."
+  },
+  "uebertrag": {
+   "de": "Übertrag aus dem Vorjahr",
+   "en": "Carried forward from the previous year",
+   "nl": "Overdracht uit het vorige jaar",
+   "fr": "Report de l’année précédente",
+   "es": "Remanente del año anterior"
+  },
+  "einnahmen_nach_art": {
+   "de": "Einnahmen nach Finanzierungsart",
+   "en": "Income by type of funding",
+   "nl": "Inkomsten naar soort financiering",
+   "fr": "Recettes par type de financement",
+   "es": "Ingresos por tipo de financiación"
+  },
+  "ausgaben_nach_kategorie": {
+   "de": "Projektausgaben nach Kategorie",
+   "en": "Project expenditure by category",
+   "nl": "Projectuitgaven per categorie",
+   "fr": "Dépenses du projet par catégorie",
+   "es": "Gastos del proyecto por categoría"
+  },
+  "finart_sporist": {
+   "de": "Sporist-Beiträge",
+   "en": "Sporist contributions",
+   "nl": "Sporist-bijdragen",
+   "fr": "Contributions des Sporists",
+   "es": "Aportaciones de los Sporists"
+  },
+  "finart_zuwendung": {
+   "de": "Freiwillige Zuwendungen",
+   "en": "Voluntary contributions",
+   "nl": "Vrijwillige bijdragen",
+   "fr": "Contributions volontaires",
+   "es": "Aportaciones voluntarias"
+  },
+  "finart_foerdermittel": {
+   "de": "Fördermittel",
+   "en": "Grants",
+   "nl": "Subsidies",
+   "fr": "Subventions",
+   "es": "Subvenciones"
+  },
+  "finart_sonstiges": {
+   "de": "Sonstige Einnahmen",
+   "en": "Other income",
+   "nl": "Overige inkomsten",
+   "fr": "Autres recettes",
+   "es": "Otros ingresos"
+  },
+  "einnahmen_weitere": {
+   "de": "Weitere Einnahmen",
+   "en": "Further income",
+   "nl": "Verdere inkomsten",
+   "fr": "Recettes complémentaires",
+   "es": "Ingresos adicionales"
+  },
+  "ausgaben_weitere": {
+   "de": "Weitere Ausgaben",
+   "en": "Further expenditure",
+   "nl": "Verdere uitgaven",
+   "fr": "Dépenses complémentaires",
+   "es": "Gastos adicionales"
+  },
+  "spalte_posten": {
+   "de": "Posten",
+   "en": "Item",
+   "nl": "Post",
+   "fr": "Poste",
+   "es": "Concepto"
+  },
+  "spalte_betrag": {
+   "de": "Betrag",
+   "en": "Amount",
+   "nl": "Bedrag",
+   "fr": "Montant",
+   "es": "Importe"
+  },
+  "status_vorlaeufig_fin": {
+   "de": "Vorläufiger Stand vom {datum}",
+   "en": "Provisional figures as at {datum}",
+   "nl": "Voorlopige stand per {datum}",
+   "fr": "État provisoire au {datum}",
+   "es": "Estado provisional a {datum}"
+  },
+  "status_endgueltig_fin": {
+   "de": "Endgültiger Stand für das Jahr {jahr}",
+   "en": "Final figures for the year {jahr}",
+   "nl": "Definitieve stand voor het jaar {jahr}",
+   "fr": "État définitif pour l’année {jahr}",
+   "es": "Estado definitivo del año {jahr}"
+  },
+  "stand": {
+   "de": "Stand {nr}",
+   "en": "Version {nr}",
+   "nl": "Versie {nr}",
+   "fr": "Version {nr}",
+   "es": "Versión {nr}"
+  },
+  "freigegeben_am": {
+   "de": "Freigegeben am {datum}",
+   "en": "Released on {datum}",
+   "nl": "Vrijgegeven op {datum}",
+   "fr": "Publié le {datum}",
+   "es": "Publicado el {datum}"
+  },
+  "hinweis": {
+   "de": "Hinweis zu diesem Stand",
+   "en": "Note on this version",
+   "nl": "Opmerking bij deze versie",
+   "fr": "Remarque sur cette version",
+   "es": "Nota sobre esta versión"
+  },
+  "gerundet_fin": {
+   "de": "Beträge auf volle Euro gerundet.",
+   "en": "Amounts rounded to whole euros.",
+   "nl": "Bedragen afgerond op hele euro’s.",
+   "fr": "Montants arrondis à l’euro.",
+   "es": "Importes redondeados a euros enteros."
+  },
+  "gerundet_el": {
+   "de": "Stunden auf 10 gerundet.",
+   "en": "Hours rounded to the nearest 10.",
+   "nl": "Uren afgerond op tientallen.",
+   "fr": "Heures arrondies à la dizaine.",
+   "es": "Horas redondeadas a decenas."
+  },
+  "el_titel": {
+   "de": "Eigenleistung (kalkulatorisch) – Arbeitszeit",
+   "en": "Own work (calculated) – working time",
+   "nl": "Eigen inzet (calculatorisch) – arbeidstijd",
+   "fr": "Travail propre (calculé) – temps de travail",
+   "es": "Trabajo propio (calculado) – tiempo de trabajo"
+  },
+  "el_kennzeichnung": {
+   "de": "Zur Veröffentlichung freigegebene Eigenleistung",
+   "en": "Own work released for publication",
+   "nl": "Voor publicatie vrijgegeven eigen inzet",
+   "fr": "Travail propre autorisé à la publication",
+   "es": "Trabajo propio autorizado para su publicación"
+  },
+  "el_erlaeuterung": {
+   "de": "Die dokumentierte Eigenleistung zeigt, wie viel unbezahlte menschliche Arbeit in das Projekt eingeflossen ist. Sie stellt weder einen Geldfluss noch eine Forderung dar und ist nicht Bestandteil der Finanzzahlen.",
+   "en": "The documented own work shows how much unpaid human work has gone into the project. It represents neither a flow of money nor a claim and is not part of the financial figures.",
+   "nl": "De gedocumenteerde eigen inzet laat zien hoeveel onbetaald menselijk werk in het project is gestoken. Zij vormt geen geldstroom en geen vordering en maakt geen deel uit van de financiële cijfers.",
+   "fr": "Le travail propre documenté montre combien de travail humain non rémunéré a été investi dans le projet. Il ne représente ni un flux d’argent ni une créance et ne fait pas partie des chiffres financiers.",
+   "es": "El trabajo propio documentado muestra cuánto trabajo humano no remunerado se ha invertido en el proyecto. No representa ni un flujo de dinero ni un crédito y no forma parte de las cifras financieras."
+  },
+  "stunden": {
+   "de": "Eigene Arbeitszeit gesamt",
+   "en": "Own working time in total",
+   "nl": "Eigen arbeidstijd in totaal",
+   "fr": "Temps de travail propre total",
+   "es": "Tiempo de trabajo propio total"
+  },
+  "stunden_eigen": {
+   "de": "Eigene Arbeitszeit ohne KI-Unterstützung",
+   "en": "Own working time without AI support",
+   "nl": "Eigen arbeidstijd zonder AI-ondersteuning",
+   "fr": "Temps de travail propre sans assistance de l’IA",
+   "es": "Tiempo de trabajo propio sin apoyo de IA"
+  },
+  "stunden_ki": {
+   "de": "Eigene Arbeitszeit mit KI-Unterstützung",
+   "en": "Own working time with AI support",
+   "nl": "Eigen arbeidstijd met AI-ondersteuning",
+   "fr": "Temps de travail propre avec assistance de l’IA",
+   "es": "Tiempo de trabajo propio con apoyo de IA"
+  },
+  "dritte": {
+   "de": "Beiträge Dritter",
+   "en": "Contributions by others",
+   "nl": "Bijdragen van derden",
+   "fr": "Contributions de tiers",
+   "es": "Contribuciones de terceros"
+  },
+  "dritte_vorhanden": {
+   "de": "Beiträge Dritter sind vorhanden; ihr Umfang wird nicht einzeln veröffentlicht.",
+   "en": "There are contributions by others; their extent is not published separately.",
+   "nl": "Er zijn bijdragen van derden; de omvang ervan wordt niet afzonderlijk gepubliceerd.",
+   "fr": "Des tiers ont contribué ; l’ampleur de leurs contributions n’est pas publiée séparément.",
+   "es": "Hay contribuciones de terceros; su volumen no se publica por separado."
+  },
+  "wert": {
+   "de": "Kalkulatorischer Wert",
+   "en": "Calculated value",
+   "nl": "Calculatorische waarde",
+   "fr": "Valeur calculée",
+   "es": "Valor calculado"
+  },
+  "erfassung_titel": {
+   "de": "Wie die Arbeitszeit erfasst wurde",
+   "en": "How the working time was recorded",
+   "nl": "Hoe de arbeidstijd is vastgelegd",
+   "fr": "Comment le temps de travail a été relevé",
+   "es": "Cómo se registró el tiempo de trabajo"
+  },
+  "erfassung_dokumentiert": {
+   "de": "Zeitlich dokumentiert",
+   "en": "Documented at the time",
+   "nl": "Met tijd gedocumenteerd",
+   "fr": "Documenté avec relevé de temps",
+   "es": "Documentado con registro de tiempo"
+  },
+  "erfassung_rekonstruiert": {
+   "de": "Nachvollziehbar rekonstruiert",
+   "en": "Traceably reconstructed",
+   "nl": "Navolgbaar gereconstrueerd",
+   "fr": "Reconstitué de manière vérifiable",
+   "es": "Reconstruido de forma verificable"
+  },
+  "erfassung_geschaetzt": {
+   "de": "Geschätzt",
+   "en": "Estimated",
+   "nl": "Geschat",
+   "fr": "Estimé",
+   "es": "Estimado"
+  },
+  "spalte_art": {
+   "de": "Art",
+   "en": "Type",
+   "nl": "Soort",
+   "fr": "Type",
+   "es": "Tipo"
+  },
+  "spalte_stunden": {
+   "de": "Stunden",
+   "en": "Hours",
+   "nl": "Uren",
+   "fr": "Heures",
+   "es": "Horas"
+  },
+  "jahressumme": {
+   "de": "Summe der hier veröffentlichten Jahre {von}–{bis}: {wert} eigene Arbeitszeit (aus den gerundeten Jahreswerten).",
+   "en": "Total of the years {von}–{bis} published here: {wert} of own working time (from the rounded annual figures).",
+   "nl": "Som van de hier gepubliceerde jaren {von}–{bis}: {wert} eigen arbeidstijd (uit de afgeronde jaarcijfers).",
+   "fr": "Total des années {von}–{bis} publiées ici : {wert} de temps de travail propre (à partir des valeurs annuelles arrondies).",
+   "es": "Suma de los años {von}–{bis} publicados aquí: {wert} de tiempo de trabajo propio (a partir de los valores anuales redondeados)."
+  },
+  "ergebnisse_titel": {
+   "de": "Veröffentlichte Entwicklungsergebnisse",
+   "en": "Published development results",
+   "nl": "Gepubliceerde ontwikkelingsresultaten",
+   "fr": "Résultats de développement publiés",
+   "es": "Resultados de desarrollo publicados"
+  },
+  "spalte_ergebnis": {
+   "de": "Ergebnis",
+   "en": "Result",
+   "nl": "Resultaat",
+   "fr": "Résultat",
+   "es": "Resultado"
+  },
+  "spalte_version": {
+   "de": "Version",
+   "en": "Version",
+   "nl": "Versie",
+   "fr": "Version",
+   "es": "Versión"
+  },
+  "spalte_datum": {
+   "de": "Datum",
+   "en": "Date",
+   "nl": "Datum",
+   "fr": "Date",
+   "es": "Fecha"
+  },
+  "spalte_lizenz": {
+   "de": "Lizenz",
+   "en": "Licence",
+   "nl": "Licentie",
+   "fr": "Licence",
+   "es": "Licencia"
+  },
+  "typ_hardware": {
+   "de": "Hardware-Revision",
+   "en": "Hardware revision",
+   "nl": "Hardwarerevisie",
+   "fr": "Révision matérielle",
+   "es": "Revisión de hardware"
+  },
+  "typ_firmware": {
+   "de": "Firmware-Version",
+   "en": "Firmware version",
+   "nl": "Firmwareversie",
+   "fr": "Version du firmware",
+   "es": "Versión de firmware"
+  },
+  "typ_software": {
+   "de": "Software-/Plattform-Version",
+   "en": "Software/platform version",
+   "nl": "Software-/platformversie",
+   "fr": "Version du logiciel/de la plateforme",
+   "es": "Versión de software/plataforma"
+  },
+  "typ_dokumentation": {
+   "de": "Dokumentation",
+   "en": "Documentation",
+   "nl": "Documentatie",
+   "fr": "Documentation",
+   "es": "Documentación"
+  },
+  "typ_datensatz": {
+   "de": "Datensatz/Auswertung",
+   "en": "Dataset/analysis",
+   "nl": "Dataset/analyse",
+   "fr": "Jeu de données/analyse",
+   "es": "Conjunto de datos/análisis"
+  },
+  "typ_publikation": {
+   "de": "Publikation",
+   "en": "Publication",
+   "nl": "Publicatie",
+   "fr": "Publication",
+   "es": "Publicación"
+  },
+  "typ_schutzrecht": {
+   "de": "Schutzrecht",
+   "en": "Intellectual property right",
+   "nl": "Beschermingsrecht",
+   "fr": "Droit de propriété intellectuelle",
+   "es": "Derecho de propiedad intelectual"
+  },
+  "typ_sonstiges": {
+   "de": "Sonstiges",
+   "en": "Other",
+   "nl": "Overig",
+   "fr": "Autre",
+   "es": "Otros"
+  },
+  "lizenz_keine": {
+   "de": "alle Rechte vorbehalten",
+   "en": "all rights reserved",
+   "nl": "alle rechten voorbehouden",
+   "fr": "tous droits réservés",
+   "es": "todos los derechos reservados"
+  },
+  "lizenz_offen": {
+   "de": "noch nicht festgelegt",
+   "en": "not yet determined",
+   "nl": "nog niet vastgesteld",
+   "fr": "pas encore définie",
+   "es": "aún sin determinar"
+  },
+  "lizenz_andere": {
+   "de": "andere",
+   "en": "other",
+   "nl": "andere",
+   "fr": "autre",
+   "es": "otra"
+  },
+  "dateien_titel": {
+   "de": "Dateien zu diesem Stand",
+   "en": "Files for this version",
+   "nl": "Bestanden bij deze versie",
+   "fr": "Fichiers de cette version",
+   "es": "Archivos de esta versión"
+  },
+  "datei_pdf": {
+   "de": "Bericht als PDF",
+   "en": "Report as PDF",
+   "nl": "Rapport als pdf",
+   "fr": "Rapport en PDF",
+   "es": "Informe en PDF"
+  },
+  "datei_json": {
+   "de": "Zahlen als JSON (maschinenlesbar)",
+   "en": "Figures as JSON (machine-readable)",
+   "nl": "Cijfers als JSON (machineleesbaar)",
+   "fr": "Chiffres en JSON (lisibles par machine)",
+   "es": "Cifras en JSON (legibles por máquina)"
+  },
+  "pruefsummen": {
+   "de": "Prüfsummen (SHA-256)",
+   "en": "Checksums (SHA-256)",
+   "nl": "Controlesommen (SHA-256)",
+   "fr": "Sommes de contrôle (SHA-256)",
+   "es": "Sumas de verificación (SHA-256)"
+  },
+  "pruefsummen_text": {
+   "de": "Mit der Prüfsumme lässt sich feststellen, ob eine heruntergeladene Datei unverändert ist. Unter Windows berechnet sie zum Beispiel der PowerShell-Befehl Get-FileHash, unter Linux sha256sum, unter macOS shasum -a 256.",
+   "en": "The checksum lets you verify that a downloaded file is unchanged. On Windows, for example, the PowerShell command Get-FileHash calculates it, on Linux sha256sum, on macOS shasum -a 256.",
+   "nl": "Met de controlesom kun je nagaan of een gedownload bestand ongewijzigd is. Onder Windows berekent bijvoorbeeld het PowerShell-commando Get-FileHash deze, onder Linux sha256sum, onder macOS shasum -a 256.",
+   "fr": "La somme de contrôle permet de vérifier qu’un fichier téléchargé n’a pas été modifié. Sous Windows, elle se calcule par exemple avec la commande PowerShell Get-FileHash, sous Linux avec sha256sum, sous macOS avec shasum -a 256.",
+   "es": "La suma de verificación permite comprobar que un archivo descargado no se ha modificado. En Windows la calcula, por ejemplo, el comando de PowerShell Get-FileHash; en Linux, sha256sum; en macOS, shasum -a 256."
+  },
+  "pdf_json_summe": {
+   "de": "Dieselben Zahlen gibt es als JSON-Datei. Deren Prüfsumme (SHA-256):",
+   "en": "The same figures are available as a JSON file. Its checksum (SHA-256):",
+   "nl": "Dezelfde cijfers zijn beschikbaar als JSON-bestand. De controlesom daarvan (SHA-256):",
+   "fr": "Les mêmes chiffres existent sous forme de fichier JSON. Sa somme de contrôle (SHA-256) :",
+   "es": "Las mismas cifras están disponibles como archivo JSON. Su suma de verificación (SHA-256):"
+  },
+  "pdf_seite": {
+   "de": "Seite",
+   "en": "Page",
+   "nl": "Pagina",
+   "fr": "Page",
+   "es": "Página"
+  },
+  "fester_link": {
+   "de": "Feste Adresse dieses Stands",
+   "en": "Permanent address of this version",
+   "nl": "Vast adres van deze versie",
+   "fr": "Adresse fixe de cette version",
+   "es": "Dirección fija de esta versión"
+  },
+  "methode_titel": {
+   "de": "Wie diese Zahlen entstehen",
+   "en": "How these figures are produced",
+   "nl": "Hoe deze cijfers tot stand komen",
+   "fr": "Comment ces chiffres sont établis",
+   "es": "Cómo se obtienen estas cifras"
+  },
+  "methode_1": {
+   "de": "Wir veröffentlichen nur zusammengefasste und gerundete Zahlen. Summen können deshalb geringfügig abweichen.",
+   "en": "We publish only aggregated and rounded figures. Totals may therefore differ slightly.",
+   "nl": "We publiceren alleen samengevatte en afgeronde cijfers. Totalen kunnen daarom iets afwijken.",
+   "fr": "Nous ne publions que des chiffres regroupés et arrondis. Les totaux peuvent donc présenter de légers écarts.",
+   "es": "Solo publicamos cifras agregadas y redondeadas. Por eso, los totales pueden diferir ligeramente."
+  },
+  "methode_2": {
+   "de": "Zum Schutz von Unterstützerinnen und Unterstützern sowie Mitwirkenden fassen wir kleine Gruppen zusammen oder weisen einzelne Zahlen nicht gesondert aus. Einzelne Zahlungen, Belege und Namen veröffentlichen wir hier nicht.",
+   "en": "To protect supporters and contributors, we combine small groups or do not show individual figures separately. We do not publish individual payments, receipts or names here.",
+   "nl": "Ter bescherming van ondersteuners en medewerkers voegen we kleine groepen samen of vermelden we afzonderlijke cijfers niet apart. Afzonderlijke betalingen, bewijsstukken en namen publiceren we hier niet.",
+   "fr": "Pour protéger les personnes qui nous soutiennent ou qui participent, nous regroupons les petits groupes ou n’indiquons pas certains chiffres séparément. Nous ne publions ici ni paiements individuels, ni justificatifs, ni noms.",
+   "es": "Para proteger a quienes nos apoyan y a quienes colaboran, agrupamos los grupos pequeños o no mostramos algunas cifras por separado. Aquí no publicamos pagos individuales, justificantes ni nombres."
+  },
+  "methode_3": {
+   "de": "Dieser Schutz bezieht sich auf die von uns hier veröffentlichten Angaben. Wer über weiteres Wissen verfügt, kann unter Umständen mehr daraus schließen.",
+   "en": "This protection refers to the information we publish here. Anyone with additional knowledge may be able to infer more from it.",
+   "nl": "Deze bescherming heeft betrekking op de gegevens die wij hier publiceren. Wie over aanvullende kennis beschikt, kan er onder omstandigheden meer uit afleiden.",
+   "fr": "Cette protection concerne les informations que nous publions ici. Une personne disposant d’autres connaissances peut éventuellement en déduire davantage.",
+   "es": "Esta protección se refiere a la información que publicamos aquí. Quien disponga de otros conocimientos podría deducir más a partir de ella."
+  },
+  "methode_4": {
+   "de": "Ein veröffentlichter Stand wird nicht mehr verändert. Korrekturen erscheinen als neuer Stand.",
+   "en": "A published version is never changed. Corrections appear as a new version.",
+   "nl": "Een gepubliceerde versie wordt niet meer gewijzigd. Correcties verschijnen als nieuwe versie.",
+   "fr": "Une version publiée n’est plus modifiée. Les corrections paraissent sous forme de nouvelle version.",
+   "es": "Una versión publicada ya no se modifica. Las correcciones aparecen como una nueva versión."
+  },
+  "verlauf_titel": {
+   "de": "Verlauf",
+   "en": "History",
+   "nl": "Overzicht van versies",
+   "fr": "Historique",
+   "es": "Historial"
+  },
+  "verlauf_zeile": {
+   "de": "{bereich} {jahr}, Stand {nr}",
+   "en": "{bereich} {jahr}, version {nr}",
+   "nl": "{bereich} {jahr}, versie {nr}",
+   "fr": "{bereich} {jahr}, version {nr}",
+   "es": "{bereich} {jahr}, versión {nr}"
+  },
+  "bereich_el": {
+   "de": "Eigenleistung",
+   "en": "Own work",
+   "nl": "Eigen inzet",
+   "fr": "Travail propre",
+   "es": "Trabajo propio"
+  },
+  "ersetzt": {
+   "de": "ersetzt durch Stand {nr}",
+   "en": "replaced by version {nr}",
+   "nl": "vervangen door versie {nr}",
+   "fr": "remplacé par la version {nr}",
+   "es": "sustituida por la versión {nr}"
+  },
+  "ersetzt_hinweis": {
+   "de": "Dieser Stand ist überholt. Er wurde durch Stand {nr} ersetzt.",
+   "en": "This version is out of date. It has been replaced by version {nr}.",
+   "nl": "Deze versie is achterhaald. Zij is vervangen door versie {nr}.",
+   "fr": "Cette version n’est plus à jour. Elle a été remplacée par la version {nr}.",
+   "es": "Esta versión está desactualizada. Ha sido sustituida por la versión {nr}."
+  },
+  "zurueckgezogen": {
+   "de": "{stand} wurde am {datum} zurückgezogen.",
+   "en": "{stand} was withdrawn on {datum}.",
+   "nl": "{stand} is op {datum} ingetrokken.",
+   "fr": "{stand} a été retirée le {datum}.",
+   "es": "{stand} se retiró el {datum}."
+  },
+  "gesperrt": {
+   "de": "{stand} ist derzeit nicht abrufbar.",
+   "en": "{stand} is currently unavailable.",
+   "nl": "{stand} is momenteel niet beschikbaar.",
+   "fr": "{stand} n’est actuellement pas disponible.",
+   "es": "{stand} no está disponible actualmente."
+  },
+  "weg_titel": {
+   "de": "Stand nicht abrufbar",
+   "en": "Version not available",
+   "nl": "Versie niet beschikbaar",
+   "fr": "Version non disponible",
+   "es": "Versión no disponible"
+  },
+  "zur_uebersicht": {
+   "de": "Zur aktuellen Übersicht",
+   "en": "To the current overview",
+   "nl": "Naar het actuele overzicht",
+   "fr": "Vers l’aperçu actuel",
+   "es": "Al resumen actual"
+  },
+  "auf_dieser_seite": {
+   "de": "Auf dieser Seite",
+   "en": "On this page",
+   "nl": "Op deze pagina",
+   "fr": "Sur cette page",
+   "es": "En esta página"
+  },
+  "ueber_satz": {
+   "de": "Auf der Seite Finanzen & Transparenz zeigen wir, woher unsere Mittel kommen und wofür wir sie verwenden.",
+   "en": "On the Finances & transparency page we show where our funds come from and what we use them for.",
+   "nl": "Op de pagina Financiën & transparantie laten we zien waar onze middelen vandaan komen en waarvoor we ze gebruiken.",
+   "fr": "Sur la page Finances & transparence, nous montrons d’où viennent nos moyens et à quoi nous les employons.",
+   "es": "En la página Finanzas y transparencia mostramos de dónde proceden nuestros recursos y en qué los empleamos."
+  }
+ }
+}

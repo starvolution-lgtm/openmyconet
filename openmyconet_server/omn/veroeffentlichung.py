@@ -24,9 +24,10 @@ SCHUTZ VOR RUECKRECHNUNG (P1) -- das Verfahren:
   Zusatzmassnahmen und werden nicht als Schutz gezaehlt.
 
 STAENDE (P4, P5): ein Stand entsteht nur vollstaendig -- mit allen vorgesehenen Dateien (JSON + PDF in fuenf
-Sprachen). Die Dateien erzeugt erst Stufe B4b/EL4b (DATEI_ERZEUGER); bis dahin lehnt freigeben() ab. Interne
-Pruefsumme ueber den ganzen Datensatz (auch die SHA-256 der Dateien) getrennt von den oeffentlichen Pruefsummen der
-Dateien. Zusammensetzung und Pruefbericht sind nur intern.
+Sprachen). Die Dateien erzeugt omn/veroeffentlichung_dateien.py (Stufe B4b/EL4b) schon in der VORSCHAU, samt
+Standnummer, Freigabedatum und oeffentlichem Hinweis (fertigstellen()); die Pruefsumme der Vorschau umfasst ihre
+SHA-256 -- freigegeben werden also bytegenau die angesehenen Dateien. Interne Pruefsumme ueber den ganzen Datensatz
+(auch die SHA-256 der Dateien) getrennt von den oeffentlichen Pruefsummen der Dateien. Zusammensetzung und Pruefbericht sind nur intern.
 """
 import hashlib
 import json
@@ -38,7 +39,8 @@ from fractions import Fraction
 
 from omn import einstellungen as E
 from omn.extensions import db
-from omn.models import ElVeroeffentlichung, FinVeroeffentlichung, VeroeffentlichungDatei, VeroeffentlichungRueckzug
+from omn.models import (ElVeroeffentlichung, FinVeroeffentlichung, VeroeffentlichungDatei, VeroeffentlichungRueckzug,
+                        VeroeffentlichungWiederfreigabe)
 
 FORMAT = 1
 SPRACHEN = ('de', 'en', 'nl', 'fr', 'es')
@@ -51,10 +53,17 @@ STATUS_TEXT = {'vollstaendig': 'vollständig – alle vorgesehenen Zahlen gesch�
 ANLASS = (('vertraulichkeit', 'Vertraulichkeit'), ('datenschutz', 'Datenschutz'), ('fehler', 'Fehler im Stand'))
 # Vorgesehene Dateien eines Stands (P5): sprachneutrales JSON + PDF je Sprache.
 DATEIEN_SOLL = (('json', '--'), *(('pdf', s) for s in SPRACHEN))
-# bereich -> Funktion(entwurf, rt) -> [(art, sprache, name, bytes)]. Erst ab Stufe B4b/EL4b belegt.
-DATEI_ERZEUGER = {}
-DATEI_FEHLT = ('Freigabe noch nicht möglich: Ein Stand entsteht nur vollständig mit JSON und PDF in allen fünf '
-               'Sprachen (Präzisierung P5). Die Dateien erzeugt erst Stufe B4b/EL4b.')
+
+
+def _erzeugen(entwurf, rt):
+    from omn.veroeffentlichung_dateien import erzeugen
+    return erzeugen(entwurf)
+
+
+# bereich -> Funktion(entwurf, rt) -> [(art, sprache, name, bytes)], reproduzierbar (P8): gleiche Eingabe, gleiche Bytes.
+DATEI_ERZEUGER = {'fin': _erzeugen, 'el': _erzeugen}
+DATEI_FEHLT = ('Freigabe nicht möglich: Ein Stand entsteht nur vollständig mit JSON und PDF in allen fünf '
+               'Sprachen (Präzisierung P5).')
 
 
 class VeroeffentlichungFehler(ValueError):
@@ -401,6 +410,41 @@ def stand_pruefsumme(bereich, stand, datei_sha, vorige):
     return sha(kanonisch(felder))
 
 
+def _tag_berlin(zeitpunkt):
+    from datetime import timezone
+    from zoneinfo import ZoneInfo
+    if zeitpunkt.tzinfo is None:
+        zeitpunkt = zeitpunkt.replace(tzinfo=timezone.utc)
+    return zeitpunkt.astimezone(ZoneInfo('Europe/Berlin')).date()
+
+
+def naechste_nr(bereich, rt, jahr):
+    m = MODELL[bereich]
+    return (db.session.query(db.func.max(m.nr)).filter(m.rechtstraeger_id == rt.id, m.jahr == jahr).scalar() or 0) + 1
+
+
+def fertigstellen(bereich, rt, entwurf, hinweis, jetzt):
+    """Letzter Schritt jeder Vorschau (B4b): Standnummer, Freigabedatum, gepruefter Hinweis und alle Dateien. Danach
+    umfasst vorschau_sha auch deren SHA-256 (P8). Aendert nichts in der Datenbank."""
+    from omn import veroeffentlichung_hinweis as H
+    entwurf['nr'] = naechste_nr(bereich, rt, entwurf['jahr'])
+    entwurf['freigabedatum'] = _tag_berlin(jetzt)
+    entwurf['hinweis'] = H.bereinigt(hinweis)
+    maengel = H.pruefen(rt, entwurf['hinweis'])
+    entwurf['fehler'] += maengel
+    entwurf['dateien'] = None
+    erzeuger = DATEI_ERZEUGER.get(bereich)
+    if erzeuger is not None and not maengel and entwurf['pruefbericht']['status'] != 'zurueckstellen':
+        try:
+            entwurf['dateien'] = erzeuger(entwurf, rt)
+        except VeroeffentlichungFehler as f:
+            entwurf['fehler'].append(str(f))
+    entwurf['vorschau_sha'] = sha(kanonisch({
+        'zahlen': entwurf['vorschau_sha'], 'nr': entwurf['nr'], 'datum': entwurf['freigabedatum'].isoformat(),
+        'hinweis': entwurf['hinweis'], 'dateien': [[a, s, n, sha(i)] for a, s, n, i in entwurf['dateien'] or []]}))
+    return entwurf
+
+
 def freigeben(bereich, rt, entwurf, erwartet_sha, bestaetigt, von, jetzt):
     """Legt den Stand an -- nur vollstaendig (P5): Pruefsumme der Vorschau gleich, Status nicht „zurueckstellen“,
     Mindestabstand, Haken gesetzt, alle vorgesehenen Dateien erzeugbar. Kein Commit (die Admin-Route committet und
@@ -415,21 +459,26 @@ def freigeben(bereich, rt, entwurf, erwartet_sha, bestaetigt, von, jetzt):
         raise VeroeffentlichungFehler('Kein Stand möglich: keine Zahl wäre geschützt (zurückstellen).')
     if entwurf['fehler']:
         raise VeroeffentlichungFehler(entwurf['fehler'][0])
-    erzeuger = DATEI_ERZEUGER.get(bereich)
-    if erzeuger is None:
+    if entwurf['stichtag'] > entwurf['freigabedatum']:
+        raise VeroeffentlichungFehler('Der Stichtag liegt nach dem Freigabedatum – bitte die Vorschau neu laden.')
+    dateien = entwurf['dateien']
+    if entwurf['freigabedatum'] != _tag_berlin(jetzt):
+        raise VeroeffentlichungFehler('Die Vorschau ist von einem anderen Tag – bitte neu laden.')
+    if dateien is None:
         raise VeroeffentlichungFehler(DATEI_FEHLT)
-    dateien = erzeuger(entwurf, rt)
     if sorted((a, s) for a, s, _, _ in dateien) != sorted(DATEIEN_SOLL):
         raise VeroeffentlichungFehler(DATEI_FEHLT)
     m = MODELL[bereich]
     vorige = m.query.filter_by(rechtstraeger_id=rt.id).order_by(m.kette_nr.desc()).first()
-    nr = (db.session.query(db.func.max(m.nr)).filter(m.rechtstraeger_id == rt.id, m.jahr == entwurf['jahr'])
-          .scalar() or 0) + 1
+    nr = naechste_nr(bereich, rt, entwurf['jahr'])
+    if nr != entwurf['nr']:
+        raise VeroeffentlichungFehler('Seit der Vorschau hat sich etwas geändert – bitte die Vorschau neu laden.')
     stand = m(rechtstraeger_id=rt.id, jahr=entwurf['jahr'], nr=nr, kette_nr=(vorige.kette_nr + 1) if vorige else 1,
               art=entwurf['art'], stichtag=entwurf['stichtag'], positionen=kanonisch(entwurf['positionen']),
               oeffentlich=kanonisch({**entwurf['oeffentlich'], 'nr': nr}),
               zusammensetzung=kanonisch(entwurf['zusammensetzung']), pruefbericht=kanonisch(entwurf['pruefbericht']),
-              optionen=kanonisch(entwurf['optionen']), hinweis=None, vorgaenger_id=vorige.id if vorige else None,
+              optionen=kanonisch(entwurf['optionen']),
+              hinweis=kanonisch(entwurf['hinweis']) if entwurf['hinweis'] else None, vorgaenger_id=vorige.id if vorige else None,
               freigegeben_am=jetzt, freigegeben_von=von, pruefsumme='0' * 64, **entwurf['quelle'])
     datei_sha = [(a, s, sha(inhalt)) for a, s, _, inhalt in dateien]
     stand.pruefsumme = stand_pruefsumme(bereich, stand, [list(x) for x in datei_sha],
@@ -511,7 +560,13 @@ def kennzahlen_rt(bereich, rt):
             'pruefsumme': liste[-1].pruefsumme if liste else None,
             'dateien': [[d.id, d.sha256] for s in liste for d in dateien_von(bereich, s)],
             'rueckzuege': VeroeffentlichungRueckzug.query.filter_by(bereich=bereich).filter(
-                VeroeffentlichungRueckzug.stand_id.in_([s.id for s in liste])).count() if liste else 0}
+                VeroeffentlichungRueckzug.stand_id.in_([s.id for s in liste])).count() if liste else 0,
+            'wiederfreigaben': _wiederfreigaben_zahl(bereich, liste)}
+
+
+def _wiederfreigaben_zahl(bereich, liste):
+    return VeroeffentlichungWiederfreigabe.query.filter_by(bereich=bereich).filter(
+        VeroeffentlichungWiederfreigabe.stand_id.in_([s.id for s in liste])).count() if liste else 0
 
 
 def wiederherstellung_pruefen(bereich, rt, soll):
@@ -530,6 +585,8 @@ def wiederherstellung_pruefen(bereich, rt, soll):
     if rueckzuege < soll.get('rueckzuege', 0):
         fehler.append(f'Veröffentlichungen {BEREICH_TEXT[bereich]}: {soll["rueckzuege"] - rueckzuege} Rückzug/Rückzüge '
                       'der Sicherung fehlen.')
+    if _wiederfreigaben_zahl(bereich, staende(bereich, rt)) < soll.get('wiederfreigaben', 0):
+        fehler.append(f'Veröffentlichungen {BEREICH_TEXT[bereich]}: Wiederfreigaben der Sicherung fehlen.')
     for datei_id, sha256 in soll.get('dateien', []):
         d = db.session.get(VeroeffentlichungDatei, datei_id)
         if d is None or sha(d.inhalt) != sha256:

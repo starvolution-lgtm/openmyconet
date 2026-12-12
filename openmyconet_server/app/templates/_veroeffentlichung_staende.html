@@ -16,6 +16,17 @@
       <td>
         {% if x.rueckzug %}zurückgezogen am {{ x.rueckzug.am.strftime('%d.%m.%Y') }} ({{ dict(anlaesse)[x.rueckzug.anlass] }})
         {% else %}
+        {% if x.sperre %}<p><b>Automatisch gesperrt</b> seit {{ x.sperre.strftime('%d.%m.%Y') }}: ein veröffentlichtes Ergebnis war nicht mehr
+          „öffentlich“. Ein erneuter Stufenwechsel hebt das nicht auf.</p>
+        <details class="e-inline"><summary>wieder freigeben …</summary>
+          <form method="post" action="{{ url_for('admin.veroeffentlichung_wiederfreigeben', stand_id=x.s.id) }}"
+                class="e-formular js-confirm-submit" data-confirm="Stand {{ x.s.nr }} ausdrücklich wieder freigeben? Er wird dann unverändert wieder ausgeliefert.">
+            <label>Grund (Pflicht, nur intern) <input type="text" name="grund" maxlength="500" minlength="10" required></label>
+            <button type="submit">Wieder freigeben</button>
+          </form>
+        </details>
+        {% else %}gültig{% for w in x.wiederfreigaben %} · wieder freigegeben am {{ w.am.strftime('%d.%m.%Y') }}{% endfor %}
+        {% if sichtbar %}· <a href="{{ TR.adresse(bereich, x.s.jahr, x.s.nr) }}" target="_blank" rel="noopener">öffentliche Seite</a>{% endif %}{% endif %}
         <details class="e-inline"><summary>zurückziehen …</summary>
           <form method="post" action="{{ url_for('admin.veroeffentlichung_zurueckziehen', bereich=bereich, stand_id=x.s.id) }}"
                 class="e-formular js-confirm-submit" data-confirm="Stand {{ x.s.nr }} zurückziehen? Er bleibt intern unverändert gespeichert, wird öffentlich aber nicht mehr ausgeliefert.">
@@ -30,7 +41,8 @@
     {% endfor %}
     </tbody>
   </table>
-  <p class="e-leise">Ein Rückzug wirkt ab Stufe B4b auf Seite, feste Adressen, PDF, JSON, Sitemap und Caches. Der Stand
-    bleibt intern unverändert und verankert; bereits Heruntergeladenes ist nicht rückholbar.</p>
+  <p class="e-leise">Ein Rückzug ist endgültig und wirkt sofort auf Seite, feste Adressen, PDF, JSON, Sitemap und Caches.
+    Öffentlich stehen nur Standnummer und Datum, nie Anlass oder Grund. Der Stand bleibt intern unverändert und
+    verankert; bereits Heruntergeladenes und Kopien bei Archivdiensten sind nicht rückholbar.</p>
   {% endif %}
 </div>

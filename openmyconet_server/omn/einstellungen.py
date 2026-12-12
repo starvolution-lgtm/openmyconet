@@ -87,10 +87,18 @@ EINSTELLUNGEN = {
                                'Gesperrt bis zur Klärung (Beratungsfrage 13.5). Einschalten nur mit Grundlage.'),
     'el_wert_grundlage': Def('', 'text', 'veroeffentlichung', 'Grundlage der Wert-Veröffentlichung',
                              'Pflicht beim Einschalten, z. B. „Auskunft Steuerberatung vom …“.', max=300),
+    # Stufe B4b (12.12.2026): ohne diesen Schalter antworten alle Adressen von /finanzen-und-transparenz mit 404
+    'transparenz_sichtbar': Def(False, 'schalter', 'veroeffentlichung', 'Seite „Finanzen & Transparenz“ öffentlich',
+                                'Solange aus: Seite, feste Adressen, PDF und JSON sind nicht erreichbar und nirgends '
+                                'verlinkt. Einschalten nur mit mindestens einem gültigen Stand und nach Klärung der '
+                                'Datenschutzerklärung.'),
+    'transparenz_grundlage': Def('', 'text', 'veroeffentlichung', 'Grundlage der öffentlichen Aktivierung',
+                                 'Pflicht beim Einschalten, z. B. „Datenschutzerklärung geprüft am …“.', max=300),
 }
 
 # Schalter, die nur mit eingetragener Grundlage eingeschaltet werden duerfen: schalter -> grundlage-Feld.
-GRUNDLAGE = {'zahlungen_freigegeben': 'zahlungen_grundlage', 'el_wert_oeffentlich': 'el_wert_grundlage'}
+GRUNDLAGE = {'zahlungen_freigegeben': 'zahlungen_grundlage', 'el_wert_oeffentlich': 'el_wert_grundlage',
+             'transparenz_sichtbar': 'transparenz_grundlage'}
 
 GRUPPEN = (('zahlung', 'Zahlungen + Rechnungen'), ('sporist', 'Sporists'), ('umsatz', 'Umsatzüberwachung'),
            ('belege', 'Aufbewahrung der Belege'), ('eigenleistung', 'Eigenleistung (kalkulatorisch)'),

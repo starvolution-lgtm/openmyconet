@@ -44,6 +44,11 @@ def einstellungen_admin():
                 if not fehler and len(einschalten[schalter]) < 10:
                     fehler.append(f'Zum Einschalten von „{E.EINSTELLUNGEN[schalter].titel}“ bitte die Grundlage '
                                   'angeben (z. B. „Auskunft … vom …“).')
+        if 'transparenz_sichtbar' in einschalten and not fehler:
+            from omn import transparenz
+            if not transparenz.gueltige_staende():
+                fehler.append('„Finanzen & Transparenz“ lässt sich erst einschalten, wenn mindestens ein gültiger '
+                              'Veröffentlichungsstand da ist.')
         if fehler:
             for f in fehler:
                 flash(f, 'error')

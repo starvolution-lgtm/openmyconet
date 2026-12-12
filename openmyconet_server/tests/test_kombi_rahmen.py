@@ -130,7 +130,7 @@ def test_html_texte_werden_als_html_ausgegeben():
         for mm in re.finditer(r"T\('([\w-]+)'\)(\|\w+)?", src):
             key, filt = mm.group(1), mm.group(2) or ""
             assert key in texte, (f.name, key)
-            if any("<" in v or "&" in v for v in texte[key].values()) and filt not in ("|safe", "|mitq", "|platz", "|verlinke", "|replace"):
+            if any("<" in v or re.search(r"&#?\w+;", v) for v in texte[key].values()) and filt not in ("|safe", "|mitq", "|platz", "|verlinke", "|replace"):
                 fehler.append((f.name, key))
     assert not fehler
 

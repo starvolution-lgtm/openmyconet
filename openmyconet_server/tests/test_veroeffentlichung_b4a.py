@@ -167,7 +167,7 @@ def test_vorschau_aendert_nichts_und_zahlen_stimmen(rt):
 def test_freigabe_ohne_dateien_abgelehnt_p5(rt):
     _jahr(rt)
     e = _fin(rt, eigene_frei=True)
-    assert V.DATEI_ERZEUGER == {}                  # im Betrieb bis Stufe B4b leer
+    e['dateien'] = None
     with pytest.raises(V.VeroeffentlichungFehler, match='JSON und PDF in allen fünf'):
         V.freigeben('fin', rt, e, e['vorschau_sha'], True, 'test', JETZT)
     db.session.rollback()
@@ -634,7 +634,8 @@ def test_kette_ueber_jahre_und_nummern(rt, monkeypatch, erzeuger):
     s1 = _freigeben(rt, _fin(rt, eigene_frei=True))
     _tag(monkeypatch, date(2027, 2, 1))
     _drei_unterstuetzer(rt, date(2027, 1, 5), ('Eta AG', 'Theta UG', 'Iota KG'))
-    s2 = _freigeben(rt, _fin(rt, jahr=2027, eigene_frei=True), jetzt=JETZT + timedelta(days=1))
+    spaeter = JETZT + timedelta(days=1)
+    s2 = _freigeben(rt, _fin(rt, jahr=2027, eigene_frei=True, jetzt=spaeter), jetzt=spaeter)
     assert (s2.jahr, s2.nr, s2.kette_nr, s2.vorgaenger_id) == (2027, 1, 2, s1.id)
     assert V.kette_pruefen('fin', rt) == [] and VF.neu_berechnen(rt, s2) == []
 
@@ -867,19 +868,21 @@ def test_admin_get_aendert_nichts_und_zeigt_bericht(rt, client, superadmin):
     assert r.status_code == 200 and 'Noch kein eingefrorener Stand' in r.get_data(as_text=True)
 
 
-def test_admin_freigeben_vor_b4b_abgelehnt(rt, client, superadmin, app):
+def test_admin_freigeben_ohne_dateien_abgelehnt_p5(rt, client, superadmin, app, monkeypatch):
     _jahr(rt)
+    monkeypatch.setitem(V.DATEI_ERZEUGER, 'fin', None)
     eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
     with app.test_request_context():
         e = _fin(rt, eigene_frei=True, jetzt=B.jetzt())
     r = client.post('/admin/buchhaltung/veroeffentlichung/freigeben',
                     data={'jahr': '2026', 'eigene_frei': '1', 'vorschau_sha': e['vorschau_sha'], 'bestaetigt': '1'},
                     follow_redirects=True)
-    assert 'Stufe B4b' in r.get_data(as_text=True) and FinVeroeffentlichung.query.count() == 0
+    assert r.status_code == 400 and 'in allen fünf' in r.get_data(as_text=True) and FinVeroeffentlichung.query.count() == 0
 
 
-def test_admin_freigeben_und_zurueckziehen_mit_audit(rt, client, superadmin, erzeuger):
+def test_admin_freigeben_und_zurueckziehen_mit_audit(rt, client, superadmin, erzeuger, monkeypatch):
     _jahr(rt)
+    monkeypatch.setattr(B, 'jetzt', lambda: JETZT)                    # nicht vor dem simulierten Stichtag
     eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
     e = _fin(rt, eigene_frei=True, jetzt=B.jetzt())
     daten = {'jahr': '2026', 'eigene_frei': '1', 'vorschau_sha': e['vorschau_sha']}
@@ -894,9 +897,10 @@ def test_admin_freigeben_und_zurueckziehen_mit_audit(rt, client, superadmin, erz
     assert AdminAudit.query.filter_by(aktion='veroeffentlichung_zurueckgezogen').count() == 1
 
 
-def test_admin_gefaelschtes_formular_zeigt_nichts_verborgenes(rt, client, superadmin, erzeuger):
+def test_admin_gefaelschtes_formular_zeigt_nichts_verborgenes(rt, client, superadmin, erzeuger, monkeypatch):
     """Die Route rechnet unter der Sperre neu -- ausgeblendete Zahlen lassen sich per Formular nicht einschmuggeln."""
     _zuwendung(rt, 777, date(2026, 6, 1), 'Einzel GmbH')
+    monkeypatch.setattr(B, 'jetzt', lambda: JETZT)                    # nicht vor dem simulierten Stichtag
     eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
     e = _fin(rt, eigene_frei=True, jetzt=B.jetzt())
     client.post('/admin/buchhaltung/veroeffentlichung/freigeben',

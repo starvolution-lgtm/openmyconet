@@ -105,13 +105,14 @@
           {{ punkt('/mitmachen#unterstuetzen', 'unterstuetzen', '') }}
         </ul></li>
       <li{% if seite == 'news' %} class="aktiv"{% endif %}><a href="/news"{% if seite == 'news' %} aria-current="page"{% endif %}>{{ R('news') }}</a></li>
-      <li class="hat-unter{% if seite in ('ueber-openmyconet', 'ueber-den-initiator', 'unsere-sporists', 'unsere-hyphists', 'medien', 'kontakt') %} aktiv{% endif %}"><a href="/ueber-openmyconet">{{ R('ueber_uns') }}</a>
+      <li class="hat-unter{% if seite in ('ueber-openmyconet', 'ueber-den-initiator', 'unsere-sporists', 'unsere-hyphists', 'medien', 'finanzen', 'kontakt') %} aktiv{% endif %}"><a href="/ueber-openmyconet">{{ R('ueber_uns') }}</a>
         <ul>
           {{ punkt('/ueber-openmyconet', 'ueber_omn', 'ueber-openmyconet') }}
           {{ punkt('/ueber-den-initiator', 'persoenliche_worte', 'ueber-den-initiator') }}
           {{ punkt('/unsere-sporists', 'unsere_sporists', 'unsere-sporists') }}
           {{ punkt('/unsere-hyphists', 'unsere_hyphists', 'unsere-hyphists') }}
           {{ punkt('/medien.html', 'medien', 'medien') }}
+          {% if transparenz_verlinkt() %}<li><a href="/finanzen-und-transparenz"{% if seite == 'finanzen' %} aria-current="page"{% endif %}>{{ seitentexte('finanzen')('menue') }}</a></li>{% endif %}
           {{ punkt('/kontakt', 'kontakt', 'kontakt') }}
         </ul></li>
     </ul>
@@ -159,6 +160,9 @@
       <li><a href="/biocomm/datenlabor">{{ R('datenlabor') }}</a></li>
       <li><a href="/status">{{ R('status') }}</a></li>
       <li><a href="/presse">{{ R('presse') }}</a></li>
+      {%- if transparenz_verlinkt() %}
+      <li><a href="/finanzen-und-transparenz">{{ seitentexte('finanzen')('menue') }}</a></li>
+      {%- endif %}
       <li><a href="/kontakt">{{ R('kontakt') }}</a></li>
       <li><a href="/impressum.html">{{ R('impressum') }}</a></li>
       <li><a href="/datenschutz.html">{{ R('datenschutz') }}</a></li>

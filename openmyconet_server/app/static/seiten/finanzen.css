@@ -1,0 +1,42 @@
+/* Finanzen & Transparenz (Stufe B4b/EL4b, 12.12.2026). Ergänzt unterseite.css. Finanzen und Eigenleistung sichtbar
+   getrennt: Finanzen mit grüner Oberkante, Eigenleistung mit gestrichelter Ockerkante (kein Geldfluss). */
+
+.ft-vorschau{position:sticky;top:0;z-index:60;margin:0;padding:.6rem 1rem;background:#8a2f1c;color:#fff;font:600 .85rem/1.4 'JetBrains Mono',monospace;text-align:center}
+.ft-text{max-width:var(--spalte)}
+.ft-kennzeichnung{margin:0 0 .6rem;font:600 .74rem/1.4 'JetBrains Mono',monospace;letter-spacing:.05em;color:var(--akzent-hell)}
+.ft-stand{margin:1.2rem 0 2.6rem;max-width:960px}
+.kapitel .ft-stand-titel{font:400 1.5rem/1.3 'Playfair Display',Georgia,serif;font-style:normal;color:var(--stark);margin:0 0 .2rem}
+.ft-status{margin:0 0 1.1rem;font:500 .78rem/1.5 'JetBrains Mono',monospace;color:var(--leise)}
+.ft-hinweis{margin:0 0 1.2rem;padding:.8rem 1rem;background:rgba(255,255,255,.6);border-left:4px solid var(--akzent)}
+.ft-hinweis p{margin:.2rem 0 0}
+
+.ft-kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 1.2rem;margin:0 0 1.4rem}
+.ft-kacheln>div{display:flex;flex-direction:column;padding:.9rem 1.1rem .8rem;background:rgba(255,255,255,.6);border-top:2px solid #2b6a45}
+.ft-kacheln-el>div{border-top:2px dashed var(--akzent)}
+.ft-kacheln dt{font:600 .74rem/1.4 'JetBrains Mono',monospace;color:var(--leise)}
+.ft-kacheln dd{margin:0}
+.ft-kacheln .ft-wert{font:400 1.7rem/1.35 'Playfair Display',Georgia,serif;color:var(--stark);white-space:nowrap}
+.ft-kacheln .ft-erklaerung{font-size:.88rem;line-height:1.5;color:var(--leise)}
+
+.ft-tabelle{margin:0 0 1.4rem;overflow-x:auto}
+.ft-tabelle table{width:100%;border-collapse:collapse;font-size:1rem}
+.ft-tabelle caption{text-align:left;padding:0 0 .4rem;font:italic 400 1.15rem/1.35 'Playfair Display',Georgia,serif;color:var(--akzent-hell)}
+.ft-tabelle th,.ft-tabelle td{padding:.5rem .8rem .5rem 0;text-align:left;font-weight:400;vertical-align:top;border-bottom:1px solid var(--linie)}
+.ft-tabelle thead th{font:600 .74rem/1.4 'JetBrains Mono',monospace;color:var(--leise)}
+.ft-tabelle .ft-rechts{text-align:right;padding-right:0;white-space:nowrap}
+.ft-klein{font-size:.9rem;line-height:1.55;color:var(--leise)}
+
+.ft-dateien{padding-top:.8rem;border-top:1px solid var(--linie)}
+.ft-dateien-titel{margin:0 0 .3rem;font:600 .74rem/1.4 'JetBrains Mono',monospace;color:var(--leise)}
+.ft-downloads{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0 0 .6rem}
+.ft-dateien summary{cursor:pointer;font-size:.95rem}
+.ft-summen{list-style:none;margin:.4rem 0 0;padding:0}
+.ft-summen li{margin:.25rem 0}
+.ft-summen code{font:400 .78rem/1.5 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+
+.ft-weg,.ft-ueberholt{max-width:var(--spalte);padding:.8rem 1rem;background:rgba(255,255,255,.6);border-left:4px solid #b3462f}
+.ft-verlauf{max-width:960px;list-style:none;margin:0;padding:0;border-top:1px solid var(--linie)}
+.ft-verlauf li{padding:.6rem 0;border-bottom:1px solid var(--linie)}
+
+@media (max-width:860px){.ft-kacheln{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ft-kacheln{grid-template-columns:1fr}.ft-downloads{flex-direction:column}}

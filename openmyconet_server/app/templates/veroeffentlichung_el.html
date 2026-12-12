@@ -4,8 +4,8 @@
 
 <div class="e-kasten">Eigener Stand, eigene Freigabe – getrennt von den Finanzen. Quelle ist immer ein eingefrorener
   Jahres- oder Zwischenstand. Gezählt wird nur <b>zur Veröffentlichung freigegebene Eigenleistung</b>: interne
-  Einträge nur als Summe, vertraulich eingestufte nie. Keine Namen Dritter. In Stufe EL4a gibt es noch keine
-  öffentliche Seite: ein Stand entsteht erst vollständig mit JSON und PDF in allen fünf Sprachen (Stufe EL4b).</div>
+  Einträge nur als Summe, vertraulich eingestufte nie. Keine Namen Dritter. Öffentlich wird ein Stand erst
+  mit deiner Freigabe <b>und</b> eingeschalteter Seite; er entsteht nur vollständig mit JSON und PDF in allen fünf Sprachen.</div>
 
 {% for h in hinweise %}<div class="e-kasten e-rot">{{ h }}</div>{% endfor %}
 
@@ -44,26 +44,7 @@
 
 {% include "_veroeffentlichung_bericht.html" %}
 
-<div class="e-abschnitt">
-  <h3>Freigeben</h3>
-  {% if e.fehler %}<div class="e-kasten e-rot">{% for f in e.fehler %}<p>{{ f }}</p>{% endfor %}</div>{% endif %}
-  {% if e.pruefbericht.status == 'zurueckstellen' %}
-  <p>Kein Stand möglich – <b>zurückstellen</b>.</p>
-  {% else %}
-  <form method="post" action="{{ url_for('admin.eigenleistung_veroeffentlichung_freigeben') }}" class="e-formular js-confirm-submit"
-        data-confirm="Genau diesen Stand freigeben? Er ist danach unveränderlich.">
-    <input type="hidden" name="js" value="{{ js.id }}">
-    <input type="hidden" name="vorschau_sha" value="{{ e.vorschau_sha }}">
-    {% if o.zeige_stunden %}<input type="hidden" name="zeige_stunden" value="1">{% endif %}
-    {% if o.zeige_wert %}<input type="hidden" name="zeige_wert" value="1">{% endif %}
-    {% for z in o.aus %}<input type="hidden" name="aus" value="{{ z }}">{% endfor %}
-    <label class="e-haken"><input type="checkbox" name="bestaetigt" value="1" required>
-      <span>Ich habe die Vorschau geprüft und gebe genau diesen Stand frei.</span></label>
-    <button type="submit">Stand freigeben</button>
-  </form>
-  <p class="e-leise">Prüfsumme der Vorschau: <span class="e-mono">{{ e.vorschau_sha[:16] }}…</span></p>
-  {% endif %}
-</div>
+{% include "_veroeffentlichung_freigabe.html" %}
 {% endif %}
 
 {% with bereich='el' %}{% include "_veroeffentlichung_staende.html" %}{% endwith %}

@@ -44,7 +44,7 @@ from omn.errors import init_errors
 from omn.cli import register_cli
 from omn import bildgroessen
 from omn import unterstuetzer
-from omn import kollaboration, llms, public
+from omn import kollaboration, llms, public, transparenz_seite
 
 # omn/ liegt im Repo-Root; Templates/Static bleiben unter <root>/app/.
 _ROOT = Path(__file__).resolve().parent.parent
@@ -105,6 +105,7 @@ def create_app(config=None, instance_path=None):
     app.register_blueprint(datenlabor_bp)
     app.register_blueprint(empfang_bp)
     app.register_blueprint(site_live_bp)
+    transparenz_seite.register(app)
     app.register_blueprint(foerderer_bp)
     app.register_blueprint(kontrollzentrum_bp)
     app.register_blueprint(mcc_bp)

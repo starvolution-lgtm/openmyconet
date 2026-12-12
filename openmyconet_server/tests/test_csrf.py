@@ -149,7 +149,10 @@ AENDERNDE_ADMIN_ROUTEN = [
     '/admin/eigenleistung/mappe/erzeugen',
     # Veroeffentlichung „Finanzen & Transparenz“ (Stufe B4a/EL4a, 08.12.2026)
     '/admin/buchhaltung/veroeffentlichung/freigeben',
+    '/admin/buchhaltung/veroeffentlichung/ansehen',
+    '/admin/eigenleistung/veroeffentlichung/ansehen',
     '/admin/eigenleistung/veroeffentlichung/freigeben',
+    '/admin/eigenleistung/veroeffentlichung/1/wiederfreigeben',
     '/admin/veroeffentlichung/fin/1/zurueckziehen',
     '/admin/veroeffentlichung/el/1/zurueckziehen',
 ]

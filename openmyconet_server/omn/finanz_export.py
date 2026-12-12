@@ -509,7 +509,7 @@ GRAU = (102, 102, 102)
 KOPF_GRUND = (242, 242, 240)
 RAHMEN = (204, 204, 204)
 _PDF_ERSATZ = str.maketrans({'–': '-', '—': '-', '−': '-', '„': '"', '“': '"', '”': '"', '‚': "'", '‘': "'",
-                             '’': "'", '…': '...', '€': 'EUR', '✓': 'OK', '✗': 'X', '⚠': '!', '→': '->', '↔': '<->', '🔒': ''})
+                             '’': "'", '…': '...', '€': 'EUR', '✓': 'OK', '✗': 'X', '⚠': '!', '→': '->', '↔': '<->', '🔒': '', 'œ': 'oe', 'Œ': 'OE', '\u202f': '\xa0'})
 
 
 def pdf_text(text):
@@ -517,7 +517,7 @@ def pdf_text(text):
     return ('' if text is None else str(text)).translate(_PDF_ERSATZ).encode('latin-1', 'replace').decode('latin-1')
 
 
-def pdf_basis(titel, unterzeile, fuss):
+def pdf_basis(titel, unterzeile, fuss, seite='Seite'):
     from fpdf import FPDF
 
     class _Pdf(FPDF):
@@ -525,7 +525,7 @@ def pdf_basis(titel, unterzeile, fuss):
             self.set_y(-12)
             self.set_font('Helvetica', '', 7.5)
             self.set_text_color(*GRAU)
-            self.cell(0, 5, pdf_text(f'{fuss} · Seite {self.page_no()}/{{nb}}'), align='C')
+            self.cell(0, 5, pdf_text(f'{fuss} · {seite} {self.page_no()}/{{nb}}'), align='C')
 
     pdf = _Pdf('P', 'mm', 'A4')
     pdf.set_margins(16, 15, 16)
@@ -556,11 +556,11 @@ def pdf_h2(pdf, text):
     pdf.set_font('Helvetica', '', 9.6)
 
 
-def pdf_absatz(pdf, text, groesse=9.6, kasten=None):
+def pdf_absatz(pdf, text, groesse=9.6, kasten=None, markdown=True):
     """kasten: None | 'gruen' | 'grau' | 'rot' (Hintergrund + linker Strich wie die Hausvorlage)."""
     pdf.set_font('Helvetica', '', groesse)
     if kasten is None:
-        pdf.multi_cell(0, groesse * 0.5, pdf_text(text), markdown=True, align='L', new_x='LMARGIN', new_y='NEXT')
+        pdf.multi_cell(0, groesse * 0.5, pdf_text(text), markdown=markdown, align='L', new_x='LMARGIN', new_y='NEXT')
         pdf.ln(1)
         return
     grund, strich = {'gruen': ((238, 243, 238), GRUEN), 'grau': (KOPF_GRUND, (136, 136, 136)),
@@ -568,7 +568,7 @@ def pdf_absatz(pdf, text, groesse=9.6, kasten=None):
     x, y = pdf.l_margin, pdf.get_y()
     pdf.set_fill_color(*grund)
     pdf.set_x(x + 2)
-    pdf.multi_cell(pdf.epw - 2, groesse * 0.5, pdf_text(text), markdown=True, align='L', fill=True, padding=(1.5, 2.5),
+    pdf.multi_cell(pdf.epw - 2, groesse * 0.5, pdf_text(text), markdown=markdown, align='L', fill=True, padding=(1.5, 2.5),
                    new_x='LMARGIN', new_y='NEXT')
     pdf.set_fill_color(*strich)
     if pdf.get_y() > y:                      # Strich nur, wenn der Kasten auf derselben Seite blieb

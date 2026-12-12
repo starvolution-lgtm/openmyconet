@@ -1,0 +1,27 @@
+{#- Zurückgezogener oder automatisch gesperrter Stand (410): nur Standnummer und ggf. Datum, nie eine Zahl, ein Anlass
+    oder ein Grund (Stufe B4b, P3/P9). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('finanzen') -%}
+{% block title %}{{ T('weg_titel') }} – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('weg_titel') }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, noarchive">{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">
+{% endblock %}
+{% block body_class %} unterseite seite-klein{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf kl-kopf">
+    <p class="marke">{{ T('titel') }}</p>
+    <h1 id="titel">{{ T('weg_titel') }}</h1>
+  </div>
+</div>
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="kl-rahmen">
+  <p>{{ satz }}</p>
+  <p><a href="/finanzen-und-transparenz">{{ T('zur_uebersicht') }}</a></p>
+</div>
+</div>
+{% endblock %}

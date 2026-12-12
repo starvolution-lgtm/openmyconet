@@ -1599,3 +1599,18 @@ class VeroeffentlichungRueckzug(db.Model):
     grund = db.Column(db.String(500), nullable=False)
     am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
     von = db.Column(db.String(80), nullable=True)
+
+
+class VeroeffentlichungWiederfreigabe(db.Model):
+    """Ausdrueckliche Wiederfreigabe eines automatisch gesperrten Stands (P9, Stufe EL4b). Die Sperre selbst ist nicht
+    gespeichert, sondern ergibt sich aus der unveraenderlichen Ergebnis-Kette: jede Stufenaenderung weg von „oeffentlich“
+    nach Position ergebnis_kette sperrt -- ein erneuter Stufenwechsel hebt sie deshalb nie auf. Eine Wiederfreigabe
+    gilt nur fuer Aenderungen bis zu ihrer Position. Nie aendern oder loeschen (Trigger)."""
+    __tablename__ = 'veroeffentlichung_wiederfreigabe'
+    id = db.Column(db.Integer, primary_key=True)
+    bereich = db.Column(db.String(4), nullable=False)
+    stand_id = db.Column(db.Integer, nullable=False, index=True)
+    ergebnis_kette = db.Column(db.Integer, nullable=False)
+    grund = db.Column(db.String(500), nullable=False)
+    am = db.Column(db.DateTime(timezone=True), nullable=False, default=_sz_jetzt)
+    von = db.Column(db.String(80), nullable=True)

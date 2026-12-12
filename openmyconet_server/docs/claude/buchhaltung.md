@@ -618,7 +618,45 @@ Kalkulatorisch, **nie** in `buchung`/Finanzzahlen; Wortwahl „Dokumentation der
 - **Verbindlich für B4b/EL4b:** öffentliche Rückzüge, sämtliche öffentlichen Zugangswege (P6), fünfsprachige Dateien,
   Datenschutzerklärung. B4b/EL4b zuerst als **Umsetzungsplan inkl. Datenschutzerklärung** vorlegen.
 
+## Stufe B4b/EL4b – öffentliche Seite „Finanzen & Transparenz“ (umgesetzt + technisch freigegeben 12.12.2026, Deploy: siehe „Offen“; Plan `Buchhaltung/B4b_EL4b_Umsetzungsplan.md` Abschnitt 12 mit Antworten 1–5 + P7–P9, Bericht `Buchhaltung/Stufe_B4b_EL4b_Pruefung/`)
+
+**Module:** `omn/transparenz.py` (Ansicht + Zustand eines Stands), `omn/transparenz_seite.py` (Adressen, `/sitemap.xml`),
+`omn/veroeffentlichung_dateien.py` (JSON + 5 PDF), `omn/veroeffentlichung_hinweis.py` (P7), Texte
+`omn/daten/seiten/finanzen.json`, Vorlagen `site/finanzen.html` + `site/finanzen_weg.html`, Admin
+`_veroeffentlichung_freigabe.html`. Tests `tests/test_transparenz_b4b.py`.
+
+- **Eine Quelle:** Seite, feste Adresse und PDF entstehen aus der JSON-Datei des Stands (`TR.ansicht`). Die öffentlichen
+  Wege lesen nie Buchungen oder Einträge. Neue öffentliche Angabe = erst ins JSON, dann in `ansicht()`.
+- **Schalter `transparenz_sichtbar` startet AUS** (alles 404, nirgends verlinkt). Einschalten nur mit Grundlage und ≥ 1
+  gültigem Stand. **Robby schaltet erst nach rechtlicher Klärung der Datenschutzerklärung ein**
+  (`Buchhaltung/Datenschutz_Entwurf_Finanzen_Transparenz.md`, nur Entwurf, nicht live).
+- **Vorschau = Freigabe, bytegenau (P8):** `V.fertigstellen` erzeugt Nr., Freigabedatum, Hinweis und alle sechs Dateien
+  schon in der Vorschau; `vorschau_sha` umfasst deren SHA-256. PDF: Erstellungsdatum = Freigabedatum 0 Uhr UTC,
+  Dokument-ID = SHA der JSON-Datei + Sprache. Nie Uhrzeit, Zufall oder Reihenfolge ungeordneter Mengen einbauen.
+  Vorschau von gestern und ein Stichtag nach dem Freigabedatum werden abgelehnt. Zeichen außerhalb Latin-1 lehnen die Freigabe ab statt „?“ zu drucken.
+- **Rückzug:** 410 auf Seite, JSON und allen PDFs; öffentlich nur Standnummer + Datum, nie Anlass/Grund/Zahl. Es rückt
+  **kein** älterer Stand nach. Alles `no-store`; Service Worker schließt den Pfad aus (Cache v36).
+- **Automatische Sperre (P9), nur Eigenleistung:** `VE.sperre_von` leitet sie aus der unveränderlichen Ergebnis-Kette ab
+  (Wechsel weg von „öffentlich“ nach dem Stand, auch über Berichtigungen). Erneuter Stufenwechsel hebt nichts auf;
+  nur `VE.wiederfreigeben` (Grund, alle Ergebnisse wieder öffentlich, Tabelle `veroeffentlichung_wiederfreigabe`,
+  Trigger, Audit, Restore-Kennzahl). Zurückgezogen ist endgültig.
+- **Hinweise (P7):** Prüfung aller fünf Fassungen bei jeder Vorschau und bei der Freigabe; Deutsch VOR der Übermittlung.
+  **Grenzen:** erkennt nur Namen aus dem System (Schreibweise ä/ae gleich, aber „Muller“ statt „Müller“ nicht),
+  keine Umschreibungen, Spitznamen oder vage Mengen. Steht so auch in der Vorschau (`H.GRENZEN`).
+- **Kein Anonymitätsversprechen**, keine Zusage dauerhafter Abrufbarkeit. Fehlende Zahlen werden nie benannt.
+- **Menüeintrag** (`transparenz_verlinkt()`) fragt die DB auf jeder Seite, einmal je Anfrage; bei DB-Fehler fehlt nur der
+  Link, sonst rissen Statusseite und Fehlerseiten mit aus.
+- **Offen, nicht in B4b:** Löschbarkeit personenbezogener Angaben externer Mitwirkender (festgeschriebene Einträge sind
+  unlöschbar). **Bis zur Klärung keine externen Personen erfassen.** EL-Wert bleibt gesperrt; vor dessen Freigabe prüfen,
+  ob Finanzen + Eigenleistung eine gemeinsame Rückrechnungsprüfung brauchen. EL5 zurückgestellt.
+- Die Seite braucht in der CI Beispieldaten: `tools/transparenz_testdaten.py` (nur CI oder `--erfunden`, nur SQLite).
+
 ## Offen
+- **B4b/EL4b technisch freigegeben 12.12.2026 (Robby)** inkl. Gestaltung in fünf Sprachen. Stichtag nach Freigabedatum ist
+  ausdrücklich gesperrt; Service Worker im echten Chrome online/offline geprüft
+  (`Stufe_B4b_EL4b_Pruefung/service_worker_test.py`). **`transparenz_sichtbar` bleibt AUS** bis zur rechtlichen Klärung und
+  Aktualisierung der Datenschutzerklärung (Entwurf im Kontrollzentrum). EL-Wert gesperrt, keine externen Mitwirkenden
+  erfassen, EL5 zurückgestellt. Als Nächstes: Plan B4c (Balkenquelle, Verfahrensdoku).
 - **EL3a technisch freigegeben + live 07.12.2026** (3f7bc57; Staging + Prod lesend geprüft: Migration f1c6a9d3e7b2, drei leere Tabellen + 3 neue Trigger, `flask anker-ausgeben` ok, Zahlungen aus). **Betriebliche Abnahme**
   des erweiterten Restore-Checks offen bis zur ersten erfolgreich geprüften **regulären** Sicherung nach dem Deploy
   (blockiert EL3b nicht). Beim nächsten MCC-Prüflauf die lokale Ankerablage beider Bereiche prüfen.

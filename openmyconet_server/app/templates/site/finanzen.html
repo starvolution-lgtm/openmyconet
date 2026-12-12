@@ -1,0 +1,129 @@
+{#- Finanzen & Transparenz (Stufe B4b/EL4b, 12.12.2026). Texte: omn/daten/seiten/finanzen.json, Zahlen: omn/transparenz.py.
+    Ein Template für drei Fälle: Hauptseite (s), fester Stand (einzeln) und Admin-Vorschau (einzeln + vorschau). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('finanzen') -%}
+{%- set url = 'https://www.openmyconet.de/finanzen-und-transparenz' -%}
+{% block title %}{{ T('titel') }} – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ T('meta') }}{% endblock %}
+{% block robots %}{% if s %}<meta name="robots" content="index, follow, noarchive">{% else %}<meta name="robots" content="noindex, noarchive">{% endif %}{% endblock %}
+{% block hreflang %}{% if s %}
+<link rel="alternate" hreflang="de" href="{{ url }}">
+{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="{{ url }}?lang={{ l }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ url }}">
+<link id="canonical" rel="canonical" href="{{ url }}{% if current_lang() != 'de' %}?lang={{ current_lang() }}{% endif %}">
+{% endif %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/finanzen.css') }}">
+{% endblock %}
+{% block body_class %} unterseite seite-finanzen{% endblock %}
+
+{#- in der Admin-Vorschau gibt es die Adressen noch nicht -#}
+{%- macro verweis(url, text) -%}{% if url %}<a href="{{ url }}">{{ text }}</a>{% else %}<span>{{ text }}</span>{% endif %}{%- endmacro -%}
+{%- macro stand(a, ebene) -%}
+<article class="ft-stand">
+  <h{{ ebene }} class="ft-stand-titel">{{ a.bericht_titel }}</h{{ ebene }}>
+  <p class="ft-status">{{ a.status }} · {{ a.stand }} · {{ a.freigegeben }}</p>
+  {% if a.hinweis %}<div class="ft-hinweis"><b>{{ T('hinweis') }}</b><p>{{ a.hinweis }}</p></div>{% endif %}
+  {% if a.kacheln %}
+  <dl class="ft-kacheln{% if a.bereich == 'el' %} ft-kacheln-el{% endif %}">
+    {% for k in a.kacheln %}<div><dt>{{ k.name }}</dt><dd class="ft-wert">{{ k.wert }}</dd>{% if k.text %}<dd class="ft-erklaerung">{{ k.text }}</dd>{% endif %}</div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  {% for satz in a.saetze %}<p>{{ satz }}</p>{% endfor %}
+  {% for tab in a.tabellen %}
+  <div class="ft-tabelle" role="region" tabindex="0" aria-label="{{ a.bericht_titel }}: {{ tab.titel }}">
+  <table>
+    <caption>{{ tab.titel }}</caption>
+    <thead><tr>{% for k in tab.kopf %}<th scope="col"{% if loop.index0 in tab.rechts %} class="ft-rechts"{% endif %}>{{ k }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for z in tab.zeilen %}<tr>{% for w in z %}{% if loop.first %}<th scope="row">{{ w }}</th>{% else %}<td{% if loop.index0 in tab.rechts %} class="ft-rechts"{% endif %}>{{ w }}</td>{% endif %}{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endfor %}
+  {% if a.kacheln %}<p class="ft-klein">{{ a.rundung }}</p>{% endif %}
+  <div class="ft-dateien">
+    <p class="ft-dateien-titel">{{ T('dateien_titel') }}</p>
+    <p class="ft-downloads">
+      {% for f in a.dateien[:2] %}{{ verweis(f.url, T('datei_pdf') if f.art == 'pdf' else T('datei_json')) }}{% endfor %}
+      {{ verweis(a.adresse, T('fester_link')) }}
+    </p>
+    <details>
+      <summary>{{ T('pruefsummen') }}</summary>
+      <p class="ft-klein">{{ T('pruefsummen_text') }}</p>
+      <ul class="ft-summen">
+        {% for f in a.dateien %}<li>{{ verweis(f.url, 'JSON' if f.art == 'json' else 'PDF ' ~ f.sprache|upper) }} <code>{{ f.sha256 }}</code></li>{% endfor %}
+      </ul>
+    </details>
+  </div>
+</article>
+{%- endmacro -%}
+
+{% block content %}
+{% if vorschau %}<p class="ft-vorschau">Vorschau – nicht öffentlich. Feste Adressen und Dateien gibt es erst nach der Freigabe.</p>{% endif %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf">
+    <p class="marke">{{ T('marke') }}</p>
+    <h1 id="titel">{{ T('titel') }}</h1>
+    <div class="u-lead"><p>{{ T('einleitung') }}</p></div>
+    {% if s %}
+    <nav class="u-inhalt" aria-label="{{ T('auf_dieser_seite') }}">
+      <p class="marke">{{ T('auf_dieser_seite') }}</p>
+      <ol>
+        {% if s.fin %}<li><a href="#finanzen">{{ T('fin_titel') }}</a></li>{% endif %}
+        {% if s.el %}<li><a href="#eigenleistung">{{ T('bereich_el') }}</a></li>{% endif %}
+        <li><a href="#methode">{{ T('methode_titel') }}</a></li>
+        <li><a href="#verlauf">{{ T('verlauf_titel') }}</a></li>
+      </ol>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="artikel">
+{% if einzeln %}
+  <section class="kapitel u-kapitel">
+    {% if einzeln.ersetzt_durch %}<p class="ft-ueberholt">{{ T('ersetzt_hinweis')|replace('{nr}', einzeln.ersetzt_durch|string) }} <a href="/finanzen-und-transparenz">{{ T('zur_uebersicht') }}</a></p>{% endif %}
+    <h2>{{ einzeln.titel }}</h2>
+    {% if einzeln.bereich == 'el' %}<p class="ft-kennzeichnung">{{ einzeln.kennzeichnung }}</p><p class="ft-text">{{ einzeln.erlaeuterung }}</p>{% endif %}
+    {{ stand(einzeln, 3) }}
+  </section>
+{% else %}
+  {% if s.fin %}
+  <section class="kapitel u-kapitel" id="finanzen">
+    <h2>{{ T('fin_titel') }}</h2>
+    {% for a in s.fin %}{% if a.weg %}<p class="ft-weg">{{ a.weg }}</p>{% else %}{{ stand(a, 3) }}{% endif %}{% endfor %}
+  </section>
+  {% endif %}
+  {% if s.el %}
+  <section class="kapitel u-kapitel ft-eigen" id="eigenleistung">
+    <h2>{{ T('el_titel') }}</h2>
+    <p class="ft-kennzeichnung">{{ T('el_kennzeichnung') }}</p>
+    <p class="ft-text">{{ T('el_erlaeuterung') }}</p>
+    {% for a in s.el %}{% if a.weg %}<p class="ft-weg">{{ a.weg }}</p>{% else %}{{ stand(a, 3) }}{% endif %}{% endfor %}
+    {% if s.jahressumme %}<p class="ft-text">{{ s.jahressumme }}</p>{% endif %}
+  </section>
+  {% endif %}
+{% endif %}
+  <section class="kapitel u-kapitel" id="methode">
+    <h2>{{ T('methode_titel') }}</h2>
+    {% for k in ['methode_1', 'methode_2', 'methode_3', 'methode_4'] %}<p class="ft-text">{{ T(k) }}</p>{% endfor %}
+  </section>
+  {% if s %}
+  <section class="kapitel u-kapitel" id="verlauf">
+    <h2>{{ T('verlauf_titel') }}</h2>
+    <ul class="ft-verlauf">
+      {% for v in s.verlauf %}
+      <li>{% if v.weg %}{{ v.weg }}{% else %}<a href="{{ v.url }}">{{ v.name }}</a> · {{ v.freigegeben }}{% if v.ersetzt %} · {{ v.ersetzt }}{% endif %}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

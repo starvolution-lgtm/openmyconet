@@ -134,3 +134,10 @@ Unterschrift absichtlich nur 300 px (nicht druckfähig), Originalscan nie auf de
 - **Mitgliederbereich** (`dashboard_base.html` + `mitglieder.css`): Kopf/Fuß wie die Website, Reiter,
   Texte `omn/daten/seiten/mitglieder.json`; Datenlabor im selben Rahmen. Login-Link: GET zeigt nur
   „Jetzt anmelden“ (`dashboard_anmelden.html`), erst POST löst ein (Link-Scanner).
+
+## „Finanzen & Transparenz“ (`/finanzen-und-transparenz`, Stufe B4b, 12.12.2026)
+Nur sichtbar mit Schalter `transparenz_sichtbar` **und** gültigem Stand, sonst 404 (Details `buchhaltung.md`). Deshalb steht die
+Seite **nicht** in `SEITEN_GRUPPEN` und nicht in der statischen `sitemap.xml`: `/sitemap.xml` und `/llms.txt` ergänzen sie zur
+Laufzeit. `/sitemap.xml` ist seither eine Flask-Route, Grundlage bleibt `app/static/sitemap.xml`. Für Lighthouse/pa11y legt die
+CI vorher erfundene Stände an (`tools/transparenz_testdaten.py`). Datenschutz: `ui.stand` und das Datum im letzten Abschnitt
+müssen gleich `RECHTSTEXTE['stand']` sein (Test).

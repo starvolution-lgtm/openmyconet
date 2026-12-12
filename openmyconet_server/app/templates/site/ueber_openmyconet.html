@@ -134,7 +134,9 @@
         <p>{{ T('uo_fin_1') }}</p>
         <p>{{ T('uo_fin_2') }}</p>
         <p>{{ T('uo_fin_3') }}</p>
-        <p>{{ T('uo_fin_4') }}</p>
+        {#- solange „Finanzen & Transparenz“ sichtbar ist (Stufe B4b), ersetzt der Link die Ankündigung #}
+        {% if transparenz_verlinkt() %}{% set F = seitentexte('finanzen') %}<p>{{ F('ueber_satz')|verlinke(F('menue'), '/finanzen-und-transparenz') }}</p>
+        {% else %}<p>{{ T('uo_fin_4') }}</p>{% endif %}
       </div>
       <div class="uo-kuenftig">
         <p class="uo-zeit">{{ T('uo_kuenftig') }}</p>
