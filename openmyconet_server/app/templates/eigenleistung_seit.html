@@ -5,7 +5,7 @@
     <label>bewertet nach <select name="bw">{% for x in bewertungen|reverse %}<option value="{{ x.nr }}"{% if bw and x.nr == bw.nr %} selected{% endif %}>{{ BW.bw_nummer(x) }}{{ ' (aktuell)' if loop.first }}</option>{% endfor %}</select></label>
     <button type="submit" class="sekundaer">Anzeigen</button></form>{% endif %}</div>
 <p class="e-leise">Projektbeginn: {{ beginn.strftime('%d.%m.%Y') if beginn else 'nicht festgelegt' }} · nur festgeschriebene Einträge.
-  {{ BW.AUFWAND_HINWEIS }} Jahresstände mit Standnummer kommen mit Stufe EL3.</p>
+  {{ BW.AUFWAND_HINWEIS }} Eingefrorene Stände mit Standnummer: <a href="{{ url_for('admin.eigenleistung_jahresstaende') }}">Jahresstände</a>.</p>
 
 <div class="e-raster">
   <div class="e-kachel" id="kachel-gesamt"><div class="e-was">Deine Eigenleistung gesamt</div><div class="e-zahl">{{ gesamt.summen.gesamt|stunden }}</div>

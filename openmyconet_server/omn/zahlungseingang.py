@@ -494,7 +494,7 @@ def sporist_buchen(e, rt, eintrag, betrag_cent, zeitpunkt=None, klaerung_von=Non
                           f'{"PayPal" if art == "paypal" else "Überweisung"}'
                           + (f' (Transaktion {e.referenz})' if art == 'paypal' else '') + f', gebucht als {B.nummer(b)}.',
                           f'Veröffentlicht bis {ende.strftime("%d.%m.%Y")}; Rechnung und Mail an den Sporist folgen '
-                          'automatisch (Stand unter Buchhaltung → Zahlungseingänge).'],
+                          'automatisch (Stand unter Finanzen → Zahlungseingänge).'],
                'pfad': '/admin/foerderer'}).id]
     return zahlung, ids
 

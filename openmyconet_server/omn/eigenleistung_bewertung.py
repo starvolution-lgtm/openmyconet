@@ -251,7 +251,7 @@ def jahresauswertung(rt, jahr, bw):
 
 def seit_projektbeginn(rt, bw):
     """Je Jahr (neueste zuerst) deine Stunden nach Erfassungsart, Dritte getrennt, Wert nach BW; dazu die Summe.
-    Jahresstaende mit Standnummer kommen mit Stufe EL3."""
+    Jahresstaende mit Standnummer: omn/eigenleistung_jahresstand.py."""
     zeilen = []
     for jahr in jahre_mit_daten(rt):
         eintraege = eintraege_jahr(rt, jahr)

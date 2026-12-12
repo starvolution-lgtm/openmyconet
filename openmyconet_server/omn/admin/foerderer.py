@@ -130,12 +130,12 @@ def foerderer_admin():
                     nachricht = (f'Überweisung über {cent / 100:.2f} € verbucht: "{eintrag.firma}" ist veröffentlicht '
                                  f'bis {zahlung.zeitraum_bis.strftime("%d.%m.%Y")}. Rechnung '
                                  f'{zahlung.rechnung_nr or "(folgt)"} und Mail an {eintrag.email} – Stand unter '
-                                 'Buchhaltung → Zahlungseingänge.')
+                                 'Finanzen → Zahlungseingänge.')
                 elif e.zustand == 'fehler':
                     fehler = f'Überweisung gespeichert, aber nicht verbucht: {e.letzter_fehler}'
                 else:
                     fehler = (f'Überweisung über {cent / 100:.2f} € als ungeklärter Eingang gebucht: {e.grund} '
-                              'Bitte unter Buchhaltung → Zahlungseingänge klären.')
+                              'Bitte unter Finanzen → Zahlungseingänge klären.')
         elif request.form.get('action') == 'anschrift' and eintrag.typ == 'foerderer':
             # Rechnungsanschrift nachtragen/korrigieren (02.12.2026); gilt fuer kuenftige Rechnungen.
             from omn.foerderer import _anschrift

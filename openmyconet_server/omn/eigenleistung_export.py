@@ -97,7 +97,7 @@ PRUEFAUSSAGEN = (
      'Dass bestimmte Einträge, Ergebnisse oder Summen dieses Pakets genau so in die verankerte Kette eingegangen sind, '
      'wird in diesem Paket NICHT kryptografisch nachgewiesen. Ein unveränderter Anker zusammen mit einem neu berechneten '
      'Manifest beweist nicht die Unverändertheit der exportierten Inhalte. Diesen Nachweis (Teilketten-Nachweis) '
-     'liefert erst Stufe EL3c; bis dahin lässt er sich nur durch Nachrechnen der Kette auf dem Server führen.'),
+     'liefert für die darin offengelegten Inhalte die Nachweismappe mit ihrem Prüfprogramm, nicht dieser Export.'),
 )
 
 
