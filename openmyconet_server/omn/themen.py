@@ -27,8 +27,9 @@ from flask import (
     render_template, request, send_file, url_for,
 )
 from markupsafe import Markup, escape
+from sqlalchemy.orm import contains_eager, selectinload
 
-from omn import kollaboration, themen_mails, zeit
+from omn import kollaboration, schlagworte, suche, themen_mails, zeit
 from omn.csrf import schuetze_blueprint
 from omn.extensions import db
 from omn.i18n import LANGS, SPRACHNAMEN, t
@@ -460,7 +461,113 @@ def uebersicht(nutzer, teilnahme, lang):
                        'anzahl': len(diskussionen), 'neu': neu, 'letzte': letzte})
     teilnahme.zuletzt_gesehen = jetzt()
     db.session.commit()
-    return _seite('themen_uebersicht.html', lang, nutzer=nutzer, teilnahme=teilnahme, zeilen=zeilen)
+    return _seite('themen_uebersicht.html', lang, nutzer=nutzer, teilnahme=teilnahme, zeilen=zeilen,
+                  such=_such_angaben())
+
+
+# --- Suche + Filter nach Projekt/Thema (13.12.2026) ------------------------------
+
+SUCHE_MAX_DISKUSSIONEN = 50
+SUCHE_MAX_BEITRAEGE = 5      # gezeigte Beitraege je Diskussion
+
+
+def _such_angaben(gebiet_id=None):
+    return {'q': suche.frage_lesen(request.args), 'auswahl': schlagworte.filter_lesen(request.args),
+            'waehlbar': schlagworte.waehlbar(), 'gebiet_id': gebiet_id}
+
+
+def _fassungen(inhalte_felder, lang):
+    """{(typ, id, feld): Text} der vorhandenen, erlaubten Uebersetzungen in `lang` -- eine Abfrage
+    fuer alles, gleiche Regeln wie anzeige(): passende Originalfassung, Widerspruch beachtet."""
+    vorhanden = {(u.inhalt_typ, u.inhalt_id, u.feld, u.quelltext_hash): u
+                 for u in Uebersetzung.query.filter_by(ziel_sprache=lang)}
+    ergebnis = {}
+    for inhalt, feld in inhalte_felder if vorhanden else ():
+        original = getattr(inhalt, feld) or ''
+        if not original or lang == inhalt.sprache_original:
+            continue
+        u = vorhanden.get((inhalt_typ(inhalt), inhalt.id, feld, quelltext_hash(original)))
+        if u is not None and (inhalt.uebersetzen or u.anbieter == 'manuell'):
+            ergebnis[inhalt_typ(inhalt), inhalt.id, feld] = u.text
+    return ergebnis
+
+
+def suchen(frage, auswahl, gebiet_id, lang, original_zuerst=False):
+    """Nur Sichtbares (wie _diskussion_oder_404): Gebiet, Diskussion und Beitrag eingeblendet,
+    nicht entfernt. Durchsucht Original und die vorhandene Uebersetzung in `lang`; stoesst nie
+    eine neue Uebersetzung an. Rueckgabe: (gebiete, treffer), treffer = [{'d', 'selbst', 'beitraege'}]
+    nach letzter Aktivitaet. Ohne Suchwort: alle Diskussionen, die zum Filter passen."""
+    worte = suche.woerter(frage)
+    if not (worte or auswahl or gebiet_id) or (frage and not worte):
+        return [], []
+    q = (Diskussion.query.join(Diskussion.themengebiet).options(contains_eager(Diskussion.themengebiet))
+         .options(selectinload(Diskussion.schlagworte))
+         .filter(Diskussion.sichtbar.is_(True), Themengebiet.sichtbar.is_(True)))
+    if gebiet_id:
+        q = q.filter(Diskussion.themengebiet_id == gebiet_id)
+    q = schlagworte.eingrenzen(q, Diskussion, auswahl)
+    diskussionen = q.order_by(Diskussion.letzte_aktivitaet.desc(), Diskussion.id.desc()).all()
+    if not worte:
+        return [], [{'d': d, 'selbst': True, 'beitraege': []} for d in diskussionen]
+
+    beitraege = {}
+    for b in (Beitrag.query.options(selectinload(Beitrag.anhaenge))
+              .filter(Beitrag.diskussion_id.in_([d.id for d in diskussionen]), Beitrag.sichtbar.is_(True),
+                      Beitrag.entfernt_am.is_(None)).order_by(Beitrag.erstellt_am, Beitrag.id)):
+        beitraege.setdefault(b.diskussion_id, []).append(b)
+    gebiete = [] if auswahl or gebiet_id else Themengebiet.query.filter_by(sichtbar=True).all()
+    fassungen = _fassungen([(x, f) for x in (*gebiete, *diskussionen) for f in ('titel', 'beschreibung')]
+                           + [(b, 'text') for liste in beitraege.values() for b in liste], lang)
+
+    def texte(inhalt, *felder):
+        for feld in felder:
+            yield getattr(inhalt, feld) or ''
+            yield fassungen.get((inhalt_typ(inhalt), inhalt.id, feld), '')
+
+    def anzeigetext(b):
+        # Fassung, die auch die Seite zeigt; steht der Treffer nur in der anderen, dann diese
+        fassung = fassungen.get(('beitrag', b.id, 'text'))
+        reihe = [b.text, fassung] if original_zuerst else [fassung, b.text]
+        reihe = [x for x in reihe if x]
+        return next((x for x in reihe if suche.enthaelt(worte, x)), reihe[0])
+
+    treffer = []
+    for d in diskussionen:
+        umfeld = ' '.join(texte(d, 'titel'))
+        b_treffer = [{'b': b, 'text': anzeigetext(b)} for b in beitraege.get(d.id, [])
+                     if suche.passt(worte, texte(b, 'text'), [a.originalname or a.dateiname for a in b.anhaenge],
+                                    umfeld=umfeld)]
+        selbst = suche.passt(worte, texte(d, 'titel', 'beschreibung'))
+        if selbst or b_treffer:
+            treffer.append({'d': d, 'selbst': selbst, 'beitraege': b_treffer})
+    return [g for g in gebiete if suche.passt(worte, texte(g, 'titel', 'beschreibung'))], treffer
+
+
+def _still(inhalt, feld, lang):
+    """anzeige() ohne Nachladen: eine Suche loest keine (kostenpflichtigen) Uebersetzungen aus."""
+    return {**anzeige(inhalt, feld, lang), 'nachladen': False}
+
+
+@themen_bp.route('/themen/suche')
+@zugang
+def suche_seite(nutzer, teilnahme, lang):
+    g = db.session.get(Themengebiet, request.args.get('gebiet', type=int) or 0)
+    such = _such_angaben(g.id if g is not None and g.sichtbar else None)
+    gebiete, treffer = suchen(such['q'], such['auswahl'], such['gebiet_id'], lang, teilnahme.original_zuerst)
+    auswahl_gebiete = (Themengebiet.query.filter_by(sichtbar=True)
+                       .order_by(Themengebiet.vorgegeben.desc(), Themengebiet.reihenfolge, Themengebiet.titel).all())
+    return _seite(
+        'themen_suche.html', lang, nutzer=nutzer, teilnahme=teilnahme, such=such, worte=suche.woerter(such['q']),
+        aktiv=bool(such['q'] or such['auswahl'] or such['gebiet_id']),
+        gebiete=[{'id': x.id, 'titel': _still(x, 'titel', lang)} for x in auswahl_gebiete],
+        gebiet_treffer=[{'g': x, 'titel': _still(x, 'titel', lang)} for x in gebiete],
+        anzahl=len(gebiete) + sum(x['selbst'] + len(x['beitraege']) for x in treffer),
+        mehr=len(treffer) > SUCHE_MAX_DISKUSSIONEN, hoechstens=SUCHE_MAX_DISKUSSIONEN,
+        zeilen=[{**x, 'titel': _still(x['d'], 'titel', lang), 'beschreibung': _still(x['d'], 'beschreibung', lang),
+                 'gebiet': _still(x['d'].themengebiet, 'titel', lang),
+                 'weitere': max(0, len(x['beitraege']) - SUCHE_MAX_BEITRAEGE),
+                 'beitraege': x['beitraege'][:SUCHE_MAX_BEITRAEGE]} for x in treffer[:SUCHE_MAX_DISKUSSIONEN]],
+        markieren=suche.markieren, auszug=suche.auszug)
 
 
 def _formular_lesen(lang):
@@ -513,7 +620,8 @@ def gebiet(nutzer, teilnahme, lang, gebiet_id):
                'anzahl': sum(1 for b in d.beitraege if b.sichtbar),
                'folgt': d.id in abos, 'neu': _neu_seit(d, abos.get(d.id), nutzer)} for d in diskussionen]
     return _seite('themen_gebiet.html', lang, nutzer=nutzer, teilnahme=teilnahme, g=g,
-                  titel=anzeige(g, 'titel', lang), beschreibung=anzeige(g, 'beschreibung', lang), zeilen=zeilen)
+                  titel=anzeige(g, 'titel', lang), beschreibung=anzeige(g, 'beschreibung', lang), zeilen=zeilen,
+                  such=_such_angaben(g.id))
 
 
 @themen_bp.route('/themen/gebiet/<int:gebiet_id>/diskussion/neu', methods=['GET', 'POST'])
@@ -525,6 +633,8 @@ def diskussion_neu(nutzer, teilnahme, lang, gebiet_id):
     titel = beschreibung = ''
     sprache = lang
     fehler = []
+    zuordnung = schlagworte.aus_formular(request.form)
+    ordnen = {'waehlbar': schlagworte.waehlbar(), 'gewaehlt': {s.id for s in zuordnung}}
     if request.method == 'POST':
         titel, beschreibung, sprache, fehler = _formular_lesen(lang)
         if not fehler and not request.form.get('trotzdem'):
@@ -533,7 +643,7 @@ def diskussion_neu(nutzer, teilnahme, lang, gebiet_id):
             if treffer:
                 return _seite('themen_formular.html', lang, nutzer=nutzer, art_formular='diskussion',
                               titel_wert=titel, beschreibung_wert=beschreibung, sprache_wert=sprache, fehler=[],
-                              gebiet=g, gebiet_titel=anzeige(g, 'titel', lang),
+                              gebiet=g, gebiet_titel=anzeige(g, 'titel', lang), ordnen=ordnen,
                               treffer=[{'ziel': url_for('themen.diskussion', diskussion_id=k.id),
                                         'titel': anzeige(k, 'titel', lang),
                                         'beschreibung': anzeige(k, 'beschreibung', lang)} for k in treffer])
@@ -543,6 +653,7 @@ def diskussion_neu(nutzer, teilnahme, lang, gebiet_id):
             d = Diskussion(themengebiet_id=g.id, titel=titel, beschreibung=beschreibung, sprache_original=sprache,
                            erstellt_von=nutzer.id, uebersetzen=not teilnahme.nicht_uebersetzen)
             db.session.add(d)
+            d.schlagworte = zuordnung
             db.session.flush()
             themen_mails.folgen(nutzer, d)          # wer anlegt, folgt automatisch
             db.session.commit()
@@ -550,7 +661,20 @@ def diskussion_neu(nutzer, teilnahme, lang, gebiet_id):
             return redirect(url_for('themen.diskussion', diskussion_id=d.id))
     return _seite('themen_formular.html', lang, nutzer=nutzer, art_formular='diskussion', titel_wert=titel,
                   beschreibung_wert=beschreibung, sprache_wert=sprache, fehler=fehler, gebiet=g,
-                  gebiet_titel=anzeige(g, 'titel', lang))
+                  gebiet_titel=anzeige(g, 'titel', lang), ordnen=ordnen)
+
+
+@themen_bp.route('/themen/diskussion/<int:diskussion_id>/zuordnung', methods=['POST'])
+@zugang
+def diskussion_zuordnen(nutzer, teilnahme, lang, diskussion_id):
+    """Projekte/Themen einer eigenen Diskussion aendern (sonst ordnet das Team zu, /admin/themen)."""
+    d = _diskussion_oder_404(diskussion_id)
+    if d.erstellt_von != nutzer.id or d.geschlossen:
+        abort(403)
+    d.schlagworte = schlagworte.aus_formular(request.form, bisher=d.schlagworte)
+    db.session.commit()
+    flash(t('zuordnung_ok', lang))
+    return redirect(url_for('themen.diskussion', diskussion_id=d.id))
 
 
 def _neu_seit(d, abo, nutzer):
@@ -636,6 +760,7 @@ def diskussion(nutzer, teilnahme, lang, diskussion_id):
     return _seite('themen_diskussion.html', lang, nutzer=nutzer, teilnahme=teilnahme, d=d,
                   titel=anzeige(d, 'titel', lang), beschreibung=anzeige(d, 'beschreibung', lang),
                   gebiet_titel=anzeige(d.themengebiet, 'titel', lang), faden=faden, fehler=fehler,
+                  waehlbar=schlagworte.waehlbar(d.schlagworte),
                   abo=abo, neu_anzahl=sum(x['neu'] + sum(y['neu'] for y in x['antworten']) for x in faden))
 
 

@@ -1,0 +1,42 @@
+{% extends "dashboard_base.html" %}
+{# Suche + Filter der Themenraeume (omn/themen.py::suche_seite) #}
+{% from "_themen_makros.html" import kurz_anzeige %}
+{% from "_such_makros.html" import such_formular, etiketten, trefferzahl %}
+{% block html_lang %}{{ lang }}{% endblock %}
+{% block title %}OpenMycoNet — {{ tx('suche_ergebnis') }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}"><link rel="stylesheet" href="{{ asset('suche.css') }}">{% endblock %}
+{% block content %}
+    {% macro titel_text(a) %}{{ markieren(a.original if teilnahme.original_zuerst else a.text, worte) }}{% endmacro %}
+    <p class="th-pfad"><a href="{{ url_for('themen.uebersicht') }}">{{ tx('themen_zurueck') }}</a></p>
+    <p class="eyebrow">OpenMycoNet · {{ tx('themen_titel') }}</p>
+    <h1>{{ tx('suche_ergebnis') }}</h1>
+    {{ such_formular(url_for('themen.suche_seite'), such, tx('suche_feld_themen'), tx, lang, gebiete=gebiete,
+                     aktiv=aktiv, zurueck=url_for('themen.uebersicht')) }}
+    {% if aktiv %}{{ trefferzahl(anzahl, tx) }}{% endif %}
+
+    {% for x in gebiet_treffer %}
+    <a class="card th-gebiet" href="{{ url_for('themen.gebiet', gebiet_id=x.g.id) }}">
+        <span class="th-meta">{{ tx('suche_gebiet') }}</span>
+        <span class="th-gebiet-titel">{{ titel_text(x.titel) }}</span>
+    </a>
+    {% endfor %}
+
+    {% for z in zeilen %}
+    <div class="card su-treffer">
+        <p class="th-meta">{{ kurz_anzeige(z.gebiet, teilnahme) }}</p>
+        <a class="th-gebiet-titel" href="{{ url_for('themen.diskussion', diskussion_id=z.d.id) }}">{{ titel_text(z.titel) }}{% if z.d.geschlossen %} 🔒{% endif %}</a>
+        <p class="th-gebiet-text">{{ titel_text(z.beschreibung) }}</p>
+        {% if z.d.schlagworte %}<p class="su-etiketten">{{ etiketten(z.d.schlagworte, lang, 'themen.suche_seite') }}</p>{% endif %}
+        {% for x in z.beitraege %}
+        <div class="su-fund">
+            <p class="th-kopfzeile"><strong>{{ name_von(x.b) }}</strong> · <a href="{{ url_for('themen.diskussion', diskussion_id=z.d.id) }}#beitrag-{{ x.b.id }}">{{ x.b.erstellt_am.strftime('%d.%m.%Y %H:%M') }}</a></p>
+            <p class="su-auszug">{{ auszug(x.text, worte) }}</p>
+            {% for a in x.b.anhaenge %}<p class="label">📎 <a href="{{ url_for('themen.datei', anhang_id=a.id) }}">{{ markieren(a.originalname or a.dateiname, worte) }}</a></p>{% endfor %}
+        </div>
+        {% endfor %}
+        {% if z.weitere %}<p class="label"><a href="{{ url_for('themen.diskussion', diskussion_id=z.d.id) }}">{{ tx('suche_weitere', n=z.weitere) }}</a></p>{% endif %}
+        <p class="th-meta">{{ name_von(z.d) }} · {{ tx('themen_letzte_aktivitaet', datum=z.d.letzte_aktivitaet.strftime('%d.%m.%Y')) }}</p>
+    </div>
+    {% endfor %}
+    {% if mehr %}<p class="label">{{ tx('suche_begrenzt', n=hoechstens) }}</p>{% endif %}
+{% endblock %}

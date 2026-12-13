@@ -2,9 +2,10 @@
 {% from "_themen_makros.html" import text_anzeige, sprache_auswahl, art_auswahl %}
 {% from "_themen_makros.html" import nachlade_skript with context %}
 {% from "_themen_makros.html" import ansicht_umschalter with context %}
+{% from "_such_makros.html" import etiketten, aendern %}
 {% block html_lang %}{{ lang }}{% endblock %}
 {% block title %}OpenMycoNet — {{ titel.text }}{% endblock %}
-{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}">{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}"><link rel="stylesheet" href="{{ asset('suche.css') }}">{% endblock %}
 
 {% macro beitrag_karte(x, ist_antwort=False) %}
 {% set b = x.b %}
@@ -55,6 +56,13 @@
     <p class="eyebrow">OpenMycoNet · {{ tx('themen_titel') }}</p>
     <h1>{{ text_anzeige(titel, teilnahme, tx, sprachen) }}</h1>
     <p class="label">{{ name_von(d) }} · {{ d.erstellt_am.strftime('%d.%m.%Y') }}</p>
+    <div class="su-fuss">
+        {% if d.schlagworte %}<span>{{ etiketten(d.schlagworte, lang, 'themen.suche_seite') }}</span>{% endif %}
+        {% if d.erstellt_von == nutzer.id and not d.geschlossen %}
+        {{ aendern(url_for('themen.diskussion_zuordnen', diskussion_id=d.id), waehlbar,
+                   d.schlagworte|map(attribute='id')|list, {}, tx, lang) }}
+        {% endif %}
+    </div>
     {% set folgt = abo and abo.aktiv %}
     <div class="th-leiste">
         {% if not d.geschlossen %}<a class="th-knopf" href="#schreiben">✎ {{ tx('themen_beitrag_schreiben') }}</a>{% endif %}

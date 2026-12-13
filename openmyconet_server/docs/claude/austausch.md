@@ -177,3 +177,34 @@ Einträge gehen in den Prompt). Prüfunterlage `docs/themen_uebersetzung_rechtsp
 - **Neue Fassung** nur bei wesentlicher Textänderung (`VORWORT_FASSUNG` erhöhen) → alle bestätigen einmal neu.
 - **Schalter `VORWORT_AKTIV`:** seit der Freigabe überall an, `=0` in der `.env` schaltet ab; in Tests aus
   (`test_vorwort.py` schaltet an).
+
+## Suche + Projekte/Themen (gebaut 13.12.2026)
+`omn/suche.py` (Textlogik, Austausch-Suche), `omn/schlagworte.py` (Liste, Filter), Themenraum-Suche
+`themen.suchen()` / `/themen/suche`, Bausteine `_such_makros.html` + `suche.css`, Verwaltung
+`/admin/schlagworte` (`omn/admin/schlagworte.py`). Tabellen `schlagwort`, `kommentar_schlagwort`,
+`diskussion_schlagwort` (Migration `e4b8c2d7a913`, 4 Start-Themen). Tests `tests/test_suche.py` +
+`tests/test_suche_schutz.py` (Rechte), Testbericht `docs/suche_testbericht.md`.
+- **Berechtigung liegt beim Aufrufer:** `austausch_suchen(bereiche, …)` durchsucht nur die uebergebenen
+  Austausche (Nutzer: `austausch_bereiche_von`, Admin: alle). `themen.suchen()` nimmt nur Sichtbares (Gebiet,
+  Diskussion, Beitrag; nicht Entferntes). Es gibt bewusst **keine** gemeinsame Suche ueber beide Bereiche.
+- **Durchsucht:** Austausch = Titel/Themenueberblick, Nachrichten, Dateinamen, Aufgaben (nur wenn eingeschaltet);
+  Themenraeume = Titel/Beschreibung, Beitraege, Dateinamen, dazu die **vorhandene** Uebersetzung der
+  Seitensprache. Die Suche loest nie eine neue Uebersetzung aus. Dateiinhalte werden nicht durchsucht.
+- **Vergleich in Python** (SQLite/PostgreSQL falten Umlaute verschieden): alle Woerter muessen vorkommen,
+  ae = ä, Akzente egal.
+- **Leistung, Entscheidung Robby 13.12.2026:** Suche bleibt so, **keine** PostgreSQL-Volltextsuche. Ab etwa
+  **5.000 Beitraegen oder regelmaessig > 0,5 s je Suche** die Leistung auf dem Prod-Server neu messen. Bevorzugte
+  spaetere Optimierung ist dann ein **Trigramm-Index** (`pg_trgm`, GIN) als Vorauswahl, nicht die Volltextsuche;
+  Python-Vergleich und Rechtefilter bleiben. Der Index muss dieselbe Faltung kennen (ae = ä, Akzente), sonst
+  gehen Treffer verloren. Sortierung nach Relevanz erst bei erkennbarem Bedarf.
+  Grund: Volltext findet mit `sonde` nicht „Bodensonden“, mit `platine` nicht `Platine_Rev4.csv` und fuehrt
+  messen/Messung/gemessen nicht zusammen (PG 18, Konfiguration `german`); geschaetzt 8–12 Tage statt 2–3.
+  Messung Themenraum-Suche (Entwicklungs-PC, PG 18.6, erfundene Beitraege mit ~110 Woertern): 500 = 0,05 s,
+  2.000 = 0,12–0,16 s, 10.000 = 0,6–0,8 s, 30.000 = 1,8–2,4 s. Prod nicht gemessen.
+- **Zuordnung:** je Nachricht (Austausch, beide Seiten duerfen aendern) bzw. je Diskussion (Verfasser oder Admin).
+  Aendern verschickt keine Mail und setzt `letzte_aktivitaet` **nicht** (verlaengert keine Frist).
+- **Gemeinsam sind nur die Bezeichnungen** – alle Teilnehmenden sehen sie, also keine Personen- oder vertraulichen
+  Firmennamen. Keine FK-Verbindung zwischen Austausch und Themenraeumen. Stillgelegt = nicht neu waehlbar,
+  bestehende Zuordnungen bleiben.
+- Suchwoerter stehen in der Adresse (GET) und damit 14 Tage im Server-Log (Datenschutzerklaerung Abschnitt 2);
+  in der Datenbank werden sie nicht gespeichert.

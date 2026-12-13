@@ -2,9 +2,10 @@
 {% from "_themen_makros.html" import text_anzeige, kurz_anzeige %}
 {% from "_themen_makros.html" import nachlade_skript with context %}
 {% from "_themen_makros.html" import ansicht_umschalter with context %}
+{% from "_such_makros.html" import such_formular %}
 {% block html_lang %}{{ lang }}{% endblock %}
 {% block title %}OpenMycoNet — {{ tx('themen_titel') }}{% endblock %}
-{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}">{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}"><link rel="stylesheet" href="{{ asset('suche.css') }}">{% endblock %}
 {% block content %}
     <p class="eyebrow">OpenMycoNet</p>
     <h1>{{ tx('themen_titel') }}</h1>
@@ -16,6 +17,8 @@
         <a class="th-leise-link" href="{{ url_for('themen.einstellungen') }}">⚙ {{ tx('themen_einstellungen') }}</a>
         <a class="th-leise-link" href="{{ url_for('site_live.ueber_den_initiator', lang=lang) }}">✉ {{ tx('vorwort_titel') }}</a>
     </div>
+
+    {{ such_formular(url_for('themen.suche_seite'), such, tx('suche_feld_themen'), tx, lang) }}
 
     <h2>{{ tx('themen_gebiete') }}</h2>
     {% for z in zeilen %}

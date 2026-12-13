@@ -1,0 +1,73 @@
+{# Suche + Projekte/Themen fuer den fachlichen Austausch und die Themenraeume (omn/suche.py,
+   omn/schlagworte.py, 13.12.2026). Stile in suche.css. Texte ueber tx(...). #}
+
+{# Suchzeile mit Filtern. such = {'q', 'auswahl', 'waehlbar', 'gebiet_id'};
+   gebiete = [{'id', 'titel'}] zeigt zusaetzlich die Auswahl des Themengebiets.
+   GET-Formular: Ergebnis laesst sich neu laden und als Lesezeichen merken. #}
+{% macro such_formular(ziel, such, platzhalter, tx, lang, gebiete=None, aktiv=False, zurueck=None) -%}
+<form class="su-formular" method="get" action="{{ ziel }}" role="search">
+    <input class="su-feld" type="search" name="q" value="{{ such.q }}" maxlength="100" placeholder="{{ platzhalter }}" aria-label="{{ platzhalter }}">
+    {% for art in ('projekt', 'thema') if such.waehlbar[art] %}
+    <select name="{{ art }}" aria-label="{{ tx('suche_' ~ art) }}">
+        <option value="">{{ tx('suche_alle_projekte' if art == 'projekt' else 'suche_alle_themen') }}</option>
+        {% for s in such.waehlbar[art] %}<option value="{{ s.id }}"{% if such.auswahl[art] and such.auswahl[art].id == s.id %} selected{% endif %}>{{ s.name(lang) }}</option>{% endfor %}
+    </select>
+    {% endfor %}
+    {% if gebiete %}
+    <select name="gebiet" aria-label="{{ tx('suche_gebiet') }}">
+        <option value="">{{ tx('suche_alle_gebiete') }}</option>
+        {% for g in gebiete %}<option value="{{ g.id }}"{% if g.id == such.gebiet_id %} selected{% endif %}>{{ g.titel.text }}</option>{% endfor %}
+    </select>
+    {% elif such.gebiet_id %}
+    <input type="hidden" name="gebiet" value="{{ such.gebiet_id }}">
+    {% endif %}
+    <button type="submit" class="su-knopf">🔍 {{ tx('suche_knopf') }}</button>
+    {% if aktiv %}<a class="su-zurueck" href="{{ zurueck or ziel }}">✕ {{ tx('suche_zuruecksetzen') }}</a>{% endif %}
+</form>
+{%- endmacro %}
+
+{# Etiketten der zugeordneten Projekte/Themen; endpoint gesetzt -> Klick filtert danach #}
+{% macro etiketten(liste, lang, endpoint=None) -%}
+{% for s in liste|sort(attribute='reihenfolge')|sort(attribute='art') -%}
+{% if endpoint and s.aktiv %}<a class="su-etikett su-{{ s.art }}" href="{{ url_for(endpoint, **{s.art: s.id}) }}">{{ s.name(lang) }}</a>
+{%- else %}<span class="su-etikett su-{{ s.art }}">{{ s.name(lang) }}</span>{% endif %} {% endfor %}
+{%- endmacro %}
+
+{# Ankreuzfelder. gewaehlt = ids #}
+{% macro ankreuzen(waehlbar, gewaehlt, tx, lang) -%}
+{% for art in ('projekt', 'thema') if waehlbar[art] %}
+<fieldset class="su-gruppe">
+    <legend>{{ tx('suche_' ~ art) }}</legend>
+    {% for s in waehlbar[art] %}<label><input type="checkbox" name="schlagwort" value="{{ s.id }}"{% if s.id in gewaehlt %} checked{% endif %}> {{ s.name(lang) }}</label>{% endfor %}
+</fieldset>
+{% endfor %}
+{%- endmacro %}
+
+{# Im Schreibformular: zugeklappt, damit das Schreiben im Vordergrund bleibt #}
+{% macro waehlen(waehlbar, gewaehlt, tx, lang) -%}
+{% if waehlbar.projekt or waehlbar.thema %}
+<details class="su-wahl"{% if gewaehlt %} open{% endif %}>
+    <summary>{{ tx('zuordnung_waehlen') }}</summary>
+    {{ ankreuzen(waehlbar, gewaehlt, tx, lang) }}
+</details>
+{% endif %}
+{%- endmacro %}
+
+{# Eigenes kleines Formular an einem vorhandenen Eintrag. versteckt = {name: wert} #}
+{% macro aendern(ziel, waehlbar, gewaehlt, versteckt, tx, lang) -%}
+{% if waehlbar.projekt or waehlbar.thema %}
+<details class="su-wahl su-aendern">
+    <summary>{{ tx('zuordnung_aendern') }}</summary>
+    <form method="post" action="{{ ziel }}">
+        {% for n, w in versteckt.items() %}<input type="hidden" name="{{ n }}" value="{{ w }}">{% endfor %}
+        {{ ankreuzen(waehlbar, gewaehlt, tx, lang) }}
+        <button type="submit" class="su-knopf">{{ tx('zuordnung_speichern') }}</button>
+    </form>
+</details>
+{% endif %}
+{%- endmacro %}
+
+{# Trefferzahl oder "nichts gefunden" #}
+{% macro trefferzahl(anzahl, tx) -%}
+<p class="su-anzahl" role="status">{{ tx('suche_keine') if not anzahl else tx('suche_treffer_eins') if anzahl == 1 else tx('suche_treffer_n', n=anzahl) }}</p>
+{%- endmacro %}

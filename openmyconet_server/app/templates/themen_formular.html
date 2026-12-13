@@ -2,10 +2,11 @@
 {# Neues Themengebiet (art_formular 'gebiet') bzw. neue Diskussion ('diskussion') #}
 {% from "_themen_makros.html" import nachlade_skript with context %}
 {% from "_themen_makros.html" import text_anzeige, kurz_anzeige, sprache_auswahl %}
+{% from "_such_makros.html" import waehlen %}
 {% set ueberschrift = tx('themen_gebiet_neu') if art_formular == 'gebiet' else tx('themen_diskussion_neu') %}
 {% block html_lang %}{{ lang }}{% endblock %}
 {% block title %}OpenMycoNet — {{ ueberschrift }}{% endblock %}
-{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}">{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}"><link rel="stylesheet" href="{{ asset('suche.css') }}">{% endblock %}
 {% block content %}
     {% if gebiet %}
     <p class="th-pfad"><a href="{{ url_for('themen.gebiet', gebiet_id=gebiet.id) }}">{{ tx('themen_zurueck_gebiet') }}</a></p>
@@ -40,6 +41,7 @@
             <textarea name="beschreibung" rows="3" maxlength="500" required>{{ beschreibung_wert }}</textarea>
         </label>
         {{ sprache_auswahl(sprachen, sprache_wert, tx) }}
+        {% if ordnen %}{{ waehlen(ordnen.waehlbar, ordnen.gewaehlt, tx, lang) }}{% endif %}
         {% if treffer %}
         <input type="hidden" name="trotzdem" value="1">
         <button type="submit">{{ tx('themen_trotzdem_anlegen') }}</button>

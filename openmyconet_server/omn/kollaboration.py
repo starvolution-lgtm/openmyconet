@@ -22,6 +22,7 @@ from flask_mail import Message
 from PIL import Image, ImageOps
 from werkzeug.utils import secure_filename
 
+from omn import schlagworte
 from omn.extensions import db, mail
 from omn.i18n import LANGS, t
 from omn.models import Aufgabe, Austausch, Kommentar, KollaborationAnhang
@@ -120,16 +121,18 @@ def aufgabe_status_wechseln(aufgabe, wer):
 
 
 def kommentar_anlegen(kontext, text, wer, aufgabe_id=None, dateien=None,
-                      anhang_fehler='"{datei}" abgelehnt (Format oder Groesse).'):
+                      anhang_fehler='"{datei}" abgelehnt (Format oder Groesse).', zuordnung=()):
     """dateien: iterable von werkzeug FileStorage (optional). Gibt
     (kommentar, fehler_liste) zurueck -- der Kommentar wird auch dann gespeichert,
     wenn einzelne Anhaenge abgelehnt wurden (fehler_liste nicht leer).
-    anhang_fehler: Meldung je abgelehnter Datei, Platzhalter {datei}."""
+    anhang_fehler: Meldung je abgelehnter Datei, Platzhalter {datei}.
+    zuordnung: Projekte/Themen (Schlagwort), nur im Austausch genutzt."""
     kommentar = Kommentar(
         text=text.strip(), autor=wer, aufgabe_id=aufgabe_id,
         **kontext_filter(kontext),
     )
     db.session.add(kommentar)
+    kommentar.schlagworte = list(zuordnung)
     db.session.flush()  # kommentar.id fuer die Anhaenge
 
     fehler = []
@@ -157,6 +160,7 @@ MELDUNGEN_DE = {
     'anhang_abgelehnt': '"{datei}" abgelehnt (Format oder Groesse).',
     'unbekannt': 'Unbekannte Aktion.',
     'aufgaben_aus': 'In diesem Austausch sind Aufgaben ausgeschaltet.',
+    'zuordnung_ok': 'Zuordnung gespeichert.',
 }
 
 
@@ -210,10 +214,27 @@ def post_verarbeiten(kontext, wer, form, files, meldungen=None):
         _, anhang_fehler = kommentar_anlegen(
             kontext, text, wer, aufgabe_id=aufgabe_id, dateien=files.getlist('dateien'),
             anhang_fehler=m['anhang_abgelehnt'],
+            zuordnung=schlagworte.aus_formular(form) if isinstance(kontext, Austausch) else (),
         )
         return m['kommentar_ok'], (' '.join(anhang_fehler) or None)
 
+    # Projekte/Themen einer vorhandenen Nachricht aendern -- beide Seiten duerfen ordnen. Bewusst ohne
+    # Mail und ohne letzte_aktivitaet: Sortieren ist kein Gespraech und verlaengert keine Frist.
+    if aktion == 'zuordnung' and isinstance(kontext, Austausch):
+        k = db.session.get(Kommentar, form.get('kommentar_id', type=int) or 0)
+        if k is None or k.austausch_id != kontext.id:
+            abort(403)
+        k.schlagworte = schlagworte.aus_formular(form, bisher=k.schlagworte)
+        db.session.commit()
+        return m['zuordnung_ok'], None
+
     return None, m['unbekannt']
+
+
+def sprungmarke(form):
+    """Nach dem Aendern einer Zuordnung zurueck zur selben Nachricht."""
+    nummer = form.get('kommentar_id', type=int)
+    return f'nachricht-{nummer}' if form.get('action') == 'zuordnung' and nummer else None
 
 
 WIEDERHOLUNG_FENSTER = timedelta(hours=24)

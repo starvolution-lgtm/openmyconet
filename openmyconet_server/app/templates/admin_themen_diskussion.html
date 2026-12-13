@@ -1,8 +1,9 @@
 {% extends "admin_base.html" %}
 {% from "_admin_makros.html" import post_knopf %}
+{% from "_such_makros.html" import etiketten, aendern %}
 {% block title %}OpenMycoNet — Diskussion: {{ d.titel }}{% endblock %}
 {% block heading %}🗂 Diskussion — {{ d.titel }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{{ asset('admin-austausch.css') }}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ asset('admin-austausch.css') }}"><link rel="stylesheet" href="{{ asset('suche.css') }}">{% endblock %}
 {% block content %}
 <p><a href="{{ url_for('admin.themen_gebiet', gebiet_id=d.themengebiet_id) }}">← {{ d.themengebiet.titel }}</a>
    {% if d.sichtbar and freigegeben %} · <a href="{{ url_for('themen.diskussion', diskussion_id=d.id) }}" target="_blank" rel="noopener">Ansicht für Teilnehmende ↗</a>{% endif %}</p>
@@ -16,6 +17,11 @@
     <div class="feld"><label>Beschreibung</label><p>{{ d.beschreibung }}</p></div>
     <div class="meta">#{{ d.id }} · {{ admin_name(d) }} · {{ d.erstellt_am.strftime('%d.%m.%Y') }}
         · {{ sprachen.get(d.sprache_original, d.sprache_original) }}</div>
+    <div class="su-fuss">
+        {% if d.schlagworte %}<span>{{ etiketten(d.schlagworte, 'de') }}</span>{% endif %}
+        {{ aendern(url_for('admin.themen_diskussion_zuordnung', diskussion_id=d.id), waehlbar,
+                   d.schlagworte|map(attribute='id')|list, {}, tx, 'de') }}
+    </div>
     <div class="aktionen">
         {% if d.geschlossen %}
         {{ post_knopf(url_for('admin.themen_diskussion_oeffnen', diskussion_id=d.id), '🔓 Öffnen') }}

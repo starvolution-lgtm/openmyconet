@@ -1,8 +1,10 @@
 {% extends "admin_base.html" %}
+{% from "_such_makros.html" import such_formular, etiketten, trefferzahl %}
 {% block title %}OpenMycoNet — Fachlicher Austausch{% endblock %}
 {% block heading %}🔬 Fachlicher Austausch{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('admin-austausch.css') }}">
+<link rel="stylesheet" href="{{ asset('suche.css') }}">
 {% endblock %}
 {% block content %}
 
@@ -19,7 +21,36 @@ Erinnerungsmail –, nicht angenommen 2 Jahre nach der letzten Einladung (wie MC
     {% else %}
     <a href="{{ url_for('admin.austausch_liste', filter='pruefen') }}">Nur „zur Prüfung“ ({{ pruefen|length }})</a>
     {% endif %}
+    <a href="{{ url_for('admin.schlagworte_admin') }}">🏷 Projekte & Themen</a>
 </p>
+
+{{ such_formular(url_for('admin.austausch_liste'), such, tx('suche_feld_austausch'), tx, 'de', aktiv=such.aktiv) }}
+
+{% if such.aktiv %}
+{{ trefferzahl(such.anzahl, tx) }}
+{% for e in such.ergebnis %}
+<div class="karte">
+    <div class="kopf">
+        <a class="aus-titel" href="{{ url_for('admin.austausch_detail', austausch_id=e.a.id) }}">{{ markieren(e.a.titel, such.worte) }}</a>
+        <span class="badge aus-{{ e.a.status }}">{{ e.a.status }}</span> <span class="info">{{ e.a.name }}</span>
+    </div>
+    {% if e.titel_treffer and e.a.themenueberblick %}<p class="su-auszug">{{ auszug(e.a.themenueberblick, such.worte) }}</p>{% endif %}
+    {% for x in e.aufgaben %}
+    <div class="su-fund"><p><small>Aufgabe · {{ x.erstellt_am.strftime('%d.%m.%Y') }}</small></p>
+        <p><strong>{{ markieren(x.titel, such.worte) }}</strong>{% if x.beschreibung %} – {{ markieren(x.beschreibung, such.worte) }}{% endif %}</p></div>
+    {% endfor %}
+    {% for k in e.kommentare %}
+    <div class="su-fund">
+        <p><small><strong>{{ 'Team' if k.autor == 'team' else e.a.name }}</strong> · {{ k.erstellt_am.strftime('%d.%m.%Y %H:%M') }}
+            · <a href="{{ url_for('admin.austausch_detail', austausch_id=e.a.id) }}#nachricht-{{ k.id }}">{{ tx('suche_im_verlauf') }}</a></small></p>
+        <p class="su-text">{{ markieren(k.text, such.worte) }}</p>
+        {% for d in k.anhaenge %}<p><small>📎 <a href="{{ url_for('admin.kollaboration_datei', anhang_id=d.id) }}">{{ markieren(d.originalname or d.dateiname, such.worte) }}</a></small></p>{% endfor %}
+        {% if k.schlagworte %}<p class="su-etiketten">{{ etiketten(k.schlagworte, 'de', 'admin.austausch_liste') }}</p>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+{% else %}
 
 {% if not liste %}
 <p class="info">{{ 'Nichts zur Prüfung.' if nur_pruefen else 'Noch kein Austausch angelegt.' }}</p>
@@ -41,5 +72,6 @@ Erinnerungsmail –, nicht angenommen 2 Jahre nach der letzten Einladung (wie MC
     </div>
 </div>
 {% endfor %}
+{% endif %}
 
 {% endblock %}

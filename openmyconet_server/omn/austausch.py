@@ -34,7 +34,7 @@ from flask import (
 from flask_mail import Message
 from sqlalchemy import func
 
-from omn import kollaboration
+from omn import kollaboration, schlagworte, suche
 from omn.csrf import schuetze_blueprint
 from omn.extensions import db, mail
 from omn.i18n import COOKIE_NAME, LANGS, t
@@ -462,6 +462,7 @@ def _meldungen(lang):
         'kommentar_leer': tx('austausch_fehler_leer', lang),
         'anhang_abgelehnt': tx('austausch_fehler_anhang', lang),
         'aufgaben_aus': tx('austausch_fehler_aufgaben_aus', lang),
+        'zuordnung_ok': tx('zuordnung_ok', lang),
     }
 
 
@@ -491,7 +492,15 @@ def bereich():
             flash(nachricht)
         if fehler:
             flash(fehler, 'error')
-        return redirect(url_for('austausch.bereich'))
+        return redirect(url_for('austausch.bereich', _anchor=kollaboration.sprungmarke(request.form)))
+
+    # Suche + Filter: nur in den eigenen aktiven Bereichen (austausch_bereiche_von)
+    frage, auswahl = suche.frage_lesen(request.args), schlagworte.filter_lesen(request.args)
+    such = {'q': frage, 'auswahl': auswahl, 'aktiv': bool(frage or auswahl), 'waehlbar': schlagworte.waehlbar()}
+    if such['aktiv']:
+        such['ergebnis'] = suche.austausch_suchen(bereiche, frage, auswahl)
+        such['anzahl'] = suche.anzahl(such['ergebnis'])
+        such['worte'] = suche.woerter(frage)
 
     ansicht = [{
         'a': x,
@@ -500,4 +509,5 @@ def bereich():
         'start': start_themenraum(x, nutzer, lang),
     } for x in bereiche]
     return _seite('austausch_bereich.html', bereiche[0] if bereiche else None, lang,
-                  nutzer=nutzer, ansicht=ansicht, nachricht=nachricht, fehler=fehler)
+                  nutzer=nutzer, ansicht=ansicht, nachricht=nachricht, fehler=fehler, such=such,
+                  markieren=suche.markieren, auszug=suche.auszug)

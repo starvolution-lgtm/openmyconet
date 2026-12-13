@@ -1,4 +1,5 @@
 {% extends "admin_base.html" %}
+{% from "_such_makros.html" import etiketten, aendern, waehlen %}
 {% set techn = modus == 'technisch' %}
 {% set fach = modus == 'austausch' %}
 {# Austausch: Name der eingeladenen Person statt „Fachkontakt“ (nur Admin-Seite; Autor ist bisher
@@ -79,12 +80,18 @@
 <div class="karte">
     <h2>{{ 'Vertrauliche Nachrichten' if fach else 'Kommentare' }}</h2>
     {% for k in kommentare %}
-    <div class="ka-4">
+    <div class="ka-4" id="nachricht-{{ k.id }}">
         <small><strong>{{ 'Team' if k.autor == 'team' else partner_label }}</strong> · {{ k.erstellt_am.strftime('%d.%m.%Y %H:%M') }}</small>
         <p class="ka-5">{{ k.text }}</p>
         {% for anhang in k.anhaenge %}
         <div><small>📎 <a href="{{ url_for('admin.kollaboration_datei', anhang_id=anhang.id) }}">{{ anhang.originalname or anhang.dateiname }}</a> ({{ (anhang.groesse / 1024) | round | int }} KB)</small></div>
         {% endfor %}
+        {% if fach %}
+        <div class="su-fuss">
+            {% if k.schlagworte %}<span>{{ etiketten(k.schlagworte, 'de', 'admin.austausch_liste') }}</span>{% endif %}
+            {{ aendern('', waehlbar, k.schlagworte|map(attribute='id')|list, {'action': 'zuordnung', 'kommentar_id': k.id}, tx, 'de') }}
+        </div>
+        {% endif %}
     </div>
     {% else %}
     <p>Noch keine Kommentare.</p>
@@ -95,6 +102,7 @@
         <textarea class="ka-6" name="text" rows="3" placeholder="Kommentar schreiben…" required></textarea>
         <input type="file" name="dateien" multiple>
         <p><small>Erlaubt: Bilder, PDF, TXT/LOG/CSV/JSON, ZIP — {% if fach %}max. 20 MB pro Datei, zusammen höchstens 25 MB pro Nachricht{% else %}max. 5 MB pro Datei{% endif %}.</small></p>
+        {% if fach %}{{ waehlen(waehlbar, [], tx, 'de') }}{% endif %}
         <button type="submit">Kommentar senden</button>
     </form>
 </div>

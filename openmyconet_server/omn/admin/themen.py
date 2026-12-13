@@ -13,12 +13,12 @@ from datetime import timedelta
 
 from flask import abort, current_app, flash, redirect, render_template, request, send_file, url_for
 
-from omn import kollaboration, themen_mails
+from omn import kollaboration, schlagworte, themen_mails
 from omn import themen as th
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db
-from omn.i18n import LANGS, SPRACHNAMEN
+from omn.i18n import LANGS, SPRACHNAMEN, t
 from omn.models import Beitrag, BeitragAnhang, Diskussion, Themengebiet, Uebersetzung
 
 # Handuebersetzungen: alle Sprachen ausser der des Originals (auch Deutsch, wenn das Original nicht deutsch ist)
@@ -231,7 +231,18 @@ def themen_diskussion(diskussion_id):
         return redirect(url_for('admin.themen_diskussion', diskussion_id=d.id))
     beitraege = sorted(d.beitraege, key=lambda b: th._aware(b.erstellt_am))
     gebiete = Themengebiet.query.filter(Themengebiet.zusammengefuehrt_in.is_(None)).order_by(Themengebiet.titel).all()
-    return _seite('admin_themen_diskussion.html', d=d, beitraege=beitraege, gebiete=gebiete)
+    return _seite('admin_themen_diskussion.html', d=d, beitraege=beitraege, gebiete=gebiete,
+                  waehlbar=schlagworte.waehlbar(d.schlagworte), tx=lambda k, **w: t(k, 'de'))
+
+
+@admin_bp.route('/admin/themen/diskussion/<int:diskussion_id>/zuordnung', methods=['POST'])
+@role_required('superadmin')
+def themen_diskussion_zuordnung(diskussion_id):
+    d = _diskussion(diskussion_id)
+    d.schlagworte = schlagworte.aus_formular(request.form, bisher=d.schlagworte)
+    db.session.commit()
+    protokollieren('themen_diskussion_zuordnung', f'#{d.id}')
+    return _zurueck_diskussion(d, 'Projekte/Themen gespeichert.')
 
 
 def _zurueck_diskussion(d, text, kategorie='message'):

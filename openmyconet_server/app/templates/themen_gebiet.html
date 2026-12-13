@@ -2,9 +2,10 @@
 {% from "_themen_makros.html" import text_anzeige, kurz_anzeige %}
 {% from "_themen_makros.html" import nachlade_skript with context %}
 {% from "_themen_makros.html" import ansicht_umschalter with context %}
+{% from "_such_makros.html" import such_formular, etiketten %}
 {% block html_lang %}{{ lang }}{% endblock %}
 {% block title %}OpenMycoNet — {{ titel.text }}{% endblock %}
-{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}">{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ asset('themen.css') }}"><link rel="stylesheet" href="{{ asset('suche.css') }}">{% endblock %}
 {% block content %}
     <p class="th-pfad"><a href="{{ url_for('themen.uebersicht') }}">{{ tx('themen_zurueck') }}</a></p>
     <p class="eyebrow">OpenMycoNet · {{ tx('themen_titel') }}</p>
@@ -16,6 +17,8 @@
         {{ ansicht_umschalter(teilnahme, tx) }}
     </div>
 
+    {{ such_formular(url_for('themen.suche_seite'), such, tx('suche_feld_themen'), tx, lang) }}
+
     {% for z in zeilen %}
     <a class="card th-gebiet{% if z.neu %} th-hat-neues{% endif %}" href="{{ url_for('themen.diskussion', diskussion_id=z.d.id) }}">
         {% if z.neu or z.folgt %}<span class="th-badges">
@@ -24,6 +27,7 @@
         </span>{% endif %}
         <span class="th-gebiet-titel">{{ kurz_anzeige(z.titel, teilnahme) }}{% if z.d.geschlossen %} 🔒{% endif %}</span>
         <span class="th-gebiet-text">{{ kurz_anzeige(z.beschreibung, teilnahme) }}</span>
+        {% if z.d.schlagworte %}<span class="su-etiketten">{{ etiketten(z.d.schlagworte, lang) }}</span>{% endif %}
         <span class="th-meta">{{ name_von(z.d) }} · {{ tx('themen_beitraege') }}: {{ z.anzahl }}
             · {{ tx('themen_letzte_aktivitaet', datum=z.d.letzte_aktivitaet.strftime('%d.%m.%Y')) }}</span>
     </a>

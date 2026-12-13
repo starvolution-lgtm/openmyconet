@@ -1,0 +1,38 @@
+/* Suche + Projekte/Themen (omn/suche.py, _such_makros.html): Fachlicher Austausch, Themenraeume
+   und deren Admin-Seiten. Farben mit Rueckfall, weil admin.css andere Variablennamen hat. */
+.su-formular { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0 1.2rem; }
+.su-formular input, .su-formular select, .su-formular button { margin: 0; min-height: 44px; }
+.su-formular .su-feld { flex: 1 1 16rem; width: auto; min-width: 0; box-sizing: border-box; padding: 0.65rem 0.75rem; }
+.su-formular select { flex: 0 1 auto; width: auto; max-width: 100%; min-width: 0; }
+@media (max-width: 600px) { .su-formular .su-feld { flex-basis: 100%; } .su-formular select { flex: 1 1 40%; } }
+button.su-knopf { background: transparent; color: var(--akzent, #3c6b4c); border: 1px solid var(--akzent, #3c6b4c); }
+button.su-knopf:hover { background: var(--akzent-leise, #dde6da); color: var(--akzent-dunkel, #2f5a3d); }
+.su-zurueck { font-family: var(--mono, monospace); font-size: 0.8rem; text-decoration: none; }
+.su-anzahl { font-weight: 600; margin: 0 0 0.8rem; }
+
+.su-etiketten { margin: 0.4rem 0; }
+.su-etikett { display: inline-block; font-family: var(--mono, monospace); font-size: 0.72rem; line-height: 1.5;
+              padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid #2f6690; color: #24527a;
+              background: #fff; text-decoration: none; }
+a.su-etikett:hover { background: #e3edf5; color: #24527a; }
+.su-etikett.su-projekt { border-color: #7a4f96; color: #5f3a78; font-weight: 600; }
+a.su-etikett.su-projekt:hover { background: #efe6f4; color: #5f3a78; }
+
+.su-wahl { margin: 0.5rem 0; font-size: 0.9rem; }
+.su-wahl summary { cursor: pointer; font-family: var(--mono, monospace); font-size: 0.75rem;
+                   color: var(--akzent, #3c6b4c); padding: 0.3rem 0; }
+.su-gruppe { border: 0; padding: 0; margin: 0.3rem 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
+.su-gruppe legend { font-size: 0.8rem; color: var(--tinte-leise, #4c554a); padding: 0; }
+.su-gruppe label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; min-height: 36px; }
+.su-gruppe input { margin: 0; width: auto; }
+.su-fuss { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; margin-top: 0.3rem; }
+.su-fuss .su-aendern { margin: 0; }
+.su-fuss .su-aendern[open] { flex: 1 1 100%; }
+
+mark { background: #f6e3a1; color: inherit; padding: 0 0.1em; border-radius: 2px; }
+.su-fund { border-left: 3px solid var(--akzent-leise, #dde6da); padding: 0.2rem 0 0.2rem 0.8rem; margin: 0.6rem 0; }
+.su-fund p { margin: 0.15rem 0; }
+.su-auszug, .su-text { overflow-wrap: anywhere; }
+.su-text { white-space: pre-wrap; }
+[id^="nachricht-"] { scroll-margin-top: 1rem; }
+[id^="nachricht-"]:target { outline: 2px solid var(--akzent, #3c6b4c); outline-offset: 2px; }

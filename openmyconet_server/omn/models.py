@@ -778,6 +778,49 @@ class Uebersetzung(db.Model):
     erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc_aware)
 
 
+# --- Projekte & Themen zum Ordnen und Filtern (13.12.2026) -----------------------
+# Eine gemeinsame, vom Team gepflegte Liste (/admin/schlagworte) fuer Nachrichten im fachlichen
+# Austausch und Diskussionen der Themenraeume. Zwei getrennte Zuordnungstabellen: zwischen den
+# beiden Bereichen entsteht keine Verbindung, gemeinsam sind nur die Bezeichnungen.
+
+kommentar_schlagwort = db.Table(
+    'kommentar_schlagwort',
+    db.Column('kommentar_id', db.Integer, db.ForeignKey('kommentar.id', ondelete='CASCADE'), primary_key=True),
+    db.Column('schlagwort_id', db.Integer, db.ForeignKey('schlagwort.id', ondelete='CASCADE'), primary_key=True,
+              index=True),
+)
+diskussion_schlagwort = db.Table(
+    'diskussion_schlagwort',
+    db.Column('diskussion_id', db.Integer, db.ForeignKey('diskussion.id', ondelete='CASCADE'), primary_key=True),
+    db.Column('schlagwort_id', db.Integer, db.ForeignKey('schlagwort.id', ondelete='CASCADE'), primary_key=True,
+              index=True),
+)
+
+
+class Schlagwort(db.Model):
+    """Ein Projekt oder Thema, z. B. "Firmware". Bezeichnungen in 5 Sprachen (leer -> deutsch).
+    aktiv False = nicht mehr waehlbar, bestehende Zuordnungen bleiben sichtbar."""
+    __tablename__ = 'schlagwort'
+    id = db.Column(db.Integer, primary_key=True)
+    art = db.Column(db.String(10), nullable=False, default='thema')      # projekt | thema
+    name_de = db.Column(db.String(80), nullable=False)
+    name_en = db.Column(db.String(80), nullable=False, default='')
+    name_nl = db.Column(db.String(80), nullable=False, default='')
+    name_fr = db.Column(db.String(80), nullable=False, default='')
+    name_es = db.Column(db.String(80), nullable=False, default='')
+    reihenfolge = db.Column(db.Integer, nullable=False, default=100)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc_aware)
+
+    kommentare = db.relationship('Kommentar', secondary=kommentar_schlagwort,
+                                 backref=db.backref('schlagworte', lazy=True))
+    diskussionen = db.relationship('Diskussion', secondary=diskussion_schlagwort,
+                                   backref=db.backref('schlagworte', lazy=True))
+
+    def name(self, lang='de'):
+        return getattr(self, f'name_{lang}', '') or self.name_de
+
+
 # --- Finanzverwaltung (Stufe B1, 03.12.2026; Spezifikation Kontrollzentrum 03_Website_Backend/Buchhaltung) ---
 # Neue Tabellen -> timestamptz + tz-aware. Betraege in Cent als ganze Zahl. Festgeschriebene Buchungen
 # schuetzen Datenbank-Trigger (omn/buchhaltung_schutz.py) und eine Pruefsummen-Kette (omn/buchhaltung.py).

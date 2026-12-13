@@ -12,7 +12,7 @@ from datetime import date
 from flask import abort, current_app, flash, redirect, render_template, request, url_for
 
 from omn import austausch as aus
-from omn import kollaboration
+from omn import kollaboration, schlagworte, suche
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db
@@ -90,6 +90,11 @@ def _start_auswahl():
             for g in gebiete]
 
 
+def _tx(key, **werte):
+    """Deutsche Texte fuer die gemeinsamen Such-Bausteine (_such_makros.html)."""
+    return aus.tx(key, 'de', **werte)
+
+
 def _austausch_oder_404(austausch_id):
     a = db.session.get(Austausch, austausch_id)
     if a is None:
@@ -111,7 +116,15 @@ def austausch_liste():
     pruefen = {a.id for a in liste if aus.inaktiv_zu_pruefen(a, bezug)}
     if nur_pruefen:
         liste = [a for a in liste if a.id in pruefen]
-    return render_template('austausch_admin_liste.html', liste=liste, pruefen=pruefen,
+    # Suche + Filter ueber alle Austausche (Superadmin), gleiche Logik wie auf der Nutzerseite
+    frage, auswahl = suche.frage_lesen(request.args), schlagworte.filter_lesen(request.args)
+    such = {'q': frage, 'auswahl': auswahl, 'aktiv': bool(frage or auswahl), 'waehlbar': schlagworte.waehlbar()}
+    if such['aktiv']:
+        such['ergebnis'] = suche.austausch_suchen(liste, frage, auswahl)
+        such['anzahl'] = suche.anzahl(such['ergebnis'])
+        such['worte'] = suche.woerter(frage)
+    return render_template('austausch_admin_liste.html', liste=liste, pruefen=pruefen, such=such, tx=_tx,
+                           markieren=suche.markieren, auszug=suche.auszug,
                            nur_pruefen=nur_pruefen, sprachen=SPRACHNAMEN)
 
 
@@ -163,7 +176,8 @@ def austausch_detail(austausch_id):
             flash(nachricht)
         if fehler:
             flash(fehler, 'error')
-        return redirect(url_for('admin.austausch_detail', austausch_id=a.id))
+        return redirect(url_for('admin.austausch_detail', austausch_id=a.id,
+                                _anchor=kollaboration.sprungmarke(request.form)))
     nachricht = fehler = None
     return render_template(
         'austausch_admin_detail.html',
@@ -172,7 +186,7 @@ def austausch_detail(austausch_id):
         kommentare=kollaboration.kommentare_fuer(a),
         nachricht=nachricht, fehler=fehler, sprachen=SPRACHNAMEN,
         zu_pruefen=aus.inaktiv_zu_pruefen(a), loeschsperre_aktiv=aus.loeschsperre_aktiv(a),
-        start=_start_anzeige(a), vorwort_fassung=VORWORT_FASSUNG,
+        start=_start_anzeige(a), vorwort_fassung=VORWORT_FASSUNG, waehlbar=schlagworte.waehlbar(), tx=_tx,
     )
 
 

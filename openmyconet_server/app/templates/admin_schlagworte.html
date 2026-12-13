@@ -1,0 +1,50 @@
+{% extends "admin_base.html" %}
+{% from "_admin_makros.html" import post_knopf %}
+{% block title %}OpenMycoNet — Projekte & Themen{% endblock %}
+{% block heading %}🏷 Projekte & Themen{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ asset('admin-austausch.css') }}"><link rel="stylesheet" href="{{ asset('suche.css') }}">{% endblock %}
+{% block content %}
+{% macro felder(s) %}
+    <div class="aus-zeile">
+        <label>Art
+            <select name="art">
+                <option value="thema"{% if not s or s.art == 'thema' %} selected{% endif %}>Thema</option>
+                <option value="projekt"{% if s and s.art == 'projekt' %} selected{% endif %}>Projekt</option>
+            </select></label>
+        <label>Reihenfolge <input type="number" name="reihenfolge" min="0" max="9999" value="{{ s.reihenfolge if s else 100 }}"></label>
+        {% for lang in langs %}
+        <label>{{ sprachen[lang] }}{% if lang == 'de' %} *{% endif %}
+            <input type="text" name="name_{{ lang }}" maxlength="80" value="{{ s['name_' ~ lang] if s else '' }}"{% if lang == 'de' %} required{% endif %}></label>
+        {% endfor %}
+    </div>
+{% endmacro %}
+<p><a href="{{ url_for('admin.austausch_liste') }}">← Fachlicher Austausch</a> · <a href="{{ url_for('admin.themen_admin') }}">← Themenräume</a></p>
+<p class="info">Danach lassen sich Nachrichten im fachlichen Austausch und Diskussionen in den Themenräumen ordnen und
+filtern. <strong>Die Bezeichnungen sehen alle Teilnehmenden</strong> – bitte keine Personen- oder vertraulichen
+Firmennamen. Leere Übersetzungen werden auf Deutsch angezeigt.</p>
+
+<div class="karte">
+    <h2>＋ Neu</h2>
+    <form method="post" action="{{ url_for('admin.schlagwort_neu') }}">
+        {{ felder(None) }}
+        <button type="submit">Anlegen</button>
+    </form>
+</div>
+
+{% for z in zeilen %}
+<details class="karte{% if not z.s.aktiv %} pending{% endif %}">
+    <summary><span class="su-etikett su-{{ z.s.art }}">{{ z.s.name_de }}</span>
+        <span class="info">{{ 'Projekt' if z.s.art == 'projekt' else 'Thema' }} · Nachrichten: {{ z.nachrichten }} · Diskussionen: {{ z.diskussionen }}{% if not z.s.aktiv %} · stillgelegt{% endif %}</span></summary>
+    <form method="post" action="{{ url_for('admin.schlagwort_speichern', schlagwort_id=z.s.id) }}">
+        {{ felder(z.s) }}
+        <label class="aus-check"><input type="checkbox" name="aktiv" value="1"{% if z.s.aktiv %} checked{% endif %}>
+            wählbar (ohne Haken: bestehende Zuordnungen bleiben, keine neuen)</label>
+        <button type="submit">Speichern</button>
+    </form>
+    {{ post_knopf(url_for('admin.schlagwort_loeschen', schlagwort_id=z.s.id), '🗑 Löschen',
+                  frage='„' ~ z.s.name_de ~ '“ und alle Zuordnungen dazu löschen? Nachrichten und Diskussionen bleiben.') }}
+</details>
+{% else %}
+<p class="info">Noch keine Projekte oder Themen angelegt.</p>
+{% endfor %}
+{% endblock %}

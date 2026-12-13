@@ -18,19 +18,28 @@
 
 {# Nachrichten als Verlauf: Team links, eigene rechts. "Neu vom Team" = Team-Nachrichten
    nach der letzten eigenen Nachricht (noch nicht beantwortet). #}
-{% macro nachrichten(kommentare, t, datei_endpoint='dashboard.kollaboration_datei') -%}
+{# ordnen (nur Fachlicher Austausch) = {'waehlbar', 'versteckt', 'tx', 'lang', 'endpoint'}: Projekte/Themen #}
+{% from "_such_makros.html" import etiketten, aendern %}
+{% macro nachrichten(kommentare, t, datei_endpoint='dashboard.kollaboration_datei', ordnen=None) -%}
 {%- set ns = namespace(letzte_eigene=-1) -%}
 {%- for k in kommentare %}{% if k.autor != 'team' %}{% set ns.letzte_eigene = loop.index0 %}{% endif %}{% endfor -%}
 <div class="br-verlauf">
 {% for k in kommentare %}
     {% set vom_team = k.autor == 'team' %}
     {% set neu = vom_team and loop.index0 > ns.letzte_eigene %}
-    <div class="br-nachricht {{ 'br-team' if vom_team else 'br-ich' }}{% if neu %} br-neu{% endif %}">
+    <div class="br-nachricht {{ 'br-team' if vom_team else 'br-ich' }}{% if neu %} br-neu{% endif %}" id="nachricht-{{ k.id }}">
         <p class="br-kopf">{% if neu %}<span class="br-badge-neu">● {{ t.neu }}</span> {% endif %}<strong>{{ t.team if vom_team else t.ich }}</strong> · {{ k.erstellt_am.strftime('%d.%m.%Y %H:%M') }}</p>
         <p class="u-pre-wrap br-text">{{ k.text }}</p>
         {% for anhang in k.anhaenge %}
         <div class="label">📎 <a href="{{ url_for(datei_endpoint, anhang_id=anhang.id) }}">{{ anhang.originalname or anhang.dateiname }}</a> ({{ (anhang.groesse / 1024) | round | int }} KB)</div>
         {% endfor %}
+        {% if ordnen %}
+        <div class="su-fuss">
+            {% if k.schlagworte %}<span>{{ etiketten(k.schlagworte, ordnen.lang, ordnen.endpoint) }}</span>{% endif %}
+            {{ aendern('', ordnen.waehlbar, k.schlagworte|map(attribute='id')|list,
+                       dict(ordnen.versteckt, action='zuordnung', kommentar_id=k.id), ordnen.tx, ordnen.lang) }}
+        </div>
+        {% endif %}
     </div>
 {% else %}
     <p class="label">{{ t.keine }}</p>
