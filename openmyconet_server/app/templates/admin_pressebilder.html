@@ -1,0 +1,27 @@
+{% extends "admin_base.html" %}
+{% block title %}OpenMycoNet — Pressebilder{% endblock %}
+{% block heading %}📰 Pressebilder{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ asset('admin-presse.css') }}">{% endblock %}
+
+{% block content %}
+{% set reiter = 'bilder' %}{% include '_presse_reiter.html' %}
+<p class="u-muted-text">Bilder für Mitteilungen und Redaktionen. Öffentlich ist ein Bild erst nach der Freigabe. Die
+öffentliche Bildseite folgt in Stufe P3.</p>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('admin.pressebild_hochladen') }}">
+  <label for="pb-datei">Neues Bild: JPG, PNG oder WebP bis 12 MB, SVG nur für Logos. Für openPR quer (3:2) und mindestens 1600 Pixel breit.</label>
+  <input type="file" id="pb-datei" name="datei" accept=".jpg,.jpeg,.png,.webp,.svg" required>
+  <button type="submit">Hochladen</button>
+</form>
+{% if bilder %}
+<div class="pb-raster">
+  {% for b in bilder %}
+  <a class="pb-karte" href="{{ url_for('admin.pressebild_bearbeiten', bild_id=b.id) }}">
+    <img src="{{ url_for('admin.pressebild_datei', bild_id=b.id, name='vorschau') }}" alt="" loading="lazy">
+    <b>Nr. {{ b.id }}: {{ P.bild_titel(b) }}</b><br>
+    <span class="pm-status {{ 'pm-veroeffentlicht' if b.freigegeben_am else 'pm-entwurf' }}">{{ 'Freigegeben' if b.freigegeben_am else 'Nicht freigegeben' }}</span>
+    <p class="info">{{ PB.kennzeichnung(b) or 'Bildart fehlt noch' }}<br>{{ b.breite }} × {{ b.hoehe }} · {{ b.format|upper }}<br>Texte: {% for l in langs if PB.text(b, l) %}{{ l|upper }} {% else %}fehlen{% endfor %}</p>
+  </a>
+  {% endfor %}
+</div>
+{% else %}<p class="info">Noch kein Bild hochgeladen.</p>{% endif %}
+{% endblock %}

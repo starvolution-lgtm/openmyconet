@@ -20,7 +20,7 @@ from omn.extensions import db
 
 BASELINE_REV = '959850bfc924'
 BIOCOMM_REV = '3f1b2c4d5e6a'
-HEAD_REV = 'f6a3d9c1e8b4'
+HEAD_REV = 'a9c4e7f2b5d1'
 BIOCOMM_VORHER = 'fa5a744c1177'
 # BioComm-Migration 0005 (Schema v5). Der Idempotenz-Test faehrt nur bis hier
 # erneut hoch -- die public-Migrationen dahinter (da901ffb142f ... 4c8c3b65f64f)

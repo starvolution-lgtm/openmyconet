@@ -1,5 +1,6 @@
 {#- Reiter im Admin-Bereich Presse: eigene Mitteilungen und Berichte Dritter bleiben getrennt. -#}
 <nav class="pm-reiter" aria-label="Presse">
   <a href="{{ url_for('admin.pressemitteilungen_admin') }}"{% if reiter == 'mitteilungen' %} aria-current="page"{% endif %}>Eigene Pressemitteilungen</a>
+  <a href="{{ url_for('admin.pressebilder_admin') }}"{% if reiter == 'bilder' %} aria-current="page"{% endif %}>Pressebilder</a>
   <a href="{{ url_for('admin.presse_admin') }}"{% if reiter == 'berichte' %} aria-current="page"{% endif %}>Berichte Dritter</a>
 </nav>

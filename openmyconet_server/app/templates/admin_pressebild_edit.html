@@ -1,0 +1,86 @@
+{% extends "admin_base.html" %}
+{% from "_admin_makros.html" import post_knopf %}
+{% block title %}OpenMycoNet — Pressebild{% endblock %}
+{% block heading %}📰 Pressebild Nr. {{ bild.id }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ asset('admin-presse.css') }}">{% endblock %}
+
+{% macro auswahl(feld, beschriftung, hinweis='') %}
+<div><label for="pb-{{ feld }}">{{ beschriftung }}</label>
+<select name="{{ feld }}" id="pb-{{ feld }}"><option value="">bitte wählen</option>{% for k, v in PB.AUSWAHL[feld].items() %}<option value="{{ k }}"{% if werte.get(feld) == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+{% if hinweis %}<p class="info">{{ hinweis }}</p>{% endif %}</div>
+{% endmacro %}
+{% macro zeile(feld, beschriftung, laenge, hinweis='') %}
+<div><label for="pb-{{ feld }}">{{ beschriftung }}</label>
+<input type="text" name="{{ feld }}" id="pb-{{ feld }}" maxlength="{{ laenge }}" value="{{ werte.get(feld, '') }}">
+{% if hinweis %}<p class="info">{{ hinweis }}</p>{% endif %}</div>
+{% endmacro %}
+{% macro textfelder(w, kennung) %}
+{% for f, laenge in PB.TEXTFELDER.items() %}
+<label for="pb-{{ kennung }}-{{ f }}">{{ PB.TEXT_NAMEN[f] }}{% if f not in PB.PFLICHTTEXTE %} (optional){% elif f == 'alternativtext' %} (was ist zu sehen? Für Menschen, die das Bild nicht sehen){% endif %}</label>
+{% if f == 'titel' %}<input type="text" name="{{ f }}" id="pb-{{ kennung }}-{{ f }}" maxlength="{{ laenge }}" value="{{ w[f] if w }}">
+{% else %}<textarea name="{{ f }}" id="pb-{{ kennung }}-{{ f }}" rows="2" maxlength="{{ laenge }}">{{ w[f] if w }}</textarea>{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% block content %}
+<p><a href="{{ url_for('admin.pressebilder_admin') }}">← Alle Pressebilder</a></p>
+<p><span class="pm-status {{ 'pm-veroeffentlicht' if bild.freigegeben_am else 'pm-entwurf' }}">{{ 'Freigegeben' if bild.freigegeben_am else 'Nicht freigegeben' }}</span>
+<span class="info">{{ bild.breite }} × {{ bild.hoehe }} Pixel · {{ bild.format|upper }} · {{ (bild.groesse / 1024)|round|int }} KB · hochgeladen {{ P.berlin(bild.erstellt_am).strftime('%d.%m.%Y') }}
+{%- if bild.freigegeben_am %} · freigegeben {{ P.berlin(bild.freigegeben_am).strftime('%d.%m.%Y') }} von {{ bild.freigegeben_von }}{% endif %}</span></p>
+<img class="pb-gross" src="{{ url_for('admin.pressebild_datei', bild_id=bild.id, name='vorschau') }}" alt="Vorschau des Pressebilds">
+{% if bild.format != 'svg' and bild.breite < 1600 %}<p class="info">Für openPR ist das Bild zu klein (mindestens 1600 Pixel breit).</p>{% endif %}
+
+{% if bild.freigegeben_am %}<p class="msg">Das Bild ist freigegeben und deshalb gesperrt. Zum Ändern zuerst die Freigabe zurücknehmen.</p>{% endif %}
+<form method="post">
+  <input type="hidden" name="stand" value="{{ stand }}">
+  <fieldset class="pb-sperre"{% if bild.freigegeben_am %} disabled{% endif %}>
+  <div class="pb-zwei">
+    {{ auswahl('kategorie', 'Kategorie') }}
+    {{ auswahl('art', 'Bildart: Wie ist das Bild entstanden?', 'Steht immer sichtbar am Bild.') }}
+    {{ auswahl('entwicklungsstand', 'Entwicklungsstand: Was zeigt es?', 'Unabhängig von der Bildart. Steht ebenfalls am Bild.') }}
+    {{ zeile('ki_werkzeug', 'KI-Werkzeug (Pflicht bei KI-Bildern)', 120) }}
+    {{ zeile('urheber', 'Urheber', 200) }}
+    {{ zeile('bildnachweis', 'Bildnachweis', 200, 'So soll er gedruckt werden, zum Beispiel: OpenMycoNet / Robert Jank') }}
+    {{ auswahl('nutzung', 'Nutzungsbedingung', 'Redaktionell frei: honorarfrei für Berichte über OpenMycoNet, mit Bildnachweis, ohne Verfremdung, Werbung nur nach Zustimmung.') }}
+    {{ zeile('nutzung_text', 'Wortlaut (nur bei „Eigene Bedingung“)', 500, 'Zum Beispiel: CC BY 4.0') }}
+  </div>
+  <h3>Texte auf Deutsch</h3>
+  {{ textfelder(werte, 'de') }}
+  {% if not bild.freigegeben_am %}<button type="submit">Angaben speichern</button>{% endif %}
+  </fieldset>
+</form>
+
+<fieldset class="u-mail-box">
+  <legend>Freigabe</legend>
+  {% if bild.freigegeben_am %}
+    {% if darf_freigeben %}{{ post_knopf(url_for('admin.pressebild_zuruecknehmen', bild_id=bild.id), 'Freigabe zurücknehmen', 'aktion del', 'Freigabe zurücknehmen? Das Bild verschwindet sofort aus allen Mitteilungen, PDFs und Downloads.') }}{% endif %}
+  {% elif fehlt %}<p>Vor der Freigabe fehlt noch:</p><ul>{% for f in fehlt %}<li>{{ f }}</li>{% endfor %}</ul>
+  {% elif darf_freigeben %}
+    <p>So wird das Bild gekennzeichnet: <b>{{ PB.kennzeichnung(bild) }}</b><br>Nutzung: {{ PB.nutzung_lang(bild) }}</p>
+    <form method="post" action="{{ url_for('admin.pressebild_freigeben', bild_id=bild.id) }}">
+      <input type="hidden" name="stand" value="{{ stand }}">
+      <label class="u-inline-check"><input type="checkbox" name="rechte" value="1" required> Ich habe die Rechte geprüft: Urheber, abgebildete Personen und Nutzungsbedingung stimmen.</label>
+      <button type="submit">Bild freigeben</button>
+      <p class="info">Es gilt der zuletzt gespeicherte Stand.</p>
+    </form>
+  {% else %}<p class="info">Freigeben kann nur der Superadmin.</p>{% endif %}
+  {% if verwendungen %}<p>Verwendet in:</p><ul>{% for f in verwendungen %}<li><a href="{{ url_for('admin.pressemitteilung_bearbeiten', fassung_id=f.id) }}">{{ f.titel }}</a> ({{ f.sprache|upper }}, {{ P.STATUS_NAMEN[f.status] }})</li>{% endfor %}</ul>{% endif %}
+  {% if darf_freigeben and not bild.freigegeben_am %}<p class="pm-neben">{{ post_knopf(url_for('admin.pressebild_loeschen', bild_id=bild.id), 'Bild löschen', 'aktion del', 'Bild mit allen Angaben endgültig löschen?' ~ (' Es wird auch aus den Mitteilungen entfernt, die es verwenden.' if verwendungen else '')) }}</p>{% endif %}
+</fieldset>
+
+<fieldset class="u-mail-box">
+  <legend>Texte in weiteren Sprachen</legend>
+  <p class="info">Nötig für jede Sprache, in der eine Mitteilung mit diesem Bild erscheint. Der automatische Vorschlag wird erst gespeichert, wenn du ihn geprüft hast.{% if bild.freigegeben_am %} Das Bild ist freigegeben: Texte gelten sofort öffentlich.{% endif %}</p>
+  {% for l in langs if l != 'de' %}{% set t = PB.text(bild, l) %}
+  <details class="pb-text" id="text-{{ l }}"{% if l in vorschlaege %} open{% endif %}>
+    <summary><b>{{ sprachnamen[l] }}</b> <span class="info">{{ 'Vorschlag, noch nicht gespeichert' if l in vorschlaege else 'vorhanden' if t else 'fehlt' }}</span>{% if t and PB.deutsch_geaendert(bild, t) %} <span class="pm-marke">Deutsch seitdem geändert</span>{% endif %}</summary>
+    <form method="post" action="{{ url_for('admin.pressebild_text', bild_id=bild.id, sprache=l) }}">
+      <button type="submit" name="aktion" value="vorschlag" class="sekundaer" formnovalidate>Automatisch übersetzen</button>
+      {{ textfelder(vorschlaege.get(l) or t, l) }}
+      <label class="u-inline-check"><input type="checkbox" name="geprueft" value="1" required> Ich habe die Texte geprüft.</label>
+      <button type="submit" name="aktion" value="speichern">Texte speichern</button>
+    </form>
+  </details>
+  {% endfor %}
+</fieldset>
+{% endblock %}

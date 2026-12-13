@@ -414,8 +414,56 @@ class PressemitteilungFassung(db.Model):
     bearbeitet_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc)  # Arbeitsfassung
     veroeffentlicht_am = db.Column(db.DateTime(timezone=True), nullable=True)   # erste Veroeffentlichung
     geaendert_am = db.Column(db.DateTime(timezone=True), nullable=True)         # letzte oeffentliche Aenderung
+    # Pressebild, ebenfalls in zwei Staenden. Oeffentlich nur ueber presse.oeffentliches_bild() ausgeben.
+    bild_id = db.Column(db.Integer, db.ForeignKey('pressebild.id', name='fk_pressemitteilung_fassung_bild',
+                                                  ondelete='SET NULL'), nullable=True)
+    oeff_bild_id = db.Column(db.Integer, db.ForeignKey('pressebild.id', name='fk_pressemitteilung_fassung_oeff_bild',
+                                                       ondelete='SET NULL'), nullable=True)
+    bild = db.relationship('Pressebild', foreign_keys=[bild_id])
+    oeff_bild = db.relationship('Pressebild', foreign_keys=[oeff_bild_id])
     links = db.relationship('PressemitteilungLink', backref='fassung', lazy=True, cascade='all, delete-orphan',
                             order_by='PressemitteilungLink.id')
+
+
+class Pressebild(db.Model):
+    """Pressebild (Stufe P2, 13.12.2026). Bildart (wie entstanden) und Entwicklungsstand (was es zeigt) sind getrennte
+    Angaben. Oeffentlich nur mit freigegeben_am; Regeln und Dateien in omn/presse_bilder.py."""
+    __tablename__ = 'pressebild'
+    id = db.Column(db.Integer, primary_key=True)
+    ordner = db.Column(db.String(32), unique=True, nullable=False)      # Zufallsname unter instance/uploads/presse
+    format = db.Column(db.String(8), nullable=False)                    # jpg | png | webp | svg
+    breite = db.Column(db.Integer, nullable=False)
+    hoehe = db.Column(db.Integer, nullable=False)
+    groesse = db.Column(db.Integer, nullable=False)
+    kategorie = db.Column(db.String(20), nullable=False, default='')
+    art = db.Column(db.String(30), nullable=False, default='')
+    entwicklungsstand = db.Column(db.String(20), nullable=False, default='')
+    ki_werkzeug = db.Column(db.String(120), nullable=False, default='')
+    urheber = db.Column(db.String(200), nullable=False, default='')
+    bildnachweis = db.Column(db.String(200), nullable=False, default='')
+    nutzung = db.Column(db.String(20), nullable=False, default='')
+    nutzung_text = db.Column(db.String(500), nullable=False, default='')
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc)
+    erstellt_von = db.Column(db.String(80), nullable=True)
+    rechte_geprueft_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    rechte_geprueft_von = db.Column(db.String(80), nullable=True)
+    freigegeben_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    freigegeben_von = db.Column(db.String(80), nullable=True)
+    texte = db.relationship('PressebildText', backref='bild', lazy=True, cascade='all, delete-orphan')
+
+
+class PressebildText(db.Model):
+    """Texte eines Pressebilds je Sprache."""
+    __tablename__ = 'pressebild_text'
+    __table_args__ = (db.UniqueConstraint('bild_id', 'sprache', name='uq_pressebild_text_sprache'),)
+    id = db.Column(db.Integer, primary_key=True)
+    bild_id = db.Column(db.Integer, db.ForeignKey('pressebild.id', ondelete='CASCADE'), nullable=False)
+    sprache = db.Column(db.String(2), nullable=False)
+    titel = db.Column(db.String(150), nullable=False)
+    beschreibung = db.Column(db.String(1000), nullable=False, default='')
+    unterschrift = db.Column(db.String(400), nullable=False)
+    alternativtext = db.Column(db.String(400), nullable=False)
+    quelle_hash = db.Column(db.String(64), nullable=True)   # Stand der deutschen Texte, zu dem die Uebersetzung gehoert
 
 
 class PressemitteilungLink(db.Model):

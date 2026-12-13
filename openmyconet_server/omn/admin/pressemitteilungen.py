@@ -7,11 +7,12 @@ from datetime import datetime
 from flask import abort, flash, g, make_response, redirect, render_template, request, session, url_for
 
 from omn import presse as P
+from omn import presse_bilder as PB
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, login_required, role_required
 from omn.extensions import db
 from omn.i18n import LANGS, SPRACHNAMEN
-from omn.models import Pressemitteilung, PressemitteilungFassung, PressemitteilungLink
+from omn.models import Pressebild, Pressemitteilung, PressemitteilungFassung, PressemitteilungLink
 from omn.unterstuetzer import sichere_url
 
 BASIS = '/admin/presse/mitteilungen'
@@ -27,6 +28,17 @@ def _von():
 
 def _ziel(fassung):
     return f'Pressemitteilung #{fassung.mitteilung_id} ({fassung.sprache}): {fassung.titel}'
+
+
+def _gewaehltes_bild():
+    nummer = request.form.get('bild', type=int)
+    return db.get_or_404(Pressebild, nummer) if nummer else None
+
+
+def _bildauswahl(fassung):
+    """Freigegebene Bilder, dazu das schon gewaehlte (dessen Freigabe kann zurueckgenommen sein)."""
+    return Pressebild.query.filter(db.or_(Pressebild.freigegeben_am.isnot(None), Pressebild.id == fassung.bild_id)
+                                   ).order_by(Pressebild.id.desc()).all()
 
 
 def _zur_bearbeitung(fassung):
@@ -83,6 +95,8 @@ def pressemitteilung_bearbeiten(fassung_id):
                 raise P.PresseFehler('Diese Fassung wurde inzwischen an anderer Stelle gespeichert. Dein Text steht noch '
                                      'im Formular. Bitte kopieren und die Seite neu öffnen.')
             P.text_setzen(fassung, request.form)
+            if 'bild' in request.form:
+                P.bild_setzen(fassung, _gewaehltes_bild())
         except P.PresseFehler as e:
             db.session.rollback()
             flash(str(e), 'error')
@@ -96,7 +110,8 @@ def pressemitteilung_bearbeiten(fassung_id):
     return render_template('admin_pressemitteilung_edit.html', **_kontext(
         fassung=fassung, eingabe=eingabe, inhalt=P.html_bereinigen(eingabe.get('inhalt')),
         stand=request.form.get('stand') or P.stand(fassung),
-        fassungen={f.sprache: f for f in fassung.mitteilung.fassungen}))
+        fassungen={f.sprache: f for f in fassung.mitteilung.fassungen}, bilder=_bildauswahl(fassung),
+        gewaehlt=request.form.get('bild', type=int) if 'bild' in request.form else fassung.bild_id))
 
 
 @admin_bp.route(f'{BASIS}/fassung/<int:fassung_id>/vorschau')
@@ -108,6 +123,8 @@ def pressemitteilung_vorschau(fassung_id):
     antwort = make_response(render_template(
         'site/pressemitteilung.html', current_page='presse', is_preview=True,
         pm={f: getattr(fassung, f) for f in P.FELDER}, sprache=fassung.sprache, links=fassung.links,
+        bild=fassung.bild, bild_text=PB.text(fassung.bild, fassung.sprache) if fassung.bild else None,
+        bild_url=url_for('admin.pressebild_datei', bild_id=fassung.bild_id, name='vorschau') if fassung.bild else None,
         datum=P.berlin(fassung.veroeffentlicht_am or P.jetzt()), geaendert=P.berlin(fassung.geaendert_am)))
     antwort.headers['X-Robots-Tag'] = 'noindex, nofollow'
     antwort.headers['Cache-Control'] = 'no-store'

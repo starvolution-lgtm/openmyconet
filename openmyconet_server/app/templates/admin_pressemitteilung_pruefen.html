@@ -10,6 +10,7 @@
 
 {% if hinweise %}<div class="err"><b>Bitte genau ansehen:</b><ul>{% for h in hinweise %}<li>{{ h }}</li>{% endfor %}</ul></div>{% endif %}
 
+{% if fassung.bild %}<p><img class="pm-bildklein" src="{{ url_for('admin.pressebild_datei', bild_id=fassung.bild_id, name='vorschau') }}" alt="Gewähltes Pressebild"><br><span class="info">Bild Nr. {{ fassung.bild_id }}: {{ P.bild_titel(fassung.bild, fassung.sprache) }}</span></p>{% endif %}
 {% if vergleich is not none %}
 <div class="pm-rollen">
 <table class="pm-vergleich">

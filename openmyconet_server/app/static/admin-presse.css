@@ -25,3 +25,15 @@
 .pm-vergleich a::after, .pm-lesen a::after { content: " [" attr(href) "]"; font-size: 0.8em; color: var(--ink-soft); }
 .pm-lesen { max-width: 46rem; padding: 1rem 1.4rem; background: var(--ground-raised); border: 1px solid var(--line); border-radius: 8px; }
 @media (max-width: 700px) { .pm-linkform { grid-template-columns: 1fr; } }
+
+/* Pressebilder (Stufe P2, 13.12.2026) */
+.pm-bildklein { display: block; max-width: 320px; max-height: 220px; margin: 0.6rem 0; background: #fff; border: 1px solid var(--line); }
+.pb-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.pb-karte { display: block; padding: 0.8rem; background: var(--ground-raised); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); }
+.pb-karte img, .pb-gross { display: block; width: 100%; background: #fff; }
+.pb-karte img { height: 150px; object-fit: contain; margin-bottom: 0.6rem; }
+.pb-gross { max-width: 640px; max-height: 480px; object-fit: contain; border: 1px solid var(--line); }
+.pb-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4rem; }
+.pb-text summary { cursor: pointer; padding: 0.5rem 0; }
+.u-mail-box fieldset[disabled], fieldset.pb-sperre { border: 0; padding: 0; margin: 0; min-width: 0; }
+@media (max-width: 700px) { .pb-zwei { grid-template-columns: 1fr; } }

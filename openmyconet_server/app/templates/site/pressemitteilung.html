@@ -24,6 +24,14 @@
 </div>
 <div class="zone ton-papier von-dunkel wechsel zone-artikel">
 <article class="nd-artikel">
+  {% if bild %}{# Kennzeichnung immer sichtbar am Bild: wie es entstanden ist und welchen Stand es zeigt #}
+  <figure class="nd-bild">
+    <img src="{{ bild_url }}" width="{{ bild.breite }}" height="{{ bild.hoehe }}" alt="{{ bild_text.alternativtext if bild_text }}">
+    <figcaption>{% if bild_text %}{{ bild_text.unterschrift }}<br>{% endif %}
+      <b>{{ T('pb_art_' ~ bild.art) if bild.art }}{% if bild.entwicklungsstand not in ('', 'keiner') %} · {{ T('pb_stand_' ~ bild.entwicklungsstand) }}{% endif %}</b>
+      · {{ T('pb_nachweis') }}: {{ bild.bildnachweis }}</figcaption>
+  </figure>
+  {% endif %}
   <div class="nd-inhalt">{{ pm.inhalt|safe }}</div>
   {% if links %}
   <p class="nd-tags">{{ T('pm_auch_bei') }}:

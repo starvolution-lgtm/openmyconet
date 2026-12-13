@@ -94,8 +94,8 @@ def _hash(texte):
 
 
 def stand(fassung):
-    """Kennung genau dieser Arbeitsfassung."""
-    return _hash(_texte(fassung))
+    """Kennung genau dieser Arbeitsfassung samt Bild."""
+    return f'{_hash(_texte(fassung))}-{fassung.bild_id or 0}'
 
 
 def text_setzen(fassung, formular):
@@ -112,6 +112,16 @@ def text_setzen(fassung, formular):
     fassung.bearbeitet_am = jetzt()
 
 
+def bild_setzen(fassung, bild):
+    """Bild der Arbeitsfassung waehlen. Am Original gilt die Wahl auch fuer die Arbeitsfassungen der anderen Sprachen;
+    oeffentlich wird sie in jeder Sprache erst mit deren Uebernahme."""
+    if bild is fassung.bild:
+        return
+    for f in fassung.mitteilung.fassungen if ist_original(fassung) else [fassung]:
+        f.bild = bild
+        f.bearbeitet_am = jetzt()
+
+
 # --- Zustand ------------------------------------------------------------------------------------------------------
 
 def sichtbar(fassung):
@@ -120,7 +130,18 @@ def sichtbar(fassung):
 
 
 def offene_aenderungen(fassung):
-    return sichtbar(fassung) and _texte(fassung) != _texte(fassung, oeffentlich=True)
+    return sichtbar(fassung) and _weicht_ab(fassung)
+
+
+def _weicht_ab(fassung):
+    return _texte(fassung) != _texte(fassung, oeffentlich=True) or fassung.bild_id != fassung.oeff_bild_id
+
+
+def oeffentliches_bild(fassung):
+    """Das Bild fuer JEDE oeffentliche Ausgabe der Fassung (Seite, PDF, Open Graph, strukturierte Daten) oder None.
+    Mit der Ruecknahme der Bildfreigabe verschwindet es ueberall zugleich, ohne dass die Mitteilung geaendert wird."""
+    bild = fassung.oeff_bild
+    return bild if bild is not None and bild.freigegeben_am else None
 
 
 def original(mitteilung):
@@ -169,6 +190,9 @@ def vergleich(fassung):
     """Oeffentlicher Text gegen Arbeitsfassung: [(feldname, ist_html, [(alt, neu, geaendert)])], nur geaenderte Felder."""
     alt, neu = _texte(fassung, oeffentlich=True), _texte(fassung)
     ergebnis = []
+    if fassung.bild_id != fassung.oeff_bild_id:
+        ergebnis.append(('Bild', False, [(*(
+            f'Nr. {b.id}: {bild_titel(b)}' if b else 'kein Bild' for b in (fassung.oeff_bild, fassung.bild)), True)]))
     for f in FELDER:
         if alt[f] == neu[f]:
             continue
@@ -182,6 +206,11 @@ def vergleich(fassung):
                 zeilen.append((a[a1 + i] if a1 + i < a2 else '', n[n1 + i] if n1 + i < n2 else '', art != 'equal'))
         ergebnis.append((FELD_NAMEN[f], True, zeilen))
     return ergebnis
+
+
+def bild_titel(bild, sprache='de'):
+    text = next((t for t in bild.texte if t.sprache == sprache), None)
+    return text.titel if text else 'ohne Titel'
 
 
 def _bloecke(html):
@@ -201,6 +230,12 @@ def _freigabe_pruefen(fassung, gesehener_stand, geprueft):
             raise PresseFehler(f'{FELD_NAMEN[f]} fehlt noch.')
     if not reiner_text(fassung.inhalt):
         raise PresseFehler('Der Meldungstext fehlt noch.')
+    if fassung.bild is not None:
+        if not fassung.bild.freigegeben_am:
+            raise PresseFehler('Das gewählte Bild ist nicht freigegeben. Bitte unter „Pressebilder“ freigeben oder '
+                               'ein anderes wählen.')
+        if not any(t.sprache == fassung.sprache for t in fassung.bild.texte):
+            raise PresseFehler(f'Zum gewählten Bild fehlen die Texte auf {SPRACHNAMEN[fassung.sprache]}.')
     if ist_original(fassung):
         return
     if _texte(fassung)['inhalt'] == quelle(fassung.mitteilung)['inhalt']:
@@ -212,6 +247,7 @@ def _freigabe_pruefen(fassung, gesehener_stand, geprueft):
 def _oeffentlich_machen(fassung, von):
     for f in FELDER:
         setattr(fassung, 'oeff_' + f, getattr(fassung, f))
+    fassung.oeff_bild = fassung.bild
     if not ist_original(fassung):
         fassung.geprueft_am, fassung.geprueft_von = jetzt(), von
         fassung.quelle_hash = _hash(quelle(fassung.mitteilung))
@@ -234,7 +270,7 @@ def veroeffentlichen(fassung, gesehener_stand, geprueft, von):
     if fassung.veroeffentlicht_am is None:
         fassung.veroeffentlicht_am = jetzt()
         fassung.slug = _slug(fassung.titel)
-    elif _texte(fassung) != _texte(fassung, oeffentlich=True):
+    elif _weicht_ab(fassung):
         fassung.geaendert_am = jetzt()
     _oeffentlich_machen(fassung, von)
     fassung.status = 'veroeffentlicht'
@@ -262,6 +298,7 @@ def verwerfen(fassung):
         raise PresseFehler('Es gibt keine offenen Änderungen.')
     for f in FELDER:
         setattr(fassung, f, getattr(fassung, 'oeff_' + f) or '')
+    fassung.bild = fassung.oeff_bild
     fassung.bearbeitet_am = jetzt()
 
 
@@ -343,7 +380,8 @@ def uebersetzung_anlegen(mitteilung, sprache, automatisch):
     q = quelle(mitteilung)
     texte = uebersetzungsentwurf(q, mitteilung.original_sprache, sprache) if automatisch else q
     if fassung is None:
-        fassung = PressemitteilungFassung(sprache=sprache, status='entwurf', titel=texte['titel'])
+        fassung = PressemitteilungFassung(sprache=sprache, status='entwurf', titel=texte['titel'],
+                                          bild=original(mitteilung).bild)
         mitteilung.fassungen.append(fassung)
     for f in FELDER:
         setattr(fassung, f, texte[f])

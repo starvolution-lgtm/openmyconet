@@ -1,6 +1,69 @@
 {
  "_hinweis": "Seite „Presse“ (/presse): seit 29.11.2026 im neuen Grundgerüst (Robby: neu gestalten + verlinken). Einordnung wie bisher (keine wissenschaftliche Bestätigung, OpenMycoNet nicht zwangsläufig erwähnt), Deutsch maßgeblich, übersetzt am 29.11.2026. Einträge selbst kommen aus der Tabelle presseeintrag (Admin /admin/presse, nie automatisch veröffentlicht).",
  "texte": {
+  "pb_art_foto": {
+   "de": "Fotografie",
+   "en": "Photograph",
+   "nl": "Foto",
+   "fr": "Photographie",
+   "es": "Fotografía"
+  },
+  "pb_art_technische_visualisierung": {
+   "de": "Technische Visualisierung, kein Foto",
+   "en": "Technical visualisation, not a photograph",
+   "nl": "Technische visualisatie, geen foto",
+   "fr": "Visualisation technique, pas une photographie",
+   "es": "Visualización técnica, no es una fotografía"
+  },
+  "pb_art_simulation": {
+   "de": "Simulation, keine Messdaten",
+   "en": "Simulation, not measured data",
+   "nl": "Simulatie, geen meetgegevens",
+   "fr": "Simulation, pas de données mesurées",
+   "es": "Simulación, no son datos medidos"
+  },
+  "pb_art_ki_illustration": {
+   "de": "KI-generierte Illustration, kein Foto",
+   "en": "AI-generated illustration, not a photograph",
+   "nl": "Door AI gegenereerde illustratie, geen foto",
+   "fr": "Illustration générée par IA, pas une photographie",
+   "es": "Ilustración generada por IA, no es una fotografía"
+  },
+  "pb_art_logo": {
+   "de": "Logo oder Grafik",
+   "en": "Logo or graphic",
+   "nl": "Logo of grafiek",
+   "fr": "Logo ou graphique",
+   "es": "Logotipo o gráfico"
+  },
+  "pb_stand_entwurf": {
+   "de": "Entwurf, noch nicht gefertigt",
+   "en": "Design, not yet built",
+   "nl": "Ontwerp, nog niet gebouwd",
+   "fr": "Projet, pas encore fabriqué",
+   "es": "Diseño, aún no fabricado"
+  },
+  "pb_stand_prototyp": {
+   "de": "Prototyp",
+   "en": "Prototype",
+   "nl": "Prototype",
+   "fr": "Prototype",
+   "es": "Prototipo"
+  },
+  "pb_stand_gefertigt": {
+   "de": "Gefertigtes Gerät",
+   "en": "Manufactured device",
+   "nl": "Gebouwd apparaat",
+   "fr": "Appareil fabriqué",
+   "es": "Dispositivo fabricado"
+  },
+  "pb_nachweis": {
+   "de": "Bild",
+   "en": "Image",
+   "nl": "Beeld",
+   "fr": "Image",
+   "es": "Imagen"
+  },
   "pm_marke": {
    "de": "Pressemitteilung",
    "en": "Press release",

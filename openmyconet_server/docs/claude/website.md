@@ -158,6 +158,19 @@ Konzept + Freigabe im Kontrollzentrum `03_Website_Backend/Presse_Ausbau/`, Umset
 - Quill 2 liefert Punktlisten als `<ol><li data-list="bullet">`; `_quill_listen` wandelt sie vor dem Bereinigen um.
 - **Vor P3:** Was im Admin schon „Veröffentlicht“ ist, wird mit P3 sofort öffentlich → vorher durchsehen.
 
+## Pressebilder (Stufe P2, 13.12.2026)
+Nur Admin (`/admin/presse/bilder`), Regeln + Dateien `omn/presse_bilder.py`, Routen `omn/admin/pressebilder.py`, Tests
+`tests/test_pressebilder.py`. Tabellen `pressebild`, `pressebild_text` (je Sprache); `pressemitteilung_fassung.bild_id` =
+Arbeitsstand, `oeff_bild_id` = öffentlich.
+- Ablage `instance/uploads/presse/<zufall>/` (in der Sicherung enthalten). `quelle` + `vorschau` nur für den Admin;
+  `download`, `web-480/960/1600`, `og` entstehen erst bei der **Freigabe** und werden bei der **Rücknahme gelöscht**.
+- **Öffentlich nur über** `presse.oeffentliches_bild(fassung)` (Seite, PDF, Open Graph, strukturierte Daten) und
+  `presse_bilder.oeffentliche_datei(bild, name)` (Auslieferung). P3: Adressen **ohne Dateiendung** und `no-store`/kurzer
+  Cache (nginx hält `.jpg` 30 Tage), `/presse` in `sw.js` ausnehmen.
+- Hochladen entfernt alle versteckten Angaben; Freigabe schreibt Urheber, Nachweis, Nutzung, KI-Quelle (EXIF + XMP) hinein.
+- **Bildart** (`art`) und **Entwicklungsstand** sind getrennt; beide stehen immer sichtbar am Bild (`pb_art_*`, `pb_stand_*`
+  in `presse.json`). Freigegebene Bilder sind gesperrt, nur Texte weiterer Sprachen lassen sich ergänzen (Superadmin).
+
 ## Kopfzeile: Schwellen (13.12.2026)
 „Menü“-Knopf bis **1120 px** (`kombi.css` + `kombi-rahmen.css`, gleiche Schwelle), 1121–1280 px engere Abstände, der übrige
 Seitenaufbau schaltet weiter bei 980 px um. Vorher lief der Kopf bis ~1160 px rechts über den Rand (FR/ES am breitesten).
