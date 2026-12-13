@@ -8,6 +8,7 @@
 {% endblock %}
 
 {% block content %}
+{% set reiter = 'berichte' %}{% include '_presse_reiter.html' %}
 
 {% if nachricht %}
     <p class="msg">{{ nachricht }}</p>

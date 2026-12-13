@@ -29,6 +29,7 @@ from omn.admin import (  # noqa: F401  -- Import registriert die Routen
     kontakt,
     news,
     presse,
+    pressemitteilungen,
     schlagworte,
     themen,
     uebersicht,

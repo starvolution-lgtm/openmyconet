@@ -1,0 +1,34 @@
+{#- Eine eigene Pressemitteilung. Stufe P1 (13.12.2026): nur als Admin-Vorschau (omn/admin/pressemitteilungen.py).
+    Die öffentliche Route mit Pressebild, Pressekontakt, PDF und Suchmaschinenangaben kommt in P2/P3.
+    Seite und Text immer in der Sprache der Fassung; pm.inhalt ist beim Speichern bereinigt (omn/presse.py). -#}
+{% extends 'site/kombi_base.html' %}
+{%- set T = seitentexte('presse') -%}
+{%- set form = {'de': '%d.%m.%Y', 'en': '%Y-%m-%d', 'nl': '%d-%m-%Y', 'fr': '%d/%m/%Y', 'es': '%d/%m/%Y'}[sprache] -%}
+{% block title %}{{ pm.titel }} – OpenMycoNet{% endblock %}
+{% block meta_description %}{{ pm.teaser }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/news_seite.css') }}">
+{% endblock %}
+{% block body_class %} unterseite seite-news{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf nw-kopf nd-kopf">
+    <p class="marke">{{ T('pm_marke') }}</p>
+    <h1 id="titel">{{ pm.titel }}</h1>
+    {% if pm.untertitel %}<div class="u-lead"><p>{{ pm.untertitel }}</p></div>{% endif %}
+    <p class="nd-datum"><time datetime="{{ datum.date().isoformat() }}">{{ datum.strftime(form) }}</time>
+      {%- if geaendert %} · {{ T('pm_geaendert') }} <time datetime="{{ geaendert.date().isoformat() }}">{{ geaendert.strftime(form) }}</time>{% endif %}</p>
+  </div>
+</div>
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<article class="nd-artikel">
+  <div class="nd-inhalt">{{ pm.inhalt|safe }}</div>
+  {% if links %}
+  <p class="nd-tags">{{ T('pm_auch_bei') }}:
+    {% for l in links %}<a href="{{ l.url|sichere_url }}" rel="noopener">{{ l.portal }}</a>{% if l.datum %} ({{ l.datum.strftime(form) }}){% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>
+  {% endif %}
+</article>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "admin_base.html" %}
+{% block title %}OpenMycoNet — Pressemitteilung prüfen{% endblock %}
+{% block heading %}📰 {{ 'Änderungen prüfen' if vergleich is not none else 'Prüfen und veröffentlichen' }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ asset('admin-presse.css') }}">{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('admin.pressemitteilung_bearbeiten', fassung_id=fassung.id) }}">← Zurück zum Bearbeiten</a> ·
+  <a href="{{ url_for('admin.pressemitteilung_vorschau', fassung_id=fassung.id) }}" target="_blank" rel="noopener">👁 Vorschau der Seite</a></p>
+<p>{{ sprachnamen[fassung.sprache] }}{% if P.ist_original(fassung) %} (Original){% endif %} · <span class="pm-status pm-{{ fassung.status }}">{{ P.STATUS_NAMEN[fassung.status] }}</span></p>
+
+{% if hinweise %}<div class="err"><b>Bitte genau ansehen:</b><ul>{% for h in hinweise %}<li>{{ h }}</li>{% endfor %}</ul></div>{% endif %}
+
+{% if vergleich is not none %}
+<div class="pm-rollen">
+<table class="pm-vergleich">
+  <tr><th>Öffentlich</th><th>Neu</th></tr>
+  {% for name, ist_html, zeilen in vergleich %}
+  <tr><td colspan="2" class="pm-feld">{{ name }}</td></tr>
+  {% for alt, neu, geaendert in zeilen %}
+  <tr{% if geaendert %} class="pm-neu"{% endif %}><td>{{ alt|safe if ist_html else alt }}</td><td>{{ neu|safe if ist_html else neu }}</td></tr>
+  {% endfor %}{% endfor %}
+</table>
+</div>
+{% elif quelle %}
+<div class="pm-rollen">
+<table class="pm-vergleich">
+  <tr><th>Original</th><th>{{ sprachnamen[fassung.sprache] }}</th></tr>
+  {% for f in P.FELDER %}
+  <tr><td colspan="2" class="pm-feld">{{ P.FELD_NAMEN[f] }}</td></tr>
+  <tr><td>{{ quelle[f]|safe if f == 'inhalt' else quelle[f] }}</td><td>{{ fassung[f]|safe if f == 'inhalt' else fassung[f] }}</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<article class="pm-lesen">
+  <h2>{{ fassung.titel }}</h2>
+  {% if fassung.untertitel %}<p><b>{{ fassung.untertitel }}</b></p>{% endif %}
+  <p class="info">Kurzbeschreibung: {{ fassung.teaser or 'fehlt noch' }}</p>
+  {{ fassung.inhalt|safe }}
+</article>
+{% endif %}
+
+{% if darf_freigeben %}
+<form method="post" action="{{ url_for('admin.pressemitteilung_freigeben', fassung_id=fassung.id, aktion='uebernehmen' if vergleich is not none else 'veroeffentlichen') }}">
+  <input type="hidden" name="stand" value="{{ stand }}">
+  {% if quelle %}<label class="u-inline-check"><input type="checkbox" name="geprueft" value="1" required> Ich habe die Übersetzung geprüft.</label>{% endif %}
+  <button type="submit">{{ 'Änderungen übernehmen' if vergleich is not none else 'Veröffentlichen' }}</button>
+</form>
+{% if fassung.veroeffentlicht_am is none %}<p class="info">Mit der ersten Veröffentlichung entsteht die feste Adresse aus der Überschrift. Sie ändert sich danach nicht mehr.</p>{% endif %}
+{% else %}
+<p class="info">Veröffentlichen kann nur der Superadmin.</p>
+{% endif %}
+{% endblock %}

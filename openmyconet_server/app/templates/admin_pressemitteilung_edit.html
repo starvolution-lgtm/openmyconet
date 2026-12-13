@@ -1,0 +1,104 @@
+{% extends "admin_base.html" %}
+{% from "_admin_makros.html" import post_knopf %}
+{% block title %}OpenMycoNet — Pressemitteilung{% endblock %}
+{% block heading %}📰 {{ 'Pressemitteilung bearbeiten' if fassung else 'Neue Pressemitteilung' }}{% endblock %}
+{% block extra_css %}
+<link href="{{ asset('vendor/quill/quill.snow.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('admin-news-edit.css') }}">
+<link rel="stylesheet" href="{{ asset('admin-presse.css') }}">
+{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('admin.pressemitteilungen_admin') }}">← Alle Pressemitteilungen</a></p>
+
+{% if fassung %}
+{% set oeffentlich = P.sichtbar(fassung) %}{% set offen = P.offene_aenderungen(fassung) %}{% set mid = fassung.mitteilung_id %}
+<nav class="pm-reiter" aria-label="Sprachen">
+  {% for l in langs if l in fassungen %}
+  <a href="{{ url_for('admin.pressemitteilung_bearbeiten', fassung_id=fassungen[l].id) }}"{% if l == fassung.sprache %} aria-current="page"{% endif %}>{{ sprachnamen[l] }}{% if P.ist_original(fassungen[l]) %} (Original){% endif %}</a>
+  {% endfor %}
+</nav>
+<p><span class="pm-status pm-{{ fassung.status }}">{{ P.STATUS_NAMEN[fassung.status] }}</span>
+  {% if offen %}<span class="pm-marke">Änderungen offen</span>{% endif %}
+  <span class="info">angelegt {{ P.berlin(fassung.erstellt_am).strftime('%d.%m.%Y') }}
+  {%- if fassung.veroeffentlicht_am %} · veröffentlicht {{ P.berlin(fassung.veroeffentlicht_am).strftime('%d.%m.%Y') }}{% endif %}
+  {%- if fassung.geaendert_am %} · öffentlich geändert {{ P.berlin(fassung.geaendert_am).strftime('%d.%m.%Y') }}{% endif %}
+  {%- if fassung.geprueft_am %} · Übersetzung geprüft {{ P.berlin(fassung.geprueft_am).strftime('%d.%m.%Y') }}{% endif %}</span></p>
+{% if offen %}<p class="msg">Öffentlich gilt weiter der bisherige Text. Deine Änderungen werden erst sichtbar, wenn du sie geprüft und übernommen hast.</p>{% endif %}
+{% if P.original_geaendert(fassung) %}
+<div class="err">Das Original wurde seit dieser Übersetzung geändert. Bitte anpassen oder neu übersetzen.
+  {% if darf_freigeben and not offen %}<form method="post" action="{{ url_for('admin.pressemitteilung_passt', fassung_id=fassung.id) }}"><button type="submit" class="sekundaer">Geprüft, passt weiterhin</button></form>{% endif %}</div>
+{% endif %}
+{% endif %}
+
+<form method="POST" id="pm-form">
+  {% if fassung %}<input type="hidden" name="stand" value="{{ stand }}">
+  {% else %}
+  <label for="pm-sprache">Sprache des Originals</label>
+  <select name="sprache" id="pm-sprache">{% for l in langs %}<option value="{{ l }}"{% if eingabe.get('sprache', 'de') == l %} selected{% endif %}>{{ sprachnamen[l] }}</option>{% endfor %}</select>
+  {% endif %}
+  <label for="pm-titel">Überschrift (für openPR höchstens 110 Zeichen)</label>
+  <input type="text" id="pm-titel" name="titel" maxlength="200" value="{{ eingabe.get('titel', '') }}" required data-zaehler>
+  <label for="pm-untertitel">Unterüberschrift (optional)</label>
+  <input type="text" id="pm-untertitel" name="untertitel" maxlength="300" value="{{ eingabe.get('untertitel', '') }}" data-zaehler>
+  <label for="pm-teaser">Kurzbeschreibung (1–2 Sätze, für Übersicht und Suchmaschinen)</label>
+  <textarea id="pm-teaser" name="teaser" rows="3" maxlength="600" data-zaehler>{{ eingabe.get('teaser', '') }}</textarea>
+  <label id="pm-text-label">Meldungstext</label>
+  <div id="editor" class="pm-editor" aria-labelledby="pm-text-label"></div>
+  <textarea class="u-none" name="inhalt" id="inhalt-feld">{{ inhalt }}</textarea>
+  <p class="info" id="pm-laenge"></p>
+  <button type="submit">Speichern</button>
+</form>
+
+{% if fassung %}
+<fieldset class="u-mail-box" id="pm-aktionen">
+  <legend>Prüfen und veröffentlichen</legend>
+  <p class="info">Vorschau und Prüfung zeigen den zuletzt gespeicherten Stand.</p>
+  <a class="btn pm-zweit" href="{{ url_for('admin.pressemitteilung_vorschau', fassung_id=fassung.id) }}" target="_blank" rel="noopener">👁 Vorschau</a>
+  {% if not oeffentlich or offen %}
+  <a class="btn" href="{{ url_for('admin.pressemitteilung_pruefen', fassung_id=fassung.id) }}">{{ 'Änderungen prüfen' if offen else 'Prüfen und veröffentlichen' }}</a>
+  {% endif %}
+  <p class="pm-neben">
+  {% if offen %}{{ post_knopf(url_for('admin.pressemitteilung_verwerfen', fassung_id=fassung.id), 'Änderungen verwerfen', 'aktion', 'Alle offenen Änderungen verwerfen? Der öffentliche Text bleibt.') }}{% endif %}
+  {% if darf_freigeben and fassung.status == 'veroeffentlicht' %}{{ post_knopf(url_for('admin.pressemitteilung_status', fassung_id=fassung.id, aktion='archivieren'), 'Archivieren', 'aktion') }}{% endif %}
+  {% if darf_freigeben and fassung.status == 'archiviert' %}{{ post_knopf(url_for('admin.pressemitteilung_status', fassung_id=fassung.id, aktion='reaktivieren'), 'Aus dem Archiv holen', 'aktion') }}{% endif %}
+  {% if darf_freigeben and oeffentlich %}{{ post_knopf(url_for('admin.pressemitteilung_status', fassung_id=fassung.id, aktion='zuruecknehmen'), 'Veröffentlichung zurücknehmen', 'aktion del', 'Diese Sprachfassung zurücknehmen? Sie ist dann nicht mehr öffentlich.') }}{% endif %}
+  {% if P.loeschbar(fassung) %}{{ post_knopf(url_for('admin.pressemitteilung_loeschen', fassung_id=fassung.id), 'Entwurf löschen', 'aktion del', 'Ganze Mitteilung mit allen Sprachen löschen?' if P.ist_original(fassung) else 'Diese Sprachfassung löschen?') }}{% endif %}
+  </p>
+</fieldset>
+
+<fieldset class="u-mail-box">
+  <legend>Übersetzungen</legend>
+  <p class="info">Übersetzt wird {{ 'der öffentliche Text' if P.sichtbar(P.original(fassung.mitteilung)) else 'der gespeicherte Entwurf' }} des Originals. Der Text geht dafür an Anthropic. Es entsteht immer nur ein Entwurf.</p>
+  <ul class="pm-sprachen">
+  {% for l in langs if l != fassung.mitteilung.original_sprache %}{% set da = l in fassungen %}
+    <li><b>{{ sprachnamen[l] }}</b>
+      <form method="post" class="inline-form js-confirm-submit" data-confirm="{{ 'Neu übersetzen? Die jetzige Arbeitsfassung in dieser Sprache wird ersetzt. Ein öffentlicher Text bleibt.' if da else 'Entwurf jetzt automatisch übersetzen? Das kann bis zu einer Minute dauern.' }}" action="{{ url_for('admin.pressemitteilung_uebersetzen', mitteilung_id=mid, sprache=l) }}"><input type="hidden" name="art" value="ki"><button type="submit" class="linkknopf">{{ 'neu übersetzen' if da else 'automatisch übersetzen' }}</button></form>
+      {% if not da %}· <form method="post" class="inline-form" action="{{ url_for('admin.pressemitteilung_uebersetzen', mitteilung_id=mid, sprache=l) }}"><input type="hidden" name="art" value="hand"><button type="submit" class="linkknopf">von Hand anlegen</button></form>{% endif %}</li>
+  {% endfor %}
+  </ul>
+</fieldset>
+
+<fieldset class="u-mail-box">
+  <legend>Auch veröffentlicht bei (z. B. openPR)</legend>
+  <p class="info">Gilt für diese Sprachfassung und wirkt sofort, ohne dass der Text neu freigegeben werden muss.</p>
+  {% if fassung.links %}<ul>
+  {% for l in fassung.links %}<li><a href="{{ l.url|sichere_url }}" target="_blank" rel="noopener">{{ l.portal }}</a>{% if l.datum %} ({{ l.datum.strftime('%d.%m.%Y') }}){% endif %}
+    {% if darf_freigeben %}{{ post_knopf(url_for('admin.pressemitteilung_link_loeschen', link_id=l.id), '✕', 'del', 'Link löschen?', 'Link löschen') }}{% endif %}</li>{% endfor %}
+  </ul>{% endif %}
+  {% if darf_freigeben %}
+  <form method="post" action="{{ url_for('admin.pressemitteilung_link_neu', fassung_id=fassung.id) }}" class="pm-linkform">
+    <label>Portal <input type="text" name="portal" maxlength="100" required placeholder="openPR"></label>
+    <label>Adresse <input type="url" name="url" maxlength="500" required placeholder="https://"></label>
+    <label>Datum <input type="date" name="datum"></label>
+    <button type="submit" class="sekundaer">Link hinzufügen</button>
+  </form>
+  {% endif %}
+</fieldset>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ asset('vendor/quill/quill.js') }}"></script>
+<script src="{{ asset('admin-presse-editor.js') }}"></script>
+{% endblock %}

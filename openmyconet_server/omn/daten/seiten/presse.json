@@ -1,6 +1,27 @@
 {
  "_hinweis": "Seite „Presse“ (/presse): seit 29.11.2026 im neuen Grundgerüst (Robby: neu gestalten + verlinken). Einordnung wie bisher (keine wissenschaftliche Bestätigung, OpenMycoNet nicht zwangsläufig erwähnt), Deutsch maßgeblich, übersetzt am 29.11.2026. Einträge selbst kommen aus der Tabelle presseeintrag (Admin /admin/presse, nie automatisch veröffentlicht).",
  "texte": {
+  "pm_marke": {
+   "de": "Pressemitteilung",
+   "en": "Press release",
+   "nl": "Persbericht",
+   "fr": "Communiqué de presse",
+   "es": "Nota de prensa"
+  },
+  "pm_geaendert": {
+   "de": "Geändert am",
+   "en": "Amended on",
+   "nl": "Gewijzigd op",
+   "fr": "Modifié le",
+   "es": "Modificado el"
+  },
+  "pm_auch_bei": {
+   "de": "Auch veröffentlicht bei",
+   "en": "Also published on",
+   "nl": "Ook gepubliceerd op",
+   "fr": "Également publié sur",
+   "es": "También publicado en"
+  },
   "seitentitel": {
    "de": "Presse – OpenMycoNet",
    "en": "Press – OpenMycoNet",

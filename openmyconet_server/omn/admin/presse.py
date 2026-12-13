@@ -35,6 +35,7 @@ def presse_admin():
             )
             db.session.add(eintrag)
             db.session.commit()
+            protokollieren('presse_angelegt', f'Presse #{eintrag.id}')
             nachricht = 'Presseeintrag gespeichert.'
     presse_liste = Presseeintrag.query.order_by(Presseeintrag.erstellt_am.desc()).all()
     vorbefuellt = {
@@ -64,6 +65,7 @@ def presse_edit(presse_id):
             fehler = 'Titel, URL, Quelle und Anreißertext sind Pflichtfelder.'
         else:
             db.session.commit()
+            protokollieren('presse_geaendert', f'Presse #{eintrag.id}')
             return redirect(url_for('admin.presse_admin'))
     return render_template('presse_edit.html', eintrag=eintrag, fehler=fehler)
 

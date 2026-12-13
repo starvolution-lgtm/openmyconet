@@ -1,0 +1,33 @@
+{% extends "admin_base.html" %}
+{% block title %}OpenMycoNet — Pressemitteilungen{% endblock %}
+{% block heading %}📰 Pressemitteilungen{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ asset('admin-presse.css') }}">{% endblock %}
+
+{% block content %}
+{% set reiter = 'mitteilungen' %}{% include '_presse_reiter.html' %}
+<p class="u-muted-text">Eigene Mitteilungen von OpenMycoNet. Speichern ergibt immer einen Entwurf. Die öffentlichen Seiten
+dazu folgen in Stufe P3, bis dahin ist auch „Veröffentlicht“ nur hier im Admin zu sehen.</p>
+<p><a class="btn" href="{{ url_for('admin.pressemitteilung_neu') }}">+ Neue Pressemitteilung</a></p>
+
+{% if zeilen %}
+<div class="pm-rollen">
+<table>
+  <tr><th>Angelegt</th><th>Überschrift</th>{% for l in langs %}<th>{{ l|upper }}</th>{% endfor %}</tr>
+  {% for z in zeilen %}
+  <tr>
+    <td class="u-nowrap">{{ P.berlin(z.m.erstellt_am).strftime('%d.%m.%Y') }}</td>
+    <td><a href="{{ url_for('admin.pressemitteilung_bearbeiten', fassung_id=z.original.id) }}">{{ z.original.titel }}</a></td>
+    {% for l in langs %}{% set f = z.fassungen.get(l) %}
+    <td>{% if f %}<a class="pm-status pm-{{ f.status }}" href="{{ url_for('admin.pressemitteilung_bearbeiten', fassung_id=f.id) }}">{{ P.STATUS_NAMEN[f.status] }}</a>
+      {%- if P.offene_aenderungen(f) %}<span class="pm-marke">Änderungen offen</span>{% endif %}
+      {%- if P.original_geaendert(f) %}<span class="pm-marke">Original geändert</span>{% endif %}
+      {%- else %}<span class="u-hint-sm">fehlt</span>{% endif %}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<p class="info">Noch keine Pressemitteilung angelegt.</p>
+{% endif %}
+{% endblock %}

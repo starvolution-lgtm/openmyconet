@@ -141,3 +141,19 @@ Seite **nicht** in `SEITEN_GRUPPEN` und nicht in der statischen `sitemap.xml`: `
 Laufzeit. `/sitemap.xml` ist seither eine Flask-Route, Grundlage bleibt `app/static/sitemap.xml`. Für Lighthouse/pa11y legt die
 CI vorher erfundene Stände an (`tools/transparenz_testdaten.py`). Datenschutz: `ui.stand` und das Datum im letzten Abschnitt
 müssen gleich `RECHTSTEXTE['stand']` sein (Test).
+
+## Eigene Pressemitteilungen (Stufe P1, 13.12.2026)
+Konzept + Freigabe im Kontrollzentrum `03_Website_Backend/Presse_Ausbau/`, Umsetzung in Stufen P1–P4. **P1 = nur Admin**
+(`/admin/presse/mitteilungen`), noch keine öffentliche Seite. Regeln in `omn/presse.py`, Routen in
+`omn/admin/pressemitteilungen.py`, Tests `tests/test_pressemitteilungen.py`.
+- Tabellen `pressemitteilung`, `pressemitteilung_fassung` (je Sprache, eigener Status entwurf/veroeffentlicht/archiviert),
+  `pressemitteilung_link` (Portale wie openPR). Strikt getrennt von `presseeintrag` (Berichte Dritter).
+- **Zwei Textstände je Fassung:** `titel/untertitel/teaser/inhalt` = Arbeitsfassung, `oeff_*` = öffentlicher Text.
+  **Öffentliche Ausgaben lesen nur `oeff_*` und nur bei `presse.sichtbar(fassung)`** (Seite, PDF, Open Graph, Sitemap,
+  llms.txt). Nur `veroeffentlichen()`/`uebernehmen()` kopieren, immer mit `stand` = genau der angesehene Text.
+- Übersetzung (`uebersetzungsentwurf`) über `uebersetzung.ANBIETER`, sachlicher Ton, immer nur Entwurf; Quelle ist der
+  öffentliche Text des Originals, sobald es veröffentlicht ist. Veröffentlichen verlangt den Haken „geprüft“.
+- `slug` entsteht bei der ersten Veröffentlichung, bleibt für immer vergeben (auch nach Rücknahme; dann in P3: 410).
+- Rechte: Entwürfe jeder Admin-Zugang, alles Öffentliche nur Superadmin. Löschen nur nie veröffentlichter Entwürfe.
+- Quill 2 liefert Punktlisten als `<ol><li data-list="bullet">`; `_quill_listen` wandelt sie vor dem Bereinigen um.
+- **Vor P3:** Was im Admin schon „Veröffentlicht“ ist, wird mit P3 sofort öffentlich → vorher durchsehen.

@@ -374,6 +374,61 @@ class Pressekandidat(db.Model):
     gefunden_am = db.Column(db.DateTime, default=utcnow)
     status = db.Column(db.String(20), default='pending', index=True)  # pending | uebernommen | verworfen
 
+class Pressemitteilung(db.Model):
+    """Eigene Pressemitteilung: Klammer um ihre Sprachfassungen (Stufe P1, 13.12.2026). Bewusst getrennt von
+    Presseeintrag (Berichte Dritter). Regeln in omn/presse.py."""
+    __tablename__ = 'pressemitteilung'
+    id = db.Column(db.Integer, primary_key=True)
+    original_sprache = db.Column(db.String(2), nullable=False, default='de')
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc)
+    erstellt_von = db.Column(db.String(80), nullable=True)
+    fassungen = db.relationship('PressemitteilungFassung', backref='mitteilung', lazy=True,
+                                cascade='all, delete-orphan')
+
+
+class PressemitteilungFassung(db.Model):
+    """Eine Sprachfassung mit eigenem Status. Zwei Textstaende: titel/untertitel/teaser/inhalt sind die
+    ARBEITSFASSUNG (nur im Admin), oeff_* der oeffentliche Text. Nur omn/presse.py uebernimmt den einen in den
+    anderen -- Speichern im Admin aendert deshalb nie etwas Oeffentliches. Oeffentliche Ausgaben lesen nur oeff_*."""
+    __tablename__ = 'pressemitteilung_fassung'
+    __table_args__ = (db.UniqueConstraint('mitteilung_id', 'sprache', name='uq_pressemitteilung_fassung_sprache'),)
+    id = db.Column(db.Integer, primary_key=True)
+    mitteilung_id = db.Column(db.Integer, db.ForeignKey('pressemitteilung.id', ondelete='CASCADE'), nullable=False)
+    sprache = db.Column(db.String(2), nullable=False)
+    status = db.Column(db.String(16), nullable=False, default='entwurf', index=True)  # entwurf|veroeffentlicht|archiviert
+    # Adressname: entsteht bei der ersten Veroeffentlichung und bleibt danach fuer immer vergeben
+    slug = db.Column(db.String(220), unique=True, nullable=True)
+    titel = db.Column(db.String(200), nullable=False)
+    untertitel = db.Column(db.String(300), nullable=False, default='')
+    teaser = db.Column(db.String(600), nullable=False, default='')
+    inhalt = db.Column(db.Text, nullable=False, default='')
+    oeff_titel = db.Column(db.String(200), nullable=True)
+    oeff_untertitel = db.Column(db.String(300), nullable=True)
+    oeff_teaser = db.Column(db.String(600), nullable=True)
+    oeff_inhalt = db.Column(db.Text, nullable=True)
+    herkunft = db.Column(db.String(10), nullable=False, default='original')           # original | ki | hand
+    quelle_hash = db.Column(db.String(64), nullable=True)   # Stand des Originals, zu dem die Uebersetzung gehoert
+    geprueft_am = db.Column(db.DateTime(timezone=True), nullable=True)
+    geprueft_von = db.Column(db.String(80), nullable=True)
+    erstellt_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc)
+    bearbeitet_am = db.Column(db.DateTime(timezone=True), nullable=False, default=_jetzt_utc)  # Arbeitsfassung
+    veroeffentlicht_am = db.Column(db.DateTime(timezone=True), nullable=True)   # erste Veroeffentlichung
+    geaendert_am = db.Column(db.DateTime(timezone=True), nullable=True)         # letzte oeffentliche Aenderung
+    links = db.relationship('PressemitteilungLink', backref='fassung', lazy=True, cascade='all, delete-orphan',
+                            order_by='PressemitteilungLink.id')
+
+
+class PressemitteilungLink(db.Model):
+    """Wo dieselbe eigene Mitteilung noch steht (z. B. openPR). Nie unabhaengige Berichterstattung."""
+    __tablename__ = 'pressemitteilung_link'
+    id = db.Column(db.Integer, primary_key=True)
+    fassung_id = db.Column(db.Integer, db.ForeignKey('pressemitteilung_fassung.id', ondelete='CASCADE'),
+                           nullable=False, index=True)
+    portal = db.Column(db.String(100), nullable=False)
+    url = db.Column(db.String(500), nullable=False)
+    datum = db.Column(db.Date, nullable=True)
+
+
 class Aufgabe(db.Model):
     """Kollaborationsbereich: gemeinsame Aufgabenliste zwischen einem Partner und
     dem OpenMycoNet-Team. EIN Kontext-FK ist gesetzt -- foerderer_id fuer den
