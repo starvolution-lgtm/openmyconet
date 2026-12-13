@@ -236,13 +236,24 @@ figcaption{font-size:.86rem;line-height:1.5;color:var(--leise);margin-top:.55rem
 .fuss a:hover{color:#fff}
 
 /* ---------- Schmal ---------- */
-@media (max-width:980px){
+/* Kopf: eigene Schwelle (13.12.2026). Mit 980 px lief er bis ~1160 px rechts ueber den Rand (FR/ES am breitesten).
+   Darueber rueckt er bis 1280 px enger zusammen. Gleiche Schwelle in kombi-rahmen.css. Neuer Menuepunkt -> nachmessen. */
+.hauptmenue>ul>li>a{white-space:nowrap}
+@media (min-width:1121px) and (max-width:1280px){
+  .kopf,.hauptmenue{gap:.9rem}
+  .hauptmenue>ul{gap:0}
+  .hauptmenue>ul>li>a{padding:.55rem .5rem;letter-spacing:.04em}
+  .werkzeuge{gap:.4rem}
+}
+@media (max-width:1120px){
   .menue-knopf{display:block;margin-left:auto;background:none;border:1px solid #d9a63c;color:#f0c870;font:500 .8rem/1 'JetBrains Mono',monospace;padding:.55rem .8rem}
   .hauptmenue{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--wald);border-bottom:1px solid #245440;padding:.6rem 1.25rem 1.2rem}
   .hauptmenue.offen{display:flex}
   .hauptmenue>ul{flex-direction:column;margin:0}
   .hat-unter>ul{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;padding:0 0 .4rem .8rem}
   .werkzeuge{padding-top:.6rem}
+}
+@media (max-width:980px){
   .raster,.raster-text-bild,.raster-zitat,.raster-fragen,.raster-stand,.raster-schluss,.schluss-zeile{grid-template-columns:1fr;gap:1.6rem}
   .dreiteilung,.fragen,.rollen{grid-template-columns:1fr;gap:1.4rem}
   .dreiteilung>div{border-left:0;border-top:1px solid var(--linie);padding:1rem 0 0}

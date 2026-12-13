@@ -157,3 +157,8 @@ Konzept + Freigabe im Kontrollzentrum `03_Website_Backend/Presse_Ausbau/`, Umset
 - Rechte: Entwürfe jeder Admin-Zugang, alles Öffentliche nur Superadmin. Löschen nur nie veröffentlichter Entwürfe.
 - Quill 2 liefert Punktlisten als `<ol><li data-list="bullet">`; `_quill_listen` wandelt sie vor dem Bereinigen um.
 - **Vor P3:** Was im Admin schon „Veröffentlicht“ ist, wird mit P3 sofort öffentlich → vorher durchsehen.
+
+## Kopfzeile: Schwellen (13.12.2026)
+„Menü“-Knopf bis **1120 px** (`kombi.css` + `kombi-rahmen.css`, gleiche Schwelle), 1121–1280 px engere Abstände, der übrige
+Seitenaufbau schaltet weiter bei 980 px um. Vorher lief der Kopf bis ~1160 px rechts über den Rand (FR/ES am breitesten).
+Neuer oder längerer Menüpunkt → in allen 5 Sprachen bei 1121 px nachmessen (`scrollWidth` ≤ `clientWidth`, einzeilig).
