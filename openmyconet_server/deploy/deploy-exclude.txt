@@ -24,3 +24,6 @@ __pycache__/
 /app/static/*.pdf
 /app/static/biocomm-bridge.png
 /app/static/biocomm-komplett.png
+
+# --- Erfundene Beispielinhalte (nur CI und lokale Vorschau) ---
+/tools/presse_testdaten.py

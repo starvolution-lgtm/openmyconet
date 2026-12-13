@@ -33,6 +33,8 @@
     "http://127.0.0.1:5000/biocomm/software",
     "http://127.0.0.1:5000/biocomm/datenlabor",
     "http://127.0.0.1:5000/presse",
+    "http://127.0.0.1:5000/presse/bilder",
+    "http://127.0.0.1:5000/presse/mitteilungen/beispiel",
     "http://127.0.0.1:5000/medien.html",
     "http://127.0.0.1:5000/news",
     "http://127.0.0.1:5000/impressum.html",

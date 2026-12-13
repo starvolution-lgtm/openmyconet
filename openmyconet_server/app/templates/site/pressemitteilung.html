@@ -1,42 +1,81 @@
-{#- Eine eigene Pressemitteilung. Stufe P1 (13.12.2026): nur als Admin-Vorschau (omn/admin/pressemitteilungen.py).
-    Die öffentliche Route mit Pressebild, Pressekontakt, PDF und Suchmaschinenangaben kommt in P2/P3.
-    Seite und Text immer in der Sprache der Fassung; pm.inhalt ist beim Speichern bereinigt (omn/presse.py). -#}
+{#- Eine eigene Pressemitteilung: öffentlich (omn/presse_seite.py) und als Admin-Vorschau der Arbeitsfassung
+    (omn/admin/pressemitteilungen.py, is_preview). Seite und Text immer in der Sprache der Fassung; pm.inhalt ist beim
+    Speichern bereinigt (omn/presse.py), bild nur über presse.oeffentliches_bild(). -#}
 {% extends 'site/kombi_base.html' %}
+{% import 'site/_presse_makros.html' as PM %}
 {%- set T = seitentexte('presse') -%}
-{%- set form = {'de': '%d.%m.%Y', 'en': '%Y-%m-%d', 'nl': '%d-%m-%Y', 'fr': '%d/%m/%Y', 'es': '%d/%m/%Y'}[sprache] -%}
+{%- set lang = current_lang() -%}
 {% block title %}{{ pm.titel }} – OpenMycoNet{% endblock %}
 {% block meta_description %}{{ pm.teaser }}{% endblock %}
+{% block hreflang %}{% if not is_preview %}
+{%- set ziele = {} %}{% for s, u in sprach_ziele.items() %}{% set _ = ziele.update({s: website ~ u}) %}{% endfor %}
+{{ PM.kopfangaben(pm.titel, pm.teaser, url, sprache, ziele, website ~ original, og_bild, 'article') }}
+<meta property="article:published_time" content="{{ datum.isoformat(timespec='seconds') }}">
+{% if geaendert %}<meta property="article:modified_time" content="{{ geaendert.isoformat(timespec='seconds') }}">{% endif %}
+{%- set ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': pm.titel, 'description': pm.teaser,
+  'inLanguage': sprache, 'url': url, 'mainEntityOfPage': url, 'datePublished': datum.isoformat(timespec='seconds'),
+  'dateModified': (geaendert or datum).isoformat(timespec='seconds'), 'articleSection': T('pm_marke'),
+  'author': {'@type': 'Organization', '@id': website ~ '/#organization', 'name': 'OpenMycoNet', 'url': website ~ '/'},
+  'publisher': {'@id': website ~ '/#organization'}} %}
+{%- if og_bild %}{% set _ = ld.update({'image': og_bild}) %}{% endif %}
+<script type="application/ld+json">{{ ld|tojson }}</script>
+{% endif %}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/news_seite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/presse_seite.css') }}">
 {% endblock %}
-{% block body_class %} unterseite seite-news{% endblock %}
+{% block body_class %} unterseite seite-news seite-presse{% endblock %}
 {% block content %}
 <div class="zone ton-dunkel von-dunkel zone-einstieg">
   <div class="u-kopf ws-kopf nw-kopf nd-kopf">
-    <p class="marke">{{ T('pm_marke') }}</p>
-    <h1 id="titel">{{ pm.titel }}</h1>
-    {% if pm.untertitel %}<div class="u-lead"><p>{{ pm.untertitel }}</p></div>{% endif %}
-    <p class="nd-datum"><time datetime="{{ datum.date().isoformat() }}">{{ datum.strftime(form) }}</time>
-      {%- if geaendert %} · {{ T('pm_geaendert') }} <time datetime="{{ geaendert.date().isoformat() }}">{{ geaendert.strftime(form) }}</time>{% endif %}</p>
+    <p class="marke"><a href="/presse{{ mit_lang }}">{{ T('pr_titel') }}</a> · {{ T('pm_marke') }}</p>
+    <h1 id="titel" data-kopie-teil="text">{{ pm.titel }}</h1>
+    {% if pm.untertitel %}<div class="u-lead"><p data-kopie-teil="text">{{ pm.untertitel }}</p></div>{% endif %}
+    <p class="nd-datum"><time datetime="{{ datum.date().isoformat() }}">{{ datum.strftime(datumsform) }}</time>
+      {%- if geaendert %} · {{ T('pm_geaendert') }} <time datetime="{{ geaendert.date().isoformat() }}">{{ geaendert.strftime(datumsform) }}</time>{% endif %}</p>
   </div>
 </div>
 <div class="zone ton-papier von-dunkel wechsel zone-artikel">
 <article class="nd-artikel">
-  {% if bild %}{# Kennzeichnung immer sichtbar am Bild: wie es entstanden ist und welchen Stand es zeigt #}
+  {% if archiviert %}<p class="ps-archivhinweis">{{ T('pm_archiv_hinweis') }}</p>{% endif %}
+  {% if bild %}
   <figure class="nd-bild">
-    <img src="{{ bild_url }}" width="{{ bild.breite }}" height="{{ bild.hoehe }}" alt="{{ bild_text.alternativtext if bild_text }}">
-    <figcaption>{% if bild_text %}{{ bild_text.unterschrift }}<br>{% endif %}
-      <b>{{ T('pb_art_' ~ bild.art) if bild.art }}{% if bild.entwicklungsstand not in ('', 'keiner') %} · {{ T('pb_stand_' ~ bild.entwicklungsstand) }}{% endif %}</b>
-      · {{ T('pb_nachweis') }}: {{ bild.bildnachweis }}</figcaption>
+    {{ PM.bild(bild, sprache, '(max-width:860px) 94vw, 780px', false) }}
+    <figcaption>{% if bild.text %}{{ bild.text.unterschrift }}<br>{% endif %}
+      <b>{{ bild.kennzeichnung }}</b> · {{ T('pb_nachweis') }}: {{ bild.nachweis }}</figcaption>
   </figure>
   {% endif %}
-  <div class="nd-inhalt">{{ pm.inhalt|safe }}</div>
-  {% if links %}
-  <p class="nd-tags">{{ T('pm_auch_bei') }}:
-    {% for l in links %}<a href="{{ l.url|sichere_url }}" rel="noopener">{{ l.portal }}</a>{% if l.datum %} ({{ l.datum.strftime(form) }}){% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>
-  {% endif %}
+  <div class="nd-inhalt" data-kopie-teil="text">{{ pm.inhalt|safe }}</div>
+  <div class="ps-unten">
+    <section aria-labelledby="ueber-titel">
+      <h2 class="kl-h2" id="ueber-titel" data-kopie-teil="text">{{ T('pm_ueber') }}</h2>
+      <p data-kopie-teil="text">{{ T('ueber_1') }} {{ T('ueber_2') }}</p>
+    </section>
+    {{ PM.kontaktblock(T, kontakt, mit_lang) }}
+    {% if not is_preview %}
+    <div class="ps-knoepfe">
+      <a class="ps-knopf" href="{{ url|replace(website, '') }}/pdf">{{ T('pm_pdf') }}</a>
+      {% if bild and bild.laden %}<a class="ps-knopf" href="{{ bild.laden }}" download>{{ T('pm_bild_laden') }} <small>({{ bild.datei }})</small></a>{% endif %}
+      <button type="button" class="ps-knopf" hidden data-kopie="text" data-fertig="{{ T('pm_kopiert') }}">{{ T('pm_kopieren') }}</button>
+      <button type="button" class="ps-knopf" hidden data-kopie-text="{{ url }}" data-fertig="{{ T('pm_kopiert') }}">{{ T('pm_link') }}</button>
+      <button type="button" class="ps-knopf" hidden data-teilen="{{ url }}" data-titel="{{ pm.titel }}">{{ T('pm_teilen') }}</button>
+      <a class="ps-knopf" href="{{ mail_link }}">{{ T('pm_mail') }}</a>
+    </div>
+    {% if sprach_ziele|length > 1 %}
+    <p>{{ T('pm_weitere_sprachen') }}:
+      {% for s, u in sprach_ziele.items() if s != sprache %}<a href="{{ u }}" hreflang="{{ s }}" lang="{{ s }}">{{ SPRACHNAMEN[s] }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>
+    {% endif %}
+    {% endif %}
+    {% if links %}
+    <p>{{ T('pm_auch_bei') }}:
+      {% for l in links %}<a href="{{ l.url|sichere_url }}" rel="noopener">{{ l.portal }}</a>{% if l.datum %} ({{ l.datum.strftime(datumsform) }}){% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>
+    {% endif %}
+    <p class="pr-link"><a href="/presse{{ mit_lang }}#mitteilungen">← {{ T('pm_zurueck') }}</a></p>
+  </div>
 </article>
 </div>
 {% endblock %}
+{% block scripts %}{% if not is_preview %}<script src="{{ asset('seiten/presse.js') }}" defer></script>{% endif %}{% endblock %}

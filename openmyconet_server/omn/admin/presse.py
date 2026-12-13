@@ -11,6 +11,14 @@ from omn.admin.core import admin_bp, login_required
 from omn.extensions import db
 from omn.models import Pressekandidat, Presseeintrag, Suchbegriff
 
+BEZUG = {'thema': 'Mykorrhiza allgemein (Seite „Themenberichte“)', 'openmyconet': 'OpenMycoNet (Abschnitt „In den Medien“)'}
+ARTEN = {'artikel': 'Artikel', 'interview': 'Interview', 'podcast': 'Podcast', 'video': 'Video'}
+
+
+def _wahl(feld, werte):
+    wert = request.form.get(feld, '')
+    return wert if wert in werte else next(iter(werte))
+
 
 @admin_bp.route('/admin/presse', methods=['GET', 'POST'])
 @login_required
@@ -32,6 +40,7 @@ def presse_admin():
             eintrag = Presseeintrag(
                 titel=titel, url=url, quelle=quelle, anreissertext=anreissertext,
                 sprache=sprache, datum=datum, veroeffentlicht=veroeffentlicht,
+                bezug=_wahl('bezug', BEZUG), art=_wahl('art', ARTEN),
             )
             db.session.add(eintrag)
             db.session.commit()
@@ -44,7 +53,8 @@ def presse_admin():
         'quelle': request.args.get('quelle', ''),
         'sprache': request.args.get('sprache', 'de'),
     }
-    return render_template('presse_admin.html', presse_liste=presse_liste, nachricht=nachricht, fehler=fehler, vorbefuellt=vorbefuellt)
+    return render_template('presse_admin.html', presse_liste=presse_liste, nachricht=nachricht, fehler=fehler,
+                           vorbefuellt=vorbefuellt, bezuege=BEZUG, arten=ARTEN)
 
 
 @admin_bp.route('/admin/presse/edit/<int:presse_id>', methods=['GET', 'POST'])
@@ -61,13 +71,14 @@ def presse_edit(presse_id):
         datum_raw = request.form.get('datum', '').strip()
         eintrag.datum = datetime.strptime(datum_raw, '%Y-%m-%d').date() if datum_raw else None
         eintrag.veroeffentlicht = bool(request.form.get('veroeffentlicht'))
+        eintrag.bezug, eintrag.art = _wahl('bezug', BEZUG), _wahl('art', ARTEN)
         if not eintrag.titel or not eintrag.url or not eintrag.quelle or not eintrag.anreissertext:
             fehler = 'Titel, URL, Quelle und Anreißertext sind Pflichtfelder.'
         else:
             db.session.commit()
             protokollieren('presse_geaendert', f'Presse #{eintrag.id}')
             return redirect(url_for('admin.presse_admin'))
-    return render_template('presse_edit.html', eintrag=eintrag, fehler=fehler)
+    return render_template('presse_edit.html', eintrag=eintrag, fehler=fehler, bezuege=BEZUG, arten=ARTEN)
 
 
 @admin_bp.route('/admin/presse/delete/<int:presse_id>', methods=['POST'])

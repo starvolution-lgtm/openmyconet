@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="de" href="https://www.openmyconet.de/medien.html">
 {% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="https://www.openmyconet.de/medien.html?lang={{ l }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/medien.html">
-<link rel="canonical" href="https://www.openmyconet.de/medien.html">
+<link rel="canonical" href="https://www.openmyconet.de/medien.html{% if current_lang() != 'de' %}?lang={{ current_lang() }}{% endif %}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.openmyconet.de/medien.html">
 <meta property="og:title" content="{{ t('h1_medien')|striptags }} – OpenMycoNet">
@@ -373,10 +373,10 @@ Listen to the Forest.</div>
     </div>
   </section>
 
-  {#- Verweis auf die Presseseite (Robby 29.11.2026: Presseseite neu gestalten + verlinken) #}
+  {#- Verweis auf „Presse & Medien“; diese Seite ist seit 13.12.2026 deren Unterseite #}
   {%- set P = seitentexte('presse') %}
   <section class="kapitel u-kapitel me-presse" aria-label="{{ P('marke') }}">
-    <p class="me-hinweis">{{ P('medien_verweis')|verlinke(P('medien_link'), '/presse') }}</p>
+    <p class="me-hinweis">{{ P('medien_verweis')|verlinke(P('pr_titel'), '/presse') }}</p>
   </section>
 </article>
 </div>

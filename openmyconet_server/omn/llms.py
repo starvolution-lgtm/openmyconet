@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 from flask import Response
 
-from omn import transparenz
+from omn import presse_seite, transparenz
 from omn.i18n import _TRANSLATIONS_PATH, TRANSLATIONS
 from omn.projektstand import projektstand
 from omn.rechtstexte import RECHTSTEXTE, abschnitt
@@ -82,7 +82,7 @@ SEITEN_GRUPPEN = [
         ('/impressum.html', {'de': 'Impressum', 'en': 'Legal notice'}, None),
         ('/medien.html', 'h1_medien', 'desc_medien'),
         ('/news', {'de': 'Neuigkeiten', 'en': 'News'}, None),
-        ('/presse', {'de': 'Presse', 'en': 'Press'}, ('presse', 'beschreibung')),
+        ('/presse', {'de': 'Presse & Medien', 'en': 'Press & media'}, ('presse', 'beschreibung')),
         ('/status', 'status_page_title', 'status_meta_desc'),
         ('/ueber-den-initiator', 'footer_initiator', 'vorwort_meta_desc'),
     ]),
@@ -202,6 +202,8 @@ def _seitenliste(lang, ebene):
             elif beschreibung:
                 zeile += f': {clean(_t(lang, beschreibung))}'
             zeilen.append(zeile)
+            if pfad == '/presse':
+                zeilen += presse_seite.llms_zeilen(lang)
         zeilen.append('')
     return zeilen
 

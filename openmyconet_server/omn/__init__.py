@@ -35,6 +35,7 @@ from omn.dashboard import dashboard_bp
 from omn.datenlabor import datenlabor_bp
 from omn.eingang.empfang import empfang_bp
 from omn.site_live import site_live_bp
+from omn.presse_seite import presse_bp
 from omn.foerderer import foerderer_bp
 from omn.kontrollzentrum import kontrollzentrum_bp
 from omn.mcc import mcc_bp
@@ -105,6 +106,7 @@ def create_app(config=None, instance_path=None):
     app.register_blueprint(datenlabor_bp)
     app.register_blueprint(empfang_bp)
     app.register_blueprint(site_live_bp)
+    app.register_blueprint(presse_bp)
     transparenz_seite.register(app)
     app.register_blueprint(foerderer_bp)
     app.register_blueprint(kontrollzentrum_bp)

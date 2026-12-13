@@ -7,7 +7,7 @@ from datetime import datetime
 from flask import abort, flash, g, make_response, redirect, render_template, request, session, url_for
 
 from omn import presse as P
-from omn import presse_bilder as PB
+from omn import presse_seite as PS
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, login_required, role_required
 from omn.extensions import db
@@ -120,12 +120,22 @@ def pressemitteilung_vorschau(fassung_id):
     """Die gespeicherte Arbeitsfassung in der oeffentlichen Vorlage, Seite komplett in der Sprache der Fassung."""
     fassung = _fassung(fassung_id)
     g.lang = fassung.sprache
+    bild = fassung.bild and PS.bild_ansicht(fassung.bild, fassung.sprache, admin_url=url_for(
+        'admin.pressebild_datei', bild_id=fassung.bild_id, name='vorschau'))
     antwort = make_response(render_template(
-        'site/pressemitteilung.html', current_page='presse', is_preview=True,
-        pm={f: getattr(fassung, f) for f in P.FELDER}, sprache=fassung.sprache, links=fassung.links,
-        bild=fassung.bild, bild_text=PB.text(fassung.bild, fassung.sprache) if fassung.bild else None,
-        bild_url=url_for('admin.pressebild_datei', bild_id=fassung.bild_id, name='vorschau') if fassung.bild else None,
-        datum=P.berlin(fassung.veroeffentlicht_am or P.jetzt()), geaendert=P.berlin(fassung.geaendert_am)))
+        'site/pressemitteilung.html', current_page='presse', is_preview=True, kontakt=PS.kontakt(),
+        datumsform=PS.DATUM[fassung.sprache], mit_lang='' if fassung.sprache == 'de' else f'?lang={fassung.sprache}',
+        **PS.seiten_daten(fassung, oeffentlich=False, bild=bild)))
+    antwort.headers['X-Robots-Tag'] = 'noindex, nofollow'
+    antwort.headers['Cache-Control'] = 'no-store'
+    return antwort
+
+
+@admin_bp.route(f'{BASIS}/fassung/<int:fassung_id>/pdf')
+@login_required
+def pressemitteilung_pdf(fassung_id):
+    """PDF der gespeicherten Arbeitsfassung, auf jeder Seite als Entwurf gekennzeichnet."""
+    antwort = PS.pdf_antwort(_fassung(fassung_id), oeffentlich=False)
     antwort.headers['X-Robots-Tag'] = 'noindex, nofollow'
     antwort.headers['Cache-Control'] = 'no-store'
     return antwort

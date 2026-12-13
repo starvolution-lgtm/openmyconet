@@ -17,6 +17,7 @@ import os
 from flask import Blueprint, Response, abort, current_app, g, render_template, request
 from sqlalchemy.exc import SQLAlchemyError
 
+from omn import presse_seite
 from omn import transparenz as TR
 from omn import veroeffentlichung as V
 from omn.extensions import db
@@ -115,7 +116,8 @@ def bericht_pdf(jahr, nr, eigen, sprache):
 
 @transparenz_bp.route('/sitemap.xml')
 def sitemap():
-    """app/static/sitemap.xml, dazu die Transparenzseite nur solange sie sichtbar ist (P6)."""
+    """app/static/sitemap.xml, dazu die Transparenzseite nur solange sie sichtbar ist (P6)
+    und die oeffentlichen Pressemitteilungen/-bilder (omn/presse_seite.py)."""
     with open(os.path.join(current_app.static_folder, 'sitemap.xml'), encoding='utf-8') as f:
         xml = f.read()
     if TR.verlinkt():
@@ -126,6 +128,7 @@ def sitemap():
                    f'    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n{sprachen}'
                    f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>\n  </url>\n')
         xml = xml.replace('</urlset>', eintrag + '</urlset>')
+    xml = xml.replace('</urlset>', presse_seite.sitemap_eintraege() + '</urlset>')
     r = Response(xml, mimetype='application/xml')
     r.headers['Cache-Control'] = 'no-cache'
     return r

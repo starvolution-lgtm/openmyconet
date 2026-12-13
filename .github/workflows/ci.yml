@@ -172,6 +172,10 @@ jobs:
       - name: Erfundene Veroeffentlichungsstaende fuer den Audit
         run: python tools/transparenz_testdaten.py
 
+      # Ebenso eine erfundene Pressemitteilung mit Bildern (/presse/bilder, /presse/mitteilungen/beispiel)
+      - name: Erfundene Pressemitteilung fuer den Audit
+        run: python tools/presse_testdaten.py
+
       - name: Server starten (gunicorn, leere SQLite)
         run: |
           gunicorn -w 2 -k gthread --threads 4 -b 127.0.0.1:5000 wsgi:app \

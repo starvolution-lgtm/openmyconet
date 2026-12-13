@@ -5,8 +5,8 @@
 
 {% block content %}
 {% set reiter = 'mitteilungen' %}{% include '_presse_reiter.html' %}
-<p class="u-muted-text">Eigene Mitteilungen von OpenMycoNet. Speichern ergibt immer einen Entwurf. Die öffentlichen Seiten
-dazu folgen in Stufe P3, bis dahin ist auch „Veröffentlicht“ nur hier im Admin zu sehen.</p>
+<p class="u-muted-text">Eigene Mitteilungen von OpenMycoNet. Speichern ergibt immer einen Entwurf. Veröffentlichte stehen
+sofort unter <a href="/presse" target="_blank" rel="noopener">Presse &amp; Medien</a>.</p>
 <p><a class="btn" href="{{ url_for('admin.pressemitteilung_neu') }}">+ Neue Pressemitteilung</a></p>
 
 {% if zeilen %}

@@ -1,5 +1,5 @@
 {
- "_hinweis": "Seite „Presse“ (/presse): seit 29.11.2026 im neuen Grundgerüst (Robby: neu gestalten + verlinken). Einordnung wie bisher (keine wissenschaftliche Bestätigung, OpenMycoNet nicht zwangsläufig erwähnt), Deutsch maßgeblich, übersetzt am 29.11.2026. Einträge selbst kommen aus der Tabelle presseeintrag (Admin /admin/presse, nie automatisch veröffentlicht).",
+ "_hinweis": "Presse & Medien (Stufe P3, 13.12.2026): /presse (pr_*, ueber_*), Mitteilungen (pm_*), Pressebilder (pb_*, bi_*), Themenberichte Dritter über Mykorrhiza allgemein (th_*, filter_*, leer_*; Einordnung wie seit 29.11.2026). ueber_1/ueber_2 = Textbaustein „Über OpenMycoNet“ auf der Seite, unter jeder Mitteilung und im PDF: bei Änderungen am Projektstand prüfen. Deutsch maßgeblich.",
  "texte": {
   "pb_art_foto": {
    "de": "Fotografie",
@@ -85,47 +85,12 @@
    "fr": "Également publié sur",
    "es": "También publicado en"
   },
-  "seitentitel": {
-   "de": "Presse – OpenMycoNet",
-   "en": "Press – OpenMycoNet",
-   "nl": "Pers – OpenMycoNet",
-   "fr": "Presse – OpenMycoNet",
-   "es": "Prensa – OpenMycoNet"
-  },
-  "beschreibung": {
-   "de": "Presseberichte und journalistische Beiträge Dritter zu Mykorrhiza-Netzwerken und zur elektrischen Aktivität von Pilzen, gesammelt und eingeordnet von OpenMycoNet.",
-   "en": "Press reports and journalistic articles by third parties on mycorrhizal networks and the electrical activity of fungi, collected and put into context by OpenMycoNet.",
-   "nl": "Persberichten en journalistieke bijdragen van derden over mycorrhizanetwerken en de elektrische activiteit van schimmels, verzameld en geduid door OpenMycoNet.",
-   "fr": "Articles de presse et contributions journalistiques de tiers sur les réseaux mycorhiziens et l’activité électrique des champignons, rassemblés et mis en perspective par OpenMycoNet.",
-   "es": "Artículos de prensa y contribuciones periodísticas de terceros sobre las redes de micorrizas y la actividad eléctrica de los hongos, recopilados y contextualizados por OpenMycoNet."
-  },
   "marke": {
    "de": "Presse",
    "en": "Press",
    "nl": "Pers",
    "fr": "Presse",
    "es": "Prensa"
-  },
-  "titel": {
-   "de": "Presse zum Thema Mykorrhiza-Netzwerke",
-   "en": "Press coverage of mycorrhizal networks",
-   "nl": "Pers over mycorrhizanetwerken",
-   "fr": "La presse sur les réseaux mycorhiziens",
-   "es": "La prensa sobre las redes de micorrizas"
-  },
-  "lead1": {
-   "de": "Hier sammeln wir journalistische Berichte Dritter über Mykorrhiza-Netzwerke und die elektrische Aktivität von Pilzen. Sie sind keine wissenschaftliche Bestätigung unserer Forschung und erwähnen OpenMycoNet nicht zwangsläufig.",
-   "en": "Here we collect journalistic reports by third parties on mycorrhizal networks and the electrical activity of fungi. They are not a scientific confirmation of our research and do not necessarily mention OpenMycoNet.",
-   "nl": "Hier verzamelen we journalistieke berichten van derden over mycorrhizanetwerken en de elektrische activiteit van schimmels. Ze zijn geen wetenschappelijke bevestiging van ons onderzoek en noemen OpenMycoNet niet noodzakelijk.",
-   "fr": "Nous rassemblons ici des articles journalistiques de tiers sur les réseaux mycorhiziens et l’activité électrique des champignons. Ils ne constituent pas une confirmation scientifique de nos recherches et ne mentionnent pas nécessairement OpenMycoNet.",
-   "es": "Aquí reunimos informaciones periodísticas de terceros sobre las redes de micorrizas y la actividad eléctrica de los hongos. No son una confirmación científica de nuestra investigación y no mencionan necesariamente OpenMycoNet."
-  },
-  "lead2": {
-   "de": "Wissenschaftlich geprüfte Studien findest du unter Quellen.",
-   "en": "You will find peer-reviewed studies under References.",
-   "nl": "Wetenschappelijk getoetste studies vind je onder Bronnen.",
-   "fr": "Tu trouveras les études scientifiquement évaluées sous Sources.",
-   "es": "Encontrarás los estudios con revisión científica en Fuentes."
   },
   "quellen_link": {
    "de": "Quellen",
@@ -183,40 +148,558 @@
    "fr": "Il n’y a pas encore d’articles de presse dans cette langue.",
    "es": "Todavía no hay informaciones de prensa en este idioma."
   },
-  "anfrage_titel": {
-   "de": "Presseanfragen",
-   "en": "Press enquiries",
-   "nl": "Persvragen",
-   "fr": "Demandes de la presse",
-   "es": "Consultas de prensa"
+  "th_titel": {
+   "de": "Presse zum Thema Mykorrhiza-Netzwerke",
+   "en": "Press coverage of mycorrhizal networks",
+   "nl": "Pers over mycorrhizanetwerken",
+   "fr": "La presse sur les réseaux mycorhiziens",
+   "es": "La prensa sobre las redes de micorrizas"
   },
-  "anfrage_text": {
-   "de": "Du schreibst selbst über OpenMycoNet oder hast eine Presseanfrage? Schreib uns über das Kontaktformular und wähle dort das Anliegen „Presse“.",
-   "en": "Are you writing about OpenMycoNet yourself or do you have a press enquiry? Write to us via the contact form and choose the topic “Press”.",
-   "nl": "Schrijf je zelf over OpenMycoNet of heb je een persvraag? Schrijf ons via het contactformulier en kies daar het onderwerp „Pers”.",
-   "fr": "Tu écris toi-même sur OpenMycoNet ou tu as une demande de presse ? Écris-nous via le formulaire de contact et choisis-y le motif « Presse ».",
-   "es": "¿Escribes sobre OpenMycoNet o tienes una consulta de prensa? Escríbenos a través del formulario de contacto y elige allí el motivo «Prensa»."
+  "th_lead1": {
+   "de": "Hier sammeln wir journalistische Berichte Dritter über Mykorrhiza-Netzwerke und die elektrische Aktivität von Pilzen. Sie sind keine wissenschaftliche Bestätigung unserer Forschung und erwähnen OpenMycoNet nicht zwangsläufig.",
+   "en": "Here we collect journalistic reports by third parties on mycorrhizal networks and the electrical activity of fungi. They are not a scientific confirmation of our research and do not necessarily mention OpenMycoNet.",
+   "nl": "Hier verzamelen we journalistieke berichten van derden over mycorrhizanetwerken en de elektrische activiteit van schimmels. Ze zijn geen wetenschappelijke bevestiging van ons onderzoek en noemen OpenMycoNet niet noodzakelijk.",
+   "fr": "Nous rassemblons ici des articles journalistiques de tiers sur les réseaux mycorhiziens et l’activité électrique des champignons. Ils ne constituent pas une confirmation scientifique de nos recherches et ne mentionnent pas nécessairement OpenMycoNet.",
+   "es": "Aquí reunimos informaciones periodísticas de terceros sobre las redes de micorrizas y la actividad eléctrica de los hongos. No son una confirmación científica de nuestra investigación y no mencionan necesariamente OpenMycoNet."
   },
-  "kontakt_link": {
+  "th_lead2": {
+   "de": "Wissenschaftlich geprüfte Studien findest du unter Quellen.",
+   "en": "You will find peer-reviewed studies under References.",
+   "nl": "Wetenschappelijk getoetste studies vind je onder Bronnen.",
+   "fr": "Tu trouveras les études scientifiquement évaluées sous Sources.",
+   "es": "Encontrarás los estudios con revisión científica en Fuentes."
+  },
+  "seitentitel": {
+   "de": "Presse & Medien – OpenMycoNet",
+   "en": "Press & media – OpenMycoNet",
+   "nl": "Pers & media – OpenMycoNet",
+   "fr": "Presse et médias – OpenMycoNet",
+   "es": "Prensa y medios – OpenMycoNet"
+  },
+  "beschreibung": {
+   "de": "Pressemitteilungen, Hintergrundinformationen und Bildmaterial zum Forschungsprojekt OpenMycoNet für Journalisten und Redaktionen.",
+   "en": "Press releases, background information and images on the OpenMycoNet research project for journalists and editors.",
+   "nl": "Persberichten, achtergrondinformatie en beeldmateriaal over het onderzoeksproject OpenMycoNet voor journalisten en redacties.",
+   "fr": "Communiqués de presse, informations de fond et images sur le projet de recherche OpenMycoNet pour les journalistes et les rédactions.",
+   "es": "Notas de prensa, información de fondo e imágenes sobre el proyecto de investigación OpenMycoNet para periodistas y redacciones."
+  },
+  "pr_titel": {
+   "de": "Presse & Medien",
+   "en": "Press & media",
+   "nl": "Pers & media",
+   "fr": "Presse et médias",
+   "es": "Prensa y medios"
+  },
+  "pr_lead1": {
+   "de": "Hier finden Journalisten, Redaktionen und die interessierte Öffentlichkeit aktuelle Pressemitteilungen, Hintergrundinformationen und Bildmaterial zu OpenMycoNet.",
+   "en": "Here, journalists, editors and interested members of the public will find current press releases, background information and images on OpenMycoNet.",
+   "nl": "Hier vinden journalisten, redacties en geïnteresseerden actuele persberichten, achtergrondinformatie en beeldmateriaal over OpenMycoNet.",
+   "fr": "Les journalistes, les rédactions et le public intéressé trouvent ici les communiqués de presse actuels, des informations de fond et des images sur OpenMycoNet.",
+   "es": "Aquí, periodistas, redacciones y público interesado encuentran notas de prensa actuales, información de fondo e imágenes sobre OpenMycoNet."
+  },
+  "pr_lead2": {
+   "de": "Wir möchten eine sachliche und differenzierte Berichterstattung über unser Forschungsvorhaben ermöglichen. Dazu stellen wir Informationen über unsere Forschungsfragen, die technische Entwicklung, den aktuellen Projektstand und die Möglichkeiten der Beteiligung zur Verfügung.",
+   "en": "We want to make factual and nuanced reporting on our research project possible. To this end, we provide information on our research questions, the technical development, the current state of the project and the ways to get involved.",
+   "nl": "Wij willen een zakelijke en genuanceerde berichtgeving over ons onderzoeksproject mogelijk maken. Daarom geven wij informatie over onze onderzoeksvragen, de technische ontwikkeling, de huidige stand van het project en de mogelijkheden om mee te doen.",
+   "fr": "Nous souhaitons permettre une information objective et nuancée sur notre projet de recherche. Nous mettons donc à disposition des informations sur nos questions de recherche, le développement technique, l’état actuel du projet et les possibilités de participation.",
+   "es": "Queremos hacer posible una información objetiva y matizada sobre nuestro proyecto de investigación. Para ello ofrecemos información sobre nuestras preguntas de investigación, el desarrollo técnico, el estado actual del proyecto y las posibilidades de participar."
+  },
+  "pr_lead3": {
+   "de": "Für weiterführende Fragen stehen wir gerne zur Verfügung.",
+   "en": "We are happy to answer further questions.",
+   "nl": "Voor verdere vragen staan wij graag ter beschikking.",
+   "fr": "Nous répondons volontiers à toute question complémentaire.",
+   "es": "Con gusto respondemos a otras preguntas."
+  },
+  "pr_mitteilungen": {
+   "de": "Pressemitteilungen",
+   "en": "Press releases",
+   "nl": "Persberichten",
+   "fr": "Communiqués de presse",
+   "es": "Notas de prensa"
+  },
+  "pr_keine": {
+   "de": "Bisher haben wir noch keine Pressemitteilung veröffentlicht.",
+   "en": "We have not published a press release yet.",
+   "nl": "Wij hebben nog geen persbericht gepubliceerd.",
+   "fr": "Nous n’avons pas encore publié de communiqué de presse.",
+   "es": "Todavía no hemos publicado ninguna nota de prensa."
+  },
+  "pr_archiv": {
+   "de": "Ältere Mitteilungen (Archiv)",
+   "en": "Older press releases (archive)",
+   "nl": "Oudere persberichten (archief)",
+   "fr": "Communiqués plus anciens (archives)",
+   "es": "Notas anteriores (archivo)"
+  },
+  "pr_lesen": {
+   "de": "Zur Mitteilung",
+   "en": "Read the press release",
+   "nl": "Naar het persbericht",
+   "fr": "Lire le communiqué",
+   "es": "Leer la nota"
+  },
+  "pr_sprache": {
+   "de": "Sprache",
+   "en": "Language",
+   "nl": "Taal",
+   "fr": "Langue",
+   "es": "Idioma"
+  },
+  "pr_info": {
+   "de": "Projektinformationen",
+   "en": "Project information",
+   "nl": "Projectinformatie",
+   "fr": "Informations sur le projet",
+   "es": "Información del proyecto"
+  },
+  "pr_kurz": {
+   "de": "Kurzbeschreibung zum Übernehmen",
+   "en": "Short description for reuse",
+   "nl": "Korte beschrijving om over te nemen",
+   "fr": "Présentation courte à reprendre",
+   "es": "Descripción breve para reutilizar"
+  },
+  "ueber_1": {
+   "de": "OpenMycoNet ist ein unabhängiges, bürgerwissenschaftliches Forschungsprojekt zur Untersuchung der elektrischen Aktivität von Pilzgeflechten im Boden. Initiiert wurde es von Robert Jank aus Maintal bei Frankfurt, der es gegenwärtig als privat getragenes Projekt verantwortet.",
+   "en": "OpenMycoNet is an independent citizen-science research project investigating the electrical activity of fungal mycelium in the soil. It was initiated by Robert Jank from Maintal near Frankfurt, who is currently responsible for it as a privately supported project.",
+   "nl": "OpenMycoNet is een onafhankelijk burgerwetenschappelijk onderzoeksproject naar de elektrische activiteit van schimmelnetwerken in de bodem. Het is geïnitieerd door Robert Jank uit Maintal bij Frankfurt, die het op dit moment als particulier gedragen project verantwoordt.",
+   "fr": "OpenMycoNet est un projet de recherche indépendant de science participative consacré à l’étude de l’activité électrique des réseaux fongiques dans le sol. Il a été initié par Robert Jank, de Maintal près de Francfort, qui en assure actuellement la responsabilité à titre privé.",
+   "es": "OpenMycoNet es un proyecto de investigación independiente de ciencia ciudadana que estudia la actividad eléctrica de las redes fúngicas en el suelo. Fue iniciado por Robert Jank, de Maintal, cerca de Fráncfort, quien actualmente es su responsable a título privado."
+  },
+  "ueber_2": {
+   "de": "Die Messplattform BioComm befindet sich in Entwicklung. Eigene biologische Erkenntnisse aus Feldmessungen stehen noch aus. Die erhobenen Rohmessdaten sollen offen zugänglich sein.",
+   "en": "The BioComm measurement platform is under development. The project’s own biological findings from field measurements are still to come. The raw measurement data collected are to be openly accessible.",
+   "nl": "Het meetplatform BioComm is in ontwikkeling. Eigen biologische bevindingen uit veldmetingen zijn er nog niet. De verzamelde ruwe meetdata moeten openlijk toegankelijk zijn.",
+   "fr": "La plateforme de mesure BioComm est en cours de développement. Le projet ne dispose pas encore de résultats biologiques propres issus de mesures de terrain. Les données de mesure brutes recueillies doivent être librement accessibles.",
+   "es": "La plataforma de medición BioComm está en desarrollo. Todavía no hay resultados biológicos propios procedentes de mediciones de campo. Los datos de medición brutos recogidos deben ser de libre acceso."
+  },
+  "pr_hintergrund": {
+   "de": "Hintergrund",
+   "en": "Background",
+   "nl": "Achtergrond",
+   "fr": "Contexte",
+   "es": "Contexto"
+  },
+  "pr_l_fragen": {
+   "de": "Forschungsziele und Forschungsfragen",
+   "en": "Research aims and research questions",
+   "nl": "Onderzoeksdoelen en onderzoeksvragen",
+   "fr": "Objectifs et questions de recherche",
+   "es": "Objetivos y preguntas de investigación"
+  },
+  "pr_l_biocomm": {
+   "de": "Das Messsystem BioComm",
+   "en": "The BioComm measurement system",
+   "nl": "Het meetsysteem BioComm",
+   "fr": "Le système de mesure BioComm",
+   "es": "El sistema de medición BioComm"
+  },
+  "pr_l_initiator": {
+   "de": "Entstehung und Initiator",
+   "en": "Origins and initiator",
+   "nl": "Ontstaan en initiatiefnemer",
+   "fr": "Origine et initiateur",
+   "es": "Origen e iniciador"
+  },
+  "pr_l_worte": {
+   "de": "Persönliche Worte des Initiators",
+   "en": "A personal note from the initiator",
+   "nl": "Persoonlijke woorden van de initiatiefnemer",
+   "fr": "Quelques mots personnels de l’initiateur",
+   "es": "Unas palabras personales del iniciador"
+  },
+  "pr_l_unabhaengig": {
+   "de": "Unabhängige und ergebnisoffene Forschung",
+   "en": "Independent and open-ended research",
+   "nl": "Onafhankelijk en open onderzoek",
+   "fr": "Une recherche indépendante et sans résultat préétabli",
+   "es": "Investigación independiente y abierta en sus resultados"
+  },
+  "pr_l_beteiligung": {
+   "de": "Beteiligung und Unterstützung",
+   "en": "Participation and support",
+   "nl": "Meedoen en ondersteunen",
+   "fr": "Participation et soutien",
+   "es": "Participación y apoyo"
+  },
+  "pr_sb_de": {
+   "de": "Projektsteckbrief (PDF)",
+   "en": "Project profile in German (PDF)",
+   "nl": "Projectprofiel in het Duits (PDF)",
+   "fr": "Fiche de projet en allemand (PDF)",
+   "es": "Ficha del proyecto en alemán (PDF)"
+  },
+  "pr_sb_en": {
+   "de": "Projektsteckbrief auf Englisch (PDF)",
+   "en": "Project profile (PDF)",
+   "nl": "Projectprofiel in het Engels (PDF)",
+   "fr": "Fiche de projet en anglais (PDF)",
+   "es": "Ficha del proyecto en inglés (PDF)"
+  },
+  "pr_stand": {
+   "de": "Entwicklungsstand",
+   "en": "State of development",
+   "nl": "Stand van de ontwikkeling",
+   "fr": "État du développement",
+   "es": "Estado del desarrollo"
+  },
+  "pr_stand_mehr": {
+   "de": "Ausführlich: Wo wir stehen",
+   "en": "In detail: Where we stand",
+   "nl": "Uitgebreid: Waar we staan",
+   "fr": "En détail : Où nous en sommes",
+   "es": "En detalle: Dónde estamos"
+  },
+  "pr_bilder": {
+   "de": "Pressebilder und Logos",
+   "en": "Press images and logos",
+   "nl": "Persbeelden en logo’s",
+   "fr": "Images de presse et logos",
+   "es": "Imágenes de prensa y logotipos"
+  },
+  "pr_bilder_alle": {
+   "de": "Alle Pressebilder mit Angaben und Download",
+   "en": "All press images with details and downloads",
+   "nl": "Alle persbeelden met gegevens en download",
+   "fr": "Toutes les images de presse avec informations et téléchargement",
+   "es": "Todas las imágenes de prensa con datos y descarga"
+  },
+  "pr_bilder_keine": {
+   "de": "Zurzeit ist kein Bildmaterial zum Herunterladen freigegeben. Bildanfragen beantworten wir gerne persönlich.",
+   "en": "No images are currently released for download. We are happy to answer image requests personally.",
+   "nl": "Op dit moment is er geen beeldmateriaal vrijgegeven om te downloaden. Beeldaanvragen beantwoorden wij graag persoonlijk.",
+   "fr": "Aucune image n’est actuellement disponible au téléchargement. Nous répondons volontiers personnellement aux demandes d’images.",
+   "es": "Actualmente no hay imágenes disponibles para descargar. Con gusto respondemos personalmente a las solicitudes de imágenes."
+  },
+  "pr_medien": {
+   "de": "OpenMycoNet in den Medien",
+   "en": "OpenMycoNet in the media",
+   "nl": "OpenMycoNet in de media",
+   "fr": "OpenMycoNet dans les médias",
+   "es": "OpenMycoNet en los medios"
+  },
+  "pr_medien_text": {
+   "de": "Unabhängige Veröffentlichungen anderer über OpenMycoNet. Eigene Pressemitteilungen gehören nicht dazu.",
+   "en": "Independent publications by others about OpenMycoNet. Our own press releases are not included.",
+   "nl": "Onafhankelijke publicaties van anderen over OpenMycoNet. Onze eigen persberichten horen daar niet bij.",
+   "fr": "Publications indépendantes de tiers sur OpenMycoNet. Nos propres communiqués n’en font pas partie.",
+   "es": "Publicaciones independientes de terceros sobre OpenMycoNet. Nuestras propias notas de prensa no se incluyen."
+  },
+  "art_artikel": {
+   "de": "Artikel",
+   "en": "Article",
+   "nl": "Artikel",
+   "fr": "Article",
+   "es": "Artículo"
+  },
+  "art_interview": {
+   "de": "Interview",
+   "en": "Interview",
+   "nl": "Interview",
+   "fr": "Interview",
+   "es": "Entrevista"
+  },
+  "art_podcast": {
+   "de": "Podcast",
+   "en": "Podcast",
+   "nl": "Podcast",
+   "fr": "Podcast",
+   "es": "Pódcast"
+  },
+  "art_video": {
+   "de": "Video",
+   "en": "Video",
+   "nl": "Video",
+   "fr": "Vidéo",
+   "es": "Vídeo"
+  },
+  "zum_original": {
+   "de": "Zur Veröffentlichung",
+   "en": "View the publication",
+   "nl": "Naar de publicatie",
+   "fr": "Voir la publication",
+   "es": "Ver la publicación"
+  },
+  "pr_kontakt": {
+   "de": "Pressekontakt",
+   "en": "Press contact",
+   "nl": "Perscontact",
+   "fr": "Contact presse",
+   "es": "Contacto de prensa"
+  },
+  "pr_funktion": {
+   "de": "Initiator und Projektentwickler",
+   "en": "Initiator and project developer",
+   "nl": "Initiatiefnemer en projectontwikkelaar",
+   "fr": "Initiateur et développeur du projet",
+   "es": "Iniciador y desarrollador del proyecto"
+  },
+  "pr_telefon": {
+   "de": "Telefon",
+   "en": "Phone",
+   "nl": "Telefoon",
+   "fr": "Téléphone",
+   "es": "Teléfono"
+  },
+  "pr_mail": {
+   "de": "E-Mail",
+   "en": "Email",
+   "nl": "E-mail",
+   "fr": "E-mail",
+   "es": "Correo electrónico"
+  },
+  "pr_formular": {
    "de": "Kontaktformular",
-   "en": "contact form",
-   "nl": "contactformulier",
-   "fr": "formulaire de contact",
-   "es": "formulario de contacto"
+   "en": "Contact form",
+   "nl": "Contactformulier",
+   "fr": "Formulaire de contact",
+   "es": "Formulario de contacto"
+  },
+  "pr_weiteres": {
+   "de": "Weitere Materialien",
+   "en": "Further material",
+   "nl": "Overig materiaal",
+   "fr": "Autres documents",
+   "es": "Otros materiales"
+  },
+  "pr_weiteres_text": {
+   "de": "Broschüre, Musik und Buch zum Projekt",
+   "en": "Brochure, music and book about the project",
+   "nl": "Brochure, muziek en boek bij het project",
+   "fr": "Brochure, musique et livre autour du projet",
+   "es": "Folleto, música y libro del proyecto"
+  },
+  "pr_themen_text": {
+   "de": "Berichte anderer über Mykorrhiza-Netzwerke allgemein",
+   "en": "Reports by others on mycorrhizal networks in general",
+   "nl": "Berichten van anderen over mycorrhizanetwerken in het algemeen",
+   "fr": "Articles de tiers sur les réseaux mycorhiziens en général",
+   "es": "Informes de terceros sobre las redes micorrícicas en general"
+  },
+  "pm_zurueck": {
+   "de": "Alle Pressemitteilungen",
+   "en": "All press releases",
+   "nl": "Alle persberichten",
+   "fr": "Tous les communiqués",
+   "es": "Todas las notas de prensa"
+  },
+  "pm_pdf": {
+   "de": "Als PDF herunterladen",
+   "en": "Download as PDF",
+   "nl": "Als PDF downloaden",
+   "fr": "Télécharger en PDF",
+   "es": "Descargar en PDF"
+  },
+  "pm_kopieren": {
+   "de": "Text kopieren",
+   "en": "Copy text",
+   "nl": "Tekst kopiëren",
+   "fr": "Copier le texte",
+   "es": "Copiar texto"
+  },
+  "pm_kopiert": {
+   "de": "Kopiert",
+   "en": "Copied",
+   "nl": "Gekopieerd",
+   "fr": "Copié",
+   "es": "Copiado"
+  },
+  "pm_link": {
+   "de": "Link kopieren",
+   "en": "Copy link",
+   "nl": "Link kopiëren",
+   "fr": "Copier le lien",
+   "es": "Copiar enlace"
+  },
+  "pm_mail": {
+   "de": "Per E-Mail teilen",
+   "en": "Share by email",
+   "nl": "Per e-mail delen",
+   "fr": "Partager par e-mail",
+   "es": "Compartir por correo"
+  },
+  "pm_teilen": {
+   "de": "Teilen",
+   "en": "Share",
+   "nl": "Delen",
+   "fr": "Partager",
+   "es": "Compartir"
+  },
+  "pm_bild_laden": {
+   "de": "Pressebild herunterladen",
+   "en": "Download press image",
+   "nl": "Persbeeld downloaden",
+   "fr": "Télécharger l’image de presse",
+   "es": "Descargar imagen de prensa"
+  },
+  "pm_ueber": {
+   "de": "Über OpenMycoNet",
+   "en": "About OpenMycoNet",
+   "nl": "Over OpenMycoNet",
+   "fr": "À propos d’OpenMycoNet",
+   "es": "Sobre OpenMycoNet"
+  },
+  "pm_weitere_sprachen": {
+   "de": "Diese Mitteilung in anderen Sprachen",
+   "en": "This press release in other languages",
+   "nl": "Dit persbericht in andere talen",
+   "fr": "Ce communiqué dans d’autres langues",
+   "es": "Esta nota en otros idiomas"
+  },
+  "pm_archiv_hinweis": {
+   "de": "Archivierte Mitteilung. Sie gibt den Stand bei ihrer Veröffentlichung wieder.",
+   "en": "Archived press release. It reflects the situation at the time of publication.",
+   "nl": "Gearchiveerd persbericht. Het geeft de stand weer op het moment van publicatie.",
+   "fr": "Communiqué archivé. Il reflète la situation au moment de sa publication.",
+   "es": "Nota archivada. Refleja la situación en el momento de su publicación."
+  },
+  "pm_weg_titel": {
+   "de": "Diese Pressemitteilung ist nicht mehr verfügbar",
+   "en": "This press release is no longer available",
+   "nl": "Dit persbericht is niet meer beschikbaar",
+   "fr": "Ce communiqué n’est plus disponible",
+   "es": "Esta nota de prensa ya no está disponible"
+  },
+  "pm_weg_text": {
+   "de": "Wir haben die Mitteilung zurückgezogen. Bitte verwenden Sie frühere Fassungen nicht weiter.",
+   "en": "We have withdrawn this press release. Please do not use earlier versions.",
+   "nl": "Wij hebben dit persbericht ingetrokken. Gebruik eerdere versies alstublieft niet meer.",
+   "fr": "Nous avons retiré ce communiqué. Merci de ne plus utiliser les versions antérieures.",
+   "es": "Hemos retirado esta nota. Le rogamos que no utilice versiones anteriores."
+  },
+  "pm_adresse": {
+   "de": "Diese Mitteilung im Internet",
+   "en": "This press release online",
+   "nl": "Dit persbericht op internet",
+   "fr": "Ce communiqué en ligne",
+   "es": "Esta nota en Internet"
+  },
+  "pm_entwurf": {
+   "de": "ENTWURF – nicht veröffentlicht",
+   "en": "DRAFT – not published",
+   "nl": "CONCEPT – niet gepubliceerd",
+   "fr": "BROUILLON – non publié",
+   "es": "BORRADOR – no publicado"
+  },
+  "pm_seite": {
+   "de": "Seite",
+   "en": "Page",
+   "nl": "Pagina",
+   "fr": "Page",
+   "es": "Página"
+  },
+  "bi_seitentitel": {
+   "de": "Pressebilder und Logos – OpenMycoNet",
+   "en": "Press images and logos – OpenMycoNet",
+   "nl": "Persbeelden en logo’s – OpenMycoNet",
+   "fr": "Images de presse et logos – OpenMycoNet",
+   "es": "Imágenes de prensa y logotipos – OpenMycoNet"
+  },
+  "bi_lead1": {
+   "de": "Freigegebene Bilder und Logos für die Berichterstattung über OpenMycoNet, mit Urheber, Bildnachweis und Nutzungsbedingungen.",
+   "en": "Released images and logos for reporting on OpenMycoNet, with author, credit and terms of use.",
+   "nl": "Vrijgegeven beelden en logo’s voor berichtgeving over OpenMycoNet, met maker, bronvermelding en gebruiksvoorwaarden.",
+   "fr": "Images et logos autorisés pour les articles sur OpenMycoNet, avec auteur, crédit et conditions d’utilisation.",
+   "es": "Imágenes y logotipos autorizados para informar sobre OpenMycoNet, con autor, crédito y condiciones de uso."
+  },
+  "bi_lead2": {
+   "de": "Dass ein Bild hier zu sehen ist, ist keine allgemeine Nutzungserlaubnis. Es gelten die Bedingungen am jeweiligen Bild.",
+   "en": "The fact that an image is shown here does not constitute a general licence. The terms stated with each image apply.",
+   "nl": "Dat een beeld hier te zien is, is geen algemene toestemming voor gebruik. De voorwaarden bij het betreffende beeld gelden.",
+   "fr": "La présence d’une image sur cette page ne vaut pas autorisation générale d’utilisation. Les conditions indiquées pour chaque image s’appliquent.",
+   "es": "El hecho de que una imagen aparezca aquí no supone un permiso general de uso. Se aplican las condiciones indicadas en cada imagen."
+  },
+  "bi_lead3": {
+   "de": "An jedem Bild steht, wie es entstanden ist: Fotografie, technische Visualisierung, Simulation oder KI-generierte Illustration. Bei gezeigten Geräten steht auch der Entwicklungsstand dabei.",
+   "en": "Each image states how it was made: photograph, technical visualisation, simulation or AI-generated illustration. Where devices are shown, their state of development is given too.",
+   "nl": "Bij elk beeld staat hoe het is ontstaan: foto, technische visualisatie, simulatie of door AI gegenereerde illustratie. Bij afgebeelde apparaten staat ook de stand van de ontwikkeling.",
+   "fr": "Chaque image indique comment elle a été réalisée : photographie, visualisation technique, simulation ou illustration générée par IA. Pour les appareils représentés, l’état de développement est également précisé.",
+   "es": "En cada imagen se indica cómo se creó: fotografía, visualización técnica, simulación o ilustración generada por IA. Si se muestran dispositivos, también figura su estado de desarrollo."
+  },
+  "bi_urheber": {
+   "de": "Urheber",
+   "en": "Author",
+   "nl": "Maker",
+   "fr": "Auteur",
+   "es": "Autor"
+  },
+  "bi_nachweis": {
+   "de": "Bildnachweis",
+   "en": "Credit",
+   "nl": "Bronvermelding",
+   "fr": "Crédit",
+   "es": "Crédito"
+  },
+  "bi_nutzung": {
+   "de": "Nutzung",
+   "en": "Terms of use",
+   "nl": "Gebruik",
+   "fr": "Utilisation",
+   "es": "Uso"
+  },
+  "bi_datei": {
+   "de": "Datei",
+   "en": "File",
+   "nl": "Bestand",
+   "fr": "Fichier",
+   "es": "Archivo"
+  },
+  "bi_ki": {
+   "de": "Erzeugt mit",
+   "en": "Generated with",
+   "nl": "Gemaakt met",
+   "fr": "Généré avec",
+   "es": "Generado con"
+  },
+  "bi_frei": {
+   "de": "Honorarfrei für redaktionelle Berichte über OpenMycoNet, mit Bildnachweis und ohne Verfremdung. Werbung nur nach Zustimmung.",
+   "en": "Free of charge for editorial reports on OpenMycoNet, with credit and without alteration. Advertising only with prior consent.",
+   "nl": "Kosteloos voor redactionele berichten over OpenMycoNet, met bronvermelding en zonder bewerking. Reclame alleen na toestemming.",
+   "fr": "Utilisation gratuite pour des articles rédactionnels sur OpenMycoNet, avec mention du crédit et sans modification. Publicité uniquement avec accord préalable.",
+   "es": "Uso gratuito para informaciones periodísticas sobre OpenMycoNet, con mención del crédito y sin alteraciones. Publicidad solo con autorización previa."
+  },
+  "bi_anfrage": {
+   "de": "Nur auf Anfrage.",
+   "en": "On request only.",
+   "nl": "Alleen op aanvraag.",
+   "fr": "Uniquement sur demande.",
+   "es": "Solo previa solicitud."
+  },
+  "bi_laden": {
+   "de": "Herunterladen",
+   "en": "Download",
+   "nl": "Downloaden",
+   "fr": "Télécharger",
+   "es": "Descargar"
+  },
+  "bi_fragen": {
+   "de": "Nutzung anfragen",
+   "en": "Request use",
+   "nl": "Gebruik aanvragen",
+   "fr": "Demander l’utilisation",
+   "es": "Solicitar el uso"
+  },
+  "zur_presse": {
+   "de": "Zur Übersicht Presse & Medien",
+   "en": "Back to Press & media",
+   "nl": "Naar het overzicht Pers & media",
+   "fr": "Retour à Presse et médias",
+   "es": "Volver a Prensa y medios"
+  },
+  "th_seitentitel": {
+   "de": "Berichte über Mykorrhiza-Netzwerke – OpenMycoNet",
+   "en": "Press coverage of mycorrhizal networks – OpenMycoNet",
+   "nl": "Persberichten over mycorrhizanetwerken – OpenMycoNet",
+   "fr": "Articles sur les réseaux mycorhiziens – OpenMycoNet",
+   "es": "Informes sobre redes micorrícicas – OpenMycoNet"
   },
   "medien_verweis": {
-   "de": "Was andere über Pilznetzwerke berichten, sammeln wir auf der Seite Presse.",
-   "en": "What others report about fungal networks is collected on our Press page.",
-   "nl": "Wat anderen over schimmelnetwerken berichten, verzamelen we op de pagina Pers.",
-   "fr": "Ce que d’autres écrivent sur les réseaux fongiques est rassemblé sur notre page Presse.",
-   "es": "Lo que otros cuentan sobre las redes de hongos lo reunimos en la página Prensa."
-  },
-  "medien_link": {
-   "de": "Presse",
-   "en": "Press",
-   "nl": "Pers",
-   "fr": "Presse",
-   "es": "Prensa"
+   "de": "Pressemitteilungen, Pressebilder und Hintergrundinformationen stehen unter Presse & Medien.",
+   "en": "Press releases, press images and background information can be found under Press & media.",
+   "nl": "Persberichten, persbeelden en achtergrondinformatie staan onder Pers & media.",
+   "fr": "Les communiqués, les images de presse et les informations de fond se trouvent sous Presse et médias.",
+   "es": "Las notas de prensa, las imágenes y la información de fondo están en Prensa y medios."
   }
  }
 }

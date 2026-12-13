@@ -183,13 +183,6 @@
    "fr": "Nos Hyphists",
    "es": "Nuestros Hyphists"
   },
-  "medien": {
-   "de": "Medien",
-   "en": "Media",
-   "nl": "Media",
-   "fr": "Médias",
-   "es": "Medios"
-  },
   "kontakt": {
    "de": "Kontakt",
    "en": "Contact",
@@ -289,11 +282,11 @@
    "es": "Volver arriba"
   },
   "presse": {
-   "de": "Presse",
-   "en": "Press",
-   "nl": "Pers",
-   "fr": "Presse",
-   "es": "Prensa"
+   "de": "Presse & Medien",
+   "en": "Press & media",
+   "nl": "Pers & media",
+   "fr": "Presse et médias",
+   "es": "Prensa y medios"
   },
   "sprachhinweis_text": {
    "de": "Diese Seite gibt es auch auf Deutsch.",

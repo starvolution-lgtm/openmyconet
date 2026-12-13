@@ -163,8 +163,8 @@ def pressebild_loeschen(bild_id):
 @admin_bp.route(f'{BASIS}/<int:bild_id>/datei/<name>')
 @login_required
 def pressebild_datei(bild_id, name):
-    """Ansicht fuer den Admin, auch ohne Freigabe. Die oeffentliche Auslieferung kommt mit P3 und geht nur ueber
-    presse_bilder.oeffentliche_datei()."""
+    """Ansicht fuer den Admin, auch ohne Freigabe. Die oeffentliche Auslieferung steht in
+    omn/presse_seite.py und geht nur ueber presse_bilder.oeffentliche_datei()."""
     gefunden = PB.datei(_bild(bild_id), name)
     if gefunden is None:
         abort(404)

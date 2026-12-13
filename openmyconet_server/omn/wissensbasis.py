@@ -294,7 +294,7 @@ SEITEN = [
     ("ueber-openmyconet", "ueber_openmyconet", "uo_titel", None, ()),
     ("unsere-sporists", "unterstuetzer", "sp_titel", ("sp_",), ()),
     ("unsere-hyphists", "unterstuetzer", "hy_titel", ("hy_",), ()),
-    ("presse", "presse", "titel", ("lead", "anfrage_"), ()),   # 30.11.2026
+    ("presse", "presse", "pr_titel", ("pr_lead", "ueber_"), ()),   # 13.12.2026
 ]
 
 # Seitenbausteine ohne Inhalt (Navigation, Knöpfe, Datumszeile)

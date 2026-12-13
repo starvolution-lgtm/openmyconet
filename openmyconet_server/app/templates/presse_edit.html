@@ -30,6 +30,19 @@
         <option value="es" {% if eintrag.sprache == 'es' %}selected{% endif %}>Español</option>
     </select>
 
+    <label>Worüber wird berichtet?</label>
+    <select name="bezug">
+        {% for wert, name in bezuege.items() %}<option value="{{ wert }}"{% if wert == eintrag.bezug %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+    </select>
+    <p class="u-muted-note">„OpenMycoNet“ nur für unabhängige Berichte anderer. Eigene Pressemitteilungen auf Portalen wie openPR gehören als Portal-Link zur Mitteilung, nicht hierher.</p>
+
+    <label>Art der Veröffentlichung</label>
+    <select name="art">
+        {% for wert, name in arten.items() %}<option value="{{ wert }}"{% if wert == eintrag.art %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+    </select>
+
     <label>Anreißertext (2-3 Sätze)</label>
     <textarea name="anreissertext" rows="4" placeholder="Eigene kurze Einordnung, kein Zitat aus dem Original" required>{{ eintrag.anreissertext }}</textarea>
     <p class="u-muted-note">⚠️ Bitte nur eine eigene, kurze Einordnung schreiben — kein wörtliches Zitat und keinen Ausschnitt aus dem Originalartikel übernehmen, auch nicht verkürzt.</p>

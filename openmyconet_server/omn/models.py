@@ -360,6 +360,10 @@ class Presseeintrag(db.Model):
     sprache = db.Column(db.String(10), default='de')
     veroeffentlicht = db.Column(db.Boolean, default=False, index=True)
     erstellt_am = db.Column(db.DateTime, default=utcnow)
+    # Stufe P3: 'openmyconet' = unabhaengiger Bericht ueber das Projekt, 'thema' = Mykorrhiza allgemein. Eigene
+    # Mitteilungen auf Portalen gehoeren nie hierher (PressemitteilungLink).
+    bezug = db.Column(db.String(12), nullable=False, default='thema', server_default='thema')
+    art = db.Column(db.String(12), nullable=False, default='artikel', server_default='artikel')  # artikel|interview|podcast|video
 
 class Pressekandidat(db.Model):
     """Von der GDELT-Suche automatisch gefundene, noch nicht freigegebene Presse-

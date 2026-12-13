@@ -1,0 +1,58 @@
+{#- Pressebilder (/presse/bilder, Stufe P3). Nur freigegebene Bilder; Angaben aus presse_seite.bild_ansicht(). -#}
+{% extends 'site/kombi_base.html' %}
+{% import 'site/_presse_makros.html' as PM %}
+{%- set T = seitentexte('presse') -%}
+{%- set lang = current_lang() -%}
+{% block title %}{{ T('bi_seitentitel') }}{% endblock %}
+{% block meta_description %}{{ T('bi_lead1') }}{% endblock %}
+{% block hreflang %}{{ PM.sprachseite(T, T('bi_seitentitel'), T('bi_lead1'), '/presse/bilder', lang) }}{% endblock %}
+{% block robots %}<meta name="robots" content="{{ 'index, follow' if bilder else 'noindex, follow' }}">{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/presse_seite.css') }}">
+{% endblock %}
+{% block body_class %} unterseite seite-klein seite-presse{% endblock %}
+{% block content %}
+<div class="zone ton-dunkel von-dunkel zone-einstieg">
+  <div class="u-kopf ws-kopf kl-kopf">
+    <p class="marke"><a href="/presse{{ mit_lang }}">{{ T('pr_titel') }}</a></p>
+    <h1 id="titel">{{ T('pr_bilder') }}</h1>
+    <div class="u-lead"><p>{{ T('bi_lead1') }}</p></div>
+  </div>
+</div>
+<div class="zone ton-papier von-dunkel wechsel zone-artikel">
+<div class="ps-rahmen">
+  <div class="ps-hinweis"><p><b>{{ T('bi_lead2') }}</b></p><p>{{ T('bi_lead3') }}</p></div>
+  {% if bilder %}
+  <ul class="ps-galerie">
+    {%- for b in bilder %}{% set fremd = b.text_sprache != lang %}
+    <li id="bild-{{ b.id }}">
+      <figure>
+        <div class="ps-bild">{{ PM.bild(b, lang, '(max-width:900px) 92vw, 540px', loop.index > 2) }}</div>
+        <figcaption>
+          <p class="ps-kennung">{{ b.kennzeichnung }}</p>
+          <h2{% if fremd %} lang="{{ b.text_sprache }}"{% endif %}>{{ b.text.titel if b.text }}</h2>
+          {% if b.text %}<p{% if fremd %} lang="{{ b.text_sprache }}"{% endif %}>{{ b.text.unterschrift }}</p>
+          {% if b.text.beschreibung %}<p{% if fremd %} lang="{{ b.text_sprache }}"{% endif %}>{{ b.text.beschreibung }}</p>{% endif %}{% endif %}
+          <dl>
+            <div><dt>{{ T('bi_urheber') }}</dt><dd>{{ b.urheber }}</dd></div>
+            <div><dt>{{ T('bi_nachweis') }}</dt><dd>{{ b.nachweis }}</dd></div>
+            {% if b.ki_werkzeug %}<div><dt>{{ T('bi_ki') }}</dt><dd>{{ b.ki_werkzeug }}</dd></div>{% endif %}
+            <div><dt>{{ T('bi_nutzung') }}</dt><dd{% if b.nutzung_sprache and b.nutzung_sprache != lang %} lang="{{ b.nutzung_sprache }}"{% endif %}>{{ b.nutzung }}</dd></div>
+            {% if b.datei %}<div><dt>{{ T('bi_datei') }}</dt><dd>{{ b.datei }}</dd></div>{% endif %}
+          </dl>
+          <p>{% if b.laden %}<a class="ps-knopf" href="{{ b.laden }}" download>{{ T('bi_laden') }}<span class="pr-vorleser">: {{ b.text.titel if b.text }}</span></a>
+            {%- else %}<a class="ps-knopf" href="/presse{{ mit_lang }}#pressekontakt">{{ T('bi_fragen') }}<span class="pr-vorleser">: {{ b.text.titel if b.text }}</span></a>{% endif %}</p>
+        </figcaption>
+      </figure>
+    </li>
+    {%- endfor %}
+  </ul>
+  {% else %}<p class="pr-leer">{{ T('pr_bilder_keine') }}</p>{% endif %}
+  {{ PM.kontaktblock(T, kontakt, mit_lang) }}
+  <p class="pr-link"><a href="/presse{{ mit_lang }}">← {{ T('zur_presse') }}</a></p>
+</div>
+</div>
+{% endblock %}

@@ -1,81 +1,136 @@
-{#- Presse (/presse). Seit 29.11.2026 im neuen Grundgerüst (Robby: neu gestalten + verlinken; vorher letzte Seite auf
-    site/base.html). Texte: omn/daten/seiten/presse.json (5 Sprachen). Einträge aus der Tabelle presseeintrag (Admin
-    /admin/presse, nie automatisch veröffentlicht); Titel und Quelle stehen in der Sprache des Artikels, der Anreißer
-    ist unsere eigene Einordnung. Sprachfilter als Links (kein Skript nötig). -#}
+{#- Presse & Medien (/presse, Stufe P3, 13.12.2026; Routen omn/presse_seite.py). Eigene Mitteilungen und unabhängige
+    Berichte stehen in getrennten Abschnitten; „In den Medien“ erscheint erst mit Einträgen (Robby 13.12.2026). Die Berichte
+    über Mykorrhiza allgemein (früher hier) stehen auf /presse/themenberichte. Texte: omn/daten/seiten/presse.json. -#}
 {% extends 'site/kombi_base.html' %}
+{% import 'site/_presse_makros.html' as PM %}
 {%- set T = seitentexte('presse') -%}
 {%- set lang = current_lang() -%}
-{%- set mit_lang = '' if lang == 'de' else '&lang=' ~ lang -%}
 {% block title %}{{ T('seitentitel') }}{% endblock %}
 {% block meta_description %}{{ T('beschreibung') }}{% endblock %}
-{% block hreflang %}
-<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/presse">
-{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="https://www.openmyconet.de/presse?lang={{ l }}">
-{% endfor %}<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/presse">
-<link id="canonical" rel="canonical" href="https://www.openmyconet.de/presse{% if lang != 'de' %}?lang={{ lang }}{% endif %}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.openmyconet.de/presse">
-<meta property="og:title" content="{{ T('seitentitel') }}">
-<meta property="og:description" content="{{ T('beschreibung') }}">
-<meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OpenMycoNet — Citizen Science für Mykorrhiza-Netzwerke">
-<meta property="og:locale" content="{{ {'de':'de_DE','en':'en_US','nl':'nl_NL','fr':'fr_FR','es':'es_ES'}[lang] }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ T('seitentitel') }}">
-<meta name="twitter:description" content="{{ T('beschreibung') }}">
-<meta name="twitter:image" content="https://www.openmyconet.de/og-image.jpg">
-{% endblock %}
+{% block hreflang %}{{ PM.sprachseite(T, T('seitentitel'), T('beschreibung'), '/presse', lang) }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/wo_wir_stehen.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">
+<link rel="stylesheet" href="{{ asset('seiten/presse_seite.css') }}">
 {% endblock %}
-{% block body_class %} unterseite seite-klein{% endblock %}
+{% block body_class %} unterseite seite-klein seite-presse{% endblock %}
+{% macro mitteilungsliste(liste) %}
+<ol class="pr-liste">
+  {%- for f in liste %}{% set fremd = f.sprache != lang %}
+  <li class="pr-artikel">
+    <p class="pr-meta"><time datetime="{{ P.berlin(f.veroeffentlicht_am).date().isoformat() }}">{{ P.berlin(f.veroeffentlicht_am).strftime(datumsform) }}</time>
+      {%- if fremd %} · {{ T('pr_sprache') }}: <span lang="{{ f.sprache }}">{{ SPRACHNAMEN[f.sprache] }}</span>{% endif %}</p>
+    <h3{% if fremd %} lang="{{ f.sprache }}"{% endif %}><a href="{{ mitteilung_url(f) }}">{{ f.oeff_titel }}</a></h3>
+    <p class="pr-einordnung"{% if fremd %} lang="{{ f.sprache }}"{% endif %}>{{ f.oeff_teaser }}</p>
+  </li>
+  {%- endfor %}
+</ol>
+{% endmacro %}
 {% block content %}
 <div class="zone ton-dunkel von-dunkel zone-einstieg">
-  <div class="u-kopf ws-kopf kl-kopf">
+  <div class="u-kopf ws-kopf kl-kopf ps-kopf">
     <p class="marke">{{ T('marke') }}</p>
-    <h1 id="titel">{{ T('titel') }}</h1>
+    <h1 id="titel">{{ T('pr_titel') }}</h1>
     <div class="u-lead">
-      <p>{{ T('lead1') }}</p>
-      <p>{{ T('lead2')|verlinke(T('quellen_link'), '/quellen') }}</p>
+      <p>{{ T('pr_lead1') }}</p>
+      <p>{{ T('pr_lead2') }}</p>
+      <p>{{ T('pr_lead3') }}</p>
     </div>
+    <nav class="u-inhalt" aria-label="{{ seitentexte('mitmachen')('auf_dieser_seite') }}">
+      <ol>
+        <li><a href="#mitteilungen">{{ T('pr_mitteilungen') }}</a></li>
+        <li><a href="#projekt">{{ T('pr_info') }}</a></li>
+        <li><a href="#bilder">{{ T('pr_bilder') }}</a></li>
+        {% if medien %}<li><a href="#medien">{{ T('pr_medien') }}</a></li>{% endif %}
+        <li><a href="#pressekontakt">{{ T('pr_kontakt') }}</a></li>
+      </ol>
+    </nav>
   </div>
 </div>
 <div class="zone ton-papier von-dunkel wechsel zone-artikel">
-<div class="kl-rahmen pr-rahmen">
-  <nav class="pr-filter" aria-label="{{ T('filter_label') }}">
-    <p class="kl-marke" id="pr-filter-titel">{{ T('filter_label') }}</p>
-    <ul aria-labelledby="pr-filter-titel">
-      <li><a href="/presse{% if lang != 'de' %}?lang={{ lang }}{% endif %}"{% if not filter_sprache %} aria-current="true"{% endif %}>{{ T('filter_alle') }}</a></li>
-      {%- for code, name in sprachen %}
-      <li><a href="/presse?sprache={{ code }}{{ mit_lang }}" lang="{{ code }}"{% if filter_sprache == code %} aria-current="true"{% endif %}>{{ name }}</a></li>
+<div class="ps-rahmen">
+
+  <section id="mitteilungen" aria-labelledby="mitteilungen-titel">
+    <h2 class="kl-h2" id="mitteilungen-titel">{{ T('pr_mitteilungen') }}</h2>
+    {% if aktuell %}{{ mitteilungsliste(aktuell) }}{% else %}<p class="pr-leer">{{ T('pr_keine') }}</p>{% endif %}
+    {% if archiv %}
+    <details class="ps-archiv">
+      <summary>{{ T('pr_archiv') }}</summary>
+      {{ mitteilungsliste(archiv) }}
+    </details>
+    {% endif %}
+  </section>
+
+  <section id="projekt" aria-labelledby="projekt-titel">
+    <h2 class="kl-h2" id="projekt-titel">{{ T('pr_info') }}</h2>
+    {% if steckbriefe %}
+    <p class="ps-knoepfe">
+      {%- for href, key, groesse in steckbriefe %}
+      <a class="ps-knopf{{ ' ps-haupt' if loop.first }}" href="{{ href }}" download>↓ {{ T(key) }} <small>{{ groesse }}</small></a>
+      {%- endfor %}
+    </p>
+    {% endif %}
+    <div class="ps-kurz">
+      <h3>{{ T('pr_kurz') }}</h3>
+      <div data-kopie-teil="kurz"><p>{{ T('ueber_1') }}</p><p>{{ T('ueber_2') }}</p></div>
+      <p><button type="button" class="ps-knopf" hidden data-kopie="kurz" data-fertig="{{ T('pm_kopiert') }}">{{ T('pm_kopieren') }}</button></p>
+    </div>
+    <div class="ps-zwei">
+      <div>
+        <h3>{{ T('pr_hintergrund') }}</h3>
+        <ul class="ps-links">
+          {%- for href, key in [('/was-wir-herausfinden', 'pr_l_fragen'), ('/biocomm', 'pr_l_biocomm'), ('/ueber-openmyconet#entstehung', 'pr_l_initiator'), ('/ueber-den-initiator', 'pr_l_worte'), ('/ueber-openmyconet#unabhaengigkeit', 'pr_l_unabhaengig'), ('/mitmachen', 'pr_l_beteiligung')] %}
+          <li><a href="{{ href }}">{{ T(key) }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ T('pr_stand') }} <small>({{ stand.stand }})</small></h3>
+        <dl class="ps-stand">
+          {%- for b in stand.bereiche %}
+          <div><dt>{{ b.titel }}</dt><dd>{{ b.status }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <p class="pr-link"><a href="{{ stand.seite }}">{{ T('pr_stand_mehr') }} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bilder" aria-labelledby="bilder-titel">
+    <h2 class="kl-h2" id="bilder-titel">{{ T('pr_bilder') }}</h2>
+    {% if bilder %}
+    <ul class="ps-bilder">
+      {%- for b in bilder %}
+      <li>
+        <a class="ps-bild" href="/presse/bilder{{ mit_lang }}#bild-{{ b.id }}">{{ PM.bild(b, lang, '(max-width:700px) 92vw, 360px') }}</a>
+        <p class="ps-bildtitel"{% if b.text_sprache != lang %} lang="{{ b.text_sprache }}"{% endif %}>{{ b.text.titel if b.text }}</p>
+        <p class="ps-kennung">{{ b.kennzeichnung }}</p>
+      </li>
       {%- endfor %}
     </ul>
-  </nav>
+    <p class="pr-link"><a href="/presse/bilder{{ mit_lang }}">{{ T('pr_bilder_alle') }} →</a></p>
+    {% else %}<p class="pr-leer">{{ T('pr_bilder_keine') }}</p>{% endif %}
+  </section>
 
-  {% if presse_liste %}
-  <ol class="pr-liste">
-    {%- for e in presse_liste %}
-    <li class="pr-artikel">
-      <p class="pr-meta"><span lang="{{ e.sprache }}">{{ e.quelle }}</span>{% if e.datum %} · <time datetime="{{ e.datum.isoformat() }}">{{ e.datum.strftime(datumsformat) }}</time>{% endif %} · {{ e.sprache|upper }}</p>
-      <h2 lang="{{ e.sprache }}"><a href="{{ e.url|sichere_url }}" target="_blank" rel="noopener">{{ e.titel }}</a></h2>
-      <p class="pr-einordnung"><span class="kl-marke">{{ T('einordnung') }}</span> {{ e.anreissertext }}</p>
-      <p class="pr-link"><a href="{{ e.url|sichere_url }}" target="_blank" rel="noopener">{{ T('zum_artikel') }} →<span class="pr-vorleser"> ({{ T('neuer_tab') }})</span></a></p>
-    </li>
-    {%- endfor %}
-  </ol>
-  {% else %}
-  <p class="pr-leer">{{ T('leer_filter') if filter_sprache else T('leer') }}</p>
+  {% if medien %}
+  <section id="medien" aria-labelledby="medien-titel">
+    <h2 class="kl-h2" id="medien-titel">{{ T('pr_medien') }}</h2>
+    <p>{{ T('pr_medien_text') }}</p>
+    {{ PM.berichtliste(T, medien, lang, datumsform, true) }}
+  </section>
   {% endif %}
 
-  <section class="pr-anfrage" aria-labelledby="pr-anfrage-titel">
-    <h2 class="kl-h2" id="pr-anfrage-titel">{{ T('anfrage_titel') }}</h2>
-    <p>{{ T('anfrage_text')|verlinke(T('kontakt_link'), '/kontakt?anliegen=presse' ~ mit_lang ~ '#kontakt-form') }}</p>
+  {{ PM.kontaktblock(T, kontakt, mit_lang) }}
+
+  <section aria-labelledby="weiteres-titel">
+    <h2 class="kl-h2" id="weiteres-titel">{{ T('pr_weiteres') }}</h2>
+    <ul class="ps-links">
+      <li><a href="/medien.html">{{ T('pr_weiteres_text') }}</a></li>
+      {% if themen_da %}<li><a href="/presse/themenberichte{{ mit_lang }}">{{ T('pr_themen_text') }}</a></li>{% endif %}
+    </ul>
   </section>
 </div>
 </div>
 {% endblock %}
+{% block scripts %}<script src="{{ asset('seiten/presse.js') }}" defer></script>{% endblock %}

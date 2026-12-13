@@ -24,6 +24,7 @@
   {%- if fassung.veroeffentlicht_am %} · veröffentlicht {{ P.berlin(fassung.veroeffentlicht_am).strftime('%d.%m.%Y') }}{% endif %}
   {%- if fassung.geaendert_am %} · öffentlich geändert {{ P.berlin(fassung.geaendert_am).strftime('%d.%m.%Y') }}{% endif %}
   {%- if fassung.geprueft_am %} · Übersetzung geprüft {{ P.berlin(fassung.geprueft_am).strftime('%d.%m.%Y') }}{% endif %}</span></p>
+{% if oeffentlich %}<p class="info">Öffentlich: <a href="/presse/mitteilungen/{{ fassung.slug }}" target="_blank" rel="noopener">Seite</a> · <a href="/presse/mitteilungen/{{ fassung.slug }}/pdf" target="_blank" rel="noopener">PDF</a></p>{% endif %}
 {% if offen %}<p class="msg">Öffentlich gilt weiter der bisherige Text. Deine Änderungen werden erst sichtbar, wenn du sie geprüft und übernommen hast.</p>{% endif %}
 {% if oeffentlich and fassung.oeff_bild and not P.oeffentliches_bild(fassung) %}<p class="err">Die Freigabe des öffentlichen Bildes wurde zurückgenommen. Die Mitteilung erscheint ohne Bild.</p>{% endif %}
 {% if P.original_geaendert(fassung) %}
@@ -65,6 +66,7 @@
   <legend>Prüfen und veröffentlichen</legend>
   <p class="info">Vorschau und Prüfung zeigen den zuletzt gespeicherten Stand.</p>
   <a class="btn pm-zweit" href="{{ url_for('admin.pressemitteilung_vorschau', fassung_id=fassung.id) }}" target="_blank" rel="noopener">👁 Vorschau</a>
+  <a class="btn pm-zweit" href="{{ url_for('admin.pressemitteilung_pdf', fassung_id=fassung.id) }}" target="_blank" rel="noopener">PDF (Entwurf)</a>
   {% if not oeffentlich or offen %}
   <a class="btn" href="{{ url_for('admin.pressemitteilung_pruefen', fassung_id=fassung.id) }}">{{ 'Änderungen prüfen' if offen else 'Prüfen und veröffentlichen' }}</a>
   {% endif %}

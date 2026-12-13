@@ -118,7 +118,7 @@ Unterschrift absichtlich nur 300 px (nicht druckfähig), Originalscan nie auf de
   `seiten/klein_seiten.css` – Inhalt an der gemeinsamen linken Kante (1180er-Raster), Textspalte 760 px.
 - **Kästen**: zwei feste Innenabstände für alle Unterseiten (`kombi-rahmen.css`, Block „Einheitliche
   Innenabstände“): Hinweiskästen 18/22 px, große Einschübe 26/32 px. Neue Kastenklassen dort ergänzen.
-- **Presse** `/presse`: `omn/daten/seiten/presse.json`, Sprachfilter als Links, Einträge aus `presseeintrag`.
+- **Presse & Medien** `/presse`: seit 13.12.2026 Hauptbereich mit Unterseiten, siehe „Öffentlicher Pressebereich“ unten.
 - **Unterstützer**: Startseite + Leiste „Unterstützt von“ zeigen Sporists **und** Hyphists gemeinsam
   (`zufalls_unterstuetzer`), `rel="sponsored"` nur bei Sporists; Hyphists mit Logo, Fachgebiet (`kat_*` in
   `unterstuetzer.json`), Beschreibung und Link. Logos in festem Feld (SVG ohne eigene Breite wurde 0 px).
@@ -143,8 +143,8 @@ CI vorher erfundene Stände an (`tools/transparenz_testdaten.py`). Datenschutz: 
 müssen gleich `RECHTSTEXTE['stand']` sein (Test).
 
 ## Eigene Pressemitteilungen (Stufe P1, 13.12.2026)
-Konzept + Freigabe im Kontrollzentrum `03_Website_Backend/Presse_Ausbau/`, Umsetzung in Stufen P1–P4. **P1 = nur Admin**
-(`/admin/presse/mitteilungen`), noch keine öffentliche Seite. Regeln in `omn/presse.py`, Routen in
+Konzept + Freigabe im Kontrollzentrum `03_Website_Backend/Presse_Ausbau/`, Umsetzung in Stufen P1–P4. **P1 = Admin-Teil**
+(`/admin/presse/mitteilungen`). Regeln in `omn/presse.py`, Routen in
 `omn/admin/pressemitteilungen.py`, Tests `tests/test_pressemitteilungen.py`.
 - Tabellen `pressemitteilung`, `pressemitteilung_fassung` (je Sprache, eigener Status entwurf/veroeffentlicht/archiviert),
   `pressemitteilung_link` (Portale wie openPR). Strikt getrennt von `presseeintrag` (Berichte Dritter).
@@ -159,14 +159,14 @@ Konzept + Freigabe im Kontrollzentrum `03_Website_Backend/Presse_Ausbau/`, Umset
 - **Vor P3:** Was im Admin schon „Veröffentlicht“ ist, wird mit P3 sofort öffentlich → vorher durchsehen.
 
 ## Pressebilder (Stufe P2, 13.12.2026)
-Nur Admin (`/admin/presse/bilder`), Regeln + Dateien `omn/presse_bilder.py`, Routen `omn/admin/pressebilder.py`, Tests
+Admin-Teil (`/admin/presse/bilder`), Regeln + Dateien `omn/presse_bilder.py`, Routen `omn/admin/pressebilder.py`, Tests
 `tests/test_pressebilder.py`. Tabellen `pressebild`, `pressebild_text` (je Sprache); `pressemitteilung_fassung.bild_id` =
 Arbeitsstand, `oeff_bild_id` = öffentlich.
 - Ablage `instance/uploads/presse/<zufall>/` (in der Sicherung enthalten). `quelle` + `vorschau` nur für den Admin;
   `download`, `web-480/960/1600`, `og` entstehen erst bei der **Freigabe** und werden bei der **Rücknahme gelöscht**.
 - **Öffentlich nur über** `presse.oeffentliches_bild(fassung)` (Seite, PDF, Open Graph, strukturierte Daten) und
-  `presse_bilder.oeffentliche_datei(bild, name)` (Auslieferung). P3: Adressen **ohne Dateiendung** und `no-store`/kurzer
-  Cache (nginx hält `.jpg` 30 Tage), `/presse` in `sw.js` ausnehmen.
+  `presse_bilder.oeffentliche_datei(bild, name)` (Auslieferung). Adressen **ohne Dateiendung** und `no-cache`
+  (nginx hält `.jpg` 30 Tage); `/presse` ist in `sw.js` ausgenommen.
 - Hochladen entfernt alle versteckten Angaben; Freigabe schreibt Urheber, Nachweis, Nutzung, KI-Quelle (EXIF + XMP) hinein.
 - **Bildart** (`art`) und **Entwicklungsstand** sind getrennt; beide stehen immer sichtbar am Bild (`pb_art_*`, `pb_stand_*`
   in `presse.json`). Freigegebene Bilder sind gesperrt, nur Texte weiterer Sprachen lassen sich ergänzen (Superadmin).
@@ -175,3 +175,22 @@ Arbeitsstand, `oeff_bild_id` = öffentlich.
 „Menü“-Knopf bis **1120 px** (`kombi.css` + `kombi-rahmen.css`, gleiche Schwelle), 1121–1280 px engere Abstände, der übrige
 Seitenaufbau schaltet weiter bei 980 px um. Vorher lief der Kopf bis ~1160 px rechts über den Rand (FR/ES am breitesten).
 Neuer oder längerer Menüpunkt → in allen 5 Sprachen bei 1121 px nachmessen (`scrollWidth` ≤ `clientWidth`, einzeilig).
+
+## Öffentlicher Pressebereich (Stufe P3, 13.12.2026)
+Routen + Daten `omn/presse_seite.py` (Blueprint `presse_seite`), PDF `omn/presse_pdf.py`, Vorlagen `site/presse*.html`,
+`site/pressemitteilung.html`, `site/_presse_makros.html`, Texte `omn/daten/seiten/presse.json`, Tests `tests/test_presse_seite.py`.
+- `/presse` (Übersicht), `/presse/mitteilungen/<slug>` + `/pdf`, `/presse/bilder` + `/presse/bilder/<id>/<name>`,
+  `/presse/themenberichte` (Berichte Dritter über Mykorrhiza allgemein; 404 ohne Einträge). Menüpunkt „Presse & Medien“
+  zeigt auf `/presse`, `/medien.html` ist von dort verlinkt.
+- `presseeintrag.bezug`: `thema` (Themenberichte) oder `openmyconet` (Abschnitt „OpenMycoNet in den Medien“, erscheint nur mit
+  veröffentlichten Einträgen); `art` = Artikel/Interview/Podcast/Video.
+- Eine Mitteilungsseite ist komplett in der Sprache ihrer Fassung, Sprachwahl und hreflang zeigen nur sichtbare Fassungen
+  (`sprach_ziele` in `kombi_base.html`). Entwurf/unbekannt 404, zurückgenommen 410 ohne Inhalt (auch PDF), archiviert bleibt.
+- Das PDF wird bei jedem Abruf aus `oeff_*` erzeugt, nie gespeichert; Schrift Roboto (`omn/daten/schriften/`, Apache 2.0).
+  SVG-Logos fehlen im PDF und als Vorschaubild für soziale Netzwerke. Admin: „PDF (Entwurf)“ mit Aufdruck.
+  Seitenumbruch: Bild wird nur verkleinert (`BILDHOEHEN`), wenn dadurch eine Seite wegfällt; Zwischenüberschriften stehen nie
+  allein am Seitenende; „Über OpenMycoNet“ und Pressekontakt bleiben je für sich zusammen.
+- Pressekontakt kommt aus `RECHTSTEXTE['fakten']`. **Presse-Adresse: einzige Stelle `PRESSE_MAIL` in `omn/presse_seite.py`**
+  (None = kontakt@); `presse@openmyconet.de` erst eintragen, wenn das Postfach eingerichtet und getestet ist (Test anpassen). Textbaustein „Über OpenMycoNet“ = `ueber_1`/`ueber_2` (an Projektstand anpassen!).
+- Sitemap + `/llms.txt` nehmen sichtbare Mitteilungen automatisch auf. Audit: `tools/presse_testdaten.py` (nur CI/lokal,
+  in `deploy-exclude.txt` ausgeschlossen). Steckbrief-Knöpfe erscheinen nur, wenn die PDFs auf dem Server liegen.

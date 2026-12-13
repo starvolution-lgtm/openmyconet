@@ -382,6 +382,8 @@ def fehlt_noch(bild):
         fehlt.append('Entwicklungsstand des gezeigten Geräts')
     if bild.format == 'svg' and bild.art and bild.art != 'logo':
         fehlt.append('Bildart „Logo oder Grafik“ (SVG geht nur für Logos)')
+    if bild.format == 'svg' and bild.nutzung == 'anfrage':
+        fehlt.append('andere Nutzungsbedingung (eine SVG-Datei lässt sich nicht nur als Vorschau zeigen)')
     de = text(bild, 'de')
     fehlt += [f'{TEXT_NAMEN[f]} (Deutsch)' for f in PFLICHTTEXTE if de is None or not getattr(de, f)]
     return fehlt

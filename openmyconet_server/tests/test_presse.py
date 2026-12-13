@@ -42,7 +42,7 @@ def test_presse_seite_zeigt_nur_veroeffentlichte(client, app):
     _presseeintrag(app, titel='Veroeffentlicht', veroeffentlicht=True)
     _presseeintrag(app, titel='Entwurf', url='https://example.com/entwurf', veroeffentlicht=False)
 
-    resp = client.get('/presse')
+    resp = client.get('/presse/themenberichte')
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
     assert 'Veroeffentlicht' in html
@@ -53,36 +53,34 @@ def test_presse_seite_sprachfilter(client, app):
     _presseeintrag(app, titel='Deutscher Artikel', sprache='de')
     _presseeintrag(app, titel='English Article', url='https://example.com/en', sprache='en')
 
-    resp = client.get('/presse', query_string={'sprache': 'en'})
+    resp = client.get('/presse/themenberichte', query_string={'sprache': 'en'})
     html = resp.get_data(as_text=True)
     assert 'English Article' in html
     assert 'Deutscher Artikel' not in html
 
 
-def test_presse_seite_zeigt_disclaimer(client):
-    resp = client.get('/presse')
+def test_presse_seite_zeigt_disclaimer(client, app):
+    _presseeintrag(app)
+    resp = client.get('/presse/themenberichte')
     html = resp.get_data(as_text=True)
     assert 'keine wissenschaftliche Bestätigung' in html
 
 
-def test_presse_seite_im_neuen_grundgeruest_und_verlinkt(client):
-    """29.11.2026: letzte Seite vom alten Grundgerüst (site/base.html) umgezogen, jetzt verlinkt (Fuß + Medienseite)."""
-    html = client.get('/presse').get_data(as_text=True)
-    assert 'class="stil-kombi' in html and 'id="hauptmenue"' in html
-    assert 'Noch haben wir keine Presseberichte aufgenommen' in html
-    assert '/kontakt?anliegen=presse#kontakt-form' in html
-    assert 'href="/presse"' in client.get('/kontakt').get_data(as_text=True)      # Fußzeile
-    assert 'href="/presse"' in client.get('/medien.html').get_data(as_text=True)
-    en = client.get('/presse?lang=en').get_data(as_text=True)
+def test_themenseite_nur_mit_eintraegen(client, app):
+    """Seit 13.12.2026 (Stufe P3) stehen die allgemeinen Berichte unter /presse/themenberichte; /presse ist der neue
+    Hauptbereich (tests/test_presse_seite.py)."""
+    _presseeintrag(app, veroeffentlicht=False)
+    assert client.get('/presse/themenberichte').status_code == 404
+    _presseeintrag(app, url='https://example.com/2')
+    en = client.get('/presse/themenberichte?lang=en').get_data(as_text=True)
     assert 'Press coverage of mycorrhizal networks' in en and 'href="/quellen">References</a>' in en
-    assert '/kontakt?anliegen=presse&amp;lang=en#kontakt-form' in en
 
 
 def test_presse_sprachfilter_nur_bekannte_sprachen(client, app):
     _presseeintrag(app, titel='Deutscher Artikel', sprache='de')
-    html = client.get('/presse', query_string={'sprache': "x' or 1=1"}).get_data(as_text=True)
+    html = client.get('/presse/themenberichte', query_string={'sprache': "x' or 1=1"}).get_data(as_text=True)
     assert 'Deutscher Artikel' in html                     # unbekannter Filter = alle
-    html = client.get('/presse', query_string={'sprache': 'fr'}).get_data(as_text=True)
+    html = client.get('/presse/themenberichte', query_string={'sprache': 'fr'}).get_data(as_text=True)
     assert 'In dieser Sprache gibt es noch keine Presseberichte.' in html
     assert 'aria-current="true">Français' in html
 
@@ -127,7 +125,15 @@ def test_presse_admin_anlegen_und_bearbeiten(client, app, superadmin):
     assert resp.status_code == 302
 
     with app.app_context():
-        assert Presseeintrag.query.get(eintrag.id).veroeffentlicht is True
+        e = Presseeintrag.query.get(eintrag.id)
+        assert e.veroeffentlicht is True and (e.bezug, e.art) == ('thema', 'artikel')
+
+    client.post(f'/admin/presse/edit/{eintrag.id}', data={
+        'titel': 'Neuer Artikel', 'url': 'https://example.com/neu', 'quelle': 'Quelle X', 'anreissertext': 'E.',
+        'sprache': 'de', 'bezug': 'openmyconet', 'art': 'video'})
+    with app.app_context():
+        e = Presseeintrag.query.get(eintrag.id)
+        assert (e.bezug, e.art) == ('openmyconet', 'video')
 
 
 def test_presse_admin_loeschen(client, app, superadmin):

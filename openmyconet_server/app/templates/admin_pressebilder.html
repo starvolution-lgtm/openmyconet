@@ -5,8 +5,8 @@
 
 {% block content %}
 {% set reiter = 'bilder' %}{% include '_presse_reiter.html' %}
-<p class="u-muted-text">Bilder für Mitteilungen und Redaktionen. Öffentlich ist ein Bild erst nach der Freigabe. Die
-öffentliche Bildseite folgt in Stufe P3.</p>
+<p class="u-muted-text">Bilder für Mitteilungen und Redaktionen. Mit der Freigabe steht ein Bild sofort auf der
+öffentlichen Seite <a href="/presse/bilder" target="_blank" rel="noopener">Pressebilder</a>.</p>
 <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.pressebild_hochladen') }}">
   <label for="pb-datei">Neues Bild: JPG, PNG oder WebP bis 12 MB, SVG nur für Logos. Für openPR quer (3:2) und mindestens 1600 Pixel breit.</label>
   <input type="file" id="pb-datei" name="datei" accept=".jpg,.jpeg,.png,.webp,.svg" required>

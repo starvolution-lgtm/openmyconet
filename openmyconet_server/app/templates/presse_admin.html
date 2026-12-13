@@ -42,6 +42,19 @@
         <option value="es" {% if vorbefuellt.sprache == 'es' %}selected{% endif %}>Español</option>
     </select>
 
+    <label>Worüber wird berichtet?</label>
+    <select name="bezug">
+        {% for wert, name in bezuege.items() %}<option value="{{ wert }}"{% if wert == 'thema' %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+    </select>
+    <p class="u-muted-note">„OpenMycoNet“ nur für unabhängige Berichte anderer. Eigene Pressemitteilungen auf Portalen wie openPR gehören als Portal-Link zur Mitteilung, nicht hierher.</p>
+
+    <label>Art der Veröffentlichung</label>
+    <select name="art">
+        {% for wert, name in arten.items() %}<option value="{{ wert }}"{% if wert == 'artikel' %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+    </select>
+
     <label>Anreißertext (2-3 Sätze)</label>
     <textarea name="anreissertext" rows="4" placeholder="Eigene kurze Einordnung, kein Zitat aus dem Original — was berichtet die Quelle, warum ist es für OpenMycoNet relevant." required></textarea>
     <p class="u-muted-note">⚠️ Bitte nur eine eigene, kurze Einordnung schreiben — kein wörtliches Zitat und keinen Ausschnitt aus dem Originalartikel übernehmen, auch nicht verkürzt.</p>
@@ -61,6 +74,7 @@
         <th>Sprache</th>
         <th>Titel</th>
         <th>Quelle</th>
+        <th>Bericht über</th>
         <th>Status</th>
         <th></th>
     </tr>
@@ -70,6 +84,7 @@
         <td>{{ eintrag.sprache }}</td>
         <td>{{ eintrag.titel }}</td>
         <td>{{ eintrag.quelle }}</td>
+        <td>{{ 'OpenMycoNet' if eintrag.bezug == 'openmyconet' else 'Thema allgemein' }}</td>
         <td>{{ '✓ veröffentlicht' if eintrag.veroeffentlicht else 'Entwurf' }}</td>
         <td>
             <a class="u-mr-8" href="{{ url_for('admin.presse_edit', presse_id=eintrag.id) }}">Bearbeiten</a>
