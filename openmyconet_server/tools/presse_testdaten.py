@@ -37,17 +37,25 @@ BILDER = [
 
 
 def anlegen():
+    """Mit Sperre: einziger Weg beim Aufruf des Skripts."""
+    from omn.extensions import db
+    from omn.models import Pressebild, Pressemitteilung
+    if db.engine.dialect.name != 'sqlite':
+        raise SystemExit('Abbruch: keine lokale SQLite-Datenbank – erfundene Mitteilungen gehören nie auf den Server.')
+    if Pressemitteilung.query.first() or Pressebild.query.first():
+        raise SystemExit('Abbruch: Es gibt schon Mitteilungen oder Bilder.')
+    _schreiben()
+
+
+def _schreiben():
+    """Ohne Sperre, nur fuer die Tests (laufen in der CI auch gegen eine leere PostgreSQL-Testdatenbank)."""
     from PIL import Image, ImageDraw
     from werkzeug.datastructures import FileStorage
 
     from omn import presse as P
     from omn import presse_bilder as PB
     from omn.extensions import db
-    from omn.models import Pressebild, Pressemitteilung, PressemitteilungFassung
-    if db.engine.dialect.name != 'sqlite':
-        raise SystemExit('Abbruch: keine lokale SQLite-Datenbank – erfundene Mitteilungen gehören nie auf den Server.')
-    if Pressemitteilung.query.first() or Pressebild.query.first():
-        raise SystemExit('Abbruch: Es gibt schon Mitteilungen oder Bilder.')
+    from omn.models import Pressemitteilung, PressemitteilungFassung
     bilder = []
     for angaben, texte, farbe in BILDER:
         bild = Image.new('RGB', (1800, 1200), '#efe9da')

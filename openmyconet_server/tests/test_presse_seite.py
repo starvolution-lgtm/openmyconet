@@ -24,7 +24,7 @@ DE, EN = '/presse/mitteilungen/beispiel', '/presse/mitteilungen/example'
 @pytest.fixture()
 def daten(app):
     with app.app_context():
-        presse_testdaten.anlegen()
+        presse_testdaten._schreiben()
         yield
 
 
@@ -299,11 +299,16 @@ def test_serviceworker_laesst_presse_aus():
     assert "reqPath === '/presse' || reqPath.indexOf('/presse/') === 0) return" in js
 
 
-def test_testdaten_nie_auf_dem_server(monkeypatch):
+def test_testdaten_nie_auf_dem_server(app, monkeypatch):
     monkeypatch.delenv('CI', raising=False)
     monkeypatch.setattr(sys, 'argv', ['x'])
     with pytest.raises(SystemExit):
         presse_testdaten.main()
+    with app.app_context():
+        monkeypatch.setattr(db.engine.dialect, 'name', 'postgresql')
+        with pytest.raises(SystemExit, match='SQLite'):
+            presse_testdaten.anlegen()
+        assert Pressemitteilung.query.count() == 0
 
 
 def test_beispielinhalte_werden_nicht_ausgeliefert():
