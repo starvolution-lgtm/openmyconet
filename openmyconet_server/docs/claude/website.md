@@ -176,12 +176,17 @@ Arbeitsstand, `oeff_bild_id` = öffentlich.
 Seitenaufbau schaltet weiter bei 980 px um. Vorher lief der Kopf bis ~1160 px rechts über den Rand (FR/ES am breitesten).
 Neuer oder längerer Menüpunkt → in allen 5 Sprachen bei 1121 px nachmessen (`scrollWidth` ≤ `clientWidth`, einzeilig).
 
+## Roman „Das letzte Korn“ / „The Last Grain“ (14.12.2026)
+`/medien.html#buch` bietet immer beide Ausgaben an: `Das_letzte_Korn_DE.pdf`, `The_Last_Grain_EN.pdf` (serververwaltet, nicht
+im Git, **vor** dem Deploy nach `app/static/` auf Staging + Prod laden). Neue Fassung = Datei gleichen Namens überschreiben.
+Die alte Adresse `Das letzte Korn_Komplett_down.pdf` leitet auf die deutsche Ausgabe um.
+
 ## Öffentlicher Pressebereich (Stufe P3, 13.12.2026)
 Routen + Daten `omn/presse_seite.py` (Blueprint `presse_seite`), PDF `omn/presse_pdf.py`, Vorlagen `site/presse*.html`,
 `site/pressemitteilung.html`, `site/_presse_makros.html`, Texte `omn/daten/seiten/presse.json`, Tests `tests/test_presse_seite.py`.
 - `/presse` (Übersicht), `/presse/mitteilungen/<slug>` + `/pdf`, `/presse/bilder` + `/presse/bilder/<id>/<name>`,
   `/presse/themenberichte` (Berichte Dritter über Mykorrhiza allgemein; 404 ohne Einträge). Menüpunkt „Presse & Medien“
-  zeigt auf `/presse`, `/medien.html` ist von dort verlinkt.
+  zeigt auf `/presse`, `/medien.html` hat seit 14.12.2026 wieder einen eigenen Menüpunkt „Medien“ (dazu Fußzeile).
 - `presseeintrag.bezug`: `thema` (Themenberichte) oder `openmyconet` (Abschnitt „OpenMycoNet in den Medien“, erscheint nur mit
   veröffentlichten Einträgen); `art` = Artikel/Interview/Podcast/Video.
 - Eine Mitteilungsseite ist komplett in der Sprache ihrer Fassung, Sprachwahl und hreflang zeigen nur sichtbare Fassungen

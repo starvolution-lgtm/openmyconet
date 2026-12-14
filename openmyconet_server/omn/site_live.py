@@ -192,6 +192,13 @@ def medien():
     return render_template('site/medien.html', current_page='medien')
 
 
+# Alte Adresse des Romans (bis 14.12.2026): Lesezeichen und Suchtreffer bekommen die ueberarbeitete Fassung,
+# auch wenn die alte Datei noch auf dem Server liegt (eigene Route geht der Static-Auslieferung vor).
+@site_live_bp.route('/Das letzte Korn_Komplett_down.pdf')
+def buch_alte_adresse():
+    return redirect('/Das_letzte_Korn_DE.pdf', code=301)
+
+
 @site_live_bp.route('/wie-wir-arbeiten')
 def wie_wir_arbeiten():
     return _weiter('site_live.wie_wir_forschen')

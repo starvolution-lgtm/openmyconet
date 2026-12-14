@@ -11,6 +11,12 @@
   'fr': 'OpenMycoNet_Brochure_Le_reseau_invisible_FR.pdf',
   'es': 'OpenMycoNet_Folleto_La_red_invisible_ES.pdf'
 } %}
+{#- Roman: deutsche + englische Ausgabe (14.12.2026). Seitensprache zuerst, NL/FR/ES: Englisch zuerst. PDFs serververwaltet. -#}
+{% set buch_ausgaben = {
+  'de': {'datei': 'Das_letzte_Korn_DE.pdf', 'text': 'Deutsche Ausgabe'},
+  'en': {'datei': 'The_Last_Grain_EN.pdf', 'text': 'English edition'}
+} %}
+{% set buch_folge = ['de', 'en'] if current_lang() == 'de' else ['en', 'de'] %}
 {% set broschuere_other_lang = {'de': 'Andere Sprache:', 'en': 'Other language:', 'nl': 'Andere taal:', 'fr': 'Autre langue :', 'es': 'Otro idioma:'} %}
 
 {% block title %}{{ t('h1_medien')|striptags }} – OpenMycoNet{% endblock %}
@@ -364,16 +370,21 @@ Listen to the Forest.</div>
       </figure>
       <div class="me-buch-text">
         <p class="marke">{{ t('buch_label') }}</p>
-        <h2><em>Das letzte Korn</em></h2>
+        <h2><em>{% if current_lang() == 'en' %}The Last Grain{% else %}<span lang="de">Das letzte Korn</span>{% endif %}</em></h2>
         <p class="me-buch-desc">{{ t('buch_desc') }}</p>
         <p>{{ t('buch_teaser_text') | safe }}</p>
-        <p class="me-aktion"><a href="{{ asset('Das letzte Korn_Komplett_down.pdf') }}" download class="mm-knopf me-knopf">{{ t('buch_btn') | replace('↓ ', '') }}</a></p>
+        <p class="me-buch-wahl" id="buch-wahl">{{ t('buch_btn') | replace('↓ ', '') }}:</p>
+        <ul class="me-ausgaben" aria-labelledby="buch-wahl">
+          {%- for l in buch_folge %}
+          <li><a href="{{ asset(buch_ausgaben[l].datei) }}" download hreflang="{{ l }}" lang="{{ l }}" class="mm-knopf me-knopf{% if not loop.first %} me-knopf-zweit{% endif %}">{{ buch_ausgaben[l].text }}</a></li>
+          {%- endfor %}
+        </ul>
         <p class="me-hinweis">{{ t('buch_note') }}</p>
       </div>
     </div>
   </section>
 
-  {#- Verweis auf „Presse & Medien“; diese Seite ist seit 13.12.2026 deren Unterseite #}
+  {#- Verweis auf „Presse & Medien“; diese Seite hat seit 14.12.2026 wieder einen eigenen Menüpunkt #}
   {%- set P = seitentexte('presse') %}
   <section class="kapitel u-kapitel me-presse" aria-label="{{ P('marke') }}">
     <p class="me-hinweis">{{ P('medien_verweis')|verlinke(P('pr_titel'), '/presse') }}</p>

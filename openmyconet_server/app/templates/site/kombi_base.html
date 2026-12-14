@@ -113,6 +113,7 @@
           {{ punkt('/ueber-den-initiator', 'persoenliche_worte', 'ueber-den-initiator') }}
           {{ punkt('/unsere-sporists', 'unsere_sporists', 'unsere-sporists') }}
           {{ punkt('/unsere-hyphists', 'unsere_hyphists', 'unsere-hyphists') }}
+          {{ punkt('/medien.html', 'medien', 'medien') }}
           {{ punkt('/presse', 'presse', 'presse') }}
           {% if transparenz_verlinkt() %}<li><a href="/finanzen-und-transparenz"{% if seite == 'finanzen' %} aria-current="page"{% endif %}>{{ seitentexte('finanzen')('menue') }}</a></li>{% endif %}
           {{ punkt('/kontakt', 'kontakt', 'kontakt') }}
@@ -161,6 +162,7 @@
       <li><a href="/quellen">{{ R('quellen') }}</a></li>
       <li><a href="/biocomm/datenlabor">{{ R('datenlabor') }}</a></li>
       <li><a href="/status">{{ R('status') }}</a></li>
+      <li><a href="/medien.html">{{ R('medien') }}</a></li>
       <li><a href="/presse">{{ seitentexte('presse')('marke') }}</a></li>
       {%- if transparenz_verlinkt() %}
       <li><a href="/finanzen-und-transparenz">{{ seitentexte('finanzen')('menue') }}</a></li>

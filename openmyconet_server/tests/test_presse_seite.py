@@ -288,7 +288,8 @@ def test_medienberichte_getrennt(client, app):
 def test_menue_und_medienseite(client):
     html = _text(client, '/presse')
     menue = html.split('id="hauptmenue"')[1].split('</nav>')[0]
-    assert '<a href="/presse" aria-current="page">Presse &amp; Medien</a>' in menue and '/medien.html' not in menue
+    assert '<a href="/presse" aria-current="page">Presse &amp; Medien</a>' in menue
+    assert '<a href="/medien.html">Medien</a>' in menue          # eigener Menuepunkt (wieder seit 14.12.2026)
     assert 'href="/medien.html"' in html
     en = _text(client, '/medien.html?lang=en')
     assert '<link rel="canonical" href="https://www.openmyconet.de/medien.html?lang=en">' in en and 'href="/presse"' in en
