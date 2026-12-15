@@ -187,6 +187,8 @@ Einträge gehen in den Prompt). Prüfunterlage `docs/themen_uebersetzung_rechtsp
 - **Berechtigung liegt beim Aufrufer:** `austausch_suchen(bereiche, …)` durchsucht nur die uebergebenen
   Austausche (Nutzer: `austausch_bereiche_von`, Admin: alle). `themen.suchen()` nimmt nur Sichtbares (Gebiet,
   Diskussion, Beitrag; nicht Entferntes). Es gibt bewusst **keine** gemeinsame Suche ueber beide Bereiche.
+- **Wo:** Nutzerseite `/austausch` oben ueber dem Verlauf (Ergebnis statt Verlauf); Admin in der Liste (alle Austausche)
+  und seit 15.12.2026 direkt im Verlauf der Detailseite (Karte `#nachrichten`, nur Nachrichten dieses Austauschs).
 - **Durchsucht:** Austausch = Titel/Themenueberblick, Nachrichten, Dateinamen, Aufgaben (nur wenn eingeschaltet);
   Themenraeume = Titel/Beschreibung, Beitraege, Dateinamen, dazu die **vorhandene** Uebersetzung der
   Seitensprache. Die Suche loest nie eine neue Uebersetzung aus. Dateiinhalte werden nicht durchsucht.

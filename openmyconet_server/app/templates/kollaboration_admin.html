@@ -1,5 +1,5 @@
 {% extends "admin_base.html" %}
-{% from "_such_makros.html" import etiketten, aendern, waehlen %}
+{% from "_such_makros.html" import such_formular, trefferzahl, etiketten, aendern, waehlen %}
 {% set techn = modus == 'technisch' %}
 {% set fach = modus == 'austausch' %}
 {# Austausch: Name der eingeladenen Person statt „Fachkontakt“ (nur Admin-Seite; Autor ist bisher
@@ -77,14 +77,22 @@
 </div>
 {% endif %}
 
-<div class="karte">
+<div class="karte" id="nachrichten">
     <h2>{{ 'Vertrauliche Nachrichten' if fach else 'Kommentare' }}</h2>
+    {# Suche direkt im Verlauf (15.12.2026), nur Fachlicher Austausch; die Adresse springt zurueck zu dieser Karte #}
+    {% set gesucht = fach and such.aktiv %}
+    {% if fach and such.gesamt %}
+    {{ such_formular(url_for('admin.austausch_detail', austausch_id=austausch.id) ~ '#nachrichten', such,
+                     tx('suche_feld_austausch'), tx, 'de', aktiv=gesucht) }}
+    {% if gesucht %}{{ trefferzahl(kommentare|length, tx) }}{% endif %}
+    {% endif %}
     {% for k in kommentare %}
     <div class="ka-4" id="nachricht-{{ k.id }}">
-        <small><strong>{{ 'Team' if k.autor == 'team' else partner_label }}</strong> · {{ k.erstellt_am.strftime('%d.%m.%Y %H:%M') }}</small>
-        <p class="ka-5">{{ k.text }}</p>
+        <small><strong>{{ 'Team' if k.autor == 'team' else partner_label }}</strong> · {{ k.erstellt_am.strftime('%d.%m.%Y %H:%M') }}
+            {%- if gesucht %} · <a href="{{ url_for('admin.austausch_detail', austausch_id=austausch.id) }}#nachricht-{{ k.id }}">{{ tx('suche_im_verlauf') }}</a>{% endif %}</small>
+        <p class="ka-5">{{ markieren(k.text, such.worte) if gesucht else k.text }}</p>
         {% for anhang in k.anhaenge %}
-        <div><small>📎 <a href="{{ url_for('admin.kollaboration_datei', anhang_id=anhang.id) }}">{{ anhang.originalname or anhang.dateiname }}</a> ({{ (anhang.groesse / 1024) | round | int }} KB)</small></div>
+        <div><small>📎 <a href="{{ url_for('admin.kollaboration_datei', anhang_id=anhang.id) }}">{{ markieren(anhang.originalname or anhang.dateiname, such.worte) if gesucht else (anhang.originalname or anhang.dateiname) }}</a> ({{ (anhang.groesse / 1024) | round | int }} KB)</small></div>
         {% endfor %}
         {% if fach %}
         <div class="su-fuss">
@@ -94,7 +102,7 @@
         {% endif %}
     </div>
     {% else %}
-    <p>Noch keine Kommentare.</p>
+    {% if not gesucht %}<p>Noch keine Kommentare.</p>{% endif %}
     {% endfor %}
 
     <form class="u-mt-1" method="post" enctype="multipart/form-data">

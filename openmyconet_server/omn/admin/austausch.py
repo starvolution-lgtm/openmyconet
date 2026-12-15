@@ -179,14 +179,22 @@ def austausch_detail(austausch_id):
         return redirect(url_for('admin.austausch_detail', austausch_id=a.id,
                                 _anchor=kollaboration.sprungmarke(request.form)))
     nachricht = fehler = None
+    kommentare = kollaboration.kommentare_fuer(a)
+    # Suche im Verlauf: nur Nachrichten dieses Austauschs, Reihenfolge wie im Verlauf
+    frage, auswahl = suche.frage_lesen(request.args), schlagworte.filter_lesen(request.args)
+    such = {'q': frage, 'auswahl': auswahl, 'aktiv': bool(frage or auswahl), 'waehlbar': schlagworte.waehlbar(),
+            'worte': suche.woerter(frage), 'gesamt': len(kommentare)}
+    if such['aktiv']:
+        gefunden = {k.id for e in suche.austausch_suchen([a], frage, auswahl) for k in e['kommentare']}
+        kommentare = [k for k in kommentare if k.id in gefunden]
     return render_template(
         'austausch_admin_detail.html',
         modus='austausch', kontext=a, titel_kontext=a.titel, austausch=a,
         aufgaben=kollaboration.aufgaben_fuer(a),
-        kommentare=kollaboration.kommentare_fuer(a),
+        kommentare=kommentare, such=such, markieren=suche.markieren,
         nachricht=nachricht, fehler=fehler, sprachen=SPRACHNAMEN,
         zu_pruefen=aus.inaktiv_zu_pruefen(a), loeschsperre_aktiv=aus.loeschsperre_aktiv(a),
-        start=_start_anzeige(a), vorwort_fassung=VORWORT_FASSUNG, waehlbar=schlagworte.waehlbar(), tx=_tx,
+        start=_start_anzeige(a), vorwort_fassung=VORWORT_FASSUNG, waehlbar=such['waehlbar'], tx=_tx,
     )
 
 

@@ -313,6 +313,39 @@ def test_admin_sucht_ueber_alle_austausche(client, app, superadmin):
     assert 'Firmware' in _html(client, f'/admin/austausch/{b.id}')
 
 
+def test_admin_sucht_direkt_im_verlauf(client, app, superadmin):
+    """Suchfeld in der Detailseite: nur Nachrichten DIESES Austauschs, markiert, mit Sprung in den Verlauf."""
+    _, a = _person()
+    _, b = _person('andere@example.com', titel='Anderes')
+    w = _wort('Firmware')
+    k1 = _nachricht(a, 'Die <b>Sonde</b> ist da', worte=[w])
+    k2 = _nachricht(a, 'Guten Morgen', datei='Sonde_Rev4.csv')
+    k3 = _nachricht(a, 'Etwas anderes')
+    fremd = _nachricht(b, 'Sonde im fremden Austausch')
+    pfad = f'/admin/austausch/{a.id}'
+    assert client.get(pfad + '?q=sonde').status_code in (302, 401, 403)
+    eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
+
+    def ids(html):
+        return re.findall(r'id="nachricht-([0-9]+)"', html)
+    html = _html(client, pfad)
+    assert ids(html) == [str(k.id) for k in (k1, k2, k3)] and f'action="{pfad}#nachrichten"' in html
+    html = _html(client, pfad + '?q=sonde')
+    assert ids(html) == [str(k1.id), str(k2.id)] and '2 Treffer' in html
+    assert '&lt;b&gt;<mark>Sonde</mark>' in html and '<mark>Sonde</mark>_Rev4.csv' in html
+    assert f'{pfad}#nachricht-{k1.id}' in html and fremd.text not in html
+    assert ids(_html(client, f'{pfad}?thema={w.id}')) == [str(k1.id)]
+    html = _html(client, pfad + '?q=gibtesnicht')
+    assert ids(html) == [] and 'Noch keine Kommentare' not in html and 'name="text"' in html
+
+
+def test_admin_detail_ohne_nachrichten_ohne_suchfeld(client, app, superadmin):
+    _, a = _person()
+    eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
+    html = _html(client, f'/admin/austausch/{a.id}')
+    assert 'su-formular' not in html and 'Noch keine Kommentare' in html
+
+
 def test_admin_verwaltet_projekte_und_themen(client, app, superadmin):
     eingeloggt(client, 'superadmin_test', 'sehr-geheim-123')
     client.post('/admin/schlagworte/neu', data={'art': 'projekt', 'name_de': 'BioComm', 'reihenfolge': '5'})
