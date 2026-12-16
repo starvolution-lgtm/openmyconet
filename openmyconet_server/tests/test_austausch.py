@@ -1139,3 +1139,16 @@ def test_gleicher_text_nach_anderem_beitrag_wird_gespeichert(client, app, supera
     client.post(f'/admin/austausch/{a.id}', data={'action': 'kommentar_neu', 'text': 'Noch etwas'})
     client.post(f'/admin/austausch/{a.id}', data={'action': 'kommentar_neu', 'text': 'Danke!'})
     assert Kommentar.query.filter_by(austausch_id=a.id, autor='team').count() == 3
+
+
+def test_serviceworker_speichert_austausch_und_themen_nie():
+    """Vertrauliche Seiten duerfen nach dem Abmelden nicht im Offline-Speicher des Geraets liegen."""
+    from pathlib import Path
+    js = (Path(__file__).resolve().parent.parent / 'app/static/sw.js').read_text(encoding='utf-8')
+    for zeile in (
+        "if (reqPath === '/austausch' || reqPath.indexOf('/austausch/') === 0) return;",
+        "if (reqPath.indexOf('/themen') === 0) return;",
+        "if (/^\\/(confirm|abmelden|newsletter)\\//.test(reqPath)) return;",
+        "reqPath.indexOf('/login/') === 0",
+    ):
+        assert zeile in js and js.index(zeile) < js.index('e.respondWith('), zeile

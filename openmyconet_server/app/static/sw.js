@@ -1,5 +1,5 @@
 // OpenMycoNet Service Worker — Offline-Fähigkeit
-const CACHE = 'openmyconet-v38';
+const CACHE = 'openmyconet-v39';
 
 // Nach wie vielen ms ein haengender Netzwerk-Request abgebrochen wird. Ohne
 // dieses Limit blockiert ein "cache first, dann fetch" bei schlechtem Mobilfunk
@@ -65,7 +65,14 @@ self.addEventListener('fetch', function(e) {
   // im Browser-Cache ablegen (v32: mit dem Versionswechsel fliegen auch schon
   // gecachte /mcc-Seiten raus).
   if (reqPath === '/mcc' || reqPath.indexOf('/mcc/') === 0) return;
-  if (reqPath === '/login' || reqPath === '/logout') return;
+  if (reqPath === '/login' || reqPath.indexOf('/login/') === 0 || reqPath === '/logout') return;
+  // Fachlicher Austausch und Themenraeume samt Dateien (v39): vertrauliche Inhalte duerfen
+  // nach dem Abmelden nicht auf dem Geraet liegen bleiben. Mit dem Versionswechsel werden
+  // auch schon gespeicherte Kopien geloescht. '/themen' deckt '/themen-folgen-beenden/' mit ab.
+  if (reqPath === '/austausch' || reqPath.indexOf('/austausch/') === 0) return;
+  if (reqPath.indexOf('/themen') === 0) return;
+  // Persoenliche Links aus Mails: der Zugangscode steht in der Adresse.
+  if (/^\/(confirm|abmelden|newsletter)\//.test(reqPath)) return;
   // Foerderer-Formulare (Antrag/Kooperation) sind dynamische, teils mehrsprachig
   // per Query gesteuerte Seiten mit POST-Redirect-GET -- nie aus dem Cache, immer
   // frisch ans Netzwerk (analog /admin, /dashboard).

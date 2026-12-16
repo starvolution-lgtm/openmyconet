@@ -210,3 +210,6 @@ Einträge gehen in den Prompt). Prüfunterlage `docs/themen_uebersetzung_rechtsp
   bestehende Zuordnungen bleiben.
 - Suchwoerter stehen in der Adresse (GET) und damit 14 Tage im Server-Log (Datenschutzerklaerung Abschnitt 2);
   in der Datenbank werden sie nicht gespeichert.
+- **Offline-Speicher (seit 16.12.2026):** `app/static/sw.js` speichert `/austausch*`, `/themen*`, `/login/*` und die
+  persoenlichen Mail-Links (`/confirm/`, `/abmelden/`, `/newsletter/`) nie auf dem Geraet. Neue geschuetzte
+  Adresse ausserhalb dieser Pfade und `/dashboard` → dort ergaenzen und `CACHE` hochzaehlen.
