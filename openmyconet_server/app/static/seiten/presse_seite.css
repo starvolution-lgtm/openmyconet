@@ -3,6 +3,11 @@
 .seite-presse .ps-kopf .u-lead{grid-column:auto}
 .ps-rahmen{max-width:var(--breit);margin:0 auto;padding:1.4rem var(--rand) 3.4rem}
 .ps-rahmen>section{margin:0 0 3rem;scroll-margin-top:76px}
+/* Eigene Mitteilungen auf eigener Fläche, weitere Bereiche mit kräftiger Linie (Robby 16.12.2026) */
+.ps-rahmen>#mitteilungen{margin-bottom:3.6rem;padding:1.5rem 1.8rem 1.1rem;background:#fffdf8;border:1px solid var(--linie);border-left:6px solid var(--akzent);box-shadow:0 6px 22px rgba(27,42,33,.07)}
+.ps-rahmen>#mitteilungen .pr-artikel:last-child{border-bottom:0}
+.ps-rahmen>#mitteilungen .pr-liste:last-child{margin-bottom:0!important}
+.ps-rahmen>section+section{padding-top:1.5rem;border-top:2px solid #2b6a45}
 .ps-rahmen>section>p,.ps-rahmen .pr-liste,.ps-rahmen .pr-leer,.ps-hinweis{max-width:760px}
 .ps-rahmen .pr-liste,.ps-rahmen .pr-leer{margin-bottom:1rem!important}
 .seite-presse h3{font:400 1.25rem/1.3 'Playfair Display',Georgia,serif;color:var(--stark);margin:0 0 .6rem}
@@ -66,6 +71,7 @@
   .ps-bilder{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:520px){
+  .ps-rahmen>#mitteilungen{padding:1.1rem 1rem .8rem}
   .ps-bilder{grid-template-columns:1fr}
   .ps-galerie dl div{grid-template-columns:1fr;gap:0}
 }
