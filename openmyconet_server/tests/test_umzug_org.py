@@ -131,13 +131,16 @@ def test_zwei_meldungen_derselben_zahlung_eine_buchung(app, zahlungen_frei):
 
 _UMGESCHALTET = r'''
 import json, os, re, sys, tempfile
+from types import SimpleNamespace
 from omn import adressen, create_app
 from omn.config import TestConfig
 from omn.extensions import db, mail
-from omn.models import News, Nutzer
+from omn import dashboard, foerderer, spam_schutz, themen_mails
+from omn.models import Diskussion, Foerderer, News, Nutzer, ThemenAbo, Themengebiet, Zahlungseingang
 from omn.zeit import utcnow
 
 tmp = tempfile.mkdtemp()
+spam_schutz.RATE_DIR = os.path.join(tmp, 'rl')     # eigener Zaehler, sonst bremsen sich Testlaeufe gegenseitig
 class Cfg(TestConfig):
     SQLALCHEMY_DATABASE_URI = 'sqlite:///' + tmp.replace('\\', '/') + '/t.db'
     SERVER_NAME = None
@@ -147,7 +150,7 @@ ALT = re.compile(r'(?<![@\w.-])(https://)?(www\.)?openmyconet\.de(?![\w-])|https
 with app.app_context():
     db.create_all()
     db.session.add(News(titel='Neu', slug='neu', inhalt='<p>x</p>', sprache='de', veroeffentlicht=utcnow()))
-    n = Nutzer(name='A', email='a@example.com', token='tok', bestaetigt=True, sprache='de',
+    n = Nutzer(name='Annika Umzug', email='a@example.com', token='tok', bestaetigt=True, sprache='de',
                login_token='einmal', login_token_angefordert_am=utcnow())
     db.session.add(n); db.session.commit()
     c = app.test_client()
@@ -183,24 +186,88 @@ with app.app_context():
     db.session.refresh(n); assert n.login_token == 'einmal'
     assert c.get('/dashboard/auth/einmal', headers=WWW).status_code == 200
     db.session.refresh(n); assert n.login_token == 'einmal'
-    r = c.post('/dashboard/auth/einmal', headers=WWW, base_url='https://www.openmyconet.org')
+    ORG = 'https://www.openmyconet.org'
+    r = c.get('/dashboard/basis', base_url=ORG)              # vorher: nicht angemeldet
+    assert r.status_code == 302 and '/dashboard/login' in r.headers['Location']
+    r = c.post('/dashboard/auth/einmal', headers=WWW, base_url=ORG)
     assert r.status_code == 302 and '__Host-session' in r.headers['Set-Cookie'] and 'Domain=' not in r.headers['Set-Cookie']
     db.session.refresh(n); assert n.login_token is None
+    r = c.get('/dashboard/basis', base_url=ORG)              # nachher: geschuetzte Seite, wirklich angemeldet
+    assert r.status_code == 200 and 'Annika Umzug' in r.get_data(as_text=True)
+    assert c.get('/dashboard', base_url=ORG).headers['Location'] == '/dashboard/basis'
+    fremd = app.test_client()                                # ohne diese Sitzung bleibt die Seite zu
+    assert fremd.get('/dashboard/basis', base_url=ORG).status_code == 302
+    fremd.post('/dashboard/auth/einmal', base_url=ORG)       # Einmal-Code ist verbraucht
+    assert fremd.get('/dashboard/basis', base_url=ORG).status_code == 302
     assert c.get('/dashboard/login', headers=API).headers['Location'] == 'https://www.openmyconet.org/dashboard/login'
 
-    # 3. was auf api.openmyconet.de bleibt
-    for m, p in (('GET', '/confirm/tok'), ('GET', '/abmelden/tok'), ('GET', '/newsletter/einwilligen/tok'), ('GET', '/api/v1/status'),
-                 ('GET', '/foerderer/danke'), ('POST', '/foerderer/ipn'), ('POST', '/dashboard/login'), ('GET', '/login'),
-                 ('GET', '/themen-folgen-beenden/x'), ('POST', '/foerderer/kooperation')):
-        r = c.open(p, method=m, headers=API)
-        assert 'openmyconet.org' not in r.headers.get('Location', ''), (m, p, r.headers.get('Location'))
+    # 3. was auf api.openmyconet.de bleibt: richtige Antwort UND richtige Wirkung, keine Weiterleitung zu .org
+    def alt(methode, pfad, status, enthaelt='', **kw):
+        r = c.open(pfad, method=methode, headers=API, **kw)
+        assert r.status_code == status, (methode, pfad, r.status_code)
+        assert 'openmyconet.org' not in r.headers.get('Location', ''), (methode, pfad)
+        assert enthaelt in r.get_data(as_text=True), (methode, pfad, enthaelt)
+        return r
+
+    neu = Nutzer(name='Neu', email='neu@example.com', token='tok-neu', bestaetigt=False, sprache='de')
+    thema = Themengebiet(titel='Umzug')
+    db.session.add_all([neu, thema]); db.session.flush()
+    disk = Diskussion(themengebiet_id=thema.id, titel='Frage zum Umzug', erstellt_von=n.id)
+    db.session.add(disk); db.session.flush()
+    abo = ThemenAbo(nutzer_id=n.id, diskussion_id=disk.id); db.session.add(abo); db.session.commit()
+
+    alt('GET', '/confirm/tok-neu', 200)
+    db.session.refresh(neu); assert neu.bestaetigt
+    alt('GET', '/confirm/falsch', 404)
+    alt('GET', '/abmelden/tok', 200, 'method="post"')
+    db.session.refresh(n); assert not n.keine_mails           # Oeffnen allein aendert nichts
+    alt('POST', '/abmelden/tok', 200)
+    db.session.refresh(n); assert n.keine_mails
+    alt('GET', '/newsletter/einwilligen/tok', 200, 'method="post"')
+    db.session.refresh(n); assert n.keine_mails
+    alt('POST', '/newsletter/einwilligen/tok', 200)
+    db.session.refresh(n); assert not n.keine_mails and n.newsletter_einwilligung_am
+    with app.test_request_context('/'):
+        folgen = '/themen-folgen-beenden/' + themen_mails._signierer().dumps(abo.id)
+    alt('GET', folgen, 200, 'Frage zum Umzug')
+    db.session.refresh(abo); assert abo.aktiv
+    alt('POST', folgen, 200)
+    db.session.refresh(abo); assert not abo.aktiv
+    alt('GET', '/themen-folgen-beenden/x', 404)
+    assert alt('GET', '/api/v1/status', 200).is_json
+    alt('GET', '/foerderer/danke', 200)
+    alt('GET', '/login', 200, 'type="password"')
+    with mail.record_messages() as post:
+        alt('POST', '/dashboard/login', 200, data={'email': 'neu@example.com'})
+    assert [m.recipients for m in post] == [['neu@example.com']]
+
+    # Unterstuetzer-Formular: gespeichert und bestaetigt
+    koop = {'action': 'submit', 'firma': 'Umzug GmbH', 'ansprechpartner': 'Erika Muster', 'email': 'koop@example.com',
+            'beschreibung': 'Wir moechten gern mit Messgeraeten mitmachen.', 'gegenleistung_erwartet': 'keine',
+            'kategorie': next(iter(foerderer.KATEGORIEN))}
+    alt('POST', '/foerderer/kooperation', 200, data=koop)
+    assert Foerderer.query.filter_by(firma='Umzug GmbH').count() == 1
+
+    # PayPal-Meldung: Rueckfrage bei PayPal ist ersetzt, es geht nichts ins Netz
+    os.environ.update(PAYPAL_EMAIL='zahlung@example.com', PAYPAL_SANDBOX='true', PAYPAL_RECEIVER_ID='')
+    antwort, gefragt = SimpleNamespace(text='VERIFIED'), []
+    foerderer.requests = SimpleNamespace(post=lambda *a, **kw: (gefragt.append(a), antwort)[1],
+                                         RequestException=Exception)
+    ipn = {'receiver_email': 'zahlung@example.com', 'txn_id': 'UMZUG2', 'payment_status': 'Completed',
+           'payment_date': '10:00:00 Dec 20, 2026 PST', 'mc_gross': '50.00', 'mc_fee': '1.50', 'mc_currency': 'EUR',
+           'payer_email': 'a@example.com', 'ipn_track_id': 'eins', 'test_ipn': '1'}
+    for _ in range(2):                                        # PayPal wiederholt Meldungen
+        alt('POST', '/foerderer/ipn', 200, data=ipn)
+    assert Zahlungseingang.query.count() == 1 and len(gefragt) == 2
+    antwort.text = 'INVALID'
+    alt('POST', '/foerderer/ipn', 400, data={**ipn, 'txn_id': 'FALSCH'})
+    assert Zahlungseingang.query.count() == 1
     assert 'href="https://www.openmyconet.org/dashboard/login"' in c.get('/confirm/tok?lang=de', headers=API).get_data(as_text=True)
     # nichts leitet von .org zurueck auf .de (Schleife), auch nicht auf den anderen Hosts
     for p in ('/', '/dashboard', '/austausch', '/themen', '/foerderer/antrag', '/register', '/index.html', '/login'):
         assert 'openmyconet.de' not in c.get(p, headers=WWW).headers.get('Location', ''), p
 
     # 4. Mails: Links auf .org, Admin + PayPal auf api.openmyconet.de, Absender/Kontakt unveraendert
-    from omn import dashboard, foerderer, registrierung, sporist, themen_mails
     assert adressen.PAYPAL_IPN == 'https://api.openmyconet.de/foerderer/ipn' and adressen.ADMIN == 'https://api.openmyconet.de'
     with app.test_request_context('/', base_url='https://api.openmyconet.de'):
         assert dashboard.anmeldelink_erzeugen(n).startswith('https://www.openmyconet.org/dashboard/auth/')
@@ -219,6 +286,57 @@ with app.app_context():
     db.session.remove(); db.engine.dispose()
 print('UMGESCHALTET-OK', len(pfade))
 '''
+
+
+# Kein PDF-Leser im Projekt: jeder Text, den fpdf schreibt, wird mitgeschnitten; Links stehen lesbar im Dokument.
+_PDFS = r'''
+import json, os, re, tempfile
+import fpdf
+from omn import adressen, create_app, foerderer, presse_pdf
+from omn.config import TestConfig
+from omn.extensions import db
+from omn.models import Foerderer
+
+tmp = tempfile.mkdtemp()
+class Cfg(TestConfig):
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///' + tmp.replace('\\', '/') + '/t.db'
+app = create_app(Cfg, instance_path=tmp)
+texte, original = [], fpdf.FPDF.normalize_text
+fpdf.FPDF.normalize_text = lambda self, text: (texte.append(text), original(self, text))[1]
+erg = {}
+def merken(name, roh):
+    assert roh.startswith(b'%PDF')
+    erg[name] = '\\n'.join(texte) + '\\n' + roh.decode('latin-1')
+    texte.clear()
+with app.app_context(), app.test_request_context():
+    db.create_all()
+    f = Foerderer(firma='Umzug GmbH', ansprechpartner='E. Muster', email='r@example.com',
+                  rechnungsanschrift='Weg 1\\n63477 Maintal')
+    pfad = os.path.join(tmp, 'rechnung.pdf')
+    foerderer._rechnung_pdf_erzeugen(f, 'R-1', 50.0, 'TXN1', pfad=pfad)
+    merken('rechnung', open(pfad, 'rb').read())
+    for s in ('de', 'en', 'nl', 'fr', 'es'):
+        merken('presse-' + s, presse_pdf.erzeugen(
+            s, titel='Titel', untertitel='', teaser='', inhalt='<p>Text</p>', datum='1', geaendert='',
+            url=adressen.WEBSITE + '/presse/x',
+            kontakt={'name': 'n', 'telefon': 't', 'mail': 'kontakt@openmyconet.de'}))
+    db.session.remove(); db.engine.dispose()
+print('PDFS:' + json.dumps(erg))
+'''
+
+
+@pytest.mark.parametrize('domain, andere', [('openmyconet.de', 'openmyconet.org'), ('openmyconet.org', 'openmyconet.de')])
+def test_pdfs_nennen_richtige_domain_und_mail(domain, andere):
+    r = _starten(_PDFS, OMN_HAUPTDOMAIN=domain)
+    assert 'PDFS:' in r.stdout, r.stderr[-3000:]
+    pdfs = json.loads(r.stdout.split('PDFS:', 1)[1])
+    assert len(pdfs) == 6
+    for name, text in pdfs.items():
+        assert f'www.{domain}' in text, name
+        assert 'kontakt@openmyconet.de' in text and '@openmyconet.org' not in text, name
+        assert not re.search(r'(?<!@)' + re.escape(andere), text), name
+        if name.startswith('presse'):
+            assert f'https://www.{domain}/presse/x' in text, name
 
 
 def _starten(code, **env):

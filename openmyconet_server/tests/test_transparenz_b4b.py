@@ -784,3 +784,19 @@ def test_freigabedatum_ist_der_berliner_tag(rt):
     _jahr(rt)
     spaet = datetime(2027, 3, 1, 23, 30, tzinfo=timezone.utc)      # in Berlin schon der 2. März
     assert _fin(rt, eigene_frei=True, jetzt=spaet)['freigabedatum'] == date(2027, 3, 2)
+
+
+@pytest.mark.parametrize('website', ['https://www.openmyconet.de', 'https://www.openmyconet.org'])
+def test_bericht_pdf_nennt_hauptdomain(rt, monkeypatch, website):
+    """Umzug auf .org: die Fundstelle im Bericht folgt omn/adressen.py."""
+    import fpdf
+
+    from omn import adressen
+    _jahr(rt)
+    daten = TR.oeffentliche_daten(_fin(rt, eigene_frei=True))
+    texte, original = [], fpdf.FPDF.normalize_text
+    monkeypatch.setattr(fpdf.FPDF, 'normalize_text', lambda self, x: (texte.append(x), original(self, x))[1])
+    monkeypatch.setattr(adressen, 'WEBSITE', website)
+    assert VD.bericht_pdf(daten, '0' * 64, 'de').startswith(b'%PDF')
+    text = ''.join(texte)
+    assert website + TR.PFAD in text and text.count('openmyconet.') == text.count(website[12:])
