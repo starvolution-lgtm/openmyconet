@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from omn import adressen
+
 # ---------------------------------------------------------------------------
 # Thematische Gruppen: (slug, titel, [key-praefixe/exakte keys])
 #
@@ -316,7 +318,7 @@ _PLATZHALTER = re.compile(r"\{\w+\}")
 
 def _seiten_datei(datei):
     with open(SEITEN_ORDNER / f"{datei}.json", encoding="utf-8") as f:
-        return json.load(f)["texte"]
+        return adressen.anpassen_alle(json.load(f)["texte"])
 
 
 def _seiten_werte(lang):

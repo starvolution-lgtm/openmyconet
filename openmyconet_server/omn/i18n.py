@@ -19,6 +19,8 @@ import os
 
 from flask import g, request, jsonify
 
+from omn import adressen
+
 LANGS = ['de', 'en', 'nl', 'fr', 'es']
 COOKIE_NAME = 'omn_lang'
 
@@ -36,7 +38,7 @@ SPRACHNAMEN = {'de': 'Deutsch', 'en': 'English', 'nl': 'Nederlands', 'fr': 'Fran
 # omn/i18n.py -> Repo-Root -> app/static/
 _TRANSLATIONS_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'app', 'static', 'translations.json')
 with open(_TRANSLATIONS_PATH, encoding='utf-8') as _f:
-    TRANSLATIONS = json.load(_f)
+    TRANSLATIONS = adressen.anpassen_alle(json.load(_f))
 
 
 def resolve_lang():

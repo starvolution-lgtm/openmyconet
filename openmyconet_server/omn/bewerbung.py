@@ -10,6 +10,7 @@ import os
 from flask import Blueprint, jsonify, render_template, request
 from flask_mail import Message
 
+from omn import adressen
 from omn.extensions import db, mail
 from omn.i18n import LANGS
 from omn.models import Bewerbung, Nutzer
@@ -32,7 +33,7 @@ def _konto_hinweis_senden(nutzer):
     team = M("mail_bew_team")
     zeilen = [M("mail_bew_hallo").replace("{name}", nutzer.name or ""), M("mail_bew_text"), M("mail_bew_nicht_du")]
     msg = Message(subject=M("mail_bew_betreff"), recipients=[nutzer.email])
-    msg.body = "\n\n".join([*zeilen, team + "\nhttps://www.openmyconet.de"]) + "\n"
+    msg.body = "\n\n".join([*zeilen, team + "\n" + adressen.WEBSITE]) + "\n"
     msg.html = render_template("transaktions_email.html", mail_lang=lang, fusszeile=team,
                                titel=M("mail_bew_betreff"), zeilen=zeilen)
     try:
@@ -144,7 +145,7 @@ Bewerbungstext:
 
 Verwalten unter /admin/bewerbungen
 """
-            base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
+            base_url = adressen.ADMIN
             msg.html = render_template(
                 'transaktions_email.html',
                 titel='Neue Knotenbetreiber-Bewerbung',

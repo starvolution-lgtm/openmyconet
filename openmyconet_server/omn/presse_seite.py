@@ -17,6 +17,7 @@ from urllib.parse import quote
 
 from flask import Blueprint, Response, abort, current_app, g, redirect, render_template, request, send_file, url_for
 
+from omn import adressen
 from omn import presse as P
 from omn import presse_bilder as PB
 from omn import presse_pdf
@@ -27,7 +28,7 @@ from omn.rechtstexte import RECHTSTEXTE
 from omn.seitentexte import Seitentexte
 
 presse_bp = Blueprint('presse_seite', __name__)
-WEBSITE = 'https://www.openmyconet.de'
+WEBSITE = adressen.WEBSITE
 DATUM = {'de': '%d.%m.%Y', 'en': '%Y-%m-%d', 'nl': '%d-%m-%Y', 'fr': '%d/%m/%Y', 'es': '%d/%m/%Y'}
 
 

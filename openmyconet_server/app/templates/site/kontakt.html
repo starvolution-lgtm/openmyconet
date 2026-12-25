@@ -7,15 +7,15 @@
 {% block title %}{{ t('kontakt_page_title') }}{% endblock %}
 {% block meta_description %}{{ t('kontakt_meta_desc') }}{% endblock %}
 {% block hreflang %}
-<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/kontakt">
-{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="https://www.openmyconet.de/kontakt?lang={{ l }}">
-{% endfor %}<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/kontakt">
-<link id="canonical" rel="canonical" href="https://www.openmyconet.de/kontakt">
+<link rel="alternate" hreflang="de" href="{{ website }}/kontakt">
+{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="{{ website }}/kontakt?lang={{ l }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ website }}/kontakt">
+<link id="canonical" rel="canonical" href="{{ website }}/kontakt">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.openmyconet.de/kontakt">
+<meta property="og:url" content="{{ website }}/kontakt">
 <meta property="og:title" content="{{ t('kontakt_page_title') }}">
 <meta property="og:description" content="{{ t('kontakt_meta_desc') }}">
-<meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
+<meta property="og:image" content="{{ website }}/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ t('kontakt_page_title') }}">
 <meta name="twitter:description" content="{{ t('kontakt_meta_desc') }}">
-<meta name="twitter:image" content="https://www.openmyconet.de/og-image.jpg">
+<meta name="twitter:image" content="{{ website }}/og-image.jpg">
 {% endblock %}
 {% block extra_css %}{{ css() }}
 <link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">

@@ -34,6 +34,7 @@ from flask_mail import Message
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
+from omn import adressen
 from omn import einstellungen as E
 from omn.extensions import db, mail
 from omn.models import Foerderer, SporistKontingent, SporistPlatz, SporistZahlung
@@ -43,7 +44,7 @@ logger = logging.getLogger(__name__)
 
 ERINNERUNG_VORLAUF = timedelta(days=30)   # Erinnerung vor Ablauf, einmalig (Robby 27.11.); = Verlaengerungs-Vorlauf
 VORMERK_ERINNERUNG = timedelta(days=30)   # Erinnerung vor Ende einer Vormerkung (Datenschutzerklaerung: „etwa 30 Tage“)
-SPORIST_SEITE = 'https://www.openmyconet.de/sporist-werden'
+SPORIST_SEITE = f'{adressen.WEBSITE}/sporist-werden'
 BERLIN = ZoneInfo('Europe/Berlin')
 
 
@@ -213,13 +214,12 @@ def umsatz_warnungen_pruefen(jahr=None):
         # zwei Vorgaenge haben die Schwelle gleichzeitig ueberschritten: der andere warnt schon
         db.session.rollback()
         return []
-    from omn.foerderer import _base_url
     _senden(_admin_adresse(), f'Sporist-Umsatz {jahr}: {max(neu)} % der Grenze erreicht',
             'Umsatzgrenze: Warnschwelle erreicht', [
                 f'Umsatz {jahr}: {_euro(stand["umsatz"] / 100)}, dazu reserviert {_euro(stand["reserviert"] / 100)}'
                 f' – zusammen {stand["prozent_mit_reserviert"]:.1f} % der Grenze von {_euro(stand["grenze"] / 100)}.',
                 'Bei 100 % werden weitere Annahmen gesperrt (Einstellung „Bei 100 %“).',
-            ], 'Einstellungen ansehen', f'{_base_url()}/admin/einstellungen')
+            ], 'Einstellungen ansehen', f'{adressen.ADMIN}/admin/einstellungen')
     return neu
 
 
@@ -520,7 +520,6 @@ def _datum_in(tag, lang):
 def mail_anfrage_eingegangen(eintrag):
     """Nach dem Absenden: Bestaetigung an den Antragsteller + Hinweis an den Admin. Vorgemerkte Anfragen
     (Sitz ausserhalb DE / Plaetze voll) bekommen die Vormerkungs-Mail statt der Eingangsbestaetigung."""
-    from omn.foerderer import _base_url
     lang, T = _texte(eintrag)
     if eintrag.status == 'vorgemerkt':
         satz = (T('mail_sp_vorgemerkt_ausland', firma=eintrag.firma) if eintrag.vormerk_grund == 'ausland'
@@ -542,7 +541,7 @@ def mail_anfrage_eingegangen(eintrag):
         f'E-Mail: {eintrag.email}', f'Website: {eintrag.website or "(nicht angegeben)"}',
         f'Jahresbeitrag: {_euro(eintrag.betrag)}', f'Beschreibung: {eintrag.beschreibung}',
         f'Sprache des Kontos: {lang}',
-    ], 'Im Admin prüfen', f'{_base_url()}/admin/foerderer')
+    ], 'Im Admin prüfen', f'{adressen.ADMIN}/admin/foerderer')
 
 
 def _mail_annahme(eintrag):

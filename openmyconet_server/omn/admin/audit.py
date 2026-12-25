@@ -18,6 +18,7 @@ import os
 from flask import render_template, request, session
 from flask_mail import Message
 
+from omn import adressen
 from omn.admin.core import admin_bp, role_required
 from omn.extensions import db, mail
 from omn.models import AdminAudit
@@ -64,10 +65,10 @@ def alarm_mail(betreff, zeilen):
     if not empfaenger:
         return
     msg = Message(subject=f'[OpenMycoNet Sicherheit] {betreff}', recipients=[empfaenger])
-    msg.body = '\n'.join(zeilen) + '\n\nAudit-Log: https://api.openmyconet.de/admin/audit\n'
+    msg.body = '\n'.join(zeilen) + f'\n\nAudit-Log: {adressen.ADMIN}/admin/audit\n'
     msg.html = render_template('transaktions_email.html', titel=betreff, zeilen=zeilen,
                                cta_text='Audit-Log öffnen',
-                               cta_url='https://api.openmyconet.de/admin/audit')
+                               cta_url=f'{adressen.ADMIN}/admin/audit')
     try:
         mail.send(msg)
     except Exception as e:

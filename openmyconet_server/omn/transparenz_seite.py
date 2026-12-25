@@ -17,14 +17,14 @@ import os
 from flask import Blueprint, Response, abort, current_app, g, render_template, request
 from sqlalchemy.exc import SQLAlchemyError
 
-from omn import presse_seite
+from omn import adressen, presse_seite
 from omn import transparenz as TR
 from omn import veroeffentlichung as V
 from omn.extensions import db
 
 transparenz_bp = Blueprint('transparenz', __name__)
 logger = logging.getLogger(__name__)
-WEBSITE = 'https://www.openmyconet.de'
+WEBSITE = adressen.WEBSITE
 
 
 @transparenz_bp.after_request
@@ -119,7 +119,7 @@ def sitemap():
     """app/static/sitemap.xml, dazu die Transparenzseite nur solange sie sichtbar ist (P6)
     und die oeffentlichen Pressemitteilungen/-bilder (omn/presse_seite.py)."""
     with open(os.path.join(current_app.static_folder, 'sitemap.xml'), encoding='utf-8') as f:
-        xml = f.read()
+        xml = adressen.anpassen(f.read())
     if TR.verlinkt():
         url = WEBSITE + TR.PFAD
         sprachen = ''.join(f'    <xhtml:link rel="alternate" hreflang="{s}" href="{url}'

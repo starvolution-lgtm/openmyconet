@@ -2,7 +2,7 @@
     Ein Template für drei Fälle: Hauptseite (s), fester Stand (einzeln) und Admin-Vorschau (einzeln + vorschau). -#}
 {% extends 'site/kombi_base.html' %}
 {%- set T = seitentexte('finanzen') -%}
-{%- set url = 'https://www.openmyconet.de/finanzen-und-transparenz' -%}
+{%- set url = website ~ '/finanzen-und-transparenz' -%}
 {% block title %}{{ T('titel') }} – OpenMycoNet{% endblock %}
 {% block meta_description %}{{ T('meta') }}{% endblock %}
 {% block robots %}{% if s %}<meta name="robots" content="index, follow, noarchive">{% else %}<meta name="robots" content="noindex, noarchive">{% endif %}{% endblock %}

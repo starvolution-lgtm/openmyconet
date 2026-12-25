@@ -27,6 +27,7 @@ from flask import Blueprint, request, render_template, redirect, current_app, se
 from flask_mail import Message
 from PIL import Image, UnidentifiedImageError
 
+from omn import adressen
 from omn import einstellungen as E
 from omn import laender, sporist
 from omn.bildgroessen import logo_fassung_erzeugen
@@ -245,7 +246,7 @@ def _paypal_sandbox():
 
 
 def _base_url():
-    return os.getenv('BASE_URL', 'https://api.openmyconet.de')
+    return adressen.MITGLIEDER
 
 
 # --- Antragsformular: Vorschau + Checkout (2-Schritt-Flow wie im Original) ---
@@ -383,7 +384,7 @@ def _paypal_weiterleitung(eintrag, betrag):
         'amount': f'{betrag:.2f}',
         'currency_code': 'EUR',
         'no_shipping': '1',
-        'notify_url': f'{_base_url()}/foerderer/ipn',
+        'notify_url': adressen.PAYPAL_IPN,
         # Token NICHT in die Ruecksprung-URL (Browserverlauf, Logs, Referer): die
         # Danke-Seite findet den Eintrag ueber die Session (SameSite=Lax, Top-Level-GET).
         'return': f'{_base_url()}/foerderer/danke',
@@ -604,7 +605,7 @@ Was wird angeboten:
 Was wird von OpenMycoNet erwartet:
 {foerderer.gegenleistung_erwartet or '(nicht angegeben)'}
 
-Freigeben unter: {_base_url()}/admin/foerderer
+Freigeben unter: {adressen.ADMIN}/admin/foerderer
 """
     msg.html = render_template(
         'transaktions_email.html',
@@ -620,7 +621,7 @@ Freigeben unter: {_base_url()}/admin/foerderer
             f'Was wird von OpenMycoNet erwartet: {foerderer.gegenleistung_erwartet or "(nicht angegeben)"}',
         ],
         cta_text='Anfrage freigeben',
-        cta_url=f'{_base_url()}/admin/foerderer',
+        cta_url=f'{adressen.ADMIN}/admin/foerderer',
     )
     try:
         mail.send(msg)
@@ -750,7 +751,7 @@ def _rechnung_pdf_erzeugen(foerderer, nr, betrag, txn_id, leistung=None, bezahlt
     pdf.set_font('Helvetica', '', 9)
     pdf.set_text_color(80, 120, 80)
     pdf.cell(0, 5, f'{RECHNUNG_ABSENDER} · {RECHNUNG_ANSCHRIFT}', ln=1)
-    pdf.cell(0, 5, 'kontakt@openmyconet.de · www.openmyconet.de', ln=1)
+    pdf.cell(0, 5, f'kontakt@openmyconet.de · {adressen.WEBSITE_TEXT}', ln=1)
     for lbl, val in steuer_angaben():
         pdf.cell(0, 5, f'{lbl}: {val}', ln=1)
     pdf.ln(6)

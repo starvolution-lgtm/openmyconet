@@ -8,6 +8,7 @@ from functools import wraps
 
 from flask import Blueprint, current_app, flash, redirect, request, session, url_for
 
+from omn import adressen
 from omn.csrf import schuetze_blueprint
 from omn.extensions import db
 from omn.models import AdminUser
@@ -18,8 +19,8 @@ admin_bp = Blueprint('admin', __name__)
 # hostgebunden -- laeuft der Login-Ablauf (v. a. der 2FA-Zwischenschritt) mal
 # ueber www. und mal ueber api., geht die Session verloren -> CSRF-"Bad Request".
 # /login wird von nginx auf beiden server_names ausgeliefert, deshalb hier hart.
-KANONISCHER_HOST = 'api.openmyconet.de'
-_HOST_UMLEITEN = {'www.openmyconet.de', 'openmyconet.de'}
+KANONISCHER_HOST = adressen.API_HOST_ALT
+_HOST_UMLEITEN = {'www.openmyconet.de', 'openmyconet.de'}   # .org: gesperrt, siehe omn/umzug.py
 
 
 @admin_bp.before_request

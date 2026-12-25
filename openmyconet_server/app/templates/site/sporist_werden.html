@@ -11,11 +11,11 @@
 {% block extra_meta %}
 {#- Linkvorschau für LinkedIn & Co. (02.12.2026), Muster wie presse.html #}
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.openmyconet.de/sporist-werden">
+<meta property="og:url" content="{{ website }}/sporist-werden">
 <meta property="og:site_name" content="OpenMycoNet">
 <meta property="og:title" content="{{ T('sw_titel')|striptags }} – OpenMycoNet">
 <meta property="og:description" content="{{ T('sw_einstieg_1')|striptags }}">
-<meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
+<meta property="og:image" content="{{ website }}/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ T('sw_titel')|striptags }} – OpenMycoNet">
 <meta name="twitter:description" content="{{ T('sw_einstieg_1')|striptags }}">
-<meta name="twitter:image" content="https://www.openmyconet.de/og-image.jpg">
+<meta name="twitter:image" content="{{ website }}/og-image.jpg">
 {% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">

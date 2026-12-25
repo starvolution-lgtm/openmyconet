@@ -7,6 +7,8 @@
     <h1>{{ t('login_titel', lang) }}</h1>
     <p class="label">{{ t('login_text', lang) }}</p>
 
+    {# Umzug auf www.openmyconet.org: Sitzungen der alten Adresse gelten nicht weiter (omn/adressen.py) #}
+    {% if umgezogen and not nachricht %}<p class="msg">{{ mitglieder_rahmen(None).M('umzug_hinweis') }}</p>{% endif %}
     {% if nachricht %}<p class="msg">{{ nachricht }}</p>{% endif %}
     {% if fehler %}<p class="err">{{ fehler }}</p>{% endif %}
 

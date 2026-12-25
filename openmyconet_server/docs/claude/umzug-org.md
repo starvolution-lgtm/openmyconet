@@ -1,0 +1,39 @@
+# Umzug auf www.openmyconet.org (Phase 2a, 25.12.2026)
+
+> Vor Änderungen an Links, Hosts, Mails oder Admin-Schutz lesen. Auftrag, Plan und Berichte liegen im
+> Kontrollzentrum unter `03_Website_Backend/Umstellung_org/`.
+
+**Stand:** Code vorbereitet, Website läuft weiter auf .de. DNS, nginx und Umschalten nur nach Freigabe durch Robby.
+
+## Umschalten
+- `.env`: `OMN_HAUPTDOMAIN=openmyconet.org`, danach `systemctl --user restart omn`. Ohne die Zeile gilt .de.
+  Ein anderer Wert verhindert den Start. Rückweg: Zeile entfernen, neu starten.
+- `BASE_URL` wird nicht mehr gelesen (steht noch in der Prod-`.env`, wirkungslos; alter Code bräuchte sie).
+- Staging (`OMN_ENV=staging`) bleibt immer bei `staging.openmyconet.de`, Canonical folgt der Hauptdomain.
+
+## Adressen: nur über `omn/adressen.py`
+- `WEBSITE` (Canonical, Mails, PDFs), `LIVE` (Umgebung), `MITGLIEDER` (Links in Mitglieder-Mails), `ADMIN`,
+  `PAYPAL_IPN`. In Vorlagen `{{ website }}` / `{{ website_text }}`. Keine festen Adressen im Code
+  (`test_umzug_org.py::test_keine_festen_adressen_im_code`).
+- Texte (`translations.json`, Seitentexte, `sitemap.xml`, `robots.txt`, MCC-Vorlagen) bleiben mit .de in den Dateien
+  und werden beim Laden mit `anpassen()` umgestellt. E-Mail-Adressen, `api.` und `staging.` fasst es nie an.
+- Bleibt auf `api.openmyconet.de`: Admin, Server-MCC, PayPal-IPN. E-Mail bleibt auf .de.
+- Datenbankinhalte bleiben unverändert (alte Links laufen über die Weiterleitung).
+
+## Regeln in `omn/umzug.py`
+- **Admin-Sperre:** `/admin`, `/mcc`, `/login`, `/logout` auf jeder .org-Adresse 404, nie Weiterleitung. Gilt immer.
+- **Alte Mitglieder-Links** auf `api.openmyconet.de`: nach dem Umschalten GET/HEAD per 302 auf dieselbe Seite unter .org.
+  POST auf Anmeldelink/Einladung per 303, ohne einzulösen. `/api/`, IPN, `/confirm`, `/abmelden`, `/newsletter`,
+  `/foerderer/danke`, `/foerderer/rechnung` bleiben dort.
+
+## Für nginx (Phase 2b/3)
+- `www.openmyconet.de`: nur GET/HEAD umleiten; **nicht** umleiten: `/api/`, `/sw.js`, `/admin`, `/mcc`, `/login`, `/logout`
+  (die App schickt diese vier per 308 zu `api.openmyconet.de`; über .org endeten sie auf 404).
+- `/sw.js` auf `www.openmyconet.de` nach dem Umschalten aus `sw-abbau.js` ausliefern.
+- `.org`: Admin-Pfade zusätzlich sperren. Admin-Seiten auf api.openmyconet.de laden CSS/Schriften nach dem Umschalten von
+  www.openmyconet.org: CORS-Header für Schriften und kein `Cross-Origin-Resource-Policy: same-site` auf statischen Dateien.
+- `/robots.txt` und `/sitemap.xml` müssen aus Flask kommen, nicht von der Platte.
+
+## Am Umschalttag außerdem
+`.github/workflows/erreichbarkeit.yml`, `_App/adressen.py` im Kontrollzentrum (`HAUPTDOMAIN`), Datenschutz Abschnitt 3
+(nach Robbys Freigabe des Textes).

@@ -11,10 +11,10 @@
 {% block meta_description %}{{ t('vorwort_meta_desc') }}{% endblock %}
 {% block robots %}{% if haken %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow">{% endif %}{% endblock %}
 {% block hreflang %}
-<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/ueber-den-initiator">
-{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="https://www.openmyconet.de/ueber-den-initiator?lang={{ l }}">
-{% endfor %}<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/ueber-den-initiator">
-<link id="canonical" rel="canonical" href="https://www.openmyconet.de/ueber-den-initiator">
+<link rel="alternate" hreflang="de" href="{{ website }}/ueber-den-initiator">
+{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="{{ website }}/ueber-den-initiator?lang={{ l }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ website }}/ueber-den-initiator">
+<link id="canonical" rel="canonical" href="{{ website }}/ueber-den-initiator">
 {% endblock %}
 {% block extra_css %}{{ css() }}
 <link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">

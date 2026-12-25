@@ -15,18 +15,18 @@
 {% block title %}{{ T('titel_seite') }}{% endblock %}
 {% block meta_description %}{{ T('meta_beschreibung') }}{% endblock %}
 {% block hreflang %}
-<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/">
-<link rel="alternate" hreflang="en" href="https://www.openmyconet.de/?lang=en">
-<link rel="alternate" hreflang="nl" href="https://www.openmyconet.de/?lang=nl">
-<link rel="alternate" hreflang="fr" href="https://www.openmyconet.de/?lang=fr">
-<link rel="alternate" hreflang="es" href="https://www.openmyconet.de/?lang=es">
-<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/">
-<link rel="canonical" href="https://www.openmyconet.de/{% if request.args.get('lang') in ('en', 'nl', 'fr', 'es') %}?lang={{ request.args.get('lang') }}{% endif %}">
+<link rel="alternate" hreflang="de" href="{{ website }}/">
+<link rel="alternate" hreflang="en" href="{{ website }}/?lang=en">
+<link rel="alternate" hreflang="nl" href="{{ website }}/?lang=nl">
+<link rel="alternate" hreflang="fr" href="{{ website }}/?lang=fr">
+<link rel="alternate" hreflang="es" href="{{ website }}/?lang=es">
+<link rel="alternate" hreflang="x-default" href="{{ website }}/">
+<link rel="canonical" href="{{ website }}/{% if request.args.get('lang') in ('en', 'nl', 'fr', 'es') %}?lang={{ request.args.get('lang') }}{% endif %}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.openmyconet.de/">
+<meta property="og:url" content="{{ website }}/">
 <meta property="og:title" content="OpenMycoNet — Listen to the Forest">
 <meta property="og:description" content="{{ T('meta_beschreibung') }}">
-<meta property="og:image" content="https://www.openmyconet.de/og-image.jpg">
+<meta property="og:image" content="{{ website }}/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

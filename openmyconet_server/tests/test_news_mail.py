@@ -55,7 +55,7 @@ def test_mail_nur_an_gewaehlte_sprachen_und_bestaetigt(client, app, superadmin):
     assert 'Beitrag lesen' in m.html
     # RFC 8058 One-Click-Unsubscribe
     lu = dict(m.extra_headers)
-    assert lu['List-Unsubscribe'] == '<http://testserver.local/abmelden/tok-de-ok@example.com>'
+    assert lu['List-Unsubscribe'] == '<https://www.openmyconet.de/abmelden/tok-de-ok@example.com>'
     assert lu['List-Unsubscribe-Post'] == 'List-Unsubscribe=One-Click'
 
 

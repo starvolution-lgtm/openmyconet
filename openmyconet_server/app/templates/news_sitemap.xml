@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% for news in news_liste %}
   <url>
-    <loc>{{ url_for('news_detail', slug=news.slug, _external=True) }}</loc>
+    <loc>{{ website ~ url_for('news_detail', slug=news.slug) }}</loc>
     <lastmod>{{ news.veroeffentlicht.strftime('%Y-%m-%d') }}</lastmod>
     <changefreq>monthly</changefreq>
   </url>

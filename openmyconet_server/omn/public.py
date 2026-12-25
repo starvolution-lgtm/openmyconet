@@ -14,7 +14,7 @@ from datetime import timedelta
 import bleach
 from flask import Response, current_app, g, redirect, render_template, request, url_for
 
-from omn import zeit
+from omn import adressen, zeit
 from omn.extensions import db
 from omn.models import ContentBlock, Knoten, Messung, News, Nutzer
 from omn.registrierung import FEHLER_BEREITS_REGISTRIERT, register_nutzer_core
@@ -45,10 +45,7 @@ def _asset_url(path):
     # Prod deployte CSS/JS/Bilder -- ohne diese Unterscheidung testete Staging
     # also immer die BEREITS AUF PROD LIVE Assets, nie die eigenen frisch
     # deployten (analog zum live()-Fix fuer die Nav-Links).
-    default_base = ('https://staging.openmyconet.de/'
-                     if current_app.config.get('OMN_ENV') == 'staging'
-                     else 'https://www.openmyconet.de/')
-    base = (os.getenv('OMN_ASSET_BASE') or default_base).rstrip('/') + '/'
+    base = (os.getenv('OMN_ASSET_BASE') or adressen.LIVE).rstrip('/') + '/'
     # asset('') wird als Praefix fuer clientseitige String-Verkettung genutzt
     # (OMN_ASSET_BASE in site/base.html) -- dafuer keine Query-Versionierung.
     if not path:
@@ -67,7 +64,7 @@ _log = logging.getLogger(__name__)
 # api_content() laeuft ueber api.openmyconet.de -- fuer Besucher der nackten
 # Domain openmyconet.de sind das andere Origins als 'self'. Alle drei Domains
 # muessen daher explizit erlaubt werden.
-_EIGENE_DOMAINS = "https://www.openmyconet.de https://openmyconet.de https://api.openmyconet.de"
+_EIGENE_DOMAINS = ' '.join(adressen.EIGENE_URSPRUENGE)
 _CSP = (
     f"default-src 'self' {_EIGENE_DOMAINS}; "
     # __CSP_NONCE__ wird in _sicherheits_header pro Response durch g.csp_nonce
@@ -84,7 +81,8 @@ _CSP = (
     "frame-ancestors 'self'; "
     "object-src 'none'; "
     "base-uri 'self'; "
-    "form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com; "
+    # eigene Domains: nach dem Umzug fuehrt das Absenden auf api.openmyconet.de per Weiterleitung zu .org
+    f"form-action 'self' {_EIGENE_DOMAINS} https://www.paypal.com https://www.sandbox.paypal.com; "
     # Verstoesse melden (seit 23.10.2026): report-uri fuer aeltere Browser, report-to
     # (Reporting-Endpoints-Header) fuer neuere. Empfang: _csp_bericht().
     "report-uri /api/csp-bericht; "
@@ -153,7 +151,7 @@ _SECURITY_TXT = (
     f"Expires: {_SECURITY_EXPIRES}\n"
     "Preferred-Languages: de, en\n"
     "Policy: https://github.com/starvolution-lgtm/openmyconet/blob/main/SECURITY.md\n"
-    "Canonical: https://www.openmyconet.de/.well-known/security.txt\n"
+    f"Canonical: {adressen.WEBSITE}/.well-known/security.txt\n"
 )
 
 
@@ -383,7 +381,7 @@ def news_detail(slug):
     beschreibung = artikel.untertitel or news_exzerpt(artikel.inhalt, 160)
     bild_url = None
     if artikel.bild_dateiname:
-        bild_url = url_for('static', filename='uploads/news/' + artikel.bild_dateiname, _external=True)
+        bild_url = adressen.LIVE + url_for('static', filename='uploads/news/' + artikel.bild_dateiname)
     return render_template('news_detail.html', artikel=artikel, beschreibung=beschreibung,
                            bild_url=bild_url, current_page='news')
 
@@ -392,6 +390,12 @@ def news_sitemap():
     alle_news = News.query.order_by(News.reihenfolge.desc(), News.veroeffentlicht.desc()).all()
     xml = render_template('news_sitemap.xml', news_liste=alle_news)
     return Response(xml, mimetype='application/xml')
+
+
+def robots_txt():
+    """app/static/robots.txt mit der Hauptdomain (/sitemap.xml: omn/transparenz_seite.py)."""
+    with open(os.path.join(current_app.static_folder, 'robots.txt'), encoding='utf-8') as f:
+        return Response(adressen.anpassen(f.read()), mimetype='text/plain')
 
 
 def api_messung():
@@ -472,6 +476,7 @@ def register(app):
     app.add_url_rule('/news', 'news', news)
     app.add_url_rule('/news/<slug>', 'news_detail', news_detail)
     app.add_url_rule('/news-sitemap.xml', 'news_sitemap', news_sitemap)
+    app.add_url_rule('/robots.txt', 'robots_txt', robots_txt)
     app.add_url_rule('/api/v1/messung', 'api_messung', api_messung, methods=['POST'])
     app.add_url_rule('/api/v1/status', 'api_status', api_status)
     app.add_url_rule('/api/v1/spenden', 'api_spenden', api_spenden)
@@ -486,9 +491,7 @@ def register(app):
     # fuehrte das auf Staging dazu, dass JEDER Nav-Link von staging.openmyconet.de
     # zurueck nach www.openmyconet.de sprang -- Staging war so nie eigenstaendig
     # durchklickbar. Live-Ziel folgt also der laufenden Umgebung.
-    _live_host = ('https://staging.openmyconet.de/'
-                  if app.config.get('OMN_ENV') == 'staging'
-                  else 'https://www.openmyconet.de/')
+    _live_host = adressen.LIVE + '/'
     app.jinja_env.globals['live'] = lambda path: _live_host + path
     from omn.seitentexte import mitq, platz, verlinke
     app.jinja_env.filters['mitq'] = mitq

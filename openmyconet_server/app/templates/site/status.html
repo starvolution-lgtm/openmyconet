@@ -6,10 +6,10 @@
 {% block title %}{{ t('status_page_title') }}{% endblock %}
 {% block meta_description %}{{ t('status_meta_desc') }}{% endblock %}
 {% block hreflang %}
-<link rel="alternate" hreflang="de" href="https://www.openmyconet.de/status">
-{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="https://www.openmyconet.de/status?lang={{ l }}">
-{% endfor %}<link rel="alternate" hreflang="x-default" href="https://www.openmyconet.de/status">
-<link id="canonical" rel="canonical" href="https://www.openmyconet.de/status">
+<link rel="alternate" hreflang="de" href="{{ website }}/status">
+{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="{{ website }}/status?lang={{ l }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ website }}/status">
+<link id="canonical" rel="canonical" href="{{ website }}/status">
 {% endblock %}
 {% block extra_css %}{{ css() }}
 <link rel="stylesheet" href="{{ asset('seiten/klein_seiten.css') }}">

@@ -32,7 +32,9 @@
   </form>
   {% endif %}
   {% if links %}
-  <p class="mt-links">{% for href, text in links %}<a href="{{ href }}"{% if loop.first and not formular %} class="mm-knopf"{% endif %}>{{ text }}{% if not (loop.first and not formular) %} →{% endif %}</a>{% endfor %}</p>
+  {#- Bestaetigungs- und Abmeldelinks bleiben auf api.openmyconet.de; ihre Folge-Knoepfe fuehren nach dem Umzug zu .org #}
+  {%- set vorn = website if umgezogen and request.host == api_host_alt else '' %}
+  <p class="mt-links">{% for href, text in links %}<a href="{{ vorn if href.startswith('/') }}{{ href }}"{% if loop.first and not formular %} class="mm-knopf"{% endif %}>{{ text }}{% if not (loop.first and not formular) %} →{% endif %}</a>{% endfor %}</p>
   {% endif %}
 </div>
 </div>

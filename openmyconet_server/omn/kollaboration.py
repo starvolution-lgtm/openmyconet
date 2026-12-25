@@ -22,7 +22,7 @@ from flask_mail import Message
 from PIL import Image, ImageOps
 from werkzeug.utils import secure_filename
 
-from omn import schlagworte
+from omn import adressen, schlagworte
 from omn.extensions import db, mail
 from omn.i18n import LANGS, t
 from omn.models import Aufgabe, Austausch, Kommentar, KollaborationAnhang
@@ -466,18 +466,18 @@ def _benachrichtige(kontext, autor, art, detail):
         return _benachrichtige_austausch(kontext, autor, art, detail)
 
     ereignis = f'{_EREIGNIS_DE[art]}: {detail}'
-    base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
+    base_url = adressen.MITGLIEDER
 
     if isinstance(kontext, Foerderer):
         bereich = f'Kooperation "{kontext.firma}"'
         partner_mail = kontext.email
         partner_link = f'{base_url}/dashboard/hyphist'
-        admin_link = f'{base_url}/admin/kollaboration/foerderer/{kontext.id}'
+        admin_link = f'{adressen.ADMIN}/admin/kollaboration/foerderer/{kontext.id}'
     else:  # Knoten
         bereich = f'Knoten {getattr(kontext, "knoten_id", kontext.id)}'
         partner_mail = kontext.nutzer.email if getattr(kontext, 'nutzer', None) else None
         partner_link = f'{base_url}/dashboard/knotenbetreiber'
-        admin_link = f'{base_url}/admin/kollaboration/knoten/{kontext.id}'
+        admin_link = f'{adressen.ADMIN}/admin/kollaboration/knoten/{kontext.id}'
 
     html = None
     if autor == 'partner':
@@ -514,7 +514,7 @@ def _benachrichtige(kontext, autor, art, detail):
         knopf, team = M('mail_kb_knopf'), M('mail_bew_team')
         partner_link += '' if lang == 'de' else f'?lang={lang}'
         betreff = f'OpenMycoNet — {ereignis}'
-        koerper = f'{zeile}\n\n{ereignis}\n\n{knopf}: {partner_link}\n\n{team}\nhttps://www.openmyconet.de\n'
+        koerper = f'{zeile}\n\n{ereignis}\n\n{knopf}: {partner_link}\n\n{team}\n{adressen.WEBSITE}\n'
         html = render_template(
             'transaktions_email.html',
             mail_lang=lang,
@@ -549,13 +549,13 @@ def _benachrichtige_austausch(austausch, autor, art, detail):
     Foerderung/Zahlung, kein 'Kooperation'. An den Fachkontakt nur, solange der
     Austausch aktiv und einem Konto zugeordnet ist (vor dem Einloesen der
     Einladung bekommt er keine Mails ueber Vorbereitungen des Teams)."""
-    base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
+    base_url = adressen.MITGLIEDER
 
     if autor == 'partner':
         empfaenger = os.getenv('ADMIN_NOTIFY_EMAIL') or os.getenv('MAIL_USERNAME')
         bereich = f'Fachlicher Austausch "{austausch.titel}" ({austausch.name})'
         ereignis = f'{_EREIGNIS_DE[art]}: {detail}'
-        admin_link = f'{base_url}/admin/austausch/{austausch.id}'
+        admin_link = f'{adressen.ADMIN}/admin/austausch/{austausch.id}'
         betreff = f'Austausch ({austausch.titel}): {ereignis}'
         koerper = f'{bereich}\n{ereignis}\n\nOeffnen: {admin_link}\n'
         html = render_template(
@@ -577,7 +577,7 @@ def _benachrichtige_austausch(austausch, autor, art, detail):
     team = t('austausch_mail_team', lang)
     link = f'{base_url}/austausch'
     betreff = f'OpenMycoNet — {ereignis}'
-    koerper = f'{zeile}\n\n{ereignis}\n\n{knopf}: {link}\n\n{hinweis}\n\n{team}\nhttps://www.openmyconet.de\n'
+    koerper = f'{zeile}\n\n{ereignis}\n\n{knopf}: {link}\n\n{hinweis}\n\n{team}\n{adressen.WEBSITE}\n'
     html = render_template(
         'transaktions_email.html',
         mail_lang=lang,

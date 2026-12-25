@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 from flask import Response
 
-from omn import presse_seite, transparenz
+from omn import adressen, presse_seite, transparenz
 from omn.i18n import _TRANSLATIONS_PATH, TRANSLATIONS
 from omn.projektstand import projektstand
 from omn.rechtstexte import RECHTSTEXTE, abschnitt
@@ -43,7 +43,7 @@ def impressum(lang='de'):
     }
 
 
-WEBSITE = 'https://www.openmyconet.de'
+WEBSITE = adressen.WEBSITE
 
 # Seiten nach Zweck gegliedert: ({lang: Ueberschrift}, [(Pfad, Titel-Key oder
 # {lang: Titel}, Beschreibungs-Key oder None), ...]). Pfade mit #anker zeigen auf

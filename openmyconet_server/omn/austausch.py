@@ -34,7 +34,7 @@ from flask import (
 from flask_mail import Message
 from sqlalchemy import func
 
-from omn import kollaboration, schlagworte, suche
+from omn import adressen, kollaboration, schlagworte, suche
 from omn.csrf import schuetze_blueprint
 from omn.extensions import db, mail
 from omn.i18n import COOKIE_NAME, LANGS, t
@@ -113,7 +113,7 @@ def vorbereitet_erinnern():
     for a in faellig:
         loeschung = aware(a.erstellt_am) + VORBEREITET_LOESCHEN_NACH
         zeilen.append(f'- {a.titel} ({a.name}), angelegt {aware(a.erstellt_am):%d.%m.%Y}, '
-                      f'wird am {loeschung:%d.%m.%Y} gelöscht: {_base_url()}/admin/austausch/{a.id}')
+                      f'wird am {loeschung:%d.%m.%Y} gelöscht: {adressen.ADMIN}/admin/austausch/{a.id}')
     msg = Message(subject=f'Austausch: {len(faellig)} vorbereitete Einladung(en) noch nicht verschickt',
                   recipients=[empfaenger])
     msg.body = ('Diese Austausche sind vorbereitet, aber die Einladung ist noch nicht verschickt. '
@@ -162,11 +162,11 @@ def email_maskiert(email):
 
 
 def _base_url():
-    return os.getenv('BASE_URL', 'https://api.openmyconet.de')
+    return adressen.MITGLIEDER
 
 
 def datenschutz_url(lang):
-    return f'https://www.openmyconet.de/datenschutz.html?lang={lang}#austausch'
+    return f'{adressen.WEBSITE}/datenschutz.html?lang={lang}#austausch'
 
 
 # --- Einladung + Code (Hashes) -------------------------------------------------
@@ -227,7 +227,7 @@ def einladung_verschicken(austausch):
 
     msg = Message(subject=tx('austausch_einl_betreff', lang, titel=a.titel), recipients=[a.email])
     msg.body = ('\n\n'.join(absaetze) + f'\n\n{knopf}: {link}\n\n{gueltig} {ignorieren}\n\n{widerspruch}'
-                f'\n\n{datenschutz}\n\n{team}\nhttps://www.openmyconet.de\n')
+                f'\n\n{datenschutz}\n\n{team}\n{adressen.WEBSITE}\n')
     msg.html = render_template(
         'transaktions_email.html', mail_lang=lang, fusszeile=team,
         titel=tx('austausch_seite_titel', lang), zeilen=absaetze,
@@ -263,7 +263,7 @@ def _code_verschicken(a, lang):
     hinweis = txa('austausch_codemail_hinweis', a, lang, minuten=minuten)
     team = tx('austausch_mail_team', lang)
     msg = Message(subject=txa('austausch_codemail_betreff', a, lang), recipients=[a.email])
-    msg.body = f'{text}\n\n{code}\n\n{hinweis}\n\n{team}\nhttps://www.openmyconet.de\n'
+    msg.body = f'{text}\n\n{code}\n\n{hinweis}\n\n{team}\n{adressen.WEBSITE}\n'
     msg.html = render_template(
         'transaktions_email.html', mail_lang=lang, fusszeile=team,
         titel=tx('austausch_code_titel', lang), zeilen=[text, code], hinweis=hinweis,
@@ -301,7 +301,7 @@ def _admin_benachrichtigen(a):
     empfaenger = os.getenv('ADMIN_NOTIFY_EMAIL') or os.getenv('MAIL_USERNAME')
     if not empfaenger:
         return
-    link = f'{_base_url()}/admin/austausch/{a.id}'
+    link = f'{adressen.ADMIN}/admin/austausch/{a.id}'
     try:
         msg = Message(subject=f'Einladung angenommen: {a.titel}', recipients=[empfaenger])
         msg.body = f'{a.name} hat die Einladung zum Austausch "{a.titel}" angenommen.\n\nOeffnen: {link}\n'

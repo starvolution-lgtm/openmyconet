@@ -43,9 +43,9 @@ from omn.i18n import init_i18n
 from omn.csrf import init_csrf
 from omn.errors import init_errors
 from omn.cli import register_cli
-from omn import bildgroessen
+from omn import adressen, bildgroessen
 from omn import unterstuetzer
-from omn import kollaboration, llms, public, transparenz_seite
+from omn import kollaboration, llms, public, transparenz_seite, umzug
 
 # omn/ liegt im Repo-Root; Templates/Static bleiben unter <root>/app/.
 _ROOT = Path(__file__).resolve().parent.parent
@@ -93,7 +93,7 @@ def create_app(config=None, instance_path=None):
     _batch = app.config['SQLALCHEMY_DATABASE_URI'].startswith('sqlite')
     migrate.init_app(app, db, render_as_batch=_batch, compare_type=True)
     mail.init_app(app)
-    CORS(app, origins=['https://www.openmyconet.de', 'https://openmyconet.de', 'https://api.openmyconet.de'])
+    CORS(app, origins=list(adressen.EIGENE_URSPRUENGE))
 
     app.register_blueprint(admin_bp)
     app.register_blueprint(chatbot_bp)
@@ -113,6 +113,7 @@ def create_app(config=None, instance_path=None):
     app.register_blueprint(mcc_bp)
 
     init_i18n(app)
+    umzug.register(app)      # Admin-Sperre auf .org -- vor allen anderen Pruefungen
     # vor den Blueprint-Hooks (CSRF liest das Formular): groessere Uploads im Austausch
     app.before_request(kollaboration.upload_grenze_setzen)
     init_csrf(app)

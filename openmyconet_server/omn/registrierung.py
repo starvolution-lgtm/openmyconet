@@ -5,7 +5,6 @@ app.register_blueprint(registrierung_bp)
 """
 
 import logging
-import os
 import re
 import secrets
 from datetime import timedelta
@@ -13,6 +12,7 @@ from datetime import timedelta
 from flask import Blueprint, request, jsonify, render_template
 from flask_mail import Message
 
+from omn import adressen
 from omn.extensions import db, mail
 from omn.models import Nutzer
 from omn.i18n import LANGS
@@ -92,7 +92,7 @@ def register_nutzer_core(name, email, sprache, land, gruppe, ip=None, rollback_o
     db.session.add(nutzer)
     db.session.commit()
 
-    base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
+    base_url = adressen.MITGLIEDER
     confirm_url = f'{base_url}/confirm/{token}'
     # Seit 30.11.2026 in der Sprache der Registrierung (vorher nur Deutsch), Texte in
     # omn/daten/seiten/mitteilungen.json (mail_reg_*); der Link fuehrt mit ?lang= auf die Bestaetigungsseite.
@@ -103,7 +103,7 @@ def register_nutzer_core(name, email, sprache, land, gruppe, ip=None, rollback_o
     hallo = M('mail_reg_hallo').replace('{name}', name)
     msg = Message(subject=M('mail_reg_betreff'), recipients=[email])
     msg.body = '\n\n'.join([hallo, M('mail_reg_text'), confirm_url, M('mail_reg_hinweis'),
-                            M('mail_team') + '\nhttps://www.openmyconet.de']) + '\n'
+                            M('mail_team') + '\n' + adressen.WEBSITE]) + '\n'
     msg.html = render_template(
         'transaktions_email.html',
         mail_lang=sprache,
@@ -138,7 +138,7 @@ EINWILLIGUNG_SPERRE = timedelta(hours=1)
 
 
 def einwilligung_url(nutzer):
-    base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
+    base_url = adressen.MITGLIEDER
     return f'{base_url}/newsletter/einwilligen/{nutzer.token}'
 
 
@@ -154,7 +154,7 @@ def einwilligung_nachricht(nutzer, bestand=False):
     art = 'bestand' if bestand else 'neu'
     zeilen = [M('mail_reg_hallo').replace('{name}', nutzer.name or ''), M(f'mail_ew_{art}_1'), M(f'mail_ew_{art}_2')]
     msg = Message(subject=M(f'mail_ew_{art}_betreff'), recipients=[nutzer.email])
-    msg.body = '\n\n'.join([*zeilen, url, M('mail_team') + '\nhttps://www.openmyconet.de']) + '\n'
+    msg.body = '\n\n'.join([*zeilen, url, M('mail_team') + '\n' + adressen.WEBSITE]) + '\n'
     msg.html = render_template(
         'transaktions_email.html',
         mail_lang=lang,

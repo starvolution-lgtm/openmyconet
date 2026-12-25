@@ -25,6 +25,7 @@ from flask import (Response, current_app, flash, g, redirect, render_template, r
 from flask_mail import Message
 from markupsafe import escape
 
+from omn import adressen
 from omn.admin import role_required
 from omn.admin.audit import protokollieren
 from omn.extensions import db, mail
@@ -45,7 +46,7 @@ _EMAIL = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 ORTSZEIT = ZoneInfo('Europe/Berlin')
 # CSP nur fuer die Mail-Vorschau im iframe: die HTML-Mail braucht Inline-Styles
 # (Mailprogramme ignorieren Stylesheets); Skripte bleiben ganz verboten.
-VORSCHAU_CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src https://www.openmyconet.de; "
+VORSCHAU_CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src " + adressen.WEBSITE + "; "
                 "frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
 
 
@@ -405,7 +406,7 @@ def erinnerung_senden(stichtag=None):
     zeilen = [f'{("" if not k.titel else k.titel + " ")}{k.name} – versendet {k.datum_versand:%d.%m.%Y}, '
               f'Wiedervorlage {k.wiedervorlage:%d.%m.%Y}' + (f', {k.nachfragen}× nachgefragt' if k.nachfragen else '')
               for k in liste]
-    link = 'https://api.openmyconet.de/mcc/kontakte?status=faellig'
+    link = f'{adressen.ADMIN}/mcc/kontakte?status=faellig'
     titel = f'{n} Kontakt{"e" if n != 1 else ""} fällig'
     msg = Message(subject=f'MCC: {titel}', recipients=[an])
     msg.body = f'{titel}:\n\n' + '\n'.join('- ' + z for z in zeilen) + f'\n\nZum Abhaken: {link}\n'

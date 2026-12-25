@@ -9,7 +9,7 @@ Grundlage ist nur transparenz.oeffentliche_daten(): was nicht in der JSON-Datei 
 import json
 from datetime import datetime, time, timezone
 
-from omn import transparenz
+from omn import adressen, transparenz
 from omn import veroeffentlichung as V
 from omn.finanz_export import pdf_absatz, pdf_basis, pdf_h2, pdf_tabelle, pdf_text
 from omn.seitentexte import Seitentexte
@@ -71,7 +71,7 @@ def bericht_pdf(daten, json_sha, sprache):
         pdf_absatz(pdf, d(T(k)), groesse=8.8)
     pdf_absatz(pdf, d(T('pdf_json_summe')), groesse=8.4)
     pdf_absatz(pdf, json_sha, groesse=8.4)
-    pdf_absatz(pdf, 'https://www.openmyconet.de' + transparenz.adresse(daten['bereich'], daten['jahr'], daten['nr']),
+    pdf_absatz(pdf, adressen.WEBSITE + transparenz.adresse(daten['bereich'], daten['jahr'], daten['nr']),
                groesse=8.4, markdown=False)
     return bytes(pdf.output())
 

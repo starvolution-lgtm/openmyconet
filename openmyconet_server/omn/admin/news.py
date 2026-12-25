@@ -17,7 +17,7 @@ from markupsafe import escape
 from flask_mail import Message
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from omn import ki
+from omn import adressen, ki
 from omn.admin.audit import protokollieren
 from omn.admin.core import admin_bp, login_required
 from omn.bildgroessen import fassungen_erzeugen
@@ -169,8 +169,8 @@ def _news_nachrichten_bauen(news, sprachen):
     Nutzer/in, deren Spracheinstellung in `sprachen` liegt (und ohne
     E-Mail-Abmeldung). Die News-Sprache selbst ist egal -- so kann z.B. eine
     englische "aktuelle Aenderungen"-News bewusst an alle Sprachgruppen gehen.
-    Rendering laeuft synchron im Request (url_for(_external=True) braucht den
-    Host-Header); der Versand danach ueber die MailQueue (mailqueue_einreihen)."""
+    Rendering laeuft synchron im Request (url_for braucht ihn;
+    die Domain kommt aus omn/adressen.py); der Versand danach ueber die MailQueue (mailqueue_einreihen)."""
     from omn.public import news_exzerpt
 
     if not sprachen:
@@ -182,11 +182,11 @@ def _news_nachrichten_bauen(news, sprachen):
     if not empfaenger:
         return []
 
-    url = url_for('news_detail', slug=news.slug, _external=True)
+    url = adressen.LIVE + url_for('news_detail', slug=news.slug)
     exzerpt = news_exzerpt(news.inhalt, 240)
     nachrichten = []
     for n in empfaenger:
-        abmelde_url = url_for('abmelden', token=n.token, _external=True)
+        abmelde_url = adressen.LIVE + url_for('abmelden', token=n.token)
         msg = Message(
             subject=f'OpenMycoNet: {news.titel}', recipients=[n.email],
             extra_headers=_list_unsubscribe_header(abmelde_url),
@@ -202,7 +202,7 @@ def _news_nachrichten_bauen(news, sprachen):
             f'{news.titel}\n'
             + (f'{news.untertitel}\n' if news.untertitel else '')
             + f'\n{exzerpt}\n\n{M("mail_news_lesen")}: {url}\n\n'
-            f'---\n{M("mail_news_abmelden")}: {abmelde_url}\nOpenMycoNet · https://www.openmyconet.de'
+            f'---\n{M("mail_news_abmelden")}: {abmelde_url}\nOpenMycoNet · {adressen.WEBSITE}'
         )
         nachrichten.append(msg)
     return nachrichten
@@ -382,14 +382,14 @@ def newsletter():
                 personalisiert = n_inhalt.replace('{name}', nutzer.name)
                 # Der Name stammt aus dem oeffentlichen Formular: ins HTML nur maskiert (Sicherheitspruefung 30.11.2026)
                 html_inhalt = n_inhalt.replace('{name}', str(escape(nutzer.name)))
-                abmelde_url = url_for('abmelden', token=nutzer.token, _external=True)
+                abmelde_url = adressen.LIVE + url_for('abmelden', token=nutzer.token)
                 msg = Message(subject=n_betreff, recipients=[nutzer.email],
                               extra_headers=_list_unsubscribe_header(abmelde_url))
                 msg.html = render_template('newsletter_email.html', inhalt=_newsletter_html(html_inhalt),
                                            abmelde_url=abmelde_url, lang=lang,
                                            abmelden_text=NEWSLETTER_ABMELDEN[lang])
                 msg.body = re.sub(r'<[^>]+>', '', personalisiert) + \
-                    f'\n\n---\n{NEWSLETTER_ABMELDEN[lang]}: {abmelde_url}\nOpenMycoNet · https://www.openmyconet.de'
+                    f'\n\n---\n{NEWSLETTER_ABMELDEN[lang]}: {abmelde_url}\nOpenMycoNet · {adressen.WEBSITE}'
                 nachrichten.append(msg)
             mailqueue_einreihen(nachrichten)
             protokollieren('newsletter_versand', f'{len(nachrichten)} Empfänger: {betreff}')

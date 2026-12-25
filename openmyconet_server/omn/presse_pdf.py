@@ -12,6 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from omn import adressen
 from omn.finanz_export import GRAU, GRUEN, TEXT
 from omn.seitentexte import Seitentexte
 
@@ -97,7 +98,7 @@ def _aufbauen(sprache, *, titel, untertitel, teaser, inhalt, datum, geaendert, u
             self.set_y(-12)
             self.set_font('Roboto', '', 7.5)
             self.set_text_color(*GRAU)
-            self.cell(0, 5, f"OpenMycoNet · www.openmyconet.de · {T('pm_seite')} {self.page_no()}/{{nb}}", align='C')
+            self.cell(0, 5, f"OpenMycoNet · {adressen.WEBSITE_TEXT} · {T('pm_seite')} {self.page_no()}/{{nb}}", align='C')
 
     pdf = _Pdf('P', 'mm', 'A4')
     for stil, name in (('', 'regular'), ('B', 'bold'), ('I', 'italic'), ('BI', 'bolditalic')):
@@ -164,7 +165,7 @@ def _aufbauen(sprache, *, titel, untertitel, teaser, inhalt, datum, geaendert, u
     with dokument.unbreakable() as pdf:
         absatz(T('pr_kontakt'), 'B', 10.6, GRUEN, 0.8)
         absatz(f"{kontakt['name']}, {T('pr_funktion')}, OpenMycoNet\n{T('pr_telefon')}: {kontakt['telefon']} · "
-               f"{T('pr_mail')}: {kontakt['mail']}\nwww.openmyconet.de", groesse=9.4, danach=1.2)
+               f"{T('pr_mail')}: {kontakt['mail']}\n{adressen.WEBSITE_TEXT}", groesse=9.4, danach=1.2)
         if url:
             absatz(f"{T('pm_adresse')}: {url}", groesse=9.4, danach=0, link=url)
     return dokument

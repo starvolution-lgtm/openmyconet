@@ -12,7 +12,7 @@ from pathlib import Path
 from flask import Blueprint, request, jsonify
 import anthropic
 
-from omn import ki, wissensbasis
+from omn import adressen, ki, wissensbasis
 from omn.extensions import db
 from omn.models import ChatLog
 from omn.spam_schutz import ip_erlaubt
@@ -51,7 +51,8 @@ _TRANSLATIONS_FILE = Path(__file__).resolve().parent.parent / "app" / "static" /
 def _fallback_chunks() -> list[dict]:
     """Notfall-Wissen: aktuelle Website-Texte, live aus translations.json gebündelt."""
     try:
-        return wissensbasis.chunks(json.loads(_TRANSLATIONS_FILE.read_text(encoding="utf-8")))
+        return wissensbasis.chunks(
+            adressen.anpassen_alle(json.loads(_TRANSLATIONS_FILE.read_text(encoding="utf-8"))))
     except Exception as e:
         logger.error("Notfall-Wissen aus %s nicht ladbar (%s)", _TRANSLATIONS_FILE.name, e)
         return []

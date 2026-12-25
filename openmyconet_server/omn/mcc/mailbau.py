@@ -12,12 +12,14 @@ from pathlib import Path
 from flask import render_template
 from markupsafe import Markup, escape
 
+from omn import adressen
+
 VORLAGEN_DIR = Path(__file__).resolve().parent / 'vorlagen'
 SPRACHEN = {'de': 'DE', 'en': 'EN'}
-LOGO_URL = 'https://www.openmyconet.de/logo-openmyconet.png'
+LOGO_URL = f'{adressen.WEBSITE}/logo-openmyconet.png'
 DATENSCHUTZ_URL = {
-    'de': 'https://www.openmyconet.de/datenschutz.html#kontaktaufnahme',
-    'en': 'https://www.openmyconet.de/datenschutz.html?lang=en#kontaktaufnahme',
+    'de': f'{adressen.WEBSITE}/datenschutz.html#kontaktaufnahme',
+    'en': f'{adressen.WEBSITE}/datenschutz.html?lang=en#kontaktaufnahme',
 }
 DATENSCHUTZ_TEXT = {'de': 'Hinweise zum Datenschutz', 'en': 'Privacy notice'}
 # Fusszeile fuer den Klartext-Teil (im HTML steht sie in mcc/kontakt_email.html;
@@ -36,7 +38,8 @@ def vorlagen():
         name, _, sprache = datei.stem.rpartition('_')
         if sprache not in SPRACHEN or not name:
             continue
-        kopf, trenner, text = datei.read_text(encoding='utf-8-sig').replace('\r\n', '\n').partition('\n---\n')
+        kopf, trenner, text = adressen.anpassen(
+            datei.read_text(encoding='utf-8-sig')).replace('\r\n', '\n').partition('\n---\n')
         if not trenner:
             continue
         felder = {}

@@ -6,7 +6,6 @@ session['admin_*'] (admin.py).
 Einbinden in app.py: from dashboard import dashboard_bp; app.register_blueprint(dashboard_bp)
 """
 import logging
-import os
 import secrets
 from urllib.parse import quote
 from datetime import timedelta
@@ -24,7 +23,7 @@ from omn.models import Nutzer, Bewerbung, KollaborationAnhang
 from omn.spam_schutz import ip_erlaubt
 from omn.zeit import utcnow
 from omn.csrf import schuetze_blueprint
-from omn import kollaboration
+from omn import adressen, kollaboration
 
 logger = logging.getLogger(__name__)
 
@@ -126,7 +125,7 @@ def anmeldelink_erzeugen(nutzer, weiter=None):
     nutzer.login_token = secrets.token_urlsafe(32)
     nutzer.login_token_angefordert_am = utcnow()
     db.session.commit()
-    base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
+    base_url = adressen.MITGLIEDER
     link = f'{base_url}/dashboard/auth/{nutzer.login_token}'
     ziel = _sicheres_ziel(weiter)
     return f'{link}?weiter={quote(ziel, safe="/")}' if ziel else link
@@ -163,7 +162,7 @@ def _link_anfordern(email, weiter=None, lang='de'):
     hinweis = t('login_mail_hinweis', lang).replace('{min}', str(LINK_GUELTIG_MINUTEN))
     team = t('austausch_mail_team', lang)
     msg = Message(subject=t('login_mail_betreff', lang), recipients=[email])
-    msg.body = '\n\n'.join([hallo, zeile, link, hinweis, f'{team}\nhttps://www.openmyconet.de']) + '\n'
+    msg.body = '\n\n'.join([hallo, zeile, link, hinweis, f'{team}\n{adressen.WEBSITE}']) + '\n'
     msg.html = render_template(
         'transaktions_email.html',
         mail_lang=lang,

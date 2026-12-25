@@ -8,6 +8,7 @@ import os
 from flask import Blueprint, jsonify, render_template, request
 from flask_mail import Message
 
+from omn import adressen
 from omn.extensions import db, mail
 from omn.models import Kontaktanfrage
 from omn.spam_schutz import ip_erlaubt
@@ -76,7 +77,7 @@ Nachricht:
 
 Verwalten unter /admin/kontakt
 """
-            base_url = os.getenv('BASE_URL', 'https://api.openmyconet.de')
+            base_url = adressen.ADMIN
             msg.html = render_template(
                 'transaktions_email.html',
                 titel='Neue Kontaktanfrage',

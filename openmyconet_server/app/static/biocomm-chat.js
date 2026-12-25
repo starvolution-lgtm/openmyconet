@@ -239,7 +239,7 @@
         <textarea id="omn-input" rows="1" placeholder="${T.placeholder}"></textarea>
         <button id="omn-send">${T.send}</button>
       </div>
-      <p id="omn-hinweis"><span id="omn-hinweis-text">${T.hinweis}</span> <a id="omn-hinweis-link" href="https://www.openmyconet.de/datenschutz.html" target="_blank" rel="noopener">${T.hinweisLink}</a></p>
+      <p id="omn-hinweis"><span id="omn-hinweis-text">${T.hinweis}</span> <a id="omn-hinweis-link" href="/datenschutz.html" target="_blank" rel="noopener">${T.hinweisLink}</a></p>
     </div>
   `);
 

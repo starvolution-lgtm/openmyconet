@@ -16,7 +16,7 @@
 <title id="page-title">{% block title %}OpenMycoNet{% endblock %}</title>
 <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-{% if request.host in ('www.openmyconet.de', 'openmyconet.de') %}<link rel="manifest" href="{{ asset('manifest.json') }}">{% endif %}
+{% if request.host in website_hosts %}<link rel="manifest" href="{{ asset('manifest.json') }}">{% endif %}
 <meta name="theme-color" content="#0b2c20">
 {% block robots %}{% if is_preview %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow">{% endif %}{% endblock %}
 <meta name="author" content="Robert Jank">
@@ -29,18 +29,18 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.openmyconet.de/#organization",
+      "@id": "{{ website }}/#organization",
       "name": "OpenMycoNet",
-      "url": "https://www.openmyconet.de/",
-      "logo": "https://www.openmyconet.de/logo-openmyconet.png",
+      "url": "{{ website }}/",
+      "logo": "{{ website }}/logo-openmyconet.png",
       "founder": { "@type": "Person", "name": "Robert Jank" }
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.openmyconet.de/#website",
+      "@id": "{{ website }}/#website",
       "name": "OpenMycoNet",
-      "url": "https://www.openmyconet.de/",
-      "publisher": { "@id": "https://www.openmyconet.de/#organization" },
+      "url": "{{ website }}/",
+      "publisher": { "@id": "{{ website }}/#organization" },
       "inLanguage": ["de", "en", "nl", "fr", "es"]
     }
   ]

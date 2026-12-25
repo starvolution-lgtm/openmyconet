@@ -18,6 +18,8 @@ from pathlib import Path
 
 from flask import g
 
+from omn import adressen
+
 ORDNER = Path(__file__).resolve().parent / "daten" / "seiten"
 SPRACHEN = ("de", "en", "nl", "fr", "es")
 
@@ -26,7 +28,7 @@ SPRACHEN = ("de", "en", "nl", "fr", "es")
 def laden(name):
     """Textdatei einer Seite einmal laden (ändert sich nur mit einem Deploy)."""
     with open(ORDNER / f"{name}.json", encoding="utf-8") as f:
-        return json.load(f)["texte"]
+        return adressen.anpassen_alle(json.load(f)["texte"])
 
 
 class Seitentexte:

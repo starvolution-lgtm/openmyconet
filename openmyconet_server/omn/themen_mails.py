@@ -21,6 +21,7 @@ from flask import abort, current_app, render_template, request, url_for
 from flask_mail import Message
 from itsdangerous import BadSignature, URLSafeSerializer
 
+from omn import adressen
 from omn.extensions import db
 from omn.i18n import LANGS, t
 from omn.models import Nutzer, ThemenAbo
@@ -43,7 +44,7 @@ def aktiv():
 
 
 def _base_url():
-    return os.getenv('BASE_URL', 'https://api.openmyconet.de').rstrip('/')
+    return adressen.MITGLIEDER
 
 
 # --- Folgen ------------------------------------------------------------------------------
@@ -136,7 +137,7 @@ def folgen_beenden(token):
 
 def _mail(empfaenger, lang, betreff, titel, zeilen, knopf, link, hinweis, abbestellen=None):
     team = t('austausch_mail_team', lang)
-    koerper = '\n\n'.join([*zeilen, f'{knopf}: {link}', hinweis, f'{team}\nhttps://www.openmyconet.de']) + '\n'
+    koerper = '\n\n'.join([*zeilen, f'{knopf}: {link}', hinweis, f'{team}\n{adressen.WEBSITE}']) + '\n'
     if abbestellen:
         abbestell_zeile = f'{t("themen_mail_abbestellen", lang)}: {abbestellen}'
         koerper += f'\n{abbestell_zeile}\n'
@@ -164,7 +165,7 @@ def _admin_mail(betreff, zeilen, admin_pfad):
     empfaenger = os.getenv('ADMIN_NOTIFY_EMAIL') or os.getenv('MAIL_USERNAME')
     if not empfaenger:
         return None
-    link = _base_url() + admin_pfad
+    link = adressen.ADMIN + admin_pfad
     return _mail(empfaenger, 'de', f'Themenräume: {betreff}', 'Neu in den Themenräumen', zeilen,
                  'Im Admin öffnen', link, 'Moderation: ausblenden, verschieben, löschen im Admin.')
 
