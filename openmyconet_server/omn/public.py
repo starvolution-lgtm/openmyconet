@@ -138,6 +138,7 @@ def _sicherheits_header(response):
     umgebung = current_app.config.get('OMN_ENV', 'prod')
     if umgebung != 'prod':
         response.headers['X-OMN-Env'] = umgebung
+        response.headers['X-Robots-Tag'] = 'noindex, nofollow'   # Staging nie in Suchmaschinen (nginx sagt es auch)
     return response
 
 

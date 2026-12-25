@@ -18,6 +18,9 @@
 - Texte (`translations.json`, Seitentexte, `sitemap.xml`, `robots.txt`, MCC-Vorlagen) bleiben mit .de in den Dateien
   und werden beim Laden mit `anpassen()` umgestellt. E-Mail-Adressen, `api.` und `staging.` fasst es nie an.
 - Bleibt auf `api.openmyconet.de`: Admin, Server-MCC, PayPal-IPN. E-Mail bleibt auf .de.
+- Neue öffentliche Seite: `SEO.sprachen('/pfad', current_lang())` aus `site/_seo.html` in `{% block hreflang %}`, dazu der
+  Eintrag in `app/static/sitemap.xml`. Jede Sprachfassung nennt sich selbst als Canonical (`tests/test_seo_kopf.py`).
+- Staging sendet `X-Robots-Tag: noindex, nofollow` aus der App und aus nginx, dazu der Passwortschutz.
 - Datenbankinhalte bleiben unverändert (alte Links laufen über die Weiterleitung).
 
 ## Regeln in `omn/umzug.py`

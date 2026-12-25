@@ -1,0 +1,10 @@
+{#- Hauptadresse (canonical) + Sprachfassungen (hreflang) einer Seite in fünf Sprachen, 25.12.2026. Die Domain kommt aus
+    omn/adressen.py (`website`), wechselt beim Umzug also von selbst. Jede Sprachfassung nennt sich selbst als Hauptadresse,
+    sonst übergeht Google die hreflang-Angaben. Muss zu app/static/sitemap.xml passen (tests/test_seo_kopf.py). -#}
+{% macro sprachen(pfad, lang) -%}
+{%- set basis = website ~ pfad -%}
+<link rel="alternate" hreflang="de" href="{{ basis }}">
+{% for l in ['en', 'nl', 'fr', 'es'] %}<link rel="alternate" hreflang="{{ l }}" href="{{ basis }}?lang={{ l }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ basis }}">
+<link id="canonical" rel="canonical" href="{{ basis }}{% if lang != 'de' %}?lang={{ lang }}{% endif %}">
+{%- endmacro %}

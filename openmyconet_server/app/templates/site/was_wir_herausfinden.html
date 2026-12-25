@@ -19,6 +19,7 @@
 {%- set F = ff.nach_kennung -%}
 {% block title %}{{ T('titel')|striptags }} – OpenMycoNet{% endblock %}
 {% block meta_description %}{{ T('lead1')|striptags }}{% endblock %}
+{% block hreflang %}{% import 'site/_seo.html' as SEO %}{{ SEO.sprachen('/was-wir-herausfinden', current_lang()) }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

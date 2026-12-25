@@ -169,6 +169,14 @@ with app.app_context():
         if not p.startswith('/datenschutz'):
             m = ALT.search(t)
             assert not m, (p, t[max(0, m.start() - 80):m.end() + 40])
+    adr = re.findall(r'<loc>https://www\.openmyconet\.org([^<]+)</loc>', sm)
+    assert len(adr) >= 23
+    for p in adr:                                            # jede Seite nennt .org als Hauptadresse, je Sprache
+        for s in ('de', 'fr'):
+            html = app.test_client().get(p + ('' if s == 'de' else '?lang=fr'), headers=WWW).get_data(as_text=True)
+            canon = re.findall(r'rel="canonical" href="([^"]+)"', html)
+            soll = {'https://www.openmyconet.org' + p + ('' if s == 'de' or p == '/news' else '?lang=fr')}
+            assert len(canon) == 1 and set(canon) == soll, (p, s, canon)
     start = c.get('/', headers=WWW).get_data(as_text=True)
     assert '<link rel="canonical" href="https://www.openmyconet.org/">' in start and 'rel="manifest"' in start
     assert 'https://www.openmyconet.org/news/neu' in c.get('/news/neu', headers=WWW).get_data(as_text=True)

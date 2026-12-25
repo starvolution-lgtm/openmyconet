@@ -11,6 +11,7 @@
 {%- set ps = projektstand(lang) -%}
 {% block title %}{{ T('titel')|striptags }} – OpenMycoNet{% endblock %}
 {% block meta_description %}{{ T('einstieg')|striptags }}{% endblock %}
+{% block hreflang %}{% import 'site/_seo.html' as SEO %}{{ SEO.sprachen('/wo-wir-stehen', current_lang()) }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">

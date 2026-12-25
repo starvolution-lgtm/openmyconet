@@ -7,6 +7,7 @@
 {%- set ff = forschungsfragen(lang).nach_kennung -%}
 {% block title %}{{ T('bdl2_h1')|striptags }} – OpenMycoNet{% endblock %}
 {% block meta_description %}{{ T('bdl2_intro_1')|striptags }}{% endblock %}
+{% block hreflang %}{% import 'site/_seo.html' as SEO %}{{ SEO.sprachen('/biocomm/datenlabor', current_lang()) }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ asset('seiten/unterseite.css') }}">
 <link rel="stylesheet" href="{{ asset('seiten/was_wir_wissen.css') }}">
