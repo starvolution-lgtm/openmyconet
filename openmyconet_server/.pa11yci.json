@@ -16,6 +16,9 @@
   },
   "urls": [
     "http://127.0.0.1:5000/",
+    "http://127.0.0.1:5000/#reise1",
+    "http://127.0.0.1:5000/#reise4",
+    "http://127.0.0.1:5000/startseite",
     "http://127.0.0.1:5000/leben-im-boden",
     "http://127.0.0.1:5000/was-wir-wissen",
     "http://127.0.0.1:5000/quellen",

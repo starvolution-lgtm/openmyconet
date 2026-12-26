@@ -17,7 +17,7 @@ import os
 from flask import Blueprint, Response, abort, current_app, g, render_template, request
 from sqlalchemy.exc import SQLAlchemyError
 
-from omn import adressen, presse_seite
+from omn import adressen, landingpage, presse_seite
 from omn import transparenz as TR
 from omn import veroeffentlichung as V
 from omn.extensions import db
@@ -128,7 +128,7 @@ def sitemap():
                    f'    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n{sprachen}'
                    f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>\n  </url>\n')
         xml = xml.replace('</urlset>', eintrag + '</urlset>')
-    xml = xml.replace('</urlset>', presse_seite.sitemap_eintraege() + '</urlset>')
+    xml = xml.replace('</urlset>', landingpage.sitemap_eintrag() + presse_seite.sitemap_eintraege() + '</urlset>')
     r = Response(xml, mimetype='application/xml')
     r.headers['Cache-Control'] = 'no-cache'
     return r

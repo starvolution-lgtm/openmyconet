@@ -8,7 +8,7 @@ Einbinden in app.py: from site_live import site_live_bp; app.register_blueprint(
 """
 from flask import Blueprint, render_template, redirect, url_for, request, abort, current_app
 
-from omn import datengrundlage
+from omn import datengrundlage, landingpage
 from omn.extensions import db
 from omn.i18n import LANGS
 
@@ -36,9 +36,23 @@ def _vorschau_texte(sprache):
 @site_live_bp.route('/')
 def index():
     """Startseite der Website-Neuordnung (seit 28.11.2026, Grundgerüst site/kombi_base.html).
-    Die alte Startseite site/index.html bleibt bis zum Abschluss des Umbaus im Repo."""
-    from flask import g
-    sprache = getattr(g, 'lang', 'de')
+    Ist die Landingpage eingeschaltet (omn/landingpage.py), steht sie hier und diese Seite unter /startseite."""
+    if landingpage.aktiv():
+        return render_template('site/landing.html', news=landingpage.news_ziele(_sprache()),
+                               js_texte=landingpage.js_texte())
+    return _fachstartseite()
+
+
+@site_live_bp.route(landingpage.PFAD_FACHSEITE)
+def startseite():
+    if not landingpage.aktiv():
+        lang = request.args.get('lang')
+        return redirect(url_for('site_live.index', lang=lang if lang in LANGS else None), code=302)
+    return _fachstartseite()
+
+
+def _fachstartseite():
+    sprache = _sprache()
     return render_template('site/startseite.html', current_page='index',
                            news_liste=_neueste_news(sprache),
                            vorschau_texte=_vorschau_texte(sprache), vorschau_texte_de=_vorschau_texte('de'))

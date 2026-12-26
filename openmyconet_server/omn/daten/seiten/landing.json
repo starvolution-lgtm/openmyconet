@@ -1,0 +1,3148 @@
+{
+ "_hinweis": "Landingpage „Entdeckungsreise“ (site/landing.html). Deutsch = freigegebene Vorlage OpenMycoNet_Landingpage_DE.html; js_… = Texte für app/static/landing/landing.js.",
+ "texte": {
+  "titel_seite": {
+   "de": "OpenMycoNet · Entdecke die Welt unter deinen Füßen",
+   "en": "OpenMycoNet · Discover the world beneath your feet",
+   "nl": "OpenMycoNet · Ontdek de wereld onder je voeten",
+   "fr": "OpenMycoNet · Découvre le monde sous tes pieds",
+   "es": "OpenMycoNet · Descubre el mundo bajo tus pies"
+  },
+  "meta_beschreibung": {
+   "de": "Entdecke Pilze, Mykorrhiza und die offene Forschung von OpenMycoNet – ohne Vorwissen oder direkt im Detail.",
+   "en": "Discover fungi, mycorrhiza and the open research of OpenMycoNet – with no prior knowledge or straight into the detail.",
+   "nl": "Ontdek schimmels, mycorrhiza en het open onderzoek van OpenMycoNet – zonder voorkennis of meteen in detail.",
+   "fr": "Découvre les champignons, la mycorhize et la recherche ouverte d’OpenMycoNet – sans connaissances préalables ou directement en détail.",
+   "es": "Descubre los hongos, la micorriza y la investigación abierta de OpenMycoNet, sin conocimientos previos o directamente en detalle."
+  },
+  "nav_entdecken": {
+   "de": "Entdecken",
+   "en": "Discover",
+   "nl": "Ontdekken",
+   "fr": "Découvrir",
+   "es": "Descubrir"
+  },
+  "nav_verstehen": {
+   "de": "Verstehen",
+   "en": "Understand",
+   "nl": "Begrijpen",
+   "fr": "Comprendre",
+   "es": "Comprender"
+  },
+  "nav_themen": {
+   "de": "Themen",
+   "en": "Topics",
+   "nl": "Thema’s",
+   "fr": "Thèmes",
+   "es": "Temas"
+  },
+  "nav_website": {
+   "de": "Zur Website ↗",
+   "en": "To the website ↗",
+   "nl": "Naar de website ↗",
+   "fr": "Vers le site ↗",
+   "es": "Al sitio web ↗"
+  },
+  "start_marke": {
+   "de": "Listen to the Forest",
+   "en": "Listen to the Forest",
+   "nl": "Listen to the Forest",
+   "fr": "Listen to the Forest",
+   "es": "Listen to the Forest"
+  },
+  "start_titel": {
+   "de": "Was wäre, wenn wir dem Boden zuhören könnten?",
+   "en": "What if we could listen to the soil?",
+   "nl": "Wat als we naar de bodem konden luisteren?",
+   "fr": "Et si nous pouvions écouter le sol ?",
+   "es": "¿Y si pudiéramos escuchar el suelo?"
+  },
+  "start_text": {
+   "de": "Im Boden wachsen Pilze als feine Geflechte. Dort lässt sich elektrische Aktivität messen. Gemeinsam wollen wir herausfinden, was dahintersteckt.",
+   "en": "In the soil, fungi grow as fine networks. Electrical activity can be measured there. Together we want to find out what lies behind it.",
+   "nl": "In de bodem groeien schimmels als fijne netwerken. Daar is elektrische activiteit te meten. Samen willen we ontdekken wat daarachter zit.",
+   "fr": "Dans le sol, les champignons poussent en fins réseaux. On peut y mesurer une activité électrique. Ensemble, nous voulons découvrir ce qui se cache derrière.",
+   "es": "En el suelo, los hongos crecen formando finas redes. Allí se puede medir actividad eléctrica. Juntos queremos averiguar qué hay detrás."
+  },
+  "start_knopf": {
+   "de": "Ohne Vorwissen starten →",
+   "en": "Start with no prior knowledge →",
+   "nl": "Beginnen zonder voorkennis →",
+   "fr": "Commencer sans connaissances préalables →",
+   "es": "Empezar sin conocimientos previos →"
+  },
+  "start_direkt": {
+   "de": "Direkt zur ausführlichen Website ↗",
+   "en": "Straight to the full website ↗",
+   "nl": "Direct naar de uitgebreide website ↗",
+   "fr": "Directement vers le site complet ↗",
+   "es": "Directamente al sitio web completo ↗"
+  },
+  "start_mehr": {
+   "de": "Weitere Einstiege & Themen ↓",
+   "en": "More ways in & topics ↓",
+   "nl": "Meer ingangen & thema’s ↓",
+   "fr": "Autres entrées et thèmes ↓",
+   "es": "Más entradas y temas ↓"
+  },
+  "projekt_marke": {
+   "de": "Verstehen · Das Projekt im Überblick",
+   "en": "Understand · The project at a glance",
+   "nl": "Begrijpen · Het project in het kort",
+   "fr": "Comprendre · Le projet en bref",
+   "es": "Comprender · El proyecto en resumen"
+  },
+  "projekt_titel": {
+   "de": "Was möchten wir herausfinden?",
+   "en": "What do we want to find out?",
+   "nl": "Wat willen we ontdekken?",
+   "fr": "Que voulons-nous découvrir ?",
+   "es": "¿Qué queremos averiguar?"
+  },
+  "projekt_text1": {
+   "de": "OpenMycoNet ist ein offenes Projekt der Bürgerforschung (Citizen Science). Wir untersuchen mögliche Zusammenhänge zwischen elektrischen Veränderungen im Boden, Pilzgeflechten und ihrer Umwelt.",
+   "en": "OpenMycoNet is an open citizen science project. We are investigating possible relationships between electrical changes in the soil, fungal networks and their environment.",
+   "nl": "OpenMycoNet is een open project voor burgerwetenschap (citizen science). We onderzoeken mogelijke verbanden tussen elektrische veranderingen in de bodem, schimmelnetwerken en hun omgeving.",
+   "fr": "OpenMycoNet est un projet ouvert de science citoyenne (citizen science). Nous étudions des liens possibles entre les variations électriques dans le sol, les réseaux fongiques et leur environnement.",
+   "es": "OpenMycoNet es un proyecto abierto de ciencia ciudadana (citizen science). Investigamos posibles relaciones entre los cambios eléctricos en el suelo, las redes fúngicas y su entorno."
+  },
+  "projekt_text2": {
+   "de": "BioComm soll Spannungen zusammen mit Umweltgrößen direkt im natürlichen Lebensraum erfassen. Das Datenlabor arbeitet bereits mit ausdrücklich gekennzeichneten Simulationsdaten. Erst echte, überprüfte Messdaten können zeigen, was sich daraus lernen lässt.",
+   "en": "BioComm is intended to record voltages together with environmental quantities directly in the natural habitat. The data lab already works with explicitly labelled simulation data. Only real, verified measurement data can show what can be learned from them.",
+   "nl": "BioComm moet spanningen samen met omgevingsgrootheden rechtstreeks in de natuurlijke leefomgeving registreren. Het datalab werkt al met uitdrukkelijk gemarkeerde simulatiegegevens. Pas echte, gecontroleerde meetgegevens kunnen laten zien wat daaruit te leren valt.",
+   "fr": "BioComm doit enregistrer des tensions en même temps que des grandeurs environnementales, directement dans le milieu naturel. Le laboratoire de données travaille déjà avec des données de simulation expressément signalées. Seules des données de mesure réelles et vérifiées pourront montrer ce que l’on peut en apprendre.",
+   "es": "BioComm debe registrar voltajes junto con magnitudes ambientales directamente en el hábitat natural. El laboratorio de datos ya trabaja con datos de simulación señalados expresamente. Solo los datos de medición reales y verificados podrán mostrar qué se puede aprender de ellos."
+  },
+  "projekt_knopf": {
+   "de": "BioComm kennenlernen ↗",
+   "en": "Get to know BioComm ↗",
+   "nl": "BioComm leren kennen ↗",
+   "fr": "Découvrir BioComm ↗",
+   "es": "Conocer BioComm ↗"
+  },
+  "projekt_fragen": {
+   "de": "Forschungsfragen ↗",
+   "en": "Research questions ↗",
+   "nl": "Onderzoeksvragen ↗",
+   "fr": "Questions de recherche ↗",
+   "es": "Preguntas de investigación ↗"
+  },
+  "projekt_labor": {
+   "de": "Datenlabor ↗",
+   "en": "Data lab ↗",
+   "nl": "Datalab ↗",
+   "fr": "Laboratoire de données ↗",
+   "es": "Laboratorio de datos ↗"
+  },
+  "projekt_andere": {
+   "de": "Anderen Einstieg wählen ↓",
+   "en": "Choose a different way in ↓",
+   "nl": "Een andere ingang kiezen ↓",
+   "fr": "Choisir une autre entrée ↓",
+   "es": "Elegir otra entrada ↓"
+  },
+  "bild_hinweis": {
+   "de": "Illustration · Lichtimpulse frei dargestellt",
+   "en": "Illustration · light pulses are artistic",
+   "nl": "Illustratie · lichtpulsen vrij weergegeven",
+   "fr": "Illustration · impulsions lumineuses imaginées",
+   "es": "Ilustración · impulsos de luz de libre representación"
+  },
+  "wege_titel": {
+   "de": "Welcher Einstieg passt zu dir?",
+   "en": "Which way in suits you?",
+   "nl": "Welke ingang past bij jou?",
+   "fr": "Quelle entrée te convient ?",
+   "es": "¿Qué entrada va contigo?"
+  },
+  "wege_text": {
+   "de": "Du bestimmst selbst, wie tief du einsteigen möchtest. Du kannst jederzeit den Weg wechseln.",
+   "en": "You decide how deep you want to go. You can change your path at any time.",
+   "nl": "Je bepaalt zelf hoe diep je wilt gaan. Je kunt op elk moment van weg wisselen.",
+   "fr": "C’est toi qui décides jusqu’où tu veux aller. Tu peux changer de chemin à tout moment.",
+   "es": "Tú decides hasta qué punto quieres profundizar. Puedes cambiar de camino en cualquier momento."
+  },
+  "weg1_marke": {
+   "de": "Ohne Vorwissen",
+   "en": "No prior knowledge",
+   "nl": "Zonder voorkennis",
+   "fr": "Sans connaissances préalables",
+   "es": "Sin conocimientos previos"
+  },
+  "weg1_titel": {
+   "de": "Ich bin neu hier.",
+   "en": "I’m new here.",
+   "nl": "Ik ben hier nieuw.",
+   "fr": "Je découvre le sujet.",
+   "es": "Es mi primera vez aquí."
+  },
+  "weg1_text": {
+   "de": "Entdecke Pilze, ihre Partnerschaft mit Pflanzen und unsere Forschung Schritt für Schritt. Sieben bebilderte Etappen.",
+   "en": "Discover fungi, their partnership with plants and our research step by step. Seven illustrated stages.",
+   "nl": "Ontdek stap voor stap schimmels, hun partnerschap met planten en ons onderzoek. Zeven geïllustreerde etappes.",
+   "fr": "Découvre pas à pas les champignons, leur partenariat avec les plantes et notre recherche. Sept étapes illustrées.",
+   "es": "Descubre paso a paso los hongos, su asociación con las plantas y nuestra investigación. Siete etapas ilustradas."
+  },
+  "weg1_knopf": {
+   "de": "Entdeckungsreise beginnen →",
+   "en": "Begin the discovery tour →",
+   "nl": "Begin de ontdekkingsreis →",
+   "fr": "Commencer le voyage de découverte →",
+   "es": "Empezar el viaje de descubrimiento →"
+  },
+  "weg2_marke": {
+   "de": "Mit Grundwissen",
+   "en": "With basic knowledge",
+   "nl": "Met basiskennis",
+   "fr": "Avec des bases",
+   "es": "Con conocimientos básicos"
+  },
+  "weg2_titel": {
+   "de": "Ich kenne die Grundlagen.",
+   "en": "I know the basics.",
+   "nl": "Ik ken de basis.",
+   "fr": "Je connais les bases.",
+   "es": "Conozco lo básico."
+  },
+  "weg2_text": {
+   "de": "Du weißt, was Myzel und Mykorrhiza sind? Erfahre kompakt, was wir untersuchen und wie wir dabei vorgehen.",
+   "en": "You know what mycelium and mycorrhiza are? Find out in brief what we are investigating and how we go about it.",
+   "nl": "Weet je wat mycelium en mycorrhiza zijn? Lees in het kort wat we onderzoeken en hoe we te werk gaan.",
+   "fr": "Tu sais ce que sont le mycélium et la mycorhize ? Découvre en bref ce que nous étudions et comment nous procédons.",
+   "es": "¿Sabes qué son el micelio y la micorriza? Descubre de forma resumida qué investigamos y cómo lo hacemos."
+  },
+  "weg2_knopf": {
+   "de": "Das Projekt verstehen →",
+   "en": "Understand the project →",
+   "nl": "Het project begrijpen →",
+   "fr": "Comprendre le projet →",
+   "es": "Comprender el proyecto →"
+  },
+  "weg3_marke": {
+   "de": "Fachlicher Einstieg",
+   "en": "Specialist entry point",
+   "nl": "Vakinhoudelijke ingang",
+   "fr": "Entrée spécialisée",
+   "es": "Entrada especializada"
+  },
+  "weg3_titel": {
+   "de": "Ich möchte ins Detail.",
+   "en": "I want the details.",
+   "nl": "Ik wil de details.",
+   "fr": "Je veux aller dans le détail.",
+   "es": "Quiero entrar en detalle."
+  },
+  "weg3_text": {
+   "de": "Direkt zur vollständigen Website: wissenschaftliche Grundlagen, Forschungsfragen, Messtechnik und Datenlabor.",
+   "en": "Straight to the complete website: scientific background, research questions, measuring technology and data lab.",
+   "nl": "Direct naar de volledige website: wetenschappelijke basis, onderzoeksvragen, meettechniek en datalab.",
+   "fr": "Directement vers le site complet : bases scientifiques, questions de recherche, technique de mesure et laboratoire de données.",
+   "es": "Directamente al sitio web completo: fundamentos científicos, preguntas de investigación, técnica de medición y laboratorio de datos."
+  },
+  "weg3_knopf": {
+   "de": "Zur ausführlichen Website ↗",
+   "en": "To the full website ↗",
+   "nl": "Naar de uitgebreide website ↗",
+   "fr": "Vers le site complet ↗",
+   "es": "Al sitio web completo ↗"
+  },
+  "kapitel_liste": {
+   "de": "Ein Kapitel gezielt auswählen",
+   "en": "Choose a specific chapter",
+   "nl": "Een bepaald hoofdstuk kiezen",
+   "fr": "Choisir un chapitre précis",
+   "es": "Elegir un capítulo concreto"
+  },
+  "kapitel_1": {
+   "de": "Was verbirgt sich unter deinen Füßen?",
+   "en": "What lies hidden beneath your feet?",
+   "nl": "Wat gaat er schuil onder je voeten?",
+   "fr": "Que se cache-t-il sous tes pieds ?",
+   "es": "¿Qué se esconde bajo tus pies?"
+  },
+  "kapitel_2": {
+   "de": "Die Partnerschaft zwischen Pilz und Pflanze",
+   "en": "The partnership between fungus and plant",
+   "nl": "Het partnerschap tussen schimmel en plant",
+   "fr": "Le partenariat entre champignon et plante",
+   "es": "La asociación entre hongo y planta"
+  },
+  "kapitel_3": {
+   "de": "Kann man Pilzen zuhören?",
+   "en": "Can you listen to fungi?",
+   "nl": "Kun je naar schimmels luisteren?",
+   "fr": "Peut-on écouter les champignons ?",
+   "es": "¿Se puede escuchar a los hongos?"
+  },
+  "kapitel_4": {
+   "de": "Warum elektrische Signale schwer zu deuten sind",
+   "en": "Why electrical signals are hard to interpret",
+   "nl": "Waarom elektrische signalen moeilijk te duiden zijn",
+   "fr": "Pourquoi les signaux électriques sont difficiles à interpréter",
+   "es": "Por qué es difícil interpretar las señales eléctricas"
+  },
+  "kapitel_5": {
+   "de": "Das simulierte Messjahr",
+   "en": "The simulated measuring year",
+   "nl": "Het gesimuleerde meetjaar",
+   "fr": "L’année de mesure simulée",
+   "es": "El año de medición simulado"
+  },
+  "kapitel_6": {
+   "de": "Was wäre, wenn wir erfolgreich sind?",
+   "en": "What if we succeed?",
+   "nl": "Wat als we slagen?",
+   "fr": "Et si nous réussissions ?",
+   "es": "¿Y si tenemos éxito?"
+  },
+  "kapitel_7": {
+   "de": "Wie du mitmachen kannst",
+   "en": "How you can get involved",
+   "nl": "Hoe je mee kunt doen",
+   "fr": "Comment tu peux participer",
+   "es": "Cómo puedes participar"
+  },
+  "themen_titel": {
+   "de": "Direkt zu deinem Interessengebiet",
+   "en": "Straight to your area of interest",
+   "nl": "Direct naar jouw interessegebied",
+   "fr": "Directement vers ton domaine d’intérêt",
+   "es": "Directamente a tu área de interés"
+  },
+  "themen_text": {
+   "de": "Hier geht es zur ausführlichen OpenMycoNet-Webseite.",
+   "en": "These links lead to the full OpenMycoNet website.",
+   "nl": "Hier ga je naar de uitgebreide OpenMycoNet-website.",
+   "fr": "Ces liens mènent au site complet d’OpenMycoNet.",
+   "es": "Estos enlaces llevan al sitio web completo de OpenMycoNet."
+  },
+  "thema_boden": {
+   "de": "Pilze & Boden",
+   "en": "Fungi & soil",
+   "nl": "Schimmels & bodem",
+   "fr": "Champignons & sol",
+   "es": "Hongos y suelo"
+  },
+  "thema_fragen": {
+   "de": "Forschungsfragen",
+   "en": "Research questions",
+   "nl": "Onderzoeksvragen",
+   "fr": "Questions de recherche",
+   "es": "Preguntas de investigación"
+  },
+  "thema_biocomm": {
+   "de": "BioComm",
+   "en": "BioComm",
+   "nl": "BioComm",
+   "fr": "BioComm",
+   "es": "BioComm"
+  },
+  "thema_hardware": {
+   "de": "Hardware & Messtechnik",
+   "en": "Hardware & measuring technology",
+   "nl": "Hardware & meettechniek",
+   "fr": "Matériel & technique de mesure",
+   "es": "Hardware y técnica de medición"
+  },
+  "thema_software": {
+   "de": "Software & Firmware",
+   "en": "Software & firmware",
+   "nl": "Software & firmware",
+   "fr": "Logiciel & firmware",
+   "es": "Software y firmware"
+  },
+  "thema_labor": {
+   "de": "Datenlabor",
+   "en": "Data lab",
+   "nl": "Datalab",
+   "fr": "Laboratoire de données",
+   "es": "Laboratorio de datos"
+  },
+  "thema_mitmachen": {
+   "de": "Mitmachen",
+   "en": "Get involved",
+   "nl": "Doe mee",
+   "fr": "Participer",
+   "es": "Participa"
+  },
+  "thema_visionen": {
+   "de": "Visionen",
+   "en": "Visions",
+   "nl": "Visies",
+   "fr": "Visions",
+   "es": "Visiones"
+  },
+  "thema_medien": {
+   "de": "Broschüre & Medien",
+   "en": "Brochure & media",
+   "nl": "Brochure & media",
+   "fr": "Brochure & médias",
+   "es": "Folleto y medios"
+  },
+  "thema_news": {
+   "de": "News",
+   "en": "News",
+   "nl": "Nieuws",
+   "fr": "Actualités",
+   "es": "Noticias"
+  },
+  "news_marke": {
+   "de": "Aus den OpenMycoNet News",
+   "en": "From the OpenMycoNet news",
+   "nl": "Uit het nieuws van OpenMycoNet",
+   "fr": "Des actualités d’OpenMycoNet",
+   "es": "De las noticias de OpenMycoNet"
+  },
+  "news_titel": {
+   "de": "Weiterlesen",
+   "en": "Read on",
+   "nl": "Verder lezen",
+   "fr": "À lire ensuite",
+   "es": "Seguir leyendo"
+  },
+  "news1_marke": {
+   "de": "Simulation",
+   "en": "Simulation",
+   "nl": "Simulatie",
+   "fr": "Simulation",
+   "es": "Simulación"
+  },
+  "news1_titel": {
+   "de": "Ein Jahr im Boden",
+   "en": "A year in the soil",
+   "nl": "Een jaar in de bodem",
+   "fr": "Une année dans le sol",
+   "es": "Un año en el suelo"
+  },
+  "news1_text": {
+   "de": "Wie wir mit künstlichen Messwerten nach Störsignalen suchen.",
+   "en": "How we use artificial measured values to search for interference signals.",
+   "nl": "Hoe we met kunstmatige meetwaarden naar stoorsignalen zoeken.",
+   "fr": "Comment nous cherchons des signaux parasites à l’aide de valeurs artificielles.",
+   "es": "Cómo buscamos señales de interferencia con valores artificiales."
+  },
+  "news1_knopf": {
+   "de": "Zum Messjahr ↗",
+   "en": "To the measuring year ↗",
+   "nl": "Naar het meetjaar ↗",
+   "fr": "Vers l’année de mesure ↗",
+   "es": "Al año de medición ↗"
+  },
+  "news2_marke": {
+   "de": "Gedankenexperiment",
+   "en": "Thought experiment",
+   "nl": "Gedachte-experiment",
+   "fr": "Expérience de pensée",
+   "es": "Experimento mental"
+  },
+  "news2_titel": {
+   "de": "Vor dem ersten welken Blatt",
+   "en": "Before the first wilted leaf",
+   "nl": "Vóór het eerste verwelkte blad",
+   "fr": "Avant la première feuille fanée",
+   "es": "Antes de la primera hoja marchita"
+  },
+  "news2_text": {
+   "de": "Was könnte uns der Boden über eine Pflanze verraten?",
+   "en": "What could the soil tell us about a plant?",
+   "nl": "Wat zou de bodem ons over een plant kunnen vertellen?",
+   "fr": "Que pourrait nous révéler le sol sur une plante ?",
+   "es": "¿Qué podría revelarnos el suelo sobre una planta?"
+  },
+  "news3_titel": {
+   "de": "Zwischen zwei Bodenproben",
+   "en": "Between two soil samples",
+   "nl": "Tussen twee bodemmonsters",
+   "fr": "Entre deux prélèvements de sol",
+   "es": "Entre dos muestras de suelo"
+  },
+  "news3_text": {
+   "de": "Eine Probe zeigt einen Augenblick. Was entgeht uns in der Zeit dazwischen?",
+   "en": "A sample shows a single moment. What do we miss in the time between?",
+   "nl": "Een monster toont één moment. Wat ontgaat ons in de tijd daartussen?",
+   "fr": "Un prélèvement montre un instant. Qu’est-ce qui nous échappe entre-temps ?",
+   "es": "Una muestra refleja un instante. ¿Qué se nos escapa en el tiempo intermedio?"
+  },
+  "news_knopf": {
+   "de": "Weiterdenken ↗",
+   "en": "Think further ↗",
+   "nl": "Verder denken ↗",
+   "fr": "Poursuivre la réflexion ↗",
+   "es": "Seguir pensando ↗"
+  },
+  "nur_deutsch": {
+   "de": "(auf Deutsch)",
+   "en": "(in German)",
+   "nl": "(in het Duits)",
+   "fr": "(en allemand)",
+   "es": "(en alemán)"
+  },
+  "fuss_oben": {
+   "de": "OpenMycoNet ↑",
+   "en": "OpenMycoNet ↑",
+   "nl": "OpenMycoNet ↑",
+   "fr": "OpenMycoNet ↑",
+   "es": "OpenMycoNet ↑"
+  },
+  "fuss_website": {
+   "de": "Vollständige Webseite ↗",
+   "en": "Complete website ↗",
+   "nl": "Volledige website ↗",
+   "fr": "Site complet ↗",
+   "es": "Sitio web completo ↗"
+  },
+  "fuss_kontakt": {
+   "de": "Kontakt ↗",
+   "en": "Contact ↗",
+   "nl": "Contact ↗",
+   "fr": "Contact ↗",
+   "es": "Contacto ↗"
+  },
+  "fuss_impressum": {
+   "de": "Impressum ↗",
+   "en": "Legal notice ↗",
+   "nl": "Colofon ↗",
+   "fr": "Mentions légales ↗",
+   "es": "Aviso legal ↗"
+  },
+  "fuss_datenschutz": {
+   "de": "Datenschutz ↗",
+   "en": "Privacy ↗",
+   "nl": "Privacy ↗",
+   "fr": "Confidentialité ↗",
+   "es": "Privacidad ↗"
+  },
+  "js_dezimal": {
+   "de": ",",
+   "en": ".",
+   "nl": ",",
+   "fr": ",",
+   "es": ","
+  },
+  "js_vol_prozent": {
+   "de": "Vol.-%",
+   "en": "vol.%",
+   "nl": "vol.-%",
+   "fr": "% vol.",
+   "es": "% vol."
+  },
+  "js_impulse_start": {
+   "de": "▷ Impulse starten",
+   "en": "▷ Start pulses",
+   "nl": "▷ Pulsen starten",
+   "fr": "▷ Lancer les impulsions",
+   "es": "▷ Iniciar impulsos"
+  },
+  "js_impulse_stopp": {
+   "de": "Ⅱ Impulse anhalten",
+   "en": "Ⅱ Pause pulses",
+   "nl": "Ⅱ Pulsen pauzeren",
+   "fr": "Ⅱ Arrêter les impulsions",
+   "es": "Ⅱ Detener impulsos"
+  },
+  "js_k1_titel_0": {
+   "de": "An der Oberfläche",
+   "en": "On the surface",
+   "nl": "Aan de oppervlakte",
+   "fr": "À la surface",
+   "es": "En la superficie"
+  },
+  "js_k1_detail_0": {
+   "de": "Der sichtbare Fruchtkörper.",
+   "en": "The visible fruiting body.",
+   "nl": "Het zichtbare vruchtlichaam.",
+   "fr": "La fructification visible.",
+   "es": "El cuerpo fructífero visible."
+  },
+  "js_k1_titel_1": {
+   "de": "Unter der Oberfläche",
+   "en": "Beneath the surface",
+   "nl": "Onder de oppervlakte",
+   "fr": "Sous la surface",
+   "es": "Bajo la superficie"
+  },
+  "js_k1_detail_1": {
+   "de": "Wurzeln und Pilzfäden durchziehen den Boden.",
+   "en": "Roots and fungal threads run through the soil.",
+   "nl": "Wortels en schimmeldraden lopen door de bodem.",
+   "fr": "Racines et filaments fongiques parcourent le sol.",
+   "es": "Raíces y filamentos de hongos recorren el suelo."
+  },
+  "js_k1_titel_2": {
+   "de": "Myzel",
+   "en": "Mycelium",
+   "nl": "Mycelium",
+   "fr": "Mycélium",
+   "es": "Micelio"
+  },
+  "js_k1_detail_2": {
+   "de": "Ein Geflecht aus unzähligen feinen Fäden.",
+   "en": "A network of countless fine threads.",
+   "nl": "Een netwerk van talloze fijne draden.",
+   "fr": "Un réseau d’innombrables filaments très fins.",
+   "es": "Una red de innumerables filamentos finos."
+  },
+  "js_bewegung_start": {
+   "de": "▷ Bewegung starten",
+   "en": "▷ Start motion",
+   "nl": "▷ Beweging starten",
+   "fr": "▷ Lancer l’animation",
+   "es": "▷ Iniciar el movimiento"
+  },
+  "js_bewegung_stopp": {
+   "de": "Ⅱ Bewegung anhalten",
+   "en": "Ⅱ Pause motion",
+   "nl": "Ⅱ Beweging pauzeren",
+   "fr": "Ⅱ Arrêter l’animation",
+   "es": "Ⅱ Detener el movimiento"
+  },
+  "js_k2_titel_0": {
+   "de": "Ein Geben und Nehmen",
+   "en": "Give and take",
+   "nl": "Geven en nemen",
+   "fr": "Donner et recevoir",
+   "es": "Dar y recibir"
+  },
+  "js_k2_detail_0": {
+   "de": "Wurzel und Pilz können Stoffe austauschen.",
+   "en": "Root and fungus can exchange substances.",
+   "nl": "Wortel en schimmel kunnen stoffen uitwisselen.",
+   "fr": "La racine et le champignon peuvent échanger des substances.",
+   "es": "La raíz y el hongo pueden intercambiar sustancias."
+  },
+  "js_k2_titel_1": {
+   "de": "Vom Pilz zur Pflanze",
+   "en": "From the fungus to the plant",
+   "nl": "Van de schimmel naar de plant",
+   "fr": "Du champignon à la plante",
+   "es": "Del hongo a la planta"
+  },
+  "js_k2_detail_1": {
+   "de": "Wasser und Mineralstoffe · Blau",
+   "en": "Water and minerals · blue",
+   "nl": "Water en mineralen · blauw",
+   "fr": "Eau et minéraux · bleu",
+   "es": "Agua y minerales · azul"
+  },
+  "js_k2_titel_2": {
+   "de": "Von der Pflanze zum Pilz",
+   "en": "From the plant to the fungus",
+   "nl": "Van de plant naar de schimmel",
+   "fr": "De la plante au champignon",
+   "es": "De la planta al hongo"
+  },
+  "js_k2_detail_2": {
+   "de": "Kohlenstoffverbindungen · Gold",
+   "en": "Carbon compounds · gold",
+   "nl": "Koolstofverbindingen · goud",
+   "fr": "Composés carbonés · or",
+   "es": "Compuestos de carbono · dorado"
+  },
+  "js_kurve_neu": {
+   "de": "↻ Kurve abspielen",
+   "en": "↻ Play the curve",
+   "nl": "↻ Curve afspelen",
+   "fr": "↻ Lancer la courbe",
+   "es": "↻ Reproducir la curva"
+  },
+  "js_kurve_weiter": {
+   "de": "▷ Kurve fortsetzen",
+   "en": "▷ Resume the curve",
+   "nl": "▷ Curve hervatten",
+   "fr": "▷ Reprendre la courbe",
+   "es": "▷ Continuar la curva"
+  },
+  "js_kurve_stopp": {
+   "de": "Ⅱ Kurve anhalten",
+   "en": "Ⅱ Pause the curve",
+   "nl": "Ⅱ Curve pauzeren",
+   "fr": "Ⅱ Arrêter la courbe",
+   "es": "Ⅱ Detener la curva"
+  },
+  "js_k3_titel_0": {
+   "de": "Elektrische Veränderungen",
+   "en": "Electrical changes",
+   "nl": "Elektrische veranderingen",
+   "fr": "Variations électriques",
+   "es": "Cambios eléctricos"
+  },
+  "js_k3_detail_0": {
+   "de": "Spannungsänderungen können gemessen werden.",
+   "en": "Voltage changes can be measured.",
+   "nl": "Spanningsveranderingen kunnen worden gemeten.",
+   "fr": "Les variations de tension peuvent être mesurées.",
+   "es": "Los cambios de voltaje se pueden medir."
+  },
+  "js_k3_titel_1": {
+   "de": "Zwei Elektroden",
+   "en": "Two electrodes",
+   "nl": "Twee elektroden",
+   "fr": "Deux électrodes",
+   "es": "Dos electrodos"
+  },
+  "js_k3_detail_1": {
+   "de": "Messpunkte A und B · die Differenz wird erfasst.",
+   "en": "Measuring points A and B · the difference is recorded.",
+   "nl": "Meetpunten A en B · het verschil wordt geregistreerd.",
+   "fr": "Points de mesure A et B · la différence est enregistrée.",
+   "es": "Puntos de medición A y B · se registra la diferencia."
+  },
+  "js_k3_titel_2": {
+   "de": "Messen, dann interpretieren",
+   "en": "Measure, then interpret",
+   "nl": "Meten, dan interpreteren",
+   "fr": "Mesurer, puis interpréter",
+   "es": "Medir y después interpretar"
+  },
+  "js_k3_detail_2": {
+   "de": "Die Ursache einer Veränderung bleibt eine Forschungsfrage.",
+   "en": "The cause of a change remains a research question.",
+   "nl": "De oorzaak van een verandering blijft een onderzoeksvraag.",
+   "fr": "La cause d’une variation reste une question de recherche.",
+   "es": "La causa de un cambio sigue siendo una pregunta de investigación."
+  },
+  "js_quiz_frage": {
+   "de": "Was könnte Kurve {kurve} erklären?",
+   "en": "What could explain curve {kurve}?",
+   "nl": "Wat zou curve {kurve} kunnen verklaren?",
+   "fr": "Qu’est-ce qui pourrait expliquer la courbe {kurve} ?",
+   "es": "¿Qué podría explicar la curva {kurve}?"
+  },
+  "js_quiz_start": {
+   "de": "Wähle eine Vermutung. Du kannst auch eine andere Kurve auswählen.",
+   "en": "Choose a guess. You can also select a different curve.",
+   "nl": "Kies een vermoeden. Je kunt ook een andere curve kiezen.",
+   "fr": "Choisis une hypothèse. Tu peux aussi sélectionner une autre courbe.",
+   "es": "Elige una suposición. También puedes seleccionar otra curva."
+  },
+  "js_quiz_richtig": {
+   "de": "Nicht entscheidbar.",
+   "en": "Cannot be decided.",
+   "nl": "Niet te bepalen.",
+   "fr": "Impossible à déterminer.",
+   "es": "No se puede determinar."
+  },
+  "js_quiz_plausibel": {
+   "de": "Eine plausible Vermutung.",
+   "en": "A plausible guess.",
+   "nl": "Een aannemelijk vermoeden.",
+   "fr": "Une hypothèse plausible.",
+   "es": "Una suposición plausible."
+  },
+  "js_quiz_fungus": {
+   "de": "Das wäre eine mögliche Erklärung. Aus der Form des Signals lässt sich aber nicht zeigen, dass es von einem Pilz stammt.",
+   "en": "That would be one possible explanation. But the shape of the signal cannot show that it comes from a fungus.",
+   "nl": "Dat zou een mogelijke verklaring zijn. Uit de vorm van het signaal valt echter niet aan te tonen dat het van een schimmel komt.",
+   "fr": "Ce serait une explication possible. Mais la forme du signal ne permet pas de montrer qu’il provient d’un champignon.",
+   "es": "Sería una posible explicación. Pero la forma de la señal no permite demostrar que procede de un hongo."
+  },
+  "js_quiz_rain": {
+   "de": "Das wäre eine mögliche Erklärung. Ohne weitere Beobachtungen wissen wir nicht, ob Regen oder ein anderer Einfluss die Veränderung ausgelöst hat.",
+   "en": "That would be one possible explanation. Without further observations we do not know whether rain or another influence triggered the change.",
+   "nl": "Dat zou een mogelijke verklaring zijn. Zonder verdere waarnemingen weten we niet of regen of een andere invloed de verandering heeft veroorzaakt.",
+   "fr": "Ce serait une explication possible. Sans autres observations, nous ne savons pas si la pluie ou une autre influence a déclenché le changement.",
+   "es": "Sería una posible explicación. Sin más observaciones no sabemos si la lluvia u otra influencia provocó el cambio."
+  },
+  "js_quiz_contact": {
+   "de": "Das wäre eine mögliche Erklärung. Wir müssten den Messkontakt kontrollieren, um sie zu prüfen.",
+   "en": "That would be one possible explanation. We would have to check the measuring contact to test it.",
+   "nl": "Dat zou een mogelijke verklaring zijn. We zouden het meetcontact moeten controleren om dat na te gaan.",
+   "fr": "Ce serait une explication possible. Il nous faudrait contrôler le contact de mesure pour la vérifier.",
+   "es": "Sería una posible explicación. Tendríamos que revisar el contacto de medición para comprobarla."
+  },
+  "js_quiz_unknown": {
+   "de": "Genau. Die Kurve allein enthält nicht genügend Informationen, um die Ursache zu bestimmen.",
+   "en": "Exactly. The curve alone does not contain enough information to determine the cause.",
+   "nl": "Precies. De curve alleen bevat niet genoeg informatie om de oorzaak te bepalen.",
+   "fr": "Exactement. À elle seule, la courbe ne contient pas assez d’informations pour déterminer la cause.",
+   "es": "Exacto. La curva por sí sola no contiene suficiente información para determinar la causa."
+  },
+  "js_quiz_schluss": {
+   "de": "Die Kurven wurden ohne biologische oder physikalische Ursachen frei erzeugt.",
+   "en": "The curves were freely generated without any biological or physical causes.",
+   "nl": "De curven zijn vrij gegenereerd, zonder biologische of fysische oorzaken.",
+   "fr": "Les courbes ont été générées librement, sans cause biologique ou physique.",
+   "es": "Las curvas se generaron libremente, sin causas biológicas ni físicas."
+  },
+  "js_jahreszeit_0": {
+   "de": "Im Frühling verändern sich Licht, Temperatur und das Wachstum der Pflanzen. Wie verändern sich dabei die Messwerte im Boden?",
+   "en": "In spring, light, temperature and plant growth change. How do the values measured in the soil change along with them?",
+   "nl": "In de lente veranderen licht, temperatuur en plantengroei. Hoe veranderen de meetwaarden in de bodem daarbij?",
+   "fr": "Au printemps, la lumière, la température et la croissance des plantes changent. Comment les valeurs mesurées dans le sol évoluent-elles alors ?",
+   "es": "En primavera cambian la luz, la temperatura y el crecimiento de las plantas. ¿Cómo cambian con ello los valores medidos en el suelo?"
+  },
+  "js_jahreszeit_1": {
+   "de": "Im Sommer können Hitze und trockene Phasen auftreten. Verändern sich die Messwerte bei solchen Ereignissen wiederholt?",
+   "en": "In summer, heat and dry spells can occur. Do the measured values change repeatedly during such events?",
+   "nl": "In de zomer kunnen hitte en droge perioden voorkomen. Veranderen de meetwaarden bij zulke gebeurtenissen telkens opnieuw?",
+   "fr": "En été, des périodes de chaleur et de sécheresse peuvent survenir. Les valeurs mesurées changent-elles de façon répétée lors de tels événements ?",
+   "es": "En verano puede haber calor y periodos secos. ¿Cambian los valores medidos de forma repetida durante esos episodios?"
+  },
+  "js_jahreszeit_2": {
+   "de": "Im Herbst verändern sich Laubfall, Feuchtigkeit und Temperatur. Welche Veränderungen könnten wir im Jahresverlauf beobachten?",
+   "en": "In autumn, leaf fall, moisture and temperature change. What changes might we observe over the course of the year?",
+   "nl": "In de herfst veranderen bladval, vochtigheid en temperatuur. Welke veranderingen zouden we in de loop van het jaar kunnen waarnemen?",
+   "fr": "En automne, la chute des feuilles, l’humidité et la température changent. Quels changements pourrions-nous observer au cours de l’année ?",
+   "es": "En otoño cambian la caída de las hojas, la humedad y la temperatura. ¿Qué cambios podríamos observar a lo largo del año?"
+  },
+  "js_jahreszeit_3": {
+   "de": "Im Winter verändern sich Temperatur und Wasserverfügbarkeit. Welche Unterschiede zeigt ein längerer Messzeitraum?",
+   "en": "In winter, temperature and water availability change. What differences does a longer measuring period show?",
+   "nl": "In de winter veranderen temperatuur en beschikbaarheid van water. Welke verschillen laat een langere meetperiode zien?",
+   "fr": "En hiver, la température et la disponibilité de l’eau changent. Quelles différences une période de mesure plus longue montre-t-elle ?",
+   "es": "En invierno cambian la temperatura y la disponibilidad de agua. ¿Qué diferencias muestra un periodo de medición más largo?"
+  },
+  "js_keine_werte": {
+   "de": "Keine Werte",
+   "en": "No values",
+   "nl": "Geen waarden",
+   "fr": "Aucune valeur",
+   "es": "Sin valores"
+  },
+  "js_voll_titel": {
+   "de": "Vollständige Reihe.",
+   "en": "Complete series.",
+   "nl": "Volledige reeks.",
+   "fr": "Série complète.",
+   "es": "Serie completa."
+  },
+  "js_voll_text": {
+   "de": "In diesem vereinfachten Beispiel ist für jeden Zeitpunkt ein Wert vorhanden.",
+   "en": "In this simplified example, a value is available for every point in time.",
+   "nl": "In dit vereenvoudigde voorbeeld is er voor elk tijdstip een waarde.",
+   "fr": "Dans cet exemple simplifié, une valeur est disponible pour chaque instant.",
+   "es": "En este ejemplo simplificado hay un valor para cada momento."
+  },
+  "js_voll_aria": {
+   "de": "Simulierter Spannungsverlauf über 24 Stunden",
+   "en": "Simulated voltage curve over 24 hours",
+   "nl": "Gesimuleerd spanningsverloop over 24 uur",
+   "fr": "Évolution simulée de la tension sur 24 heures",
+   "es": "Evolución simulada del voltaje durante 24 horas"
+  },
+  "js_luecke_titel": {
+   "de": "Aufzeichnungslücke.",
+   "en": "Recording gap.",
+   "nl": "Registratiegat.",
+   "fr": "Lacune d’enregistrement.",
+   "es": "Laguna de registro."
+  },
+  "js_luecke_text": {
+   "de": "Für diesen Zeitraum fehlen Werte. Die Linie ist unterbrochen; es werden keine erfundenen Nullwerte eingefügt.",
+   "en": "Values are missing for this period. The line is interrupted; no invented zero values are inserted.",
+   "nl": "Voor deze periode ontbreken waarden. De lijn is onderbroken; er worden geen verzonnen nulwaarden ingevoegd.",
+   "fr": "Des valeurs manquent pour cette période. La ligne est interrompue ; aucune valeur nulle inventée n’est insérée.",
+   "es": "Faltan valores para este periodo. La línea está interrumpida; no se insertan ceros inventados."
+  },
+  "js_luecke_aria": {
+   "de": "Simulierter Spannungsverlauf mit sichtbarer Aufzeichnungslücke",
+   "en": "Simulated voltage curve with a visible recording gap",
+   "nl": "Gesimuleerd spanningsverloop met een zichtbaar registratiegat",
+   "fr": "Évolution simulée de la tension avec une lacune d’enregistrement visible",
+   "es": "Evolución simulada del voltaje con una laguna de registro visible"
+  },
+  "js_v_boden": {
+   "de": "Boden mit Pilzfäden",
+   "en": "Soil with fungal threads",
+   "nl": "Bodem met schimmeldraden",
+   "fr": "Sol avec filaments fongiques",
+   "es": "Suelo con filamentos de hongos"
+  },
+  "js_v_gewebe": {
+   "de": "Wurzelgewebe",
+   "en": "Root tissue",
+   "nl": "Wortelweefsel",
+   "fr": "Tissu racinaire",
+   "es": "Tejido de la raíz"
+  },
+  "js_v_mantel": {
+   "de": "Pilzmantel",
+   "en": "Fungal mantle",
+   "nl": "Schimmelmantel",
+   "fr": "Manteau fongique",
+   "es": "Manto fúngico"
+  },
+  "js_v_arbuskeln": {
+   "de": "Arbuskeln",
+   "en": "Arbuscules",
+   "nl": "Arbuskels",
+   "fr": "Arbuscules",
+   "es": "Arbúsculos"
+  },
+  "js_v_beispiele": {
+   "de": "Beispiele:",
+   "en": "Examples:",
+   "nl": "Voorbeelden:",
+   "fr": "Exemples :",
+   "es": "Ejemplos:"
+  },
+  "js_v_wurzelzellen": {
+   "de": "Wurzelzellen",
+   "en": "Root cells",
+   "nl": "Wortelcellen",
+   "fr": "Cellules racinaires",
+   "es": "Células de la raíz"
+  },
+  "js_v_pilzfaeden": {
+   "de": "Pilzfäden",
+   "en": "Fungal threads",
+   "nl": "Schimmeldraden",
+   "fr": "Filaments fongiques",
+   "es": "Filamentos del hongo"
+  },
+  "js_v_membran": {
+   "de": "Pflanzliche Membran um die Arbuskel",
+   "en": "Plant membrane around the arbuscule",
+   "nl": "Plantaardig membraan rond de arbuskel",
+   "fr": "Membrane végétale autour de l’arbuscule",
+   "es": "Membrana vegetal alrededor del arbúsculo"
+  },
+  "js_v_ecm_titel": {
+   "de": "Der Pilz umgibt die Wurzel.",
+   "en": "The fungus surrounds the root.",
+   "nl": "De schimmel omhult de wortel.",
+   "fr": "Le champignon entoure la racine.",
+   "es": "El hongo rodea la raíz."
+  },
+  "js_v_ecm_text": {
+   "de": "Feine Pilzfäden bilden einen Mantel um die Wurzelspitze. Sie wachsen auch zwischen die äußeren Wurzelzellen. Dort entsteht eine Kontaktfläche für den Stoffaustausch.",
+   "en": "Fine fungal threads form a mantle around the root tip. They also grow between the outer root cells. A contact surface for the exchange of substances forms there.",
+   "nl": "Fijne schimmeldraden vormen een mantel om de wortelpunt. Ze groeien ook tussen de buitenste wortelcellen. Daar ontstaat een contactvlak voor de stofuitwisseling.",
+   "fr": "De fins filaments fongiques forment un manteau autour de la pointe de la racine. Ils poussent aussi entre les cellules racinaires externes. Il s’y forme une surface de contact pour l’échange de substances.",
+   "es": "Finos filamentos del hongo forman un manto alrededor de la punta de la raíz. También crecen entre las células externas de la raíz. Allí se forma una superficie de contacto para el intercambio de sustancias."
+  },
+  "js_v_ecm_beispiele": {
+   "de": "Buche, Eiche und viele weitere Waldbäume.",
+   "en": "Beech, oak and many other forest trees.",
+   "nl": "Beuk, eik en veel andere bosbomen.",
+   "fr": "Hêtre, chêne et de nombreux autres arbres forestiers.",
+   "es": "Haya, roble y muchos otros árboles forestales."
+  },
+  "js_v_ecm_aria": {
+   "de": "Schematische Ektomykorrhiza mit Pilzmantel und Pilzfäden zwischen äußeren Wurzelzellen.",
+   "en": "Schematic ectomycorrhiza with a fungal mantle and fungal threads between outer root cells.",
+   "nl": "Schematische ectomycorrhiza met schimmelmantel en schimmeldraden tussen de buitenste wortelcellen.",
+   "fr": "Schéma d’une ectomycorhize avec manteau fongique et filaments entre les cellules racinaires externes.",
+   "es": "Esquema de una ectomicorriza con manto fúngico y filamentos entre las células externas de la raíz."
+  },
+  "js_v_am_titel": {
+   "de": "Verzweigungen in den Wurzelzellen.",
+   "en": "Branches within the root cells.",
+   "nl": "Vertakkingen in de wortelcellen.",
+   "fr": "Des ramifications dans les cellules racinaires.",
+   "es": "Ramificaciones en las células de la raíz."
+  },
+  "js_v_am_text": {
+   "de": "Pilzfäden dringen in die Wurzel ein und bilden bäumchenartige Verzweigungen in Wurzelrindenzellen. Die Pflanze umgibt diese Verzweigungen mit einer eigenen Membran. Dort werden Stoffe ausgetauscht.",
+   "en": "Fungal threads enter the root and form tree-like branches within cells of the root cortex. The plant surrounds these branches with a membrane of its own. Substances are exchanged there.",
+   "nl": "Schimmeldraden dringen de wortel binnen en vormen boomvormige vertakkingen in cellen van de wortelschors. De plant omgeeft deze vertakkingen met een eigen membraan. Daar worden stoffen uitgewisseld.",
+   "fr": "Des filaments fongiques pénètrent dans la racine et forment des ramifications en forme d’arbuste dans les cellules du cortex racinaire. La plante entoure ces ramifications de sa propre membrane. C’est là que les substances sont échangées.",
+   "es": "Los filamentos del hongo penetran en la raíz y forman ramificaciones en forma de arbolito dentro de células de la corteza de la raíz. La planta rodea estas ramificaciones con una membrana propia. Allí se intercambian sustancias."
+  },
+  "js_v_am_beispiele": {
+   "de": "Mais, Weizen und viele andere Kultur- und Wildpflanzen.",
+   "en": "Maize, wheat and many other cultivated and wild plants.",
+   "nl": "Maïs, tarwe en veel andere cultuur- en wilde planten.",
+   "fr": "Maïs, blé et de nombreuses autres plantes cultivées et sauvages.",
+   "es": "Maíz, trigo y muchas otras plantas cultivadas y silvestres."
+  },
+  "js_v_am_aria": {
+   "de": "Schematische arbuskuläre Mykorrhiza mit verzweigten Pilzfäden in Wurzelrindenzellen, von pflanzlicher Membran umgeben.",
+   "en": "Schematic arbuscular mycorrhiza with branched fungal threads in root cortex cells, surrounded by plant membrane.",
+   "nl": "Schematische arbusculaire mycorrhiza met vertakte schimmeldraden in wortelschorscellen, omgeven door plantaardig membraan.",
+   "fr": "Schéma d’une mycorhize arbusculaire avec des filaments ramifiés dans les cellules du cortex racinaire, entourés d’une membrane végétale.",
+   "es": "Esquema de una micorriza arbuscular con filamentos ramificados en células de la corteza de la raíz, rodeados de membrana vegetal."
+  },
+  "k1_01": {
+   "de": "Entdeckungsreise, Kapitel 1",
+   "en": "Discovery tour, chapter 1",
+   "nl": "Ontdekkingsreis, hoofdstuk 1",
+   "fr": "Voyage de découverte, chapitre 1",
+   "es": "Viaje de descubrimiento, capítulo 1"
+  },
+  "k1_02": {
+   "de": "← Zur Startseite",
+   "en": "← To the start page",
+   "nl": "← Naar de startpagina",
+   "fr": "← Vers la page d’accueil",
+   "es": "← A la página de inicio"
+  },
+  "k1_03": {
+   "de": "Entdecken · Kapitel 1 von 7",
+   "en": "Discover · Chapter 1 of 7",
+   "nl": "Ontdekken · Hoofdstuk 1 van 7",
+   "fr": "Découvrir · Chapitre 1 sur 7",
+   "es": "Descubrir · Capítulo 1 de 7"
+  },
+  "k1_04": {
+   "de": "Zum Projekt →",
+   "en": "To the project →",
+   "nl": "Naar het project →",
+   "fr": "Vers le projet →",
+   "es": "Al proyecto →"
+  },
+  "k1_05": {
+   "de": "KI-generierte Schnittillustration eines Waldbodens mit zwei Pilzen über der Erde und Wurzeln und feinen Pilzfäden darunter",
+   "en": "AI-generated cutaway illustration of a forest floor with two mushrooms above ground and roots and fine fungal threads below",
+   "nl": "Door AI gegenereerde doorsnede van een bosbodem met twee paddenstoelen boven de grond en wortels en fijne schimmeldraden eronder",
+   "fr": "Illustration en coupe générée par IA d’un sol forestier avec deux champignons en surface, des racines et de fins filaments fongiques en dessous",
+   "es": "Ilustración en corte generada por IA de un suelo de bosque con dos setas en la superficie y raíces y finos filamentos de hongos debajo"
+  },
+  "k1_06": {
+   "de": "Bildausschnitt wählen",
+   "en": "Choose a section of the image",
+   "nl": "Kies een deel van het beeld",
+   "fr": "Choisir une partie de l’image",
+   "es": "Elegir una parte de la imagen"
+  },
+  "k1_07": {
+   "de": "Waldboden",
+   "en": "Forest floor",
+   "nl": "Bosbodem",
+   "fr": "Sol forestier",
+   "es": "Suelo del bosque"
+  },
+  "k1_08": {
+   "de": "Unter der Erde",
+   "en": "Below ground",
+   "nl": "Onder de grond",
+   "fr": "Sous la terre",
+   "es": "Bajo tierra"
+  },
+  "k1_09": {
+   "de": "Myzel",
+   "en": "Mycelium",
+   "nl": "Mycelium",
+   "fr": "Mycélium",
+   "es": "Micelio"
+  },
+  "k1_10": {
+   "de": "An der Oberfläche",
+   "en": "On the surface",
+   "nl": "Aan de oppervlakte",
+   "fr": "À la surface",
+   "es": "En la superficie"
+  },
+  "k1_11": {
+   "de": "Ein kleiner Ausschnitt aus dem Leben eines Pilzes.",
+   "en": "A small glimpse into the life of a fungus.",
+   "nl": "Een klein kijkje in het leven van een schimmel.",
+   "fr": "Un petit aperçu de la vie d’un champignon.",
+   "es": "Una pequeña muestra de la vida de un hongo."
+  },
+  "k1_12": {
+   "de": "KI-generierte Illustration<br>Größenverhältnisse schematisch",
+   "en": "AI-generated illustration<br>Proportions are schematic",
+   "nl": "Door AI gegenereerde illustratie<br>Verhoudingen schematisch",
+   "fr": "Illustration générée par IA<br>Proportions schématiques",
+   "es": "Ilustración generada por IA<br>Proporciones esquemáticas"
+  },
+  "k1_13": {
+   "de": "Listen to the Forest · Entdecken",
+   "en": "Listen to the Forest · Discover",
+   "nl": "Listen to the Forest · Ontdekken",
+   "fr": "Listen to the Forest · Découvrir",
+   "es": "Listen to the Forest · Descubrir"
+  },
+  "k1_14": {
+   "de": "Was verbirgt sich unter deinen Füßen?",
+   "en": "What lies hidden beneath your feet?",
+   "nl": "Wat gaat er schuil onder je voeten?",
+   "fr": "Que se cache-t-il sous tes pieds ?",
+   "es": "¿Qué se esconde bajo tus pies?"
+  },
+  "k1_15": {
+   "de": "Stell dir vor, du gehst durch einen Wald. Zwischen Moos und Laub entdeckst du einen kleinen Pilz. Vielleicht hast du ihn gestern noch gar nicht gesehen.",
+   "en": "Imagine you are walking through a forest. Between moss and fallen leaves you spot a small mushroom. Perhaps you had not noticed it at all yesterday.",
+   "nl": "Stel je voor dat je door een bos loopt. Tussen mos en gevallen bladeren ontdek je een kleine paddenstoel. Misschien had je hem gisteren nog helemaal niet gezien.",
+   "fr": "Imagine que tu te promènes dans une forêt. Entre la mousse et les feuilles mortes, tu découvres un petit champignon. Peut-être ne l’avais-tu pas encore vu hier.",
+   "es": "Imagina que caminas por un bosque. Entre el musgo y la hojarasca descubres una pequeña seta. Quizá ayer ni siquiera la habías visto."
+  },
+  "k1_16": {
+   "de": "Unter ihm beginnt eine Geschichte, die sich unserem Blick fast vollständig entzieht.",
+   "en": "Beneath it begins a story that remains almost entirely hidden from our eyes.",
+   "nl": "Daaronder begint een verhaal dat bijna volledig aan ons oog ontsnapt.",
+   "fr": "Sous lui commence une histoire qui échappe presque entièrement à notre regard.",
+   "es": "Debajo de ella comienza una historia que escapa casi por completo a nuestra mirada."
+  },
+  "k1_17": {
+   "de": "Schau unter die Oberfläche ↓",
+   "en": "Look beneath the surface ↓",
+   "nl": "Kijk onder de oppervlakte ↓",
+   "fr": "Regarde sous la surface ↓",
+   "es": "Mira bajo la superficie ↓"
+  },
+  "k1_18": {
+   "de": "Ein Pilz reicht viel tiefer.",
+   "en": "A fungus reaches much deeper.",
+   "nl": "Een schimmel reikt veel dieper.",
+   "fr": "Un champignon va bien plus loin sous terre.",
+   "es": "Un hongo llega mucho más hondo."
+  },
+  "k1_19": {
+   "de": "Das, was du siehst, ist der Fruchtkörper. Viele Pilze verbringen den größten Teil ihres Lebens verborgen, in Erde, Holz oder abgestorbenen Blättern.",
+   "en": "What you see is the fruiting body. Many fungi spend most of their lives hidden, in soil, wood or dead leaves.",
+   "nl": "Wat je ziet, is het vruchtlichaam. Veel schimmels brengen het grootste deel van hun leven verborgen door, in aarde, hout of dode bladeren.",
+   "fr": "Ce que tu vois est la fructification. Beaucoup de champignons passent la plus grande partie de leur vie cachés, dans la terre, le bois ou les feuilles mortes.",
+   "es": "Lo que ves es el cuerpo fructífero. Muchos hongos pasan la mayor parte de su vida ocultos, en la tierra, la madera o las hojas muertas."
+  },
+  "k1_20": {
+   "de": "Feine Fäden wachsen durch kleinste Zwischenräume. Sie nehmen Stoffe aus ihrer Umgebung auf, wachsen weiter und verzweigen sich.",
+   "en": "Fine threads grow through the tiniest gaps. They take up substances from their surroundings, keep growing and branch out.",
+   "nl": "Fijne draden groeien door de kleinste tussenruimten. Ze nemen stoffen op uit hun omgeving, groeien verder en vertakken zich.",
+   "fr": "De fins filaments poussent à travers les plus petits interstices. Ils absorbent des substances de leur environnement, continuent de croître et se ramifient.",
+   "es": "Finos filamentos crecen a través de los huecos más pequeños. Absorben sustancias de su entorno, siguen creciendo y se ramifican."
+  },
+  "k1_21": {
+   "de": "Schau genauer hin ↓",
+   "en": "Take a closer look ↓",
+   "nl": "Kijk nog beter ↓",
+   "fr": "Regarde de plus près ↓",
+   "es": "Mira más de cerca ↓"
+  },
+  "k1_22": {
+   "de": "Eine Welt aus feinsten Fäden.",
+   "en": "A world of the finest threads.",
+   "nl": "Een wereld van de fijnste draden.",
+   "fr": "Un monde de filaments très fins.",
+   "es": "Un mundo de filamentos finísimos."
+  },
+  "k1_23": {
+   "de": "Die einzelnen Fäden heißen Hyphen. Zusammen bilden sie ein Geflecht, das Myzel.",
+   "en": "The individual threads are called hyphae. Together they form a network, the mycelium.",
+   "nl": "De afzonderlijke draden heten hyfen. Samen vormen ze een netwerk, het mycelium.",
+   "fr": "Ces filaments s’appellent des hyphes. Ensemble, ils forment un réseau : le mycélium.",
+   "es": "Cada uno de estos filamentos se llama hifa. Juntos forman una red: el micelio."
+  },
+  "k1_24": {
+   "de": "Das Geflecht aus Pilzfäden, das zum Beispiel Holz oder Boden durchwachsen kann.",
+   "en": "The network of fungal threads that can grow through wood or soil, for example.",
+   "nl": "Het netwerk van schimmeldraden dat bijvoorbeeld door hout of bodem kan groeien.",
+   "fr": "Le réseau de filaments fongiques qui peut coloniser le bois ou le sol, par exemple.",
+   "es": "La red de filamentos del hongo que puede atravesar, por ejemplo, la madera o el suelo."
+  },
+  "k1_25": {
+   "de": "Manche Pilze bauen abgestorbenes Material ab. Andere leben in enger Partnerschaft mit Pflanzen. Wie diese Partnerschaft funktioniert, entdeckst du als Nächstes.",
+   "en": "Some fungi break down dead material. Others live in close partnership with plants. Next, you will discover how this partnership works.",
+   "nl": "Sommige schimmels breken dood materiaal af. Andere leven in nauwe samenwerking met planten. Hoe dat partnerschap werkt, ontdek je hierna.",
+   "fr": "Certains champignons décomposent la matière morte. D’autres vivent en étroit partenariat avec des plantes. Tu découvriras ensuite comment fonctionne ce partenariat.",
+   "es": "Algunos hongos descomponen material muerto. Otros viven en estrecha asociación con las plantas. A continuación descubrirás cómo funciona esta asociación."
+  },
+  "k1_26": {
+   "de": "Weiter zu Kapitel 2 →",
+   "en": "Continue to chapter 2 →",
+   "nl": "Verder naar hoofdstuk 2 →",
+   "fr": "Continuer vers le chapitre 2 →",
+   "es": "Continuar al capítulo 2 →"
+  },
+  "k1_27": {
+   "de": "Fachlich vertiefen ↗",
+   "en": "Go deeper into the science ↗",
+   "nl": "Meer vakinformatie ↗",
+   "fr": "Approfondir le sujet ↗",
+   "es": "Profundizar en el tema ↗"
+  },
+  "k1_28": {
+   "de": "← Alle Einstiege",
+   "en": "← All entry points",
+   "nl": "← Alle ingangen",
+   "fr": "← Toutes les entrées",
+   "es": "← Todas las entradas"
+  },
+  "k1_29": {
+   "de": "Zur ausführlichen Website ↗",
+   "en": "To the full website ↗",
+   "nl": "Naar de uitgebreide website ↗",
+   "fr": "Vers le site complet ↗",
+   "es": "Al sitio web completo ↗"
+  },
+  "k1_30": {
+   "de": "Was tauschen Wurzeln und Pilze? →",
+   "en": "What do roots and fungi exchange? →",
+   "nl": "Wat wisselen wortels en schimmels uit? →",
+   "fr": "Qu’échangent les racines et les champignons ? →",
+   "es": "¿Qué intercambian las raíces y los hongos? →"
+  },
+  "k2_01": {
+   "de": "Entdeckungsreise, Kapitel 2",
+   "en": "Discovery tour, chapter 2",
+   "nl": "Ontdekkingsreis, hoofdstuk 2",
+   "fr": "Voyage de découverte, chapitre 2",
+   "es": "Viaje de descubrimiento, capítulo 2"
+  },
+  "k2_02": {
+   "de": "← Kapitel 1",
+   "en": "← Chapter 1",
+   "nl": "← Hoofdstuk 1",
+   "fr": "← Chapitre 1",
+   "es": "← Capítulo 1"
+  },
+  "k2_03": {
+   "de": "Entdecken · Kapitel 2 von 7",
+   "en": "Discover · Chapter 2 of 7",
+   "nl": "Ontdekken · Hoofdstuk 2 van 7",
+   "fr": "Découvrir · Chapitre 2 sur 7",
+   "es": "Descubrir · Capítulo 2 de 7"
+  },
+  "k2_04": {
+   "de": "KI-generierte Schnittillustration einer jungen Buche, ihren Wurzeln und einem feinen Pilzgeflecht im Waldboden",
+   "en": "AI-generated cutaway illustration of a young beech, its roots and a fine fungal network in the forest floor",
+   "nl": "Door AI gegenereerde doorsnede van een jonge beuk, zijn wortels en een fijn schimmelnetwerk in de bosbodem",
+   "fr": "Illustration en coupe générée par IA d’un jeune hêtre, de ses racines et d’un fin réseau fongique dans le sol forestier",
+   "es": "Ilustración en corte generada por IA de un haya joven, sus raíces y una fina red fúngica en el suelo del bosque"
+  },
+  "k2_05": {
+   "de": "Stoffaustausch erkunden",
+   "en": "Explore the exchange of substances",
+   "nl": "Stofuitwisseling verkennen",
+   "fr": "Explorer les échanges de substances",
+   "es": "Explorar el intercambio de sustancias"
+  },
+  "k2_06": {
+   "de": "Zusammenleben",
+   "en": "Living together",
+   "nl": "Samenleven",
+   "fr": "Ensemble",
+   "es": "Convivencia"
+  },
+  "k2_07": {
+   "de": "Pilz → Pflanze",
+   "en": "Fungus → plant",
+   "nl": "Schimmel → plant",
+   "fr": "Vers la plante",
+   "es": "Hongo → planta"
+  },
+  "k2_08": {
+   "de": "Pflanze → Pilz",
+   "en": "Plant → fungus",
+   "nl": "Plant → schimmel",
+   "fr": "Vers le champignon",
+   "es": "Planta → hongo"
+  },
+  "k2_09": {
+   "de": "Ⅱ Bewegung anhalten",
+   "en": "Ⅱ Pause motion",
+   "nl": "Ⅱ Beweging pauzeren",
+   "fr": "Ⅱ Arrêter l’animation",
+   "es": "Ⅱ Detener el movimiento"
+  },
+  "k2_10": {
+   "de": "Ein Geben und Nehmen",
+   "en": "Give and take",
+   "nl": "Geven en nemen",
+   "fr": "Donner et recevoir",
+   "es": "Dar y recibir"
+  },
+  "k2_11": {
+   "de": "Eine Wurzel begegnet einem Pilzgeflecht.",
+   "en": "A root meets a fungal network.",
+   "nl": "Een wortel ontmoet een schimmelnetwerk.",
+   "fr": "Une racine rencontre un réseau fongique.",
+   "es": "Una raíz se encuentra con una red fúngica."
+  },
+  "k2_12": {
+   "de": "KI-generierte Illustration<br>Schematischer Stofftransport",
+   "en": "AI-generated illustration<br>Schematic transport of substances",
+   "nl": "Door AI gegenereerde illustratie<br>Schematisch stoftransport",
+   "fr": "Illustration générée par IA<br>Transport schématique des substances",
+   "es": "Ilustración generada por IA<br>Transporte esquemático de sustancias"
+  },
+  "k2_13": {
+   "de": "Entdecken · Kapitel 2",
+   "en": "Discover · Chapter 2",
+   "nl": "Ontdekken · Hoofdstuk 2",
+   "fr": "Découvrir · Chapitre 2",
+   "es": "Descubrir · Capítulo 2"
+  },
+  "k2_14": {
+   "de": "Eine Partnerschaft unter der Erde.",
+   "en": "A partnership beneath the ground.",
+   "nl": "Een partnerschap onder de grond.",
+   "fr": "Un partenariat sous la terre.",
+   "es": "Una asociación bajo tierra."
+  },
+  "k2_15": {
+   "de": "Schau dir diesen kleinen Baum an. Seine Wurzeln suchen im Boden nach dem, was er zum Wachsen braucht. In ihrer Umgebung ziehen sich feine Pilzfäden durch die Erde.",
+   "en": "Look at this small tree. Its roots search the soil for what it needs to grow. Around them, fine fungal threads run through the earth.",
+   "nl": "Kijk eens naar dit boompje. Zijn wortels zoeken in de bodem naar wat het nodig heeft om te groeien. In hun omgeving lopen fijne schimmeldraden door de aarde.",
+   "fr": "Regarde ce petit arbre. Ses racines cherchent dans le sol ce dont il a besoin pour grandir. Autour d’elles, de fins filaments fongiques parcourent la terre.",
+   "es": "Mira este pequeño árbol. Sus raíces buscan en el suelo lo que necesita para crecer. A su alrededor, finos filamentos de hongos recorren la tierra."
+  },
+  "k2_16": {
+   "de": "Wenn bestimmte Pilze und Pflanzen miteinander in Kontakt kommen, kann eine enge Partnerschaft entstehen. Sie nennt sich Mykorrhiza.",
+   "en": "When certain fungi and plants come into contact, a close partnership can develop. It is called mycorrhiza.",
+   "nl": "Wanneer bepaalde schimmels en planten met elkaar in contact komen, kan een nauw partnerschap ontstaan. Dat heet mycorrhiza.",
+   "fr": "Lorsque certains champignons et certaines plantes entrent en contact, un partenariat étroit peut se former. On l’appelle mycorhize.",
+   "es": "Cuando ciertos hongos y plantas entran en contacto, puede surgir una estrecha asociación. Se llama micorriza."
+  },
+  "k2_17": {
+   "de": "Mykorrhiza",
+   "en": "Mycorrhiza",
+   "nl": "Mycorrhiza",
+   "fr": "Mycorhize",
+   "es": "Micorriza"
+  },
+  "k2_18": {
+   "de": "Eine Lebensgemeinschaft zwischen einem Pilz und den Wurzeln einer Pflanze.",
+   "en": "A symbiotic community of a fungus and the roots of a plant.",
+   "nl": "Een levensgemeenschap van een schimmel en de wortels van een plant.",
+   "fr": "Une communauté de vie entre un champignon et les racines d’une plante.",
+   "es": "Una comunidad de vida entre un hongo y las raíces de una planta."
+  },
+  "k2_19": {
+   "de": "Was gibt der Pilz? ↓",
+   "en": "What does the fungus give? ↓",
+   "nl": "Wat geeft de schimmel? ↓",
+   "fr": "Que donne le champignon ? ↓",
+   "es": "¿Qué aporta el hongo? ↓"
+  },
+  "k2_20": {
+   "de": "Ein größerer Zugang zum Boden.",
+   "en": "Greater access to the soil.",
+   "nl": "Meer toegang tot de bodem.",
+   "fr": "Un accès plus large au sol.",
+   "es": "Un mayor acceso al suelo."
+  },
+  "k2_21": {
+   "de": "Ein Pilzfaden ist sehr viel feiner als eine Wurzel. Er erreicht kleinste Zwischenräume im Boden und erschließt damit zusätzliche Bereiche, in denen Wasser und Mineralstoffe vorhanden sind.",
+   "en": "A fungal thread is far finer than a root. It reaches the tiniest gaps in the soil and thereby opens up additional areas where water and minerals are present.",
+   "nl": "Een schimmeldraad is veel fijner dan een wortel. Hij bereikt de kleinste tussenruimten in de bodem en ontsluit zo extra gebieden waar water en mineralen aanwezig zijn.",
+   "fr": "Un filament fongique est bien plus fin qu’une racine. Il atteint les plus petits interstices du sol et donne ainsi accès à des zones supplémentaires contenant de l’eau et des minéraux.",
+   "es": "Un filamento de hongo es mucho más fino que una raíz. Llega a los huecos más pequeños del suelo y abre así zonas adicionales donde hay agua y minerales."
+  },
+  "k2_22": {
+   "de": "Über die Partnerschaft kann die Pflanze einen Teil davon aufnehmen – zum Beispiel Phosphor in einer für sie verfügbaren Form.",
+   "en": "Through the partnership, the plant can take up some of these – for example phosphorus in a form it can use.",
+   "nl": "Via het partnerschap kan de plant een deel daarvan opnemen – bijvoorbeeld fosfor in een vorm die voor haar beschikbaar is.",
+   "fr": "Grâce à ce partenariat, la plante peut en absorber une partie – par exemple du phosphore sous une forme qu’elle peut utiliser.",
+   "es": "Gracias a la asociación, la planta puede absorber una parte de ello; por ejemplo, fósforo en una forma disponible para ella."
+  },
+  "k2_23": {
+   "de": "Wasser und Mineralstoffe zur Pflanze",
+   "en": "Water and minerals to the plant",
+   "nl": "Water en mineralen naar de plant",
+   "fr": "Eau et minéraux vers la plante",
+   "es": "Agua y minerales hacia la planta"
+  },
+  "k2_24": {
+   "de": "Was bekommt der Pilz dafür?",
+   "en": "What does the fungus get in return?",
+   "nl": "Wat krijgt de schimmel daarvoor terug?",
+   "fr": "Que reçoit le champignon en échange ?",
+   "es": "¿Qué recibe el hongo a cambio?"
+  },
+  "k2_25": {
+   "de": "Die andere Richtung entdecken ↓",
+   "en": "Discover the other direction ↓",
+   "nl": "Ontdek de andere richting ↓",
+   "fr": "Découvrir l’autre direction ↓",
+   "es": "Descubrir la otra dirección ↓"
+  },
+  "k2_26": {
+   "de": "Die Sonne ernährt auch den Pilz.",
+   "en": "The sun feeds the fungus too.",
+   "nl": "De zon voedt ook de schimmel.",
+   "fr": "Le soleil nourrit aussi le champignon.",
+   "es": "El sol también alimenta al hongo."
+  },
+  "k2_27": {
+   "de": "Die Blätter nutzen Sonnenlicht, Wasser und Kohlendioxid (CO₂) aus der Luft, um Zucker herzustellen. Das ist Fotosynthese. Der Kohlenstoff aus dem CO₂ wird dabei in Zucker gebunden.",
+   "en": "The leaves use sunlight, water and carbon dioxide (CO₂) from the air to make sugar. This is photosynthesis. The carbon from the CO₂ is bound in the sugar.",
+   "nl": "De bladeren gebruiken zonlicht, water en koolstofdioxide (CO₂) uit de lucht om suiker te maken. Dat is fotosynthese. De koolstof uit de CO₂ wordt daarbij in suiker vastgelegd.",
+   "fr": "Les feuilles utilisent la lumière du soleil, l’eau et le dioxyde de carbone (CO₂) de l’air pour fabriquer du sucre. C’est la photosynthèse. Le carbone du CO₂ est alors fixé dans le sucre.",
+   "es": "Las hojas utilizan luz solar, agua y dióxido de carbono (CO₂) del aire para producir azúcar. Eso es la fotosíntesis. El carbono del CO₂ queda fijado en el azúcar."
+  },
+  "k2_28": {
+   "de": "Pilze können selbst keine Fotosynthese betreiben. Sie müssen organische Kohlenstoffverbindungen aus ihrer Umgebung aufnehmen, etwa aus abgestorbenem Pflanzenmaterial oder von lebenden Partnern.",
+   "en": "Fungi cannot carry out photosynthesis themselves. They have to take up organic carbon compounds from their surroundings, for instance from dead plant material or from living partners.",
+   "nl": "Schimmels kunnen zelf geen fotosynthese uitvoeren. Ze moeten organische koolstofverbindingen uit hun omgeving opnemen, bijvoorbeeld uit dood plantenmateriaal of van levende partners.",
+   "fr": "Les champignons ne peuvent pas réaliser eux-mêmes la photosynthèse. Ils doivent absorber des composés organiques carbonés de leur environnement, par exemple de matière végétale morte ou de partenaires vivants.",
+   "es": "Los hongos no pueden realizar la fotosíntesis por sí mismos. Deben absorber compuestos orgánicos de carbono de su entorno, por ejemplo de material vegetal muerto o de organismos asociados vivos."
+  },
+  "k2_29": {
+   "de": "Bei der Mykorrhiza erhält der Pilz Zucker und andere energiereiche Stoffe von der Pflanze. So gelangt Kohlenstoff aus der Luft über die Pflanze in das Pilzgeflecht im Boden. Beide Partner können davon profitieren.",
+   "en": "In mycorrhiza, the fungus receives sugar and other energy-rich substances from the plant. In this way, carbon from the air passes through the plant into the fungal network in the soil. Both partners can benefit.",
+   "nl": "Bij mycorrhiza krijgt de schimmel suiker en andere energierijke stoffen van de plant. Zo komt koolstof uit de lucht via de plant in het schimmelnetwerk in de bodem terecht. Beide partners kunnen daarvan profiteren.",
+   "fr": "Dans la mycorhize, le champignon reçoit de la plante du sucre et d’autres substances riches en énergie. Le carbone de l’air passe ainsi par la plante jusqu’au réseau fongique du sol. Les deux partenaires peuvent en profiter.",
+   "es": "En la micorriza, el hongo recibe de la planta azúcar y otras sustancias ricas en energía. Así, el carbono del aire llega a través de la planta a la red fúngica del suelo. Ambas partes pueden beneficiarse."
+  },
+  "k2_30": {
+   "de": "Kohlenstoffverbindungen zum Pilz",
+   "en": "Carbon compounds to the fungus",
+   "nl": "Koolstofverbindingen naar de schimmel",
+   "fr": "Composés carbonés vers le champignon",
+   "es": "Compuestos de carbono hacia el hongo"
+  },
+  "k2_31": {
+   "de": "Ein Sonderfall: Flechten",
+   "en": "A special case: lichens",
+   "nl": "Een bijzonder geval: korstmossen",
+   "fr": "Un cas particulier : les lichens",
+   "es": "Un caso especial: los líquenes"
+  },
+  "k2_32": {
+   "de": "Eine Flechte ist eine Lebensgemeinschaft aus einem Pilz und Algen oder Cyanobakterien. Diese betreiben Fotosynthese und versorgen den Pilz mit energiereichen Stoffen. Der Pilz selbst betreibt auch hier keine Fotosynthese.",
+   "en": "A lichen is a symbiotic community of a fungus and algae or cyanobacteria. These carry out photosynthesis and supply the fungus with energy-rich substances. Here, too, the fungus itself does not photosynthesise.",
+   "nl": "Een korstmos is een levensgemeenschap van een schimmel en algen of cyanobacteriën. Deze voeren fotosynthese uit en voorzien de schimmel van energierijke stoffen. De schimmel zelf voert ook hier geen fotosynthese uit.",
+   "fr": "Un lichen est une communauté de vie entre un champignon et des algues ou des cyanobactéries. Celles-ci réalisent la photosynthèse et fournissent au champignon des substances riches en énergie. Là encore, le champignon lui-même ne réalise pas de photosynthèse.",
+   "es": "Un liquen es una comunidad de vida entre un hongo y algas o cianobacterias. Estas realizan la fotosíntesis y suministran al hongo sustancias ricas en energía. Tampoco aquí el propio hongo realiza la fotosíntesis."
+  },
+  "k2_33": {
+   "de": "In Pilzgeflechten lässt sich sogar elektrische Aktivität messen. Was könnte sie uns verraten?",
+   "en": "Electrical activity can even be measured in fungal networks. What might it tell us?",
+   "nl": "In schimmelnetwerken is zelfs elektrische activiteit te meten. Wat zou die ons kunnen vertellen?",
+   "fr": "On peut même mesurer une activité électrique dans les réseaux fongiques. Que pourrait-elle nous révéler ?",
+   "es": "En las redes fúngicas incluso se puede medir actividad eléctrica. ¿Qué podría revelarnos?"
+  },
+  "k2_34": {
+   "de": "Wenn du mehr wissen möchtest",
+   "en": "If you would like to know more",
+   "nl": "Als je meer wilt weten",
+   "fr": "Si tu veux en savoir plus",
+   "es": "Si quieres saber más"
+  },
+  "k2_35": {
+   "de": "Zwei Formen einer Partnerschaft +",
+   "en": "Two forms of a partnership +",
+   "nl": "Twee vormen van een partnerschap +",
+   "fr": "Deux formes d’un partenariat +",
+   "es": "Dos formas de una asociación +"
+  },
+  "k2_36": {
+   "de": "Weiter zu Kapitel 3 →",
+   "en": "Continue to chapter 3 →",
+   "nl": "Verder naar hoofdstuk 3 →",
+   "fr": "Continuer vers le chapitre 3 →",
+   "es": "Continuar al capítulo 3 →"
+  },
+  "k2_37": {
+   "de": "Broschüre & Medien ↗",
+   "en": "Brochure & media ↗",
+   "nl": "Brochure & media ↗",
+   "fr": "Brochure & médias ↗",
+   "es": "Folleto y medios ↗"
+  },
+  "k2_38": {
+   "de": "Kann man Pilzen zuhören? →",
+   "en": "Can you listen to fungi? →",
+   "nl": "Kun je naar schimmels luisteren? →",
+   "fr": "Peut-on écouter les champignons ? →",
+   "es": "¿Se puede escuchar a los hongos? →"
+  },
+  "v2_01": {
+   "de": "Freiwillige Vertiefung",
+   "en": "Optional extra detail",
+   "nl": "Vrijwillige verdieping",
+   "fr": "Approfondissement facultatif",
+   "es": "Ampliación opcional"
+  },
+  "v2_02": {
+   "de": "Zwei Formen einer Partnerschaft",
+   "en": "Two forms of a partnership",
+   "nl": "Twee vormen van een partnerschap",
+   "fr": "Deux formes d’un partenariat",
+   "es": "Dos formas de una asociación"
+  },
+  "v2_03": {
+   "de": "Vertiefung schließen",
+   "en": "Close extra detail",
+   "nl": "Verdieping sluiten",
+   "fr": "Fermer l’approfondissement",
+   "es": "Cerrar la ampliación"
+  },
+  "v2_04": {
+   "de": "Mykorrhizaform auswählen",
+   "en": "Choose the form of mycorrhiza",
+   "nl": "Kies de vorm van mycorrhiza",
+   "fr": "Choisir la forme de mycorhize",
+   "es": "Elegir la forma de micorriza"
+  },
+  "v2_05": {
+   "de": "Ektomykorrhiza (ECM)",
+   "en": "Ectomycorrhiza (ECM)",
+   "nl": "Ectomycorrhiza (ECM)",
+   "fr": "Ectomycorhize (ECM)",
+   "es": "Ectomicorriza (ECM)"
+  },
+  "v2_06": {
+   "de": "Arbuskuläre Mykorrhiza (AM)",
+   "en": "Arbuscular mycorrhiza (AM)",
+   "nl": "Arbusculaire mycorrhiza (AM)",
+   "fr": "Mycorhize arbusculaire (AM)",
+   "es": "Micorriza arbuscular (AM)"
+  },
+  "v2_07": {
+   "de": "Schematische Wurzelzellen und Lage des Pilzgeflechts",
+   "en": "Schematic root cells and position of the fungal network",
+   "nl": "Schematische wortelcellen en ligging van het schimmelnetwerk",
+   "fr": "Schéma des cellules racinaires et position du réseau fongique",
+   "es": "Esquema de las células de la raíz y posición de la red fúngica"
+  },
+  "v2_08": {
+   "de": "Stark vereinfachter Ausschnitt einer Wurzel · ohne Maßstab",
+   "en": "Highly simplified section of a root · not to scale",
+   "nl": "Sterk vereenvoudigd deel van een wortel · niet op schaal",
+   "fr": "Coupe très simplifiée d’une racine · sans échelle",
+   "es": "Sección muy simplificada de una raíz · sin escala"
+  },
+  "v2_09": {
+   "de": "Mehr über das Leben im Boden ↗",
+   "en": "More about life in the soil ↗",
+   "nl": "Meer over het leven in de bodem ↗",
+   "fr": "En savoir plus sur la vie dans le sol ↗",
+   "es": "Más sobre la vida en el suelo ↗"
+  },
+  "v2_10": {
+   "de": "Zurück zur Entdeckungsreise",
+   "en": "Back to the discovery tour",
+   "nl": "Terug naar de ontdekkingsreis",
+   "fr": "Retour au voyage de découverte",
+   "es": "Volver al viaje de descubrimiento"
+  },
+  "k3_01": {
+   "de": "Entdeckungsreise, Kapitel 3",
+   "en": "Discovery tour, chapter 3",
+   "nl": "Ontdekkingsreis, hoofdstuk 3",
+   "fr": "Voyage de découverte, chapitre 3",
+   "es": "Viaje de descubrimiento, capítulo 3"
+  },
+  "k3_02": {
+   "de": "← Kapitel 2",
+   "en": "← Chapter 2",
+   "nl": "← Hoofdstuk 2",
+   "fr": "← Chapitre 2",
+   "es": "← Capítulo 2"
+  },
+  "k3_03": {
+   "de": "Entdecken · Kapitel 3 von 7",
+   "en": "Discover · Chapter 3 of 7",
+   "nl": "Ontdekken · Hoofdstuk 3 van 7",
+   "fr": "Découvrir · Chapitre 3 sur 7",
+   "es": "Descubrir · Capítulo 3 de 7"
+  },
+  "k3_04": {
+   "de": "KI-generierte Illustration von zwei Elektroden in von Pilzfäden durchzogenem Substrat",
+   "en": "AI-generated illustration of two electrodes in a substrate threaded with fungal filaments",
+   "nl": "Door AI gegenereerde illustratie van twee elektroden in een substraat vol schimmeldraden",
+   "fr": "Illustration générée par IA de deux électrodes dans un substrat parcouru de filaments fongiques",
+   "es": "Ilustración generada por IA de dos electrodos en un sustrato atravesado por filamentos de hongos"
+  },
+  "k3_05": {
+   "de": "Messpunkt A",
+   "en": "Measuring point A",
+   "nl": "Meetpunt A",
+   "fr": "Point de mesure A",
+   "es": "Punto de medición A"
+  },
+  "k3_06": {
+   "de": "Messpunkt B",
+   "en": "Measuring point B",
+   "nl": "Meetpunt B",
+   "fr": "Point de mesure B",
+   "es": "Punto de medición B"
+  },
+  "k3_07": {
+   "de": "Elektrische Veränderungen",
+   "en": "Electrical changes",
+   "nl": "Elektrische veranderingen",
+   "fr": "Variations électriques",
+   "es": "Cambios eléctricos"
+  },
+  "k3_08": {
+   "de": "In Pilzgeflechten lassen sich Spannungsänderungen erfassen.",
+   "en": "Voltage changes can be recorded in fungal networks.",
+   "nl": "In schimmelnetwerken kunnen spanningsveranderingen worden vastgelegd.",
+   "fr": "On peut enregistrer des variations de tension dans les réseaux fongiques.",
+   "es": "En las redes fúngicas se pueden registrar cambios de voltaje."
+  },
+  "k3_09": {
+   "de": "KI-generierte Illustration<br>Hypothetischer Versuchsaufbau",
+   "en": "AI-generated illustration<br>Hypothetical experimental setup",
+   "nl": "Door AI gegenereerde illustratie<br>Hypothetische proefopstelling",
+   "fr": "Illustration générée par IA<br>Montage expérimental hypothétique",
+   "es": "Ilustración generada por IA<br>Montaje experimental hipotético"
+  },
+  "k3_10": {
+   "de": "Messung erkunden",
+   "en": "Explore the measurement",
+   "nl": "De meting verkennen",
+   "fr": "Explorer la mesure",
+   "es": "Explorar la medición"
+  },
+  "k3_11": {
+   "de": "Pilzgeflecht",
+   "en": "Fungal network",
+   "nl": "Schimmelnetwerk",
+   "fr": "Réseau fongique",
+   "es": "Red fúngica"
+  },
+  "k3_12": {
+   "de": "Messung",
+   "en": "Measurement",
+   "nl": "Meting",
+   "fr": "Mesure",
+   "es": "Medición"
+  },
+  "k3_13": {
+   "de": "Messkurve",
+   "en": "Measured curve",
+   "nl": "Meetcurve",
+   "fr": "Courbe",
+   "es": "Curva"
+  },
+  "k3_14": {
+   "de": "Simulation · keine Pilzmessung",
+   "en": "Simulation · not a fungal measurement",
+   "nl": "Simulatie · geen meting aan een schimmel",
+   "fr": "Simulation · pas une mesure sur champignon",
+   "es": "Simulación · no es una medición de hongos"
+  },
+  "k3_15": {
+   "de": "▷ Kurve abspielen",
+   "en": "▷ Play the curve",
+   "nl": "▷ Curve afspelen",
+   "fr": "▷ Lancer la courbe",
+   "es": "▷ Reproducir la curva"
+  },
+  "k3_16": {
+   "de": "Schematische Kurve aus künstlich erzeugten Spannungswerten über der Zeit",
+   "en": "Schematic curve of artificially generated voltage values over time",
+   "nl": "Schematische curve van kunstmatig gegenereerde spanningswaarden in de tijd",
+   "fr": "Courbe schématique de valeurs de tension générées artificiellement au fil du temps",
+   "es": "Curva esquemática de valores de voltaje generados artificialmente a lo largo del tiempo"
+  },
+  "k3_17": {
+   "de": "Erfundene Beispielwerte · Zeit und Spannungswerte dienen nur der Veranschaulichung.",
+   "en": "Invented sample values · time and voltage values are for illustration only.",
+   "nl": "Verzonnen voorbeeldwaarden · tijd en spanningswaarden dienen alleen ter illustratie.",
+   "fr": "Valeurs d’exemple inventées · le temps et les tensions servent uniquement d’illustration.",
+   "es": "Valores de ejemplo inventados · el tiempo y los voltajes solo sirven de ilustración."
+  },
+  "k3_18": {
+   "de": "Entdecken · Kapitel 3",
+   "en": "Discover · Chapter 3",
+   "nl": "Ontdekken · Hoofdstuk 3",
+   "fr": "Découvrir · Chapitre 3",
+   "es": "Descubrir · Capítulo 3"
+  },
+  "k3_19": {
+   "de": "Kann man Pilzen zuhören?",
+   "en": "Can you listen to fungi?",
+   "nl": "Kun je naar schimmels luisteren?",
+   "fr": "Peut-on écouter les champignons ?",
+   "es": "¿Se puede escuchar a los hongos?"
+  },
+  "k3_20": {
+   "de": "Wir haben gesehen, wie Pilze wachsen und mit Pflanzen zusammenleben. Doch in lebenden Organismen laufen auch elektrische Vorgänge ab.",
+   "en": "We have seen how fungi grow and live together with plants. But electrical processes also take place in living organisms.",
+   "nl": "We hebben gezien hoe schimmels groeien en met planten samenleven. Maar in levende organismen vinden ook elektrische processen plaats.",
+   "fr": "Nous avons vu comment les champignons poussent et vivent avec les plantes. Mais des processus électriques se déroulent aussi dans les organismes vivants.",
+   "es": "Hemos visto cómo crecen los hongos y cómo conviven con las plantas. Pero en los organismos vivos también ocurren procesos eléctricos."
+  },
+  "k3_21": {
+   "de": "Bei Pilzen können Wissenschaftler Veränderungen elektrischer Spannungen messen. Welche biologische Bedeutung solche Veränderungen haben, ist in vielen Fällen noch offen.",
+   "en": "In fungi, scientists can measure changes in electrical voltage. In many cases, the biological meaning of such changes is still an open question.",
+   "nl": "Bij schimmels kunnen wetenschappers veranderingen in elektrische spanning meten. Welke biologische betekenis zulke veranderingen hebben, is in veel gevallen nog onduidelijk.",
+   "fr": "Chez les champignons, les scientifiques peuvent mesurer des variations de tension électrique. Dans de nombreux cas, la signification biologique de ces variations reste ouverte.",
+   "es": "En los hongos, los científicos pueden medir cambios de voltaje eléctrico. En muchos casos, el significado biológico de esos cambios sigue siendo una cuestión abierta."
+  },
+  "k3_22": {
+   "de": "Mit OpenMycoNet möchten wir genau dort weiterforschen.",
+   "en": "With OpenMycoNet, this is exactly where we want to continue the research.",
+   "nl": "Met OpenMycoNet willen we precies daar verder onderzoeken.",
+   "fr": "Avec OpenMycoNet, c’est précisément là que nous voulons poursuivre la recherche.",
+   "es": "Con OpenMycoNet queremos seguir investigando justo ahí."
+  },
+  "k3_23": {
+   "de": "Wie kann man das messen? ↓",
+   "en": "How can this be measured? ↓",
+   "nl": "Hoe kun je dat meten? ↓",
+   "fr": "Comment peut-on mesurer cela ? ↓",
+   "es": "¿Cómo se puede medir? ↓"
+  },
+  "k3_24": {
+   "de": "Zwei Messpunkte. Ein Unterschied.",
+   "en": "Two measuring points. One difference.",
+   "nl": "Twee meetpunten. Eén verschil.",
+   "fr": "Deux points de mesure. Une différence.",
+   "es": "Dos puntos de medición. Una diferencia."
+  },
+  "k3_25": {
+   "de": "Stell dir zwei feine Messkontakte im selben Substrat vor. Man nennt sie Elektroden. Ein geeignetes Messgerät erfasst die elektrische Spannung zwischen beiden Punkten.",
+   "en": "Imagine two fine measuring contacts in the same substrate. They are called electrodes. A suitable measuring device records the electrical voltage between the two points.",
+   "nl": "Stel je twee fijne meetcontacten in hetzelfde substraat voor. Ze heten elektroden. Een geschikt meetapparaat registreert de elektrische spanning tussen beide punten.",
+   "fr": "Imagine deux fins contacts de mesure dans le même substrat. On les appelle des électrodes. Un appareil adapté enregistre la tension électrique entre les deux points.",
+   "es": "Imagina dos finos contactos de medición en el mismo sustrato. Se llaman electrodos. Un aparato adecuado registra el voltaje eléctrico entre ambos puntos."
+  },
+  "k3_26": {
+   "de": "Wiederholen wir die Messung über längere Zeit, entsteht eine Kurve. Schon sehr kleine Veränderungen können darin sichtbar werden.",
+   "en": "If we repeat the measurement over a longer period, a curve emerges. Even very small changes can become visible in it.",
+   "nl": "Herhalen we de meting over langere tijd, dan ontstaat een curve. Zelfs heel kleine veranderingen kunnen daarin zichtbaar worden.",
+   "fr": "Si nous répétons la mesure sur une période plus longue, une courbe apparaît. Même de très petites variations peuvent y devenir visibles.",
+   "es": "Si repetimos la medición durante más tiempo, se forma una curva. En ella pueden hacerse visibles incluso cambios muy pequeños."
+  },
+  "k3_27": {
+   "de": "Was bedeutet Millivolt (mV)?",
+   "en": "What does millivolt (mV) mean?",
+   "nl": "Wat betekent millivolt (mV)?",
+   "fr": "Que signifie millivolt (mV) ?",
+   "es": "¿Qué significa milivoltio (mV)?"
+  },
+  "k3_28": {
+   "de": "Ein Millivolt ist ein Tausendstel Volt. Das ist eine Maßeinheit für elektrische Spannung. Die gezeigte Kurve ist ausschließlich ein erfundenes Beispiel.",
+   "en": "A millivolt is one thousandth of a volt. It is a unit of electrical voltage. The curve shown is purely an invented example.",
+   "nl": "Een millivolt is een duizendste volt. Dat is een eenheid voor elektrische spanning. De getoonde curve is uitsluitend een verzonnen voorbeeld.",
+   "fr": "Un millivolt est un millième de volt. C’est une unité de tension électrique. La courbe affichée est uniquement un exemple inventé.",
+   "es": "Un milivoltio es la milésima parte de un voltio. Es una unidad de voltaje eléctrico. La curva mostrada es solo un ejemplo inventado."
+  },
+  "k3_29": {
+   "de": "Was verrät uns eine Kurve? ↓",
+   "en": "What does a curve tell us? ↓",
+   "nl": "Wat vertelt een curve ons? ↓",
+   "fr": "Que nous dit une courbe ? ↓",
+   "es": "¿Qué nos dice una curva? ↓"
+  },
+  "k3_30": {
+   "de": "Ein Signal. Viele mögliche Ursachen.",
+   "en": "One signal. Many possible causes.",
+   "nl": "Eén signaal. Veel mogelijke oorzaken.",
+   "fr": "Un signal. De nombreuses causes possibles.",
+   "es": "Una señal. Muchas causas posibles."
+  },
+  "k3_31": {
+   "de": "Stell dir vor, du möchtest eine leise Stimme in einem vollen Raum hören. Um dich herum reden andere Menschen, Musik läuft und eine Tür fällt zu. Wie findest du genau diese eine Stimme?",
+   "en": "Imagine you want to hear a quiet voice in a crowded room. Other people are talking around you, music is playing and a door slams shut. How do you pick out that one voice?",
+   "nl": "Stel je voor dat je een zachte stem wilt horen in een volle ruimte. Om je heen praten andere mensen, er klinkt muziek en een deur valt dicht. Hoe vind je precies die ene stem?",
+   "fr": "Imagine que tu veux entendre une voix faible dans une pièce bondée. Autour de toi, d’autres personnes parlent, de la musique joue et une porte claque. Comment retrouver précisément cette voix ?",
+   "es": "Imagina que quieres oír una voz débil en una sala llena. A tu alrededor hablan otras personas, suena música y una puerta se cierra de golpe. ¿Cómo encuentras justo esa voz?"
+  },
+  "k3_32": {
+   "de": "Ähnlich ist es bei Messungen im Boden. Die elektrische Aktivität von Organismen, Veränderungen der Feuchtigkeit, Störungen aus der Umgebung und Veränderungen am Elektrodenkontakt können sich überlagern. Solche Hintergrundsignale können schwache biologische Signale verdecken oder ihnen ähnlich sehen.",
+   "en": "Measurements in the soil are similar. The electrical activity of organisms, changes in moisture, interference from the surroundings and changes at the electrode contact can overlap. Such background signals can mask weak biological signals or look similar to them.",
+   "nl": "Bij metingen in de bodem is het vergelijkbaar. De elektrische activiteit van organismen, veranderingen in vochtigheid, storingen uit de omgeving en veranderingen aan het elektrodecontact kunnen elkaar overlappen. Zulke achtergrondsignalen kunnen zwakke biologische signalen verbergen of erop lijken.",
+   "fr": "Il en va de même pour les mesures dans le sol. L’activité électrique des organismes, les variations d’humidité, les perturbations de l’environnement et les changements au contact de l’électrode peuvent se superposer. Ces signaux de fond peuvent masquer de faibles signaux biologiques ou leur ressembler.",
+   "es": "Con las mediciones en el suelo ocurre algo parecido. La actividad eléctrica de los organismos, los cambios de humedad, las interferencias del entorno y los cambios en el contacto del electrodo pueden superponerse. Esas señales de fondo pueden ocultar señales biológicas débiles o parecerse a ellas."
+  },
+  "k3_33": {
+   "de": "Selbst eine echte biologische Aktivität muss nicht von einem Pilz stammen. Deshalb brauchen wir weitere Messgrößen, Kontrollen und wiederholbare Beobachtungen.",
+   "en": "Even genuine biological activity does not have to come from a fungus. That is why we need further measured quantities, controls and repeatable observations.",
+   "nl": "Zelfs echte biologische activiteit hoeft niet van een schimmel te komen. Daarom hebben we meer meetgrootheden, controles en herhaalbare waarnemingen nodig.",
+   "fr": "Même une véritable activité biologique ne provient pas forcément d’un champignon. C’est pourquoi nous avons besoin d’autres grandeurs de mesure, de contrôles et d’observations reproductibles.",
+   "es": "Ni siquiera una actividad biológica real tiene por qué proceder de un hongo. Por eso necesitamos otras magnitudes, controles y observaciones repetibles."
+  },
+  "k3_34": {
+   "de": "Was wäre zum Beispiel, wenn es plötzlich regnet?",
+   "en": "What if, for example, it suddenly starts to rain?",
+   "nl": "Wat als het bijvoorbeeld plotseling gaat regenen?",
+   "fr": "Et s’il se mettait soudain à pleuvoir, par exemple ?",
+   "es": "¿Y si, por ejemplo, empieza a llover de repente?"
+  },
+  "k3_35": {
+   "de": "Weiter zu Kapitel 4 →",
+   "en": "Continue to chapter 4 →",
+   "nl": "Verder naar hoofdstuk 4 →",
+   "fr": "Continuer vers le chapitre 4 →",
+   "es": "Continuar al capítulo 4 →"
+  },
+  "k3_36": {
+   "de": "Forschungsfragen ↗",
+   "en": "Research questions ↗",
+   "nl": "Onderzoeksvragen ↗",
+   "fr": "Questions de recherche ↗",
+   "es": "Preguntas de investigación ↗"
+  },
+  "k3_37": {
+   "de": "Zur ausführlichen Forschung ↗",
+   "en": "To the research in detail ↗",
+   "nl": "Naar het uitgebreide onderzoek ↗",
+   "fr": "Vers la recherche en détail ↗",
+   "es": "A la investigación en detalle ↗"
+  },
+  "k3_38": {
+   "de": "Es regnet. Die Kurve steigt. Warum? →",
+   "en": "It is raining. The curve rises. Why? →",
+   "nl": "Het regent. De curve stijgt. Waarom? →",
+   "fr": "Il pleut. La courbe monte. Pourquoi ? →",
+   "es": "Llueve. La curva sube. ¿Por qué? →"
+  },
+  "k4_01": {
+   "de": "Entdeckungsreise, Kapitel 4",
+   "en": "Discovery tour, chapter 4",
+   "nl": "Ontdekkingsreis, hoofdstuk 4",
+   "fr": "Voyage de découverte, chapitre 4",
+   "es": "Viaje de descubrimiento, capítulo 4"
+  },
+  "k4_02": {
+   "de": "← Kapitel 3",
+   "en": "← Chapter 3",
+   "nl": "← Hoofdstuk 3",
+   "fr": "← Chapitre 3",
+   "es": "← Capítulo 3"
+  },
+  "k4_03": {
+   "de": "Entdecken · Kapitel 4 von 7",
+   "en": "Discover · Chapter 4 of 7",
+   "nl": "Ontdekken · Hoofdstuk 4 van 7",
+   "fr": "Découvrir · Chapitre 4 sur 7",
+   "es": "Descubrir · Capítulo 4 de 7"
+  },
+  "k4_04": {
+   "de": "KI-generierte Illustration des Waldbodens mit Regentropfen auf Moos, Laub und abgestorbenem Holz",
+   "en": "AI-generated illustration of the forest floor with raindrops on moss, leaves and dead wood",
+   "nl": "Door AI gegenereerde illustratie van de bosbodem met regendruppels op mos, bladeren en dood hout",
+   "fr": "Illustration générée par IA du sol forestier avec des gouttes de pluie sur la mousse, les feuilles et le bois mort",
+   "es": "Ilustración generada por IA del suelo del bosque con gotas de lluvia sobre musgo, hojas y madera muerta"
+  },
+  "k4_05": {
+   "de": "Der erste Regen",
+   "en": "The first rain",
+   "nl": "De eerste regen",
+   "fr": "La première pluie",
+   "es": "La primera lluvia"
+  },
+  "k4_06": {
+   "de": "Die Bedingungen im Boden verändern sich.",
+   "en": "Conditions in the soil are changing.",
+   "nl": "De omstandigheden in de bodem veranderen.",
+   "fr": "Les conditions dans le sol changent.",
+   "es": "Las condiciones del suelo cambian."
+  },
+  "k4_07": {
+   "de": "KI-generierte Illustration",
+   "en": "AI-generated illustration",
+   "nl": "Door AI gegenereerde illustratie",
+   "fr": "Illustration générée par IA",
+   "es": "Ilustración generada por IA"
+  },
+  "k4_08": {
+   "de": "Experiment · simulierte Spannungen",
+   "en": "Experiment · simulated voltages",
+   "nl": "Experiment · gesimuleerde spanningen",
+   "fr": "Expérience · tensions simulées",
+   "es": "Experimento · voltajes simulados"
+  },
+  "k4_09": {
+   "de": "Wähle eine Kurve",
+   "en": "Choose a curve",
+   "nl": "Kies een curve",
+   "fr": "Choisis une courbe",
+   "es": "Elige una curva"
+  },
+  "k4_10": {
+   "de": "Messkurve auswählen",
+   "en": "Choose a curve",
+   "nl": "Meetcurve kiezen",
+   "fr": "Choisir une courbe",
+   "es": "Elegir una curva"
+  },
+  "k4_11": {
+   "de": "Kurve A",
+   "en": "Curve A",
+   "nl": "Curve A",
+   "fr": "Courbe A",
+   "es": "Curva A"
+  },
+  "k4_12": {
+   "de": "mV",
+   "en": "mV",
+   "nl": "mV",
+   "fr": "mV",
+   "es": "mV"
+  },
+  "k4_13": {
+   "de": "Kurve B",
+   "en": "Curve B",
+   "nl": "Curve B",
+   "fr": "Courbe B",
+   "es": "Curva B"
+  },
+  "k4_14": {
+   "de": "Kurve C",
+   "en": "Curve C",
+   "nl": "Curve C",
+   "fr": "Courbe C",
+   "es": "Curva C"
+  },
+  "k4_15": {
+   "de": "Alle Kurven sind frei erfunden. Sie dienen nur dazu, das Problem der Zuordnung zu zeigen.",
+   "en": "All curves are entirely invented. They serve only to show the problem of attribution.",
+   "nl": "Alle curven zijn volledig verzonnen. Ze dienen alleen om het probleem van de toewijzing te laten zien.",
+   "fr": "Toutes les courbes sont entièrement inventées. Elles servent uniquement à montrer le problème de l’attribution.",
+   "es": "Todas las curvas son totalmente inventadas. Solo sirven para mostrar el problema de la atribución."
+  },
+  "k4_16": {
+   "de": "Simulierter Messzeitraum",
+   "en": "Simulated measuring period",
+   "nl": "Gesimuleerde meetperiode",
+   "fr": "Période de mesure simulée",
+   "es": "Periodo de medición simulado"
+  },
+  "k4_17": {
+   "de": "Alle Größen frei erfunden",
+   "en": "All quantities entirely invented",
+   "nl": "Alle grootheden volledig verzonnen",
+   "fr": "Toutes les grandeurs sont inventées",
+   "es": "Todas las magnitudes son inventadas"
+  },
+  "k4_18": {
+   "de": "Zusatzmessungen einblenden",
+   "en": "Show additional measurements",
+   "nl": "Extra metingen tonen",
+   "fr": "Afficher les mesures complémentaires",
+   "es": "Mostrar mediciones adicionales"
+  },
+  "k4_19": {
+   "de": "Bodenfeuchte",
+   "en": "Soil moisture",
+   "nl": "Bodemvochtigheid",
+   "fr": "Humidité du sol",
+   "es": "Humedad del suelo"
+  },
+  "k4_20": {
+   "de": "Temperatur",
+   "en": "Temperature",
+   "nl": "Temperatuur",
+   "fr": "Température",
+   "es": "Temperatura"
+  },
+  "k4_21": {
+   "de": "Spannung",
+   "en": "Voltage",
+   "nl": "Spanning",
+   "fr": "Tension",
+   "es": "Voltaje"
+  },
+  "k4_22": {
+   "de": "Erfundener Spannungsverlauf mit einem Anstieg",
+   "en": "Invented voltage curve with a rise",
+   "nl": "Verzonnen spanningsverloop met een stijging",
+   "fr": "Évolution inventée de la tension avec une hausse",
+   "es": "Evolución inventada del voltaje con un aumento"
+  },
+  "k4_24": {
+   "de": "Vol.-%",
+   "en": "vol.%",
+   "nl": "vol.-%",
+   "fr": "% vol.",
+   "es": "% vol."
+  },
+  "k4_25": {
+   "de": "Erfundener Bodenfeuchteverlauf mit einem Anstieg",
+   "en": "Invented soil moisture curve with a rise",
+   "nl": "Verzonnen verloop van de bodemvochtigheid met een stijging",
+   "fr": "Évolution inventée de l’humidité du sol avec une hausse",
+   "es": "Evolución inventada de la humedad del suelo con un aumento"
+  },
+  "k4_27": {
+   "de": "°C",
+   "en": "°C",
+   "nl": "°C",
+   "fr": "°C",
+   "es": "°C"
+  },
+  "k4_28": {
+   "de": "Erfundener Temperaturverlauf mit einer leichten Abnahme",
+   "en": "Invented temperature curve with a slight decrease",
+   "nl": "Verzonnen temperatuurverloop met een lichte daling",
+   "fr": "Évolution inventée de la température avec une légère baisse",
+   "es": "Evolución inventada de la temperatura con un ligero descenso"
+  },
+  "k4_29": {
+   "de": "Gleiche Zeitachse · getrennte Skalen. Ein zeitlicher Zusammenhang ist noch kein Beweis für eine Ursache.",
+   "en": "Same time axis · separate scales. A relationship in time is not yet proof of a cause.",
+   "nl": "Zelfde tijdas · aparte schalen. Een samenhang in de tijd is nog geen bewijs voor een oorzaak.",
+   "fr": "Même axe temporel · échelles séparées. Une coïncidence dans le temps n’est pas encore la preuve d’une cause.",
+   "es": "Mismo eje temporal · escalas separadas. Una relación temporal todavía no demuestra una causa."
+  },
+  "k4_30": {
+   "de": "Zwei Forschungsumgebungen im Vergleich",
+   "en": "Two research environments compared",
+   "nl": "Twee onderzoeksomgevingen vergeleken",
+   "fr": "Comparaison de deux environnements de recherche",
+   "es": "Comparación de dos entornos de investigación"
+  },
+  "k4_31": {
+   "de": "KI-generierte Illustration einer Laborkultur von Pilzmyzel mit zwei Messkontakten",
+   "en": "AI-generated illustration of a laboratory culture of fungal mycelium with two measuring contacts",
+   "nl": "Door AI gegenereerde illustratie van een laboratoriumkweek van mycelium met twee meetcontacten",
+   "fr": "Illustration générée par IA d’une culture de mycélium en laboratoire avec deux contacts de mesure",
+   "es": "Ilustración generada por IA de un cultivo de micelio en laboratorio con dos contactos de medición"
+  },
+  "k4_32": {
+   "de": "Im Labor (<i>in vitro</i>)",
+   "en": "In the lab (<i>in vitro</i>)",
+   "nl": "In het lab (<i>in vitro</i>)",
+   "fr": "Au laboratoire (<i>in vitro</i>)",
+   "es": "En el laboratorio (<i>in vitro</i>)"
+  },
+  "k4_33": {
+   "de": "Bedingungen gezielt verändern und vergleichen.",
+   "en": "Change conditions deliberately and compare them.",
+   "nl": "Omstandigheden gericht veranderen en vergelijken.",
+   "fr": "Modifier les conditions de façon ciblée et comparer.",
+   "es": "Modificar condiciones de forma controlada y comparar."
+  },
+  "k4_34": {
+   "de": "KI-generierte<br>Illustration",
+   "en": "AI-generated<br>illustration",
+   "nl": "Door AI gegenereerde<br>illustratie",
+   "fr": "Illustration<br>générée par IA",
+   "es": "Ilustración<br>generada por IA"
+  },
+  "k4_35": {
+   "de": "KI-generierte Illustration des Waldbodens bei Regen",
+   "en": "AI-generated illustration of the forest floor in the rain",
+   "nl": "Door AI gegenereerde illustratie van de bosbodem bij regen",
+   "fr": "Illustration générée par IA du sol forestier sous la pluie",
+   "es": "Ilustración generada por IA del suelo del bosque bajo la lluvia"
+  },
+  "k4_36": {
+   "de": "In der Natur (<i>in situ</i>)",
+   "en": "In nature (<i>in situ</i>)",
+   "nl": "In de natuur (<i>in situ</i>)",
+   "fr": "Dans la nature (<i>in situ</i>)",
+   "es": "En la naturaleza (<i>in situ</i>)"
+  },
+  "k4_37": {
+   "de": "Natürliche Wechselwirkungen über Zeit erfassen.",
+   "en": "Record natural interactions over time.",
+   "nl": "Natuurlijke wisselwerkingen in de tijd vastleggen.",
+   "fr": "Enregistrer les interactions naturelles dans le temps.",
+   "es": "Registrar interacciones naturales a lo largo del tiempo."
+  },
+  "k4_38": {
+   "de": "Messursachen erkunden",
+   "en": "Explore possible causes",
+   "nl": "Mogelijke oorzaken verkennen",
+   "fr": "Explorer les causes possibles",
+   "es": "Explorar las posibles causas"
+  },
+  "k4_39": {
+   "de": "Regen",
+   "en": "Rain",
+   "nl": "Regen",
+   "fr": "Pluie",
+   "es": "Lluvia"
+  },
+  "k4_40": {
+   "de": "Experiment",
+   "en": "Experiment",
+   "nl": "Experiment",
+   "fr": "Expérience",
+   "es": "Experimento"
+  },
+  "k4_41": {
+   "de": "Zusatzmessungen",
+   "en": "More data",
+   "nl": "Extra metingen",
+   "fr": "Autres mesures",
+   "es": "Más mediciones"
+  },
+  "k4_42": {
+   "de": "Labor & Feld",
+   "en": "Lab & field",
+   "nl": "Lab & veld",
+   "fr": "Labo & terrain",
+   "es": "Laboratorio y campo"
+  },
+  "k4_43": {
+   "de": "Entdecken · Kapitel 4",
+   "en": "Discover · Chapter 4",
+   "nl": "Ontdekken · Hoofdstuk 4",
+   "fr": "Découvrir · Chapitre 4",
+   "es": "Descubrir · Capítulo 4"
+  },
+  "k4_44": {
+   "de": "Es regnet. Die Kurve steigt. Warum?",
+   "en": "It is raining. The curve rises. Why?",
+   "nl": "Het regent. De curve stijgt. Waarom?",
+   "fr": "Il pleut. La courbe monte. Pourquoi ?",
+   "es": "Llueve. La curva sube. ¿Por qué?"
+  },
+  "k4_45": {
+   "de": "Nach einer langen trockenen Zeit fallen die ersten Tropfen auf den Waldboden. Das Wasser dringt zwischen die kleinen Erdteilchen und Wurzeln.",
+   "en": "After a long dry spell, the first drops fall on the forest floor. The water seeps between the tiny soil particles and roots.",
+   "nl": "Na een lange droge periode vallen de eerste druppels op de bosbodem. Het water dringt tussen de kleine bodemdeeltjes en wortels.",
+   "fr": "Après une longue période sèche, les premières gouttes tombent sur le sol forestier. L’eau pénètre entre les petites particules de terre et les racines.",
+   "es": "Tras un largo periodo seco, caen las primeras gotas sobre el suelo del bosque. El agua penetra entre las pequeñas partículas de tierra y las raíces."
+  },
+  "k4_46": {
+   "de": "Stell dir vor, zur selben Zeit verändert sich unsere Spannungsmessung. Reagiert ein Pilz auf den Regen? Verändert sich die elektrische Leitfähigkeit des Bodens? Oder hat sich der Kontakt einer Elektrode verändert?",
+   "en": "Imagine that our voltage measurement changes at the same time. Is a fungus reacting to the rain? Is the electrical conductivity of the soil changing? Or has the contact of an electrode changed?",
+   "nl": "Stel je voor dat onze spanningsmeting op hetzelfde moment verandert. Reageert een schimmel op de regen? Verandert het elektrische geleidingsvermogen van de bodem? Of is het contact van een elektrode veranderd?",
+   "fr": "Imagine qu’au même moment, notre mesure de tension change. Un champignon réagit-il à la pluie ? La conductivité électrique du sol change-t-elle ? Ou le contact d’une électrode s’est-il modifié ?",
+   "es": "Imagina que al mismo tiempo cambia nuestra medición de voltaje. ¿Reacciona un hongo a la lluvia? ¿Cambia la conductividad eléctrica del suelo? ¿O ha cambiado el contacto de un electrodo?"
+  },
+  "k4_47": {
+   "de": "Schauen wir uns die Schwierigkeit selbst an.",
+   "en": "Let us look at the difficulty for ourselves.",
+   "nl": "Laten we die moeilijkheid zelf bekijken.",
+   "fr": "Voyons nous-mêmes où est la difficulté.",
+   "es": "Veamos nosotros mismos dónde está la dificultad."
+  },
+  "k4_48": {
+   "de": "Zum Kurvenexperiment ↓",
+   "en": "To the curve experiment ↓",
+   "nl": "Naar het curve-experiment ↓",
+   "fr": "Vers l’expérience des courbes ↓",
+   "es": "Al experimento de las curvas ↓"
+  },
+  "k4_49": {
+   "de": "Drei Kurven. Viele Vermutungen.",
+   "en": "Three curves. Many guesses.",
+   "nl": "Drie curven. Veel vermoedens.",
+   "fr": "Trois courbes. Beaucoup d’hypothèses.",
+   "es": "Tres curvas. Muchas suposiciones."
+  },
+  "k4_50": {
+   "de": "Wir haben drei frei erfundene Spannungsverläufe erzeugt. Alle zeigen einen ähnlichen Anstieg. Welche Ursache würdest du vermuten?",
+   "en": "We have created three entirely invented voltage curves. All of them show a similar rise. What cause would you suspect?",
+   "nl": "We hebben drie volledig verzonnen spanningsverlopen gemaakt. Ze laten allemaal een vergelijkbare stijging zien. Welke oorzaak zou jij vermoeden?",
+   "fr": "Nous avons créé trois évolutions de tension entièrement inventées. Toutes montrent une hausse semblable. Quelle cause supposerais-tu ?",
+   "es": "Hemos creado tres evoluciones de voltaje totalmente inventadas. Todas muestran un aumento parecido. ¿Qué causa sospecharías?"
+  },
+  "k4_51": {
+   "de": "Was könnte Kurve A erklären?",
+   "en": "What could explain curve A?",
+   "nl": "Wat zou curve A kunnen verklaren?",
+   "fr": "Qu’est-ce qui pourrait expliquer la courbe A ?",
+   "es": "¿Qué podría explicar la curva A?"
+  },
+  "k4_52": {
+   "de": "Ein Pilz",
+   "en": "A fungus",
+   "nl": "Een schimmel",
+   "fr": "Un champignon",
+   "es": "Un hongo"
+  },
+  "k4_53": {
+   "de": "Elektrodenkontakt",
+   "en": "Electrode contact",
+   "nl": "Elektrodecontact",
+   "fr": "Contact de l’électrode",
+   "es": "Contacto del electrodo"
+  },
+  "k4_54": {
+   "de": "Nicht entscheidbar",
+   "en": "Cannot be decided",
+   "nl": "Niet te bepalen",
+   "fr": "Impossible à déterminer",
+   "es": "No se puede determinar"
+  },
+  "k4_55": {
+   "de": "Wähle eine Vermutung. Du kannst auch eine andere Kurve auswählen.",
+   "en": "Choose a guess. You can also select a different curve.",
+   "nl": "Kies een vermoeden. Je kunt ook een andere curve kiezen.",
+   "fr": "Choisis une hypothèse. Tu peux aussi sélectionner une autre courbe.",
+   "es": "Elige una suposición. También puedes seleccionar otra curva."
+  },
+  "k4_56": {
+   "de": "Eine echte Messkurve allein kann uns ihre Ursache nicht verlässlich verraten. Wir brauchen Informationen über das, was während der Messung passiert.",
+   "en": "A real measured curve alone cannot reliably tell us its cause. We need information about what is happening during the measurement.",
+   "nl": "Een echte meetcurve alleen kan ons de oorzaak niet betrouwbaar vertellen. We hebben informatie nodig over wat er tijdens de meting gebeurt.",
+   "fr": "À elle seule, une vraie courbe de mesure ne peut pas nous indiquer sa cause de façon fiable. Nous avons besoin d’informations sur ce qui se passe pendant la mesure.",
+   "es": "Una curva de medición real, por sí sola, no puede revelarnos su causa de forma fiable. Necesitamos información sobre lo que ocurre durante la medición."
+  },
+  "k4_57": {
+   "de": "Welche Informationen helfen uns? ↓",
+   "en": "What information helps us? ↓",
+   "nl": "Welke informatie helpt ons? ↓",
+   "fr": "Quelles informations nous aident ? ↓",
+   "es": "¿Qué información nos ayuda? ↓"
+  },
+  "k4_58": {
+   "de": "Wir messen mehr als Spannung.",
+   "en": "We measure more than voltage.",
+   "nl": "We meten meer dan spanning.",
+   "fr": "Nous mesurons plus que la tension.",
+   "es": "Medimos más que el voltaje."
+  },
+  "k4_59": {
+   "de": "Eine zeitgleiche Messung von Feuchtigkeit, Temperatur und weiteren Umweltgrößen kann uns helfen, mögliche Zusammenhänge zu erkennen. Daneben müssen wir Messkontakte überprüfen und geeignete Kontrollen einsetzen.",
+   "en": "Measuring moisture, temperature and other environmental quantities at the same time can help us recognise possible relationships. We also need to check the measuring contacts and use suitable controls.",
+   "nl": "Gelijktijdig meten van vochtigheid, temperatuur en andere omgevingsgrootheden kan ons helpen mogelijke verbanden te herkennen. Daarnaast moeten we meetcontacten controleren en geschikte controles gebruiken.",
+   "fr": "Mesurer en même temps l’humidité, la température et d’autres grandeurs environnementales peut nous aider à repérer des liens possibles. Nous devons aussi vérifier les contacts de mesure et utiliser des contrôles adaptés.",
+   "es": "Medir al mismo tiempo la humedad, la temperatura y otras magnitudes ambientales puede ayudarnos a reconocer posibles relaciones. Además, debemos comprobar los contactos de medición y utilizar controles adecuados."
+  },
+  "k4_60": {
+   "de": "In diesem erfundenen Beispiel steigen die Spannung und die Bodenfeuchte ungefähr zur selben Zeit. Das ist ein Hinweis auf einen möglichen Zusammenhang. Es zeigt noch nicht, warum sich die Spannung verändert hat.",
+   "en": "In this invented example, voltage and soil moisture rise at about the same time. That points to a possible relationship. It does not yet show why the voltage changed.",
+   "nl": "In dit verzonnen voorbeeld stijgen de spanning en de bodemvochtigheid ongeveer tegelijkertijd. Dat wijst op een mogelijk verband. Het laat nog niet zien waarom de spanning is veranderd.",
+   "fr": "Dans cet exemple inventé, la tension et l’humidité du sol augmentent à peu près en même temps. C’est l’indice d’un lien possible. Cela ne montre pas encore pourquoi la tension a changé.",
+   "es": "En este ejemplo inventado, el voltaje y la humedad del suelo aumentan más o menos al mismo tiempo. Es un indicio de una posible relación. Todavía no muestra por qué ha cambiado el voltaje."
+  },
+  "k4_61": {
+   "de": "BioComm soll auch die CO₂-Konzentration in der Luft oberhalb des Bodens erfassen. Der Boden gibt durch die Atmung von Wurzeln, Pilzen und anderen Organismen CO₂ ab. Wind und weitere Einflüsse verändern die gemessene Konzentration. Sie ist daher eine ergänzende Umweltgröße, kein direktes Maß für die Kohlenstoffspeicherung.",
+   "en": "BioComm is also intended to record the CO₂ concentration in the air above the soil. The soil releases CO₂ through the respiration of roots, fungi and other organisms. Wind and other influences change the measured concentration. It is therefore a supplementary environmental quantity, not a direct measure of carbon storage.",
+   "nl": "BioComm moet ook de CO₂-concentratie in de lucht boven de bodem registreren. De bodem geeft CO₂ af door de ademhaling van wortels, schimmels en andere organismen. Wind en andere invloeden veranderen de gemeten concentratie. Ze is daarom een aanvullende omgevingsgrootheid, geen directe maat voor koolstofopslag.",
+   "fr": "BioComm doit aussi enregistrer la concentration de CO₂ dans l’air au-dessus du sol. Le sol libère du CO₂ par la respiration des racines, des champignons et d’autres organismes. Le vent et d’autres influences modifient la concentration mesurée. Il s’agit donc d’une grandeur environnementale complémentaire, et non d’une mesure directe du stockage de carbone.",
+   "es": "BioComm también debe registrar la concentración de CO₂ en el aire por encima del suelo. El suelo libera CO₂ por la respiración de raíces, hongos y otros organismos. El viento y otras influencias modifican la concentración medida. Por eso es una magnitud ambiental complementaria, no una medida directa del almacenamiento de carbono."
+  },
+  "k4_62": {
+   "de": "Genau für diese Herausforderung entwickeln wir unser Messsystem BioComm und das dazugehörige Datenlabor.",
+   "en": "It is precisely for this challenge that we are developing our BioComm measuring system and the accompanying data lab.",
+   "nl": "Juist voor deze uitdaging ontwikkelen we ons meetsysteem BioComm en het bijbehorende datalab.",
+   "fr": "C’est précisément pour relever ce défi que nous développons notre système de mesure BioComm et le laboratoire de données associé.",
+   "es": "Precisamente para este reto desarrollamos nuestro sistema de medición BioComm y el laboratorio de datos correspondiente."
+  },
+  "k4_63": {
+   "de": "Warum messen wir vor Ort? ↓",
+   "en": "Why do we measure on site? ↓",
+   "nl": "Waarom meten we ter plaatse? ↓",
+   "fr": "Pourquoi mesurer sur place ? ↓",
+   "es": "¿Por qué medimos sobre el terreno? ↓"
+  },
+  "k4_64": {
+   "de": "Labor und Feld ergänzen sich.",
+   "en": "Lab and field complement each other.",
+   "nl": "Lab en veld vullen elkaar aan.",
+   "fr": "Le laboratoire et le terrain se complètent.",
+   "es": "El laboratorio y el campo se complementan."
+  },
+  "k4_65": {
+   "de": "Im Labor können Wissenschaftler beispielsweise Pilzkulturen in einem Gefäß untersuchen. Das nennt man <i>in vitro</i> (lateinisch „im Glas“). Einzelne Bedingungen lassen sich gezielt verändern, andere konstant halten und Messungen wiederholen. Das hilft, mögliche Ursachen zu prüfen.",
+   "en": "In the laboratory, scientists can for example study fungal cultures in a vessel. This is called <i>in vitro</i> (Latin for “in the glass”). Individual conditions can be changed deliberately, others kept constant and measurements repeated. This helps to test possible causes.",
+   "nl": "In het laboratorium kunnen wetenschappers bijvoorbeeld schimmelkweken in een vat onderzoeken. Dat heet <i>in vitro</i> (Latijn voor ‘in het glas’). Afzonderlijke omstandigheden kunnen gericht worden veranderd, andere constant gehouden en metingen herhaald. Dat helpt om mogelijke oorzaken te toetsen.",
+   "fr": "Au laboratoire, les scientifiques peuvent par exemple étudier des cultures de champignons dans un récipient. C’est ce qu’on appelle <i>in vitro</i> (« dans le verre » en latin). On peut modifier certaines conditions de façon ciblée, en maintenir d’autres constantes et répéter les mesures. Cela aide à vérifier des causes possibles.",
+   "es": "En el laboratorio, los científicos pueden estudiar, por ejemplo, cultivos de hongos en un recipiente. Eso se llama <i>in vitro</i> (en latín, «en el vidrio»). Se pueden modificar condiciones concretas de forma controlada, mantener otras constantes y repetir las mediciones. Esto ayuda a comprobar posibles causas."
+  },
+  "k4_66": {
+   "de": "Im Feld können wir elektrische Veränderungen im natürlichen Zusammenspiel von Boden, Pilzen, Pflanzen und Wetter untersuchen. Langzeitmessungen erfassen Veränderungen auch zwischen einzelnen Bodenproben – bei Regen, Trockenheit und im Wechsel der Jahreszeiten. Mit mehreren Messstandorten wollen wir prüfen, ob sich ähnliche Muster auch unter unterschiedlichen Bedingungen zeigen.",
+   "en": "In the field, we can study electrical changes in the natural interplay of soil, fungi, plants and weather. Long-term measurements also record changes between individual soil samples – in rain, drought and through the changing seasons. With several measuring sites, we want to test whether similar patterns also appear under different conditions.",
+   "nl": "In het veld kunnen we elektrische veranderingen onderzoeken in het natuurlijke samenspel van bodem, schimmels, planten en weer. Langdurige metingen registreren ook veranderingen tussen afzonderlijke bodemmonsters – bij regen, droogte en de wisseling van de seizoenen. Met meerdere meetlocaties willen we nagaan of vergelijkbare patronen ook onder verschillende omstandigheden optreden.",
+   "fr": "Sur le terrain, nous pouvons étudier les variations électriques dans l’interaction naturelle du sol, des champignons, des plantes et de la météo. Les mesures de longue durée enregistrent aussi les changements entre deux prélèvements de sol – par temps de pluie, de sécheresse et au fil des saisons. Avec plusieurs sites de mesure, nous voulons vérifier si des motifs semblables apparaissent aussi dans des conditions différentes.",
+   "es": "En el campo podemos estudiar los cambios eléctricos en la interacción natural entre suelo, hongos, plantas y clima. Las mediciones a largo plazo también registran cambios entre una muestra de suelo y otra: con lluvia, sequía y el paso de las estaciones. Con varios lugares de medición queremos comprobar si aparecen patrones similares también en condiciones distintas."
+  },
+  "k4_67": {
+   "de": "In situ",
+   "en": "In situ",
+   "nl": "In situ",
+   "fr": "In situ",
+   "es": "In situ"
+  },
+  "k4_68": {
+   "de": "„Am Ort“ – wir streben Messungen direkt dort an, wo die Pilze leben.",
+   "en": "“On site” – we aim to measure directly where the fungi live.",
+   "nl": "‘Ter plaatse’ – we streven naar metingen precies daar waar de schimmels leven.",
+   "fr": "« Sur place » – nous visons des mesures directement là où vivent les champignons.",
+   "es": "«En el lugar»: aspiramos a medir directamente donde viven los hongos."
+  },
+  "k4_69": {
+   "de": "Zur Einordnung unserer Beobachtungen streben wir Vergleichsmessungen an und nutzen auch geeignete vorhandene Messdaten, sofern diese für unsere Fragestellungen verwertbar sind.",
+   "en": "To put our observations into context, we aim to carry out comparative measurements and also use suitable existing measurement data, provided these can be used for our research questions.",
+   "nl": "Om onze waarnemingen te kunnen plaatsen, streven we naar vergelijkende metingen en gebruiken we ook geschikte bestaande meetgegevens, voor zover die bruikbaar zijn voor onze vraagstellingen.",
+   "fr": "Pour situer nos observations, nous visons des mesures comparatives et utilisons aussi des données existantes appropriées, dans la mesure où elles sont exploitables pour nos questions.",
+   "es": "Para situar nuestras observaciones, aspiramos a realizar mediciones comparativas y utilizamos también datos de medición existentes adecuados, siempre que sirvan para nuestras preguntas."
+  },
+  "k4_70": {
+   "de": "Weiter zu Kapitel 5 →",
+   "en": "Continue to chapter 5 →",
+   "nl": "Verder naar hoofdstuk 5 →",
+   "fr": "Continuer vers le chapitre 5 →",
+   "es": "Continuar al capítulo 5 →"
+  },
+  "k4_71": {
+   "de": "Zum Datenlabor ↗",
+   "en": "To the data lab ↗",
+   "nl": "Naar het datalab ↗",
+   "fr": "Vers le laboratoire de données ↗",
+   "es": "Al laboratorio de datos ↗"
+  },
+  "k4_72": {
+   "de": "Ein Jahr, das es nie gab. →",
+   "en": "A year that never happened. →",
+   "nl": "Een jaar dat nooit heeft bestaan. →",
+   "fr": "Une année qui n’a jamais existé. →",
+   "es": "Un año que nunca existió. →"
+  },
+  "k5_01": {
+   "de": "Entdeckungsreise, Kapitel 5",
+   "en": "Discovery tour, chapter 5",
+   "nl": "Ontdekkingsreis, hoofdstuk 5",
+   "fr": "Voyage de découverte, chapitre 5",
+   "es": "Viaje de descubrimiento, capítulo 5"
+  },
+  "k5_02": {
+   "de": "← Kapitel 4",
+   "en": "← Chapter 4",
+   "nl": "← Hoofdstuk 4",
+   "fr": "← Chapitre 4",
+   "es": "← Capítulo 4"
+  },
+  "k5_03": {
+   "de": "Entdecken · Kapitel 5 von 7",
+   "en": "Discover · Chapter 5 of 7",
+   "nl": "Ontdekken · Hoofdstuk 5 van 7",
+   "fr": "Découvrir · Chapitre 5 sur 7",
+   "es": "Descubrir · Capítulo 5 de 7"
+  },
+  "k5_04": {
+   "de": "Ein Jahr im Boden",
+   "en": "A year in the soil",
+   "nl": "Een jaar in de bodem",
+   "fr": "Une année dans le sol",
+   "es": "Un año en el suelo"
+  },
+  "k5_05": {
+   "de": "KI-generierte Jahreszeitenillustrationen",
+   "en": "AI-generated illustrations of the seasons",
+   "nl": "Door AI gegenereerde illustraties van de seizoenen",
+   "fr": "Illustrations des saisons générées par IA",
+   "es": "Ilustraciones de las estaciones generadas por IA"
+  },
+  "k5_06": {
+   "de": "Jahreszeit auswählen",
+   "en": "Choose a season",
+   "nl": "Kies een seizoen",
+   "fr": "Choisir une saison",
+   "es": "Elegir una estación"
+  },
+  "k5_07": {
+   "de": "Frühling",
+   "en": "Spring",
+   "nl": "Lente",
+   "fr": "Printemps",
+   "es": "Primavera"
+  },
+  "k5_08": {
+   "de": "Sommer",
+   "en": "Summer",
+   "nl": "Zomer",
+   "fr": "Été",
+   "es": "Verano"
+  },
+  "k5_09": {
+   "de": "Herbst",
+   "en": "Autumn",
+   "nl": "Herfst",
+   "fr": "Automne",
+   "es": "Otoño"
+  },
+  "k5_10": {
+   "de": "Winter",
+   "en": "Winter",
+   "nl": "Winter",
+   "fr": "Hiver",
+   "es": "Invierno"
+  },
+  "k5_11": {
+   "de": "Im Frühling verändern sich Licht, Temperatur und das Wachstum der Pflanzen. Wie verändern sich dabei die Messwerte im Boden?",
+   "en": "In spring, light, temperature and plant growth change. How do the values measured in the soil change along with them?",
+   "nl": "In de lente veranderen licht, temperatuur en plantengroei. Hoe veranderen de meetwaarden in de bodem daarbij?",
+   "fr": "Au printemps, la lumière, la température et la croissance des plantes changent. Comment les valeurs mesurées dans le sol évoluent-elles alors ?",
+   "es": "En primavera cambian la luz, la temperatura y el crecimiento de las plantas. ¿Cómo cambian con ello los valores medidos en el suelo?"
+  },
+  "k5_12": {
+   "de": "Beispielsimulation · frei erfunden",
+   "en": "Sample simulation · entirely invented",
+   "nl": "Voorbeeldsimulatie · volledig verzonnen",
+   "fr": "Simulation d’exemple · entièrement inventée",
+   "es": "Simulación de ejemplo · totalmente inventada"
+  },
+  "k5_13": {
+   "de": "Keine realen Messdaten",
+   "en": "Not real measurement data",
+   "nl": "Geen echte meetgegevens",
+   "fr": "Pas de données de mesure réelles",
+   "es": "No son datos de medición reales"
+  },
+  "k5_14": {
+   "de": "Messreihe auswählen",
+   "en": "Choose a data series",
+   "nl": "Meetreeks kiezen",
+   "fr": "Choisir une série de mesures",
+   "es": "Elegir una serie de datos"
+  },
+  "k5_15": {
+   "de": "Vollständige Reihe",
+   "en": "Complete series",
+   "nl": "Volledige reeks",
+   "fr": "Série complète",
+   "es": "Serie completa"
+  },
+  "k5_16": {
+   "de": "Aufzeichnungslücke",
+   "en": "Recording gap",
+   "nl": "Registratiegat",
+   "fr": "Lacune d’enregistrement",
+   "es": "Laguna de registro"
+  },
+  "k5_17": {
+   "de": "Beispielhafter Spannungsverlauf · mV",
+   "en": "Sample voltage curve · mV",
+   "nl": "Voorbeeld van een spanningsverloop · mV",
+   "fr": "Exemple d’évolution de la tension · mV",
+   "es": "Ejemplo de evolución del voltaje · mV"
+  },
+  "k5_18": {
+   "de": "Simulierter Spannungsverlauf über 24 Stunden",
+   "en": "Simulated voltage curve over 24 hours",
+   "nl": "Gesimuleerd spanningsverloop over 24 uur",
+   "fr": "Évolution simulée de la tension sur 24 heures",
+   "es": "Evolución simulada del voltaje durante 24 horas"
+  },
+  "k5_19": {
+   "de": "Vollständige Reihe.",
+   "en": "Complete series.",
+   "nl": "Volledige reeks.",
+   "fr": "Série complète.",
+   "es": "Serie completa."
+  },
+  "k5_20": {
+   "de": "In diesem vereinfachten Beispiel ist für jeden Zeitpunkt ein Wert vorhanden.",
+   "en": "In this simplified example, a value is available for every point in time.",
+   "nl": "In dit vereenvoudigde voorbeeld is er voor elk tijdstip een waarde.",
+   "fr": "Dans cet exemple simplifié, une valeur est disponible pour chaque instant.",
+   "es": "En este ejemplo simplificado hay un valor para cada momento."
+  },
+  "k5_21": {
+   "de": "Messjahr erkunden",
+   "en": "Explore the measuring year",
+   "nl": "Het meetjaar verkennen",
+   "fr": "Explorer l’année de mesure",
+   "es": "Explorar el año de medición"
+  },
+  "k5_22": {
+   "de": "Jahreszeiten",
+   "en": "Seasons",
+   "nl": "Seizoenen",
+   "fr": "Saisons",
+   "es": "Estaciones"
+  },
+  "k5_23": {
+   "de": "Datenqualität",
+   "en": "Data quality",
+   "nl": "Datakwaliteit",
+   "fr": "Qualité des données",
+   "es": "Calidad de los datos"
+  },
+  "k5_24": {
+   "de": "Entdecken · Kapitel 5",
+   "en": "Discover · Chapter 5",
+   "nl": "Ontdekken · Hoofdstuk 5",
+   "fr": "Découvrir · Chapitre 5",
+   "es": "Descubrir · Capítulo 5"
+  },
+  "k5_25": {
+   "de": "Ein Jahr, das es nie gab.",
+   "en": "A year that never happened.",
+   "nl": "Een jaar dat nooit heeft bestaan.",
+   "fr": "Une année qui n’a jamais existé.",
+   "es": "Un año que nunca existió."
+  },
+  "k5_26": {
+   "de": "Frühling, Sommer, Herbst und Winter. Die Bedingungen im Boden verändern sich über die Jahreszeiten. Wir möchten später über lange Zeiträume beobachten, wie sich Messwerte dabei entwickeln.",
+   "en": "Spring, summer, autumn and winter. Conditions in the soil change with the seasons. Later on, we want to observe over long periods how measured values develop.",
+   "nl": "Lente, zomer, herfst en winter. De omstandigheden in de bodem veranderen met de seizoenen. Later willen we over lange perioden volgen hoe meetwaarden zich daarbij ontwikkelen.",
+   "fr": "Printemps, été, automne et hiver. Les conditions dans le sol changent au fil des saisons. Plus tard, nous voulons observer sur de longues périodes comment les valeurs mesurées évoluent.",
+   "es": "Primavera, verano, otoño e invierno. Las condiciones del suelo cambian con las estaciones. Más adelante queremos observar durante largos periodos cómo evolucionan los valores medidos."
+  },
+  "k5_27": {
+   "de": "Um unsere Software auf diese Aufgabe vorzubereiten, haben wir bereits ein vollständiges Messjahr am Computer nachgebildet. So können wir die Datenverarbeitung und die Werkzeuge prüfen, bevor die ersten echten Messdaten unserer Stationen eintreffen.",
+   "en": "To prepare our software for this task, we have already recreated a complete measuring year on the computer. This lets us test the data processing and the tools before the first real measurement data from our stations arrive.",
+   "nl": "Om onze software op deze taak voor te bereiden, hebben we al een volledig meetjaar op de computer nagebootst. Zo kunnen we de dataverwerking en de hulpmiddelen testen voordat de eerste echte meetgegevens van onze stations binnenkomen.",
+   "fr": "Pour préparer notre logiciel à cette tâche, nous avons déjà reconstitué une année de mesure complète sur ordinateur. Nous pouvons ainsi vérifier le traitement des données et les outils avant l’arrivée des premières données réelles de nos stations.",
+   "es": "Para preparar nuestro software para esta tarea, ya hemos recreado en el ordenador un año completo de medición. Así podemos comprobar el procesamiento de datos y las herramientas antes de que lleguen los primeros datos reales de nuestras estaciones."
+  },
+  "k5_28": {
+   "de": "51",
+   "en": "51",
+   "nl": "51",
+   "fr": "51",
+   "es": "51"
+  },
+  "k5_29": {
+   "de": "Millionen",
+   "en": "million",
+   "nl": "miljoen",
+   "fr": "millions",
+   "es": "millones"
+  },
+  "k5_30": {
+   "de": "Rund 51 Millionen künstlich erzeugte Einzelwerte im Datenlabor.",
+   "en": "Around 51 million artificially generated individual values in the data lab.",
+   "nl": "Ongeveer 51 miljoen kunstmatig gegenereerde afzonderlijke waarden in het datalab.",
+   "fr": "Environ 51 millions de valeurs individuelles générées artificiellement dans le laboratoire de données.",
+   "es": "Unos 51 millones de valores individuales generados artificialmente en el laboratorio de datos."
+  },
+  "k5_31": {
+   "de": "Was passiert, wenn etwas ausfällt? ↓",
+   "en": "What happens when something fails? ↓",
+   "nl": "Wat gebeurt er als er iets uitvalt? ↓",
+   "fr": "Que se passe-t-il en cas de panne ? ↓",
+   "es": "¿Qué ocurre si algo falla? ↓"
+  },
+  "k5_32": {
+   "de": "Auch fehlende Daten erzählen etwas.",
+   "en": "Missing data also tell a story.",
+   "nl": "Ook ontbrekende gegevens vertellen iets.",
+   "fr": "Les données manquantes aussi nous disent quelque chose.",
+   "es": "Los datos que faltan también dicen algo."
+  },
+  "k5_33": {
+   "de": "Was geschieht, wenn eine Station ausfällt? Oder eine Messung technisch gestört ist? Solche Situationen haben wir bewusst simuliert, um zu prüfen, wie das Datenlabor damit umgeht.",
+   "en": "What happens when a station fails? Or a measurement is disrupted by a technical fault? We deliberately simulated such situations to test how the data lab handles them.",
+   "nl": "Wat gebeurt er als een station uitvalt? Of als een meting technisch verstoord is? Zulke situaties hebben we bewust gesimuleerd om te testen hoe het datalab daarmee omgaat.",
+   "fr": "Que se passe-t-il si une station tombe en panne ? Ou si une mesure est perturbée par un problème technique ? Nous avons volontairement simulé de telles situations pour vérifier comment le laboratoire de données les gère.",
+   "es": "¿Qué ocurre si falla una estación? ¿O si una medición sufre un problema técnico? Hemos simulado esas situaciones a propósito para comprobar cómo las maneja el laboratorio de datos."
+  },
+  "k5_34": {
+   "de": "Probier es aus: Schalte zwischen der vollständigen Beispielreihe und einer Aufzeichnungslücke um. Eine Lücke bedeutet, dass wir für diesen Zeitraum keine Werte haben. Sie bleibt deshalb sichtbar.",
+   "en": "Try it out: switch between the complete sample series and a recording gap. A gap means that we have no values for this period. That is why it remains visible.",
+   "nl": "Probeer het uit: schakel tussen de volledige voorbeeldreeks en een registratiegat. Een gat betekent dat we voor deze periode geen waarden hebben. Daarom blijft het zichtbaar.",
+   "fr": "Essaie : passe de la série d’exemple complète à une lacune d’enregistrement. Une lacune signifie que nous n’avons aucune valeur pour cette période. C’est pourquoi elle reste visible.",
+   "es": "Pruébalo: alterna entre la serie de ejemplo completa y una laguna de registro. Una laguna significa que no tenemos valores para ese periodo. Por eso permanece visible."
+  },
+  "k5_35": {
+   "de": "Was steckt in unserem simulierten Messjahr?",
+   "en": "What does our simulated measuring year contain?",
+   "nl": "Wat zit er in ons gesimuleerde meetjaar?",
+   "fr": "Que contient notre année de mesure simulée ?",
+   "es": "¿Qué contiene nuestro año de medición simulado?"
+  },
+  "k5_36": {
+   "de": "6 Szenarien, 13 Messreihen und 9 Messgrößen. Dazu absichtlich eingebaute technische Störfälle. Diese Daten ermöglichen einen Test der Infrastruktur und liefern keine biologischen Forschungsergebnisse.",
+   "en": "6 scenarios, 13 data series and 9 measured quantities. Plus deliberately built-in technical faults. These data allow the infrastructure to be tested and do not provide any biological research results.",
+   "nl": "6 scenario’s, 13 meetreeksen en 9 meetgrootheden. Plus opzettelijk ingebouwde technische storingen. Met deze gegevens kan de infrastructuur worden getest; ze leveren geen biologische onderzoeksresultaten op.",
+   "fr": "6 scénarios, 13 séries de mesures et 9 grandeurs mesurées. S’y ajoutent des pannes techniques introduites volontairement. Ces données permettent de tester l’infrastructure et ne fournissent aucun résultat de recherche biologique.",
+   "es": "6 escenarios, 13 series de medición y 9 magnitudes. Además, fallos técnicos introducidos a propósito. Estos datos permiten probar la infraestructura y no ofrecen resultados de investigación biológica."
+  },
+  "k5_37": {
+   "de": "Mehr über das simulierte Messjahr ↗",
+   "en": "More about the simulated measuring year ↗",
+   "nl": "Meer over het gesimuleerde meetjaar ↗",
+   "fr": "En savoir plus sur l’année de mesure simulée ↗",
+   "es": "Más sobre el año de medición simulado ↗"
+  },
+  "k5_38": {
+   "de": "Erst echte, überprüfte Messdaten können uns zeigen, welche Zusammenhänge sich in der Natur wiederholen. Und wenn sich tatsächlich solche Zusammenhänge finden lassen?",
+   "en": "Only real, verified measurement data can show us which relationships recur in nature. And what if such relationships can indeed be found?",
+   "nl": "Alleen echte, gecontroleerde meetgegevens kunnen ons laten zien welke verbanden zich in de natuur herhalen. En als zulke verbanden daadwerkelijk te vinden zijn?",
+   "fr": "Seules des données de mesure réelles et vérifiées peuvent nous montrer quels liens se répètent dans la nature. Et si de tels liens pouvaient réellement être mis en évidence ?",
+   "es": "Solo los datos de medición reales y verificados pueden mostrarnos qué relaciones se repiten en la naturaleza. ¿Y si realmente se encuentran esas relaciones?"
+  },
+  "k5_39": {
+   "de": "Weiter zu Kapitel 6 →",
+   "en": "Continue to chapter 6 →",
+   "nl": "Verder naar hoofdstuk 6 →",
+   "fr": "Continuer vers le chapitre 6 →",
+   "es": "Continuar al capítulo 6 →"
+  },
+  "k5_40": {
+   "de": "Datenlabor entdecken ↗",
+   "en": "Discover the data lab ↗",
+   "nl": "Ontdek het datalab ↗",
+   "fr": "Découvrir le laboratoire de données ↗",
+   "es": "Descubrir el laboratorio de datos ↗"
+  },
+  "k5_41": {
+   "de": "Was wäre, wenn …? →",
+   "en": "What if …? →",
+   "nl": "Wat als …? →",
+   "fr": "Et si … ? →",
+   "es": "¿Y si…? →"
+  },
+  "k6_01": {
+   "de": "Entdeckungsreise, Kapitel 6",
+   "en": "Discovery tour, chapter 6",
+   "nl": "Ontdekkingsreis, hoofdstuk 6",
+   "fr": "Voyage de découverte, chapitre 6",
+   "es": "Viaje de descubrimiento, capítulo 6"
+  },
+  "k6_02": {
+   "de": "← Kapitel 5",
+   "en": "← Chapter 5",
+   "nl": "← Hoofdstuk 5",
+   "fr": "← Chapitre 5",
+   "es": "← Capítulo 5"
+  },
+  "k6_03": {
+   "de": "Entdecken · Kapitel 6 von 7",
+   "en": "Discover · Chapter 6 of 7",
+   "nl": "Ontdekken · Hoofdstuk 6 van 7",
+   "fr": "Découvrir · Chapitre 6 sur 7",
+   "es": "Descubrir · Capítulo 6 de 7"
+  },
+  "k6_04": {
+   "de": "KI-generierte Illustration einer Person, die junge Pflanzen auf einem Feld betrachtet",
+   "en": "AI-generated illustration of a person looking at young plants in a field",
+   "nl": "Door AI gegenereerde illustratie van een persoon die jonge planten op een akker bekijkt",
+   "fr": "Illustration générée par IA d’une personne observant de jeunes plantes dans un champ",
+   "es": "Ilustración generada por IA de una persona que observa plantas jóvenes en un campo"
+  },
+  "k6_05": {
+   "de": "Frühere Hinweise auf Belastungen",
+   "en": "Earlier signs of stress",
+   "nl": "Eerdere aanwijzingen voor stress",
+   "fr": "Des indices plus précoces de stress",
+   "es": "Indicios más tempranos de estrés"
+  },
+  "k6_06": {
+   "de": "Vielleicht könnten zusätzliche Messwerte helfen, rechtzeitig genauer hinzusehen.",
+   "en": "Perhaps additional measured values could help us take a closer look in good time.",
+   "nl": "Misschien kunnen extra meetwaarden helpen om op tijd beter te kijken.",
+   "fr": "Des valeurs mesurées supplémentaires pourraient peut-être aider à regarder de plus près à temps.",
+   "es": "Quizá otros valores medidos podrían ayudar a mirar con más atención a tiempo."
+  },
+  "k6_07": {
+   "de": "KI-generierte Zukunftsillustration",
+   "en": "AI-generated illustration of a possible future",
+   "nl": "Door AI gegenereerde toekomstillustratie",
+   "fr": "Illustration d’un futur possible générée par IA",
+   "es": "Ilustración de un posible futuro generada por IA"
+  },
+  "k6_08": {
+   "de": "KI-generierte Illustration von Pilzfäden und Wurzeln im Boden",
+   "en": "AI-generated illustration of fungal threads and roots in the soil",
+   "nl": "Door AI gegenereerde illustratie van schimmeldraden en wortels in de bodem",
+   "fr": "Illustration générée par IA de filaments fongiques et de racines dans le sol",
+   "es": "Ilustración generada por IA de filamentos de hongos y raíces en el suelo"
+  },
+  "k6_09": {
+   "de": "Zwischen zwei Bodenproben",
+   "en": "Between two soil samples",
+   "nl": "Tussen twee bodemmonsters",
+   "fr": "Entre deux prélèvements de sol",
+   "es": "Entre dos muestras de suelo"
+  },
+  "k6_10": {
+   "de": "Kontinuierliche Messungen könnten Hinweise auf Veränderungen zwischen den Proben liefern.",
+   "en": "Continuous measurements could give indications of changes between the samples.",
+   "nl": "Continue metingen zouden aanwijzingen kunnen geven voor veranderingen tussen de monsters.",
+   "fr": "Des mesures continues pourraient donner des indices de changements entre les prélèvements.",
+   "es": "Las mediciones continuas podrían dar indicios de cambios entre las muestras."
+  },
+  "k6_11": {
+   "de": "Zeitspanne zwischen zwei Bodenproben",
+   "en": "Time span between two soil samples",
+   "nl": "Tijdspanne tussen twee bodemmonsters",
+   "fr": "Intervalle entre deux prélèvements de sol",
+   "es": "Intervalo entre dos muestras de suelo"
+  },
+  "k6_12": {
+   "de": "Probe 1",
+   "en": "Sample 1",
+   "nl": "Monster 1",
+   "fr": "Échantillon 1",
+   "es": "Muestra 1"
+  },
+  "k6_14": {
+   "de": "Probe 2",
+   "en": "Sample 2",
+   "nl": "Monster 2",
+   "fr": "Échantillon 2",
+   "es": "Muestra 2"
+  },
+  "k6_15": {
+   "de": "Schematische Zeitachse · KI-generierte Illustration",
+   "en": "Schematic timeline · AI-generated illustration",
+   "nl": "Schematische tijdas · Door AI gegenereerde illustratie",
+   "fr": "Axe temporel schématique · Illustration générée par IA",
+   "es": "Línea temporal esquemática · Ilustración generada por IA"
+  },
+  "k6_16": {
+   "de": "KI-generierte Illustration eines Waldbodens bei Regen",
+   "en": "AI-generated illustration of a forest floor in the rain",
+   "nl": "Door AI gegenereerde illustratie van een bosbodem bij regen",
+   "fr": "Illustration générée par IA d’un sol forestier sous la pluie",
+   "es": "Ilustración generada por IA de un suelo de bosque bajo la lluvia"
+  },
+  "k6_17": {
+   "de": "Wie reagiert ein Lebensraum?",
+   "en": "How does a habitat respond?",
+   "nl": "Hoe reageert een leefgebied?",
+   "fr": "Comment réagit un milieu de vie ?",
+   "es": "¿Cómo reacciona un hábitat?"
+  },
+  "k6_18": {
+   "de": "Natürliche Umweltveränderungen und mögliche Reaktionen des Bodenlebens gemeinsam beobachten.",
+   "en": "Observing natural environmental changes and possible responses of soil life together.",
+   "nl": "Natuurlijke veranderingen in het milieu en mogelijke reacties van het bodemleven samen waarnemen.",
+   "fr": "Observer ensemble les changements naturels de l’environnement et les réactions possibles de la vie du sol.",
+   "es": "Observar juntos los cambios ambientales naturales y las posibles reacciones de la vida del suelo."
+  },
+  "k6_19": {
+   "de": "VISION · ANWENDUNGEN NOCH NICHT NACHGEWIESEN",
+   "en": "VISION · APPLICATIONS NOT YET PROVEN",
+   "nl": "VISIE · TOEPASSINGEN NOG NIET AANGETOOND",
+   "fr": "VISION · APPLICATIONS PAS ENCORE DÉMONTRÉES",
+   "es": "VISIÓN · APLICACIONES AÚN NO DEMOSTRADAS"
+  },
+  "k6_20": {
+   "de": "Vision auswählen",
+   "en": "Choose a vision",
+   "nl": "Kies een visie",
+   "fr": "Choisir une vision",
+   "es": "Elegir una visión"
+  },
+  "k6_21": {
+   "de": "Landwirtschaft",
+   "en": "Agriculture",
+   "nl": "Landbouw",
+   "fr": "Agriculture",
+   "es": "Agricultura"
+  },
+  "k6_22": {
+   "de": "Boden",
+   "en": "Soil",
+   "nl": "Bodem",
+   "fr": "Sol",
+   "es": "Suelo"
+  },
+  "k6_23": {
+   "de": "Umwelt",
+   "en": "Environment",
+   "nl": "Milieu",
+   "fr": "Environnement",
+   "es": "Medio ambiente"
+  },
+  "k6_24": {
+   "de": "Entdecken · Kapitel 6 · Was wäre, wenn …?",
+   "en": "Discover · Chapter 6 · What if …?",
+   "nl": "Ontdekken · Hoofdstuk 6 · Wat als …?",
+   "fr": "Découvrir · Chapitre 6 · Et si … ?",
+   "es": "Descubrir · Capítulo 6 · ¿Y si…?"
+  },
+  "k6_25": {
+   "de": "Könnten wir Pflanzen früher helfen?",
+   "en": "Could we help plants sooner?",
+   "nl": "Zouden we planten eerder kunnen helpen?",
+   "fr": "Pourrions-nous aider les plantes plus tôt ?",
+   "es": "¿Podríamos ayudar antes a las plantas?"
+  },
+  "k6_26": {
+   "de": "Ein Feld kann noch gesund aussehen, obwohl einige Pflanzen bereits belastet sind. Was wäre, wenn elektrische Veränderungen in ihrem unterirdischen Umfeld früher messbar würden?",
+   "en": "A field can still look healthy even though some plants are already under stress. What if electrical changes in their underground surroundings could be measured sooner?",
+   "nl": "Een akker kan er nog gezond uitzien, terwijl sommige planten al onder stress staan. Wat als elektrische veranderingen in hun ondergrondse omgeving eerder meetbaar zouden zijn?",
+   "fr": "Un champ peut encore paraître sain alors que certaines plantes subissent déjà un stress. Et si des variations électriques dans leur environnement souterrain pouvaient être mesurées plus tôt ?",
+   "es": "Un campo puede parecer sano aunque algunas plantas ya sufran estrés. ¿Y si los cambios eléctricos en su entorno subterráneo pudieran medirse antes?"
+  },
+  "k6_27": {
+   "de": "Was wir dafür herausfinden müssten",
+   "en": "What we would need to find out",
+   "nl": "Wat we daarvoor zouden moeten uitzoeken",
+   "fr": "Ce qu’il nous faudrait découvrir",
+   "es": "Lo que tendríamos que averiguar"
+  },
+  "k6_28": {
+   "de": "Ob sich solche Muster bei tatsächlichem Pflanzenstress wiederholen, zuverlässig von anderen Einflüssen unterscheiden lassen und früh genug auftreten.",
+   "en": "Whether such patterns recur when plants are actually under stress, can be reliably distinguished from other influences and appear early enough.",
+   "nl": "Of zulke patronen zich bij daadwerkelijke plantenstress herhalen, betrouwbaar van andere invloeden te onderscheiden zijn en vroeg genoeg optreden.",
+   "fr": "Si de tels motifs se répètent en cas de stress réel des plantes, s’ils se distinguent de manière fiable d’autres influences et s’ils apparaissent assez tôt.",
+   "es": "Si esos patrones se repiten cuando las plantas sufren realmente estrés, si pueden distinguirse de forma fiable de otras influencias y si aparecen con suficiente antelación."
+  },
+  "k6_29": {
+   "de": "Mögliche Anwendung",
+   "en": "Possible application",
+   "nl": "Mogelijke toepassing",
+   "fr": "Application possible",
+   "es": "Posible aplicación"
+  },
+  "k6_30": {
+   "de": "Ein Landwirt könnte zusätzliche Hinweise erhalten, wo er gezielt Pflanzenzustand, Wasser- oder Nährstoffversorgung überprüfen sollte, bevor sichtbare Schäden auftreten.",
+   "en": "A farmer could receive additional indications of where to check plant condition, water supply or nutrient supply before visible damage occurs.",
+   "nl": "Een landbouwer zou extra aanwijzingen kunnen krijgen waar de toestand van de planten, de water- of de voedingsstoffenvoorziening gericht gecontroleerd moet worden, voordat er zichtbare schade ontstaat.",
+   "fr": "Un agriculteur pourrait recevoir des indices supplémentaires sur les endroits où vérifier l’état des plantes, leur approvisionnement en eau ou en nutriments, avant l’apparition de dégâts visibles.",
+   "es": "Un agricultor podría recibir indicios adicionales sobre dónde comprobar el estado de las plantas y su suministro de agua o nutrientes antes de que aparezcan daños visibles."
+  },
+  "k6_31": {
+   "de": "Das vollständige Gedankenexperiment ↗",
+   "en": "The full thought experiment ↗",
+   "nl": "Het volledige gedachte-experiment ↗",
+   "fr": "L’expérience de pensée complète ↗",
+   "es": "El experimento mental completo ↗"
+  },
+  "k6_32": {
+   "de": "Was passiert zwischen zwei Bodenproben? ↓",
+   "en": "What happens between two soil samples? ↓",
+   "nl": "Wat gebeurt er tussen twee bodemmonsters? ↓",
+   "fr": "Que se passe-t-il entre deux prélèvements de sol ? ↓",
+   "es": "¿Qué ocurre entre dos muestras de suelo? ↓"
+  },
+  "k6_33": {
+   "de": "Könnten wir die Zeit zwischen Bodenproben besser verstehen?",
+   "en": "Could we better understand the time between soil samples?",
+   "nl": "Zouden we de tijd tussen bodemmonsters beter kunnen begrijpen?",
+   "fr": "Pourrions-nous mieux comprendre le temps qui sépare deux prélèvements de sol ?",
+   "es": "¿Podríamos comprender mejor el tiempo entre muestras de suelo?"
+  },
+  "k6_34": {
+   "de": "Eine Bodenprobe zeigt uns, was sich zum Zeitpunkt der Probenahme messen lässt. Dazwischen wachsen Pflanzen und Pilze, organisches Material wird umgesetzt und Wetterbedingungen verändern sich.",
+   "en": "A soil sample shows us what can be measured at the time of sampling. In between, plants and fungi grow, organic material is transformed and weather conditions change.",
+   "nl": "Een bodemmonster laat zien wat er op het moment van bemonstering te meten is. Daartussen groeien planten en schimmels, wordt organisch materiaal omgezet en veranderen de weersomstandigheden.",
+   "fr": "Un prélèvement de sol nous montre ce qui est mesurable au moment où il est effectué. Entre-temps, les plantes et les champignons poussent, la matière organique est transformée et la météo change.",
+   "es": "Una muestra de suelo nos indica lo que se puede medir en el momento de tomarla. Entretanto crecen plantas y hongos, se transforma materia orgánica y cambian las condiciones meteorológicas."
+  },
+  "k6_35": {
+   "de": "Was wir bereits wissen: Kohlenstoff im Boden",
+   "en": "What we already know: carbon in the soil",
+   "nl": "Wat we al weten: koolstof in de bodem",
+   "fr": "Ce que nous savons déjà : le carbone dans le sol",
+   "es": "Lo que ya sabemos: el carbono en el suelo"
+  },
+  "k6_36": {
+   "de": "Mykorrhizapilze tragen Kohlenstoff in den Boden ein und können ihn dort längerfristig binden. Bei Atmung und Abbau wird zugleich CO₂ freigesetzt. Wie viel Kohlenstoff gespeichert bleibt, hängt von den Bedingungen ab.",
+   "en": "Mycorrhizal fungi bring carbon into the soil and can bind it there for longer periods. At the same time, respiration and decomposition release CO₂. How much carbon remains stored depends on the conditions.",
+   "nl": "Mycorrhizaschimmels brengen koolstof in de bodem en kunnen die daar langere tijd vastleggen. Bij ademhaling en afbraak komt tegelijk CO₂ vrij. Hoeveel koolstof opgeslagen blijft, hangt af van de omstandigheden.",
+   "fr": "Les champignons mycorhiziens apportent du carbone dans le sol et peuvent l’y fixer pour une durée prolongée. En même temps, la respiration et la décomposition libèrent du CO₂. La quantité de carbone qui reste stockée dépend des conditions.",
+   "es": "Los hongos micorrícicos aportan carbono al suelo y pueden fijarlo allí durante periodos prolongados. Al mismo tiempo, la respiración y la descomposición liberan CO₂. La cantidad de carbono que permanece almacenada depende de las condiciones."
+  },
+  "k6_37": {
+   "de": "Studie zur globalen Bedeutung ↗",
+   "en": "Study on the global significance ↗",
+   "nl": "Studie naar de wereldwijde betekenis ↗",
+   "fr": "Étude sur l’importance mondiale ↗",
+   "es": "Estudio sobre la importancia mundial ↗"
+  },
+  "k6_38": {
+   "de": "Studie zur Speicherung im Boden ↗",
+   "en": "Study on storage in the soil ↗",
+   "nl": "Studie naar opslag in de bodem ↗",
+   "fr": "Étude sur le stockage dans le sol ↗",
+   "es": "Estudio sobre el almacenamiento en el suelo ↗"
+  },
+  "k6_39": {
+   "de": "Ob wiederkehrende elektrische Muster mit unabhängig gemessenen Veränderungen im Kohlenstoffkreislauf zusammenhängen. Dazu wollen wir auch den Verlauf der CO₂-Konzentration über dem Boden mit anderen Messgrößen vergleichen.",
+   "en": "Whether recurring electrical patterns are related to independently measured changes in the carbon cycle. For this we also want to compare the course of the CO₂ concentration above the soil with other measured quantities.",
+   "nl": "Of terugkerende elektrische patronen samenhangen met onafhankelijk gemeten veranderingen in de koolstofkringloop. Daarvoor willen we ook het verloop van de CO₂-concentratie boven de bodem vergelijken met andere meetgrootheden.",
+   "fr": "Si des motifs électriques récurrents sont liés à des changements du cycle du carbone mesurés indépendamment. Pour cela, nous voulons aussi comparer l’évolution de la concentration de CO₂ au-dessus du sol avec d’autres grandeurs mesurées.",
+   "es": "Si los patrones eléctricos recurrentes están relacionados con cambios en el ciclo del carbono medidos de forma independiente. Para ello también queremos comparar la evolución de la concentración de CO₂ sobre el suelo con otras magnitudes."
+  },
+  "k6_40": {
+   "de": "Zusätzliche Langzeitinformationen könnten helfen, interessante Zeiträume zu erkennen und Bodenproben oder Untersuchungen zur Kohlenstoffspeicherung gezielter zu planen. Weder aus einer Spannung noch aus der CO₂-Konzentration über dem Boden lässt sich allein bestimmen, wie viel Kohlenstoff der Boden speichert.",
+   "en": "Additional long-term information could help to identify interesting periods and to plan soil samples or studies of carbon storage more precisely. Neither a voltage nor the CO₂ concentration above the soil alone can determine how much carbon the soil stores.",
+   "nl": "Aanvullende langetermijninformatie zou kunnen helpen om interessante perioden te herkennen en bodemmonsters of onderzoek naar koolstofopslag gerichter te plannen. Noch uit een spanning, noch uit de CO₂-concentratie boven de bodem valt op zichzelf af te leiden hoeveel koolstof de bodem opslaat.",
+   "fr": "Des informations supplémentaires sur le long terme pourraient aider à repérer des périodes intéressantes et à planifier plus précisément les prélèvements ou les études sur le stockage du carbone. Ni une tension ni la concentration de CO₂ au-dessus du sol ne permettent à elles seules de déterminer la quantité de carbone stockée dans le sol.",
+   "es": "Una información adicional a largo plazo podría ayudar a reconocer periodos interesantes y a planificar con más precisión muestras de suelo o estudios sobre el almacenamiento de carbono. Ni un voltaje ni la concentración de CO₂ sobre el suelo permiten por sí solos determinar cuánto carbono almacena el suelo."
+  },
+  "k6_41": {
+   "de": "Wie reagiert ein Lebensraum? ↓",
+   "en": "How does a habitat respond? ↓",
+   "nl": "Hoe reageert een leefgebied? ↓",
+   "fr": "Comment réagit un milieu de vie ? ↓",
+   "es": "¿Cómo reacciona un hábitat? ↓"
+  },
+  "k6_42": {
+   "de": "Könnten wir sehen, wie das Bodenleben auf Veränderungen reagiert?",
+   "en": "Could we see how soil life responds to change?",
+   "nl": "Zouden we kunnen zien hoe het bodemleven op veranderingen reageert?",
+   "fr": "Pourrions-nous voir comment la vie du sol réagit aux changements ?",
+   "es": "¿Podríamos ver cómo reacciona la vida del suelo a los cambios?"
+  },
+  "k6_43": {
+   "de": "Ein Feuchtesensor zeigt, wie feucht der Boden ist. Was wäre, wenn wir zusätzlich erkennen könnten, ob und wie ein lebendes Pilzgeflecht auf diese Veränderung reagiert?",
+   "en": "A moisture sensor shows how moist the soil is. What if we could also see whether and how a living fungal network responds to this change?",
+   "nl": "Een vochtsensor laat zien hoe vochtig de bodem is. Wat als we daarnaast zouden kunnen herkennen of en hoe een levend schimmelnetwerk op die verandering reageert?",
+   "fr": "Un capteur d’humidité indique à quel point le sol est humide. Et si nous pouvions aussi voir si un réseau fongique vivant réagit à ce changement, et comment ?",
+   "es": "Un sensor de humedad muestra lo húmedo que está el suelo. ¿Y si además pudiéramos reconocer si una red fúngica viva reacciona a ese cambio y cómo lo hace?"
+  },
+  "k6_44": {
+   "de": "Ob sich biologische Reaktionen von technischen und rein physikalischen Einflüssen trennen lassen und ob vergleichbare Reaktionen an unterschiedlichen Standorten auftreten.",
+   "en": "Whether biological responses can be separated from technical and purely physical influences, and whether comparable responses occur at different sites.",
+   "nl": "Of biologische reacties te scheiden zijn van technische en puur fysische invloeden en of vergelijkbare reacties op verschillende locaties optreden.",
+   "fr": "Si les réactions biologiques peuvent être séparées des influences techniques et purement physiques, et si des réactions comparables apparaissent sur différents sites.",
+   "es": "Si las reacciones biológicas pueden separarse de las influencias técnicas y puramente físicas, y si aparecen reacciones comparables en distintos lugares."
+  },
+  "k6_45": {
+   "de": "In Wäldern und anderen Ökosystemen könnte das zusätzliche Hinweise darauf geben, wie das Bodenleben mit Trockenheit, Regen oder anderen Umweltveränderungen zusammenhängt. Auffällige Entwicklungen könnten gezielter untersucht werden.",
+   "en": "In forests and other ecosystems, this could give additional indications of how soil life relates to drought, rain or other environmental changes. Conspicuous developments could be studied more specifically.",
+   "nl": "In bossen en andere ecosystemen zou dat extra aanwijzingen kunnen geven over hoe het bodemleven samenhangt met droogte, regen of andere veranderingen in het milieu. Opvallende ontwikkelingen zouden gerichter onderzocht kunnen worden.",
+   "fr": "Dans les forêts et d’autres écosystèmes, cela pourrait donner des indices supplémentaires sur les liens entre la vie du sol et la sécheresse, la pluie ou d’autres changements de l’environnement. Les évolutions inhabituelles pourraient être étudiées de façon plus ciblée.",
+   "es": "En los bosques y otros ecosistemas, esto podría dar indicios adicionales de cómo se relaciona la vida del suelo con la sequía, la lluvia u otros cambios ambientales. Las evoluciones llamativas podrían estudiarse de forma más específica."
+  },
+  "k6_46": {
+   "de": "Alle drei Ideen hängen von zukünftigen Forschungsergebnissen ab. Auch wenn sich keine belastbaren Zusammenhänge zeigen, erfahren wir etwas über die Grenzen dieser Messmethode.",
+   "en": "All three ideas depend on future research results. Even if no robust relationships emerge, we will learn something about the limits of this measuring method.",
+   "nl": "Alle drie de ideeën hangen af van toekomstige onderzoeksresultaten. Ook als er geen betrouwbare verbanden blijken te zijn, leren we iets over de grenzen van deze meetmethode.",
+   "fr": "Ces trois idées dépendent de résultats de recherche futurs. Même si aucun lien solide n’apparaît, nous apprendrons quelque chose sur les limites de cette méthode de mesure.",
+   "es": "Las tres ideas dependen de futuros resultados de investigación. Aunque no aparezcan relaciones sólidas, aprenderemos algo sobre los límites de este método de medición."
+  },
+  "k6_47": {
+   "de": "Weiter zu Kapitel 7 →",
+   "en": "Continue to chapter 7 →",
+   "nl": "Verder naar hoofdstuk 7 →",
+   "fr": "Continuer vers le chapitre 7 →",
+   "es": "Continuar al capítulo 7 →"
+  },
+  "k6_48": {
+   "de": "Alle Gedankenexperimente ↗",
+   "en": "All thought experiments ↗",
+   "nl": "Alle gedachte-experimenten ↗",
+   "fr": "Toutes les expériences de pensée ↗",
+   "es": "Todos los experimentos mentales ↗"
+  },
+  "k6_49": {
+   "de": "Gemeinsam entdecken →",
+   "en": "Discover together →",
+   "nl": "Samen ontdekken →",
+   "fr": "Découvrir ensemble →",
+   "es": "Descubrir juntos →"
+  },
+  "k7_01": {
+   "de": "Entdeckungsreise, Kapitel 7",
+   "en": "Discovery tour, chapter 7",
+   "nl": "Ontdekkingsreis, hoofdstuk 7",
+   "fr": "Voyage de découverte, chapitre 7",
+   "es": "Viaje de descubrimiento, capítulo 7"
+  },
+  "k7_02": {
+   "de": "← Kapitel 6",
+   "en": "← Chapter 6",
+   "nl": "← Hoofdstuk 6",
+   "fr": "← Chapitre 6",
+   "es": "← Capítulo 6"
+  },
+  "k7_03": {
+   "de": "Entdecken · Kapitel 7 von 7",
+   "en": "Discover · Chapter 7 of 7",
+   "nl": "Ontdekken · Hoofdstuk 7 van 7",
+   "fr": "Découvrir · Chapitre 7 sur 7",
+   "es": "Descubrir · Capítulo 7 de 7"
+  },
+  "k7_04": {
+   "de": "Zur Website ↗",
+   "en": "To the website ↗",
+   "nl": "Naar de website ↗",
+   "fr": "Vers le site ↗",
+   "es": "Al sitio web ↗"
+  },
+  "k7_05": {
+   "de": "Entdecken · Gemeinsam forschen",
+   "en": "Discover · Research together",
+   "nl": "Ontdekken · Samen onderzoeken",
+   "fr": "Découvrir · Chercher ensemble",
+   "es": "Descubrir · Investigar juntos"
+  },
+  "k7_06": {
+   "de": "Du kannst Teil dieser Reise werden.",
+   "en": "You can be part of this journey.",
+   "nl": "Jij kunt deel worden van deze reis.",
+   "fr": "Tu peux participer à ce voyage.",
+   "es": "Puedes formar parte de este viaje."
+  },
+  "k7_07": {
+   "de": "Jetzt kennst du ein wenig mehr von der verborgenen Welt unter unseren Füßen. Vieles wissen wir noch nicht. Genau deshalb wollen wir gemeinsam messen, beobachten und verstehen.",
+   "en": "Now you know a little more about the hidden world beneath our feet. There is much we do not know yet. That is exactly why we want to measure, observe and understand together.",
+   "nl": "Nu weet je iets meer over de verborgen wereld onder onze voeten. Veel weten we nog niet. Juist daarom willen we samen meten, waarnemen en begrijpen.",
+   "fr": "Tu en sais maintenant un peu plus sur le monde caché sous nos pieds. Il y a encore beaucoup de choses que nous ignorons. C’est justement pour cela que nous voulons mesurer, observer et comprendre ensemble.",
+   "es": "Ahora conoces un poco mejor el mundo oculto bajo nuestros pies. Todavía hay mucho que no sabemos. Precisamente por eso queremos medir, observar y comprender juntos."
+  },
+  "k7_08": {
+   "de": "Ob du einfach neugierig bist oder etwas beitragen möchtest: Du entscheidest selbst, wie weit du gehen möchtest.",
+   "en": "Whether you are simply curious or would like to contribute: you decide for yourself how far you want to go.",
+   "nl": "Of je nu gewoon nieuwsgierig bent of iets wilt bijdragen: je bepaalt zelf hoe ver je wilt gaan.",
+   "fr": "Que tu sois simplement curieux ou que tu souhaites apporter quelque chose : c’est toi qui décides jusqu’où tu veux aller.",
+   "es": "Tanto si solo sientes curiosidad como si quieres aportar algo, tú decides hasta dónde quieres llegar."
+  },
+  "k7_09": {
+   "de": "Finde deinen Weg ↓",
+   "en": "Find your path ↓",
+   "nl": "Vind jouw weg ↓",
+   "fr": "Trouve ton chemin ↓",
+   "es": "Encuentra tu camino ↓"
+  },
+  "k7_10": {
+   "de": "KI-generierte Schnittillustration eines Waldbodens mit Pilzen und ihrem unterirdischen Geflecht",
+   "en": "AI-generated cutaway illustration of a forest floor with mushrooms and their underground network",
+   "nl": "Door AI gegenereerde doorsnede van een bosbodem met paddenstoelen en hun ondergrondse netwerk",
+   "fr": "Illustration en coupe générée par IA d’un sol forestier avec des champignons et leur réseau souterrain",
+   "es": "Ilustración en corte generada por IA de un suelo de bosque con setas y su red subterránea"
+  },
+  "k7_11": {
+   "de": "Was interessiert dich besonders?",
+   "en": "What interests you most?",
+   "nl": "Wat interesseert jou het meest?",
+   "fr": "Qu’est-ce qui t’intéresse le plus ?",
+   "es": "¿Qué te interesa más?"
+  },
+  "k7_12": {
+   "de": "OpenMycoNet ist ein offenes Projekt der Bürgerforschung (Citizen Science). Du brauchst weder eine wissenschaftliche Ausbildung noch besondere Vorkenntnisse, um die Entwicklung zu verfolgen oder dich einzubringen.",
+   "en": "OpenMycoNet is an open citizen science project. You need neither scientific training nor any particular prior knowledge to follow its development or to get involved.",
+   "nl": "OpenMycoNet is een open project voor burgerwetenschap (citizen science). Je hebt geen wetenschappelijke opleiding of bijzondere voorkennis nodig om de ontwikkeling te volgen of zelf iets bij te dragen.",
+   "fr": "OpenMycoNet est un projet ouvert de science citoyenne (citizen science). Tu n’as besoin ni d’une formation scientifique ni de connaissances particulières pour suivre son évolution ou t’impliquer.",
+   "es": "OpenMycoNet es un proyecto abierto de ciencia ciudadana (citizen science). No necesitas formación científica ni conocimientos previos especiales para seguir su desarrollo o participar."
+  },
+  "k7_13": {
+   "de": "Neugierig bleiben",
+   "en": "Stay curious",
+   "nl": "Nieuwsgierig blijven",
+   "fr": "Rester curieux",
+   "es": "Mantener la curiosidad"
+  },
+  "k7_14": {
+   "de": "Verfolge neue Ideen, Erkenntnisse und auch die Fragen, auf die wir noch keine Antwort haben. Du kannst ganz ohne Anmeldung weiterlesen.",
+   "en": "Follow new ideas, findings and also the questions we do not yet have an answer to. You can keep reading without registering.",
+   "nl": "Volg nieuwe ideeën, inzichten en ook de vragen waarop we nog geen antwoord hebben. Je kunt gewoon verder lezen zonder je aan te melden.",
+   "fr": "Suis les nouvelles idées, les résultats et aussi les questions auxquelles nous n’avons pas encore de réponse. Tu peux continuer à lire sans t’inscrire.",
+   "es": "Sigue las nuevas ideas, los conocimientos y también las preguntas para las que aún no tenemos respuesta. Puedes seguir leyendo sin registrarte."
+  },
+  "k7_15": {
+   "de": "Zu den News",
+   "en": "To the news",
+   "nl": "Naar het nieuws",
+   "fr": "Vers les actualités",
+   "es": "A las noticias"
+  },
+  "k7_16": {
+   "de": "Fachwissen einbringen",
+   "en": "Contribute expertise",
+   "nl": "Vakkennis inbrengen",
+   "fr": "Apporter ton expertise",
+   "es": "Aportar conocimientos"
+  },
+  "k7_17": {
+   "de": "Beschäftigst du dich mit Biologie, Bodenkunde oder anderen Forschungsgebieten? Entdecke unsere offenen Fragen und welche Erkenntnisse wir suchen.",
+   "en": "Do you work with biology, soil science or other fields of research? Discover our open questions and the findings we are looking for.",
+   "nl": "Houd je je bezig met biologie, bodemkunde of andere onderzoeksgebieden? Ontdek onze open vragen en naar welke inzichten we zoeken.",
+   "fr": "Tu t’intéresses à la biologie, à la science du sol ou à d’autres domaines de recherche ? Découvre nos questions ouvertes et les connaissances que nous recherchons.",
+   "es": "¿Te dedicas a la biología, la edafología u otros campos de investigación? Descubre nuestras preguntas abiertas y qué conocimientos buscamos."
+  },
+  "k7_18": {
+   "de": "Zu den Forschungsfragen",
+   "en": "To the research questions",
+   "nl": "Naar de onderzoeksvragen",
+   "fr": "Vers les questions de recherche",
+   "es": "A las preguntas de investigación"
+  },
+  "k7_19": {
+   "de": "Messtechnik entdecken",
+   "en": "Discover measuring technology",
+   "nl": "Meettechniek ontdekken",
+   "fr": "Découvrir la technique de mesure",
+   "es": "Descubrir la técnica de medición"
+  },
+  "k7_20": {
+   "de": "Schau dir an, wie BioComm entsteht, welche Sensoren wir einsetzen möchten und welche Herausforderungen noch zu lösen sind.",
+   "en": "See how BioComm is taking shape, which sensors we would like to use and which challenges still need to be solved.",
+   "nl": "Bekijk hoe BioComm ontstaat, welke sensoren we willen gebruiken en welke uitdagingen nog opgelost moeten worden.",
+   "fr": "Regarde comment BioComm prend forme, quels capteurs nous aimerions utiliser et quels défis restent à relever.",
+   "es": "Mira cómo surge BioComm, qué sensores queremos utilizar y qué retos quedan por resolver."
+  },
+  "k7_21": {
+   "de": "Zur Hardware",
+   "en": "To the hardware",
+   "nl": "Naar de hardware",
+   "fr": "Vers le matériel",
+   "es": "Al hardware"
+  },
+  "k7_22": {
+   "de": "Software und Daten verstehen",
+   "en": "Understand software and data",
+   "nl": "Software en data begrijpen",
+   "fr": "Comprendre le logiciel et les données",
+   "es": "Comprender el software y los datos"
+  },
+  "k7_23": {
+   "de": "Wie werden aus Messwerten auswertbare Daten? Lerne die Software kennen und finde Möglichkeiten, deine Erfahrung einzubringen.",
+   "en": "How do measured values become data that can be analysed? Get to know the software and find ways to contribute your experience.",
+   "nl": "Hoe worden meetwaarden bruikbare gegevens? Leer de software kennen en ontdek hoe je jouw ervaring kunt inbrengen.",
+   "fr": "Comment des valeurs mesurées deviennent-elles des données exploitables ? Découvre le logiciel et les façons d’apporter ton expérience.",
+   "es": "¿Cómo se convierten los valores medidos en datos analizables? Conoce el software y encuentra formas de aportar tu experiencia."
+  },
+  "k7_24": {
+   "de": "Zur Software",
+   "en": "To the software",
+   "nl": "Naar de software",
+   "fr": "Vers le logiciel",
+   "es": "Al software"
+  },
+  "k7_25": {
+   "de": "Selbst eine Messstation betreuen",
+   "en": "Look after a measuring station yourself",
+   "nl": "Zelf een meetstation beheren",
+   "fr": "T’occuper toi-même d’une station de mesure",
+   "es": "Encargarte de una estación de medición"
+  },
+  "k7_26": {
+   "de": "Du hast einen geeigneten Garten, ein Waldstück oder eine andere Messfläche? Du kannst dich schon bewerben. Einsatzbereite Geräte stehen noch nicht zur Verfügung.",
+   "en": "Do you have a suitable garden, a piece of woodland or another place for measuring? You can already apply. Devices ready for use are not yet available.",
+   "nl": "Heb je een geschikte tuin, een stuk bos of een andere meetplek? Je kunt je al aanmelden. Gebruiksklare apparaten zijn nog niet beschikbaar.",
+   "fr": "Tu as un jardin adapté, une parcelle de forêt ou un autre terrain de mesure ? Tu peux déjà poser ta candidature. Aucun appareil prêt à l’emploi n’est encore disponible.",
+   "es": "¿Tienes un jardín adecuado, una parcela de bosque u otro terreno para medir? Ya puedes presentar tu solicitud. Todavía no hay equipos listos para usar."
+  },
+  "k7_27": {
+   "de": "Infos & Bewerbung",
+   "en": "Information & application",
+   "nl": "Info & aanmelding",
+   "fr": "Infos & candidature",
+   "es": "Información y solicitud"
+  },
+  "k7_28": {
+   "de": "Offene Forschung unterstützen",
+   "en": "Support open research",
+   "nl": "Open onderzoek ondersteunen",
+   "fr": "Soutenir la recherche ouverte",
+   "es": "Apoyar la investigación abierta"
+  },
+  "k7_29": {
+   "de": "Hilf dabei, unabhängige Forschung möglich zu machen. Unternehmen können OpenMycoNet auch als Sporist unterstützen.",
+   "en": "Help make independent research possible. Companies can also support OpenMycoNet as a Sporist.",
+   "nl": "Help mee onafhankelijk onderzoek mogelijk te maken. Bedrijven kunnen OpenMycoNet ook als Sporist ondersteunen.",
+   "fr": "Aide à rendre possible une recherche indépendante. Les entreprises peuvent aussi soutenir OpenMycoNet en tant que Sporist.",
+   "es": "Ayuda a hacer posible una investigación independiente. Las empresas también pueden apoyar OpenMycoNet como Sporist."
+  },
+  "k7_30": {
+   "de": "Zu den Beteiligungswegen",
+   "en": "To the ways of getting involved",
+   "nl": "Naar de manieren om mee te doen",
+   "fr": "Vers les façons de participer",
+   "es": "A las formas de participar"
+  },
+  "k7_31": {
+   "de": "Listen to the Forest.",
+   "en": "Listen to the Forest.",
+   "nl": "Listen to the Forest.",
+   "fr": "Listen to the Forest.",
+   "es": "Listen to the Forest."
+  },
+  "k7_32": {
+   "de": "Die Natur hat noch viel zu erzählen. Lass uns gemeinsam herausfinden, was wir messen und verstehen können.",
+   "en": "Nature still has much to tell. Let us find out together what we can measure and understand.",
+   "nl": "De natuur heeft nog veel te vertellen. Laten we samen ontdekken wat we kunnen meten en begrijpen.",
+   "fr": "La nature a encore beaucoup à raconter. Découvrons ensemble ce que nous pouvons mesurer et comprendre.",
+   "es": "La naturaleza aún tiene mucho que contar. Descubramos juntos qué podemos medir y comprender."
+  },
+  "k7_33": {
+   "de": "Zur vollständigen Website ↗",
+   "en": "To the complete website ↗",
+   "nl": "Naar de volledige website ↗",
+   "fr": "Vers le site complet ↗",
+   "es": "Al sitio web completo ↗"
+  },
+  "k7_34": {
+   "de": "Reise noch einmal beginnen",
+   "en": "Start the tour again",
+   "nl": "Begin de reis opnieuw",
+   "fr": "Recommencer le voyage",
+   "es": "Empezar el viaje de nuevo"
+  },
+  "k7_35": {
+   "de": "Ein Thema auswählen",
+   "en": "Choose a topic",
+   "nl": "Kies een thema",
+   "fr": "Choisir un thème",
+   "es": "Elegir un tema"
+  },
+  "k7_36": {
+   "de": "Alle Möglichkeiten zum Mitmachen ↗",
+   "en": "All the ways to get involved ↗",
+   "nl": "Alle manieren om mee te doen ↗",
+   "fr": "Toutes les façons de participer ↗",
+   "es": "Todas las formas de participar ↗"
+  },
+  "k7_37": {
+   "de": "Zum Anfang ↑",
+   "en": "Back to the beginning ↑",
+   "nl": "Naar het begin ↑",
+   "fr": "Retour au début ↑",
+   "es": "Al principio ↑"
+  },
+  "k7_hinweis": {
+   "de": "Du möchtest dich mit anderen austauschen oder selbst einen Blick ins Datenlabor werfen? Auf unserer <a href=\"/mitmachen\">Mitmachen-Seite</a> findest du auch die kostenlose Teilnahme als Mycelist und die Möglichkeiten zur Zusammenarbeit als Hyphist.",
+   "en": "Would you like to exchange ideas with others or take a look at the data lab yourself? On our <a href=\"/mitmachen\">Get involved page</a> you will also find free participation as a Mycelist and the options for collaborating as a Hyphist.",
+   "nl": "Wil je met anderen van gedachten wisselen of zelf een kijkje nemen in het datalab? Op onze <a href=\"/mitmachen\">pagina Doe mee</a> vind je ook de gratis deelname als Mycelist en de mogelijkheden om als Hyphist samen te werken.",
+   "fr": "Tu aimerais échanger avec d’autres ou jeter toi-même un œil au laboratoire de données ? Sur notre <a href=\"/mitmachen\">page Participer</a>, tu trouveras aussi la participation gratuite en tant que Mycelist et les possibilités de collaboration en tant que Hyphist.",
+   "es": "¿Quieres intercambiar ideas con otras personas o echar un vistazo al laboratorio de datos? En nuestra <a href=\"/mitmachen\">página Participa</a> encontrarás también la participación gratuita como Mycelist y las posibilidades de colaborar como Hyphist."
+  }
+ }
+}

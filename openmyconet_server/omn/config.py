@@ -122,6 +122,11 @@ class Config:
     THEMEN_FREIGEGEBEN = (os.getenv('THEMEN_FREIGEGEBEN', '1').strip().lower()
                           in ('1', 'true', 'yes', 'on'))
 
+    # Neue Landingpage (omn/landingpage.py): 1 = Landingpage unter /, bisherige Startseite unter /startseite.
+    # Standard aus; bis zur Freigabe durch Robby nur in der .env von Staging gesetzt.
+    LANDINGPAGE_AKTIV = (os.getenv('OMN_LANDINGPAGE', '0').strip().lower()
+                         in ('1', 'true', 'yes', 'on'))
+
     # Automatische Uebersetzung in den Themenraeumen (Phase 2b, omn/uebersetzung.py).
     # Schalter: bis zur rechtlichen Freigabe war er auf Prod aus; seit 26.10.2026 freigegeben
     # (Robby, docs/themen_uebersetzung_rechtspruefung.md) -> ueberall an. UEBERSETZUNG_AKTIV=0
@@ -170,6 +175,8 @@ class TestConfig(Config):
     THEMEN_FREIGEGEBEN = True
     # Kreis in Tests nicht vom Kalender abhaengig; test_themen.py prueft das Oeffnungsdatum eigens
     THEMEN_OEFFNUNG_AM = ''
+    # Landingpage in Tests aus (Standard), test_landingpage.py schaltet sie an
+    LANDINGPAGE_AKTIV = False
     # Uebersetzung in Tests an; der Anbieter wird in den Tests immer ersetzt (keine echten API-Aufrufe)
     UEBERSETZUNG_AKTIV = True
     UEBERSETZUNG_TAGESLIMIT = 100

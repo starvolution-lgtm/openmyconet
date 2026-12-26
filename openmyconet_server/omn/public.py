@@ -14,7 +14,7 @@ from datetime import timedelta
 import bleach
 from flask import Response, current_app, g, redirect, render_template, request, url_for
 
-from omn import adressen, zeit
+from omn import adressen, landingpage, zeit
 from omn.extensions import db
 from omn.models import ContentBlock, Knoten, Messung, News, Nutzer
 from omn.registrierung import FEHLER_BEREITS_REGISTRIERT, register_nutzer_core
@@ -498,6 +498,7 @@ def register(app):
     app.jinja_env.filters['mitq'] = mitq
     app.jinja_env.filters['platz'] = platz
     app.jinja_env.filters['verlinke'] = verlinke
+    landingpage.register(app)
     app.jinja_env.globals['umgebung'] = lambda: app.config.get('OMN_ENV', 'prod')
     # Sporist-Jahresbeitrag (Einstellung, Stufe A 03.12.2026) fuer die Texte auf Mitmachen/Sporist werden
     def _beitrag_grenzen():

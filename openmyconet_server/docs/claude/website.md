@@ -199,3 +199,17 @@ Routen + Daten `omn/presse_seite.py` (Blueprint `presse_seite`), PDF `omn/presse
   (None = kontakt@); `presse@openmyconet.de` erst eintragen, wenn das Postfach eingerichtet und getestet ist (Test anpassen). Textbaustein „Über OpenMycoNet“ = `ueber_1`/`ueber_2` (an Projektstand anpassen!).
 - Sitemap + `/llms.txt` nehmen sichtbare Mitteilungen automatisch auf. Audit: `tools/presse_testdaten.py` (nur CI/lokal,
   in `deploy-exclude.txt` ausgeschlossen). Steckbrief-Knöpfe erscheinen nur, wenn die PDFs auf dem Server liegen.
+
+## Landingpage „Entdeckungsreise“ (26.12.2026, Schalter `OMN_LANDINGPAGE`)
+- **Schalter** in der `.env`: `OMN_LANDINGPAGE=1` + `systemctl --user restart omn` (`omn-staging`). Ohne die Zeile steht unter
+  `/` die bisherige Startseite, `/startseite` leitet mit 302 dorthin (nie 301, der Browser merkt es sich). An: Landingpage
+  unter `/`, bisherige Startseite unter `/startseite`. Tabelle im Kopf von `omn/landingpage.py`.
+- **Verweise auf die bisherige Startseite immer über `fachstart()`** (Jinja + Python), nie fest `/` oder `/startseite`. Daran
+  hängen Logo, Canonical/hreflang, Sitemap und llms.txt; beide Zustände prüft `tests/test_landingpage.py`.
+- Vorlage `site/landing.html` ist eigenständig (nicht `kombi_base.html`): ohne Player, Chatbot, FAQ. Gestaltung und Skript in
+  `app/static/landing/`, Texte in `omn/daten/seiten/landing.json` (`js_…` = Texte für `landing.js`). Alle Texte stehen im
+  HTML, `landing.js` blendet nach Adresse (`#reise1` … `#reise7`, `#projekt`, `#wege`, `#themen`) um.
+- Alte Sprungmarken der Startseite (`/#fragen` …) leitet `landing.js` (`FACH_MARKEN`) nach `/startseite` weiter.
+- News-Verweise über Slugs in `landingpage.NEWS`: Artikel in der Seitensprache, sonst der deutsche mit „(auf Deutsch)“.
+- Alle Kurven sind erfunden, alle Bilder KI-generiert: Kennzeichnung nie entfernen (Test). CI prüft mit Schalter an.
+- Diagramme und Knöpfe bei Textänderungen auch bei 320/390 px ansehen (lange Übersetzungen).

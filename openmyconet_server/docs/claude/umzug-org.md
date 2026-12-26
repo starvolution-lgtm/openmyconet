@@ -40,3 +40,6 @@
 ## Am Umschalttag außerdem
 `.github/workflows/erreichbarkeit.yml`, `_App/adressen.py` im Kontrollzentrum (`HAUPTDOMAIN`), Datenschutz Abschnitt 3
 (nach Robbys Freigabe des Textes).
+
+## Landingpage
+Reihenfolge (Robby, 26.12.2026): zuerst der Domainwechsel, danach `OMN_LANDINGPAGE=1`. Beide Schalter sind unabhängig.

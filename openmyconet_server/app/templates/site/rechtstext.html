@@ -57,7 +57,7 @@
       {{ a.html | safe }}
     </section>
     {% endfor %}
-    <p class="rs-fuss"><a href="#titel">{{ ui.seitenanfang }}</a> &nbsp;·&nbsp; <a href="/">{{ ui.zurueck | replace('← ', '') }}</a></p>
+    <p class="rs-fuss"><a href="#titel">{{ ui.seitenanfang }}</a> &nbsp;·&nbsp; <a href="{{ fachstart() }}">{{ ui.zurueck | replace('← ', '') }}</a></p>
   </article>
 </div>
 </div>

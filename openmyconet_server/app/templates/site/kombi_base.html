@@ -69,7 +69,7 @@
         </ul>
 {%- endmacro %}
 <header class="kopf">
-  <a class="logo" href="/"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="170" height="51" alt="OpenMycoNet"></a>
+  <a class="logo" href="{{ fachstart() }}"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="170" height="51" alt="OpenMycoNet"></a>
   {#- Handy/Tablet: Sprachwahl gleich neben „Menü“ (Robby 29.11.2026); am Desktop steht sie in den Werkzeugen #}
   <details class="sprachwahl sprachwahl-kopf" id="sprachwahl-kopf">
     <summary aria-label="{{ R('sprache_aria') }}">{{ lang|upper }}</summary>
@@ -77,10 +77,13 @@
   </details>
   <button class="menue-knopf" id="menue-knopf" aria-expanded="false" aria-controls="hauptmenue">{{ R('menue') }}</button>
   <nav class="hauptmenue" id="hauptmenue" aria-label="{{ R('hauptmenue') }}">
-    <ul>
+    <ul{% if landingpage_aktiv() %} class="sieben"{% endif %}>
       {%- macro punkt(url, key, seiten_id) -%}
       <li><a href="{{ url }}"{% if seite == seiten_id %} aria-current="page"{% endif %}>{{ R(key) }}</a></li>
       {%- endmacro %}
+      {%- if landingpage_aktiv() %}
+      {{ punkt('/', 'entdeckungsreise', 'landing') }}
+      {%- endif %}
       <li class="hat-unter{% if seite in ('leben-im-boden', 'was-wir-wissen', 'quellen') %} aktiv{% endif %}"><a href="/leben-im-boden">{{ R('verstehen') }}</a>
         <ul>
           {{ punkt('/leben-im-boden', 'leben_im_boden', 'leben-im-boden') }}

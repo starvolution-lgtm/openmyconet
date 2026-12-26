@@ -149,6 +149,8 @@ jobs:
       # Assets aus der lokal servierten App laden (Repo-Stand), nicht von
       # www.openmyconet.de -- sonst pruefte der Audit die deployten CSS/JS.
       OMN_ASSET_BASE: "/"
+      # Landingpage unter /, bisherige Startseite unter /startseite: beide werden geprueft
+      OMN_LANDINGPAGE: "1"
     steps:
       - uses: actions/checkout@v7
 

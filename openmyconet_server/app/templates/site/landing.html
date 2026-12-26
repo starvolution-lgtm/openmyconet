@@ -1,0 +1,539 @@
+{#- Landingpage „Entdeckungsreise“ unter / (Auftrag Robby 26.12.2026), nur mit OMN_LANDINGPAGE=1, siehe omn/landingpage.py.
+    Eigenständige Seite, erweitert kombi_base.html bewusst NICHT: eigener ruhiger Kopf, kein Player/Chatbot.
+    Texte: omn/daten/seiten/landing.json. Gestaltung und Skript: app/static/landing/.
+    Aufbau: Einstieg + Übersicht (.uebersicht), darunter die Kapitel 1–7 (hidden), landing.js schaltet nach #reise1 … #reise7. -#}
+{%- import 'site/_seo.html' as SEO -%}
+{%- set T = seitentexte('landing') -%}
+{%- set R = seitentexte('rahmen') -%}
+{%- set lang = current_lang() -%}
+{%- macro nur_de(ziel) %}{% if ziel.nur_deutsch %} {{ T('nur_deutsch') }}{% endif %}{% endmacro -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">{{ T('titel_seite') }}</title>
+<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+<link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+{% if request.host in website_hosts %}<link rel="manifest" href="{{ asset('manifest.json') }}">{% endif %}
+<meta name="theme-color" content="#062921">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Robert Jank">
+<meta id="meta-description" name="description" content="{{ T('meta_beschreibung') }}">
+{{ SEO.sprachen('/', lang) }}
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ website }}/">
+<meta property="og:title" content="{{ T('titel_seite') }}">
+<meta property="og:description" content="{{ T('meta_beschreibung') }}">
+<meta property="og:image" content="{{ website }}/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenMycoNet — Listen to the Forest">
+<meta property="og:locale" content="{{ {'de': 'de_DE', 'en': 'en_GB', 'nl': 'nl_NL', 'fr': 'fr_FR', 'es': 'es_ES'}[lang] }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ website }}/#organization",
+      "name": "OpenMycoNet",
+      "url": "{{ website }}/",
+      "logo": "{{ website }}/logo-openmyconet.png",
+      "founder": { "@type": "Person", "name": "Robert Jank" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ website }}/#website",
+      "name": "OpenMycoNet",
+      "url": "{{ website }}/",
+      "publisher": { "@id": "{{ website }}/#organization" },
+      "inLanguage": ["de", "en", "nl", "fr", "es"]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="{{ asset('landing/landing.css') }}">
+</head>
+<body>
+<a class="zum-inhalt" href="#start">{{ R('zum_inhalt') }}</a>
+{%- set _sh = {} %}{% for l in ['de', 'en', 'nl', 'fr', 'es'] %}{% set _ = _sh.update({l: {'text': R.texte.sprachhinweis_text[l], 'knopf': R.texte.sprachhinweis_knopf[l], 'nein': R.texte.sprachhinweis_nein[l], 'aria': R.texte.sprachhinweis_aria[l]}}) %}{% endfor %}
+<div class="sprachhinweis" id="sprachhinweis" role="region" hidden data-seite="{{ lang }}" data-texte="{{ _sh|tojson|forceescape }}"></div>
+
+<header>
+  <a href="#start" aria-label="OpenMycoNet"><b>Open<span>Myco</span>Net</b></a>
+  <nav aria-label="{{ R('hauptmenue') }}">
+    <a href="#reise1">{{ T('nav_entdecken') }}</a>
+    <a href="#projekt">{{ T('nav_verstehen') }}</a>
+    <a href="#themen">{{ T('nav_themen') }}</a>
+    <a href="{{ fachstart() }}">{{ T('nav_website') }}</a>
+  </nav>
+  <details class="sprachwahl">
+    <summary aria-label="{{ R('sprache_aria') }}">{{ lang|upper }}</summary>
+    <ul>
+      {%- for l in ['de', 'en', 'nl', 'fr', 'es'] %}
+      <li><a href="?lang={{ l }}" hreflang="{{ l }}" lang="{{ l }}" data-lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ SPRACHNAMEN[l] }}</a></li>
+      {%- endfor %}
+    </ul>
+  </details>
+</header>
+
+<main id="inhalt" data-fachstart="{{ fachstart() }}" data-texte="{{ js_texte|tojson|forceescape }}">
+<article class="hero uebersicht">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <div id="hero-start" tabindex="-1">
+      <small>{{ T('start_marke') }}</small>
+      <h1>{{ T('start_titel') }}</h1>
+      <p>{{ T('start_text') }}</p>
+      <div class="row hero-entry"><a class="btn" href="#reise1">{{ T('start_knopf') }}</a><a class="hero-secondary" href="{{ fachstart() }}">{{ T('start_direkt') }}</a></div>
+      <a class="hero-direct" href="#wege">{{ T('start_mehr') }}</a>
+    </div>
+    <div id="hero-projekt" tabindex="-1" hidden>
+      <small>{{ T('projekt_marke') }}</small>
+      <h1>{{ T('projekt_titel') }}</h1>
+      <p>{{ T('projekt_text1') }}</p>
+      <p>{{ T('projekt_text2') }}</p>
+      <div class="row"><a class="btn" href="/biocomm">{{ T('projekt_knopf') }}</a><a class="hero-secondary" href="/was-wir-herausfinden">{{ T('projekt_fragen') }}</a><a class="hero-secondary" href="/biocomm/datenlabor">{{ T('projekt_labor') }}</a></div>
+      <a class="hero-direct" href="#wege">{{ T('projekt_andere') }}</a>
+    </div>
+  </div>
+  <div class="hero-bild-hinweis">{{ T('bild_hinweis') }}</div>
+  <button type="button"></button>
+</article>
+
+{%- macro kachel(ziel, marke, titel, text, knopf, zusatz='') %}
+    <a class="tile" href="{{ ziel }}"><small>{{ marke }}</small><h3>{{ titel }}</h3><p>{{ text }}</p><strong>{{ knopf }}{{ zusatz }}</strong></a>
+{%- endmacro %}
+<section class="uebersicht" id="wege">
+  <h2>{{ T('wege_titel') }}</h2>
+  <p class="entry-intro">{{ T('wege_text') }}</p>
+  <div class="grid">
+    {{- kachel('#reise1', T('weg1_marke'), T('weg1_titel'), T('weg1_text'), T('weg1_knopf')) }}
+    {{- kachel('#projekt', T('weg2_marke'), T('weg2_titel'), T('weg2_text'), T('weg2_knopf')) }}
+    {{- kachel(fachstart(), T('weg3_marke'), T('weg3_titel'), T('weg3_text'), T('weg3_knopf')) }}
+  </div>
+  <details class="chapter-index"><summary>{{ T('kapitel_liste') }}</summary><ol>
+    <li><a href="#reise1">{{ T('kapitel_1') }}</a></li>
+    <li><a href="#reise2">{{ T('kapitel_2') }}</a></li>
+    <li><a href="#reise3">{{ T('kapitel_3') }}</a></li>
+    <li><a href="#reise4">{{ T('kapitel_4') }}</a></li>
+    <li><a href="#reise5">{{ T('kapitel_5') }}</a></li>
+    <li><a href="#reise6">{{ T('kapitel_6') }}</a></li>
+    <li><a href="#reise7">{{ T('kapitel_7') }}</a></li>
+  </ol></details>
+</section>
+
+<section class="topics uebersicht" id="themen">
+  <h2>{{ T('themen_titel') }}</h2>
+  <p class="entry-intro">{{ T('themen_text') }}</p>
+  <div class="grid">
+    <a href="/leben-im-boden">{{ T('thema_boden') }}</a>
+    <a href="/was-wir-herausfinden">{{ T('thema_fragen') }}</a>
+    <a href="/biocomm">{{ T('thema_biocomm') }}</a>
+    <a href="/biocomm/hardware">{{ T('thema_hardware') }}</a>
+    <a href="/biocomm/software">{{ T('thema_software') }}</a>
+    <a href="/biocomm/datenlabor">{{ T('thema_labor') }}</a>
+    <a href="/mitmachen">{{ T('thema_mitmachen') }}</a>
+    <a href="{{ news.pflanze.url }}">{{ T('thema_visionen') }}{{ nur_de(news.pflanze) }}</a>
+    <a href="/medien.html">{{ T('thema_medien') }}</a>
+    <a href="/news">{{ T('thema_news') }}</a>
+  </div>
+</section>
+
+<section class="uebersicht">
+  <small>{{ T('news_marke') }}</small>
+  <h2>{{ T('news_titel') }}</h2>
+  <div class="grid">
+    {{- kachel(news.messjahr.url, T('news1_marke'), T('news1_titel'), T('news1_text'), T('news1_knopf'), nur_de(news.messjahr)) }}
+    {{- kachel(news.pflanze.url, T('news2_marke'), T('news2_titel'), T('news2_text'), T('news_knopf'), nur_de(news.pflanze)) }}
+    {{- kachel(news.bodenproben.url, T('news2_marke'), T('news3_titel'), T('news3_text'), T('news_knopf'), nur_de(news.bodenproben)) }}
+  </div>
+</section>
+
+<section id="chapter" hidden aria-label="{{ T('k1_01') }}">
+ <div class="chapter-bar"><a href="#start">{{ T('k1_02') }}</a><span class="progress-label">{{ T('k1_03') }}</span><a href="#projekt">{{ T('k1_04') }}</a></div>
+ <div class="chapter-layout">
+  <div class="chapter-visual">
+   <img loading="lazy" decoding="async" id="forestphoto" src="{{ asset('landing/waldboden.webp') }}" alt="{{ T('k1_05') }}">
+   <div class="scene-tabs" role="group" aria-label="{{ T('k1_06') }}">
+    <button type="button" data-scene="0" aria-current="step">{{ T('k1_07') }}</button><button type="button" data-scene="1">{{ T('k1_08') }}</button><button type="button" data-scene="2">{{ T('k1_09') }}</button>
+   </div>
+   <div class="visual-caption"><span><strong id="visual-title">{{ T('k1_10') }}</strong><span id="visual-detail">{{ T('k1_11') }}</span></span><span class="visual-label">{{ T('k1_12')|safe }}</span></div>
+  </div>
+  <div class="chapter-copy">
+   <div class="scene" id="waldszene">
+    <small>{{ T('k1_13') }}</small>
+    <h1 tabindex="-1">{{ T('k1_14') }}</h1>
+    <p>{{ T('k1_15') }}</p>
+    <p>{{ T('k1_16') }}</p>
+    <a class="chapter-link" href="#unter-der-erde" data-scene="1">{{ T('k1_17') }}</a>
+   </div>
+   <div class="scene" id="unter-der-erde">
+    <h2>{{ T('k1_18') }}</h2>
+    <p>{{ T('k1_19') }}</p>
+    <p>{{ T('k1_20') }}</p>
+    <a class="chapter-link" href="#myzel-im-detail" data-scene="2">{{ T('k1_21') }}</a>
+   </div>
+   <div class="scene" id="myzel-im-detail">
+    <h2>{{ T('k1_22') }}</h2>
+    <p>{{ T('k1_23') }}</p>
+    <div class="definition"><strong>{{ T('k1_09') }}</strong>{{ T('k1_24') }}</div>
+    <p>{{ T('k1_25') }}</p>
+    <div class="scene-end"><a class="continue-button" href="#reise2">{{ T('k1_26') }}</a><a href="/leben-im-boden">{{ T('k1_27') }}</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="chapter-bottom"><a href="#start">{{ T('k1_28') }}</a><a href="{{ fachstart() }}">{{ T('k1_29') }}</a><a href="#reise2">{{ T('k1_30') }}</a></div>
+</section>
+
+
+<section id="chapter2" hidden aria-label="{{ T('k2_01') }}">
+ <div class="chapter-bar"><a href="#reise1">{{ T('k2_02') }}</a><span class="progress-label">{{ T('k2_03') }}</span><a href="#projekt">{{ T('k1_04') }}</a></div>
+ <div class="chapter-layout">
+  <div class="chapter-visual exchange-visual">
+   <img loading="lazy" decoding="async" id="exchangephoto" src="{{ asset('landing/stoffaustausch.webp') }}" alt="{{ T('k2_04') }}">
+   <canvas class="exchange-layer" aria-hidden="true"></canvas>
+   <div class="scene-tabs" role="group" aria-label="{{ T('k2_05') }}">
+    <button type="button" data-exchange="0" aria-current="step">{{ T('k2_06') }}</button><button type="button" data-exchange="1">{{ T('k2_07') }}</button><button type="button" data-exchange="2">{{ T('k2_08') }}</button>
+   </div>
+   <button type="button" class="motion-control">{{ T('k2_09') }}</button>
+   <div class="visual-caption"><span><strong id="exchange-title">{{ T('k2_10') }}</strong><span id="exchange-detail">{{ T('k2_11') }}</span></span><span class="visual-label">{{ T('k2_12')|safe }}</span></div>
+  </div>
+  <div class="chapter-copy">
+   <div class="scene">
+    <small>{{ T('k2_13') }}</small>
+    <h1 tabindex="-1">{{ T('k2_14') }}</h1>
+    <p>{{ T('k2_15') }}</p>
+    <p>{{ T('k2_16') }}</p>
+    <div class="definition"><strong>{{ T('k2_17') }}</strong>{{ T('k2_18') }}</div>
+    <a class="chapter-link" href="#austausch" data-exchange="1">{{ T('k2_19') }}</a>
+   </div>
+   <div class="scene" id="austausch">
+    <h2>{{ T('k2_20') }}</h2>
+    <p>{{ T('k2_21') }}</p>
+    <p>{{ T('k2_22') }}</p>
+    <div class="exchange-key"><div><span class="blue"></span>{{ T('k2_23') }}</div></div>
+    <p class="chapter-question">{{ T('k2_24') }}</p>
+    <a class="chapter-link" href="#pflanze" data-exchange="2">{{ T('k2_25') }}</a>
+   </div>
+   <div class="scene" id="pflanze">
+    <h2>{{ T('k2_26') }}</h2>
+    <p>{{ T('k2_27') }}</p>
+    <p>{{ T('k2_28') }}</p>
+    <p>{{ T('k2_29') }}</p>
+    <div class="exchange-key"><div><span class="gold"></span>{{ T('k2_30') }}</div></div>
+    <div class="definition"><strong>{{ T('k2_31') }}</strong>{{ T('k2_32') }}</div>
+    <p class="chapter-question">{{ T('k2_33') }}</p>
+    <button class="compare-trigger" type="button"><span>{{ T('k2_34') }}</span>{{ T('k2_35') }}</button><div class="scene-end"><a class="continue-button" href="#reise3">{{ T('k2_36') }}</a><a href="/leben-im-boden">{{ T('k1_27') }}</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="chapter-bottom"><a href="#reise1">{{ T('k2_02') }}</a><a href="/medien.html">{{ T('k2_37') }}</a><a href="#reise3">{{ T('k2_38') }}</a></div>
+</section>
+
+
+<dialog id="myco-compare" aria-labelledby="compare-heading">
+ <div class="compare-top"><div><small>{{ T('v2_01') }}</small><h2 id="compare-heading">{{ T('v2_02') }}</h2></div><button type="button" class="close-compare" aria-label="{{ T('v2_03') }}">×</button></div>
+ <div class="compare-tabs" role="group" aria-label="{{ T('v2_04') }}"><button type="button" data-form="ecm" aria-pressed="true">{{ T('v2_05') }}</button><button type="button" data-form="am" aria-pressed="false">{{ T('v2_06') }}</button></div>
+ <div class="compare-grid">
+  <div class="schematic"><canvas width="1040" height="680" role="img" aria-label="{{ T('v2_07') }}"></canvas><div class="compare-caption">{{ T('v2_08') }}</div></div>
+  <div class="compare-text"><h3></h3><p class="form-explanation"></p><div class="compare-legend"></div><p class="form-example"></p></div>
+ </div>
+ <div class="compare-footer"><a href="/leben-im-boden">{{ T('v2_09') }}</a><button type="button" class="return-compare">{{ T('v2_10') }}</button></div>
+</dialog>
+
+
+<section id="chapter3" hidden aria-label="{{ T('k3_01') }}">
+ <div class="chapter-bar"><a href="#reise2">{{ T('k3_02') }}</a><span class="progress-label">{{ T('k3_03') }}</span><a href="#projekt">{{ T('k1_04') }}</a></div>
+ <div class="chapter-layout">
+  <div class="chapter-visual measure-visual">
+   <div class="measure-photo">
+    <img loading="lazy" decoding="async" id="measurephoto" src="{{ asset('landing/elektroden.webp') }}" alt="{{ T('k3_04') }}">
+    <span class="electrode-tag" id="electrode-a" hidden>{{ T('k3_05') }}</span>
+    <span class="electrode-tag" id="electrode-b" hidden>{{ T('k3_06') }}</span>
+    <div class="visual-caption"><span><strong id="measure-title">{{ T('k3_07') }}</strong><span id="measure-detail">{{ T('k3_08') }}</span></span><span class="visual-label">{{ T('k3_09')|safe }}</span></div>
+   </div>
+   <div class="scene-tabs" role="group" aria-label="{{ T('k3_10') }}">
+    <button type="button" data-measure="0" aria-current="step">{{ T('k3_11') }}</button><button type="button" data-measure="1">{{ T('k3_12') }}</button><button type="button" data-measure="2">{{ T('k3_13') }}</button>
+   </div>
+   <div class="plot-panel" hidden>
+    <div class="plot-head"><small>{{ T('k3_14') }}</small><button type="button" class="plot-control">{{ T('k3_15') }}</button></div>
+    <canvas class="signal-plot" role="img" aria-label="{{ T('k3_16') }}"></canvas>
+    <div class="plot-foot">{{ T('k3_17') }}</div>
+   </div>
+  </div>
+  <div class="chapter-copy">
+   <div class="scene">
+    <small>{{ T('k3_18') }}</small>
+    <h1 tabindex="-1">{{ T('k3_19') }}</h1>
+    <p>{{ T('k3_20') }}</p>
+    <p>{{ T('k3_21') }}</p>
+    <p>{{ T('k3_22') }}</p>
+    <a class="chapter-link" href="#messpunkte" data-measure="1">{{ T('k3_23') }}</a>
+   </div>
+   <div class="scene" id="messpunkte">
+    <h2>{{ T('k3_24') }}</h2>
+    <p>{{ T('k3_25') }}</p>
+    <p>{{ T('k3_26') }}</p>
+    <details><summary>{{ T('k3_27') }}</summary><p>{{ T('k3_28') }}</p></details>
+    <a class="chapter-link" href="#kurve" data-measure="2">{{ T('k3_29') }}</a>
+   </div>
+   <div class="scene" id="kurve">
+    <h2>{{ T('k3_30') }}</h2>
+    <p>{{ T('k3_31') }}</p><p>{{ T('k3_32') }}</p>
+    <p>{{ T('k3_33') }}</p>
+    <p class="question">{{ T('k3_34') }}</p>
+    <div class="scene-end"><a class="continue-button" href="#reise4">{{ T('k3_35') }}</a><a href="/was-wir-herausfinden">{{ T('k3_36') }}</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="chapter-bottom"><a href="#reise2">{{ T('k3_02') }}</a><a href="/was-wir-herausfinden">{{ T('k3_37') }}</a><a href="#reise4">{{ T('k3_38') }}</a></div>
+</section>
+
+
+
+<section id="chapter4" hidden aria-label="{{ T('k4_01') }}">
+ <div class="chapter-bar"><a href="#reise3">{{ T('k4_02') }}</a><span class="progress-label">{{ T('k4_03') }}</span><a href="#projekt">{{ T('k1_04') }}</a></div>
+ <div class="chapter-layout">
+  <div class="chapter-visual rain-visual">
+   <div class="rain-photo">
+    <img loading="lazy" decoding="async" id="rainphoto" src="{{ asset('landing/regen.webp') }}" alt="{{ T('k4_04') }}">
+    <div class="visual-caption"><span><strong>{{ T('k4_05') }}</strong><span>{{ T('k4_06') }}</span></span><span class="visual-label">{{ T('k4_07') }}</span></div>
+   </div>
+   <div class="data-stage experiment-panel" hidden>
+    <div class="data-top"><small>{{ T('k4_08') }}</small><span>{{ T('k4_09') }}</span></div>
+    <div class="curve-list" role="group" aria-label="{{ T('k4_10') }}">
+     <button type="button" class="curve-card" data-curve="0" aria-pressed="true"><strong>{{ T('k4_11') }} <span>{{ T('k4_12') }}</span></strong><canvas aria-hidden="true"></canvas></button>
+     <button type="button" class="curve-card" data-curve="1" aria-pressed="false"><strong>{{ T('k4_13') }} <span>{{ T('k4_12') }}</span></strong><canvas aria-hidden="true"></canvas></button>
+     <button type="button" class="curve-card" data-curve="2" aria-pressed="false"><strong>{{ T('k4_14') }} <span>{{ T('k4_12') }}</span></strong><canvas aria-hidden="true"></canvas></button>
+    </div>
+    <div class="data-foot">{{ T('k4_15') }}</div>
+   </div>
+   <div class="data-stage context-panel" hidden>
+    <div class="data-top"><small>{{ T('k4_16') }}</small><span>{{ T('k4_17') }}</span></div>
+    <div class="context-control" role="group" aria-label="{{ T('k4_18') }}"><button type="button" class="context-toggle" data-track="moisture" aria-pressed="true">{{ T('k4_19') }}</button><button type="button" class="context-toggle" data-track="temp" aria-pressed="true">{{ T('k4_20') }}</button></div>
+    <div class="context-list">
+     <div class="context-track" data-channel="voltage"><strong><span><i class="track-indicator spur-spannung"></i>{{ T('k4_21') }}</span><span>{{ T('k4_12') }}</span></strong><canvas role="img" aria-label="{{ T('k4_22') }}"></canvas></div>
+     <div class="context-track" data-channel="moisture"><strong><span><i class="track-indicator spur-feuchte"></i>{{ T('k4_19') }}</span><span>{{ T('k4_24') }}</span></strong><canvas role="img" aria-label="{{ T('k4_25') }}"></canvas></div>
+     <div class="context-track" data-channel="temp"><strong><span><i class="track-indicator spur-temperatur"></i>{{ T('k4_20') }}</span><span>{{ T('k4_27') }}</span></strong><canvas role="img" aria-label="{{ T('k4_28') }}"></canvas></div>
+    </div>
+    <div class="data-foot">{{ T('k4_29') }}</div>
+   </div>
+   <div class="field-panel" hidden aria-label="{{ T('k4_30') }}">
+ <div class="field-card"><img loading="lazy" decoding="async" src="{{ asset('landing/labor.webp') }}" alt="{{ T('k4_31') }}"><div class="field-caption"><div><strong>{{ T('k4_32')|safe }}</strong><span>{{ T('k4_33') }}</span></div><small>{{ T('k4_34')|safe }}</small></div></div>
+ <div class="field-card"><img loading="lazy" decoding="async" id="fieldrainphoto" src="{{ asset('landing/regen.webp') }}" alt="{{ T('k4_35') }}"><div class="field-caption"><div><strong>{{ T('k4_36')|safe }}</strong><span>{{ T('k4_37') }}</span></div><small>{{ T('k4_34')|safe }}</small></div></div>
+</div>
+<div class="scene-tabs" role="group" aria-label="{{ T('k4_38') }}">
+    <button type="button" data-rain="0" aria-current="step">{{ T('k4_39') }}</button><button type="button" data-rain="1">{{ T('k4_40') }}</button><button type="button" data-rain="2">{{ T('k4_41') }}</button><button type="button" data-rain="3">{{ T('k4_42') }}</button>
+   </div>
+  </div>
+  <div class="chapter-copy">
+   <div class="scene">
+    <small>{{ T('k4_43') }}</small>
+    <h1 tabindex="-1">{{ T('k4_44') }}</h1>
+    <p>{{ T('k4_45') }}</p>
+    <p>{{ T('k4_46') }}</p>
+    <p>{{ T('k4_47') }}</p>
+    <a class="chapter-link" href="#kurvenexperiment" data-rain="1">{{ T('k4_48') }}</a>
+   </div>
+   <div class="scene" id="kurvenexperiment">
+    <h2>{{ T('k4_49') }}</h2>
+    <p>{{ T('k4_50') }}</p>
+    <div class="quiz-box">
+     <h3 id="quiz-question">{{ T('k4_51') }}</h3>
+     <div class="quiz-choices" role="group" aria-labelledby="quiz-question">
+      <button type="button" data-answer="fungus" aria-pressed="false">{{ T('k4_52') }}</button>
+      <button type="button" data-answer="rain" aria-pressed="false">{{ T('k4_39') }}</button>
+      <button type="button" data-answer="contact" aria-pressed="false">{{ T('k4_53') }}</button>
+      <button type="button" data-answer="unknown" aria-pressed="false">{{ T('k4_54') }}</button>
+     </div>
+     <div class="quiz-response" role="status" aria-live="polite">{{ T('k4_55') }}</div>
+    </div>
+    <p>{{ T('k4_56') }}</p>
+    <a class="chapter-link" href="#zusatzmessungen" data-rain="2">{{ T('k4_57') }}</a>
+   </div>
+   <div class="scene" id="zusatzmessungen">
+    <h2>{{ T('k4_58') }}</h2>
+    <p>{{ T('k4_59') }}</p>
+    <div class="context-note">{{ T('k4_60') }}</div>
+    <p>{{ T('k4_61') }}</p>
+    <p>{{ T('k4_62') }}</p>
+    <a class="chapter-link" href="#labor-und-feld" data-rain="3">{{ T('k4_63') }}</a>
+   </div>
+<div class="scene" id="labor-und-feld">
+    <h2>{{ T('k4_64') }}</h2>
+    <p>{{ T('k4_65')|safe }}</p>
+    <p>{{ T('k4_66') }}</p>
+    <div class="field-definition"><strong>{{ T('k4_67') }}</strong>{{ T('k4_68') }}</div>
+    <p>{{ T('k4_69') }}</p>
+    <div class="scene-end"><a class="continue-button" href="#reise5">{{ T('k4_70') }}</a><a href="/was-wir-herausfinden">{{ T('k3_36') }}</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="chapter-bottom"><a href="#reise3">{{ T('k4_02') }}</a><a href="/biocomm/datenlabor">{{ T('k4_71') }}</a><a href="#reise5">{{ T('k4_72') }}</a></div>
+</section>
+
+
+<section id="chapter5" hidden aria-label="{{ T('k5_01') }}">
+ <div class="chapter-bar"><a href="#reise4">{{ T('k5_02') }}</a><span class="progress-label">{{ T('k5_03') }}</span><a href="#projekt">{{ T('k1_04') }}</a></div>
+ <div class="chapter-layout">
+  <div class="chapter-visual year-visual">
+   <div class="year-stage">
+    <div class="year-stage-top"><small>{{ T('k5_04') }}</small><span>{{ T('k5_05') }}</span></div>
+    <div class="season-grid" role="group" aria-label="{{ T('k5_06') }}">
+     <button type="button" class="season-card" data-season="0" aria-pressed="true"><strong>{{ T('k5_07') }}</strong></button>
+     <button type="button" class="season-card" data-season="1" aria-pressed="false"><strong>{{ T('k5_08') }}</strong></button>
+     <button type="button" class="season-card" data-season="2" aria-pressed="false"><strong>{{ T('k5_09') }}</strong></button>
+     <button type="button" class="season-card" data-season="3" aria-pressed="false"><strong>{{ T('k5_10') }}</strong></button>
+    </div>
+    <div class="season-text" role="status">{{ T('k5_11') }}</div>
+   </div>
+   <div class="quality-stage" hidden>
+    <div class="year-stage-top"><small>{{ T('k5_12') }}</small><span>{{ T('k5_13') }}</span></div>
+    <div class="quality-controls" role="group" aria-label="{{ T('k5_14') }}"><button type="button" data-quality="complete" aria-pressed="true">{{ T('k5_15') }}</button><button type="button" data-quality="gap" aria-pressed="false">{{ T('k5_16') }}</button></div>
+    <div class="quality-plot"><strong>{{ T('k5_17') }}</strong><canvas role="img" aria-label="{{ T('k5_18') }}"></canvas></div>
+    <p class="quality-note" role="status"><strong>{{ T('k5_19') }}</strong> {{ T('k5_20') }}</p>
+   </div>
+   <div class="scene-tabs" role="group" aria-label="{{ T('k5_21') }}"><button type="button" data-year="0" aria-current="step">{{ T('k5_22') }}</button><button type="button" data-year="1">{{ T('k5_23') }}</button></div>
+  </div>
+  <div class="chapter-copy">
+   <div class="scene">
+    <small>{{ T('k5_24') }}</small>
+    <h1 tabindex="-1">{{ T('k5_25') }}</h1>
+    <p>{{ T('k5_26') }}</p>
+    <p>{{ T('k5_27') }}</p>
+    <div class="year-number"><strong>{{ T('k5_28') }}</strong> {{ T('k5_29') }}</div><div class="year-meta">{{ T('k5_30') }}</div>
+    <a class="chapter-link" href="#datenqualitaet" data-year="1">{{ T('k5_31') }}</a>
+   </div>
+   <div class="scene" id="datenqualitaet">
+    <h2>{{ T('k5_32') }}</h2>
+    <p>{{ T('k5_33') }}</p>
+    <p>{{ T('k5_34') }}</p>
+    <details class="scene-details"><summary>{{ T('k5_35') }}</summary><p>{{ T('k5_36') }}</p><p><a href="{{ news.messjahr.url }}">{{ T('k5_37') }}{{ nur_de(news.messjahr) }}</a></p></details>
+    <p>{{ T('k5_38') }}</p>
+    <div class="scene-end"><a class="continue-button" href="#reise6">{{ T('k5_39') }}</a><a href="/biocomm/datenlabor">{{ T('k5_40') }}</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="chapter-bottom"><a href="#reise4">{{ T('k5_02') }}</a><a href="/biocomm/datenlabor">{{ T('k4_71') }}</a><a href="#reise6">{{ T('k5_41') }}</a></div>
+</section>
+<section id="chapter6" hidden aria-label="{{ T('k6_01') }}">
+ <div class="chapter-bar"><a href="#reise5">{{ T('k6_02') }}</a><span class="progress-label">{{ T('k6_03') }}</span><a href="#projekt">{{ T('k1_04') }}</a></div>
+ <div class="chapter-layout">
+  <div class="chapter-visual vision-visual">
+   <div class="vision-photo" data-photo="0">
+    <img loading="lazy" decoding="async" id="crop-photo" src="{{ asset('landing/feld.webp') }}" alt="{{ T('k6_04') }}">
+    <div class="vision-caption"><strong>{{ T('k6_05') }}</strong><span>{{ T('k6_06') }}</span><small>{{ T('k6_07') }}</small></div>
+   </div>
+   <div class="vision-photo" data-photo="1" hidden>
+    <img loading="lazy" decoding="async" id="vision-soil" src="{{ asset('landing/stoffaustausch.webp') }}" alt="{{ T('k6_08') }}">
+    <div class="vision-caption"><strong>{{ T('k6_09') }}</strong><span>{{ T('k6_10') }}</span><div class="sample-timeline" aria-label="{{ T('k6_11') }}"><span>{{ T('k6_12') }}</span><i></i><span>{{ T('k6_14') }}</span></div><small>{{ T('k6_15') }}</small></div>
+   </div>
+   <div class="vision-photo" data-photo="2" hidden>
+    <img loading="lazy" decoding="async" id="vision-forest" src="{{ asset('landing/regen.webp') }}" alt="{{ T('k6_16') }}">
+    <div class="vision-caption"><strong>{{ T('k6_17') }}</strong><span>{{ T('k6_18') }}</span><small>{{ T('k6_07') }}</small></div>
+   </div>
+   <div class="vision-tag">{{ T('k6_19') }}</div>
+   <div class="scene-tabs" role="group" aria-label="{{ T('k6_20') }}"><button type="button" data-vision="0" aria-current="step">{{ T('k6_21') }}</button><button type="button" data-vision="1">{{ T('k6_22') }}</button><button type="button" data-vision="2">{{ T('k6_23') }}</button></div>
+  </div>
+  <div class="chapter-copy">
+   <div class="scene">
+    <small>{{ T('k6_24') }}</small>
+    <h1 tabindex="-1">{{ T('k6_25') }}</h1>
+    <p>{{ T('k6_26') }}</p>
+    <div class="vision-condition"><strong>{{ T('k6_27') }}</strong>{{ T('k6_28') }}</div>
+    <div class="vision-use"><strong>{{ T('k6_29') }}</strong>{{ T('k6_30') }}</div>
+    <a class="news-link" href="{{ news.pflanze.url }}">{{ T('k6_31') }}{{ nur_de(news.pflanze) }}</a>
+    <a class="chapter-link" href="#vision-boden" data-vision="1">{{ T('k6_32') }}</a>
+   </div>
+   <div class="scene" id="vision-boden">
+    <h2>{{ T('k6_33') }}</h2>
+    <p>{{ T('k6_34') }}</p>
+    <div class="vision-use"><strong>{{ T('k6_35') }}</strong>{{ T('k6_36') }} <a class="news-link" href="https://doi.org/10.1016/j.cub.2023.02.027">{{ T('k6_37') }}</a> <a class="news-link" href="https://doi.org/10.1111/nph.18914">{{ T('k6_38') }}</a></div>
+    <div class="vision-condition"><strong>{{ T('k6_27') }}</strong>{{ T('k6_39') }}</div>
+    <div class="vision-use"><strong>{{ T('k6_29') }}</strong>{{ T('k6_40') }}</div>
+    <a class="news-link" href="{{ news.bodenproben.url }}">{{ T('k6_31') }}{{ nur_de(news.bodenproben) }}</a>
+    <a class="chapter-link" href="#vision-umwelt" data-vision="2">{{ T('k6_41') }}</a>
+   </div>
+   <div class="scene" id="vision-umwelt">
+    <h2>{{ T('k6_42') }}</h2>
+    <p>{{ T('k6_43') }}</p>
+    <div class="vision-condition"><strong>{{ T('k6_27') }}</strong>{{ T('k6_44') }}</div>
+    <div class="vision-use"><strong>{{ T('k6_29') }}</strong>{{ T('k6_45') }}</div>
+    <a class="news-link" href="{{ news.myzelnetz.url }}">{{ T('k6_31') }}{{ nur_de(news.myzelnetz) }}</a>
+    <p>{{ T('k6_46') }}</p>
+    <div class="scene-end"><a class="continue-button" href="#reise7">{{ T('k6_47') }}</a><a href="/was-wir-herausfinden">{{ T('k3_36') }}</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="chapter-bottom"><a href="#reise5">{{ T('k6_02') }}</a><a href="/news">{{ T('k6_48') }}</a><a href="#reise7">{{ T('k6_49') }}</a></div>
+</section>
+
+
+<section id="chapter7" hidden aria-label="{{ T('k7_01') }}">
+ <div class="chapter-bar"><a href="#reise6">{{ T('k7_02') }}</a><span class="progress-label">{{ T('k7_03') }}</span><a href="{{ fachstart() }}">{{ T('k7_04') }}</a></div>
+ <div class="finish-hero">
+  <div class="finish-intro">
+   <small>{{ T('k7_05') }}</small>
+   <h1 tabindex="-1">{{ T('k7_06') }}</h1>
+   <p>{{ T('k7_07') }}</p>
+   <p>{{ T('k7_08') }}</p>
+   <a class="finish-primary" href="#beteiligung" data-finish-scroll>{{ T('k7_09') }}</a>
+  </div>
+  <figure class="finish-photo">
+   <img loading="lazy" decoding="async" id="finish-forest" src="{{ asset('landing/waldboden.webp') }}" alt="{{ T('k7_10') }}">
+   <figcaption>{{ T('k4_07') }}</figcaption>
+  </figure>
+ </div>
+ <div class="finish-options" id="beteiligung">
+  <h2>{{ T('k7_11') }}</h2>
+  <p>{{ T('k7_12') }}</p>
+  <div class="participation-grid">
+   <a class="participation-card" href="/news">
+    <h3>{{ T('k7_13') }}</h3><p>{{ T('k7_14') }}</p><strong>{{ T('k7_15') }} <span>↗</span></strong>
+   </a>
+   <a class="participation-card" href="/was-wir-herausfinden">
+    <h3>{{ T('k7_16') }}</h3><p>{{ T('k7_17') }}</p><strong>{{ T('k7_18') }} <span>↗</span></strong>
+   </a>
+   <a class="participation-card" href="/biocomm/hardware">
+    <h3>{{ T('k7_19') }}</h3><p>{{ T('k7_20') }}</p><strong>{{ T('k7_21') }} <span>↗</span></strong>
+   </a>
+   <a class="participation-card" href="/biocomm/software">
+    <h3>{{ T('k7_22') }}</h3><p>{{ T('k7_23') }}</p><strong>{{ T('k7_24') }} <span>↗</span></strong>
+   </a>
+   <a class="participation-card" href="/mitmachen">
+    <h3>{{ T('k7_25') }}</h3><p>{{ T('k7_26') }}</p><strong>{{ T('k7_27') }} <span>↗</span></strong>
+   </a>
+   <a class="participation-card" href="/mitmachen">
+    <h3>{{ T('k7_28') }}</h3><p>{{ T('k7_29') }}</p><strong>{{ T('k7_30') }} <span>↗</span></strong>
+   </a>
+  </div>
+  <p class="finish-hinweis">{{ T('k7_hinweis')|safe }}</p>
+ </div>
+ <div class="finish-outro">
+  <h2>{{ T('k7_31') }}</h2>
+  <p>{{ T('k7_32') }}</p>
+  <div class="finish-actions"><a class="finish-primary" href="{{ fachstart() }}">{{ T('k7_33') }}</a><a href="#reise1">{{ T('k7_34') }}</a><a href="#themen">{{ T('k7_35') }}</a></div>
+ </div>
+ <div class="chapter-bottom"><a href="#reise6">{{ T('k7_02') }}</a><a href="/mitmachen">{{ T('k7_36') }}</a><a href="#start">{{ T('k7_37') }}</a></div>
+</section>
+
+
+
+
+
+
+
+</main>
+
+<footer class="uebersicht">
+  <a href="#start">{{ T('fuss_oben') }}</a>
+  <div class="footer-links"><a href="{{ fachstart() }}">{{ T('fuss_website') }}</a><a href="/kontakt">{{ T('fuss_kontakt') }}</a><a href="/impressum.html">{{ T('fuss_impressum') }}</a><a href="/datenschutz.html">{{ T('fuss_datenschutz') }}</a></div>
+</footer>
+
+<script src="{{ asset('landing/landing.js') }}" defer></script>
+<script src="{{ asset('kombi-rahmen.js') }}" defer></script>
+</body>
+</html>

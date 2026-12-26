@@ -22,6 +22,8 @@ from flask import Response
 
 from omn import adressen, presse_seite, transparenz
 from omn.i18n import _TRANSLATIONS_PATH, TRANSLATIONS
+from omn.landingpage import aktiv as landingpage_aktiv
+from omn.landingpage import fachstart
 from omn.projektstand import projektstand
 from omn.rechtstexte import RECHTSTEXTE, abschnitt
 from omn.seitentexte import Seitentexte
@@ -181,6 +183,8 @@ def _kurzbeschreibung(lang):
 
 def _url(pfad, lang):
     pfad, _, anker = pfad.partition('#')
+    if pfad == '/':   # gemeint ist immer die bisherige Startseite (mit Landingpage: /startseite)
+        pfad = fachstart()
     return (WEBSITE + pfad + ('' if lang == 'de' else f'?lang={lang}')
             + (f'#{anker}' if anker else ''))
 
@@ -192,6 +196,10 @@ def _seitenliste(lang, ebene):
         if any(p == TRANSPARENZ_NACH for p, _, _ in seiten) and transparenz.verlinkt():
             seiten = [*seiten, TRANSPARENZ_SEITE]
         for pfad, titel, beschreibung in seiten:
+            if pfad == '/' and landingpage_aktiv():
+                T = Seitentexte('landing', lang)
+                zeilen.append(f"- [{clean(T('titel_seite'))}]({WEBSITE}/{'' if lang == 'de' else '?lang=' + lang}): "
+                              f"{clean(T('meta_beschreibung'))}")
             if isinstance(titel, tuple):
                 name = clean(Seitentexte(titel[0], lang)(titel[1]))
             else:

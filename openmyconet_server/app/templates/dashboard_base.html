@@ -20,7 +20,7 @@
     {% set M = MR.M %}{% set mlang = MR.lang %}
     <header class="mg-kopf">
         <div class="mg-kopf-innen">
-            <a class="mg-logo" href="/"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="150" height="45" alt="OpenMycoNet"></a>
+            <a class="mg-logo" href="{{ fachstart() }}"><img src="{{ asset('logo-openmyconet-340.webp') }}" width="150" height="45" alt="OpenMycoNet"></a>
             <span class="mg-bereich">{{ M('bereich') }}</span>
             <div class="mg-werkzeuge">
                 {#- Sprachwahl (30.11.2026, Robby): wie auf der Website; ?lang= merkt die Wahl im Cookie omn_lang.
@@ -70,7 +70,7 @@
     <footer class="mg-fuss">
         <p class="mg-leitmotiv">{{ R('leitmotiv') }}</p>
         <ul>
-            <li><a href="/">OpenMycoNet</a></li>
+            <li><a href="{{ fachstart() }}">OpenMycoNet</a></li>
             <li><a href="/kontakt">{{ R('kontakt') }}</a></li>
             <li><a href="/impressum.html">{{ R('impressum') }}</a></li>
             <li><a href="/datenschutz.html">{{ R('datenschutz') }}</a></li>
