@@ -222,3 +222,20 @@ def test_nach_umzug_auf_org():
     assert CANONICAL.findall(neu) == ['https://www.openmyconet.org/']
     assert CANONICAL.findall(fach) == ['https://www.openmyconet.org/startseite']
     assert 'www.openmyconet.de' not in neu
+
+
+def test_skript_funde_nody_runde_2():
+    """K19: Knöpfe mit wechselnder Beschriftung tragen kein aria-pressed; K20: Startbild ruht, wenn es verdeckt ist."""
+    assert "motion.setAttribute('aria-pressed'" not in SKRIPT
+    assert "control.setAttribute('aria-pressed'" not in SKRIPT
+    assert 'if(paused||!cv.clientHeight)return' in SKRIPT
+
+
+def test_hinweise_mindestens_12px():
+    """M5: Die letzten Regeln der CSS-Datei heben alle Hinweise auf 12px an."""
+    ende = STIL[STIL.index('nie unter 12px (Nody M5)'):]
+    for klasse in ('.hero-bild-hinweis', '.compare-caption', '.plot-head small', '.plot-foot', '.field-caption small',
+                   '.vision-tag', '.vision-caption small', '.visual-caption', '.visual-label', '.data-top small',
+                   '.data-top span', '.data-foot', '.year-stage-top small', '.year-stage-top span'):
+        assert klasse in ende, klasse
+    assert min(float(g) for g in re.findall(r'font-size:([\d.]+)px', ende)) >= 12

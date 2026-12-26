@@ -27,11 +27,14 @@
     const k = document.getElementById(id);
     const bild = k.querySelector('.chapter-visual');
     const szenen = [...k.querySelectorAll('.scene')];
+    const leiste = k.querySelector('.scene-tabs');
     const knoepfe = [...k.querySelectorAll('.scene-tabs button')];
     let gewaehlt = -1, wartet = false;
 
     function groesse() {
       k.style.setProperty('--header', Math.round(kopf.getBoundingClientRect().height) + 'px');
+      // Höhe der Umschaltknöpfe (bei langen Übersetzungen zweizeilig): Diagramme beginnen darunter
+      if (!k.hidden && leiste) k.style.setProperty('--leiste', leiste.offsetHeight + 'px');
       if (!k.hidden && messen) messen();
     }
     function waehle(i) {
@@ -116,9 +119,12 @@
     paint()}
     function paint(){if(!cv.clientWidth||!cv.clientHeight||!bg.width||!bg.height)return;ctx.drawImage(bg,0,0);ctx.save();ctx.lineCap='round';ctx.shadowColor='#ffd766';ctx.shadowBlur=11
     paths.forEach((p,i)=>{ctx.setLineDash([12,600]);ctx.lineDashOffset=-((time+i*171)%612);ctx.strokeStyle='#ffec9f';ctx.lineWidth=3;ctx.stroke(p)});ctx.restore()}
-    let last=0;function loop(t){if(!paused&&t-last>33){time+=Math.min(70,t-last)*.052;last=t;paint()}requestAnimationFrame(loop)}
+    let last=0,raf=0;
+    // Läuft nur, solange der Einstieg sichtbar und die Bewegung an ist (der ResizeObserver meldet beides: verdeckt = Größe 0)
+    function loop(t){raf=0;if(paused||!cv.clientHeight)return;if(t-last>33){time+=Math.min(70,t-last)*.052;last=t;paint()}raf=requestAnimationFrame(loop)}
+    function starte(){if(!raf&&!paused&&cv.clientHeight)raf=requestAnimationFrame(loop)}
     function label(){knopf.textContent=paused?T.impulse_start:T.impulse_stopp}
-    knopf.onclick=()=>{paused=!paused;label()};label();new ResizeObserver(draw).observe(cv);requestAnimationFrame(loop)
+    knopf.onclick=()=>{paused=!paused;label();starte()};label();new ResizeObserver(()=>{draw();starte()}).observe(cv)
   })();
 
   /* Kapitel 1: Kamerafahrt durch ein Bild */
@@ -164,7 +170,7 @@
     for(let i=0;i<4;i++){let t=(elapsed*.00024+i/4)%1,t2=t*.94+.02,xy=interp(points,t2);ctx.beginPath();ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=13*d;ctx.arc(xy[0],xy[1],4*d,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.beginPath();ctx.fillStyle='#f9fff3';ctx.arc(xy[0],xy[1],1.6*d,0,6.283);ctx.fill()}ctx.restore()}
     function draw(){if(chapter.hidden||!img.naturalWidth||!canvas.width||!canvas.height)return;ctx.clearRect(0,0,canvas.width,canvas.height);if(selected===1)curves.blue.forEach(p=>trace(p,'#80e2e8'));if(selected===2)curves.gold.forEach(p=>trace(p,'#fbd27c'));}
     function loop(now){raf=0;if(chapter.hidden||paused||selected===0)return;if(last)elapsed+=Math.min(now-last,100);last=now;draw();raf=requestAnimationFrame(loop)}
-    function syncMotion(){motion.textContent=paused?T.bewegung_start:T.bewegung_stopp;motion.setAttribute('aria-pressed',String(paused));if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(!paused&&!chapter.hidden&&selected>0)raf=requestAnimationFrame(loop);else draw()}
+    function syncMotion(){motion.textContent=paused?T.bewegung_start:T.bewegung_stopp;if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(!paused&&!chapter.hidden&&selected>0)raf=requestAnimationFrame(loop);else draw()}
     motion.addEventListener('click', () => { paused = !paused; syncMotion(); });
     return kapitel('chapter2', 'exchange', {
       waehlen(i) {
@@ -237,7 +243,7 @@
     const control = panel.querySelector('.plot-control');
     let progress = 1, playing = false, raf = 0, last = 0;
     const N=360,values=Array.from({length:N},(_,i)=>{let x=i/(N-1);return .045*Math.sin(x*165)+.025*Math.cos(x*243)+.56*Math.exp(-((x-.30)**2)/.0017)-.16*Math.exp(-((x-.39)**2)/.002)+.8*Math.exp(-((x-.71)**2)/.0012)-.08*Math.sin(x*10)});
-    function positionTags(){if(!img.naturalWidth||chapter.hidden)return;let w=photo.clientWidth,h=photo.clientHeight,r=img.naturalWidth/img.naturalHeight,bw=Math.max(w,h*r),bh=bw/r;[[.235,.60,'#electrode-a'],[.754,.61,'#electrode-b']].forEach(([x,y,id])=>{let tag=photo.querySelector(id);tag.style.left=Math.max(50,Math.min(w-50,x*bw+(w-bw)/2))+'px';tag.style.top=Math.max(56,Math.min(h-(w<400?88:50),y*bh+(h-bh)/2))+'px'})}
+    function positionTags(){if(!img.naturalWidth||chapter.hidden)return;let w=photo.clientWidth,h=photo.clientHeight,r=img.naturalWidth/img.naturalHeight,bw=Math.max(w,h*r),bh=bw/r;[[.235,.60,'#electrode-a'],[.754,.61,'#electrode-b']].forEach(([x,y,id])=>{let tag=photo.querySelector(id);tag.style.left=Math.max(50,Math.min(w-50,x*bw+(w-bw)/2))+'px';tag.style.top=Math.max(64,Math.min(h-Math.max(50,chapter.querySelector('.visual-caption').offsetHeight+18),y*bh+(h-bh)/2))+'px'})}
     function draw(){if(chapter.hidden||panel.hidden||!canvas.clientWidth||!canvas.clientHeight)return;let d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
     let left=38,right=11,top=11,bottom=20,pw=w-left-right,ph=h-top-bottom;if(pw<=0||ph<=0)return;let xx=i=>left+pw*i/(N-1),yy=v=>top+ph*(1-v)/2;
     ctx.font='11px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#bad0b1';ctx.strokeStyle='#7fa78a44';ctx.lineWidth=1;
@@ -246,7 +252,7 @@
     for(let f of [.25,.5,.75,1]){let x=left+pw*f;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+ph);ctx.stroke()}
     let end=Math.max(2,Math.min(N,Math.round(progress*N)));ctx.beginPath();for(let i=0;i<end;i++){let x=xx(i),y=yy(values[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='#dceca9';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();ctx.beginPath();ctx.arc(xx(end-1),yy(values[end-1]),3,0,6.283);ctx.fillStyle='#dceca9';ctx.fill();
     }
-    function syncControl(){control.textContent=playing?T.kurve_stopp:progress>=1?T.kurve_neu:T.kurve_weiter;control.setAttribute('aria-pressed',String(playing))}
+    function syncControl(){control.textContent=playing?T.kurve_stopp:progress>=1?T.kurve_neu:T.kurve_weiter}
     function stop(){if(raf)cancelAnimationFrame(raf);raf=0;playing=false;last=0;syncControl()}
     function loop(now){raf=0;if(!playing||chapter.hidden||panel.hidden)return;if(last)progress=Math.min(1,progress+(now-last)/6000);last=now;draw();if(progress>=1){stop();return}raf=requestAnimationFrame(loop)}
     control.addEventListener('click',()=>{if(playing){stop();return}if(progress>=1)progress=0;playing=true;last=0;syncControl();raf=requestAnimationFrame(loop)});
@@ -288,7 +294,7 @@
      [max,(max+min)/2,min].forEach(v=>{let yy=y(v);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right,yy);ctx.stroke();ctx.fillText(zahl(Number(v.toFixed(2))),left-4,yy)});
      for(let f of [.25,.5,.75,1]){let xx=left+pw*f;ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,top+ph);ctx.stroke()}
      if(showData){ctx.beginPath();for(let i=0;i<N;i++){i?ctx.lineTo(x(i),y(values[i])):ctx.moveTo(x(i),y(values[i]))}ctx.strokeStyle=color;ctx.lineWidth=w<500?1.5:2;ctx.stroke();}
-     if(showTime){ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText('0',left,h);ctx.textAlign='center';[15,30,45].forEach((t,i)=>ctx.fillText(String(t),left+pw*(i+1)/4,h));ctx.textAlign='right';ctx.fillText('60 min',w-right,h)}
+     if(showTime){ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText('0',left,h);ctx.textAlign='center';(pw<220?[15,30]:[15,30,45]).forEach((t,i)=>ctx.fillText(String(t),left+pw*(i+1)/4,h));ctx.textAlign='right';ctx.fillText('60 min',w-right,h)}
     }
     function draw(){if(chapter.hidden)return;
      if(selected===1)curves.forEach((card,i)=>drawGraph(card.querySelector('canvas'),dataCurves[i],-.2,.8,'mV','#dceca9',i===2));
@@ -372,6 +378,9 @@
   const einstieg = document.getElementById('hero-start'), projekt = document.getElementById('hero-projekt');
   const sprachen = [...document.querySelectorAll('.sprachwahl a[data-lang]')];
 
+  // Zurück aus einer Fachseite: der Browser stellt die Leseposition wieder her, dann nicht nach oben springen
+  let zurueck = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+
   function zeige() {
     const h = location.hash, treffer = /^#reise([1-7])$/.exec(h), aktiv = treffer ? alle[treffer[1] - 1] : null;
     alle.forEach(x => { x.k.hidden = x !== aktiv; if (x !== aktiv) x.aus(); });
@@ -388,7 +397,8 @@
       requestAnimationFrame(() => document.querySelector(h).scrollIntoView({ block: 'start' }));
       return;
     }
-    window.scrollTo(0, 0);
+    if (!zurueck) window.scrollTo(0, 0);
+    zurueck = false;
     if (aktiv) { aktiv.zeigen(); aktiv.k.querySelector('h1').focus({ preventScroll: true }); }
     else if (h) (projekt.hidden ? einstieg : projekt).focus({ preventScroll: true });
   }

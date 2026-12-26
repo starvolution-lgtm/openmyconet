@@ -291,3 +291,27 @@ header nav{margin-left:auto}
 @media(max-width:800px){header{position:relative;z-index:10}header nav{order:1;width:100%}}
 /* sehr schmale Handys: Umschaltknöpfe und Jahreszeitenkarten passen auch mit längeren Übersetzungen */
 @media(max-width:360px){#inhalt .scene-tabs{left:10px;right:10px;gap:4px;flex-wrap:wrap;justify-content:flex-end}#inhalt .scene-tabs button{font-size:10px;padding:6px 6px}#chapter5 .season-grid{max-width:calc((max(290px,46svh) - 158px) * 1.5)}#chapter4 .data-stage,#chapter4 .field-panel{padding-top:42px}#chapter4 .rain-visual{height:50svh}#chapter4 .scene{scroll-margin-top:calc(var(--header) + 50svh)}}
+/* Hinweise auf Simulation, erfundene Werte und KI-Bilder nie unter 12px (Nody M5); Tippflächen der Umschaltknöpfe mind. 28px hoch */
+#wege .tile small,#inhalt .hero-bild-hinweis,#myco-compare .compare-caption,#inhalt .plot-head small,#inhalt .plot-foot,#inhalt .field-caption small,#inhalt .field-caption span,#inhalt .vision-tag,#inhalt .vision-caption small{font-size:12px}
+@media(max-width:800px){
+#inhalt .visual-caption,#inhalt .visual-label,#inhalt .electrode-tag,#inhalt .data-top small,#inhalt .data-top span,#inhalt .data-foot,#inhalt .curve-card strong,#inhalt .curve-card strong span,#inhalt .context-track strong,#inhalt .year-stage-top small,#inhalt .year-stage-top span,#inhalt .sample-timeline,#inhalt .plot-panel button,#inhalt .motion-control,#inhalt button.context-toggle,#inhalt .quality-controls button,#inhalt .scene-tabs button{font-size:12px}
+#inhalt .scene-tabs button{padding:6px 8px;min-height:28px;line-height:1.2}
+#inhalt .data-top small,#inhalt .year-stage-top small,#inhalt .plot-head small{letter-spacing:.2px;line-height:1.25}
+#inhalt .data-top span,#inhalt .year-stage-top span,#inhalt .data-foot{line-height:1.25}
+#inhalt .scene-tabs{left:10px;right:10px;flex-wrap:wrap;justify-content:flex-end}
+#inhalt .data-stage,#inhalt .field-panel,#inhalt .year-stage,#inhalt .quality-stage{padding-top:calc(var(--leiste,30px) + 16px)}
+#inhalt .motion-control,#inhalt .vision-tag{top:calc(var(--leiste,30px) + 18px)}
+}
+/* mehr Höhe für die Diagramme, weil die Hinweise jetzt größer sind; bei sehr schmalen Handys spart die einzeilige Navigation den Platz */
+@media(max-width:800px){
+#inhalt .measure-visual{height:50svh;min-height:330px}#inhalt .measure-visual.show-plot{--plot:178px}#chapter3 .scene.scene{scroll-margin-top:calc(var(--header) + max(50svh,330px))}
+#inhalt .rain-visual{height:50svh;min-height:350px}#chapter4 .scene.scene{scroll-margin-top:calc(var(--header) + max(50svh,350px))}
+}
+@media(max-width:360px){header nav{font-size:12.5px;gap:8px;flex-wrap:nowrap}header{padding-top:14px;padding-bottom:12px}
+#inhalt .context-track,#inhalt .curve-card{display:grid;grid-template-columns:98px minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:4px}
+#inhalt .context-track strong,#inhalt .curve-card strong{display:block;line-height:1.2;text-align:left}#inhalt .context-track strong>*,#inhalt .curve-card strong>*{margin-left:0}
+#inhalt .context-track canvas,#inhalt .curve-card canvas{height:100%;min-height:0}
+#inhalt .context-track strong>span+span{white-space:nowrap;margin-left:5px;font-weight:400;color:#b1c6a9}#inhalt .context-track .track-indicator{margin-right:4px;width:8px}
+#inhalt .context-list,#inhalt .curve-list{grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr)}
+}
+@media(max-width:360px){#inhalt .scene-tabs{gap:3px}#inhalt .scene-tabs button{padding:6px 5px}#inhalt .measure-visual{min-height:352px}#chapter3 .scene.scene{scroll-margin-top:calc(var(--header) + max(50svh,352px))}}
