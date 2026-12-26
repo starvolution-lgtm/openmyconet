@@ -210,6 +210,8 @@ Routen + Daten `omn/presse_seite.py` (Blueprint `presse_seite`), PDF `omn/presse
   `app/static/landing/`, Texte in `omn/daten/seiten/landing.json` (`js_…` = Texte für `landing.js`). Alle Texte stehen im
   HTML, `landing.js` blendet nach Adresse (`#reise1` … `#reise7`, `#projekt`, `#wege`, `#themen`) um.
 - Alte Sprungmarken der Startseite (`/#fragen` …) leitet `landing.js` (`FACH_MARKEN`) nach `/startseite` weiter.
+- Schrift in `landing.css` nie unter 12px (Hinweise auf Simulation/KI-Bilder, Nody M5); Regeln am Dateiende, Test
+  `test_hinweise_mindestens_12px`. Nach Textänderungen Kapitel 3 + 4 bei 320px in allen Sprachen ansehen.
 - News-Verweise über Slugs in `landingpage.NEWS`: Artikel in der Seitensprache, sonst der deutsche mit „(auf Deutsch)“.
 - Alle Kurven sind erfunden, alle Bilder KI-generiert: Kennzeichnung nie entfernen (Test). CI prüft mit Schalter an.
 - Diagramme und Knöpfe bei Textänderungen auch bei 320/390 px ansehen (lange Übersetzungen).
