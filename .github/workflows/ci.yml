@@ -39,7 +39,13 @@ jobs:
         run: python -m bandit -r . -x ./venv,./tests,./__pycache__ -ll
 
       - name: pip-audit (Abhaengigkeits-CVEs)
-        run: python -m pip_audit -r requirements.txt
+        # Befristete Ausnahme (Robby, 26.12.2026): CVE-2026-137940, Pillow <= 13.0.0, noch ohne korrigierte Version.
+        # Betrifft nur ImageMath (Division/Modulo, Absturz); weder unser Code noch unsere Pakete rufen es auf.
+        # Ab 15.01.2027 gilt sie nicht mehr. Mit der korrigierten Version (13.1.0 geplant 02.01.) entfernen.
+        run: |
+          AUSNAHME=""
+          if [ "$(date -u +%Y%m%d)" -lt 20270115 ]; then AUSNAHME="--ignore-vuln CVE-2026-137940"; fi
+          python -m pip_audit -r requirements.txt $AUSNAHME
 
   # Geheimnis-Scan (seit 23.10.2026): gitleaks prueft die Commits dieses Pushs
   # (bzw. des PRs) auf eingecheckte Schluessel/Passwoerter. Regeln + Ausnahmen
