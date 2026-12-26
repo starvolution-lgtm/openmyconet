@@ -22,7 +22,7 @@
 <meta id="meta-description" name="description" content="{{ T('meta_beschreibung') }}">
 {{ SEO.sprachen('/', lang) }}
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ website }}/">
+<meta property="og:url" content="{{ website }}/{{ '' if lang == 'de' else '?lang=' ~ lang }}">
 <meta property="og:title" content="{{ T('titel_seite') }}">
 <meta property="og:description" content="{{ T('meta_beschreibung') }}">
 <meta property="og:image" content="{{ website }}/og-image.jpg">

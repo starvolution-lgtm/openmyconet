@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="x-default" href="{{ website }}{{ fachstart() }}">
 <link rel="canonical" href="{{ website }}{{ fachstart() }}{% if request.args.get('lang') in ('en', 'nl', 'fr', 'es') %}?lang={{ request.args.get('lang') }}{% endif %}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ website }}{{ fachstart() }}">
+<meta property="og:url" content="{{ website }}{{ fachstart() }}{{ '' if lang == 'de' else '?lang=' ~ lang }}">
 <meta property="og:title" content="OpenMycoNet — Listen to the Forest">
 <meta property="og:description" content="{{ T('meta_beschreibung') }}">
 <meta property="og:image" content="{{ website }}/og-image.jpg">

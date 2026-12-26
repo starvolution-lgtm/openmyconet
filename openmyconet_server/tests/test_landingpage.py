@@ -98,7 +98,7 @@ def test_an_beide_seiten(an, s):
         assert CANONICAL.findall(html) == [_adresse(pfad, s)]
         assert dict(ALTERNATE.findall(html)) == {**{x: _adresse(pfad, x) for x in SPRACHEN},
                                                  'x-default': _adresse(pfad, 'de')}
-        assert f'<meta property="og:url" content="{adressen.WEBSITE}{pfad}">' in html
+        assert f'<meta property="og:url" content="{_adresse(pfad, s)}">' in html
         assert html.count('<main') == 1 and 'index, follow' in html
 
 
@@ -239,3 +239,9 @@ def test_hinweise_mindestens_12px():
                    '.data-top span', '.data-foot', '.year-stage-top small', '.year-stage-top span'):
         assert klasse in ende, klasse
     assert min(float(g) for g in re.findall(r'font-size:([\d.]+)px', ende)) >= 12
+
+
+def test_messpunkte_erst_nach_dem_platzieren_sichtbar():
+    """K23: Solange das Foto in Kapitel 3 lädt, bleiben die Marken unsichtbar."""
+    assert '#chapter3 .electrode-tag{visibility:hidden}' in STIL
+    assert "tag.style.visibility='visible'" in SKRIPT

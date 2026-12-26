@@ -304,7 +304,7 @@ header nav{margin-left:auto}
 }
 /* mehr Höhe für die Diagramme, weil die Hinweise jetzt größer sind; bei sehr schmalen Handys spart die einzeilige Navigation den Platz */
 @media(max-width:800px){
-#inhalt .measure-visual{height:50svh;min-height:330px}#inhalt .measure-visual.show-plot{--plot:178px}#chapter3 .scene.scene{scroll-margin-top:calc(var(--header) + max(50svh,330px))}
+#inhalt .measure-visual{height:50svh;min-height:368px}#inhalt .measure-visual.show-plot{--plot:178px}#chapter3 .scene.scene{scroll-margin-top:calc(var(--header) + max(50svh,368px))}
 #inhalt .rain-visual{height:50svh;min-height:350px}#chapter4 .scene.scene{scroll-margin-top:calc(var(--header) + max(50svh,350px))}
 }
 @media(max-width:360px){header nav{font-size:12.5px;gap:8px;flex-wrap:nowrap}header{padding-top:14px;padding-bottom:12px}
@@ -314,4 +314,7 @@ header nav{margin-left:auto}
 #inhalt .context-track strong>span+span{white-space:nowrap;margin-left:5px;font-weight:400;color:#b1c6a9}#inhalt .context-track .track-indicator{margin-right:4px;width:8px}
 #inhalt .context-list,#inhalt .curve-list{grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr)}
 }
-@media(max-width:360px){#inhalt .scene-tabs{gap:3px}#inhalt .scene-tabs button{padding:6px 5px}#inhalt .measure-visual{min-height:352px}#chapter3 .scene.scene{scroll-margin-top:calc(var(--header) + max(50svh,352px))}}
+@media(max-width:360px){#inhalt .scene-tabs{gap:3px}#inhalt .scene-tabs button{padding:6px 5px}}
+/* Messpunkte erst zeigen, wenn landing.js sie auf dem geladenen Foto platziert hat (Nody K23); Vision-Hinweis mit Abstand zum Rand (K24) */
+#chapter3 .electrode-tag{visibility:hidden}
+@media(max-width:800px){#chapter6 .vision-tag{right:10px;width:fit-content}}
