@@ -81,9 +81,9 @@
   "start_mehr": {
    "de": "Weitere Einstiege & Themen ↓",
    "en": "More ways in & topics ↓",
-   "nl": "Meer ingangen & thema’s ↓",
-   "fr": "Autres entrées et thèmes ↓",
-   "es": "Más entradas y temas ↓"
+   "nl": "Meer startpunten & thema’s ↓",
+   "fr": "Autres points de départ et thèmes ↓",
+   "es": "Más puntos de partida y temas ↓"
   },
   "projekt_marke": {
    "de": "Verstehen · Das Projekt im Überblick",
@@ -103,15 +103,15 @@
    "de": "OpenMycoNet ist ein offenes Projekt der Bürgerforschung (Citizen Science). Wir untersuchen mögliche Zusammenhänge zwischen elektrischen Veränderungen im Boden, Pilzgeflechten und ihrer Umwelt.",
    "en": "OpenMycoNet is an open citizen science project. We are investigating possible relationships between electrical changes in the soil, fungal networks and their environment.",
    "nl": "OpenMycoNet is een open project voor burgerwetenschap (citizen science). We onderzoeken mogelijke verbanden tussen elektrische veranderingen in de bodem, schimmelnetwerken en hun omgeving.",
-   "fr": "OpenMycoNet est un projet ouvert de science citoyenne (citizen science). Nous étudions des liens possibles entre les variations électriques dans le sol, les réseaux fongiques et leur environnement.",
+   "fr": "OpenMycoNet est un projet ouvert de science participative (citizen science). Nous étudions des liens possibles entre les variations électriques dans le sol, les réseaux fongiques et leur environnement.",
    "es": "OpenMycoNet es un proyecto abierto de ciencia ciudadana (citizen science). Investigamos posibles relaciones entre los cambios eléctricos en el suelo, las redes fúngicas y su entorno."
   },
   "projekt_text2": {
    "de": "BioComm soll Spannungen zusammen mit Umweltgrößen direkt im natürlichen Lebensraum erfassen. Das Datenlabor arbeitet bereits mit ausdrücklich gekennzeichneten Simulationsdaten. Erst echte, überprüfte Messdaten können zeigen, was sich daraus lernen lässt.",
    "en": "BioComm is intended to record voltages together with environmental quantities directly in the natural habitat. The data lab already works with explicitly labelled simulation data. Only real, verified measurement data can show what can be learned from them.",
-   "nl": "BioComm moet spanningen samen met omgevingsgrootheden rechtstreeks in de natuurlijke leefomgeving registreren. Het datalab werkt al met uitdrukkelijk gemarkeerde simulatiegegevens. Pas echte, gecontroleerde meetgegevens kunnen laten zien wat daaruit te leren valt.",
-   "fr": "BioComm doit enregistrer des tensions en même temps que des grandeurs environnementales, directement dans le milieu naturel. Le laboratoire de données travaille déjà avec des données de simulation expressément signalées. Seules des données de mesure réelles et vérifiées pourront montrer ce que l’on peut en apprendre.",
-   "es": "BioComm debe registrar voltajes junto con magnitudes ambientales directamente en el hábitat natural. El laboratorio de datos ya trabaja con datos de simulación señalados expresamente. Solo los datos de medición reales y verificados podrán mostrar qué se puede aprender de ellos."
+   "nl": "BioComm is bedoeld om spanningen samen met omgevingsgrootheden rechtstreeks in de natuurlijke leefomgeving te registreren. Het datalab werkt al met uitdrukkelijk gemarkeerde simulatiegegevens. Pas echte, gecontroleerde meetgegevens kunnen laten zien wat daaruit te leren valt.",
+   "fr": "BioComm est conçu pour enregistrer des tensions en même temps que des grandeurs environnementales, directement dans le milieu naturel. Le laboratoire de données travaille déjà avec des données de simulation expressément signalées. Seules des données de mesure réelles et vérifiées pourront montrer ce que l’on peut en apprendre.",
+   "es": "BioComm está pensado para registrar tensiones eléctricas junto con magnitudes ambientales directamente en el hábitat natural. El laboratorio de datos ya trabaja con datos de simulación señalados expresamente. Solo los datos de medición reales y verificados podrán mostrar qué se puede aprender de ellos."
   },
   "projekt_knopf": {
    "de": "BioComm kennenlernen ↗",
@@ -137,9 +137,9 @@
   "projekt_andere": {
    "de": "Anderen Einstieg wählen ↓",
    "en": "Choose a different way in ↓",
-   "nl": "Een andere ingang kiezen ↓",
-   "fr": "Choisir une autre entrée ↓",
-   "es": "Elegir otra entrada ↓"
+   "nl": "Een ander startpunt kiezen ↓",
+   "fr": "Choisir un autre point de départ ↓",
+   "es": "Elegir otro punto de partida ↓"
   },
   "bild_hinweis": {
    "de": "Illustration · Lichtimpulse frei dargestellt",
@@ -151,9 +151,9 @@
   "wege_titel": {
    "de": "Welcher Einstieg passt zu dir?",
    "en": "Which way in suits you?",
-   "nl": "Welke ingang past bij jou?",
-   "fr": "Quelle entrée te convient ?",
-   "es": "¿Qué entrada va contigo?"
+   "nl": "Welk startpunt past bij jou?",
+   "fr": "Quel point de départ te convient ?",
+   "es": "¿Qué punto de partida te conviene?"
   },
   "wege_text": {
    "de": "Du bestimmst selbst, wie tief du einsteigen möchtest. Du kannst jederzeit den Weg wechseln.",
@@ -221,9 +221,9 @@
   "weg3_marke": {
    "de": "Fachlicher Einstieg",
    "en": "Specialist entry point",
-   "nl": "Vakinhoudelijke ingang",
-   "fr": "Entrée spécialisée",
-   "es": "Entrada especializada"
+   "nl": "Voor vakmensen",
+   "fr": "Pour les spécialistes",
+   "es": "Para especialistas"
   },
   "weg3_titel": {
    "de": "Ich möchte ins Detail.",
@@ -234,7 +234,7 @@
   },
   "weg3_text": {
    "de": "Direkt zur vollständigen Website: wissenschaftliche Grundlagen, Forschungsfragen, Messtechnik und Datenlabor.",
-   "en": "Straight to the complete website: scientific background, research questions, measuring technology and data lab.",
+   "en": "Straight to the complete website: scientific background, research questions, measurement technology and data lab.",
    "nl": "Direct naar de volledige website: wetenschappelijke basis, onderzoeksvragen, meettechniek en datalab.",
    "fr": "Directement vers le site complet : bases scientifiques, questions de recherche, technique de mesure et laboratoire de données.",
    "es": "Directamente al sitio web completo: fundamentos científicos, preguntas de investigación, técnica de medición y laboratorio de datos."
@@ -283,7 +283,7 @@
   },
   "kapitel_5": {
    "de": "Das simulierte Messjahr",
-   "en": "The simulated measuring year",
+   "en": "The simulated year of measurements",
    "nl": "Het gesimuleerde meetjaar",
    "fr": "L’année de mesure simulée",
    "es": "El año de medición simulado"
@@ -339,7 +339,7 @@
   },
   "thema_hardware": {
    "de": "Hardware & Messtechnik",
-   "en": "Hardware & measuring technology",
+   "en": "Hardware & measurement technology",
    "nl": "Hardware & meettechniek",
    "fr": "Matériel & technique de mesure",
    "es": "Hardware y técnica de medición"
@@ -423,7 +423,7 @@
   },
   "news1_knopf": {
    "de": "Zum Messjahr ↗",
-   "en": "To the measuring year ↗",
+   "en": "To the year of measurements ↗",
    "nl": "Naar het meetjaar ↗",
    "fr": "Vers l’année de mesure ↗",
    "es": "Al año de medición ↗"
@@ -671,7 +671,7 @@
    "en": "Voltage changes can be measured.",
    "nl": "Spanningsveranderingen kunnen worden gemeten.",
    "fr": "Les variations de tension peuvent être mesurées.",
-   "es": "Los cambios de voltaje se pueden medir."
+   "es": "Los cambios de tensión se pueden medir."
   },
   "js_k3_titel_1": {
    "de": "Zwei Elektroden",
@@ -717,7 +717,7 @@
   },
   "js_quiz_richtig": {
    "de": "Nicht entscheidbar.",
-   "en": "Cannot be decided.",
+   "en": "Cannot be determined.",
    "nl": "Niet te bepalen.",
    "fr": "Impossible à déterminer.",
    "es": "No se puede determinar."
@@ -818,7 +818,7 @@
    "en": "Simulated voltage curve over 24 hours",
    "nl": "Gesimuleerd spanningsverloop over 24 uur",
    "fr": "Évolution simulée de la tension sur 24 heures",
-   "es": "Evolución simulada del voltaje durante 24 horas"
+   "es": "Evolución simulada de la tensión durante 24 horas"
   },
   "js_luecke_titel": {
    "de": "Aufzeichnungslücke.",
@@ -839,7 +839,7 @@
    "en": "Simulated voltage curve with a visible recording gap",
    "nl": "Gesimuleerd spanningsverloop met zichtbaar ontbrekende meetgegevens",
    "fr": "Évolution simulée de la tension avec une lacune d’enregistrement visible",
-   "es": "Evolución simulada del voltaje con una laguna de registro visible"
+   "es": "Evolución simulada de la tensión con una laguna de registro visible"
   },
   "js_v_boden": {
    "de": "Boden mit Pilzfäden",
@@ -1145,9 +1145,9 @@
   "k1_28": {
    "de": "← Alle Einstiege",
    "en": "← All entry points",
-   "nl": "← Alle ingangen",
-   "fr": "← Toutes les entrées",
-   "es": "← Todas las entradas"
+   "nl": "← Alle startpunten",
+   "fr": "← Tous les points de départ",
+   "es": "← Todos los puntos de partida"
   },
   "k1_29": {
    "de": "Zur ausführlichen Website ↗",
@@ -1553,7 +1553,7 @@
    "en": "Voltage changes can be recorded in fungal networks.",
    "nl": "In schimmelnetwerken kunnen spanningsveranderingen worden vastgelegd.",
    "fr": "On peut enregistrer des variations de tension dans les réseaux fongiques.",
-   "es": "En las redes fúngicas se pueden registrar cambios de voltaje."
+   "es": "En las redes fúngicas se pueden registrar cambios de tensión."
   },
   "k3_09": {
    "de": "KI-generierte Illustration<br>Hypothetischer Versuchsaufbau",
@@ -1594,7 +1594,7 @@
    "de": "Simulation · keine Pilzmessung",
    "en": "Simulation · not a fungal measurement",
    "nl": "Simulatie · geen meting aan een schimmel",
-   "fr": "Simulation · pas une mesure sur champignon",
+   "fr": "Simulation · aucune mesure sur un champignon",
    "es": "Simulación · no es una medición de hongos"
   },
   "k3_15": {
@@ -1609,14 +1609,14 @@
    "en": "Schematic curve of artificially generated voltage values over time",
    "nl": "Schematische curve van kunstmatig gegenereerde spanningswaarden in de tijd",
    "fr": "Courbe schématique de valeurs de tension générées artificiellement au fil du temps",
-   "es": "Curva esquemática de valores de voltaje generados artificialmente a lo largo del tiempo"
+   "es": "Curva esquemática de valores de tensión generados artificialmente a lo largo del tiempo"
   },
   "k3_17": {
    "de": "Erfundene Beispielwerte · Zeit und Spannungswerte dienen nur der Veranschaulichung.",
    "en": "Invented sample values · time and voltage values are for illustration only.",
    "nl": "Verzonnen voorbeeldwaarden · tijd en spanningswaarden dienen alleen ter illustratie.",
    "fr": "Valeurs d’exemple inventées · le temps et les tensions servent uniquement d’illustration.",
-   "es": "Valores de ejemplo inventados · el tiempo y los voltajes solo sirven de ilustración."
+   "es": "Valores de ejemplo inventados · el tiempo y los valores de tensión solo sirven de ilustración."
   },
   "k3_18": {
    "de": "Entdecken · Kapitel 3",
@@ -1644,7 +1644,7 @@
    "en": "In fungi, scientists can measure changes in electrical voltage. In many cases, the biological meaning of such changes is still an open question.",
    "nl": "Bij schimmels kunnen wetenschappers veranderingen in elektrische spanning meten. Welke biologische betekenis zulke veranderingen hebben, is in veel gevallen nog onduidelijk.",
    "fr": "Chez les champignons, les scientifiques peuvent mesurer des variations de tension électrique. Dans de nombreux cas, la signification biologique de ces variations reste ouverte.",
-   "es": "En los hongos, los científicos pueden medir cambios de voltaje eléctrico. En muchos casos, el significado biológico de esos cambios sigue siendo una cuestión abierta."
+   "es": "En los hongos, los científicos pueden medir cambios de tensión eléctrica. En muchos casos, el significado biológico de esos cambios sigue siendo una cuestión abierta."
   },
   "k3_22": {
    "de": "Mit OpenMycoNet möchten wir genau dort weiterforschen.",
@@ -1672,7 +1672,7 @@
    "en": "Imagine two fine measuring contacts in the same substrate. They are called electrodes. A suitable measuring device records the electrical voltage between the two points.",
    "nl": "Stel je twee fijne meetcontacten in hetzelfde substraat voor. Ze heten elektroden. Een geschikt meetapparaat registreert de elektrische spanning tussen beide punten.",
    "fr": "Imagine deux fins contacts de mesure dans le même substrat. On les appelle des électrodes. Un appareil adapté enregistre la tension électrique entre les deux points.",
-   "es": "Imagina dos finos contactos de medición en el mismo sustrato. Se llaman electrodos. Un aparato adecuado registra el voltaje eléctrico entre ambos puntos."
+   "es": "Imagina dos finos contactos de medición en el mismo sustrato. Se llaman electrodos. Un aparato adecuado registra la tensión eléctrica entre ambos puntos."
   },
   "k3_26": {
    "de": "Wiederholen wir die Messung über längere Zeit, entsteht eine Kurve. Schon sehr kleine Veränderungen können darin sichtbar werden.",
@@ -1693,7 +1693,7 @@
    "en": "A millivolt is one thousandth of a volt. It is a unit of electrical voltage. The curve shown is purely an invented example.",
    "nl": "Een millivolt is een duizendste volt. Dat is een eenheid voor elektrische spanning. De getoonde curve is uitsluitend een verzonnen voorbeeld.",
    "fr": "Un millivolt est un millième de volt. C’est une unité de tension électrique. La courbe affichée est uniquement un exemple inventé.",
-   "es": "Un milivoltio es la milésima parte de un voltio. Es una unidad de voltaje eléctrico. La curva mostrada es solo un ejemplo inventado."
+   "es": "Un milivoltio es la milésima parte de un voltio. Es una unidad de tensión eléctrica. La curva mostrada es solo un ejemplo inventado."
   },
   "k3_29": {
    "de": "Was verrät uns eine Kurve? ↓",
@@ -1819,7 +1819,7 @@
    "en": "Experiment · simulated voltages",
    "nl": "Experiment · gesimuleerde spanningen",
    "fr": "Expérience · tensions simulées",
-   "es": "Experimento · voltajes simulados"
+   "es": "Experimento · tensiones simuladas"
   },
   "k4_09": {
    "de": "Wähle eine Kurve",
@@ -1881,8 +1881,8 @@
    "de": "Alle Größen frei erfunden",
    "en": "All quantities entirely invented",
    "nl": "Alle grootheden volledig verzonnen",
-   "fr": "Toutes les grandeurs sont inventées",
-   "es": "Todas las magnitudes son inventadas"
+   "fr": "Toutes les grandeurs sont entièrement inventées",
+   "es": "Todas las magnitudes son totalmente inventadas"
   },
   "k4_18": {
    "de": "Zusatzmessungen einblenden",
@@ -1910,14 +1910,14 @@
    "en": "Voltage",
    "nl": "Spanning",
    "fr": "Tension",
-   "es": "Voltaje"
+   "es": "Tensión"
   },
   "k4_22": {
    "de": "Erfundener Spannungsverlauf mit einem Anstieg",
    "en": "Invented voltage curve with a rise",
    "nl": "Verzonnen spanningsverloop met een stijging",
    "fr": "Évolution inventée de la tension avec une hausse",
-   "es": "Evolución inventada del voltaje con un aumento"
+   "es": "Evolución inventada de la tensión con un aumento"
   },
   "k4_24": {
    "de": "Vol.-%",
@@ -2071,7 +2071,7 @@
    "en": "Imagine that our voltage measurement changes at the same time. Is a fungus reacting to the rain? Is the electrical conductivity of the soil changing? Or has the contact of an electrode changed?",
    "nl": "Stel je voor dat onze spanningsmeting op hetzelfde moment verandert. Reageert een schimmel op de regen? Verandert het elektrische geleidingsvermogen van de bodem? Of is het contact van een elektrode veranderd?",
    "fr": "Imagine qu’au même moment, notre mesure de tension change. Un champignon réagit-il à la pluie ? La conductivité électrique du sol change-t-elle ? Ou le contact d’une électrode s’est-il modifié ?",
-   "es": "Imagina que al mismo tiempo cambia nuestra medición de voltaje. ¿Reacciona un hongo a la lluvia? ¿Cambia la conductividad eléctrica del suelo? ¿O ha cambiado el contacto de un electrodo?"
+   "es": "Imagina que al mismo tiempo cambia nuestra medición de tensión. ¿Reacciona un hongo a la lluvia? ¿Cambia la conductividad eléctrica del suelo? ¿O ha cambiado el contacto de un electrodo?"
   },
   "k4_47": {
    "de": "Schauen wir uns die Schwierigkeit selbst an.",
@@ -2099,7 +2099,7 @@
    "en": "We have created three entirely invented voltage curves. All of them show a similar rise. What cause would you suspect?",
    "nl": "We hebben drie volledig verzonnen spanningsverlopen gemaakt. Ze laten allemaal een vergelijkbare stijging zien. Welke oorzaak zou jij vermoeden?",
    "fr": "Nous avons créé trois évolutions de tension entièrement inventées. Toutes montrent une hausse semblable. Quelle cause supposerais-tu ?",
-   "es": "Hemos creado tres evoluciones de voltaje totalmente inventadas. Todas muestran un aumento parecido. ¿Qué causa sospecharías?"
+   "es": "Hemos creado tres evoluciones de tensión totalmente inventadas. Todas muestran un aumento parecido. ¿Qué causa sospecharías?"
   },
   "k4_51": {
    "de": "Was könnte Kurve A erklären?",
@@ -2124,7 +2124,7 @@
   },
   "k4_54": {
    "de": "Nicht entscheidbar",
-   "en": "Cannot be decided",
+   "en": "Cannot be determined",
    "nl": "Niet te bepalen",
    "fr": "Impossible à déterminer",
    "es": "No se puede determinar"
@@ -2155,7 +2155,7 @@
    "en": "We measure more than voltage.",
    "nl": "We meten meer dan spanning.",
    "fr": "Nous mesurons plus que la tension.",
-   "es": "Medimos más que el voltaje."
+   "es": "Medimos más que la tensión."
   },
   "k4_59": {
    "de": "Eine zeitgleiche Messung von Feuchtigkeit, Temperatur und weiteren Umweltgrößen kann uns helfen, mögliche Zusammenhänge zu erkennen. Daneben müssen wir Messkontakte überprüfen und geeignete Kontrollen einsetzen.",
@@ -2169,14 +2169,14 @@
    "en": "In this invented example, voltage and soil moisture rise at about the same time. That points to a possible relationship. It does not yet show why the voltage changed.",
    "nl": "In dit verzonnen voorbeeld stijgen de spanning en de bodemvochtigheid ongeveer tegelijkertijd. Dat wijst op een mogelijk verband. Het laat nog niet zien waarom de spanning is veranderd.",
    "fr": "Dans cet exemple inventé, la tension et l’humidité du sol augmentent à peu près en même temps. C’est l’indice d’un lien possible. Cela ne montre pas encore pourquoi la tension a changé.",
-   "es": "En este ejemplo inventado, el voltaje y la humedad del suelo aumentan más o menos al mismo tiempo. Es un indicio de una posible relación. Todavía no muestra por qué ha cambiado el voltaje."
+   "es": "En este ejemplo inventado, la tensión y la humedad del suelo aumentan más o menos al mismo tiempo. Es un indicio de una posible relación. Todavía no muestra por qué ha cambiado la tensión."
   },
   "k4_61": {
    "de": "BioComm soll auch die CO₂-Konzentration in der Luft oberhalb des Bodens erfassen. Der Boden gibt durch die Atmung von Wurzeln, Pilzen und anderen Organismen CO₂ ab. Wind und weitere Einflüsse verändern die gemessene Konzentration. Sie ist daher eine ergänzende Umweltgröße, kein direktes Maß für die Kohlenstoffspeicherung.",
    "en": "BioComm is also intended to record the CO₂ concentration in the air above the soil. The soil releases CO₂ through the respiration of roots, fungi and other organisms. Wind and other influences change the measured concentration. It is therefore a supplementary environmental quantity, not a direct measure of carbon storage.",
-   "nl": "BioComm moet ook de CO₂-concentratie in de lucht boven de bodem registreren. De bodem geeft CO₂ af door de ademhaling van wortels, schimmels en andere organismen. Wind en andere invloeden veranderen de gemeten concentratie. Ze is daarom een aanvullende omgevingsgrootheid, geen directe maat voor koolstofopslag.",
-   "fr": "BioComm doit aussi enregistrer la concentration de CO₂ dans l’air au-dessus du sol. Le sol libère du CO₂ par la respiration des racines, des champignons et d’autres organismes. Le vent et d’autres influences modifient la concentration mesurée. Il s’agit donc d’une grandeur environnementale complémentaire, et non d’une mesure directe du stockage de carbone.",
-   "es": "BioComm también debe registrar la concentración de CO₂ en el aire por encima del suelo. El suelo libera CO₂ por la respiración de raíces, hongos y otros organismos. El viento y otras influencias modifican la concentración medida. Por eso es una magnitud ambiental complementaria, no una medida directa del almacenamiento de carbono."
+   "nl": "BioComm is ook bedoeld om de CO₂-concentratie in de lucht boven de bodem te registreren. De bodem geeft CO₂ af door de ademhaling van wortels, schimmels en andere organismen. Wind en andere invloeden veranderen de gemeten concentratie. Ze is daarom een aanvullende omgevingsgrootheid, geen directe maat voor koolstofopslag.",
+   "fr": "BioComm est aussi conçu pour enregistrer la concentration de CO₂ dans l’air au-dessus du sol. Le sol libère du CO₂ par la respiration des racines, des champignons et d’autres organismes. Le vent et d’autres influences modifient la concentration mesurée. Il s’agit donc d’une grandeur environnementale complémentaire, et non d’une mesure directe du stockage de carbone.",
+   "es": "BioComm también está pensado para registrar la concentración de CO₂ en el aire por encima del suelo. El suelo libera CO₂ por la respiración de raíces, hongos y otros organismos. El viento y otras influencias modifican la concentración medida. Por eso es una magnitud ambiental complementaria, no una medida directa del almacenamiento de carbono."
   },
   "k4_62": {
    "de": "Genau für diese Herausforderung entwickeln wir unser Messsystem BioComm und das dazugehörige Datenlabor.",
@@ -2372,14 +2372,14 @@
    "en": "Sample voltage curve · mV",
    "nl": "Voorbeeld van een spanningsverloop · mV",
    "fr": "Exemple d’évolution de la tension · mV",
-   "es": "Ejemplo de evolución del voltaje · mV"
+   "es": "Ejemplo de evolución de la tensión · mV"
   },
   "k5_18": {
    "de": "Simulierter Spannungsverlauf über 24 Stunden",
    "en": "Simulated voltage curve over 24 hours",
    "nl": "Gesimuleerd spanningsverloop over 24 uur",
    "fr": "Évolution simulée de la tension sur 24 heures",
-   "es": "Evolución simulada del voltaje durante 24 horas"
+   "es": "Evolución simulada de la tensión durante 24 horas"
   },
   "k5_19": {
    "de": "Vollständige Reihe.",
@@ -2397,7 +2397,7 @@
   },
   "k5_21": {
    "de": "Messjahr erkunden",
-   "en": "Explore the measuring year",
+   "en": "Explore the year of measurements",
    "nl": "Het meetjaar verkennen",
    "fr": "Explorer l’année de mesure",
    "es": "Explorar el año de medición"
@@ -2439,7 +2439,7 @@
   },
   "k5_27": {
    "de": "Um unsere Software auf diese Aufgabe vorzubereiten, haben wir bereits ein vollständiges Messjahr am Computer nachgebildet. So können wir die Datenverarbeitung und die Werkzeuge prüfen, bevor die ersten echten Messdaten unserer Stationen eintreffen.",
-   "en": "To prepare our software for this task, we have already recreated a complete measuring year on the computer. This lets us test the data processing and the tools before the first real measurement data from our stations arrive.",
+   "en": "To prepare our software for this task, we have already recreated a complete year of measurements on the computer. This lets us test the data processing and the tools before the first real measurement data from our stations arrive.",
    "nl": "Om onze software op deze taak voor te bereiden, hebben we al een volledig meetjaar op de computer nagebootst. Zo kunnen we de dataverwerking en de hulpmiddelen testen voordat de eerste echte meetgegevens van onze stations binnenkomen.",
    "fr": "Pour préparer notre logiciel à cette tâche, nous avons déjà reconstitué une année de mesure complète sur ordinateur. Nous pouvons ainsi vérifier le traitement des données et les outils avant l’arrivée des premières données réelles de nos stations.",
    "es": "Para preparar nuestro software para esta tarea, ya hemos recreado en el ordenador un año completo de medición. Así podemos comprobar el procesamiento de datos y las herramientas antes de que lleguen los primeros datos reales de nuestras estaciones."
@@ -2495,7 +2495,7 @@
   },
   "k5_35": {
    "de": "Was steckt in unserem simulierten Messjahr?",
-   "en": "What does our simulated measuring year contain?",
+   "en": "What does our simulated year of measurements contain?",
    "nl": "Wat zit er in ons gesimuleerde meetjaar?",
    "fr": "Que contient notre année de mesure simulée ?",
    "es": "¿Qué contiene nuestro año de medición simulado?"
@@ -2509,7 +2509,7 @@
   },
   "k5_37": {
    "de": "Mehr über das simulierte Messjahr ↗",
-   "en": "More about the simulated measuring year ↗",
+   "en": "More about the simulated year of measurements ↗",
    "nl": "Meer over het gesimuleerde meetjaar ↗",
    "fr": "En savoir plus sur l’année de mesure simulée ↗",
    "es": "Más sobre el año de medición simulado ↗"
@@ -2623,14 +2623,14 @@
    "de": "Probe 1",
    "en": "Sample 1",
    "nl": "Monster 1",
-   "fr": "Échantillon 1",
+   "fr": "Prélèvement 1",
    "es": "Muestra 1"
   },
   "k6_14": {
    "de": "Probe 2",
    "en": "Sample 2",
    "nl": "Monster 2",
-   "fr": "Échantillon 2",
+   "fr": "Prélèvement 2",
    "es": "Muestra 2"
   },
   "k6_15": {
@@ -2813,7 +2813,7 @@
    "en": "Additional long-term information could help to identify interesting periods and to plan soil samples or studies of carbon storage more precisely. Neither a voltage nor the CO₂ concentration above the soil alone can determine how much carbon the soil stores.",
    "nl": "Aanvullende langetermijninformatie zou kunnen helpen om interessante perioden te herkennen en bodemmonsters of onderzoek naar koolstofopslag gerichter te plannen. Noch uit een spanning, noch uit de CO₂-concentratie boven de bodem valt op zichzelf af te leiden hoeveel koolstof de bodem opslaat.",
    "fr": "Des informations supplémentaires sur le long terme pourraient aider à repérer des périodes intéressantes et à planifier plus précisément les prélèvements ou les études sur le stockage du carbone. Ni une tension ni la concentration de CO₂ au-dessus du sol ne permettent à elles seules de déterminer la quantité de carbone stockée dans le sol.",
-   "es": "Una información adicional a largo plazo podría ayudar a reconocer periodos interesantes y a planificar con más precisión muestras de suelo o estudios sobre el almacenamiento de carbono. Ni un voltaje ni la concentración de CO₂ sobre el suelo permiten por sí solos determinar cuánto carbono almacena el suelo."
+   "es": "Una información adicional a largo plazo podría ayudar a reconocer periodos interesantes y a planificar con más precisión muestras de suelo o estudios sobre el almacenamiento de carbono. Ni una tensión ni la concentración de CO₂ sobre el suelo permiten por sí solas determinar cuánto carbono almacena el suelo."
   },
   "k6_41": {
    "de": "Wie reagiert ein Lebensraum? ↓",
@@ -2959,7 +2959,7 @@
    "de": "OpenMycoNet ist ein offenes Projekt der Bürgerforschung (Citizen Science). Du brauchst weder eine wissenschaftliche Ausbildung noch besondere Vorkenntnisse, um die Entwicklung zu verfolgen oder dich einzubringen.",
    "en": "OpenMycoNet is an open citizen science project. You need neither scientific training nor any particular prior knowledge to follow its development or to get involved.",
    "nl": "OpenMycoNet is een open project voor burgerwetenschap (citizen science). Je hebt geen wetenschappelijke opleiding of bijzondere voorkennis nodig om de ontwikkeling te volgen of zelf iets bij te dragen.",
-   "fr": "OpenMycoNet est un projet ouvert de science citoyenne (citizen science). Tu n’as besoin ni d’une formation scientifique ni de connaissances particulières pour suivre son évolution ou t’impliquer.",
+   "fr": "OpenMycoNet est un projet ouvert de science participative (citizen science). Tu n’as besoin ni d’une formation scientifique ni de connaissances particulières pour suivre son évolution ou t’impliquer.",
    "es": "OpenMycoNet es un proyecto abierto de ciencia ciudadana (citizen science). No necesitas formación científica ni conocimientos previos especiales para seguir su desarrollo o participar."
   },
   "k7_13": {
@@ -2992,7 +2992,7 @@
   },
   "k7_17": {
    "de": "Beschäftigst du dich mit Biologie, Bodenkunde oder anderen Forschungsgebieten? Entdecke unsere offenen Fragen und welche Erkenntnisse wir suchen.",
-   "en": "Do you work with biology, soil science or other fields of research? Discover our open questions and the findings we are looking for.",
+   "en": "Do you work in biology, soil science or another field of research? Discover our open questions and the findings we are looking for.",
    "nl": "Houd je je bezig met biologie, bodemkunde of andere onderzoeksgebieden? Ontdek onze open vragen en naar welke inzichten we zoeken.",
    "fr": "Tu t’intéresses à la biologie, à la science du sol ou à d’autres domaines de recherche ? Découvre nos questions ouvertes et les connaissances que nous recherchons.",
    "es": "¿Te dedicas a la biología, la edafología u otros campos de investigación? Descubre nuestras preguntas abiertas y qué conocimientos buscamos."
@@ -3006,7 +3006,7 @@
   },
   "k7_19": {
    "de": "Messtechnik entdecken",
-   "en": "Discover measuring technology",
+   "en": "Discover measurement technology",
    "nl": "Meettechniek ontdekken",
    "fr": "Découvrir la technique de mesure",
    "es": "Descubrir la técnica de medición"
@@ -3050,13 +3050,13 @@
    "de": "Selbst eine Messstation betreuen",
    "en": "Look after a measuring station yourself",
    "nl": "Zelf een meetstation beheren",
-   "fr": "T’occuper toi-même d’une station de mesure",
+   "fr": "Gérer ta propre station de mesure",
    "es": "Encargarte de una estación de medición"
   },
   "k7_26": {
    "de": "Du hast einen geeigneten Garten, ein Waldstück oder eine andere Messfläche? Du kannst dich schon bewerben. Einsatzbereite Geräte stehen noch nicht zur Verfügung.",
    "en": "Do you have a suitable garden, a piece of woodland or another place for measuring? You can already apply. Devices ready for use are not yet available.",
-   "nl": "Heb je een geschikte tuin, een stuk bos of een andere meetplek? Je kunt je al aanmelden. Gebruiksklare apparaten zijn nog niet beschikbaar.",
+   "nl": "Heb je een geschikte tuin, een stuk bos of een andere meetplek? Je kunt je nu al kandidaat stellen. Gebruiksklare apparaten zijn nog niet beschikbaar.",
    "fr": "Tu as un jardin adapté, une parcelle de forêt ou un autre terrain de mesure ? Tu peux déjà poser ta candidature. Aucun appareil prêt à l’emploi n’est encore disponible.",
    "es": "¿Tienes un jardín adecuado, una parcela de bosque u otro terreno para medir? Ya puedes presentar tu solicitud. Todavía no hay equipos listos para usar."
   },
@@ -3079,7 +3079,7 @@
    "en": "Help make independent research possible. Companies can also support OpenMycoNet as a Sporist.",
    "nl": "Help mee onafhankelijk onderzoek mogelijk te maken. Bedrijven kunnen OpenMycoNet ook als Sporist ondersteunen.",
    "fr": "Aide à rendre possible une recherche indépendante. Les entreprises peuvent aussi soutenir OpenMycoNet en tant que Sporist.",
-   "es": "Ayuda a hacer posible una investigación independiente. Las empresas también pueden apoyar OpenMycoNet como Sporist."
+   "es": "Ayuda a hacer posible una investigación independiente. Las empresas también pueden apoyar a OpenMycoNet como Sporist."
   },
   "k7_30": {
    "de": "Zu den Beteiligungswegen",
