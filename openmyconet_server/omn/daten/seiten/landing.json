@@ -823,7 +823,7 @@
   "js_luecke_titel": {
    "de": "Aufzeichnungslücke.",
    "en": "Recording gap.",
-   "nl": "Registratiegat.",
+   "nl": "Ontbrekende meetgegevens.",
    "fr": "Lacune d’enregistrement.",
    "es": "Laguna de registro."
   },
@@ -837,7 +837,7 @@
   "js_luecke_aria": {
    "de": "Simulierter Spannungsverlauf mit sichtbarer Aufzeichnungslücke",
    "en": "Simulated voltage curve with a visible recording gap",
-   "nl": "Gesimuleerd spanningsverloop met een zichtbaar registratiegat",
+   "nl": "Gesimuleerd spanningsverloop met zichtbaar ontbrekende meetgegevens",
    "fr": "Évolution simulée de la tension avec une lacune d’enregistrement visible",
    "es": "Evolución simulada del voltaje con una laguna de registro visible"
   },
@@ -936,7 +936,7 @@
    "de": "Pilzfäden dringen in die Wurzel ein und bilden bäumchenartige Verzweigungen in Wurzelrindenzellen. Die Pflanze umgibt diese Verzweigungen mit einer eigenen Membran. Dort werden Stoffe ausgetauscht.",
    "en": "Fungal threads enter the root and form tree-like branches within cells of the root cortex. The plant surrounds these branches with a membrane of its own. Substances are exchanged there.",
    "nl": "Schimmeldraden dringen de wortel binnen en vormen boomvormige vertakkingen in cellen van de wortelschors. De plant omgeeft deze vertakkingen met een eigen membraan. Daar worden stoffen uitgewisseld.",
-   "fr": "Des filaments fongiques pénètrent dans la racine et forment des ramifications en forme d’arbuste dans les cellules du cortex racinaire. La plante entoure ces ramifications de sa propre membrane. C’est là que les substances sont échangées.",
+   "fr": "Des filaments fongiques pénètrent dans la racine et forment des ramifications en forme de petits arbres dans les cellules du cortex racinaire. La plante entoure ces ramifications de sa propre membrane. C’est là que les substances sont échangées.",
    "es": "Los filamentos del hongo penetran en la raíz y forman ramificaciones en forma de arbolito dentro de células de la corteza de la raíz. La planta rodea estas ramificaciones con una membrana propia. Allí se intercambian sustancias."
   },
   "js_v_am_beispiele": {
@@ -1585,7 +1585,7 @@
   },
   "k3_13": {
    "de": "Messkurve",
-   "en": "Measured curve",
+   "en": "Voltage curve",
    "nl": "Meetcurve",
    "fr": "Courbe",
    "es": "Curva"
@@ -2211,7 +2211,7 @@
    "en": "In the field, we can study electrical changes in the natural interplay of soil, fungi, plants and weather. Long-term measurements also record changes between individual soil samples – in rain, drought and through the changing seasons. With several measuring sites, we want to test whether similar patterns also appear under different conditions.",
    "nl": "In het veld kunnen we elektrische veranderingen onderzoeken in het natuurlijke samenspel van bodem, schimmels, planten en weer. Langdurige metingen registreren ook veranderingen tussen afzonderlijke bodemmonsters – bij regen, droogte en de wisseling van de seizoenen. Met meerdere meetlocaties willen we nagaan of vergelijkbare patronen ook onder verschillende omstandigheden optreden.",
    "fr": "Sur le terrain, nous pouvons étudier les variations électriques dans l’interaction naturelle du sol, des champignons, des plantes et de la météo. Les mesures de longue durée enregistrent aussi les changements entre deux prélèvements de sol – par temps de pluie, de sécheresse et au fil des saisons. Avec plusieurs sites de mesure, nous voulons vérifier si des motifs semblables apparaissent aussi dans des conditions différentes.",
-   "es": "En el campo podemos estudiar los cambios eléctricos en la interacción natural entre suelo, hongos, plantas y clima. Las mediciones a largo plazo también registran cambios entre una muestra de suelo y otra: con lluvia, sequía y el paso de las estaciones. Con varios lugares de medición queremos comprobar si aparecen patrones similares también en condiciones distintas."
+   "es": "En el campo podemos estudiar los cambios eléctricos en la interacción natural entre suelo, hongos, plantas y condiciones meteorológicas. Las mediciones a largo plazo también registran cambios entre una muestra de suelo y otra: con lluvia, sequía y el paso de las estaciones. Con varios lugares de medición queremos comprobar si aparecen patrones similares también en condiciones distintas."
   },
   "k4_67": {
    "de": "In situ",
@@ -2363,7 +2363,7 @@
   "k5_16": {
    "de": "Aufzeichnungslücke",
    "en": "Recording gap",
-   "nl": "Registratiegat",
+   "nl": "Ontbrekende meetgegevens",
    "fr": "Lacune d’enregistrement",
    "es": "Laguna de registro"
   },
@@ -2489,7 +2489,7 @@
   "k5_34": {
    "de": "Probier es aus: Schalte zwischen der vollständigen Beispielreihe und einer Aufzeichnungslücke um. Eine Lücke bedeutet, dass wir für diesen Zeitraum keine Werte haben. Sie bleibt deshalb sichtbar.",
    "en": "Try it out: switch between the complete sample series and a recording gap. A gap means that we have no values for this period. That is why it remains visible.",
-   "nl": "Probeer het uit: schakel tussen de volledige voorbeeldreeks en een registratiegat. Een gat betekent dat we voor deze periode geen waarden hebben. Daarom blijft het zichtbaar.",
+   "nl": "Probeer het uit: schakel tussen de volledige voorbeeldreeks en een reeks met ontbrekende meetgegevens. Een gat betekent dat we voor deze periode geen waarden hebben. Daarom blijft het zichtbaar.",
    "fr": "Essaie : passe de la série d’exemple complète à une lacune d’enregistrement. Une lacune signifie que nous n’avons aucune valeur pour cette période. C’est pourquoi elle reste visible.",
    "es": "Pruébalo: alterna entre la serie de ejemplo completa y una laguna de registro. Una laguna significa que no tenemos valores para ese periodo. Por eso permanece visible."
   },
