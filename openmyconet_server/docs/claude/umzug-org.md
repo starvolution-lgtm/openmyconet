@@ -42,4 +42,12 @@
 (nach Robbys Freigabe des Textes).
 
 ## Landingpage
-Reihenfolge (Robby, 26.12.2026): zuerst der Domainwechsel, danach `OMN_LANDINGPAGE=1`. Beide Schalter sind unabhängig.
+Seit 26.12.2026 auf Prod eingeschaltet (`OMN_LANDINGPAGE=1`), also vor dem Umzug (Entscheidung Robby). Beide Schalter sind unabhängig.
+
+## Zertifikat und Webserver für .org (Phase 2b, ab 27.12.2026)
+- Termin: Sa 02.01.2027 DNS (F2), So 03.01.2027 Umschalten (F3), 301 frühestens 10.01.2027 (F4).
+- Erstes Zertifikat `openmyconet.org` + `*.openmyconet.org` per DNS (`certbot --manual`), gültig bis 27.03.2027, **ohne**
+  Selbsterneuerung. Nach der DNS-Umstellung: `root_umzug_org.sh zertifikat`.
+- **Nie** `_acme-challenge.www` oder `.api` anlegen, solange `www`/`api` nur über den Sammeleintrag `*` laufen: Der Name
+  existiert dann im DNS, `*` gilt nicht mehr für ihn und die Adresse fällt aus.
+- `deploy/root_umzug_org.sh` (root): `probe` ändert nichts, `einrichten` erst nach F2, `zertifikat`, `zurueck`.
