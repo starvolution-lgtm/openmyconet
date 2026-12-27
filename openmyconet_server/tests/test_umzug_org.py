@@ -378,3 +378,17 @@ def test_registrierung_bestaetigung_mehrfach_unschaedlich(app, client):
     for _ in range(2):
         assert client.get('/confirm/tok-b').status_code == 200
     assert Nutzer.query.filter_by(email='b@example.com', bestaetigt=True).count() == 1
+
+
+def test_nginx_dateien_fuer_das_umschalten():
+    """Bis F4 nur 302 nach .org, Admin auf jedem .org-Server gesperrt, Ausnahmen auf .de vollstaendig."""
+    ordner = Path(__file__).resolve().parent.parent / 'deploy'
+    haupt = (ordner / 'nginx_org_haupt.conf').read_text(encoding='utf-8')
+    alt = (ordner / 'nginx_de_umgezogen.conf').read_text(encoding='utf-8')
+    sperre = 'location ~* ^/(admin|mcc|login|logout)(/|$) { return 404; }'
+    assert haupt.count(sperre) == haupt.count('server {') == 3
+    # Regex-Locations gelten der Reihe nach: Sperre vor den statischen Dateien
+    assert haupt.index(sperre) < haupt.index('snippets/omn_static.conf')
+    assert 'return 301 https://www.openmyconet.org' not in haupt + alt
+    assert alt.count('return 302 https://www.openmyconet.org$request_uri;') == 2
+    assert '/(api|admin|mcc|login|logout)(/|$)" ""' in alt and 'sw-abbau' in alt

@@ -30,7 +30,7 @@ jobs:
           pruefe() {
             url=$1; erwartet=$2; text=$3
             for versuch in 1 2 3; do
-              antwort=$(curl -s --max-time 20 -w '\n%{http_code}' "$url") || antwort=$'\n000'
+              antwort=$(curl -sL --max-redirs 5 --max-time 20 -w '\n%{http_code}' "$url") || antwort=$'\n000'
               code=${antwort##*$'\n'}
               if [ "$code" = "$erwartet" ] && { [ -z "$text" ] || grep -q "$text" <<<"$antwort"; }; then
                 echo "ok      $url ($code)"; return 0
@@ -42,14 +42,19 @@ jobs:
           }
           pruefe https://www.openmyconet.de/ 200 OpenMycoNet
           pruefe https://api.openmyconet.de/api/v1/status 200 '"status":"online"'
-          pruefe https://openmyconet.de/ 301 ''
+          # Weiterleitungen werden verfolgt (-L): gilt vor und nach dem Umzug auf www.openmyconet.org,
+          # eine Schleife faellt auf (mehr als 5 Weiterleitungen = Fehler).
+          pruefe https://openmyconet.de/ 200 OpenMycoNet
+          pruefe https://www.openmyconet.org/ 200 OpenMycoNet
+          pruefe https://openmyconet.org/ 200 OpenMycoNet
           exit $fehler
 
       - name: HTTPS-Zertifikate noch mindestens 14 Tage gueltig
         run: |
           # certbot erneuert 30 Tage vorher; unter 14 Tagen ist die Erneuerung also haengen geblieben.
           fehler=0
-          for host in www.openmyconet.de api.openmyconet.de openmyconet.de staging.openmyconet.de; do
+          for host in www.openmyconet.de api.openmyconet.de openmyconet.de staging.openmyconet.de \
+                      www.openmyconet.org openmyconet.org api.openmyconet.org; do
             zert=$(echo | timeout 20 openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null)
             ende=$(openssl x509 -noout -enddate <<<"$zert" 2>/dev/null | cut -d= -f2)
             if [ -n "$ende" ] && openssl x509 -noout -checkend $((14 * 86400)) <<<"$zert" >/dev/null; then

@@ -3,7 +3,7 @@
 > Vor Änderungen an Links, Hosts, Mails oder Admin-Schutz lesen. Auftrag, Plan und Berichte liegen im
 > Kontrollzentrum unter `03_Website_Backend/Umstellung_org/`.
 
-**Stand:** Code vorbereitet, Website läuft weiter auf .de. DNS, nginx und Umschalten nur nach Freigabe durch Robby.
+**Stand 27.12.2026:** F2 erledigt (DNS + nginx: .org leitet per 302 auf .de). Hauptadresse ist weiter .de. Umschalten nur nach Freigabe F3 durch Robby.
 
 ## Umschalten
 - `.env`: `OMN_HAUPTDOMAIN=openmyconet.org`, danach `systemctl --user restart omn`. Ohne die Zeile gilt .de.
@@ -45,9 +45,12 @@
 Seit 26.12.2026 auf Prod eingeschaltet (`OMN_LANDINGPAGE=1`), also vor dem Umzug (Entscheidung Robby). Beide Schalter sind unabhängig.
 
 ## Zertifikat und Webserver für .org (Phase 2b, ab 27.12.2026)
-- Termin: Sa 02.01.2027 DNS (F2), So 03.01.2027 Umschalten (F3), 301 frühestens 10.01.2027 (F4).
-- Erstes Zertifikat `openmyconet.org` + `*.openmyconet.org` per DNS (`certbot --manual`), gültig bis 27.03.2027, **ohne**
-  Selbsterneuerung. Nach der DNS-Umstellung: `root_umzug_org.sh zertifikat`.
+- Termin: Di 29.12.2026 Umschalten (F3), 301 frühestens 05.01.2027 (F4).
+- Zertifikat `openmyconet.org`, `www`, `api` (webroot `/var/www/html`, Selbsterneuerung geprüft 27.12.2026). Port 80 muss
+  `/.well-known/acme-challenge/` für .org immer direkt ausliefern.
 - **Nie** `_acme-challenge.www` oder `.api` anlegen, solange `www`/`api` nur über den Sammeleintrag `*` laufen: Der Name
   existiert dann im DNS, `*` gilt nicht mehr für ihn und die Adresse fällt aus.
 - `deploy/root_umzug_org.sh` (root): `probe` ändert nichts, `einrichten` erst nach F2, `zertifikat`, `zurueck`.
+- `deploy/root_umschalten_org.sh` (root): `probe` ändert nichts, `umschalten` erst nach F3 (DB-Sicherung, nginx, `.env`,
+  Neustart, Prüfungen, bei Fehlern automatisch zurück), `zurueck` gilt nur im 302-Betrieb. `nginx_de_umgezogen.conf` muss
+  bis auf die Zeilen mit `#umzug` der laufenden Datei entsprechen, sonst bricht das Skript ab.
