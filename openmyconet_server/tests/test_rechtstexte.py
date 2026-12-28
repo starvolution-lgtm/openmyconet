@@ -62,3 +62,10 @@ def test_keine_veralteten_gesetze(client):
         html = client.get(f'/{art}.html').get_data(as_text=True)
         assert 'TMG' not in html and 'TTDSG' not in html and 'ec.europa.eu/consumers/odr' not in html
         assert 'ALL-INKL' not in html or art == 'datenschutz'
+
+
+def test_domainabschnitt_nennt_beide_domains():
+    """Umzug auf .org: Beide Domains bleiben genannt, auch nach dem Umschalten (kein adressen.anpassen())."""
+    for lang in ('de', 'en', 'nl', 'fr', 'es'):
+        html = next(a['html'] for a in RECHTSTEXTE[lang]['datenschutz']['abschnitte'] if 'ALL-INKL.COM' in a['html'])
+        assert 'openmyconet.org' in html and 'openmyconet.de' in html, lang
