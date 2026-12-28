@@ -13,7 +13,7 @@
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ basis }}">
 <link id="canonical" rel="canonical" href="{{ basis }}{% if lang != 'de' %}?lang={{ lang }}{% endif %}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ basis }}">
+<meta property="og:url" content="{{ basis }}{% if lang != 'de' %}?lang={{ lang }}{% endif %}">
 <meta property="og:title" content="{{ texte.titel }}">
 <meta property="og:description" content="{{ texte.meta }}">
 {% endblock %}

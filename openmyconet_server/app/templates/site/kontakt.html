@@ -9,7 +9,7 @@
 {% block hreflang %}
 {% import 'site/_seo.html' as SEO %}{{ SEO.sprachen('/kontakt', current_lang()) }}
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ website }}/kontakt">
+<meta property="og:url" content="{{ website }}/kontakt{% if current_lang() != 'de' %}?lang={{ current_lang() }}{% endif %}">
 <meta property="og:title" content="{{ t('kontakt_page_title') }}">
 <meta property="og:description" content="{{ t('kontakt_meta_desc') }}">
 <meta property="og:image" content="{{ website }}/og-image.jpg">

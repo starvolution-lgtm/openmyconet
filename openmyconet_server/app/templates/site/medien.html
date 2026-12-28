@@ -29,7 +29,7 @@
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ website }}/medien.html">
 <link rel="canonical" href="{{ website }}/medien.html{% if current_lang() != 'de' %}?lang={{ current_lang() }}{% endif %}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ website }}/medien.html">
+<meta property="og:url" content="{{ website }}/medien.html{% if current_lang() != 'de' %}?lang={{ current_lang() }}{% endif %}">
 <meta property="og:title" content="{{ t('h1_medien')|striptags }} – OpenMycoNet">
 <meta property="og:description" content="{{ t('desc_medien') }}">
 <meta property="og:image" content="{{ website }}/og-image.jpg">

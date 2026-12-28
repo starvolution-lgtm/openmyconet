@@ -10,6 +10,7 @@ from omn import adressen
 
 SPRACHEN = ('de', 'en', 'nl', 'fr', 'es')
 ALTERNATE = re.compile(r'<(?:xhtml:)?link rel="alternate" hreflang="([\w-]+)" href="([^"]+)"')
+OG_URL = re.compile(r'<meta property="og:url" content="([^"]+)"')
 CANONICAL = re.compile(r'<link(?: id="canonical")? rel="canonical" href="([^"]+)"')
 
 
@@ -33,6 +34,8 @@ def test_kopf_passt_zur_sitemap(app, client):
             assert r.status_code == 200, (pfad, s)
             assert CANONICAL.findall(html) == [soll.get(s, url)], (pfad, s)
             assert dict(ALTERNATE.findall(html)) == soll, (pfad, s)
+            # geteilte Links: Vorschau in der geteilten Sprache (nicht jede Seite hat eine)
+            assert OG_URL.findall(html) in ([], [soll.get(s, url)]), (pfad, s)
             assert '<meta name="robots" content="index, follow' in html, (pfad, s)
         if soll:
             mehrsprachig += 1

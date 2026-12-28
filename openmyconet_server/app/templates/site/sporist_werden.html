@@ -12,7 +12,7 @@
 {% block extra_meta %}
 {#- Linkvorschau für LinkedIn & Co. (02.12.2026), Muster wie presse.html #}
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ website }}/sporist-werden">
+<meta property="og:url" content="{{ website }}/sporist-werden{% if current_lang() != 'de' %}?lang={{ current_lang() }}{% endif %}">
 <meta property="og:site_name" content="OpenMycoNet">
 <meta property="og:title" content="{{ T('sw_titel')|striptags }} – OpenMycoNet">
 <meta property="og:description" content="{{ T('sw_einstieg_1')|striptags }}">
