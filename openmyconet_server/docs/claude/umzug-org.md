@@ -3,7 +3,7 @@
 > Vor Änderungen an Links, Hosts, Mails oder Admin-Schutz lesen. Auftrag, Plan und Berichte liegen im
 > Kontrollzentrum unter `03_Website_Backend/Umstellung_org/`.
 
-**Stand 27.12.2026:** F2 erledigt (DNS + nginx: .org leitet per 302 auf .de). Hauptadresse ist weiter .de. Umschalten nur nach Freigabe F3 durch Robby.
+**Stand 28.12.2026:** Umgeschaltet (F3 freigegeben von Robby). Hauptadresse ist www.openmyconet.org, .de leitet per 302 dorthin. Dauerhaft (301) erst nach Freigabe F4, frühestens 04.01.2027. Bis dahin Rückweg mit `deploy/root_umschalten_org.sh zurueck`.
 
 ## Umschalten
 - `.env`: `OMN_HAUPTDOMAIN=openmyconet.org`, danach `systemctl --user restart omn`. Ohne die Zeile gilt .de.
@@ -45,7 +45,7 @@
 Seit 26.12.2026 auf Prod eingeschaltet (`OMN_LANDINGPAGE=1`), also vor dem Umzug (Entscheidung Robby). Beide Schalter sind unabhängig.
 
 ## Zertifikat und Webserver für .org (Phase 2b, ab 27.12.2026)
-- Termin: Di 29.12.2026 Umschalten (F3), 301 frühestens 05.01.2027 (F4).
+- Umgeschaltet am 28.12.2026 (F3, Commit `420a002`), 301 frühestens 04.01.2027 (F4).
 - Zertifikat `openmyconet.org`, `www`, `api` (webroot `/var/www/html`, Selbsterneuerung geprüft 27.12.2026). Port 80 muss
   `/.well-known/acme-challenge/` für .org immer direkt ausliefern.
 - **Nie** `_acme-challenge.www` oder `.api` anlegen, solange `www`/`api` nur über den Sammeleintrag `*` laufen: Der Name

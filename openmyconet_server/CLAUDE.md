@@ -1,6 +1,7 @@
 # OpenMycoNet — Backend (Flask)
 
-Flask-SSR-App, live unter **https://api.openmyconet.de** (und Hauptdomain www.openmyconet.de).
+Flask-SSR-App, live unter **https://www.openmyconet.org** (Hauptadresse seit 28.12.2026; www.openmyconet.de leitet dorthin,
+Admin/MCC/API/PayPal-IPN bleiben auf **https://api.openmyconet.de**).
 Alle App-Module liegen im Package **`omn/`** (Repo-Root). App-Factory:
 `omn/__init__.py` (`create_app(config=None, instance_path=None)`, **kein** Modul-
 Level-`app` mehr), WSGI-Einstieg `wsgi.py` (`wsgi:app` -> `from omn import
