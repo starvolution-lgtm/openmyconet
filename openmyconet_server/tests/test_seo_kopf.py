@@ -2,11 +2,14 @@
 
 Der umgeschaltete Zustand (.org) steht in test_umzug_org.py.
 """
+import json
 import re
 
 import pytest
 
 from omn import adressen
+from omn.extensions import db
+from omn.models import News
 
 SPRACHEN = ('de', 'en', 'nl', 'fr', 'es')
 ALTERNATE = re.compile(r'<(?:xhtml:)?link rel="alternate" hreflang="([\w-]+)" href="([^"]+)"')
@@ -56,3 +59,22 @@ def test_staging_nie_indexieren(app, client):
         assert client.get(pfad).headers['X-Robots-Tag'] == 'noindex, nofollow', pfad
     app.config['OMN_ENV'] = 'prod'
     assert 'X-Robots-Tag' not in client.get('/mitmachen').headers
+
+
+def _strukturierte_daten(html):
+    return [json.loads(b) for b in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S)]
+
+
+def test_strukturierte_daten_sind_gueltiges_json(app, client):
+    """Meldung der Google Search Console vom 28.12.2026: in jedem News-Artikel war der Block unlesbar."""
+    for url in _sitemap(client):
+        html = client.get(url[len(adressen.WEBSITE):]).get_data(as_text=True)
+        assert _strukturierte_daten(html), url
+    with app.app_context():
+        db.session.add(News(titel='Pilze & "Strom"', untertitel='Anführung „hier“ </script>', slug='pilze-strom',
+                            inhalt='<p>Text</p>', sprache='de'))
+        db.session.commit()
+    html = client.get('/news/pilze-strom').get_data(as_text=True)
+    artikel = next(d for d in _strukturierte_daten(html) if d.get('@type') == 'NewsArticle')
+    assert artikel['mainEntityOfPage']['@id'] == adressen.WEBSITE + '/news/pilze-strom'
+    assert artikel['headline'] == 'Pilze & "Strom"'

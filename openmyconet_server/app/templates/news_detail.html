@@ -24,7 +24,7 @@
   "datePublished": {{ artikel.veroeffentlicht.isoformat() | tojson }},
   "dateModified": {{ artikel.veroeffentlicht.isoformat() | tojson }},
   "inLanguage": {{ artikel.sprache | tojson }},
-  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ website ~ url_for('news_detail', slug=artikel.slug) | tojson }} },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ (website ~ url_for('news_detail', slug=artikel.slug)) | tojson }} },
   {% if bild_url %}"image": [{{ bild_url | tojson }}],{% endif %}
   "author": { "@type": "Person", "name": "Robert Jank" },
   "publisher": {
