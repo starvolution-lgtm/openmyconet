@@ -42,9 +42,13 @@ jobs:
         # Befristete Ausnahme (Robby, 26.12.2026): CVE-2026-137940, Pillow <= 13.0.0, noch ohne korrigierte Version.
         # Betrifft nur ImageMath (Division/Modulo, Absturz); weder unser Code noch unsere Pakete rufen es auf.
         # Ab 15.01.2027 gilt sie nicht mehr. Mit der korrigierten Version (13.1.0 geplant 02.01.) entfernen.
+        # Befristete Ausnahme (Robby, 30.12.2026): GHSA-g75f-g53v-794x, bleach <= 6.4.0, noch ohne korrigierte Version.
+        # Betrifft nur bleach.linkify(parse_email=True); wir nutzen nur bleach.clean (tests/test_bleach_ohne_linkify.py).
+        # Ab 01.02.2027 gilt sie nicht mehr. Bis dahin bleach durch einen gepflegten Nachfolger ersetzen.
         run: |
           AUSNAHME=""
           if [ "$(date -u +%Y%m%d)" -lt 20270115 ]; then AUSNAHME="--ignore-vuln CVE-2026-137940"; fi
+          if [ "$(date -u +%Y%m%d)" -lt 20270201 ]; then AUSNAHME="$AUSNAHME --ignore-vuln GHSA-g75f-g53v-794x"; fi
           python -m pip_audit -r requirements.txt $AUSNAHME
 
   # Geheimnis-Scan (seit 23.10.2026): gitleaks prueft die Commits dieses Pushs
