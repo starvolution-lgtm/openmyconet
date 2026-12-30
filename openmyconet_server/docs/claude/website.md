@@ -49,6 +49,13 @@ die Texte selbst bleiben englisches Original). `mimetypes.add_type('text/vtt',
 nicht nginx). Die Liedlängen stehen fest in `OMN_TRACKS` (`dauer`, Sekunden, seit 29.09.2026 — vorher wurden dafür beim Aufruf alle MP3s angeladen); neues Lied → `dauer` mitpflegen. Neue/korrigierte Zeilen: `.srt` → `.vtt` (`WEBVTT`-Header, `,`→`.`
 im Zeitstempel) + den `<details>`-Block auf `medien.html` nachziehen.
 
+### Musikvideos auf /medien.html (seit 30.12.2026)
+Liste `MUSIKVIDEOS` in `omn/site_live.py`; je Video `video-<name>.mp4` (**serververwaltet**, nicht im Git, vor dem
+Deploy per scp hochladen; ohne Datei erscheint das Video nicht), `video-<name>.webp` (Standbild, Git) und
+`lyrics/<name>.vtt` (Git; Untertitelspur + Songtext unter dem Video). `preload="none"`, Service Worker lässt `.mp4`
+aus. Video starten pausiert den Musik-Player und umgekehrt. Web-Fassung: ffmpeg `-crf 25 -maxrate 2500k +faststart`.
+Statische Dateien liegen unter `/<datei>`, **nicht** `/static/<datei>` (`static_url_path=''`).
+
 ## Impressum + Datenschutz, Sprachwahl (seit 28.09.2026)
 `/impressum.html` und `/datenschutz.html` sind SSR-Seiten (`site/rechtstext.html`, Routen
 in `omn/site_live.py`), Texte in **`omn/rechtstexte.json`** fünfsprachig (bewusst nicht in

@@ -64,7 +64,7 @@ offene Konflikte, letzte Anlieferung/Verdichtung, Knoten/Bridges/Läufe/Schlüss
 
 `deploy/deploy-exclude.txt` schützt vor `--delete`: `instance/`, `.env*`, `venv/`,
 `app/static/uploads/`, `*.log`, sowie **serververwaltete Grossmedien, die bewusst
-nicht im Git liegen** (~92 MB): `app/static/*.mp3` (Player-Tracks),
+nicht im Git liegen** (~92 MB): `app/static/*.mp3` (Player-Tracks), `app/static/video-*.mp4` (Musikvideos, seit 30.12.2026),
 `app/static/*.pdf` (Broschüren; ebenso der Projektsteckbrief `OpenMycoNet_Projektsteckbrief_DE.pdf`/`_EN.pdf`
 – die Links auf „Über OpenMycoNet“ erscheinen erst, wenn beide Dateien auf dem Server liegen, `omn/site_live.py`
 `STECKBRIEF_PDF`), `biocomm-bridge/komplett.png` (früher /preview/leihgeraete, seit 28.11.2026 ungenutzt).

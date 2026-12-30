@@ -63,6 +63,7 @@
       <ol>
         <li><a href="#broschuere">{{ t('br_label') }}</a></li>
         <li><a href="#musik">{{ t('label_musik') }}</a></li>
+        {% if videos %}<li><a href="#videos">{{ t('videos_label') }}</a></li>{% endif %}
         <li><a href="#songtexte">{{ t('musik_texte_label') }}</a></li>
         <li><a href="#buch">{{ t('buch_label') }}</a></li>
       </ol>
@@ -136,6 +137,29 @@
       </div>
       <div class="omn-playlist" id="omn-playlist"></div>
     </div>
+    {%- if videos %}
+    {#- Musikvideos (30.12.2026): selbst gehostet, laden erst beim Klick (preload="none"), Text ist im Bild eingeblendet #}
+    <div class="me-videos" id="videos">
+      <h2>{{ t('videos_label') }}</h2>
+      <p class="me-videos-text">{{ t('videos_text') }}</p>
+      <div class="me-videos-raster">
+        {%- for v in videos %}
+        <figure class="me-video">
+          <video controls playsinline preload="none" width="1920" height="1080" lang="en" aria-label="{{ v.titel }}" poster="{{ asset('video-' ~ v.name ~ '.webp') }}">
+            <source src="{{ asset('video-' ~ v.name ~ '.mp4') }}" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="{{ asset('lyrics/' ~ v.name ~ '.vtt') }}">
+          </video>
+          <figcaption><span lang="en">{{ v.titel }}</span> <span class="me-video-dauer">{{ v.dauer }}</span></figcaption>
+          <details class="omn-lyric">
+            <summary>{{ t('videos_songtext') }}</summary>
+            <div class="omn-lyric-text" lang="en">{{ v.songtext }}</div>
+          </details>
+        </figure>
+        {%- endfor %}
+      </div>
+      <p class="me-ki">{{ t('videos_ki_hinweis') }}</p>
+    </div>
+    {%- endif %}
     <div class="omn-lyrics" id="songtexte">
       <h2 data-i18n="musik_texte_label">{{ t('musik_texte_label') }}</h2>
       <p class="omn-lyrics-hint" data-i18n="musik_texte_hint">{{ t('musik_texte_hint') }}</p>

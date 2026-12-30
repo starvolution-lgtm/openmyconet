@@ -15,7 +15,7 @@ PFADE = sorted({p.split('#')[0] for p, _, _ in SEITEN})
 def test_keine_fehlenden_assets(client, pfad):
     html = client.get(pfad).get_data(as_text=True)
     fehlend = sorted({m for m in re.findall(r'([\w./-]+)\?v=0\b', html)
-                      if not m.endswith(('.mp3', '.pdf'))})
+                      if not m.endswith(('.mp3', '.mp4', '.pdf'))})
     assert not fehlend, f'{pfad}: fehlende Dateien {fehlend}'
 
 

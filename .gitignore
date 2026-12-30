@@ -232,6 +232,9 @@ openmyconet_server/app/static/Bilder Webseite/
 openmyconet_server/app/static/uploads/foerderer/prev_*
 openmyconet_server/app/static/uploads/news/
 
+# Musikvideos: serververwaltet wie mp3/pdf (deploy-exclude.txt), lokal nur fuer die Vorschau
+openmyconet_server/app/static/*.mp4
+
 # Frontend-Audit-Artefakte (Lighthouse CI / pa11y) -- lokal + in der CI, nie ins Git
 openmyconet_server/lhci-report/
 openmyconet_server/.lighthouseci/

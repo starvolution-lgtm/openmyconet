@@ -249,6 +249,15 @@ var OMN_TRACKS = [
   document.querySelectorAll('.omn-next-btn').forEach(function(el){
     el.addEventListener('click', function(){ window.omnNext(); });
   });
+  // Musikvideos (medien.html): nie zwei Tonquellen gleichzeitig
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.me-video video'));
+  videos.forEach(function(v){
+    v.addEventListener('play', function(){
+      if(!audio.paused){ audio.pause(); setPlayingUI(false); }
+      videos.forEach(function(a){ if(a !== v) a.pause(); });
+    });
+  });
+  audio.addEventListener('play', function(){ videos.forEach(function(v){ v.pause(); }); });
   if (plEl) plEl.addEventListener('click', function(e){
     var item = e.target.closest('.omn-pl-item');
     if (item) window.omnSelectTrack(parseInt(item.getAttribute('data-idx'), 10));

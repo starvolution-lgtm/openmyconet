@@ -109,7 +109,7 @@ PFADE=(
     /home/omn/app/instance
     /etc/nginx
 )
-for f in /home/omn/app/app/static/*.mp3 /home/omn/app/app/static/*.pdf \
+for f in /home/omn/app/app/static/*.mp3 /home/omn/app/app/static/*.mp4 /home/omn/app/app/static/*.pdf \
          /home/omn/app/app/static/biocomm-bridge.png /home/omn/app/app/static/biocomm-komplett.png; do
     [ -e "$f" ] && PFADE+=("$f")
 done

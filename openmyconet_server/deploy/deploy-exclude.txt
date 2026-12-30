@@ -21,6 +21,7 @@ __pycache__/
 # Broschueren-PDFs (mehrsprachig, mehrere Versionen), Audio-Tracks des Players,
 # das Buch-PDF, und zwei grosse Bilder der Preview-only-Seite /preview/leihgeraete.
 /app/static/*.mp3
+/app/static/*.mp4
 /app/static/*.pdf
 /app/static/biocomm-bridge.png
 /app/static/biocomm-komplett.png

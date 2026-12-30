@@ -1,5 +1,5 @@
 // OpenMycoNet Service Worker — Offline-Fähigkeit
-const CACHE = 'openmyconet-v40';
+const CACHE = 'openmyconet-v41';
 
 // Nach wie vielen ms ein haengender Netzwerk-Request abgebrochen wird. Ohne
 // dieses Limit blockiert ein "cache first, dann fetch" bei schlechtem Mobilfunk
@@ -83,6 +83,8 @@ self.addEventListener('fetch', function(e) {
   // Presse & Medien (v37): zurueckgenommene Mitteilungen und Bilder duerfen aus keinem
   // Speicher weiter erscheinen -- Seiten, PDF und Bilddateien immer direkt ans Netzwerk.
   if (reqPath === '/presse' || reqPath.indexOf('/presse/') === 0) return;
+  // Musikvideos (v41): grosse Dateien, der Browser holt sie in Teilstuecken -- nie zwischenspeichern.
+  if (/\.mp4$/.test(reqPath)) return;
   // /index.html ist nur noch ein 301-Redirect auf '/' -- ein Service Worker darf bei
   // Navigationsanfragen keine bereits umgeleitete Response ausliefern (Browser wirft
   // sonst net::ERR_FAILED), daher hier unangetastet ans Netzwerk durchreichen.

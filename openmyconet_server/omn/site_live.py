@@ -6,6 +6,8 @@ die URLs, die nach dem DNS-Cutover unter www.openmyconet.de erreichbar sein soll
 
 Einbinden in app.py: from site_live import site_live_bp; app.register_blueprint(site_live_bp)
 """
+import os
+
 from flask import Blueprint, render_template, redirect, url_for, request, abort, current_app
 
 from omn import datengrundlage, landingpage
@@ -201,9 +203,30 @@ def unsere_hyphists():
                            eintraege=unterstuetzer.zufall(unterstuetzer.hyphists()))
 
 
+# Musikvideos auf /medien.html (30.12.2026): die MP4 sind serververwaltet (deploy-exclude.txt, nicht im Git).
+# Ein Video erscheint erst, wenn seine Datei auf dem Server liegt. Standbild + Untertitel liegen im Git.
+MUSIKVIDEOS = [
+    {'name': 'when-the-data-flows', 'titel': 'When the Data Flows', 'dauer': '5:00'},
+    {'name': 'what-the-ground-might-say', 'titel': 'What the Ground Might Say', 'dauer': '3:22'},
+]
+
+
+def _musikvideos():
+    return [v for v in MUSIKVIDEOS
+            if os.path.exists(os.path.join(current_app.static_folder, f"video-{v['name']}.mp4"))]
+
+
+def _songtext_aus_vtt(name):
+    """Textzeilen einer WebVTT-Datei ohne Zeitstempel (Volltext unter dem Video, WCAG 1.2.1)."""
+    with open(os.path.join(current_app.static_folder, 'lyrics', f'{name}.vtt'), encoding='utf-8') as f:
+        bloecke = f.read().replace('\r\n', '\n').strip().split('\n\n')[1:]
+    return '\n'.join('\n'.join(z for z in b.split('\n') if '-->' not in z and not z.isdigit()) for b in bloecke)
+
+
 @site_live_bp.route('/medien.html')
 def medien():
-    return render_template('site/medien.html', current_page='medien')
+    videos = [{**v, 'songtext': _songtext_aus_vtt(v['name'])} for v in _musikvideos()]
+    return render_template('site/medien.html', current_page='medien', videos=videos)
 
 
 # Alte Adresse des Romans (bis 14.12.2026): Lesezeichen und Suchtreffer bekommen die ueberarbeitete Fassung,
@@ -322,13 +345,11 @@ STECKBRIEF_PDF = ['OpenMycoNet_Projektsteckbrief_DE.pdf', 'OpenMycoNet_Project_p
 
 
 def _vorhandene_bilder(liste):
-    import os
     ordner = current_app.static_folder
     return liste if all(os.path.exists(os.path.join(ordner, b[k])) for b in liste for k in ('datei', 'klein')) else []
 
 
 def _steckbrief_da():
-    import os
     return all(os.path.exists(os.path.join(current_app.static_folder, f)) for f in STECKBRIEF_PDF)
 
 
