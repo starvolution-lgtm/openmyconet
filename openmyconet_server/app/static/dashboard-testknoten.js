@@ -13,7 +13,7 @@
   const GROESSEN = [
     ['boden', 'Bodentemperatur', 'in 20 cm Tiefe', -15, 35, '°C', 1, 'echt'],
     ['luft', 'Lufttemperatur', 'in 2 m Höhe', -15, 35, '°C', 1, 'echt'],
-    ['bf', 'Bodenfeuchte', '10 bis 20 cm, unter Gras', 0, 130, '%', 0, 'Modell'],
+    ['bf', 'Bodenfeuchte', '% der nutzbaren Feldkapazität, 10 bis 20 cm, unter Gras', 0, 130, '%', 0, 'Modell'],
     ['rf', 'Luftfeuchte', 'relativ, in 2 m Höhe', 0, 100, '%', 0, 'echt']
   ];
   let wetter = [], satellit = null, bilder = null, laenge = 30, ende = LETZTER;

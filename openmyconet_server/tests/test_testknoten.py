@@ -119,6 +119,7 @@ def test_kennzeichen_quellen_und_csp(client, superadmin, dateien):
     skript = (WURZEL / 'app/static/dashboard-testknoten.js').read_text(encoding='utf-8')
     for text in (html, skript):       # CSP: keine style-Attribute, auch nicht in erzeugtem HTML
         assert not re.search(r'<[^>]+\sstyle=', text)
+    assert '% der nutzbaren Feldkapazität' in html and '% der nutzbaren Feldkapazität' in skript   # sonst wirken 128 % unmöglich
     assert "'Modell'" in skript and 'claude' not in skript.lower() and 'fonts.googleapis' not in html
 
 
