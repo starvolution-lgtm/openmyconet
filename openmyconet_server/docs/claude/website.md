@@ -222,3 +222,13 @@ Routen + Daten `omn/presse_seite.py` (Blueprint `presse_seite`), PDF `omn/presse
 - News-Verweise über Slugs in `landingpage.NEWS`: Artikel in der Seitensprache, sonst der deutsche mit „(auf Deutsch)“.
 - Alle Kurven sind erfunden, alle Bilder KI-generiert: Kennzeichnung nie entfernen (Test). CI prüft mit Schalter an.
 - Diagramme und Knöpfe bei Textänderungen auch bei 320/390 px ansehen (lange Übersetzungen).
+
+## Messknotenübersicht, Schritt 1: Testknoten Hoherodskopf (31.12.2026)
+- `/dashboard/knotenbetreiber/testknoten` (`omn/testknoten.py`, `dashboard_testknoten.html`, `dashboard-testknoten.css/.js`),
+  nur Deutsch. Muster für die spätere Übersicht eines Messknotens; dort steht kein Messgerät. Gelbes Band, Kennzeichen
+  echt/Modell/Beispiel und Quellenangaben (DWD, Copernicus) nie entfernen (Test).
+- **Zugang nur Superadmin + Mitgliedskonten aus `TESTKNOTEN_NUTZER`** (`.env`, Kontonummern mit Komma, danach Neustart), geprüft bei
+  Seite und jeder Datendatei. Auf Prod gilt die Admin-Sitzung auf .org nicht: dort nur über ein eingetragenes Mitgliedskonto.
+- **Daten nicht im Git** (Repository öffentlich): `daten.json`, `sat.json`, `sat.webp` liegen in `instance/testknoten/` und werden
+  je Umgebung von Hand kopiert. Fehlen sie, zeigt die Seite einen Hinweis. Kein Abruf bei DWD/Copernicus, keine Tabelle.
+- Prod erst nach Robbys ausdrücklicher Freigabe: bis dahin dort weder Daten noch `TESTKNOTEN_NUTZER`.

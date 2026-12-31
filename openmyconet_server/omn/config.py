@@ -155,6 +155,11 @@ class Config:
     # Nach dem Cutover auf DATENLABOR_SCHEMA=live setzen; Sandbox bleibt parallel verfügbar.
     DATENLABOR_SCHEMA = os.getenv('DATENLABOR_SCHEMA', 'sandbox')
 
+    # Messknotenuebersicht, Schritt 1 (omn/testknoten.py): Nummern der Mitgliedskonten, die den Testknoten
+    # sehen, mit Komma getrennt. Leer = nur Superadmin. Unlesbare Eintraege zaehlen nicht.
+    TESTKNOTEN_NUTZER = frozenset(int(x) for x in os.getenv('TESTKNOTEN_NUTZER', '').split(',')
+                                  if x.strip().isdecimal())
+
 
 class TestConfig(Config):
     TESTING = True
@@ -177,6 +182,7 @@ class TestConfig(Config):
     THEMEN_OEFFNUNG_AM = ''
     # Landingpage in Tests aus (Standard), test_landingpage.py schaltet sie an
     LANDINGPAGE_AKTIV = False
+    TESTKNOTEN_NUTZER = frozenset()
     # Uebersetzung in Tests an; der Anbieter wird in den Tests immer ersetzt (keine echten API-Aufrufe)
     UEBERSETZUNG_AKTIV = True
     UEBERSETZUNG_TAGESLIMIT = 100

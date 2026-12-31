@@ -1,0 +1,73 @@
+{#- Messknotenübersicht, Schritt 1: Testknoten Hoherodskopf (omn/testknoten.py). Vorerst nur Deutsch.
+    Das gelbe Band, die Kennzeichen echt/Modell/Beispiel und die Quellenangaben gehören fest zur Seite. -#}
+{% extends "dashboard_base.html" %}
+{% block title %}Testknoten Hoherodskopf – OpenMycoNet{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('dashboard-testknoten.css') }}">{% endblock %}
+{% block kopf %}
+{{ super() }}
+<div class="ku-sim">TESTKNOTEN ohne Messgerät: Wetter, Bodentemperatur und Satellitenbilder sind echt. Bodenfeuchte ist ein Modellwert, Boden und Pflanzen sind erfunden.</div>
+{% endblock %}
+{% block content %}
+<div class="ku" id="testknoten" lang="de" data-wetter="{{ url_for('testknoten.daten', name='wetter') }}" data-satellit="{{ url_for('testknoten.daten', name='satellit') }}" data-bilder="{{ url_for('testknoten.daten', name='bilder') }}">
+<div class="ku-titel"><h1>Testknoten Hoherodskopf</h1><p>Vogelsberg, 740 m · an der Wetterstation des DWD · Jahr 2026</p></div>
+<div class="ku-zeit"><div class="ku-laengen" role="group" aria-label="Zeitraum" id="zeit"></div><button id="vor" type="button" aria-label="Früherer Zeitraum">←</button><button id="nach" type="button" aria-label="Späterer Zeitraum">→</button><strong id="spanne" role="status"></strong></div>
+
+<section class="ku-karte" aria-labelledby="k1"><h2 id="k1">Tiefste und höchste Werte</h2>
+  <div id="werte">Wetterdaten werden geladen …</div>
+  <p class="klein">Der dunkle Strich zeigt den letzten Wert des Zeitraums. Grundlage sind Stundenwerte, Tage nach Weltzeit (UTC). <span id="luecke"></span></p>
+  <p class="klein">Bodenfeuchte: 100 % bedeutet, der Boden hält so viel pflanzenverfügbares Wasser, wie er kann. Bei 0 % finden Pflanzen keines mehr.</p>
+</section>
+
+<section class="ku-karte" aria-labelledby="k2"><h2 id="k2">Niederschlag im Raster 1 × 1 km <span class="ku-m echt">echt</span></h2>
+  <div class="ku-zwei">
+    <div>
+      <div id="raster" role="img" aria-label="Zehn mal zehn Rasterzellen, die eigene Zelle ist umrandet"></div>
+      <div class="ku-leg klein"><span id="rmin"></span><i></i><span id="rmax"></span></div>
+      <p class="klein ku-ab">Jedes Kästchen ist 1 × 1 km groß. Norden ist oben. Umrandet ist die Zelle des Testknotens. Bei echten Knoten sehen sie nur der Betreuer und das Team.</p>
+    </div>
+    <div>
+      <div class="ku-gross" id="rsum"></div>
+      <dl class="ku-dl" id="rdl"></dl>
+      <svg id="tage" role="img" aria-label="Niederschlag je Tag"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="ku-karte" aria-labelledby="k4"><h2 id="k4">Satellit <span class="ku-m echt">echt</span></h2>
+  <div class="ku-zwei">
+    <div>
+      <canvas id="sat" width="960" height="600" role="img" aria-label="Satellitenbild vom Hoherodskopf, Messpunkt umrandet"></canvas>
+      <p class="klein ku-ab">Ausschnitt 1200 × 750 m, Norden ist oben, ein Pixel misst 10 × 10 m. Umrandet sind die 30 × 30 m, die ausgewertet werden. Alle Bilder sind gleich stark aufgehellt.</p>
+    </div>
+    <div>
+      <p class="ku-satdatum" id="satdatum"></p>
+      <dl class="ku-dl" id="satdl"></dl>
+      <h3>Vegetationsindex im Jahr</h3>
+      <svg id="ndvi" role="img" aria-label="Vegetationsindex aller klaren Aufnahmen 2026"></svg>
+      <p class="klein">Je höher der Index, desto mehr grüne Pflanzen. Jeder Punkt ist eine klare Aufnahme, grau hinterlegt ist der gewählte Zeitraum.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ku-karte" aria-labelledby="k3"><h2 id="k3">Boden <span class="ku-m simu">Beispiel</span></h2>
+  <dl class="ku-dl ku-boden">
+    <div><dt>Substrat</dt><dd>Erde</dd></div>
+    <div><dt>Eindruck</dt><dd>lehmig, humos</dd></div>
+    <div><dt>Oberfläche</dt><dd>bewachsen, wenig Streu</dd></div>
+    <div><dt>Gelände</dt><dd>leichter Hang nach Osten</dd></div>
+    <div><dt>Kronendach</dt><dd>offen</dd></div>
+    <div><dt>Einbautiefe</dt><dd>15 cm</dd></div>
+  </dl>
+  <p class="klein">Erfundene Angaben. Später trägt sie der Betreuer ein.</p>
+</section>
+
+<section class="ku-karte" aria-labelledby="k5"><h2 id="k5">Pflanzen am Knoten <span class="ku-m simu">Beispiel</span></h2>
+  <p id="runde"></p>
+  <div id="pf"></div>
+</section>
+
+<p class="klein">Quelle der echten Daten: Deutscher Wetterdienst (DWD), Climate Data Center, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Bearbeitet: Tageswerte gebildet, Radarausschnitt gewählt. Station 07396 Hoherodskopf/Vogelsberg, Niederschlagsradar RADOLAN, Bodenfeuchte aus dem Modell AMBAV. Abgerufen am 31.12.2026, neueste Werte noch ungeprüft.</p>
+<p class="klein">Satellit: Enthält veränderte Copernicus-Sentinel-Daten 2026 (Sentinel-2, Stufe L2A). Wolken wurden mit der mitgelieferten Maske und danach von Hand aussortiert.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script nonce="{{ csp_nonce }}" src="{{ asset('dashboard-testknoten.js') }}"></script>{% endblock %}

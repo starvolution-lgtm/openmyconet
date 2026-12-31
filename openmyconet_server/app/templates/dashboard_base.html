@@ -45,6 +45,9 @@
             {% if nutzer.knoten %}
             <a href="{{ url_for('dashboard.knotenbetreiber') }}"{% if ep == 'dashboard.knotenbetreiber' %} aria-current="page"{% endif %}>{{ M('messknoten') }}</a>
             {% endif %}
+            {% if testknoten_zugang(nutzer) %}
+            <a href="{{ url_for('testknoten.seite') }}"{% if ep == 'testknoten.seite' %} aria-current="page"{% endif %}>Testknoten</a>
+            {% endif %}
             {% if kooperation_zugang(nutzer) %}
             <a href="{{ url_for('dashboard.hyphist') }}"{% if ep == 'dashboard.hyphist' %} aria-current="page"{% endif %}>{{ t('nav_kooperation', mlang) }}</a>
             {% endif %}

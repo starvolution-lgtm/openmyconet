@@ -33,6 +33,7 @@ from omn.austausch import austausch_bp
 from omn.themen import themen_bp
 from omn.dashboard import dashboard_bp
 from omn.datenlabor import datenlabor_bp
+from omn.testknoten import testknoten_bp
 from omn.eingang.empfang import empfang_bp
 from omn.site_live import site_live_bp
 from omn.presse_seite import presse_bp
@@ -104,6 +105,7 @@ def create_app(config=None, instance_path=None):
     app.register_blueprint(austausch_bp)
     app.register_blueprint(themen_bp)
     app.register_blueprint(datenlabor_bp)
+    app.register_blueprint(testknoten_bp)
     app.register_blueprint(empfang_bp)
     app.register_blueprint(site_live_bp)
     app.register_blueprint(presse_bp)

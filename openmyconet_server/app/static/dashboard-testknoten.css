@@ -1,0 +1,71 @@
+/* Messknotenübersicht, Schritt 1 (dashboard_testknoten.html). Alles unter .ku, damit der übrige
+   Mitgliederbereich unberührt bleibt. Lädt nach dashboard-base.css und mitglieder.css. */
+.ku-sim{background:#d9a63c;color:#231a00;font:600 16px/1.6 'Lora',Georgia,serif;padding:9px max(4vw,16px)}
+
+.mg-inhalt > .ku{max-width:1100px;margin:0 auto;font-size:17px;line-height:1.6;
+  --leise:#6b6453;--tief:#2f6690;--hoch:#b4501e;--flaeche:#faf7f0}
+.ku *{min-width:0}
+.ku p{margin:0 0 10px}
+body:not(.dl-breit) .mg-inhalt .ku h1{margin:0}
+body:not(.dl-breit) .mg-inhalt .ku h2{font-size:1.5rem;line-height:1.15;margin:0 0 10px}
+.ku h3{margin:0 0 4px;font-size:18px}
+.ku .klein{font-size:15px;color:var(--leise);line-height:1.5}
+.ku .ku-ab{margin-top:8px}
+body:not(.dl-breit) .ku button{font:500 14px/1.2 'JetBrains Mono',Consolas,monospace;letter-spacing:0;min-height:44px;margin:0;
+  padding:0 14px;background:transparent;color:var(--akzent);border:1px solid var(--akzent)}
+body:not(.dl-breit) .ku button[aria-pressed="true"]{background:var(--akzent);color:#fff}
+body:not(.dl-breit) .ku button:disabled{opacity:.35;cursor:default}
+.ku :focus-visible{outline:3px solid #d9a63c;outline-offset:2px}
+
+.ku-titel{margin-bottom:20px}
+.ku .ku-titel p{margin:6px 0 0}
+.ku-zeit,.ku-laengen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ku-zeit{border-block:1px solid var(--linie);padding:12px 0;margin-bottom:26px}
+.ku-zeit strong{margin-left:auto;font-size:18px}
+
+.ku-karte{background:var(--flaeche);border-top:2px solid var(--akzent);padding:20px 22px;margin-bottom:22px}
+.ku-m{display:inline-block;font:600 13px/1 'JetBrains Mono',Consolas,monospace;padding:5px 8px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.ku-m.echt{background:#dcebdd;color:#1f5235}
+.ku-m.modell{background:#dde7ef;color:#224e70}
+.ku-m.simu{background:#f1e0b8;color:#6b4506}
+
+.ku-wert{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--linie)}
+.ku-wert:first-of-type{border:0}
+.ku-wert h3{margin:0;line-height:1.3}
+.ku-wert h3 small{display:block;font-weight:400;font-size:15px;color:var(--leise)}
+.ku-zahlen{display:flex;justify-content:space-between;gap:12px}
+.ku-zahlen div:last-child{text-align:right}
+.ku-zahlen b{font:400 30px/1.1 'Playfair Display',Georgia,serif;display:block}
+.ku-zahlen .t b{color:var(--tief)}
+.ku-zahlen .h b{color:var(--hoch)}
+.ku-spur{height:12px;background:#e6dfcd;position:relative;margin:10px 0 4px}
+.ku-spur i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--tief),#c9b37a,var(--hoch))}
+.ku-spur u{position:absolute;top:-5px;height:22px;width:4px;margin-left:-2px;background:#1b2a21;outline:2px solid var(--flaeche)}
+.ku-skala{display:flex;justify-content:space-between;font-size:14px;color:var(--leise)}
+
+.ku-zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+#raster{display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:1;max-width:400px;gap:2px}
+#raster i{display:block}
+#raster .ich{outline:4px solid #1b2a21;outline-offset:-1px;z-index:1}
+.ku-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 14px}
+.ku-dl dt{color:var(--leise)}
+.ku-dl dd{margin:0;font-weight:600}
+.ku-gross{font:400 46px/1 'Playfair Display',Georgia,serif;color:var(--tief);margin-bottom:12px}
+#tage{width:100%;height:130px;display:block}
+#tage text,#ndvi text{font:14px 'Lora',serif;fill:var(--leise)}
+.ku-leg{display:flex;align-items:center;gap:8px;margin-top:10px;max-width:400px}
+.ku-leg i{flex:1;height:10px;background:linear-gradient(90deg,#eef1ea,#1c4e78)}
+#sat{width:100%;display:block;background:#e6dfcd}
+.ku .ku-satdatum{font-weight:600;margin-bottom:6px}
+#ndvi{width:100%;height:190px;display:block}
+.ku-boden{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+#pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:14px}
+#pf svg{width:100%;aspect-ratio:10/7;height:auto;display:block;background:#dfe9e4;margin-bottom:10px}
+#pf h3,#pf p{margin:0}
+#pf .ku-partner{margin-top:6px;font-weight:700}
+
+@media (max-width:640px){
+  .ku-wert{grid-template-columns:minmax(0,1fr)}
+  .ku-karte{padding:18px 16px}
+}
