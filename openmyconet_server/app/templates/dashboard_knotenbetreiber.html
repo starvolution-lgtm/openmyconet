@@ -19,7 +19,7 @@
         <tr>
             <td>{{ knoten.knoten_id }}</td>
             <td>{{ knoten.substrat }}</td>
-            <td><span class="br-status {{ 'br-status-an' if knoten.aktiv else 'br-status-aus' }}">● {{ M('kn_aktiv') if knoten.aktiv else M('kn_inaktiv') }}</span></td>
+            <td><span class="br-status {{ 'br-status-an' if knoten.aktiv and not knoten.prototyp else 'br-status-aus' }}">● {{ M('kn_inaktiv') if not knoten.aktiv else M('kn_prototyp') if knoten.prototyp else M('kn_aktiv') }}</span></td>
             <td>{{ knoten.erstellt_am.strftime('%d.%m.%Y') }}</td>
         </tr>
         {% endfor %}

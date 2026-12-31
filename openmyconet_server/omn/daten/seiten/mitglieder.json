@@ -36,6 +36,7 @@
   "kn_status": {"de": "Status", "en": "Status", "nl": "Status", "fr": "Statut", "es": "Estado"},
   "kn_seit": {"de": "Seit", "en": "Since", "nl": "Sinds", "fr": "Depuis", "es": "Desde"},
   "kn_aktiv": {"de": "Aktiv", "en": "Active", "nl": "Actief", "fr": "Actif", "es": "Activo"},
+  "kn_prototyp": {"de": "Prototyp/Test", "en": "Prototype/test", "nl": "Prototype/test", "fr": "Prototype/test", "es": "Prototipo/prueba"},
   "kn_inaktiv": {"de": "Inaktiv", "en": "Inactive", "nl": "Inactief", "fr": "Inactif", "es": "Inactivo"},
   "kn_betrieb": {"de": "Knoten {id} – Betrieb & Technik", "en": "Node {id} – operation & technology", "nl": "Knooppunt {id} – werking & techniek", "fr": "Nœud {id} – fonctionnement & technique", "es": "Nodo {id} – funcionamiento y técnica"},
   "kn_vertraulich": {"de": "Inbetriebnahme, Wartung, Fehlermeldungen, Firmware – nur zwischen dir und dem OpenMycoNet-Team sichtbar.", "en": "Commissioning, maintenance, error reports, firmware – visible only to you and the OpenMycoNet team.", "nl": "Ingebruikname, onderhoud, foutmeldingen, firmware – alleen zichtbaar voor jou en het OpenMycoNet-team.", "fr": "Mise en service, maintenance, signalements d’erreurs, micrologiciel – visible uniquement par toi et l’équipe OpenMycoNet.", "es": "Puesta en marcha, mantenimiento, avisos de errores, firmware: solo lo ves tú y el equipo de OpenMycoNet."},

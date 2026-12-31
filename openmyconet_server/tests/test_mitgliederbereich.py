@@ -6,7 +6,7 @@ import uuid
 from pathlib import Path
 
 from omn.extensions import db
-from omn.models import Bewerbung, Nutzer
+from omn.models import Bewerbung, Knoten, Nutzer
 
 
 def _nutzer(app, **mehr):
@@ -100,3 +100,31 @@ def test_sprachwahl_im_kopf_des_mitgliederbereichs(client):
     assert 'class="mg-sprachen"' in html
     assert 'href="?lang=es" hreflang="es" lang="es" title="Español" data-sprache aria-current="true">ES</a>' in html
     assert html.count('data-sprache') == 5
+
+
+def test_prototyp_knoten_heisst_nicht_aktiv(app, client):
+    """DE-001 ist ein Prototyp und kein laufender Messknoten (Robby 31.12.2026)."""
+    nid = _nutzer(app)
+    with app.app_context():
+        k = Knoten(knoten_id='DE-T01', substrat='Erde', nutzer_id=nid, aktiv=True, prototyp=True)
+        db.session.add(k)
+        db.session.commit()
+        kid = k.id
+
+    def status(lang='de'):
+        html = client.get(f'/dashboard/knotenbetreiber?lang={lang}').get_data(as_text=True)
+        return re.search(r'class="br-status (br-status-\w+)">● ([^<]+)<', html).groups()
+
+    def setzen(**werte):
+        with app.app_context():
+            for feld, wert in werte.items():
+                setattr(db.session.get(Knoten, kid), feld, wert)
+            db.session.commit()
+
+    _einloggen(client, nid)
+    assert status() == ('br-status-aus', 'Prototyp/Test')
+    assert status('es') == ('br-status-aus', 'Prototipo/prueba')
+    setzen(aktiv=False)
+    assert status() == ('br-status-aus', 'Inaktiv')
+    setzen(aktiv=True, prototyp=False)
+    assert status() == ('br-status-an', 'Aktiv')
