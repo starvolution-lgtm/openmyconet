@@ -216,6 +216,8 @@ Routen + Daten `omn/presse_seite.py` (Blueprint `presse_seite`), PDF `omn/presse
 - Vorlage `site/landing.html` ist eigenständig (nicht `kombi_base.html`): ohne Player, Chatbot, FAQ. Gestaltung und Skript in
   `app/static/landing/`, Texte in `omn/daten/seiten/landing.json` (`js_…` = Texte für `landing.js`). Alle Texte stehen im
   HTML, `landing.js` blendet nach Adresse (`#reise1` … `#reise7`, `#projekt`, `#wege`, `#themen`) um.
+- Karte „Ich kenne die Grundlagen“ führt seit 01.01.2027 nach `/was-wir-herausfinden` (Robby), nicht mehr nach `#projekt`. Der
+  Projektüberblick `#projekt` bleibt über „Verstehen“ im Menü und in den Kapiteln.
 - Alte Sprungmarken der Startseite (`/#fragen` …) leitet `landing.js` (`FACH_MARKEN`) nach `/startseite` weiter.
 - Schrift in `landing.css` nie unter 12px (Hinweise auf Simulation/KI-Bilder, Nody M5); Regeln am Dateiende, Test
   `test_hinweise_mindestens_12px`. Nach Textänderungen Kapitel 3 + 4 bei 320px in allen Sprachen ansehen.

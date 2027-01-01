@@ -212,11 +212,11 @@
    "es": "¿Sabes qué son el micelio y la micorriza? Descubre de forma resumida qué investigamos y cómo lo hacemos."
   },
   "weg2_knopf": {
-   "de": "Das Projekt verstehen →",
-   "en": "Understand the project →",
-   "nl": "Het project begrijpen →",
-   "fr": "Comprendre le projet →",
-   "es": "Comprender el proyecto →"
+   "de": "Das Projekt verstehen ↗",
+   "en": "Understand the project ↗",
+   "nl": "Het project begrijpen ↗",
+   "fr": "Comprendre le projet ↗",
+   "es": "Comprender el proyecto ↗"
   },
   "weg3_marke": {
    "de": "Fachlicher Einstieg",
