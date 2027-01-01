@@ -156,10 +156,23 @@ Hosting). HTTPExceptions (404/403/400 …) bleiben unangetastet. Der
 `Fehlerprotokoll`-Weg entstand, als gunicorn noch ohne Journal lief; seit der
 systemd-Unit landet stdout/stderr zusätzlich in `journalctl --user -u omn`.
 
+## Überwachung von außen (Hyperping seit 01.01.2027)
+- **Hyperping** (Frankreich, kostenloser Tarif, Konto bei Robby, Alarm per E-Mail): alle 5 min aus vier europäischen
+  Orten, Alarm erst nach Bestätigung durch die anderen Orte. Prüfungen: „Website“ `www.openmyconet.org/` (enthält
+  `OpenMycoNet`), „Api“ `api.openmyconet.de/api/v1/status` (enthält `"status":"online"`), „Alte Adresse“
+  `www.openmyconet.de/` (folgt der Weiterleitung). Dazu Zertifikat 15 Tage und Domain 14 Tage vor Ablauf. Alarmweg mit
+  einer absichtlich falschen Adresse getestet. **Ändern sich diese Texte oder Adressen, vorher in Hyperping anpassen.**
+- **GitHub** (`erreichbarkeit.yml`) bleibt zweite Kontrolle, auch für Staging- und Apex-Zertifikate. Der Zeitplan (alle
+  15 min) wird nicht eingehalten, tatsächlich etwa alle 4–8 h. healthchecks.io überwacht den täglichen Mailversand und
+  das Storage-Box-Backup, nicht die Website.
+
 ## Server-Härtung (Sicherheitsdurchsicht Paket 2, 23.10.2026)
 - **Server-Prüfung (lesend, 23.10.):** ufw aktiv, Postgres nur `127.0.0.1`/`::1`, offen nur
   22/80/443, unattended-upgrades aktiv. Damals offen: fail2ban fehlte, kein nginx-`limit_req`,
   `reboot-required` stand an.
+- **Neustart 01.01.2027:** alle Updates, Kernel 7.0.0-56, alles lief von selbst an. Die alte **System**-Unit
+  `/etc/systemd/system/omn.service` (Juni 2026, `app:app`, gleicher Name und Port) ist seitdem abgeschaltet; maßgeblich
+  ist nur die User-Unit `omn`. Updates: `apt-get update && apt-get dist-upgrade` als root, danach `systemctl reboot`.
 - **nginx-Grenzen + fail2ban:** `deploy/root_nginx_limits_fail2ban.sh` (als root, Dateien per
   scp daneben; `zurueck` baut es ab). Zonen `/etc/nginx/conf.d/omn_limits.conf`
   (`nginx_limits_zonen.conf`): `/login` + `/login/2fa` 10/min (burst 10), `/api/` 60/min

@@ -15,7 +15,7 @@ und wie an ihr gearbeitet wird; technische Details stehen in den verlinkten Date
 |---|---|---|
 | **Server** | [`openmyconet_server/`](openmyconet_server/) | Website (fünfsprachig), Anmeldung und Dashboard, Förderer, Chatbot, Datenlabor mit simulierten Daten, Empfang und Prüfung der Messdaten, Verwaltung |
 | **Firmware** | [`firmware/`](firmware/README.md) | Software für die Messknoten. Bisher fertig: das Erzeugen, Absichern und Signieren der Datenpakete |
-| **Automatische Prüfungen** | [`.github/workflows/`](.github/workflows/) | Tests bei jeder Änderung, Erreichbarkeit der Website alle 15 Minuten |
+| **Automatische Prüfungen** | [`.github/workflows/`](.github/workflows/) | Tests bei jeder Änderung, Erreichbarkeit der Website mehrmals täglich (zusätzlich alle 5 Minuten über Hyperping) |
 
 Nicht hier: die Projektsteuerung (Pläne, Status, Partner, Gebrauchsmuster) liegt bewusst in
 einem lokalen, nicht öffentlichen Kontrollzentrum mit eigener verschlüsselter Sicherung.

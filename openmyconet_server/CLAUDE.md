@@ -113,7 +113,8 @@ CI: `.github/workflows/ci.yml` — Job `backend` (ruff + pytest + bandit + pip-a
 14.10.2026 direkt auf `main`** (vorher Branch `claude/brave-tesla-qdghvl`, per Fast-forward
 übernommen); `main` ist gegen Force-Push und Löschen geschützt (auch für Admins).
 **Externe Überwachung** `.github/workflows/erreichbarkeit.yml` (seit 14.10.2026, nur auf
-`main`): alle 15 min www/API-Status/Apex-Weiterleitung (3 Versuche) + Restlaufzeit der vier
+`main`), **zweite Kontrolle**: GitHub startet sie nur etwa alle 4–8 h statt alle 15 min. Zuerst meldet
+**Hyperping** (seit 01.01.2027, alle 5 min, siehe `betrieb.md`). Geprüft werden www/API-Status/Apex-Weiterleitung (3 Versuche) + Restlaufzeit der vier
 HTTPS-Zertifikate ≥ 14 Tage; Fehlschlag → Mail von GitHub. Neue öffentliche Domain → dort ergänzen.
 
 ## Deploy (Kurzfassung, Details `docs/claude/betrieb.md`)

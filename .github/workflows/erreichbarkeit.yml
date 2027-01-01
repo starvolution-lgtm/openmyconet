@@ -5,7 +5,8 @@ name: Erreichbarkeit
 # nicht mehr. Schlaegt ein Lauf fehl, schickt GitHub eine Mail an das Konto, das diese
 # Datei zuletzt geaendert hat (GitHub-Einstellungen > Notifications > Actions).
 # Zeitgesteuerte Ablaeufe laufen nur auf dem Standard-Branch (main), GitHub startet
-# sie nach Moeglichkeit puenktlich (Verzoegerungen bis ~30 min sind normal).
+# sie nach Moeglichkeit puenktlich. Tatsaechlich laeuft sie nur etwa alle 4-8 h (Stand 01.01.2027),
+# deshalb nur zweite Kontrolle: alle 5 min prueft Hyperping, siehe docs/claude/betrieb.md.
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
