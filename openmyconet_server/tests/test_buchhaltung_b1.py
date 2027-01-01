@@ -14,6 +14,7 @@ from sqlalchemy.exc import DatabaseError
 
 from omn import buchhaltung as B
 from omn import einstellungen as E
+from omn import sporist
 from omn.buchhaltung_schutz import trigger_vorhanden
 from omn.extensions import db
 from omn.models import (AdminAudit, Beleg, Buchung, FinKategorie, FinKategorieVersion, FinKonto)
@@ -40,6 +41,11 @@ def _kat(schluessel):
 
 def _heute():
     return B.heute()
+
+
+def _tag(monkeypatch, tag):
+    """Stellt „heute“ fest ein: Tests mit anderen Tagen im selben Jahr scheitern sonst Anfang Januar."""
+    monkeypatch.setattr(sporist, 'heute_berlin', lambda: tag)
 
 
 def _buchen(client, vorgang, aktion='fest', **felder):
@@ -193,7 +199,8 @@ def test_falsche_kategorie_art_abgelehnt(admin, app):
 
 # --- Privat bezahlt, Erstattung, Gegenueberstellung ------------------------------------------------------------
 
-def test_privat_bezahlt_erstattung_aelteste_zuerst_und_teilweise(admin, app):
+def test_privat_bezahlt_erstattung_aelteste_zuerst_und_teilweise(admin, app, monkeypatch):
+    _tag(monkeypatch, date(2026, 6, 15))
     _buchen(admin, 'privat', kategorie_id=_kat('platinen'), betrag='184,90', erstattung='offen',
             belegdatum=(_heute() - timedelta(days=5)).isoformat())
     a1 = _letzte()

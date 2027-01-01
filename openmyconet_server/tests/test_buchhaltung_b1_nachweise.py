@@ -12,6 +12,7 @@ from conftest import eingeloggt
 from sqlalchemy.exc import DatabaseError
 
 from omn import buchhaltung as B
+from omn import sporist
 from omn.extensions import db
 from omn.models import Beleg, Buchung, ErstattungZuordnung, FinKategorie, FinKonto
 
@@ -36,6 +37,11 @@ def _kat(schluessel):
 
 def _heute():
     return B.heute()
+
+
+def _tag(monkeypatch, tag):
+    """Stellt „heute“ fest ein: Tests mit anderen Tagen im selben Jahr scheitern sonst Anfang Januar."""
+    monkeypatch.setattr(sporist, 'heute_berlin', lambda: tag)
 
 
 def _buchen(client, vorgang, aktion='fest', bezahlt=True, **felder):
@@ -107,7 +113,8 @@ def test_zahlungsdatum_getrennt_vom_belegdatum(admin, app):
     assert r.status_code == 400
 
 
-def test_sammelerfassung_mit_eigenem_zahlungsdatum_und_unbezahlt(admin, app):
+def test_sammelerfassung_mit_eigenem_zahlungsdatum_und_unbezahlt(admin, app, monkeypatch):
+    _tag(monkeypatch, date(2026, 6, 15))
     vorjahr = date(_heute().year - 1, 12, 20)
     daten = {'zeilen': '10', 'vorgang': 'privat', 'erstattung': 'offen', 'belegart': 'eingangsrechnung',
              'belegdatum_0': vorjahr.isoformat(), 'zahlungsdatum_0': date(_heute().year, 1, 5).isoformat(),
