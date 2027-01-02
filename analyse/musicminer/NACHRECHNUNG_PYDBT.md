@@ -351,6 +351,115 @@ Laufzeit.
   „besser“ aus, wird deshalb nicht diese Umsetzung gewählt.
 - Ergebnisse dürfen gezeigt werden (7b), der pydbt-Code bleibt außerhalb dieses Repositorys.
 
+## 7g. R6: pydbt mit kleinerer Lernrate am Trainingsende (freigegeben von Robby am 02.01.2027, vor jedem R6-Lauf)
+
+**Anlass:** Antwort der Entwickler (Boon Elschenbroich, erhalten 01.01.2027) auf den Bericht R0–R5.
+Sie halten den Endwert der Lernrate (0,1) für die wahrscheinlichste Ursache der Abweichung: Die
+Karte bleibt am Ende unruhig, und benachbarte kleine Gruppen verschmelzen. R6 prüft mit unseren
+ursprünglichen Merkmalen, ob die Abweichung mit ihrer Einstellung verschwindet.
+
+**Was bei der Festlegung schon bekannt war.** Die Entwickler haben Merkmale aus unserem
+Simulationscode neu erzeugt und darauf gerechnet (von uns nicht geprüft):
+
+| Stabile Kandidaten reproduziert, von 11 | Seeds 0–9 | Seeds 10–19 |
+|---|---|---|
+| `karte-v1` | 11 | 9 |
+| pydbt, Lernrate linear 0,5 → 0,1 (wie R5) | 4 | 5 |
+| pydbt, Lernrate exponentiell 0,5 → 0,025 | 9 | 9 |
+
+Die Reaktion fanden sie mit der neuen Einstellung in 10 von 10 (Seeds 0–9) und 7 von 10 Läufen
+(Seeds 10–19), mit `karte-v1` auf den Seeds 10–19 in 9 von 10. Die Regeln für Teil A sind deshalb
+unverändert aus 7f übernommen. Teil B ist neu und verwendet Seeds, zu denen uns keine Ergebnisse vorliegen.
+
+**Version:** unverändert `e6a483eeffdaf06e849a0f04664e129833b277d9` (Zweig `features-next-release`,
+Arbeitsordner `pydbt_next`, Umgebung `venv_pydbt`), also dieselbe wie in R5. Pfad und Commit werden
+je Lauf protokolliert; ein Lauf mit falschem Pfad ist ungültig.
+
+**Einstellung:** genau der Vorschlag der Entwickler, `EsomTrainingParams.build(rows=40, cols=60,
+epochs=40, start_radius=29, end_radius=0.5, neighborhood_cooling=CoolingMethod.EXPONENTIAL_SIGMA,
+neighborhood_cutoff=NeighborhoodCutoff.KERNEL_WIDTH, learning_rate_cooling=CoolingMethod.EXPONENTIAL,
+start_learn_rate=0.5, end_learn_rate=0.025, seed=s)`, alle übrigen Werte Standard.
+
+Gegenüber R5 ändert sich nur die Lernrate, dort aber zweierlei: der Endwert (0,1 → 0,025) **und**
+die Form (linear → exponentiell). Der Seed legt in pydbt Startwerte und Reihenfolge der Fenster
+fest. R5 und R6 haben bei gleichem Seed also dieselben Startwerte und dieselbe Reihenfolge.
+
+**Läufe:** Sätze P und PL, dieselben Merkmale wie A4 (sha256 je Lauf).
+
+| Teil | Seeds | pydbt | `karte-v1` (σ-Ende 0,75, wie A4) |
+|---|---|---|---|
+| A: Vergleich mit R5 | 0–9 | 20 Läufe | liegt aus A4 vor |
+| B: neue Seeds | 20–29 | 20 Läufe | 20 Läufe |
+
+pydbt zu viert parallel, nach den Laufzeiten aus R5 geschätzt 6–7 h; `karte-v1` unter 30 min.
+
+Teil B ist nötig, weil die 11 Kandidaten danach ausgewählt wurden, dass `karte-v1` sie auf den
+Seeds 0–9 wiederfindet. Auf diesen Seeds sind 11 von 11 für `karte-v1` keine Leistung, sondern
+die Auswahlregel. Fair ist der Vergleich nur auf neuen Seeds.
+
+**R6-0 Technik (vor R6, Minuten):**
+1. Zweimal `seed=0` auf Chainlink mit der neuen Lernrate ergibt identische Gewichte und
+   Gewinnerneuronen; unser Code findet dieselben Gewinnerneuronen (Anteil 1,0).
+2. Der Lernratenverlauf entspricht 0,5 · 0,05^(e/39) für e = 0–39 (größte Abweichung < 10⁻⁹);
+   der σ-Verlauf ist unverändert der von `karte-v1`.
+3. V0 auf Chainlink 10 × 15 wie in 7f, mit der neuen Lernrate. Bei ARI-Median < 0,9 wird **vor R6
+   angehalten** und mit den Entwicklern geklärt.
+
+Scheitert 1 oder 2, wird R6 nicht gerechnet und die Ursache zuerst geklärt.
+
+**Auswertung:** wie R5. Gruppen nach Regel v2 mit unserem Code, wiedergefunden = Jaccard ≥ 0,5 gegen
+die A4-Seed-0-Karte, reproduziert = in ≥ 8 von 10 Läufen. Gezählt werden die 11 in A4 stabilen
+Kandidaten. In Teil B gilt für beide Verfahren derselbe Maßstab.
+
+**Entscheidung (vorab).**
+
+*Teil A (Seeds 0–9), Grenzen aus 7f:*
+- **erfüllt:** V2 reproduziert (beide Sättigungen und die Reaktion) **und** mindestens 8 der 11.
+- **teilweise erfüllt:** nicht der erste Fall, aber mindestens 6 der 11.
+- **nicht erfüllt:** höchstens 5 der 11 (R5: 4).
+
+*Teil B (Seeds 20–29)* ist **bestätigt**, wenn beides gilt:
+- pydbt reproduziert höchstens einen Kandidaten weniger als `karte-v1`;
+- pydbt reproduziert jede der drei bekannten Strukturen aus V2, die `karte-v1` reproduziert.
+
+*Gesamturteil:* Die Lernrate erklärt die Abweichung
+- **weitgehend**, wenn Teil A erfüllt und Teil B bestätigt ist;
+- **teilweise**, wenn Teil A erfüllt, Teil B aber nicht bestätigt ist, oder wenn Teil A nur
+  teilweise erfüllt ist;
+- **nicht**, wenn Teil A nicht erfüllt ist. Teil B wird dann nur berichtet.
+
+**Unter Vorbehalt** steht das Urteil, wenn
+- in Teil A einer der vier Gegenprobe-Kandidaten fehlt (P K16, P K13, PL K52, PL K2), wie in 7f;
+- `karte-v1` in Teil B selbst weniger als 8 der 11 reproduziert. Dann ist der Maßstab auf neuen
+  Seeds nicht stabil genug.
+
+**Nur berichtet:** QE, TE, Zahl der Gruppen und Inseln neben A4, R2, R4 und R5; je Kandidat die
+Trefferzahlen in A und B; je Seed der Vergleich R5 gegen R6 (Seeds 0–9); Verschmelzungspartner wie
+in R5; neue Komponenten in ≥ 5 Läufen; Laufzeit; die Abweichung zu den Zahlen der Entwickler.
+
+**Feste Abläufe:**
+- Regeln und Skripte werden vor dem ersten Lauf committet.
+- Ein abgebrochener Lauf wird mit demselben Seed wiederholt und vermerkt.
+- Nach Ansicht der Ergebnisse gibt es keine weiteren Seeds und keine anderen Lernraten in R6.
+  Empfehlen die Entwickler vorher oder nachher einen anderen Endwert, ist das ein neuer Schritt.
+- Berichtet wird jedes Ergebnis, auch ein ungünstiges.
+
+**Was R6 nicht entscheidet:**
+- **Endwert oder Form:** R6 trennt den Endwert der Lernrate nicht von der Form des Verlaufs.
+- **Online oder Batch:** Batch hat keine Lernrate; beides lässt sich hier nicht trennen.
+- **Welche Karte richtig ist:** Gemessen wird die Übereinstimmung mit `karte-v1`. Mehr Treffer
+  heißen „ähnlicher“, nicht „richtiger“. Die Entwickler haben den Endwert 0,025 an dieser
+  Übereinstimmung geprüft.
+- **Andere Daten:** Die Seeds ändern nur das Training. Alle Läufe verwenden dieselben
+  Simulationsdaten.
+- **Gesamturteil der Nachrechnung:** Abschnitt 6 bleibt für `4a4b33e` „abweichend“. Für die neue
+  Einstellung gibt es keine Nullläufe und damit kein V4.
+- **Phase A** bleibt unverändert (Abschnitte 6 und 8).
+
+**Bezeichnung:** In 7f und im Bericht steht „R6“ für mögliche Nullläufe mit R5-Parametern. Die
+wurden nie gerechnet. R6 bezeichnet ab jetzt diesen Lernratentest; Nullläufe hießen künftig R7 und
+brauchen eine eigene Absprache.
+
 ## 8. Was ausdrücklich nicht dazugehört
 
 - Keine Änderung an Phase A, an den Kriterien v2/E1/E2 oder an Phase B.

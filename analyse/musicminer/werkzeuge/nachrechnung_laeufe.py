@@ -12,8 +12,9 @@ Läuft in der pydbt-Umgebung (Python 3.13):
 
 MM_SCHRITTE=R3: Nullmodelle (N1/N2 je Seeds 0–24, R2-Parameter) statt R1/R2.
 MM_SCHRITTE=R5: angeglichene Nachbarschaft (7f), nur mit dem Zweig features-next-release
-(PYTHONPATH auf dessen Arbeitsordner; der geladene pydbt-Pfad muss im Klon liegen). Die Nulldaten
-erzeugt vorher `werkzeuge.nachrechnung_nulldaten` im Analyse-venv (gleicher Code wie A4).
+(PYTHONPATH auf dessen Arbeitsordner; der geladene pydbt-Pfad muss im Klon liegen).
+MM_SCHRITTE=R6: wie R5, mit kleinerer Lernrate am Ende (7g), Seeds 0–9 und 20–29.
+Die Nulldaten (R3) erzeugt vorher `werkzeuge.nachrechnung_nulldaten` im Analyse-venv (gleicher Code wie A4).
 MM_PROBE=1: Kurzlauf (2 Epochen, 2 000 Fenster, 1 Seed) nach ergebnisse/nachrechnung/probe/.
 SIMULATION: Grundlage sind die Merkmale aus Phase A (Simulationsdaten, keine Messwerte).
 """
@@ -48,12 +49,15 @@ SCHRITTE['R3'] = dict(SCHRITTE['R2'])      # R3 = Nullmodelle mit R2-Parametern 
 # R5 (7f): Vorschlag der Entwickler; Enum-Werte als Namen, Seed über den Parameter `seed`
 SCHRITTE['R5'] = {'rows': 40, 'cols': 60, 'epochs': 40, 'toroid': True, 'start_radius': 29, 'end_radius': 0.5,
                   'neighborhood_cooling': 'EXPONENTIAL_SIGMA', 'neighborhood_cutoff': 'KERNEL_WIDTH'}
-MIT_SEED_PARAMETER = {'R5'}
+# R6 (7g): wie R5, nur die Lernrate exponentiell 0,5 → 0,025 statt linear 0,5 → 0,1
+SCHRITTE['R6'] = dict(SCHRITTE['R5'], learning_rate_cooling='EXPONENTIAL', start_learn_rate=0.5, end_learn_rate=0.025)
+MIT_SEED_PARAMETER = {'R5', 'R6'}
 AKTIV = os.environ.get('MM_SCHRITTE', 'R1,R2').split(',')
 NULLDATEN = WURZEL / 'ergebnisse' / 'nachrechnung' / 'nulldaten'
 SAETZE = ('P', 'PL')
 SEEDS = range(1) if PROBE else range(10)
 NULL_SEEDS = range(1) if PROBE else range(25)
+SEEDS_JE_SCHRITT = {} if PROBE else {'R6': [*range(10), *range(20, 30)]}      # 7g: Teil A und Teil B
 
 
 def auftraege():
@@ -63,7 +67,8 @@ def auftraege():
         if s == 'R3':
             liste += [(s, satz, art, seed) for satz in SAETZE for art in ('N1', 'N2') for seed in NULL_SEEDS]
         else:
-            liste += [(s, satz, 'echt', seed) for satz in SAETZE for seed in SEEDS]
+            liste += [(s, satz, 'echt', seed) for satz in SAETZE
+                      for seed in SEEDS_JE_SCHRITT.get(s, SEEDS)]
     return liste
 
 
@@ -109,6 +114,8 @@ def main():
         param = dict(SCHRITTE[schritt])
         if 'neighborhood_cooling' in param:
             param['neighborhood_cooling'] = T.CoolingMethod[param['neighborhood_cooling']]
+        if 'learning_rate_cooling' in param:
+            param['learning_rate_cooling'] = T.CoolingMethod[param['learning_rate_cooling']]
         if 'neighborhood_cutoff' in param:
             param['neighborhood_cutoff'] = T.NeighborhoodCutoff[param['neighborhood_cutoff']]
         if schritt in MIT_SEED_PARAMETER:
